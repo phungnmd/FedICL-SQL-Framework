@@ -207,7 +207,7 @@ Baselines (main table, BIRD dev first, Spider test next to it):
 | Local SFT | each client alone; mean, minimum and maximum over the 5 clients | queued (`bird_local`, fifth), about 11.5 h | not planned (curves defined; ready if a reviewer asks) |
 | Centralized SFT | the union of the clients, 3 epochs | queued (`bird_central`, seventh: an upper-bound reference), about 8.5 h | run |
 | FedAvg SFT | gold SQL, FedAvg, rounds 1 to 4 | run | run |
-| Federated DPO as published | pairs from the first DPO round's samples made once, reference fixed for all rounds, no NLL term (OpenFedLLM's FedDPO); same pair count | run (44.98 at 3 rounds, 45.50 at 4) | round 2 queued (`feddpo`, first after the control) |
+| Federated DPO as published | pairs from the first DPO round's samples made once, reference fixed for all rounds, no NLL term (OpenFedLLM's FedDPO); same pair count | run (44.98 at 3 rounds, 45.50 at 4) | run: 73.59 at 3 rounds, 73.31 at 4 (4.89 below the method, p 2.1e-12; 1.40 below FedAvg SFT, p 0.11) |
 | Method | 2 FedAvg SFT rounds, then 2 DPO + NLL rounds | run (48.76) | run (78.20) |
 
 FedNTD and FedProx are not planned (FedProx ready if a reviewer asks,
@@ -233,11 +233,11 @@ Breadth:
 
 | Row | Set | State |
 |---|---|---|
-| Qwen2.5-Coder-0.5B and DeepSeek-Coder-1.3B: with the 1.5B, three models | Spider | 0.5B run; DeepSeek FedAvg SFT rounds 3 and 4 and DPO + NLL round 2 queued, third after the control, with its rows on Spider dev and the variant sets (about 8 h) |
+| Qwen2.5-Coder-0.5B and DeepSeek-Coder-1.3B: with the 1.5B, three models | Spider | 0.5B run; DeepSeek FedAvg SFT round 3 run (70.80, the method 4.29 above it at 3 rounds, p 2.0e-9); round 4 of both lines running, then its rows on Spider dev and the variant sets (about 6 h) |
 | Variant sets (Syn, Realistic, DK) and test-suite accuracy | Spider | 1.5B run at 4 rounds, test-suite accuracy included (`c99b7bf4`). The 1.5B rows by round and the 0.5B rows on the three sets (`spider_sets_var`, `qwen05b_var`, about 2 h) fill no table: parked on the evening of 2026-11-28 (owner) |
 | A second student model on BIRD (DeepSeek-Coder-1.3B) | BIRD | not planned (about 30 h, ready if a reviewer asks) |
 | The method at 5 rounds (`bird_k2/round_3`, with `bird_sft/round_5`) | BIRD | not planned (about 7 h and 3 h, ready if a reviewer asks) |
-| DPO + NLL with the clients pooled (the centralized run of the method's own rounds) | Spider | queued (`pooled_k2` with `pooled_dev`), second after the control, about 4 h left; round 1 trained and published (`57d47c3d`), not evaluated. Parked and queued again on 2026-11-28 (owner) |
+| DPO + NLL with the clients pooled (the centralized run of the method's own rounds) | Spider | run: 77.08 at 3 rounds and 78.95 at 4, level with the federated rounds (77.46, 78.20; p 0.63, 0.26) |
 
 Federated setups: four, five with the optional last one, each with two
 rows (FedAvg SFT at 4 rounds, the method at 3 and 4 rounds). They give
@@ -266,13 +266,13 @@ error breakdown, EX by difficulty, pair counts and the cosine of the
 client updates by round, which exist and go into tables.
 
 Order of the open rows (owner, 2026-11-28, revised that night;
-`PIPELINE_NEXT.md`), the control being done: federated DPO as published
-on Spider; the clients pooled on Spider; DeepSeek-Coder-1.3B on Spider;
+`PIPELINE_NEXT.md`), the control, federated DPO as published on Spider
+and the clients pooled on Spider being done: DeepSeek-Coder-1.3B on Spider;
 the IID setup; local SFT on BIRD; the alpha 0.5 setup of 5 clients;
 centralized SFT on BIRD (an upper-bound reference); the setup of 10
 clients last and optional. What can still decide the paper comes first:
 the setups the journal requires and Local SFT (whether federating pays
-for a client). About 74 GPU hours (61 without the last setup).
+for a client). About 65 GPU hours (52 without the last setup).
 
 Parked, ready if a reviewer of the journal asks (2026-11-28; hours in
 `PIPELINE_NEXT.md`). With queue lines (`fedicl-sql/queues/parked.toml`):

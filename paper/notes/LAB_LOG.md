@@ -5,6 +5,51 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-29 (05:40): FedDPO at 4 rounds and the clients pooled on Spider; DeepSeek FedAvg SFT round 3
+
+- `feddpo/round_2` (`52be46c1`; `arm.json`: no NLL term, fixed
+  reference, samples of round 1; the 8,026 pairs of round 1): 73.31 on
+  Spider test (`9f9aeb37`; 163 execution errors, 410 incorrect
+  results). Against its round 1 (73.59): 0.28 below (83 questions
+  against 89, p 0.70); against its start, FedAvg SFT round 2 (74.10):
+  0.79 below (p 0.37). Against FedAvg SFT round 4 (74.71): 1.40 below
+  (146 against 176, p 0.11, Holm 0.21 in Table 3). The method is 4.89
+  above it (166 against 61, p 2.1e-12, Holm 3.3e-11 in Table 4).
+  Spider dev (`cfa7dfd8`): 72.05; FedAvg SFT round 4 75.15 (3.09 above,
+  p 0.022), the method 77.66 (5.61 above, p 3.7e-7).
+- Reading: on Spider, FedDPO as published does not rise over its start
+  in either round; on BIRD it rose (44.98, 45.50 from 42.70). The method
+  is above it on both benchmarks at 4 rounds.
+- `pooled_k2` (round 1 `57d47c3d`, 8,024 pairs, evaluation `e8a423fc`;
+  round 2 `8586e306`, 3,238 pairs, evaluation `06b493cb`; Spider dev
+  `a4a12250`): 77.08 and 78.95 on Spider test. The federated rounds
+  (77.46, 78.20; 8,026 and 3,354 pairs) are 0.37 above (p 0.63) and
+  0.75 below (81 questions against 97, p 0.26, Holm 0.52 in Table 4).
+  Spider dev: 76.98 and 78.34 against 75.05 and 77.66 (p 0.075, 0.52).
+  Round 2 adds 1.86 to the pooled line (p 0.0052). Round 2 took about
+  1 h 50 min (sampling 19 min, labels 2 min).
+- Reading: the first case of the reading of row 28: the federated
+  rounds keep the level of the same rounds run at one site.
+- `deepseek13b_sft/round_3` (`1b227ac9`): 70.80 on Spider test, 0.98
+  above round 2 (80 against 59, p 0.089), 214 execution errors. The
+  method at 3 rounds (75.08) is 4.29 above it (164 against 72, p
+  2.0e-9; the 0.5B 3.17, the 1.5B 2.75). Table 5 prints 4 rounds;
+  `deepseek13b_k2/round_2` and `deepseek13b_sft/round_4` come next.
+- Holm: the family of Table 4 has 16 tests, that of Table 3 8. The
+  method against FedAvg SFT at 3 rounds on BIRD dev goes from 0.044 to
+  0.052 (raw p 0.0087) and loses its star; the text gives that gap in
+  points with no significance word (A4), so no sentence changes. No
+  other star changes; FedDPO against FedAvg SFT on BIRD is 0.022.
+- Paper: the FedDPO line of Spider gets its round 2 in `ARMS` of
+  `overview_results.py` (the page itself not updated). Section 5.1:
+  the method above FedDPO on both benchmarks, FedDPO 1.40 below FedAvg
+  SFT on Spider test, not significantly; Section 5.3: one clause, the
+  pooled row and no significant difference from the method; abstract,
+  introduction and conclusion: above FedDPO on both benchmarks.
+  `CLAIMS.md` A6 and B7 have their values, the other adjusted p their
+  new values. `make` and `make lint` pass (0 STOP).
+
+
 ## 2026-11-28 (night): after DeepSeek, the setups and Local SFT on BIRD first, centralized SFT on BIRD behind them
 
 - Decision (owner): after `feddpo`, `pooled_k2` with `pooled_dev` and
