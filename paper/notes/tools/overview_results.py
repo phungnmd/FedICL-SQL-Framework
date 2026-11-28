@@ -48,6 +48,8 @@ ARMS = {
     "fedpref_sftr2_fixed_dpo_ddl_rows_a01_r1": ("fixed", 3),
     "fedpref_sftr2_fixed_dpo_ddl_rows_a01_r2": ("fixed", 4),
     "fedpref_sftr2_nonll_dpo_ddl_rows_a01_r1": ("feddpo", 3),
+    # federated DPO as published, round 2 on round 1's pairs and reference (continues the line above)
+    "fedpref_sftr2_feddpo_dpo_ddl_rows_a01_r2": ("feddpo", 4),
     "fedpref_sftr2_rft_ddl_rows_a01_r1": ("rft", 3),
     "fedpref_sftr2_nearest_dpo_ddl_rows_a01_r1": ("nearest", 3),
     "fedpref_sftr2_goldchosen_dpo_ddl_rows_a01_r1": ("goldchosen", 3),

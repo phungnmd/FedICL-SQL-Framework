@@ -53,14 +53,17 @@ above FedAvg SFT by \gap{bird}{fedavg}{3}{k2}{3} points on BIRD dev and
 \gap{spider}{fedavg}{3}{k2}{3} on Spider test
 (Table~\ref{tab:ablation}).
 
-On BIRD dev, \method{} is significantly above FedDPO, which trains on
-the fixed execution-labeled pairs of the first preference round of
-\method, by \gap{bird}{k2}{4}{feddpo}{4} EX points
-(Table~\ref{tab:ablation}). The second preference round adds
-\gap{bird}{k2}{3}{k2}{4} points to \method{} and
-\gap{bird}{feddpo}{3}{feddpo}{4} to FedDPO. FedDPO is significantly above
-FedAvg SFT under EX, by \gap{bird}{fedavg}{4}{feddpo}{4} points
-(Table~\ref{tab:main}). Under the generated test suite of BIRD dev,
+\method{} is significantly above FedDPO, which trains on the fixed
+execution-labeled pairs of the first preference round of \method, on
+both benchmarks, by \gap{bird}{k2}{4}{feddpo}{4} EX points on BIRD dev
+and \gap{spider}{k2}{4}{feddpo}{4} on Spider test
+(Table~\ref{tab:ablation}). On BIRD dev, the second preference round
+adds \gap{bird}{k2}{3}{k2}{4} points to \method{} and
+\gap{bird}{feddpo}{3}{feddpo}{4} to FedDPO, and FedDPO is significantly
+above FedAvg SFT under EX, by \gap{bird}{fedavg}{4}{feddpo}{4} points;
+on Spider test, it is \gap{spider}{fedavg}{4}{feddpo}{4} points below
+FedAvg SFT, not significantly (Table~\ref{tab:main}). Under the
+generated test suite of BIRD dev,
 \method{} is \tsgap{bird}{fedavg}{4}{k2}{4} points above FedAvg SFT and
 \tsgap{bird}{k2}{4}{feddpo}{4} above FedDPO, both significantly, while
 FedDPO is \tsgap{bird}{fedavg}{4}{feddpo}{4} above FedAvg SFT
@@ -150,7 +153,8 @@ time. ``Fixed pairs and reference'' trains the second preference round
 on the pairs and with the reference model of the first, and FedDPO keeps
 both and has no NLL term. ``Clients pooled'' runs the two preference
 rounds on the union of the clients' data of Spider train at one site,
-without aggregation.
+without aggregation; it reaches \ex{spider}{pooled}{4}\% on Spider test,
+and \method{} does not differ significantly from it.
 
 The training settings of the preference rounds do not account for the
 gain of the preference rounds. FedAvg SFT continued from round~\setting{rounds.warmup} with the

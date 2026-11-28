@@ -8,11 +8,6 @@ Table 3, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | local3 | round 3
 Table 3, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | local4 | round 3
 Table 3, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | local5 | round 3
 
-Table 3, Spider test | Spider test | Qwen2.5-Coder-1.5B | feddpo | round 4
-
-Table 4, Spider test | Spider test | Qwen2.5-Coder-1.5B | feddpo | round 4
-Table 4, Spider test | Spider test | Qwen2.5-Coder-1.5B | pooled | round 4
-
 Table 5 | Spider test | DeepSeek-Coder-1.3B | fedavg | round 4
 Table 5 | Spider test | DeepSeek-Coder-1.3B | k2 | round 4
 

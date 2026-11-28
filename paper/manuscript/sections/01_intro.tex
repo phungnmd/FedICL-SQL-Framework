@@ -85,9 +85,9 @@ does FedAvg SFT trained with the settings of the preference rounds. On Spider
 test, it is also \gap{spider}{central}{3}{k2}{4} points above centralized
 SFT on the pooled data of the clients, which does not differ
 significantly from FedAvg SFT: training on execution at the clients
-gives more than pooling their gold SQL queries. On BIRD dev,
-it is also above FedDPO, run on the first execution-labeled pairs of
-\method, under EX and test-suite accuracy (TS). Against FedAvg SFT,
+gives more than pooling their gold SQL queries. It is also above
+FedDPO, run on the first execution-labeled pairs of \method, on both
+benchmarks, and on BIRD dev also under test-suite accuracy (TS). Against FedAvg SFT,
 execution errors fall by about half on both benchmarks. With the settings of the preference rounds held
 equal, \method{} is also above the variant trained without the
 preference term on BIRD dev. Each difference in EX or TS named here is
