@@ -19,9 +19,11 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   pairs of the baseline. Decision (owner): FedDPO is named with its
   pairs only in Section 4.3, the abstract and the introduction (`CLAIMS.md`
   A6). `make`, `make lint`: 0 STOP.
-- Open (owner): the sentence of §5.1 that gives the gap at 3 rounds on
-  both benchmarks, where BIRD has Holm 0.052 since the family has 16
-  tests.
+- Decision (owner): the sentence of §5.1 that gives the gap at 3 rounds
+  on both benchmarks stays as it is (BIRD Holm 0.052 since the family
+  has 16 tests; the table prints it, and the sentence carries no
+  significance word). A reviewer's point that would only weaken a true
+  sentence is noted, not applied (`AGENTS.md`, Writing).
 
 ## 2026-11-29 (05:40): FedDPO at 4 rounds and the clients pooled on Spider; DeepSeek FedAvg SFT round 3
 

@@ -217,7 +217,9 @@ deviate.
   rules). A caveat, a non-significant side result or an unfavourable
   number from another paper goes in only where a claim would be false
   or misleading without it; what is left out stays in the notes, ready
-  for a reviewer.
+  for a reviewer. A true sentence whose test a table prints is not
+  misleading: a reviewer's point that would only weaken it is noted,
+  not proposed as a fix (owner, 2026-11-29).
 - `PIPELINE_NEXT.md` answers on its first screen what to run now and
   what is running: `Status`, `Run now` (numbered steps, one full command
   each, what to send back), `Running and queued`, `Reference`. No
