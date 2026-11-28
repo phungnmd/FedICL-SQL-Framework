@@ -5,6 +5,24 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-29 (morning): the kept reviewer on the revised Sections 5 to 7
+
+- Read: turns 17 and 18 of `tmp.QhmK21oy` (`cold_reviews/2026-11-28_1037_section3_1.md`):
+  no major point in Sections 5 to 7; FedDPO "resolved, and extended to
+  Spider".
+- Applied (owner): §5.1 "goes beyond pooling their gold SQL queries";
+  the Discussion gets one sentence on the pooled rounds (no significant
+  loss against one site, Spider test); §5.3 gives the NLL term at 4
+  rounds on Spider in points (fixed pairs 78.02 against FedDPO 73.31,
+  4.71; exact p 1.3e-12, not printed), with a `TEXT_DIFFS` line; the
+  FedDPO paragraph of §5.1 is split in two and no longer repeats the
+  pairs of the baseline. Decision (owner): FedDPO is named with its
+  pairs only in Section 4.3, the abstract and the introduction (`CLAIMS.md`
+  A6). `make`, `make lint`: 0 STOP.
+- Open (owner): the sentence of §5.1 that gives the gap at 3 rounds on
+  both benchmarks, where BIRD has Holm 0.052 since the family has 16
+  tests.
+
 ## 2026-11-29 (05:40): FedDPO at 4 rounds and the clients pooled on Spider; DeepSeek FedAvg SFT round 3
 
 - `feddpo/round_2` (`52be46c1`; `arm.json`: no NLL term, fixed
