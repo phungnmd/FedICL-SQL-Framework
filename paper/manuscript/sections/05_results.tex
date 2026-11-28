@@ -20,7 +20,7 @@ of BIRD dev and on the extra-hard questions of Spider test
 (Table~\ref{tab:main}).
 
 Training at the clients on execution labels also goes beyond pooling
-their data. On Spider test, \method{} is significantly above centralized
+their gold SQL queries. On Spider test, \method{} is significantly above centralized
 SFT, which trains on the union of the clients' data, by
 \gap{spider}{central}{3}{k2}{4} EX points, while centralized SFT does
 not differ significantly from FedAvg SFT (Table~\ref{tab:main}).
@@ -53,23 +53,23 @@ above FedAvg SFT by \gap{bird}{fedavg}{3}{k2}{3} points on BIRD dev and
 \gap{spider}{fedavg}{3}{k2}{3} on Spider test
 (Table~\ref{tab:ablation}).
 
-\method{} is significantly above FedDPO, which trains on the fixed
-execution-labeled pairs of the first preference round of \method, on
-both benchmarks, by \gap{bird}{k2}{4}{feddpo}{4} EX points on BIRD dev
-and \gap{spider}{k2}{4}{feddpo}{4} on Spider test
-(Table~\ref{tab:ablation}). On BIRD dev, the second preference round
-adds \gap{bird}{k2}{3}{k2}{4} points to \method{} and
-\gap{bird}{feddpo}{3}{feddpo}{4} to FedDPO, and FedDPO is significantly
-above FedAvg SFT under EX, by \gap{bird}{fedavg}{4}{feddpo}{4} points;
-on Spider test, it is \gap{spider}{fedavg}{4}{feddpo}{4} points below
-FedAvg SFT, not significantly (Table~\ref{tab:main}). Under the
-generated test suite of BIRD dev,
-\method{} is \tsgap{bird}{fedavg}{4}{k2}{4} points above FedAvg SFT and
-\tsgap{bird}{k2}{4}{feddpo}{4} above FedDPO, both significantly, while
-FedDPO is \tsgap{bird}{fedavg}{4}{feddpo}{4} above FedAvg SFT
-(Table~\ref{tab:ts} in the Supplementary Materials). FedDPO differs from
-\method{} in the renewal of the pairs and the reference model and in the
-NLL term, and Section~\ref{sec:ablation} gives the effect of each.
+\method{} is significantly above FedDPO on both benchmarks, by
+\gap{bird}{k2}{4}{feddpo}{4} EX points on BIRD dev and
+\gap{spider}{k2}{4}{feddpo}{4} on Spider test
+(Table~\ref{tab:ablation}). On BIRD dev, its second preference round
+adds \gap{bird}{k2}{3}{k2}{4} points, and that of FedDPO
+\gap{bird}{feddpo}{3}{feddpo}{4}. FedDPO differs from \method{} in the
+renewal of the pairs and the reference model and in the NLL term, and
+Section~\ref{sec:ablation} gives the effect of each.
+
+Against FedAvg SFT, FedDPO is significantly higher on BIRD dev, by
+\gap{bird}{fedavg}{4}{feddpo}{4} EX points, and
+\gap{spider}{fedavg}{4}{feddpo}{4} points lower on Spider test, not
+significantly (Table~\ref{tab:main}). Under the generated test suite of
+BIRD dev, \method{} is \tsgap{bird}{fedavg}{4}{k2}{4} points above
+FedAvg SFT and \tsgap{bird}{k2}{4}{feddpo}{4} above FedDPO, both
+significantly, while FedDPO is \tsgap{bird}{fedavg}{4}{feddpo}{4} above
+FedAvg SFT (Table~\ref{tab:ts} in the Supplementary Materials).
 
 \subsection{Analysis of the predictions}\label{sec:analysis}
 
@@ -196,7 +196,10 @@ On Spider test, the NLL term is needed: the first preference round
 without it is significantly below \method{}, by
 \gap{spider}{k2}{3}{feddpo}{3} EX points, and at
 \ex{spider}{feddpo}{3}\% below the \ex{spider}{fedavg}{2}\% of the model
-it starts from. Weighting the server average by the numbers of questions or equally instead of by the pair
+it starts from. On the pairs and with the reference model of the first
+preference round, two rounds with the term reach \ex{spider}{fixed}{4}\%
+and two rounds without it, which are FedDPO, \ex{spider}{feddpo}{4}\%,
+\gap{spider}{feddpo}{4}{fixed}{4} points lower. Weighting the server average by the numbers of questions or equally instead of by the pair
 counts moves EX after one preference round by at most
 \fact{weights.bird.ex_max} points on BIRD dev and
 \fact{weights.spider.ex_max} on Spider test.

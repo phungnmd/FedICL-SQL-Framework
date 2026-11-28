@@ -725,6 +725,10 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\padj{spider}{fedavg}{5}{k2}{4}` | 1.2e-8 | Table S4, Spider test |
 | `\nfix{spider}{fedavg}{5}{k2}{4}` | 165 | Table S4, Spider test |
 | `\nbrk{spider}{fedavg}{5}{k2}{4}` | 73 | Table S4, Spider test |
+| `\gain{spider}{feddpo}{4}{fixed}{4}` | +4.71 | text |
+| `\gap{spider}{feddpo}{4}{fixed}{4}` | 4.71 | text |
+| `\nfix{spider}{feddpo}{4}{fixed}{4}` | 154 | text |
+| `\nbrk{spider}{feddpo}{4}{fixed}{4}` | 53 | text |
 | `\gain{spider}{k2}{3}{fedavgp}{3}` | -2.01 | Table 4, Spider test |
 | `\gap{spider}{k2}{3}{fedavgp}{3}` | 2.01 | Table 4, Spider test |
 | `\pval{spider}{k2}{3}{fedavgp}{3}` | 0.0036 | Table 4, Spider test |
