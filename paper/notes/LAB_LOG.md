@@ -5,6 +5,46 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-29 (22:30): IID round 3 on Spider, IID round 1 on BIRD, local SFT of BIRD client 1 at 2 epochs
+
+Read from the committed predictions and records (`fedicl-sql` at
+`442aa936`); paired tests are the exact McNemar test, raw p.
+
+- `iid_sft/round_3` (`5a562014`; client training 2 h 11 min, peak
+  reserved 19.88 GiB on client 2): 76.20 on Spider test (`54cd91b5`),
+  1.40 above its round 2 (63 questions against 33, p 0.0029). Against
+  alpha 0.1: 1.49 above round 3 (74.71; 87 against 55, p 0.0090) and
+  1.49 above round 4 (97 against 65, p 0.015); execution errors 164 on
+  both partitions, incorrect results 347 against 379. On Spider the
+  IID partition is level with alpha 0.1 at rounds 1 and 2 and above it
+  at round 3. The last row of the Spider IID line, in no table.
+- `bird_iid_sft/round_1` (`5adf1056`; client training 2 h 52 min, of
+  which client 2, which holds `works_cycles`, 81 min; peak reserved
+  19.84 GiB on that client, 9.13 to 18.13 GiB on the others; expected
+  19.86): 38.46 on BIRD dev (`cd8a8518`), 9.00 above no training (200
+  against 62) and level with round 1 on alpha 0.1 (38.85; 33 against
+  39, p 0.56). Execution errors 375 against 372.
+- `bird_local/client_1` (2,011 rows; 23 min an epoch, peak reserved
+  8.13 GiB): epoch 1 34.94 (`c3eac8b1`, `327a519a`), epoch 2 35.66
+  (`e4b67e50`, `566061ef`; +0.72, 93 against 82, p 0.45), 6.19 above no
+  training (218 against 123). FedAvg SFT is above its epoch 2 at every
+  round: 3.19 at round 1 (p 0.0024), 7.04 at round 2 (180 against 72),
+  8.02 at round 3, 6.91 at round 4 (188 against 82, p 9.6e-11); the
+  method at 4 rounds is 13.10 above (273 against 72). By level, epoch
+  2: 43.57 / 24.35 / 21.38 against 51.35 / 29.96 / 26.90 for FedAvg SFT
+  round 4. Epoch 3, the row of the table, is not published; four
+  clients are left.
+- For `bird_local_k2` (queued only if the best client is within about
+  2 points of FedAvg SFT at 4 rounds, 42.57): client 1 is 6.91 below
+  after 2 epochs.
+- Cards: `bird_iid_sft/round_1` trained from about 18:50 to 21:43, and
+  the two epochs of client 1 were trained and evaluated between about
+  21:00 and 21:59, so two workers ran at once tonight (read from the
+  publication times and the recorded training times; the status is not
+  received).
+- Paper: no table changes (`make numbers`: the same 13 rows wait).
+  Tables 2 and 5 take the rows at 3 epochs and at 4 rounds.
+
 ## 2026-11-29 (night): the warm-up rounds read again; `bird_k0/round_3` first in the queue; a row for them in Table 4 (owner; queue `442aa936`)
 
 No new run. The owner asked whether the warm-up rounds have a clear

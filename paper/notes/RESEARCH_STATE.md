@@ -210,7 +210,7 @@ Baselines (main table, BIRD dev first, Spider test next to it):
 | Row | What it is | BIRD | Spider |
 |---|---|---|---|
 | Student without training | no adapter | run | run |
-| Local SFT | each client alone; mean, minimum and maximum over the 5 clients | queued (`bird_local`, fifth), about 11.5 h | not planned (curves defined; ready if a reviewer asks) |
+| Local SFT | each client alone; mean, minimum and maximum over the 5 clients | running (`bird_local`); client 1 after 1 and 2 epochs: 34.94, 35.66 on BIRD dev, 6.91 below FedAvg SFT at 4 rounds (p 9.6e-11); epoch 3 and four clients left | not planned (curves defined; ready if a reviewer asks) |
 | Centralized SFT | the union of the clients, 3 epochs | queued (`bird_central`, seventh: an upper-bound reference), about 8.5 h | run |
 | FedAvg SFT | gold SQL, FedAvg, rounds 1 to 4 | run | run |
 | Federated DPO as published | pairs from the first DPO round's samples made once, reference fixed for all rounds, no NLL term (OpenFedLLM's FedDPO); same pair count | run (44.98 at 3 rounds, 45.50 at 4) | run: 73.59 at 3 rounds, 73.31 at 4 (4.89 below the method, p 2.1e-12; 1.40 below FedAvg SFT, p 0.11) |
@@ -255,7 +255,7 @@ client joins every round.
 |---|---|---|---|
 | BIRD | 5 | `alpha_0.1/k5` | run |
 | Spider | 5 | `alpha_0.1/k5` | run |
-| BIRD | 5 | `iid/k5` | queued (`bird_iid_sft`, `bird_iid_k2`), fourth, about 28 h |
+| BIRD | 5 | `iid/k5` | running (`bird_iid_sft`, `bird_iid_k2`), about 25 h left; FedAvg SFT round 1: 38.46 on BIRD dev, level with alpha 0.1 (38.85, p 0.56) |
 | BIRD | 5 | `alpha_0.5/k5` | queued (`bird_a05_sft`, `bird_a05_k2`), sixth, about 28 h |
 | BIRD | 10 | `alpha_0.5/k10` | queued (`bird_a05k10_sft`, `bird_a05k10_k2`), last and optional, about 28 h: it runs only if a card is free, and its row leaves the table otherwise |
 
@@ -263,8 +263,9 @@ The setups moved from Spider to BIRD on 2026-11-29 (owner): BIRD is the
 main dataset, so the heterogeneity sweep is read where the main rows
 are. On Spider, FedAvg SFT on `iid/k5` is level with `alpha_0.1/k5`
 after 1 and 2 rounds (72.15 and 74.80 against 72.43 and 74.10; p 0.59,
-0.20); its round 3 is the last Spider IID row, kept in the notes. The
-Spider setup lines are parked (`queues/parked.toml`).
+0.20) and 1.49 above it after 3 (76.20 against 74.71, p 0.0090), the
+last Spider IID row, kept in the notes. The Spider setup lines are
+parked (`queues/parked.toml`).
 
 Seeds (owner, 2026-11-26; revised 2026-11-28): every row keeps one
 training seed with per-question McNemar tests. The second training seed
