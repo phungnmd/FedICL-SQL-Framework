@@ -173,6 +173,12 @@ test-suite accuracy k = 2 is above k = 0 and above FedAvg SFT on dev, Syn
 and Realistic; on BIRD k = 1 is 1.24 above k = 0 (p 0.19). On Spider dev
 at 4 rounds k = 2 is the highest of k = 0, 2, 3 under EX and test-suite
 accuracy (`LAB_LOG.md`, 2026-11-24), and the BIRD rows use that k.
+Read again on 2026-11-29 (`LAB_LOG.md`): at equal total rounds the stage
+shows no EX effect on Spider test, its effect under test-suite accuracy
+on the Spider dev sets is one of round 4 (at rounds 1 to 3 on Spider dev
+k = 0 keeps its gain over FedAvg SFT there), and on BIRD the only
+equal-round read is at 2 rounds (k = 1 against k = 0, p 0.19). Whether
+the stage has an EX role on BIRD is read from `bird_k0/round_3`.
 
 Smaller choices, not improvements of their own: FedAvg weights by pair
 count (pairs per client run from 5,110 to 26,290 at 10 per question), and
@@ -225,7 +231,7 @@ Spider rows next to them are run, but for RFT round 2, parked):
 | Without the preference term (RFT) | run: 44.39 at 3 rounds, 45.24 at 4 (3.52 below the method, p 5.2e-05) |
 | Without the NLL term | run at 3 rounds as round 1 of `bird_feddpo` (44.98, 1.24 below the method, p 0.17); at 4 rounds the published form (45.50) also fixes the pairs. The on-policy round 2 without NLL (`bird_nonll`, about 8 h) is parked |
 | The settings of the DPO + NLL rounds (the control: FedAvg SFT rounds 3 and 4 at those settings) | run: round 3 43.16 (the method 3.06 above it, p 0.0014), round 4 43.09 (the method 5.67 above it, p 1.9e-9) |
-| The SFT stage, k = 0 at 4 rounds | `bird_k0` has 2 rounds; rounds 3 and 4 not planned (about 14 h, ready if a reviewer asks). The BIRD rows compare k = 2 at 4 rounds with k = 0 at 2 |
+| The SFT stage, k = 0 at equal rounds | `bird_k0` has 2 rounds (41.85, 43.02). Round 3 is queued first (owner, 2026-11-29; about 8 h): the row "No warm-up rounds" of Table 4 at 3 rounds, against `bird_k2/round_1` (46.22). Round 4 is parked (`queues/parked.toml`) and is queued only if round 3 leaves the comparison open (`PIPELINE_NEXT.md`). k = 2 at 4 rounds against k = 0 at 2 is never printed as the gain of the stage |
 | The SFT stage, k = 3 | not planned (one DPO + NLL round from `bird_sft/round_3`, about 7 h, ready if a reviewer asks) |
 | FedAvg weights of a DPO round | run (within 0.20) |
 
@@ -292,7 +298,7 @@ of 16 samples (`bird_vote`), wrong-result rejects first on BIRD
 66.5 h. The Spider setups (IID round 4 and the method, alpha 0.5 with 5
 and with 10 clients), 34 h, parked on 2026-11-29 when the setups moved
 to BIRD. Without queue lines: FedProx SFT on BIRD and on Spider,
-`bird_k0` rounds 3 and 4, k = 3 on BIRD, DeepSeek-Coder-1.3B on BIRD, `bird_k2/round_3` with `bird_sft/round_5`,
+k = 3 on BIRD, DeepSeek-Coder-1.3B on BIRD, `bird_k2/round_3` with `bird_sft/round_5`,
 the clients pooled on BIRD, local SFT on Spider.
 
 Not planned: a second seed of the other rows, partial participation, 20

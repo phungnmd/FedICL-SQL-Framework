@@ -5,6 +5,82 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-29 (night): the warm-up rounds read again; `bird_k0/round_3` first in the queue; a row for them in Table 4 (owner; queue `442aa936`)
+
+No new run. The owner asked whether the warm-up rounds have a clear
+role. Every number below was read again from the committed files
+(`audits/protocol_v2/test_suite/qwen15b_bird_dev`, `per_question.csv`
+for the contrasts the summary does not hold; `k_by_round_spider_dev`;
+`qwen15b_spider_dev`, `_syn`, `_realistic`).
+
+| Comparison | Result |
+|---|---|
+| Spider test, 4 rounds, k = 0 / 2 / 3 | 78.02 / 78.20 / 77.97: no EX effect |
+| Spider dev, Syn, Realistic, 4 rounds, k = 2 against k = 0 | EX +0.39, +0.87, -0.79; test-suite accuracy +3.19, +4.16, +5.12 (p 0.010, 0.0014, 0.0067; adjusted in Table 7: 0.10, 0.017, 0.073) |
+| Spider dev by round, k = 0 against FedAvg SFT, test-suite accuracy | rounds 1 to 3: +2.22 (p 0.058), +1.06 (p 0.40), +3.09 (p 0.016); round 4: -0.77. At 3 rounds k = 0 against k = 2: EX +5.03 (p 1.8e-5), test-suite accuracy +0.77 (p 0.58) |
+| BIRD dev, 2 rounds, k = 1 against k = 0 | EX +1.24 (103 / 84, p 0.19), test-suite accuracy +0.85 (p 0.37) |
+| BIRD dev, 2 rounds, k = 0 against FedAvg SFT | EX +0.33 (133 / 128, p 0.80), test-suite accuracy -0.85 (p 0.45); at 1 round EX +3.00 (p 0.005), test-suite accuracy +0.52 (p 0.64) |
+| BIRD dev, k = 0 from round 1 to round 2 | EX +1.17 (85 / 67, p 0.17; 95% interval about -0.4 to +2.7), test-suite accuracy +1.76 (p 0.029) |
+| BIRD dev, equal preference rounds, unequal total rounds | k = 2 at 3 rounds against k = 0 at 1: EX +4.37 (p 4.6e-5), test-suite accuracy +5.54 (p 1.6e-7); k = 2 at 4 against k = 0 at 2: +5.74 (p 2.4e-8), +6.32 (p 6.1e-10) |
+
+- Reading. At equal total rounds, the comparison of every other table,
+  the warm-up rounds show no EX effect on Spider test and are not read
+  on BIRD beyond 2 rounds. Their effect under test-suite accuracy on
+  the Spider dev sets is one of round 4: the three sets share the 20
+  dev databases and the questions of Spider dev (one pair of adapters),
+  only Spider-Syn passes the correction, and on Spider dev at rounds 1
+  to 3 the line without warm-up keeps its gain over FedAvg SFT there;
+  its own step from round 3 to round 4 is -2.04 (69.25 to 67.21). The
+  comparison at equal preference rounds on BIRD is certain as numbers
+  and compares 4 rounds with 2, so it is not printed as the gain of the
+  warm-up rounds.
+- The count of Section 3.2 (training questions without a correct
+  sample, 4,035 from the pretrained model, 2,698 after two warm-up
+  rounds) is true; at equal rounds one preference round lowers it at
+  least as much as one FedAvg SFT round (3,017, console only, against
+  3,220).
+- Whether k = 0 has levelled off on BIRD is not shown: its second round
+  adds 1.17 EX with an interval that reaches +2.7, its test-suite
+  accuracy still rises, and round 2 still had 8,840 pairs. To equal the
+  method at 3 rounds it needs +3.20 in one round, at 4 rounds +5.74 in
+  two; the session's guess is that it ends 3 to 5 points below, a guess
+  and not a result.
+- Decided (owner): the warm-up rounds are read in the ablation study.
+  Round 3 of `bird_k0` is first among the open tasks (the block 3 rounds
+  of Table 4 takes it); round 4 is written in `queues/parked.toml` and
+  is queued only if round 3 leaves the comparison open. The rule of the
+  read is in `PIPELINE_NEXT.md`, written before the result.
+- Queue (`fedicl-sql` `442aa936`): `bird_k0/round_3`,
+  `publish_round_3`, `eval_3`, `publish_eval_3` before
+  `iid_sft/round_3`. The command is round 2's with the round changed;
+  against `bird_k2/round_1` it differs in the start, the root and the
+  round only, and the two committed `setup.json` differ in `start` and
+  `parent` only (test
+  `test_round_3_of_the_bird_k0_line_is_its_round_2_and_the_bird_k2_round_with_the_start_changed`;
+  633 tests pass). One BIRD prompt with its target was rendered through
+  `build_examples` and read decoded from its token ids (BIRD dev,
+  `toxicology`, 391 tokens: `ddl` schema, the two external-knowledge
+  lines, the answer line, the gold SQL without `;`, the end-of-turn
+  token). About 8 h (estimate); memory as rounds 1 and 2 of the line
+  (17.47 to 18.98 GiB reserved), to be read per client.
+- Manuscript: `tools/paper_numbers.py` has the row "No warm-up rounds"
+  in the block 3 rounds of Table 4 on BIRD dev (and so in Table S5) and
+  the comparison of k = 0 with FedAvg SFT at 2 rounds on BIRD among the
+  text comparisons; `overview_results.py` knows the arms of rounds 3 and
+  4. The Holm family of Table 4 grows from 16 to 17 tests when the row
+  is committed; with the present p values no star changes whatever the
+  new p is. The writer moved the paragraph on T_w from Section 5.4 to
+  5.3; its sentence on BIRD at 3 rounds prints `??`, and the two words
+  that state the expected result are marked guesses (`\expect{raise}`,
+  `\expect{significantly}`), so `make submit` stops until the paragraph
+  is read again. `checks/05_checks.md` follows. `CLAIMS.md` B5 is rewritten: its title no
+  longer states the test-suite finding as general, Spider-DK carries
+  both p (0.032, adjusted 0.19), and the BIRD rows that exist (2
+  rounds) are named. Not read by the kept reviewer: the paragraph is
+  read when the number is in.
+- Published by the server tonight and not read here: `iid_sft/round_3`,
+  `bird_iid_sft/round_1`, epochs 1 and 2 of `bird_local/client_1`.
+
 ## 2026-11-29 (evening): the federated setups move to BIRD
 
 - Decision (owner): the setups of Table 6 (IID, alpha 0.5 with 5 and

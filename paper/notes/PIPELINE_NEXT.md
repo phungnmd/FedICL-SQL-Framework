@@ -2,19 +2,23 @@
 
 ## Status
 
-One card seems to run alone since 06:35 at the latest (2026-11-29):
-the results after that time come one after another (still so at
-16:29), and the DeepSeek dev rows and `iid_sft/round_1`, ready from
-06:35, waited until 10:22 and 11:46. Not confirmed: step 1 of `Run
-now` asks for the status.
-Row 3 is done and read at 16:00 (`LAB_LOG.md`): DeepSeek-Coder-1.3B at
-4 rounds, the method 76.20 on Spider test (`64187e79`) against FedAvg
-SFT 70.80 (`04a21ef1`), 5.40 above (p 1.6e-13); on Spider dev, Syn,
-Realistic and DK 5.32, 4.26, 5.31 and 6.92 above (p 3.0e-6 to 0.0028).
-Table 5 is complete. Row 4 runs: `iid_sft` rounds 1 and 2 are 72.15
-and 74.80 on Spider test (`5b6d49fc`, `6a8fccdf`, 16:29), level with
-alpha 0.1 (72.43 and 74.10; p 0.59 and 0.20), peak reserved 19.88
-GiB. Expected since about 16:29, not confirmed: `iid_sft/round_3`;
+First among the open tasks since 2026-11-29 night (owner; `fedicl-sql`
+`442aa936`): `bird_k0/round_3` with its evaluation, the BIRD line
+without warm-up rounds at 3 total rounds. It fills the row "No warm-up
+rounds" of Table 4 (BIRD dev, 3 rounds) and is read against
+`bird_k2/round_1` (46.22) and `bird_sft/round_3` (43.68). A worker
+reads the new queue at its next pull (each publication pulls): the
+card that finishes its task first takes it, no restart is needed.
+Round 4 of the line is parked until round 3 is read (rule under the
+order table).
+
+Two cards seem to run (not confirmed; step 1 of `Run now` asks for the
+status). Published by the server and not read into the notes yet:
+`iid_sft/round_3` with its evaluation (18:43, 18:49; `5a562014`,
+`54cd91b5`), `bird_iid_sft/round_1` with its evaluation (21:43, 21:50;
+`5adf1056`, `cd8a8518`), epochs 1 and 2 of `bird_local/client_1` (21:24
+to 21:59; `c3eac8b1`, `327a519a`, `e4b67e50`, `566061ef`).
+
 Since 2026-11-29 evening (owner): the federated setups of Table 6 run
 on BIRD, the main dataset (`fedicl-sql` `0d98fb7c`). The Spider IID
 line stops after `iid_sft/round_3` (kept for information, no table);
@@ -53,14 +57,28 @@ does not hold):
 | 1 | `feddpo/round_2` with its evaluations (test, dev) | Table 3, Spider: FedDPO | done 2026-11-29 02:13 (73.31 test, 72.05 dev) |
 | 2 | `pooled_k2` rounds 1 and 2 with their evaluations, `pooled_dev/*` (Spider dev) | Table 4, Spider: Clients pooled (the DPO + NLL rounds at one site, no aggregation) | done 2026-11-29 04:23 (77.08, 78.95 test) |
 | 3 | `deepseek13b_sft` rounds 3 and 4, `deepseek13b_k2/round_2`, their rows on Spider dev and the variant sets (`deepseek13b_dev/*`, `deepseek13b_var/*`) | Table 5, Spider: DeepSeek-Coder-1.3B, the third model | done 2026-11-29 11:44 (76.20 against 70.80) |
-| 4 | `iid_sft/round_3` (Spider, for information), then `bird_iid_sft` rounds 1 to 4, `bird_iid_k2` rounds 1 and 2 | Table 6, BIRD: IID | 28 h (Spider round 3 under way) |
+| first | `bird_k0/round_3` with its evaluation (queued 2026-11-29 night) | Table 4, BIRD: No warm-up rounds, 3 rounds (Table S5 once the test suite is scored on the Mac) | 8 h |
+| 4 | `bird_iid_sft` rounds 2 to 4, `bird_iid_k2` rounds 1 and 2 | Table 6, BIRD: IID | 25 h (`iid_sft/round_3` on Spider and `bird_iid_sft/round_1` are published) |
 | 5 | `bird_local/client_1` to `client_5` | Table 3, BIRD: Local SFT (mean, lowest and highest client) | 11.5 h |
 | 6 | `bird_a05_sft` rounds 1 to 4, `bird_a05_k2` rounds 1 and 2 | Table 6, BIRD: alpha 0.5, 5 clients | 28 h |
 | 7 | `bird_central/sft` | Table 3, BIRD: centralized SFT (upper-bound reference) | 8.5 h |
 | 8 | `bird_a05k10_sft` rounds 1 to 4, `bird_a05k10_k2` rounds 1 and 2 (optional: runs only if a card is free) | Table 6, BIRD: alpha 0.5, 10 clients; the row leaves the table if it does not run | 28 h |
 
-About 104 GPU hours left for rows 4 to 8 (estimate; 76 without row 8): all of it in wall time on one card, near half on two (estimate). The parked
-lines are 66.5 h. The manuscript does not wait for any of them: it is
+About 107 GPU hours left for the first row and rows 4 to 8 (estimate; 79 without row 8): all of it in wall time on one card, near half on two (estimate). The parked
+lines are 74.5 h.
+
+How `bird_k0/round_3` is read (set before the result, 2026-11-29): at 3
+total rounds against the method, `bird_k2/round_1` (46.22), with the
+adjusted p of Table 4. Below the method with an adjusted p under 0.05:
+the row carries the claim on BIRD (`CLAIMS.md`, B5), the marked guess
+of Section 5.3 becomes a result, round 4 stays parked. Level with the
+method or above it: the BIRD claim is dropped, Section 5.3 states the
+number of warm-up rounds as a setting, the owner decides whether the
+method on BIRD is written without warm-up rounds. Below without a
+separation: `bird_k0/round_4` (about 8 h) moves from
+`queues/parked.toml` into the queue, read against `bird_k2/round_2`
+(48.76). At the read, on the Mac: pull, score the test suite of BIRD
+dev for the new row, `make numbers`, `make`. The manuscript does not wait for any of them: it is
 completed with placeholders and marked guesses (`AGENTS.md`, Writing).
 
 Read 2026-11-28 on BIRD dev (`LAB_LOG.md`): at 4 rounds the method
@@ -326,7 +344,8 @@ its log say whether the second runs 4 at a time cost them.
    ```
 
 3. GPU 1: the same line with `--gpu 1`. The two workers take, in file
-   order: `iid_sft/round_3` (Spider), the IID line on BIRD; the five
+   order: `bird_k0/round_3` (first, since 2026-11-29 night), the IID
+   line on BIRD; the five
    `bird_local` clients (a second worker starts on them while the IID
    rounds wait for each other); the alpha 0.5 line of 5 clients on
    BIRD; `bird_central`; last the BIRD line of 10 clients (optional).
@@ -341,6 +360,10 @@ its log say whether the second runs 4 at a time cost them.
 4. Send back, when they come:
    - which card runs, and the task its worker shows;
    - the `DONE queue` or `STOP queue` line of each worker;
+   - from the log of `bird_k0/round_3`
+     (`.queue_state/logs/bird_k0/round_3.log`): the five `pairs from`
+     lines and the peak reserved VRAM of each client (expected under
+     19 GiB, as rounds 1 and 2 of the line);
    - from the log of `bird_k0/round_2`
      (`.queue_state/logs/bird_k0/round_2.log`), if not sent yet: the
      lines with `SQL budget, this call` (jobs run again after the
@@ -460,13 +483,15 @@ estimates).
     4 and the method, 2 h;
   - `spider_sets_var/*`, `qwen05b_var/*`: Spider-Syn, Realistic and DK,
     the 1.5B rows by round and the ten 0.5B rows, evaluations only, 2 h;
+  - `bird_k0/round_4` with its evaluation: BIRD, no warm-up rounds at 4
+    total rounds, 8 h; it waits for the read of `bird_k0/round_3` (rule
+    in `Status`);
   - `iid_sft/round_4`, `iid_k2/*`, `a05_*`, `a05k10_*`: the federated
     setups on Spider (parked 2026-11-29, owner: they run on BIRD), 8 h,
     13 h and 13 h; the IID blocks go back after `iid_sft/publish_eval_3`.
 - No queue lines yet (each needs its lines and the check of its
   resolved commands before it runs):
   - FedProx SFT on BIRD, rounds 1 to 4 (mu to set), 11.5 h;
-  - `bird_k0` rounds 3 and 4 (k = 0 at 4 rounds on BIRD), 14 h;
   - k = 3 on BIRD (one DPO + NLL round from `bird_sft/round_3`), 7 h;
   - DeepSeek-Coder-1.3B on BIRD (FedAvg SFT rounds 1 to 4, DPO + NLL
     rounds 1 and 2 from round 2; memory on BIRD to measure first),
