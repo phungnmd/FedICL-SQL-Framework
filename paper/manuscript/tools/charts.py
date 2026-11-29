@@ -3,7 +3,8 @@
 
   fig_rounds   Fig. 3: EX by round, FedAvg SFT, FedDPO and the method, with centralized SFT as a
                horizontal line, BIRD dev and Spider test
-  fig_errors   Fig. 4: incorrect predictions by round, split into execution errors and incorrect results
+  fig_errors   Fig. 4: incorrect predictions by round, split into execution errors (at the bottom of a bar, so
+               that the two lines share the baseline) and incorrect results, each with its count
 
 The points come from `curves()` of paper_numbers.py. The figure rules of the journals
 (paper/figures/STYLE.md) are built in:
@@ -30,6 +31,7 @@ import matplotlib
 matplotlib.use("pdf")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
+from matplotlib.ticker import MaxNLocator  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -53,6 +55,8 @@ SERIES = {
 }
 # centralized SFT, a horizontal dotted line: a baseline, neutral; slate, so that it stands apart from the grid
 CENTRAL = {"label": "Centralized SFT", "color": SLATE, "dash": (0, (1, 1.5))}
+# a count inside a bar is moved down by 0.8 pt: digits have no descender, so this centres them on the segment
+DIGITS = -0.8
 
 
 def style() -> None:
@@ -71,13 +75,15 @@ def style() -> None:
 
 
 def letter(ax, ch: str, name: str) -> None:
-    """Part letter at the top left, with the name of the set beside it."""
+    """Part letter at the top left, with the name of the set 14 pt to the right of it (panels may differ in width)."""
     ax.text(0.0, 1.04, ch, transform=ax.transAxes, fontweight="bold", ha="left", va="bottom")
-    ax.text(0.07, 1.04, name, transform=ax.transAxes, ha="left", va="bottom")
+    ax.annotate(name, (0.0, 1.04), xycoords="axes fraction", xytext=(14, 0), textcoords="offset points",
+                ha="left", va="bottom")
 
 
 def fig_rounds(data: dict, j: dict):
-    fig, axes = plt.subplots(1, 2, figsize=(j["width"] * MM, 64 * MM))
+    h = 78  # mm; panels tall enough that the lines stand apart at rounds 3 and 4
+    fig, axes = plt.subplots(1, 2, figsize=(j["width"] * MM, h * MM))
     handles: dict = {}
     for ax, (ds, name), ch in zip(axes, SETS, j["letters"]):
         if data[ds]["central"] is not None:
@@ -91,6 +97,7 @@ def fig_rounds(data: dict, j: dict):
                                            markeredgewidth=1.0, zorder=3 if line == "k2" else 2)
         ax.set_xlabel("Round")
         ax.set_xticks(range(0, max(p["r"] for p in data[ds]["fedavg"]) + 1))
+        ax.yaxis.set_major_locator(MaxNLocator(steps=[1, 2, 5, 10]))  # whole points; no step of 2.5 on the taller axis
         ax.grid(axis="y")
         ax.set_axisbelow(True)
         letter(ax, ch, name)
@@ -98,36 +105,50 @@ def fig_rounds(data: dict, j: dict):
     order = [x for x in ("FedAvg SFT", "FedDPO", CENTRAL["label"], "FedExec-SQL") if x in handles]
     fig.legend([handles[x] for x in order], order, loc="lower center", ncol=4 if j["width"] > 150 else 2,
                handlelength=2.6, columnspacing=1.6, bbox_to_anchor=(0.5, 0.0))
-    fig.tight_layout(pad=0.3, w_pad=1.2, rect=(0, 0.1, 1, 1))
+    fig.tight_layout(pad=0.3, w_pad=1.2, rect=(0, 6.4 / h, 1, 1))
     return fig
 
 
 def fig_errors(data: dict, j: dict):
-    fig, axes = plt.subplots(1, 2, figsize=(j["width"] * MM, 62 * MM))
-    width = 0.38
+    # panel widths in proportion to the rounds, so that a bar is as wide in both and its count fits inside it
+    n = [len(data[ds]["fedavg"]) for ds, _ in SETS]
+    h = 76  # mm; tall enough that the shortest segment holds its count
+    fig, axes = plt.subplots(1, 2, figsize=(j["width"] * MM, h * MM), gridspec_kw={"width_ratios": n})
+    width = 0.42
     for ax, (ds, name), ch in zip(axes, SETS, j["letters"]):
         rounds = [p["r"] for p in data[ds]["fedavg"]]
         both = {p["r"] for p in data[ds]["k2"]} - {pn.WARMUP}   # rounds with a bar of each line
+        lows = []
         for line, off in (("fedavg", -width / 2), ("k2", width / 2)):
             s = SERIES[line]
             pts = [p for p in data[ds][line] if line == "fedavg" or p["r"] in both]  # the shared start is drawn once
             x = [p["r"] + (off if p["r"] in both else 0) for p in pts]
             err, wr = [p["err"] for p in pts], [p["wr"] for p in pts]
-            ax.bar(x, wr, width, color=s["fill"], edgecolor=s["color"], linewidth=0.5)
-            ax.bar(x, err, width, bottom=wr, color="white", edgecolor=s["color"], linewidth=0.5, hatch="////")
+            # execution errors at the bottom, so that those of the two lines share the baseline
+            lows.append((s, x, err, ax.bar(x, err, width, color="white", edgecolor=s["color"], linewidth=0.5, hatch="////")))
+            ax.bar_label(ax.bar(x, wr, width, bottom=err, color=s["fill"], edgecolor=s["color"], linewidth=0.5),
+                         label_type="center", padding=DIGITS)
+        # the count of a hatched segment sits on a white band across the bar (about 9 pt high), its outline drawn again on top
+        ax.set_ylim(0, ax.get_ylim()[1])
+        band = 0.062 * ax.get_ylim()[1]
+        for s, x, err, low in lows:
+            ax.bar(x, band, width, bottom=[e / 2 - band / 2 for e in err], color="white", linewidth=0, zorder=1.5)
+            ax.bar(x, err, width, fill=False, edgecolor=s["color"], linewidth=0.5, zorder=1.6)
+            ax.bar_label(low, label_type="center", padding=DIGITS)
         ax.set_xlabel("Round")
         ax.set_xticks(rounds)
+        ax.set_xlim(rounds[0] - 0.5, rounds[-1] + 0.5)
         ax.grid(axis="y")
         ax.set_axisbelow(True)
         letter(ax, ch, name)
     axes[0].set_ylabel("Incorrect predictions")
     from matplotlib.patches import Patch
-    handles = [Patch(facecolor=SERIES["fedavg"]["fill"], edgecolor=SLATE, linewidth=0.5, label="FedAvg SFT, incorrect result"),
-               Patch(facecolor="white", edgecolor=SLATE, linewidth=0.5, hatch="////", label="FedAvg SFT, execution error"),
-               Patch(facecolor=SERIES["k2"]["fill"], edgecolor=METHOD, linewidth=0.5, label="FedExec-SQL, incorrect result"),
-               Patch(facecolor="white", edgecolor=METHOD, linewidth=0.5, hatch="////", label="FedExec-SQL, execution error")]
+    handles = [Patch(facecolor="white", edgecolor=SLATE, linewidth=0.5, hatch="////", label="FedAvg SFT, execution error"),
+               Patch(facecolor=SERIES["fedavg"]["fill"], edgecolor=SLATE, linewidth=0.5, label="FedAvg SFT, incorrect result"),
+               Patch(facecolor="white", edgecolor=METHOD, linewidth=0.5, hatch="////", label="FedExec-SQL, execution error"),
+               Patch(facecolor=SERIES["k2"]["fill"], edgecolor=METHOD, linewidth=0.5, label="FedExec-SQL, incorrect result")]
     fig.legend(handles=handles, loc="lower center", ncol=2, handlelength=1.6, columnspacing=1.6, bbox_to_anchor=(0.5, 0.0))
-    fig.tight_layout(pad=0.3, w_pad=1.2, rect=(0, 0.16, 1, 1))
+    fig.tight_layout(pad=0.3, w_pad=1.2, rect=(0, 9.9 / h, 1, 1))
     return fig
 
 

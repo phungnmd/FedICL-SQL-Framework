@@ -97,8 +97,8 @@
   <rect class="boundary" x="387" y="57" width="80" height="26" rx="4"/>
   <use href="#icon-db" class="ic-amber" x="395" y="59"/>
   <text class="h" x="419" y="73.5">Client <tspan class="i">K</tspan></text>
-  <text class="mid h" x="137.5" y="73">⋯</text>
-  <text class="mid h" x="330.5" y="73">⋯</text>
+  <text class="mid h" x="137.5" y="73">…</text>
+  <text class="mid h" x="330.5" y="73">…</text>
   <path class="client" d="M1 95 A4 4 0 0 1 5 91 H194 V61 A4 4 0 0 1 198 57 H270 A4 4 0 0 1 274 61 V91 H463 A4 4 0 0 1 467 95 V292 A4 4 0 0 1 463 296 H5 A4 4 0 0 1 1 292 Z"/>
   <path class="boundary" d="M1 95 A4 4 0 0 1 5 91 H194 V61 A4 4 0 0 1 198 57 H270 A4 4 0 0 1 274 61 V91 H463 A4 4 0 0 1 467 95 V292 A4 4 0 0 1 463 296 H5 A4 4 0 0 1 1 292 Z"/>
   <use href="#icon-db" class="ic-amber" x="202" y="59"/>
@@ -209,7 +209,7 @@
   <text class="b mid" x="392" y="201.5">+</text>
   <rect class="chip-blue" x="399" y="192" width="32" height="12" rx="2.5"/>
   <text class="mid" x="415" y="200.8">LoRA</text>
-  <text class="mid" x="400" y="223"><tspan class="i">L</tspan> = <tspan class="i">L</tspan><tspan class="sub" dy="2">DPO</tspan><tspan dy="-2"> + </tspan><tspan class="i">λL</tspan><tspan class="sub" dy="2">NLL</tspan></text>
+  <text class="mid" x="400" y="223"><tspan class="i">ℓ</tspan> = <tspan class="i">L</tspan><tspan class="sub" dy="2">DPO</tspan><tspan dy="-2"> + </tspan><tspan class="i">λL</tspan><tspan class="sub" dy="2">NLL</tspan></text>
   <text class="b" x="358" y="239">DPO + NLL</text>
   <text x="358" y="249">on the pairs,</text>
   <text x="358" y="259">reference = <tspan class="i">θ</tspan><tspan class="sub" dy="-3.5">t−1</tspan></text>
