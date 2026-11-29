@@ -334,6 +334,14 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{spider}{fixed}{4}` | 97 | aaae06ad |
 | `\nwr{spider}{fixed}{4}` | 375 | aaae06ad |
 | `\ts{spider}{fixed}{4}` | 69.12 | aaae06ad |
+| `\ex{spider}{k0}{3}` | 77.69 | 947ca9d8 |
+| `\lvl{spider}{k0}{3}{easy}` | 90.43 | 947ca9d8 |
+| `\lvl{spider}{k0}{3}{medium}` | 80.98 | 947ca9d8 |
+| `\lvl{spider}{k0}{3}{hard}` | 70.41 | 947ca9d8 |
+| `\lvl{spider}{k0}{3}{extra}` | 62.46 | 947ca9d8 |
+| `\nerr{spider}{k0}{3}` | 82 | 947ca9d8 |
+| `\nwr{spider}{k0}{3}` | 397 | 947ca9d8 |
+| `\ts{spider}{k0}{3}` | 67.68 | 947ca9d8 |
 | `\ex{spider}{k0}{4}` | 78.02 | 4215a7e1 |
 | `\lvl{spider}{k0}{4}{easy}` | 88.94 | 4215a7e1 |
 | `\lvl{spider}{k0}{4}{medium}` | 81.10 | 4215a7e1 |
@@ -742,6 +750,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{feddpo}{4}{fixed}{4}` | 53 | text |
 | `\tsgain{spider}{feddpo}{4}{fixed}{4}` | +4.61 | text |
 | `\tsgap{spider}{feddpo}{4}{fixed}{4}` | 4.61 | text |
+| `\gain{spider}{k0}{3}{k2}{3}` | -0.23 | text |
+| `\gap{spider}{k0}{3}{k2}{3}` | 0.23 | text |
+| `\nfix{spider}{k0}{3}{k2}{3}` | 119 | text |
+| `\nbrk{spider}{k0}{3}{k2}{3}` | 124 | text |
+| `\tsgain{spider}{k0}{3}{k2}{3}` | +1.58 | text |
+| `\tsgap{spider}{k0}{3}{k2}{3}` | 1.58 | text |
 | `\gain{spider}{k0}{4}{k2}{4}` | +0.18 | Table 7, Spider test |
 | `\gap{spider}{k0}{4}{k2}{4}` | 0.18 | Table 7, Spider test |
 | `\nfix{spider}{k0}{4}{k2}{4}` | 120 | Table 7, Spider test |
@@ -869,6 +883,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{spider}{fedavg}{4}{k3}{4}` | 146 | 76 | 3.0e-6 | 134 | 85 | 0.0011 |  |
 | `{spider}{fedavg}{5}{k2}{4}` | 165 | 73 | 2.3e-9 | 140 | 82 | 1.2e-4 |  |
 | `{spider}{feddpo}{4}{fixed}{4}` | 154 | 53 | 1.3e-12 | 154 | 55 | 4.8e-12 |  |
+| `{spider}{k0}{3}{k2}{3}` | 119 | 124 | 0.80 | 155 | 121 | 0.047 |  |
 | `{spider}{k0}{4}{k2}{4}` | 120 | 116 | 0.85 | 152 | 119 | 0.052 |  |
 | `{spider}{k2}{3}{fedavgp}{3}` | 83 | 126 | 0.0036 |  |  |  |  |
 | `{spider}{k2}{3}{feddpo}{3}` | 62 | 145 | 7.6e-9 | 65 | 153 | 2.3e-9 |  |

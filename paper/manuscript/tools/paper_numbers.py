@@ -76,6 +76,8 @@ TEXT_DIFFS = [
     ("spider", MAIN, "fedavg", ROUNDS, "k3", ROUNDS),   # FedAvg SFT on Spider test (B5, Section 5.3)
     ("bird", MAIN, "fedavg", WARMUP, "k0", WARMUP),     # two preference rounds without warm-up against
                                                         # two FedAvg SFT rounds on BIRD dev (B5)
+    ("spider", MAIN, "k0", 3, "k2", 3),                 # with and without warm-up rounds after three rounds
+                                                        # on Spider test (C4)
 ]
 # Curves of Fig. 3 and Fig. 4: (line, rounds) per set; the method and FedDPO continue FedAvg SFT round
 # WARMUP. Fig. 4 draws FedAvg SFT and the method only; Fig. 3 also FedDPO and, as a horizontal line,

@@ -5,6 +5,68 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (evening): a test suite for Spider test; the warm-up finding is stated on the share a suite rejects
+
+Spider test had no test-suite accuracy: the official suite covers the
+Spider dev databases only. A suite was generated for its 40 databases
+with the generator of the BIRD dev suite (100 variants each, seed 0,
+same rule for a variant that counts): 2,117 of 2,147 questions have a
+variant that counts, 30 keep their EX verdict. 18 committed rows of the
+main model were scored on the Mac (CPU only):
+`fedicl-sql/audits/protocol_v2/test_suite/qwen15b_spider_test`, commit
+`ee0e8a1b`. No GPU run.
+
+| Row (rounds) | EX | TS | EX-correct that the suite rejects |
+|---|---|---|---|
+| No training | 68.05 | 59.71 | 179 (12.3%) |
+| FedAvg SFT, 3 / 4 / 5 | 74.71 / 74.71 / 73.92 | 68.10 / 68.05 / 67.40 | 142 / 143 / 140 (8.9 / 8.9 / 8.8%) |
+| Centralized SFT, 3 epochs | 75.03 | 69.07 | 128 (7.9%) |
+| No warm-up rounds, 1 / 2 / 3 / 4 | 75.87 / 77.18 / 77.69 / 78.02 | 65.39 / 66.60 / 67.68 / 68.56 | 225 / 227 / 215 / 203 (13.8 to 12.1%) |
+| FedExec-SQL, 3 / 4 | 77.46 / 78.20 | 69.26 / 70.10 | 176 / 174 (10.6 / 10.4%) |
+| 3 warm-up rounds, 4 | 77.97 | 70.33 | 164 (9.8%) |
+| FedDPO, 3 / 4 | 73.59 / 73.31 | 65.16 / 64.51 | 181 / 189 |
+| Fixed pairs and reference, 4 | 78.02 | 69.12 | 191 |
+| Preference rounds at one site, 4 | 78.95 | 70.47 | 182 |
+
+The method against (TS; questions gained against lost, exact McNemar p):
+FedAvg SFT at 4 rounds +2.05 (121/77, 0.0022; EX +3.49); no warm-up
+rounds at 4 rounds +1.54 (152/119, 0.052; EX +0.19, p 0.85) and at 3
+rounds +1.58 (155/121, 0.047; EX -0.23); FedDPO +5.59 (177/57,
+1.7e-15); fixed pairs +0.98 (0.064); pooled -0.37 (0.62); centralized
+SFT +1.02 (147/125, 0.20), against +3.17 under EX (161/93, 2.4e-5).
+Without warm-up rounds against FedAvg SFT: +0.51 at 4 rounds (0.56),
+-0.42 at 3 (0.64), against +3.31 and +2.98 under EX.
+
+What this shows.
+
+- The gain over FedAvg SFT holds under the suite on Spider test as on
+  BIRD dev and the Spider dev sets, smaller than under EX (2.05 against
+  3.49).
+- The warm-up rounds raise test-suite accuracy on Spider test at 3 and
+  at 4 rounds, with EX level. With BIRD dev at 3 rounds and the Spider
+  dev sets at 4 rounds, the one place where it does not hold stays
+  Spider dev at 3 rounds.
+- The share of EX-correct predictions that a suite rejects orders the
+  rows the same way on all five sets and at every round scored:
+  pretrained model 12.3 to 21.5%, without warm-up rounds 12.1 to 19.9%,
+  the method 9.3 to 14.7%, FedAvg SFT 8.9 to 13.8% (4 rounds; BIRD dev
+  without warm-up at 3 rounds 18.7%). The preference rounds started
+  from the pretrained model keep its share; the warm-up rounds bring it
+  near that of FedAvg SFT. The paper states the finding on this share
+  (new table in Section 5.5), with the join written as a subquery as
+  the main kind of rejected prediction.
+- Unfavourable, in the notes and not in the paper: under the suite the
+  method is not separated from centralized SFT on Spider test (+1.02,
+  p 0.20). Centralized SFT has the smallest rejected share (7.9%). The
+  sentences of the paper on centralized SFT are under EX and stay so;
+  whether a row for it under the suite is printed is the owner's call.
+
+Paper: Table of Section 5.5 gains Spider test columns; new generated
+table `tab_rejected`; facts `ts.<set>.<line>.<round>.rejected_pct`,
+`lucky.*`, `suite.spider.*` (`03bd2a5`). Text by the writer: Section
+5.5, Discussion, abstract, introduction, conclusion, Section 4.1, the
+suite section of the Supplementary Materials.
+
 ## 2026-11-30 (afternoon): the effect of the warm-up rounds is stated at the rounds compared
 
 The sentences written at midday said "at equal rounds" in general
