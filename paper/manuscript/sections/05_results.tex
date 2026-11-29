@@ -23,15 +23,17 @@ Training at the clients on execution labels also goes beyond pooling
 their gold SQL queries. On Spider test, \method{} is significantly above centralized
 SFT, which trains on the union of the clients' data, by
 \gap{spider}{central}{3}{k2}{4} EX points, while centralized SFT does
-not differ significantly from FedAvg SFT (Table~\ref{tab:main}).
+not differ significantly from FedAvg SFT (Table~\ref{tab:main},
+Fig.~\ref{fig:rounds}).
 
 \begin{figure}[!t]
 \centering
 \includegraphics{figures/fig_rounds_cmc.pdf}
 \caption{EX by round on \panel{a} BIRD dev and \panel{b} Spider test.
-Round~0 is the pretrained model. \method{} continues from the FedAvg SFT
-model of round~\setting{rounds.warmup}, and FedAvg SFT has a fifth round
-on Spider test.}
+Round~0 is the pretrained model. \method{} and FedDPO continue from the
+FedAvg SFT model of round~\setting{rounds.warmup}, and FedAvg SFT has a
+fifth round on Spider test. The dotted line is centralized SFT after
+\setting{central.epochs} epochs.}
 \label{fig:rounds}
 \end{figure}
 
@@ -56,7 +58,7 @@ above FedAvg SFT by \gap{bird}{fedavg}{3}{k2}{3} points on BIRD dev and
 \method{} is significantly above FedDPO on both benchmarks, by
 \gap{bird}{k2}{4}{feddpo}{4} EX points on BIRD dev and
 \gap{spider}{k2}{4}{feddpo}{4} on Spider test
-(Table~\ref{tab:ablation}). On BIRD dev, its second preference round
+(Table~\ref{tab:ablation}, Fig.~\ref{fig:rounds}). On BIRD dev, its second preference round
 adds \gap{bird}{k2}{3}{k2}{4} points, and that of FedDPO
 \gap{bird}{feddpo}{3}{feddpo}{4}. FedDPO differs from \method{} in the
 renewal of the pairs and the reference model and in the NLL term, and

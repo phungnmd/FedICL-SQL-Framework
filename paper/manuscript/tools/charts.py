@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Draw the result charts of the paper from the committed evaluations.
 
-  fig_rounds   Fig. 3: EX by round, FedAvg SFT and the method, BIRD dev and Spider test
+  fig_rounds   Fig. 3: EX by round, FedAvg SFT, FedDPO and the method, with centralized SFT as a
+               horizontal line, BIRD dev and Spider test
   fig_errors   Fig. 4: incorrect predictions by round, split into execution errors and incorrect results
 
 The points come from `curves()` of paper_numbers.py. The figure rules of the journals
@@ -47,8 +48,11 @@ SLATE_FILL, METHOD_FILL = "#E2E8F0", "#EFD3E3"
 SETS = [("bird", "BIRD dev"), ("spider", "Spider test")]
 SERIES = {
     "fedavg": {"label": "FedAvg SFT", "color": SLATE, "fill": SLATE_FILL, "marker": "o", "dash": (0, (4, 2))},
+    "feddpo": {"label": "FedDPO", "color": SLATE, "fill": SLATE_FILL, "marker": "^", "dash": (0, (4, 1.5, 1, 1.5))},
     "k2": {"label": "FedExec-SQL", "color": METHOD, "fill": METHOD_FILL, "marker": "s", "dash": "solid"},
 }
+# centralized SFT, a horizontal dotted line: a baseline, neutral; slate, so that it stands apart from the grid
+CENTRAL = {"label": "Centralized SFT", "color": SLATE, "dash": (0, (1, 1.5))}
 
 
 def style() -> None:
@@ -73,21 +77,28 @@ def letter(ax, ch: str, name: str) -> None:
 
 
 def fig_rounds(data: dict, j: dict):
-    fig, axes = plt.subplots(1, 2, figsize=(j["width"] * MM, 58 * MM))
+    fig, axes = plt.subplots(1, 2, figsize=(j["width"] * MM, 64 * MM))
+    handles: dict = {}
     for ax, (ds, name), ch in zip(axes, SETS, j["letters"]):
-        for line in ("fedavg", "k2"):
+        if data[ds]["central"] is not None:
+            handles[CENTRAL["label"]] = ax.axhline(data[ds]["central"], color=CENTRAL["color"], linestyle=CENTRAL["dash"],
+                                                   linewidth=1.0, zorder=1)
+        for line in ("fedavg", "feddpo", "k2"):
             s, pts = SERIES[line], data[ds][line]
-            ax.plot([p["r"] for p in pts], [p["ex"] for p in pts], color=s["color"], marker=s["marker"],
-                    linestyle=s["dash"], markerfacecolor="white" if line == "fedavg" else s["color"],
-                    markeredgewidth=1.0, label=s["label"], zorder=3 if line == "k2" else 2)
+            handles[s["label"]], = ax.plot([p["r"] for p in pts], [p["ex"] for p in pts], color=s["color"],
+                                           marker=s["marker"], linestyle=s["dash"],
+                                           markerfacecolor=s["color"] if line == "k2" else "white",
+                                           markeredgewidth=1.0, zorder=3 if line == "k2" else 2)
         ax.set_xlabel("Round")
         ax.set_xticks(range(0, max(p["r"] for p in data[ds]["fedavg"]) + 1))
         ax.grid(axis="y")
         ax.set_axisbelow(True)
         letter(ax, ch, name)
     axes[0].set_ylabel("EX (%)")
-    axes[1].legend(loc="lower right", handlelength=2.6)
-    fig.tight_layout(pad=0.3, w_pad=1.2)
+    order = [x for x in ("FedAvg SFT", "FedDPO", CENTRAL["label"], "FedExec-SQL") if x in handles]
+    fig.legend([handles[x] for x in order], order, loc="lower center", ncol=4 if j["width"] > 150 else 2,
+               handlelength=2.6, columnspacing=1.6, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(pad=0.3, w_pad=1.2, rect=(0, 0.1, 1, 1))
     return fig
 
 

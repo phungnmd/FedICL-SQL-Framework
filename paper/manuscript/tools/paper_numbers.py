@@ -73,11 +73,14 @@ TEXT_DIFFS = [
     ("spider", MAIN, "fedavg", ROUNDS, "k0", ROUNDS),   # the method with 0 and 3 warm-up rounds against
     ("spider", MAIN, "fedavg", ROUNDS, "k3", ROUNDS),   # FedAvg SFT: T_w as a setting (B5, Section 5.4)
 ]
-# Curves of Fig. 3 and Fig. 4: (line, rounds) per set; the method continues FedAvg SFT round WARMUP.
+# Curves of Fig. 3 and Fig. 4: (line, rounds) per set; the method and FedDPO continue FedAvg SFT round
+# WARMUP. Fig. 4 draws FedAvg SFT and the method only; Fig. 3 also FedDPO and, as a horizontal line,
+# centralized SFT after EPOCHS epochs where its row is committed.
 CURVES = {
-    "bird": {"fedavg": [0, 1, 2, 3, 4], "k2": [3, 4]},
-    "spider": {"fedavg": [0, 1, 2, 3, 4, 5], "k2": [3, 4]},
+    "bird": {"fedavg": [0, 1, 2, 3, 4], "k2": [3, 4], "feddpo": [3, 4]},
+    "spider": {"fedavg": [0, 1, 2, 3, 4, 5], "k2": [3, 4], "feddpo": [3, 4]},
 }
+CONTINUE = ("k2", "feddpo")  # the lines that start from FedAvg SFT after WARMUP rounds
 
 
 # ---------------------------------------------------------------- formatting
@@ -1215,7 +1218,10 @@ def curves(d: Data | None = None) -> dict:
                 out[ds]["n"] = x["n"]
             out[ds][line] = pts
         start = d.run(key(ds, "fedavg", WARMUP), f"Fig. 3 and Fig. 4, {SET_NAME[ds]}")
-        out[ds]["k2"].insert(0, {"r": WARMUP, "ex": start["ex"], "err": start["err"], "wr": start["wr"]})
+        for line in CONTINUE:
+            out[ds][line].insert(0, {"r": WARMUP, "ex": start["ex"], "err": start["err"], "wr": start["wr"]})
+        central = d.run(key(ds, "central", EPOCHS), f"Fig. 3, {SET_NAME[ds]}")
+        out[ds]["central"] = central["ex"] if central else None
     return out
 
 
