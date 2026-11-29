@@ -5,6 +5,51 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-29 (16:00): DeepSeek-Coder-1.3B at 4 rounds, its rows on the other Spider sets; IID round 1
+
+- `deepseek13b_k2/round_2` (`6c655a7d`; 3,600 pairs against 8,276 in
+  round 1; client updates with cosine 0.02 to 0.11 against 0.26 to 0.35,
+  as on the other two models; sampling 27 min, labels 2 min, training
+  89 min): 76.20 on Spider test (`64187e79`; 91 execution errors), 1.12
+  above its round 1 (79 questions against 55, p 0.047).
+- `deepseek13b_sft/round_4` (`c74fc744`, peak reserved 8.05 GiB): 70.80
+  on Spider test (`04a21ef1`), equal to round 3 (58 questions against
+  58, p 1.0); execution errors 214 to 244. FedAvg SFT on this model adds
+  8.15, 5.82, 0.98 and 0 a round: it stops at round 3, as on the 1.5B.
+- At 4 rounds the method is 5.40 above FedAvg SFT (184 questions against
+  68, p 1.6e-13, Holm 3.2e-13 in Table 5, 2 tests), on every hardness
+  level (easy 88.94 against 85.96, medium 81.45 / 74.80, hard 67.39 /
+  60.04, extra 58.26 / 55.18), with execution errors 91 against 244.
+  The 1.5B is 3.49 above, the 0.5B 2.10.
+- Spider dev (`7e6d438d`): no training 58.90, FedAvg SFT rounds 1 to 4
+  65.18, 68.47, 70.12, 70.50, the method 73.79 and 75.82. At 4 rounds
+  5.32 above FedAvg SFT (96 against 41, p 3.0e-6), at 3 rounds 3.68
+  (85 against 47, p 0.0012).
+- Syn, Realistic, DK (`2856eb7d`): no training 47.29 / 51.18 / 49.72;
+  at 4 rounds FedAvg SFT 58.51 / 63.98 / 53.46, the method 62.77 /
+  69.29 / 60.37: 4.26 (p 0.0011), 5.31 (p 0.0028), 6.92 (p 1.7e-5) above.
+  At 3 rounds 3.87, 5.31, 6.92 (p 0.0024, 0.0021, 1.2e-6). The second
+  DPO + NLL round adds 2.03 on dev (p 0.022) and nothing separated on
+  the three sets (0.00, -1.18 p 0.41, +0.19). No table of the paper
+  prints these rows (Table 7 is the 1.5B); TS of the DeepSeek rows not
+  read.
+- `iid_sft/round_1` (`bb6d33bd`; peak reserved 19.88 GiB on client 2,
+  expected 19.83; training 2 h 14 min): 72.15 on Spider test
+  (`5b6d49fc`), level with round 1 on alpha 0.1 (72.43; 39 against 45,
+  p 0.59).
+- Queue: since 06:35 the committed results form one chain (round 4 of
+  FedAvg SFT published 10:11, its client training 97 min; dev rows
+  10:22 to 10:44; variant rows 10:48 to 11:44; `iid_sft/round_1` about
+  11:46 to 14:00). The DeepSeek dev rows of rounds 0 to 2 and
+  `iid_sft/round_1` have no `needs`, and a worker takes any ready task,
+  so a second worker would have run them from 06:35: one card has run
+  alone since then at the latest. Not confirmed; asked of the owner.
+- Paper: Table 5 is complete. Section 5.4 gives the gap of both other
+  models; `CLAIMS.md` D2 has its values. The IID, alpha 0.5 and 10-client
+  lines are mapped in `ARMS` of `overview_results.py` (the page itself
+  not updated), so their rounds reach Table 6. `make`, `make lint`: 0
+  STOP.
+
 ## 2026-11-29 (morning): the kept reviewer on the revised Sections 5 to 7
 
 - Read: turns 17 and 18 of `tmp.QhmK21oy` (`cold_reviews/2026-11-28_1037_section3_1.md`):
