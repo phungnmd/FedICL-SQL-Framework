@@ -21,8 +21,9 @@ the statistical protocol.
 
 The order inside Section 5 follows the argument: the gain (5.1), which
 predictions change (5.2), which component accounts for it (5.3), then
-breadth (5.4, which holds the other models, the federated setups and the
-perturbed questions) and cost (5.5) (owner, 2026-11-28).
+breadth (5.4, the other models and the federated setups), test-suite
+accuracy and the warm-up rounds (5.5, with the Spider variants) and
+cost (5.6) (owner, 2026-11-28; 5.5 split from 5.4 on 2026-11-30).
 
 Length (owner, 2026-11-28): about 20 pages; the fee of the journal
 covers 15. The paper was cut from 32 to 21 pages on that day: the body
@@ -268,13 +269,14 @@ to the table of tests in the Supplementary Materials.
   term, B3 the NLL term, B6 in one sentence. Last, B5, the warm-up rounds (owner, 2026-11-29): the row "No warm-up rounds" of Table 4 on BIRD dev at 3 rounds (waits for `bird_k0/round_3`), the value at 2 rounds beside FedAvg SFT, Spider test EX at 0, 2 and 3 warm-up rounds, and the result under TS on the Spider dev sets (Table 7). B7, clients pooled, is a row of Table 4 on Spider (waits),
   with one sentence that says what it is (owner, 2026-11-28, third revision); B8 is not in the
   paper.
-- 5.4 Other models, federated setups and Spider variants (title since 2026-11-30; "perturbed questions" in older lines of the notes means these sets)
+- 5.4 Other models and federated setups (`sec:breadth`; Tables 5 and 6). Until 2026-11-30 it also held the Spider variants, now in 5.5.
+- 5.5 Test-suite accuracy and the warm-up rounds (`sec:perturbed`; Table 7, with BIRD dev on the generated suite beside Spider dev and its variants; owner, 2026-11-30: the gain under test-suite accuracy and the role of the warm-up rounds are the second finding of the paper, named in the abstract, the introduction and the conclusion). "Perturbed questions" in older lines of the notes means the Spider variants.
   (`sec:breadth`; Tables 5, 6, 7). D1 the 0.5B model and D2
   DeepSeek-Coder, on Spider test only (Table 5); D3 IID and alpha 0.5
   with 5 and 10 clients; D4 the gain on Spider dev, Spider-Syn,
   Spider-Realistic and Spider-DK under both metrics. The row without
   warm-up of Table 7 is read in 5.3 (B5).
-- 5.5 Computation and communication cost (`sec:cost`; Table 8). E1 no
+- 5.6 Computation and communication cost (`sec:cost`; Table 8; 5.5 until 2026-11-30). E1 no
   added communication; E2 GPU time and label time of a round.
 
 **Transition to next**: what the results say about the two kinds of
@@ -317,8 +319,9 @@ table. These carry no argument and are assembled by the main session.
 | 5.1 | A1 to A6, C4 | Table 3, Fig. 3; Tables S4, S5 | results and paired tests |
 | 5.2 | C1, C2, C5, C6, C7 | Fig. 4; Table S8 | error counts, label statistics per client |
 | 5.3 | B1 to B4, B6, B7, B9 | Table 4; Tables S4, S5 | results and paired tests |
-| 5.4 | D1 to D4, B5 | Tables 5, 6, 7 | results and paired tests |
-| 5.5 | E1, E2 | Table 8 | measured times |
+| 5.4 | D1 to D3 | Tables 5, 6 | results |
+| 5.5 | D4, B5, C4 | Table 7 | results under EX and test-suite accuracy |
+| 5.6 | E1, E2 | Table 8 | measured times |
 | 6 | scope items 1 to 3 | none | interpretation |
 
 Evidence that waits on the GPU, written with its macro and printed as a

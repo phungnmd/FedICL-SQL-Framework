@@ -5,6 +5,58 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (midday): test-suite accuracy is the second finding of the paper; `bird_k0/round_4` queued (owner)
+
+Owner, on the read of the morning: yes to both.
+
+- Framing. EX stays the headline metric. Beside it the paper states
+  that the gain over FedAvg SFT holds under test-suite accuracy (BIRD
+  dev +4.89 of +6.19 under EX; Spider dev +2.42, Syn +3.67, Realistic
+  +3.34) and that at equal rounds the warm-up rounds raise it (BIRD dev
+  at 3 rounds +2.22; Spider dev +3.20, Syn +4.16, Realistic +5.11 at 4
+  rounds) while EX changes by less than a point on the sets with a
+  suite (0.91, 0.39, 0.87 higher; 0.79 lower). Notes only: raw p of the
+  four differences under test-suite accuracy 0.034, 0.010, 0.0014,
+  0.0067; Syn and Realistic share the databases and gold SQL of Spider
+  dev; on Spider-DK, which has no suite, EX is 3.55 higher without
+  warm-up rounds (p 0.032).
+- Not claimed: that the line without warm-up rounds is not above
+  FedAvg SFT under test-suite accuracy on BIRD dev (0.39 below at 3
+  rounds; FedAvg SFT is 36.70 at round 4, under the 36.83 this line has
+  at round 3).
+- Form of the correct predictions, from the committed predictions
+  (`form_facts`; BIRD dev after 3 rounds, of 1,534): predictions that
+  read the tables and columns of the gold SQL query 655 without
+  warm-up rounds, 718 with them (FedAvg SFT 715); correct on other
+  tables or columns 218 against 174 (FedAvg SFT 135); the suite rejects
+  30.3% and 32.8% of these against 13.4% and 9.9% of the correct
+  predictions on the gold tables and columns, 130 against 110 in all.
+  Spider test after 4 rounds: correct on other tables or columns 141
+  without warm-up rounds, 103 with them, 83 for FedAvg SFT. Under
+  test-suite accuracy the loss without warm-up rounds sits in the
+  gold-form group (413 against 482), partly made up in the other group
+  (152 against 117).
+- Paper: Section 5.4 is "Other models and federated setups"; a new
+  Section 5.5, "Test-suite accuracy and the warm-up rounds", holds the
+  table of EX and test-suite accuracy, now with BIRD dev on the
+  generated suite beside the Spider sets (the BIRD dev cells of the
+  row without warm-up rounds print `--` until round 4 is in); cost is
+  5.6. One sentence in the abstract (320 words), the introduction and
+  the conclusion; the third contribution names the check under
+  test-suite accuracy and the generated suite; the Discussion gives the
+  reading (an execution label says that a query returns the gold result
+  on the client's database; the warm-up rounds train on the gold SQL).
+  Section S7.4 and Table S7 have the rows without warm-up rounds.
+  Generator: `table_robust` (BIRD columns), `FORM` and `table_form`.
+  22 and 9 pages, lint 0 STOP, no `??`.
+- Queue (`fedicl-sql` `9232969d`, pushed): `bird_k0/round_4` with its
+  evaluation, moved from `parked.toml` to stand after round 3 of its
+  line; the command of round 3 with the round changed (a queue test
+  holds it); against `bird_k2/round_2` it differs in the start, the
+  output root and the round. About 8 h (estimate). `AGENTS.md` here and
+  in `fedicl-sql` (`421d49c4`, local): test-suite accuracy is read on
+  both datasets.
+
 ## 2026-11-30 (morning): BIRD without warm-up rounds at 3 rounds, IID round 3 on BIRD read
 
 Pulled `fedicl-sql` to `6e216115`; suite scores committed there as

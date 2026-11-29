@@ -17,7 +17,9 @@ of FedAvg SFT do not close, and with \fact{model.qwen05}-Instruct and
 It is above FedDPO by \gap{bird}{k2}{4}{feddpo}{4} points on BIRD dev
 and \gap{spider}{k2}{4}{feddpo}{4} on Spider test and, on Spider test,
 above centralized SFT on the pooled data of the clients by
-\gap{spider}{central}{3}{k2}{4} points. Its predictions contain about
+\gap{spider}{central}{3}{k2}{4} points. The gain over FedAvg SFT holds
+under TS, and at equal rounds the warm-up rounds raise TS on every set
+with a test suite. Its predictions contain about
 half as many execution errors as those of FedAvg SFT. Communication is
 unchanged, since a client uploads an adapter of the same size as in
 FedAvg SFT, and the added client computation over

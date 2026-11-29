@@ -334,14 +334,15 @@ def table_federated(d: Data) -> str:
 
 
 def table_robust(d: Data) -> str:
-    """Table 7: Spider dev and the perturbed sets, EX and test-suite accuracy, at ROUNDS rounds, with
-    the difference of the method from FedAvg SFT and from itself without warm-up rounds; no test."""
-    cols = [("spiderdev", "ex"), ("spiderdev", "ts"), ("syn", "ex"), ("syn", "ts"), ("realistic", "ex"), ("realistic", "ts"),
-            ("dk", "ex")]
+    """Table 7: BIRD dev (the generated suite), Spider dev and the perturbed sets, EX and test-suite
+    accuracy, at ROUNDS rounds, with the difference of the method from FedAvg SFT and from itself
+    without warm-up rounds; no test (owner, 2026-11-30: the table of the results under TS)."""
+    cols = [("bird", "ex"), ("bird", "ts"), ("spiderdev", "ex"), ("spiderdev", "ts"), ("syn", "ex"), ("syn", "ts"),
+            ("realistic", "ex"), ("realistic", "ts"), ("dk", "ex")]
     lines = ["\\toprule",
-             row(["", "\\multicolumn{2}{c}{Spider dev}", "\\multicolumn{2}{c}{Spider-Syn}", "\\multicolumn{2}{c}{Spider-Realistic}",
-                  "Spider-DK"]),
-             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-8}",
+             row(["", "\\multicolumn{2}{c}{BIRD dev}", "\\multicolumn{2}{c}{Spider dev}", "\\multicolumn{2}{c}{Spider-Syn}",
+                  "\\multicolumn{2}{c}{Spider-Realistic}", "Spider-DK"]),
+             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\\cmidrule(lr){10-10}",
              row([""] + ["EX" if m == "ex" else "TS" for _, m in cols]),
              "\\midrule"]
     rows = [("No training", "base", 0), ("FedAvg SFT", "fedavg", ROUNDS), ("\\method, no warm-up rounds", "k0", ROUNDS),
@@ -363,7 +364,7 @@ def table_robust(d: Data) -> str:
             deltas.append(MISSING if t is None or (m == "ts" and "dts" not in t) else signed(t["d"] if m == "ex" else t["dts"]))
         lines.append(row(["$\\Delta$ " + label] + deltas))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrrrrr@{}", lines)
+    return tabular("@{}lrrrrrrrrr@{}", lines)
 
 
 # The rows of Table 4 by block: (name, line, the sets the row is run on; None for both). A blank cell
@@ -1107,7 +1108,8 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
 # Rows whose predictions are split by form: does a prediction read the tables and the
 # table.column names of the gold SQL, or others (CLAIMS.md, C3).
 FORM = [("bird", "base", 0), ("bird", "fedavg", 2), ("bird", "fedavg", 3), ("bird", "fedavg", 4), ("bird", "k2", 3),
-        ("bird", "k2", 4), ("spider", "base", 0), ("spider", "fedavg", 4), ("spider", "k2", 4)]
+        ("bird", "k2", 4), ("bird", "k0", 3), ("bird", "k0", 4), ("spider", "base", 0), ("spider", "fedavg", 4),
+        ("spider", "k2", 4), ("spider", "k0", 4)]
 
 
 def prompt_schema(prompt: str) -> dict:
@@ -1181,7 +1183,9 @@ def table_form(form: dict) -> str:
     generated suite (owner, 2026-11-28: the detail of CLAIMS.md, C3, moves there). No test."""
     def cell(ds: str, line: str, r: int, name: str) -> str:
         x = form.get(f"form.{ds}.{line}.{r}.{name}")
-        return "" if x is None else count(x[0])
+        if x is None:  # a row of FORM that waits for its run prints MISSING; a row not in FORM is blank
+            return MISSING if (ds, line, r) in FORM and not (ds == "spider" and name.endswith("_ts")) else ""
+        return count(x[0])
 
     lines = ["\\toprule",
              row(["", "\\multicolumn{4}{c}{BIRD dev}", "\\multicolumn{2}{c}{Spider test}"]),
@@ -1191,6 +1195,7 @@ def table_form(form: dict) -> str:
              row(["", "EX", "TS", "EX", "TS", "EX", "EX"]), "\\midrule"]
     rows = [("No training", "base", 0)] + [(f"FedAvg SFT, round {r}", "fedavg", r) for r in range(WARMUP, ROUNDS + 1)]
     rows += [(f"\\method, round {r}", "k2", r) for r in range(WARMUP + 1, ROUNDS + 1)]
+    rows += [(f"\\method, no warm-up rounds, round {r}", "k0", r) for r in range(WARMUP + 1, ROUNDS + 1)]
     for name, line, r in rows:
         lines.append(row([name, cell("bird", line, r, "other_right"), cell("bird", line, r, "other_right_ts"),
                           cell("bird", line, r, "gold_right"), cell("bird", line, r, "gold_right_ts"),

@@ -523,12 +523,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{fedavg}{4}{feddpo}{4}` | 112 | Table 3, BIRD dev |
 | `\tsgain{bird}{fedavg}{4}{feddpo}{4}` | +0.91 | Table 3, BIRD dev |
 | `\tsgap{bird}{fedavg}{4}{feddpo}{4}` | 0.91 | Table 3, BIRD dev |
-| `\gain{bird}{fedavg}{4}{k2}{4}` | +6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\gap{bird}{fedavg}{4}{k2}{4}` | 6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\nfix{bird}{fedavg}{4}{k2}{4}` | 153 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\nbrk{bird}{fedavg}{4}{k2}{4}` | 58 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\tsgain{bird}{fedavg}{4}{k2}{4}` | +4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\tsgap{bird}{fedavg}{4}{k2}{4}` | 4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\gain{bird}{fedavg}{4}{k2}{4}` | +6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\gap{bird}{fedavg}{4}{k2}{4}` | 6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\nfix{bird}{fedavg}{4}{k2}{4}` | 153 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\nbrk{bird}{fedavg}{4}{k2}{4}` | 58 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\tsgain{bird}{fedavg}{4}{k2}{4}` | +4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\tsgap{bird}{fedavg}{4}{k2}{4}` | 4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
 | `\gain{bird}{fedavg}{4}{rft}{4}` | +2.67 | text |
 | `\gap{bird}{fedavg}{4}{rft}{4}` | 2.67 | text |
 | `\nfix{bird}{fedavg}{4}{rft}{4}` | 94 | text |
@@ -978,6 +978,15 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{form.bird.fedavg.4.other_right_ts}` | 86 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.bird.fedavg.4.other_ts_fail_pct}` | 36.8 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.bird.fedavg.4.unparsed}` | 7 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.bird.k0.3.gold}` | 655 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.bird.k0.3.gold_right}` | 477 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.bird.k0.3.gold_right_ts}` | 413 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.bird.k0.3.gold_ts_fail_pct}` | 13.4 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.bird.k0.3.other}` | 879 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.bird.k0.3.other_right}` | 218 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.bird.k0.3.other_right_ts}` | 152 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.bird.k0.3.other_ts_fail_pct}` | 30.3 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.bird.k0.3.unparsed}` | 26 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.bird.k2.3.gold}` | 718 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.bird.k2.3.gold_right}` | 535 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.bird.k2.3.gold_right_ts}` | 482 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
@@ -1006,6 +1015,11 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{form.spider.fedavg.4.other}` | 469 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.fedavg.4.other_right}` | 83 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.fedavg.4.unparsed}` | 2 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.k0.4.gold}` | 1722 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.k0.4.gold_right}` | 1534 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.k0.4.other}` | 425 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.k0.4.other_right}` | 141 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.k0.4.unparsed}` | 3 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.k2.4.gold}` | 1747 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.k2.4.gold_right}` | 1576 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.k2.4.other}` | 400 | committed predictions; tables and columns read by gold_tables_columns |
@@ -1150,6 +1164,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{ts.bird.fedavg.2.rejected}` | 101 | committed predictions correct under EX and not under the test suite |
 | `\fact{ts.bird.fedavg.3.rejected}` | 99 | committed predictions correct under EX and not under the test suite |
 | `\fact{ts.bird.fedavg.4.rejected}` | 90 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.k0.3.rejected}` | 130 | committed predictions correct under EX and not under the test suite |
 | `\fact{ts.bird.k2.3.rejected}` | 110 | committed predictions correct under EX and not under the test suite |
 | `\fact{ts.bird.k2.4.rejected}` | 110 | committed predictions correct under EX and not under the test suite |
 | `\fact{warmup.bird.k0.all_correct}` | 156 | round record of fedpref_bird_base_p2_ddl_alpha01_ev3_s0, pair_stats |

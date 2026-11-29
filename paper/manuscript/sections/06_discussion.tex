@@ -39,7 +39,14 @@ preference rounds reach an EX within \gap{bird}{k2}{3}{k0}{3} points of
 \tsgap{bird}{k2}{3}{k0}{3} points below it on BIRD dev, and on Spider dev
 and its variants with a test suite, the gain over FedAvg SFT holds only
 with the warm-up rounds (Section~\ref{sec:perturbed}), so they are kept
-in the default configuration.
+in the default configuration. Our reading is that an execution label
+certifies only that a query returns the gold result on the client's
+database, not that it is the query that the question asks for, whereas
+the warm-up rounds train on the gold SQL queries themselves. Without
+them, the preference rounds reach about the same EX with more correct
+predictions on other tables or columns than those of the gold SQL
+query, the kind that a suite rejects more often
+(Section~\ref{sec:perturbed}).
 
 \method{} applies where a client holds a gold SQL query for each
 training question and databases on which it can execute queries. The

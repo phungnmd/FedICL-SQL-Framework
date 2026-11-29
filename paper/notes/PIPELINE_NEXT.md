@@ -9,10 +9,15 @@ p 0.42) and 1.63 above `bird_sft/round_3` (43.68; p 0.15). On the
 generated suite (scored on the Mac, `df934cc4`) it is 36.83: 2.22 below
 the method (39.05; p 0.034) and 0.39 below FedAvg SFT (37.22). By the
 rule set before the result this is "below without a separation", and
-`bird_k0/round_4` (about 8 h) would move into the queue. It has not
-been moved: the owner decides (the text now states the measured
-difference under EX and TS and claims no EX gain of the warm-up
-rounds). Also read: `bird_iid_sft/round_3` is 42.76 on BIRD dev
+`bird_k0/round_4` (about 8 h) moves into the queue: done on
+2026-11-30 (owner; `fedicl-sql` `9232969d`, pushed), after round 3 of
+its line, ahead of the tasks that wait. A worker reads the new queue
+at its next pull (each publication pulls); no restart is needed. It is
+read at 4 rounds against `bird_k2/round_2` (48.76; suite 41.59) and
+`bird_sft/round_4` (42.57; suite 36.70), under EX and on the suite: it
+fills the BIRD dev cells of the row without warm-up rounds in Table 7
+and Table S7. At the read, on the Mac: pull, score the suite
+(`scripts.score_test_suite`, as for round 3), `make numbers`, `make`. Also read: `bird_iid_sft/round_3` is 42.76 on BIRD dev
 (`9ee9371d`, 03:41; alpha 0.1 at round 3: 43.68).
 
 Two cards ran at once on the evening of 2026-11-29 (read from the
@@ -67,13 +72,14 @@ does not hold):
 | 2 | `pooled_k2` rounds 1 and 2 with their evaluations, `pooled_dev/*` (Spider dev) | Table 4, Spider: Clients pooled (the DPO + NLL rounds at one site, no aggregation) | done 2026-11-29 04:23 (77.08, 78.95 test) |
 | 3 | `deepseek13b_sft` rounds 3 and 4, `deepseek13b_k2/round_2`, their rows on Spider dev and the variant sets (`deepseek13b_dev/*`, `deepseek13b_var/*`) | Table 5, Spider: DeepSeek-Coder-1.3B, the third model | done 2026-11-29 11:44 (76.20 against 70.80) |
 | first | `bird_k0/round_3` with its evaluation (queued 2026-11-29 night) | Table 4, BIRD: No warm-up rounds, 3 rounds; Table S6 under test-suite accuracy | done 2026-11-30 04:47 (45.31; suite 36.83) |
+| first | `bird_k0/round_4` with its evaluation (queued 2026-11-30) | Table 7 and Table S7, BIRD dev: no warm-up rounds at 4 rounds, EX and test-suite accuracy | 8 h |
 | 4 | `bird_iid_sft` rounds 2 to 4, `bird_iid_k2` rounds 1 and 2 | Table 6, BIRD: IID | 25 h (`iid_sft/round_3` on Spider and `bird_iid_sft/round_1` are published) |
 | 5 | `bird_local/client_1` to `client_5` | Table 3, BIRD: Local SFT (mean, lowest and highest client) | 11.5 h |
 | 6 | `bird_a05_sft` rounds 1 to 4, `bird_a05_k2` rounds 1 and 2 | Table 6, BIRD: alpha 0.5, 5 clients | 28 h |
 | 7 | `bird_central/sft` | Table 3, BIRD: centralized SFT (upper-bound reference) | 8.5 h |
 | 8 | `bird_a05k10_sft` rounds 1 to 4, `bird_a05k10_k2` rounds 1 and 2 (optional: runs only if a card is free) | Table 6, BIRD: alpha 0.5, 10 clients; the row leaves the table if it does not run | 28 h |
 
-About 107 GPU hours left for the first row and rows 4 to 8 (estimate; 79 without row 8): all of it in wall time on one card, near half on two (estimate). The parked
+About 107 GPU hours left for `bird_k0/round_4` and rows 4 to 8 as counted on 2026-11-29, less what has run since (estimate; 79 without row 8): all of it in wall time on one card, near half on two (estimate). The parked
 lines are 74.5 h.
 
 How `bird_k0/round_3` is read (set before the result, 2026-11-29): at 3
