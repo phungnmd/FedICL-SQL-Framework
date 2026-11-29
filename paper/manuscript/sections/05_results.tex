@@ -5,8 +5,8 @@
 \begin{table}[!ht]
 \centering
 \caption{EX (\%) on BIRD dev and Spider test, overall and by
-difficulty level, after \setting{rounds.total} rounds (centralized SFT
-after \setting{central.epochs} epochs). $\Delta$ is the EX of the row
+difficulty level, after \setting{rounds.total} rounds (centralized and
+local SFT after \setting{central.epochs} epochs). $\Delta$ is the EX of the row
 minus that of FedAvg SFT in the same block, in points. Bold marks the
 highest value of each column within a block.}\label{tab:main}
 \footnotesize
@@ -32,7 +32,7 @@ fifth round on Spider test. The dotted line is centralized SFT after
 \label{fig:rounds}
 \end{figure}
 
-\method{} and FedAvg SFT part at the first preference round. From the
+\method{} and FedAvg SFT diverge at the first preference round. From the
 FedAvg SFT model after \setting{rounds.warmup} rounds, one preference
 round adds \gap{bird}{fedavg}{2}{k2}{3} points on BIRD dev and
 \gap{spider}{fedavg}{2}{k2}{3} on Spider test, whereas one further round

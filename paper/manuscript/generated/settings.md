@@ -33,7 +33,7 @@ Written by `tools/paper_settings.py` from the committed configs.
 | FedAvg SFT round | Learning-rate warm-up | `\setting{sft.warmup}` | 0.03 of the updates | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | LoRA dropout | `\setting{sft.dropout}` | 0.05 | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | Averaging weights | `\setting{sft.weights}` | question count | FedAvg SFT round records (aggregation) |
-| FedAvg SFT round | Epochs of centralized SFT | `\setting{central.epochs}` | 3 | centralized SFT records |
+| FedAvg SFT round | Epochs of centralized and local SFT | `\setting{central.epochs}` | 3 | centralized and local SFT records |
 | Preference round | Samples per question | `\setting{pref.samples}` | 10 | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Sampling | `\setting{pref.temperature}` | temperature 1, top-p 1, no top-k | preference round records (setup.json, arm.json, round.json); fedls_sql/models/vllm_student.py |
 | Preference round | Temperature | `\setting{pref.t}` | 1 | preference round records (setup.json, arm.json, round.json) |

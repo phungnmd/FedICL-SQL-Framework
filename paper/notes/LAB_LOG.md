@@ -5,6 +5,29 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (night): three points of the fresh read in the text (minor 8, 10, 11)
+
+- Minor 8: Section 4.4 names SPFT-SQL as the source of the learning rate
+  of the SFT rounds and of the 3 epochs of centralized and local SFT
+  (two settings only: the batch size and the schedule differ, and no
+  number of that paper is quoted). Section 4.3 and the caption of Table
+  2 give the 3 epochs for local SFT too; the row of the settings table
+  reads "Epochs of centralized and local SFT", and `paper_settings.py`
+  stops when a local SFT record leaves the SFT recipe or has more
+  epochs than centralized SFT. The text says nothing on how the count
+  was arrived at: the recipe named 3 epochs from 2026-11-17, the curve
+  ran under its stop rule, and the owner ended it at 3 on 2026-11-20
+  with epochs 1 to 3 in view (epoch 4 was never evaluated).
+- Minor 10: "part at" is "diverge at" in Section 5.1.
+- Minor 11: Section 4.1 says which difficulty levels the results use on
+  each benchmark; Section 4.2 gives the reason for the criteria of
+  Spider on BIRD train (BIRD train has no difficulty labels; counted in
+  `train.json` and `dev.json`).
+- The printed rows keep their preset budget (3 epochs, 4 rounds); which
+  checkpoint eight published papers report is in `LITERATURE.md`, 1.19.
+- Build: 22 pages (one more: three references on the last page) and 8;
+  lint 0 STOP. 42 references.
+
 ## 2026-11-30 (night): the method against each baseline at its best checkpoint
 
 Computed from the committed predictions with `Data.test` of

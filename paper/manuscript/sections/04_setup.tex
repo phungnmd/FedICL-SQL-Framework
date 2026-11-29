@@ -25,7 +25,12 @@ by the result comparison of the test-suite evaluation script on Spider
 (Section~\ref{sup:labeling} of the Supplementary Materials). An
 incorrect prediction is an execution error when it fails to execute,
 reaches the time limit or is cut at the token limit, and an incorrect
-result when it executes and returns another result.
+result when it executes and returns another result. Results by
+difficulty level use the levels of each benchmark's evaluation: on BIRD
+dev, the label of simple, moderate or challenging that the benchmark
+gives each question, and on Spider test, the easy, medium, hard and
+extra-hard levels that the Spider evaluation script computes from the
+gold SQL query.
 
 Test-suite accuracy (TS)~\cite{zhong2020testsuite} also requires the
 gold result on every database of a suite of content variants. The
@@ -47,7 +52,8 @@ clients and those of Spider train to
 \fact{split.spider.a0.1.k5.clients}, non-IID in the difficulty of the
 questions. The difficulty of a question is the level of its gold SQL
 query under the criteria of the Spider evaluation script, which we apply
-to the queries of BIRD as parsed by sqlglot. The partition takes two
+to the queries of BIRD as parsed by sqlglot, since BIRD train has no
+difficulty labels. The partition takes two
 steps: the databases are grouped into four tiers by their share of hard
 and extra-hard questions, and the shares of the clients in each tier are
 drawn from a Dirichlet distribution with
@@ -74,7 +80,8 @@ at each client of BIRD on its own data alone; its row gives the mean EX
 over the clients, with the lowest and the highest in parentheses, and
 the mean EX at each difficulty level. \textit{Centralized SFT}
 trains one adapter on the union of the clients' data for
-\setting{central.epochs} epochs. It pools the data that federated
+\setting{central.epochs} epochs, as local SFT does on the data of each
+client. It pools the data that federated
 training keeps apart and serves as a reference, not as a federated
 baseline.
 \textit{FedAvg SFT}~\cite{mcmahan2017fedavg,ye2024openfedllm} runs
@@ -112,7 +119,10 @@ of the preference rounds as a control. An update takes
 \setting{pref.batch} pairs in a preference round, and the schedule, like
 the optimizer, starts anew at every client in every round.
 
-The number of samples per question, the sampling
+The learning rate of the warm-up and FedAvg SFT rounds and the number of
+epochs of centralized and local SFT follow
+SPFT-SQL~\cite{zhang2025spftsql}, which fine-tunes the same model with
+LoRA. The number of samples per question, the sampling
 temperature, $\beta$, the learning rate, the number of pairs per update,
 the number of epochs and the weight decay of the preference rounds
 follow CodeLutra~\cite{tao2024codelutra}, which constructs ten pairs per

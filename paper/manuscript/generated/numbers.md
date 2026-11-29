@@ -97,6 +97,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{bird}{k2}{4}` | 128 | 7fec4eae |
 | `\nwr{bird}{k2}{4}` | 658 | 7fec4eae |
 | `\ts{bird}{k2}{4}` | 41.59 | 7fec4eae |
+| `\ex{bird}{local1}{3}` | 34.81 | d2416af7 |
+| `\lvl{bird}{local1}{3}{simple}` | 42.49 | d2416af7 |
+| `\lvl{bird}{local1}{3}{moderate}` | 23.49 | d2416af7 |
+| `\lvl{bird}{local1}{3}{challenging}` | 22.07 | d2416af7 |
+| `\nerr{bird}{local1}{3}` | 349 | d2416af7 |
+| `\nwr{bird}{local1}{3}` | 651 | d2416af7 |
 | `\ex{bird}{reagge}{3}` | 46.02 | 7196832a |
 | `\lvl{bird}{reagge}{3}{simple}` | 52.32 | 7196832a |
 | `\lvl{bird}{reagge}{3}{moderate}` | 37.50 | 7196832a |

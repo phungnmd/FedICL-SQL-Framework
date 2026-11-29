@@ -167,6 +167,17 @@ def collect() -> list[tuple]:
                 t["lr"], t["lora_r"], t["batch_size"] * t["grad_accum"], t["max_len"], 1):
             raise SystemExit(f"STOP: centralized SFT ({f.parent.name}) does not train with the SFT recipe")
     central_epochs = len(central)
+    # local SFT of a BIRD client: the same recipe, one record per epoch, never more epochs than centralized SFT
+    local: dict = {}
+    for f in sorted((CODE / "experiments/client_train/results").glob("local_bird_c*_ddl_a01_e*_s0/config.json")):
+        cc = load(f)
+        if (cc["lr"], cc["lora_r"], cc["batch_size"] * cc["grad_accum"], cc["epochs"]) != (
+                t["lr"], t["lora_r"], t["batch_size"] * t["grad_accum"], 1):
+            raise SystemExit(f"STOP: local SFT ({f.parent.name}) does not train with the SFT recipe")
+        client = re.search(r"local_bird_(c\d+)_", f.parent.name).group(1)
+        local[client] = local.get(client, 0) + 1
+    if not local or max(local.values()) > central_epochs:
+        raise SystemExit(f"STOP: local SFT records {local} against {central_epochs} epochs of centralized SFT")
 
     # ---- the table
     g = "Model and adapter"
@@ -242,7 +253,7 @@ def collect() -> list[tuple]:
     add(g, "Learning-rate warm-up", "sft.warmup", f"{t['warmup_ratio']:g} of the updates", source=src)
     add(g, "LoRA dropout", "sft.dropout", f"{t['lora_dropout']:g}", source=src)
     add(g, "Averaging weights", "sft.weights", "question count", source="FedAvg SFT round records (aggregation)")
-    add(g, "Epochs of centralized SFT", "central.epochs", central_epochs, source="centralized SFT records")
+    add(g, "Epochs of centralized and local SFT", "central.epochs", central_epochs, source="centralized and local SFT records")
 
     g = "Preference round"
     add(g, "Samples per question", "pref.samples", s["sampling"]["k"], source=psrc)

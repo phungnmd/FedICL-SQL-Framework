@@ -26,6 +26,8 @@ on the wording of a draft are not kept here.
 - Four training settings of the preference rounds differ from those of the SFT rounds (learning rate, weight decay, learning-rate warm-up, LoRA dropout). The control row "FedAvg SFT, preference-round settings" (`fedavgp`) of Table 4 trains FedAvg SFT rounds 3 and 4 from round 2 at them; Section 4.4 names it (owner, 2026-11-28). Its 3-round rows are committed; 4 rounds waits.
 - The times of Table 8 are totals of the clients run one after another on one card: GPU minutes (sampling, training, their total) and, apart, the minutes of the label step (elapsed time of SQL execution on 16 CPU threads, not CPU time).
 - Appendix A prints the shortened prompt; Appendix B goes to the supplementary file first if the pages run over (owner, A8).
+- Two difficulty scales. BIRD dev carries the benchmark's label per question (simple 925, moderate 464, challenging 145; field `difficulty` of `dev.json`), and the results on BIRD dev are reported by it. BIRD train has no such field (`train.json`: question, evidence, SQL, db_id; counted 2026-11-30), so the partition uses the criteria of the Spider evaluation script on the sqlglot parse (`fedls_sql/data/hardness.py`). Spider's four levels come from its evaluation script for train and test alike.
+- Local SFT trains 3 epochs with the recipe of centralized SFT (queue `bird_local`); the generator has one constant for both (`EPOCHS`), and the text uses `\setting{central.epochs}` for both.
 - Scope of model size: every experiment uses a model of 0.5B to 1.5B parameters (the main model `\setting{model.size}`; the others `\setting{models.other}`), with LoRA. No larger model is evaluated. The section states the range once.
 
 ## 2. Facts about cited papers
@@ -34,12 +36,13 @@ on the wording of a draft are not kept here.
 - The three sets built from Spider, from the abstracts (read 2026-11-28): Spider-Syn, "NL questions in Spider-Syn are modified from Spider, by replacing their schema-related words with manually selected synonyms" (https://arxiv.org/abs/2106.01065); Spider-Realistic, "based on Spider dev set with explicit mentions of column names removed" (https://arxiv.org/abs/2010.12773); Spider-DK, "NL questions in Spider-DK are selected from Spider, and we modify some samples by adding domain knowledge" (https://arxiv.org/abs/2109.05157). The abstracts of Spider-Syn and Spider-DK do not name the split.
 - The number of variants of the generated suite (100) was chosen among 10, 20, 50 and 100 for the highest agreement with the official suite on the same Spider dev predictions (99.03, 99.33, 99.53, 99.54); Section S6.2 of the Supplementary Materials says so in one sentence (owner, 2026-11-28).
 - CodeLutra constructs ten pairs per question; a fact of the cited paper, typed, not a setting macro. Section 4.5 names it beside the two pairs of the method (owner, 2026-11-27: moved from Section 3).
+- SPFT-SQL (`zhang2025spftsql`), appendix A.4 (https://arxiv.org/html/2509.03937v2, read 2026-11-26 and again 2026-11-30): LoRA through LLaMA-Factory, AdamW, batch 64, learning rate 2e-4, "fine-tuning for three epochs on each training set", Qwen2.5-Coder-1.5B among its models. It is the source of two settings only: the learning rate of the SFT rounds and the 3 epochs of centralized and local SFT. Not from it: the batch size (16 here), the schedule (here each epoch of centralized SFT and each round starts the optimizer and the schedule anew). No number of that paper is quoted (owner, 2026-11-20). The paper does not say how the epoch count was arrived at; the record is in `LAB_LOG.md` (2026-11-20, centralized SFT ends at 3 epochs).
 - CodeLutra, Eq. (3), writes the log-likelihood of the whole response. The paper says nothing about normalization by length, and its released code was not checked. "CodeLutra sums it" is our reading of the formula, not a statement of the paper; a sentence keeps to the formula (`REVIEW_NOTES.md`, A38).
 
 ## 3. Claims: strength, scope, what waits
 
 - No FedProx SFT and no second training seed (owner, 2026-11-28); local SFT is a baseline on BIRD only. Sections 4.3 and 4.4 are read again when the rows of local SFT, centralized SFT on BIRD and FedDPO on Spider are committed (A9).
-- Waiting for GPU rows in Appendix B: the settings of FedDPO, the epochs of local SFT.
+- Waiting for GPU rows in Appendix B: the settings of FedDPO.
 
 ## 4. What the section carries for other sections
 
