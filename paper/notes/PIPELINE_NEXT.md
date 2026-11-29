@@ -20,8 +20,10 @@ GiB; `bird_local/client_1` is 34.94 and 35.66 after 1 and 2 epochs
 (`327a519a`, `566061ef`), 6.91 below FedAvg SFT at 4 rounds;
 `iid_sft/round_3` is 76.20 on Spider test (`54cd91b5`), 1.49 above
 alpha 0.1 at round 3 (p 0.0090), the last row of the Spider IID line.
-Expected to run, not confirmed: `bird_iid_sft/round_2` and epoch 3 of
-`bird_local/client_1`.
+Read at 01:15 on 2026-11-30 (`fedicl-sql` `69a80476`):
+`bird_local/client_1` is 34.81 after 3 epochs (`d2416af7`), and
+`bird_iid_sft/round_2` is 41.40 on BIRD dev (`69a80476`; alpha 0.1 at
+round 2: 42.70). Not confirmed: what the two cards run now.
 
 Since 2026-11-29 evening (owner): the federated setups of Table 6 run
 on BIRD, the main dataset (`fedicl-sql` `0d98fb7c`). The Spider IID

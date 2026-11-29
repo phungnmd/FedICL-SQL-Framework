@@ -5,6 +5,22 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 01:15: local SFT of BIRD client 1 at 3 epochs, IID round 2 on BIRD read
+
+Pulled `fedicl-sql` to `69a80476` (last result published 00:47).
+
+- `bird_local/client_1`, epoch 3: 34.81 on BIRD dev (`d2416af7`), after
+  34.94 and 35.66 at epochs 1 and 2; the curve rule stops at step 3
+  with step 2 as best (`1897c38a`). The row of the paper reads epoch 3:
+  7.76 below FedAvg SFT at 4 rounds (42.57), 13.95 below the method
+  (48.76). Clients 2 to 5 are not in, so the row of Table 3 still
+  waits.
+- `bird_iid_sft/round_2`: 41.40 on BIRD dev (`69a80476`), against 42.70
+  for alpha 0.1 at round 2; peak reserved 19.84 GiB. An intermediate
+  round: Table 6 needs round 4 of `bird_iid_sft` and of `bird_iid`.
+- Not in yet: `bird_k0/round_3` (first among the open tasks), BIRD
+  centralized SFT, local SFT of clients 2 to 5, the alpha 0.5 lines.
+
 ## 2026-11-30 (later): pass on wording and flow after two reads
 
 The kept reviewer (turn 22 of its log in `manuscript/cold_reviews/`) and
