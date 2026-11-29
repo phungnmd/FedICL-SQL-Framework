@@ -5,6 +5,33 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (afternoon): the effect of the warm-up rounds is stated at the rounds compared
+
+The sentences written at midday said "at equal rounds" in general
+(abstract, introduction, Sections 5.3 and 5.5, Discussion, conclusion).
+Against the rows by round on Spider dev (entry of 2026-11-24) that is
+too wide: after 3 rounds the line without warm-up rounds is 5.03 higher
+under EX (80.08 against 75.05, p < 1e-4) and 0.77 higher under
+test-suite accuracy (69.25 against 68.47, p 0.58); the warm-up rounds
+lead under test-suite accuracy after 4 rounds (+3.19, p 0.010). The
+abstract, the introduction and the conclusion now state it for Spider
+dev and its variants after 4 rounds; Sections 5.3, 5.5 and the
+Discussion name the rounds of each comparison. BIRD dev joins the
+4-round statement only if `bird_k0/round_4` confirms it.
+
+What holds at every round on Spider dev (rounds 1 to 4) is the number
+of predictions correct on the dev database that the suite rejects: 104
+to 123 without warm-up rounds, 68 to 77 with 2 or 3 warm-up rounds and
+for FedAvg SFT. On BIRD dev: 119 and 130 after 2 and 3 rounds without
+warm-up rounds, 110 for the method after 3 and 4, 101, 99 and 90 for
+FedAvg SFT after 2, 3 and 4. Also on record since 2026-11-23 and
+2026-11-24, not in the paper: the rejected predictions of the line
+without warm-up rounds are mostly joins written as a subquery (43 on
+Spider dev against 16 with warm-up rounds and 7 for FedAvg SFT), and
+labels checked on 10 variants of the client's databases, tried with
+warm-up rounds, moved neither EX nor test-suite accuracy (direction
+closed).
+
 ## 2026-11-30 (midday): test-suite accuracy is the second finding of the paper; `bird_k0/round_4` queued (owner)
 
 Owner, on the read of the morning: yes to both.

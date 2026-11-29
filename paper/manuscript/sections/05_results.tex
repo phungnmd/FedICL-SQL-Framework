@@ -235,7 +235,8 @@ reach \ex{spider}{fixed}{4}\%. Two rounds without it, which are FedDPO,
 reach \ex{spider}{feddpo}{4}\%, \gap{spider}{feddpo}{4}{fixed}{4} points
 lower.
 
-The warm-up rounds change EX little at equal rounds and raise TS.
+The warm-up rounds change EX by less than a point on BIRD dev after
+three rounds and on Spider test after \setting{rounds.total}.
 Without them, every round is a preference round, and the first one
 samples from the pretrained model. On BIRD dev, \method{} without
 warm-up rounds reaches \ex{bird}{k0}{2}\% after two rounds,
@@ -316,8 +317,8 @@ Spider-Syn and Spider-Realistic (Table~\ref{tab:robust}). Under EX,
 well, by \gap{spiderdev}{fedavg}{4}{k2}{4} to
 \gap{dk}{fedavg}{4}{k2}{4} points.
 
-The gain under TS holds with the warm-up rounds. At equal rounds, they
-change EX by less than a point on every set with a suite: without them,
+The gain under TS holds with the warm-up rounds. At the rounds compared
+here, they change EX by less than a point on every set with a suite: without them,
 \method{} is \gap{bird}{k2}{3}{k0}{3} points lower on BIRD dev after
 three rounds and, after \setting{rounds.total} rounds,
 \gap{spiderdev}{k0}{4}{k2}{4} and \gap{syn}{k0}{4}{k2}{4} points lower
