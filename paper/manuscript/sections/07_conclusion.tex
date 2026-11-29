@@ -2,14 +2,10 @@
 
 This paper presented \method, a federated learning framework for
 Text-to-SQL that draws supervision from the databases of the clients.
-After FedAvg SFT warm-up rounds, each client in a preference round
-samples queries from the current global model, labels each sample by
-comparing its execution result on the client's database with that of
-the gold SQL query, and trains the LoRA adapter on pairs of a correct and
-an incorrect sample with a DPO term, whose reference model is the global
-model of the round, and an NLL term on the correct sample. The server
-averages the adapters by the pair counts of the clients, and samples,
-labels and pairs remain at the clients.
+After FedAvg SFT warm-up rounds, each client samples queries from the
+current global model, labels them by execution on its own databases and
+trains on pairs of a correct and an incorrect sample. The databases, the
+samples and their labels remain at the clients.
 
 With \setting{model} and \fact{split.bird.a0.1.k5.clients} clients,
 \method{} is significantly above FedAvg SFT at the same number of rounds,
@@ -20,18 +16,20 @@ above centralized SFT on the pooled data of the clients, by
 \gap{spider}{central}{3}{k2}{4} points. It is significantly above FedDPO
 on both benchmarks, by \gap{bird}{k2}{4}{feddpo}{4} points on BIRD dev
 and \gap{spider}{k2}{4}{feddpo}{4} on Spider test, and its predictions
-contain about half as many execution errors as those of FedAvg SFT. In
+contain about half as many execution errors as those of FedAvg SFT. The
+gain over FedAvg SFT also holds with \fact{model.qwen05}-Instruct and
+\fact{model.dsc13}-Instruct on Spider test. In
 the ablation study, the preference term removes execution errors that
 training on the correct samples alone leaves and, on BIRD dev after
 \setting{rounds.total} rounds, raises EX. Renewing the pairs and the
-reference model at each preference round also raises EX on BIRD dev.
+reference model at the second preference round also raises EX on BIRD
+dev.
 
 \method{} leaves communication unchanged, since a client uploads the same
 adapter as in FedAvg SFT, and adds client computation: over
 \setting{rounds.total} rounds, \fact{cost.bird.k2.gpu_extra_pct}\% more
 GPU time than FedAvg SFT on BIRD and \fact{cost.spider.k2.gpu_extra_pct}\%
 more on Spider, in addition to the execution of the sampled queries on
-the CPU. Future work can extend \method{} to
-client sampling, in which only part of the federation trains in each
-round, and to differentially private training of the adapters that the
-clients upload.
+the CPU. Future work can extend \method{} to partial participation of
+the clients and to differentially private training of the adapters that
+they upload.

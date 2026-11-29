@@ -68,6 +68,20 @@ number, test or Holm family changed: `generated/numbers.tex`,
   `fig_rounds.pdf` and `fig_errors.pdf`; `floats.tex` is set in the
   class of the journal.
 
+## 2026-11-29 (23:30): the kept reviewer reads the revised Sections 5 to 7
+
+Turns 20 and 21 of the kept reviewer (`cold_reviews/2026-11-28_1037_section3_1.md`),
+on the PDF of `44312fe`. No major point in either part. Fixed in the
+text: the conclusion (a shorter first paragraph, the two other models on
+Spider test, the renewal said as run, "partial participation" as in
+Section 6), the ratios of Section 5.5 each beside its benchmark, and a
+paragraph of Section 6 on the warm-up rounds under TS. Not changed: the
+Spider test values for 0, 2 and 3 warm-up rounds stand in the text and
+in no table (a row in Table 3 would add tests to its Holm family); the
+2.54 points on BIRD dev at 3 rounds stand without a qualifier beside
+Table 3, which prints the p; the labeling minutes are not in the
+conclusion; Sections 6 and 7 restate Section 5.
+
 ## 2026-11-29 (22:30): IID round 3 on Spider, IID round 1 on BIRD, local SFT of BIRD client 1 at 2 epochs
 
 Read from the committed predictions and records (`fedicl-sql` at

@@ -30,6 +30,13 @@ shows directly, such as a name absent from the schema, whereas one that
 returns another result can differ from it in its reading of the
 question.
 
+The warm-up rounds matter beyond EX. On Spider test, the preference
+rounds reach a similar EX from the pretrained model
+(Section~\ref{sec:ablation}), but on the Spider sets with a test suite
+the gain over FedAvg SFT holds under TS only with the warm-up rounds
+(Section~\ref{sec:perturbed}), so they are kept in the default
+configuration.
+
 \method{} applies where a client holds a gold SQL query for each
 training question and databases on which it can execute queries. The
 federations studied have at most \fact{split.bird.a0.5.k10.clients}

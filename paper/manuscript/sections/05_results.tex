@@ -323,8 +323,8 @@ gap for FedAvg SFT: on Spider, its fifth round brings it to
 The added time falls from the first preference round to the second. The
 first takes \fact{cost.bird.pref1.gpu_ratio} times the GPU minutes of a
 FedAvg SFT round on BIRD and \fact{cost.spider.pref1.gpu_ratio} times on
-Spider, and the second \fact{cost.bird.pref2.gpu_ratio} and
-\fact{cost.spider.pref2.gpu_ratio} times, since fewer questions yield
+Spider; the second takes \fact{cost.bird.pref2.gpu_ratio} times on BIRD
+and \fact{cost.spider.pref2.gpu_ratio} times on Spider, since fewer questions yield
 pairs as the model improves: on BIRD train,
 \fact{cost.bird.pref2.all_correct} questions have only correct samples
 in the second preference round, against
