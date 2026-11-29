@@ -5,6 +5,30 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (night): the method against each baseline at its best checkpoint
+
+Computed from the committed predictions with `Data.test` of
+`paper_numbers.py` (exact McNemar, raw p; the method is `k2` at round
+4). No new run. The paper prints every row at its preset budget (FedAvg
+SFT and the method at 4 rounds, centralized and local SFT at 3 epochs);
+these are the same comparisons with the baseline at its best checkpoint
+on the evaluation set, kept for a reviewer.
+
+| Set | Baseline | EX | Method minus baseline | Only method / only baseline | p |
+|---|---|---|---|---|---|
+| Spider test | Centralized SFT, epoch 1 | 75.08 | 3.12 | | 2.6e-5 |
+| Spider test | Centralized SFT, epoch 2 (best) | 75.73 | 2.47 | 159 / 106 | 0.0014 |
+| Spider test | Centralized SFT, epoch 3 (printed) | 75.03 | 3.17 | 161 / 93 | 2.4e-5 |
+| BIRD dev | FedAvg SFT, round 3 (best) | 43.68 | 5.08 | 141 / 63 | 4.9e-8 |
+| BIRD dev | FedAvg SFT, round 4 (printed) | 42.57 | 6.19 | 153 / 58 | 4.6e-11 |
+| Spider test | FedAvg SFT, round 3 | 74.71 | 3.49 | 142 / 67 | 2.3e-7 |
+
+The differences between checkpoints of one baseline are not significant:
+centralized SFT epoch 2 against epoch 3 on Spider test, 0.70 points
+(100 / 85, p 0.30); FedAvg SFT round 3 against round 4 on BIRD dev, 1.11
+points (47 / 30, p 0.068). Centralized SFT at epoch 2 against FedAvg SFT
+at round 4 on Spider test: 1.02 points (114 / 92, p 0.14).
+
 ## 2026-11-30 01:15: local SFT of BIRD client 1 at 3 epochs, IID round 2 on BIRD read
 
 Pulled `fedicl-sql` to `69a80476` (last result published 00:47).
