@@ -3,17 +3,19 @@
 ## Status
 
 One card seems to run alone since 06:35 at the latest (2026-11-29):
-the results after that time come one after another, and the DeepSeek
-dev rows and `iid_sft/round_1`, ready from 06:35, waited until 10:22
-and 11:46. Not confirmed: step 1 of `Run now` asks for the status.
+the results after that time come one after another (still so at
+16:29), and the DeepSeek dev rows and `iid_sft/round_1`, ready from
+06:35, waited until 10:22 and 11:46. Not confirmed: step 1 of `Run
+now` asks for the status.
 Row 3 is done and read at 16:00 (`LAB_LOG.md`): DeepSeek-Coder-1.3B at
 4 rounds, the method 76.20 on Spider test (`64187e79`) against FedAvg
 SFT 70.80 (`04a21ef1`), 5.40 above (p 1.6e-13); on Spider dev, Syn,
 Realistic and DK 5.32, 4.26, 5.31 and 6.92 above (p 3.0e-6 to 0.0028).
-Table 5 is complete. Row 4 has started: `iid_sft/round_1` is 72.15
-(`5b6d49fc`, 14:06), level with alpha 0.1 (72.43, p 0.59), peak
-reserved 19.88 GiB. Expected since about 14:06, not confirmed:
-`iid_sft/round_2`.
+Table 5 is complete. Row 4 runs: `iid_sft` rounds 1 and 2 are 72.15
+and 74.80 on Spider test (`5b6d49fc`, `6a8fccdf`, 16:29), level with
+alpha 0.1 (72.43 and 74.10; p 0.59 and 0.20), peak reserved 19.88
+GiB. Expected since about 16:29, not confirmed: `iid_sft/round_3`;
+`iid_k2/round_1` is ready for a second worker.
 
 The BIRD rounds ran longer than estimated (`bird_rft/round_2` about
 8.1 h against 6 h), so the hours below are likely low.
@@ -45,14 +47,13 @@ does not hold):
 | 1 | `feddpo/round_2` with its evaluations (test, dev) | Table 3, Spider: FedDPO | done 2026-11-29 02:13 (73.31 test, 72.05 dev) |
 | 2 | `pooled_k2` rounds 1 and 2 with their evaluations, `pooled_dev/*` (Spider dev) | Table 4, Spider: Clients pooled (the DPO + NLL rounds at one site, no aggregation) | done 2026-11-29 04:23 (77.08, 78.95 test) |
 | 3 | `deepseek13b_sft` rounds 3 and 4, `deepseek13b_k2/round_2`, their rows on Spider dev and the variant sets (`deepseek13b_dev/*`, `deepseek13b_var/*`) | Table 5, Spider: DeepSeek-Coder-1.3B, the third model | done 2026-11-29 11:44 (76.20 against 70.80) |
-| 4 | `iid_sft` rounds 1 to 4, `iid_k2` rounds 1 and 2 | Table 6: IID | 10.5 h left (round 1 read) |
+| 4 | `iid_sft` rounds 1 to 4, `iid_k2` rounds 1 and 2 | Table 6: IID | 8 h left (rounds 1 and 2 read) |
 | 5 | `bird_local/client_1` to `client_5` | Table 3, BIRD: Local SFT (mean, lowest and highest client) | 11.5 h |
 | 6 | `a05_sft` rounds 1 to 4, `a05_k2` rounds 1 and 2 | Table 6: alpha 0.5, 5 clients | 13 h |
 | 7 | `bird_central/sft` | Table 3, BIRD: centralized SFT (upper-bound reference) | 8.5 h |
 | 8 | `a05k10_sft` rounds 1 to 4, `a05k10_k2` rounds 1 and 2 (optional: runs only if a card is free) | Table 6: alpha 0.5, 10 clients; the row leaves the table if it does not run | 13 h |
 
-About 56.5 GPU hours left for rows 4 to 8 (estimate; 43.5 without row
-8): all of it in wall time on one card, near half on two (estimate). The parked
+About 54 GPU hours left for rows 4 to 8 (estimate; 41 without row 8): all of it in wall time on one card, near half on two (estimate). The parked
 lines are 66.5 h. The manuscript does not wait for any of them: it is
 completed with placeholders and marked guesses (`AGENTS.md`, Writing).
 
@@ -294,7 +295,7 @@ its log say whether the second runs 4 at a time cost them.
 
 | GPU | State | Known from |
 |---|---|---|
-| one card | the worker on the whole queue; `iid_sft/round_2` expected since about 14:06 (not confirmed; which card is not known) | result commits of 2026-11-29: one chain from 06:35 to 14:06 (`deepseek13b_sft/round_4`, the DeepSeek dev and variant rows, `iid_sft/round_1`) |
+| one card | the worker on the whole queue; `iid_sft/round_3` expected since about 16:29 (not confirmed; which card is not known) | result commits of 2026-11-29: one chain from 06:35 to 16:29 (`deepseek13b_sft/round_4`, the DeepSeek dev and variant rows, `iid_sft` rounds 1 and 2) |
 | the other card | no worker seen since 06:35 at the latest (not confirmed) | tasks ready from 06:35 waited until the chain reached them |
 
 ## Run now
@@ -363,7 +364,7 @@ its log say whether the second runs 4 at a time cost them.
 | 22 | `deepseek13b_k2/round_1`, `deepseek13b_sft/round_3`, each with its evaluation and publications | DeepSeek-Coder-1.3B on Spider: the method at 3 rounds against FedAvg SFT at 3 rounds | 1 h 48 min a FedAvg round with its evaluation (rounds 1 and 2, between publications); the DPO round not measured, 2.5 to 3 h (estimate) | FedAvg SFT rounds 1 and 2 read (64.00, 69.82), `deepseek13b_k2/round_1` read (75.08); `deepseek13b_sft/round_3` read 2026-11-29: 70.80 (`1b227ac9`), the method 4.29 above it (p 2.0e-9) |
 | 23 | `deepseek13b_k2/round_2`, `deepseek13b_sft/round_4` | the same at 4 rounds | 4 to 5 h (estimate) | read 2026-11-29: 76.20 (`64187e79`) against 70.80 (`04a21ef1`), 5.40 above (p 1.6e-13); FedAvg SFT round 4 equal to round 3 |
 | 32 | `deepseek13b_dev/*`, `deepseek13b_var/*` | the DeepSeek-Coder-1.3B rows on Spider dev and on Syn, Realistic and DK (no training, FedAvg SFT rounds 1 to 4, DPO + NLL rounds 1 and 2) | about 1.5 h (measured: 10:22 to 11:44) | read 2026-11-29 (`7e6d438d`, `2856eb7d`): at 4 rounds the method 5.32, 4.26, 5.31 and 6.92 above FedAvg SFT on dev, Syn, Realistic and DK (p 3.0e-6 to 0.0028) |
-| 39 | `iid_sft/round_1` to `round_4`, `iid_k2/round_1`, `round_2`, each with its evaluation | the 1.5B line on the IID split (`iid/k5`): FedAvg SFT against the method at 3 and 4 rounds, the second heterogeneity level | about 10.5 h left (estimate; round 1 trained 2 h 14 min) | round 1 read 2026-11-29: 72.15 (`5b6d49fc`), level with alpha 0.1 (72.43, p 0.59), peak reserved 19.88 GiB; round 2 expected since about 14:06 (not confirmed) |
+| 39 | `iid_sft/round_1` to `round_4`, `iid_k2/round_1`, `round_2`, each with its evaluation | the 1.5B line on the IID split (`iid/k5`): FedAvg SFT against the method at 3 and 4 rounds, the second heterogeneity level | about 8 h left (estimate; rounds 1 and 2 trained 2 h 14 min and 2 h 15 min) | rounds 1 and 2 read 2026-11-29: 72.15 and 74.80 (`5b6d49fc`, `6a8fccdf`), level with alpha 0.1 (72.43, 74.10; p 0.59, 0.20), peak reserved 19.88 GiB; round 3 expected since about 16:29 (not confirmed) |
 | 49 | `bird_local/client_1` to `client_5` (curves `local_bird_ddl_alpha01_s0/client_c`) | does federating pay on BIRD: SFT of each client alone on its own rows, 3 epochs, the recipe, prompt and evaluation of `bird_central`, each epoch evaluated on BIRD dev; mean, lowest and highest client against FedAvg SFT (43.68, 42.57) and the method (48.76) | about 11.5 h (estimate) | queued 2026-11-28 (`b8e4a44e`); fifth in the file order of 2026-11-28 (revised that night), after the IID line; one task per client |
 | 43 | `a05_sft/round_1` to `round_4`, `a05_k2/round_1`, `round_2`, each with its evaluation | the 1.5B line on `alpha_0.5/k5`: FedAvg SFT against the method at 3 and 4 rounds, a milder non-IID partition | about 13 h (estimate) | queued 2026-11-27 (`4a962ced`); sixth in the file order of 2026-11-28 (revised that night) |
 | 45 | `bird_central/sft` | centralized SFT on the union of the BIRD clients, 3 epochs, each with its evaluation on BIRD dev | about 8.5 h (estimate) | queued 2026-11-25 (`684723d7`); seventh in the file order of 2026-11-28 (revised that night: an upper-bound reference, after the setups and Local SFT) |

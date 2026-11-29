@@ -5,6 +5,16 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-29 (17:05): IID round 2
+
+- `iid_sft/round_2` (`ee5e475b`; training 2 h 15 min, peak reserved
+  19.88 GiB): 74.80 on Spider test (`6a8fccdf`), 2.65 above round 1
+  (98 questions against 41, p 1.5e-6) and 0.70 above round 2 on alpha
+  0.1 (74.10; 67 against 52, p 0.20); execution errors 164 (alpha 0.1:
+  183). No partition gap separated after two FedAvg SFT rounds.
+- Queue: round 2 trained about 14:07 to 16:23, on the same chain; still
+  no result from a second card. The status has not been received.
+
 ## 2026-11-29 (16:00): DeepSeek-Coder-1.3B at 4 rounds, its rows on the other Spider sets; IID round 1
 
 - `deepseek13b_k2/round_2` (`6c655a7d`; 3,600 pairs against 8,276 in
