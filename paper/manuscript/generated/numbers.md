@@ -83,6 +83,13 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{bird}{k0}{2}` | 250 | d246d243 |
 | `\nwr{bird}{k0}{2}` | 624 | d246d243 |
 | `\ts{bird}{k0}{2}` | 35.27 | d246d243 |
+| `\ex{bird}{k0}{3}` | 45.31 | 6e216115 |
+| `\lvl{bird}{k0}{3}{simple}` | 52.97 | 6e216115 |
+| `\lvl{bird}{k0}{3}{moderate}` | 36.21 | 6e216115 |
+| `\lvl{bird}{k0}{3}{challenging}` | 25.52 | 6e216115 |
+| `\nerr{bird}{k0}{3}` | 157 | 6e216115 |
+| `\nwr{bird}{k0}{3}` | 682 | 6e216115 |
+| `\ts{bird}{k0}{3}` | 36.83 | 6e216115 |
 | `\ex{bird}{k2}{3}` | 46.22 | 7e36808c |
 | `\lvl{bird}{k2}{3}{simple}` | 53.08 | 7e36808c |
 | `\lvl{bird}{k2}{3}{moderate}` | 36.85 | 7e36808c |
@@ -552,6 +559,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{k2}{3}{feddpo}{3}` | 94 | Table 4, BIRD dev; Table S6, BIRD dev |
 | `\tsgain{bird}{k2}{3}{feddpo}{3}` | -0.13 | Table 4, BIRD dev; Table S6, BIRD dev |
 | `\tsgap{bird}{k2}{3}{feddpo}{3}` | 0.13 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gain{bird}{k2}{3}{k0}{3}` | -0.91 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gap{bird}{k2}{3}{k0}{3}` | 0.91 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nfix{bird}{k2}{3}{k0}{3}` | 122 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nbrk{bird}{k2}{3}{k0}{3}` | 136 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgain{bird}{k2}{3}{k0}{3}` | -2.22 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgap{bird}{k2}{3}{k0}{3}` | 2.22 | Table 4, BIRD dev; Table S6, BIRD dev |
 | `\gain{bird}{k2}{3}{k2}{4}` | +2.54 | Table S4, BIRD dev |
 | `\gap{bird}{k2}{3}{k2}{4}` | 2.54 | Table S4, BIRD dev |
 | `\nfix{bird}{k2}{3}{k2}{4}` | 73 | Table S4, BIRD dev |
@@ -765,6 +778,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{feddpo}{4}{fixed}{4}` | 83 | 73 | 0.47 | 95 | 73 | 0.10 |  |
 | `{bird}{k2}{3}{fedavgp}{3}` | 81 | 128 | 0.0014 | 77 | 109 | 0.023 |  |
 | `{bird}{k2}{3}{feddpo}{3}` | 75 | 94 | 0.17 | 86 | 88 | 0.94 |  |
+| `{bird}{k2}{3}{k0}{3}` | 122 | 136 | 0.42 | 105 | 139 | 0.034 |  |
 | `{bird}{k2}{3}{k2}{4}` | 73 | 34 | 2.1e-4 | 74 | 35 | 2.4e-4 |  |
 | `{bird}{k2}{3}{rft}{3}` | 87 | 115 | 0.057 | 77 | 103 | 0.062 |  |
 | `{bird}{k2}{4}{fedavgp}{4}` | 62 | 149 | 1.9e-9 | 63 | 136 | 2.5e-7 |  |

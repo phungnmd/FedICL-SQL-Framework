@@ -2,15 +2,18 @@
 
 ## Status
 
-First among the open tasks since 2026-11-29 night (owner; `fedicl-sql`
-`442aa936`): `bird_k0/round_3` with its evaluation, the BIRD line
-without warm-up rounds at 3 total rounds. It fills the row "No warm-up
-rounds" of Table 4 (BIRD dev, 3 rounds) and is read against
-`bird_k2/round_1` (46.22) and `bird_sft/round_3` (43.68). A worker
-reads the new queue at its next pull (each publication pulls): the
-card that finishes its task first takes it, no restart is needed.
-Round 4 of the line is parked until round 3 is read (rule under the
-order table).
+Read 2026-11-30 morning (`fedicl-sql` `6e216115`, published 04:47):
+`bird_k0/round_3`, the BIRD line without warm-up rounds at 3 total
+rounds, is 45.31 on BIRD dev: 0.91 below `bird_k2/round_1` (46.22;
+p 0.42) and 1.63 above `bird_sft/round_3` (43.68; p 0.15). On the
+generated suite (scored on the Mac, `df934cc4`) it is 36.83: 2.22 below
+the method (39.05; p 0.034) and 0.39 below FedAvg SFT (37.22). By the
+rule set before the result this is "below without a separation", and
+`bird_k0/round_4` (about 8 h) would move into the queue. It has not
+been moved: the owner decides (the text now states the measured
+difference under EX and TS and claims no EX gain of the warm-up
+rounds). Also read: `bird_iid_sft/round_3` is 42.76 on BIRD dev
+(`9ee9371d`, 03:41; alpha 0.1 at round 3: 43.68).
 
 Two cards ran at once on the evening of 2026-11-29 (read from the
 publication times; step 1 of `Run now` asks for the status). Read at
@@ -63,7 +66,7 @@ does not hold):
 | 1 | `feddpo/round_2` with its evaluations (test, dev) | Table 3, Spider: FedDPO | done 2026-11-29 02:13 (73.31 test, 72.05 dev) |
 | 2 | `pooled_k2` rounds 1 and 2 with their evaluations, `pooled_dev/*` (Spider dev) | Table 4, Spider: Clients pooled (the DPO + NLL rounds at one site, no aggregation) | done 2026-11-29 04:23 (77.08, 78.95 test) |
 | 3 | `deepseek13b_sft` rounds 3 and 4, `deepseek13b_k2/round_2`, their rows on Spider dev and the variant sets (`deepseek13b_dev/*`, `deepseek13b_var/*`) | Table 5, Spider: DeepSeek-Coder-1.3B, the third model | done 2026-11-29 11:44 (76.20 against 70.80) |
-| first | `bird_k0/round_3` with its evaluation (queued 2026-11-29 night) | Table 4, BIRD: No warm-up rounds, 3 rounds (Table S5 once the test suite is scored on the Mac) | 8 h |
+| first | `bird_k0/round_3` with its evaluation (queued 2026-11-29 night) | Table 4, BIRD: No warm-up rounds, 3 rounds; Table S6 under test-suite accuracy | done 2026-11-30 04:47 (45.31; suite 36.83) |
 | 4 | `bird_iid_sft` rounds 2 to 4, `bird_iid_k2` rounds 1 and 2 | Table 6, BIRD: IID | 25 h (`iid_sft/round_3` on Spider and `bird_iid_sft/round_1` are published) |
 | 5 | `bird_local/client_1` to `client_5` | Table 3, BIRD: Local SFT (mean, lowest and highest client) | 11.5 h |
 | 6 | `bird_a05_sft` rounds 1 to 4, `bird_a05_k2` rounds 1 and 2 | Table 6, BIRD: alpha 0.5, 5 clients | 28 h |

@@ -235,15 +235,16 @@ reach \ex{spider}{fixed}{4}\%. Two rounds without it, which are FedDPO,
 reach \ex{spider}{feddpo}{4}\%, \gap{spider}{feddpo}{4}{fixed}{4} points
 lower.
 
-The warm-up rounds \expect{raise} EX on BIRD dev and do not change it
-on Spider test. Without them, every round is a preference round, and the first one
+The warm-up rounds change EX little at equal rounds and raise TS.
+Without them, every round is a preference round, and the first one
 samples from the pretrained model. On BIRD dev, \method{} without
 warm-up rounds reaches \ex{bird}{k0}{2}\% after two rounds,
 \gap{bird}{fedavg}{2}{k0}{2} points above the \ex{bird}{fedavg}{2}\% of
 FedAvg SFT after as many rounds, and \ex{bird}{k0}{3}\% after three
 rounds, \gap{bird}{k2}{3}{k0}{3} points below the \ex{bird}{k2}{3}\% of
 \method{} with its \setting{rounds.warmup} warm-up rounds
-(Table~\ref{tab:ablation}). The
+(Table~\ref{tab:ablation}) and \tsgap{bird}{k2}{3}{k0}{3} points below
+it under TS (Table~\ref{tab:ts} in the Supplementary Materials). The
 pretrained model leaves more BIRD training questions without a correct
 sample, and thus without a pair, than the model after the warm-up rounds
 (Section~\ref{sec:warmup}). On Spider test after

@@ -5,6 +5,45 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (morning): BIRD without warm-up rounds at 3 rounds, IID round 3 on BIRD read
+
+Pulled `fedicl-sql` to `6e216115`; suite scores committed there as
+`df934cc4` (local).
+
+- `bird_k0/round_3` (`6e216115`, 04:47), BIRD dev, 3 total rounds, no
+  warm-up: EX 45.31 (simple 52.97, moderate 36.21, challenging 25.52;
+  157 execution errors, 682 wrong results), after 41.85 and 43.02 at
+  rounds 1 and 2 (round 2 to 3: 82 questions against 47, p 0.0026).
+
+  | Against, at 3 rounds | EX | Difference | Questions | p | TS | Difference | Questions | p |
+  |---|---|---|---|---|---|---|---|---|
+  | The method (`bird_k2/round_1`) | 46.22 | 0.91 below | 122 / 136 | 0.42 | 39.05 | 2.22 below | 105 / 139 | 0.034 |
+  | FedAvg SFT (`bird_sft/round_3`) | 43.68 | 1.63 above | 151 / 126 | 0.15 | 37.22 | 0.39 below | | |
+
+  TS on the generated suite of BIRD dev, scored on the Mac
+  (`audits/protocol_v2/test_suite/qwen15b_bird_dev_k0_r3`; EX of both
+  rows reproduced; on the questions with a counted variant the method is
+  3.03 above, p 0.0041).
+- Reading. Under EX the warm-up rounds are not separated on BIRD (as on
+  Spider test, 78.02 against 78.20 at 4 rounds); under TS the line
+  without them is below the method and not above FedAvg SFT, the same
+  picture as on Spider dev and its variants. By the rule set on
+  2026-11-29 this is "below without a separation" and
+  `bird_k0/round_4` would move into the queue; not moved, the owner
+  decides.
+- Paper: Table 4 and Table S6 have the row. Section 5.3 opens "The
+  warm-up rounds change EX little at equal rounds and raise TS" (the
+  marked guess is gone) and gives the 2.22 points under TS; the
+  Discussion paragraph on the warm-up rounds names BIRD dev under TS.
+  `CLAIMS.md`, B5 and limit 5: no EX gain of the warm-up rounds is
+  claimed on either benchmark. No `??` is left in the main PDF; 22 and
+  8 pages, lint 0 STOP.
+- `bird_iid_sft/round_3` (`9ee9371d`, 03:41): 42.76 on BIRD dev, after
+  38.46 and 41.40; alpha 0.1 at round 3 is 43.68. An intermediate round:
+  Table 6 needs round 4 of `bird_iid_sft` and of `bird_iid_k2`.
+- Not in yet: BIRD centralized SFT, local SFT of clients 2 to 5, IID
+  round 4 and its preference rounds, the alpha 0.5 lines.
+
 ## 2026-11-30 (night): three points of the fresh read in the text (minor 8, 10, 11)
 
 - Minor 8: Section 4.4 names SPFT-SQL as the source of the learning rate
