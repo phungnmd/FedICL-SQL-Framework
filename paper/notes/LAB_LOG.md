@@ -5,6 +5,42 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-29 (evening): the federated setups move to BIRD
+
+- Decision (owner): the setups of Table 6 (IID, alpha 0.5 with 5 and
+  with 10 clients) run on BIRD train, read on BIRD dev; BIRD stays the
+  main dataset. Reasons: the main rows, the baselines and the ablations
+  are on BIRD, so the heterogeneity sweep is read there; on Spider the
+  IID split is level with alpha 0.1 after 1 and 2 FedAvg SFT rounds
+  (72.15 and 74.80 against 72.43 and 74.10; p 0.59, 0.20).
+- Splits (`fedicl-sql` `46983fc8`): `iid/k5`, `alpha_0.5/k5`,
+  `alpha_0.5/k10` of BIRD train, the 9,428 rows of `alpha_0.1/k5`, split
+  seed 42, `--min-client-dbs` 5 (3 with 10 clients). Per client:
+
+  | Split | Questions | Databases | Hard or extra | Tiers held |
+  |---|---|---|---|---|
+  | IID k5 | 1,432 to 2,712 | 13 to 14 | 40 to 43% | 4 at every client |
+  | alpha 0.5 k5 | 1,273 to 2,830 | 9 to 19 | 34 to 55% | 2, 2, 3, 3, 4 |
+  | alpha 0.1 k5 | 683 to 3,059 | 5 to 18 | 25 to 58% | 1, 1, 1, 3, 4 |
+  | alpha 0.5 k10 | 255 to 1,541 | 3 to 10 | 26 to 53% | 1 to 4 |
+
+  The recipe is NIID-Bench's label Dirichlet as its code has it (equal
+  share cap, redraw to a minimum), with the tier as label and the
+  database as unit; the alpha values and client counts are within those
+  of `FEDERATED_DATA_SETUP.md`, section 2.5 (alpha values of FlexLoRA,
+  FedSA-LoRA, FedDF and FedCO read through a summary only).
+- Queue (`0d98fb7c`): `bird_iid`, `bird_a05`, `bird_a05k10` (last,
+  optional), the commands of `bird_sft` and `bird_k2` with the split,
+  stage labels, roots and arm names changed; a test checks that alone.
+  `iid_sft` rounds 1 to 3 on Spider stay (information, no table); its
+  round 4, `iid_k2` and the Spider alpha 0.5 lines are parked unchanged.
+  About 28 h a BIRD setup (estimate); memory not measured, expected as
+  `bird_sft` (19.86 GiB) since the longest rows are the same.
+- Paper: Table 2 and Table 6 list the BIRD partitions (alpha 0.1, 0.5,
+  IID, 0.5 with 10 clients) and Spider alpha 0.1; Section 4.2, the
+  Supplementary section on the setups, Section 5.4 and the limits in
+  Section 6 name BIRD train. `CLAIMS.md` D3 waits.
+
 ## 2026-11-29 (17:05): IID round 2
 
 - `iid_sft/round_2` (`ee5e475b`; training 2 h 15 min, peak reserved

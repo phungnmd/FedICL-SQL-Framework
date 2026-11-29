@@ -38,7 +38,7 @@ Writing).
 |---|---|---|
 | Student (deployed alone) | Qwen2.5-Coder-1.5B-Instruct with LoRA, SQL-only output | fixed |
 | Other student models (owner, 2026-11-22) | Qwen2.5-Coder-0.5B-Instruct and deepseek-coder-1.3b-instruct run the Spider line of the 1.5B with the model changed (FedAvg SFT rounds 1 to 4, DPO + NLL rounds 1 and 2 from FedAvg SFT round 2), each through its own chat template. DeepSeek's tokenizer is loaded from its `tokenizer.json` and gives longer sequences (up to 8,238 tokens), so its length limit is 8,704; no row is cut or refused for any model | 0.5B running (Spider test): 54.40 without training, 58.13 and 60.60 after FedAvg SFT rounds 1 and 2, 65.86 after one DPO + NLL round from round 2 (5.26 above its start, p 1.9e-12; the 1.5B 3.36), 62.69 after FedAvg SFT round 3: at 3 rounds the method is 3.17 above FedAvg SFT (p 1.3e-05; the 1.5B 2.75). At 4 rounds 66.19 against 64.09 (+2.10, p 0.0056; the 1.5B 3.49): the second DPO + NLL round adds 0.33 (p 0.62) and FedAvg SFT still rises (+1.40 in round 4, p 0.0059), so the gap narrows and the level FedAvg SFT reaches is not measured. DeepSeek running as `deepseek13b`: 55.85 without training on the fixed tokenizer, 64.00 and 69.82 after FedAvg SFT rounds 1 and 2, no DPO + NLL round read (its first base row, EX 0.00, came from a tokenizer that dropped whitespace and is not a result; `LAB_LOG.md`, 2026-11-22) |
-| Clients | 5 clients on Spider train (8,659 rows, 146 databases), split `federated/alpha_0.1/k5` (split seed 42): every database whole at one client, Dirichlet (alpha 0.1) over four complexity tiers of the databases; private rows never leave a client. A second set since 2026-11-19: 5 clients on BIRD train with evidence (9,428 rows), split `federated/alpha_0.1/k5`, read on BIRD dev. BIRD is the main dataset of the paper and Spider carries the breadth rows (owner, 2026-11-25; section 3.4). The paper has four federated setups, five with the optional `alpha_0.5/k10` (section 3.4): these two, and on Spider `iid/k5`, `alpha_0.5/k5` and `alpha_0.5/k10`, all three built | built 2026-11-17 after `FEDERATED_DATA_SETUP.md`; whether it poses a problem is open, section 4 |
+| Clients | 5 clients on Spider train (8,659 rows, 146 databases), split `federated/alpha_0.1/k5` (split seed 42): every database whole at one client, Dirichlet (alpha 0.1) over four complexity tiers of the databases; private rows never leave a client. A second set since 2026-11-19: 5 clients on BIRD train with evidence (9,428 rows), split `federated/alpha_0.1/k5`, read on BIRD dev. BIRD is the main dataset of the paper and Spider carries the breadth rows (owner, 2026-11-25; section 3.4). The paper has four federated setups, five with the optional `alpha_0.5/k10` (section 3.4): these two, and on BIRD `iid/k5`, `alpha_0.5/k5` and `alpha_0.5/k10` (owner, 2026-11-29; the same 9,428 rows, split seed 42). The Spider splits of the same names are built; FedAvg SFT rounds 1 to 3 on Spider `iid/k5` run for information only | built 2026-11-17 after `FEDERATED_DATA_SETUP.md`; whether it poses a problem is open, section 4 |
 | Teacher | Qwen2.5-Coder-7B-Instruct, frozen, at the server, on public data only | not part of the method (owner, 2026-11-17); a research direction, section 4 |
 | Public data | for the Spider clients, BIRD train with evidence (9,428 rows); SynSQL-2.5M may replace or join it. For the BIRD clients it would be Spider train (section 4, item 10); no server stage has run | fixed for the Spider clients |
 | Decoding | greedy, no repetition penalty (the code sets 1.0 and never reads the model's generation config) | fixed |
@@ -249,9 +249,16 @@ client joins every round.
 |---|---|---|---|
 | BIRD | 5 | `alpha_0.1/k5` | run |
 | Spider | 5 | `alpha_0.1/k5` | run |
-| Spider | 5 | `iid/k5` | queued (`iid_sft`, `iid_k2`), fourth, about 13 h |
-| Spider | 5 | `alpha_0.5/k5` | queued (`a05_sft`, `a05_k2`), sixth, about 13 h |
-| Spider | 10 | `alpha_0.5/k10` | queued (`a05k10_sft`, `a05k10_k2`), last and optional, about 13 h: it runs only if a card is free, and its row leaves the table otherwise |
+| BIRD | 5 | `iid/k5` | queued (`bird_iid_sft`, `bird_iid_k2`), fourth, about 28 h |
+| BIRD | 5 | `alpha_0.5/k5` | queued (`bird_a05_sft`, `bird_a05_k2`), sixth, about 28 h |
+| BIRD | 10 | `alpha_0.5/k10` | queued (`bird_a05k10_sft`, `bird_a05k10_k2`), last and optional, about 28 h: it runs only if a card is free, and its row leaves the table otherwise |
+
+The setups moved from Spider to BIRD on 2026-11-29 (owner): BIRD is the
+main dataset, so the heterogeneity sweep is read where the main rows
+are. On Spider, FedAvg SFT on `iid/k5` is level with `alpha_0.1/k5`
+after 1 and 2 rounds (72.15 and 74.80 against 72.43 and 74.10; p 0.59,
+0.20); its round 3 is the last Spider IID row, kept in the notes. The
+Spider setup lines are parked (`queues/parked.toml`).
 
 Seeds (owner, 2026-11-26; revised 2026-11-28): every row keeps one
 training seed with per-question McNemar tests. The second training seed
@@ -267,12 +274,13 @@ client updates by round, which exist and go into tables.
 
 Order of the open rows (owner, 2026-11-28, revised that night;
 `PIPELINE_NEXT.md`), the control, federated DPO as published on Spider
-and the clients pooled on Spider being done: DeepSeek-Coder-1.3B on Spider;
-the IID setup; local SFT on BIRD; the alpha 0.5 setup of 5 clients;
-centralized SFT on BIRD (an upper-bound reference); the setup of 10
-clients last and optional. What can still decide the paper comes first:
-the setups the journal requires and Local SFT (whether federating pays
-for a client). About 65 GPU hours (52 without the last setup).
+and the clients pooled on Spider and DeepSeek-Coder-1.3B on Spider
+being done: the IID setup on BIRD; local SFT on BIRD; the alpha 0.5
+setup of 5 clients on BIRD; centralized SFT on BIRD (an upper-bound
+reference); the BIRD setup of 10 clients last and optional. What can
+still decide the paper comes first: the setups the journal requires and
+Local SFT (whether federating pays for a client). About 104 GPU hours
+(76 without the last setup).
 
 Parked, ready if a reviewer of the journal asks (2026-11-28; hours in
 `PIPELINE_NEXT.md`). With queue lines (`fedicl-sql/queues/parked.toml`):
@@ -281,12 +289,14 @@ seed, the on-policy round without NLL on BIRD (`bird_nonll`), the vote
 of 16 samples (`bird_vote`), wrong-result rejects first on BIRD
 (`bird_wrfirst`), RFT round 2 on Spider, the 1.5B rows by round and the
 0.5B rows on Syn, Realistic and DK (`spider_sets_var`, `qwen05b_var`);
-66.5 h. Without queue lines: FedProx SFT on BIRD and on Spider,
+66.5 h. The Spider setups (IID round 4 and the method, alpha 0.5 with 5
+and with 10 clients), 34 h, parked on 2026-11-29 when the setups moved
+to BIRD. Without queue lines: FedProx SFT on BIRD and on Spider,
 `bird_k0` rounds 3 and 4, k = 3 on BIRD, DeepSeek-Coder-1.3B on BIRD, `bird_k2/round_3` with `bird_sft/round_5`,
 the clients pooled on BIRD, local SFT on Spider.
 
 Not planned: a second seed of the other rows, partial participation, 20
-or more clients, a heterogeneity sweep on BIRD, the server
+or more clients, the server
 pre-training, one federation over the BIRD and the Spider clients.
 
 Columns: EX, easy, medium, hard, extra, execution errors, executable SQL
