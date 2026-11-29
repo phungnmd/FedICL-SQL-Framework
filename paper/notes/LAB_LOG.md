@@ -5,6 +5,37 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-29 (late): pass on the presentation of the manuscript
+
+A read of the whole PDF for voice, structure, flow, figures and tables,
+then the fixes by three helpers on Opus (text, tables, figures). No
+number, test or Holm family changed: `generated/numbers.tex`,
+`numbers.md` and `missing.txt` are byte-identical before and after.
+
+- Text: the warm-up paragraph of 5.3 keeps EX; its part on TS moved to
+  5.4 with Table 6. The results paragraph of Section 1 holds four
+  findings. The abstract and the conclusion give the cost as GPU minutes
+  on BIRD. The conclusion has three paragraphs. Section 4.4 is three
+  paragraphs. 5.5 has one new sentence on the labeling time on BIRD (the
+  reason, longer queries, is read from the committed counts: about as
+  many samples as on Spider, the same 16 threads, gold SQL queries over
+  the time limit on BIRD only).
+- Tables: the ablation table is one table with BIRD dev and Spider test
+  side by side; three rows are blank on one side. This replaces the two
+  panels without blank cells of 2026-11-28 (`OUTLINE.md`, 5.3). An
+  adjusted p below 0.001 prints as `<0.001` in the cells (`p_cell`); the
+  text macros keep the scientific form. The cost table has no "Sent"
+  column; its caption gives the adapter size. Every table float is
+  centered, as the template of the journal asks and LESFT shows.
+- Figures: Fig. 4 has the execution errors at the bottom of each bar and
+  a count on each part; Figs. 3 and 4 are 78 and 76 mm high; Fig. 2
+  writes the loss with the letter of Eq. (4), and its two centered
+  ellipses, which fell back to a font other than Arial, are plain ones.
+- Left as it was: the rows of Table 2 (its tests are a Holm family), the
+  row without warm-up rounds of Table 6, the detail on Liu et al. in
+  2.2, the text on Table 5 (rows wait), the `\small` of the cost table,
+  the JIIS charts (the counts of Fig. 4 do not fit bars at 119 mm).
+
 ## 2026-11-29 (22:30): IID round 3 on Spider, IID round 1 on BIRD, local SFT of BIRD client 1 at 2 epochs
 
 Read from the committed predictions and records (`fedicl-sql` at

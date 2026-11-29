@@ -46,19 +46,25 @@ on data held in one place.
 \caption{Local supervision on one BIRD training question within
 client~$k$. \panel{a}~In FedAvg SFT, the prompt and the gold SQL query
 define the NLL loss, and the database is not queried. \panel{b}~In the
-first preference round of \method, the $N = {}$\setting{pref.samples}
-samples executed on the database are eight correct, one incorrect result
-and one execution error, and the table shows the
-$M = {}$\setting{pref.pairs} pairs of two identical correct samples with
+first preference round of \method, the client executes
+$N = {}$\setting{pref.samples} samples on the database: eight are
+correct and all the same query (SQL~1), one returns an incorrect result
+(SQL~2) and one fails to execute (SQL~3). Each of the
+$M = {}$\setting{pref.pairs} pairs sets a correct sample against one of
 the incorrect ones.}
 \label{fig:idea}
 \end{figure}
 
 Executing queries sampled from the model on the client's database and
 comparing their results with that of the gold SQL query turns the one
-gold SQL query of a question into several labeled queries of the model's
-own, correct and incorrect (Fig.~\ref{fig:idea}). Only the client can
-produce these labels, since only the client holds the database.
+gold SQL query of a question into several of the model's own queries,
+each labeled correct or incorrect (Fig.~\ref{fig:idea}). Only the client
+can produce these labels, since only the client holds the database.
+Training on the correct samples alone would leave the incorrect ones
+unused, whereas a pair of a correct and an incorrect sample of the same
+question marks which queries of the model are incorrect, and a DPO term
+on the pair raises the likelihood of the correct query relative to that
+of the incorrect one.
 
 We propose \method, a federated learning framework for Text-to-SQL that
 trains on this execution-derived supervision (Section~\ref{sec:method}).
@@ -77,21 +83,20 @@ We evaluate \method{} with the SLM \setting{model} (\setting{model.size}
 parameters)~\cite{hui2024qwen25coder} on BIRD~\cite{li2023bird} and
 Spider~\cite{yu2018spider}, with \fact{split.bird.a0.1.k5.clients}
 clients that hold disjoint sets of databases and all take part in every
-round. At \setting{rounds.total} rounds, \method{} is
-\gap{bird}{fedavg}{4}{k2}{4} points of execution accuracy (EX) above
-FedAvg SFT on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on Spider
-test; further rounds of FedAvg SFT do not close the gap, and neither
-does FedAvg SFT trained with the settings of the preference rounds. On Spider
-test, it is also \gap{spider}{central}{3}{k2}{4} points above centralized
-SFT on the pooled data of the clients, which does not differ
-significantly from FedAvg SFT: training on execution at the clients
-gives more than pooling their gold SQL queries. It is also above
-FedDPO, run on the first execution-labeled pairs of \method, on both
-benchmarks, and on BIRD dev also under test-suite accuracy (TS). Against FedAvg SFT,
-execution errors fall by about half on both benchmarks. With the settings of the preference rounds held
-equal, \method{} is also above the variant trained without the
-preference term on BIRD dev. Each difference in EX or TS named here is
-significant under the test of Section~\ref{sec:stat-test}.
+round. At the same number of rounds, \method{} is significantly above
+FedAvg SFT, by \gap{bird}{fedavg}{4}{k2}{4} points of execution accuracy
+(EX) on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} on Spider test, a
+gap that neither further rounds of FedAvg SFT nor FedAvg SFT with the
+training settings of the preference rounds closes. On Spider test, it is
+also significantly above centralized SFT on the pooled data of the
+clients, by \gap{spider}{central}{3}{k2}{4} points: training on
+execution at the clients gives more than pooling their gold SQL queries.
+It is significantly above FedDPO on both benchmarks, by
+\gap{bird}{k2}{4}{feddpo}{4} points on BIRD dev and
+\gap{spider}{k2}{4}{feddpo}{4} on Spider test, with FedDPO trained on the
+execution-labeled pairs of the first preference round of \method.
+Against FedAvg SFT, \method{} makes about half as many execution errors
+on both benchmarks.
 
 Our contributions are as follows:
 \begin{itemize}
@@ -103,7 +108,9 @@ Text-to-SQL that uses it.
 rounds start from FedAvg SFT warm-up rounds, each communication round is
 one step of sampling, labeling and training for all clients, with the
 global model of the round as their common reference model, and only the
-LoRA adapter and its integer weight leave a client.
+LoRA adapter and the count that weights it in the server average, the
+client's number of questions in a warm-up round and of pairs in a
+preference round, leave a client.
 \item We show that it is above FedAvg SFT and FedDPO at the same number
 of rounds and, on Spider test, above centralized SFT on the pooled data
 of the clients; we analyze where the gain comes from and what each

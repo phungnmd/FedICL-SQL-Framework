@@ -111,6 +111,12 @@ def p_tex(p: float) -> str:
     return f"${m.group(1)}\\times10^{{-{m.group(2)}}}$" if m else s
 
 
+def p_cell(p: float) -> str:
+    """The p as a table cell prints it: below 0.001 as <0.001, otherwise as p_tex. The macros
+    of the text (\\pval, \\padj) keep p_tex."""
+    return "${<}0.001$" if p < 0.001 else p_tex(p)
+
+
 def holm(ps: dict) -> dict:
     """Holm-adjusted p of every test of one family (key -> exact p)."""
     order = sorted(ps, key=lambda k: ps[k])
@@ -141,7 +147,7 @@ class Data:
             a, b, kind = self._pending[int(m.group(1))]
             t = self._tests[(a, b)]
             adj = t["padj"] if kind == "ex" else t["tspadj"]
-            return p_tex(adj) + ("\\textsuperscript{*}" if adj < ALPHA else "")
+            return p_cell(adj) + ("\\textsuperscript{*}" if adj < ALPHA else "")
         return re.sub(r"<<P(\d+)>>", cell, text)
 
     def run(self, key: tuple, where: str) -> dict | None:
@@ -458,25 +464,34 @@ def run_value(d: Data, k_: tuple, m: str, where: str, label: str) -> str:
 
 def table_ablation(d: Data) -> str:
     """Table 4: the parts of a preference round, each row against the method at the same rounds, EX,
-    in two panels, BIRD dev and Spider test, each with the rows run on that benchmark only (owner,
-    2026-11-28: no blank cells). Test-suite accuracy on BIRD dev is in the Supplementary Materials
-    (table_ts)."""
-    lines = ["\\toprule", row(["", "EX", "$\\Delta$", "$p$"])]
-    for i, ds in enumerate(("bird", "spider")):
+    with BIRD dev and Spider test side by side; the rows are those of ABLATION run on either
+    benchmark, and a row not run on one is blank there. Test-suite accuracy on BIRD dev is in the
+    Supplementary Materials (table_ts)."""
+    sets = ("bird", "spider")
+    lines = ["\\toprule",
+             row([""] + [f"\\multicolumn{{3}}{{c}}{{{SET_NAME[ds]}}}" for ds in sets]),
+             "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}",
+             row([""] + ["EX", "$\\Delta$", "$p$"] * len(sets)), "\\midrule"]
+    # the model every row starts its preference rounds from: no test
+    cells = [f"FedAvg SFT, {WARMUP} rounds"]
+    for ds in sets:
         where = f"Table 4, {SET_NAME[ds]}"
-        lines += ["\\midrule", row([f"\\multicolumn{{4}}{{@{{}}l}}{{\\panel{{{'ab'[i]}}}~{SET_NAME[ds]}}}"]), "\\midrule"]
-        # the model every row starts its preference rounds from: no test
-        lines.append(row([f"FedAvg SFT, {WARMUP} rounds", run_value(d, key(ds, "fedavg", WARMUP), "ex", where, where), "", ""]))
-        for label, r, rows in ABLATION:
-            lines += ["\\addlinespace", row([f"\\multicolumn{{4}}{{@{{}}l}}{{\\textit{{{label}}}}}"])]
-            for name, line, only in rows:
+        cells += [run_value(d, key(ds, "fedavg", WARMUP), "ex", where, where), "", ""]
+    lines.append(row(cells))
+    for label, r, rows in ABLATION:
+        lines += ["\\addlinespace", row([f"\\multicolumn{{{1 + 3 * len(sets)}}}{{@{{}}l}}{{\\textit{{{label}}}}}"])]
+        for name, line, only in rows:
+            cells = [name]
+            for ds in sets:
                 if only and ds not in only:
+                    cells += ["", "", ""]
                     continue
+                where = f"Table 4, {SET_NAME[ds]}"
                 me, k_ = key(ds, "k2", r), key(ds, line, r)
-                lines.append(row([name, run_value(d, k_, "ex", where, where)]
-                                 + (["", ""] if line == "k2" else against_method(d, where, me, k_, "ex"))))
+                cells += [run_value(d, k_, "ex", where, where)] + (["", ""] if line == "k2" else against_method(d, where, me, k_, "ex"))
+            lines.append(row(cells))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrl@{}", lines)
+    return tabular("@{}lrrlrrl@{}", lines)
 
 
 def table_ts(d: Data) -> str:
@@ -879,30 +894,31 @@ def minutes_of_steps(steps: list[float]) -> list[str]:
 
 def table_cost(c: dict) -> str:
     """Table 8: what the clients train on in a round (questions; in a preference round the
-    questions that yield pairs, and the pairs), its time by step and megabytes a client sends.
-    Sampling and training run on the GPU and have a total; the labels are SQL executed on the
-    CPU and stand apart (owner, 2026-11-27). The label time is the elapsed time of that step,
-    run on the threads of `\\setting{pref.label_threads}`, not CPU time."""
+    questions that yield pairs, and the pairs) and its time by step. Sampling and training run on
+    the GPU and have a total; the labels are SQL executed on the CPU and stand apart (owner,
+    2026-11-27). The label time is the elapsed time of that step, run on the threads of
+    `\\setting{pref.label_threads}`, not CPU time. What a client sends, one adapter in every round,
+    is the same in both setups and its caption states it once (`\\fact{cost.bird.adapter_mb}`)."""
+    if c["cost.bird.adapter_bytes"] != c["cost.spider.adapter_bytes"]:
+        raise SystemExit("the adapters of the two setups differ in size; the caption of Table 8 states one")
     lines = ["\\toprule",
-             row(["", "", "\\multicolumn{2}{c}{Trained on}", "\\multicolumn{3}{c}{GPU minutes}", "Labeling", ""]),
+             row(["", "", "\\multicolumn{2}{c}{Trained on}", "\\multicolumn{3}{c}{GPU minutes}", "Labeling"]),
              "\\cmidrule(lr){3-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-8}",
-             row(["Clients' data", "Round", "Questions", "Pairs", "Sampling", "Training", "Total", "Minutes",
-                  "Sent (MB)"]),
+             row(["Clients' data", "Round", "Questions", "Pairs", "Sampling", "Training", "Total", "Minutes"]),
              "\\midrule"]
     for i, ds in enumerate(("bird", "spider")):
-        mb = f"{c[f'cost.{ds}.adapter_bytes'] / 1e6:.1f}"
         t = c[f"cost.{ds}.sft.train"]
         lines.append(row([TRAIN_NAME[ds] + " train", "FedAvg SFT", count(c[f"cost.{ds}.pref1.questions"]), "",
-                          "", minutes(t), minutes(t), "", mb]))
+                          "", minutes(t), minutes(t), ""]))
         for r in range(1, ROUNDS - WARMUP + 1):
             s, la, tr = (c[f"cost.{ds}.pref{r}.{k_}"] for k_ in ("sample", "label", "train"))
             lines.append(row(["", f"Preference round {r}", count(c[f"cost.{ds}.pref{r}.paired"]),
                               count(c[f"cost.{ds}.pref{r}.pairs"]), *minutes_of_steps([s, tr]),
-                              minutes(s + tr), minutes(la), mb]))
+                              minutes(s + tr), minutes(la)]))
         if i == 0:
             lines.append("\\midrule")
     lines.append("\\bottomrule")
-    return tabular("@{}llrrrrrrr@{}", lines, sep="2.5pt", size="\\small")
+    return tabular("@{}llrrrrrr@{}", lines, sep="2.5pt", size="\\small")
 
 
 # ---------------------------------------------------------------- macros

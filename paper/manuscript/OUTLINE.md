@@ -257,8 +257,10 @@ counts.
   sentences with Table S7 (owner, 2026-11-28); C7 what execution can
   label differs by client, two sentences (owner, 2026-11-28, third revision). C3 is not in Section 5.2: it stands in S6.4 with Table S6 (owner, 2026-11-28, fourth revision).
 - 5.3 Ablation study (`sec:ablation`; Table 4). The parts of a
-  preference round; EX in two panels, BIRD dev and Spider test, each
-  with the rows run on that benchmark and no blank cell (owner, 2026-11-28, fourth revision), each
+  preference round; EX in one table with BIRD dev and Spider test as
+  two column groups side by side, a row not run on a benchmark blank
+  there (2026-11-29, pass on presentation; it replaces the two panels
+  without blank cells of 2026-11-28, fourth revision), each
   row tested against the method; TS of the BIRD rows in Table S5.
   The control (B9) first: FedAvg SFT at the settings of the preference
   rounds, at 3 and 4 rounds. Then B1 pairs and reference renewed each

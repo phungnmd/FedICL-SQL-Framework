@@ -123,10 +123,19 @@ def lint_table(t: dict, after_conclusion: bool) -> list[dict]:
             "table appears after the Conclusion; the prompt requires tables before it")
 
     # ── column-level checks ────────────────────────────────────────────────
-    rows = split_rows(rows_src)
-    if len(rows) < 2:
-        return findings
-    header, data = rows[0], rows[1:]
+    # the header that names the columns is the last row before the first \midrule; the rows
+    # above it group the columns (\multicolumn with \cmidrule)
+    head_end = rows_src.find("\\midrule")
+    if head_end == -1:
+        rows = split_rows(rows_src)
+        if len(rows) < 2:
+            return findings
+        header, data = rows[0], rows[1:]
+    else:
+        heads, data = split_rows(rows_src[:head_end]), split_rows(rows_src[head_end:])
+        if not heads or not data:
+            return findings
+        header = heads[-1]
     width = len(header)
 
     for col in range(width):

@@ -41,13 +41,14 @@ $\mathrm{exec}(y, d)$ denote the result of a query $y$ on $d$. A query
 $y$ that the model generates for $q$ is labeled correct when
 $\mathrm{exec}(y, d) = \mathrm{exec}(y^\star, d)$ and incorrect
 otherwise. Execution thus turns the single gold SQL query of a question
-into many labeled queries of the model's own, and since it needs both
-$d$ and $y^\star$, this execution-derived supervision can be computed
-only at the client. It is available for most training questions: after
-\setting{rounds.warmup} rounds of FedAvg SFT, the
-\setting{pref.samples} samples drawn per question from the global model
-include both a correct and an incorrect one for
-\fact{cost.bird.pref1.paired_pct}\% of the BIRD training questions.
+into many labeled queries that the model itself generates, and since it
+needs both $d$ and $y^\star$, this execution-derived supervision can be
+computed only at the client. It is available for most training
+questions: when \setting{pref.samples} queries per question are sampled
+from the global model after \setting{rounds.warmup} rounds of FedAvg SFT,
+the defaults of Section~\ref{sec:overview}, they include both a
+correct and an incorrect one for \fact{cost.bird.pref1.paired_pct}\% of
+the BIRD training questions.
 
 \subsection{Overview and warm-up rounds}\label{sec:overview}\label{sec:warmup}
 
@@ -64,13 +65,12 @@ $N = {}$\setting{pref.samples}.}
 \label{fig:overview}
 \end{figure}
 
-We propose \method, a federated learning framework for Text-to-SQL that
-trains on execution-derived supervision (Fig.~\ref{fig:overview},
-Algorithm~\ref{alg:method}). Its four components form two kinds of round
-that differ in the role of the gold SQL query. In the warm-up rounds
-$1, \dots, T_w$, \textit{supervised warm-up} trains on it as FedAvg SFT
-does. In the preference rounds $T_w + 1, \dots, T$, it is executed to
-label samples and is no training target: \textit{client-side execution
+The \method{} framework (Fig.~\ref{fig:overview},
+Algorithm~\ref{alg:method}) consists of four components, which form two
+kinds of round that differ in the role of the gold SQL query. In the
+warm-up rounds $1, \dots, T_w$, \textit{supervised warm-up} trains on it
+as FedAvg SFT does. In the preference rounds $T_w + 1, \dots, T$, it is
+executed to label samples and is not a training target: \textit{client-side execution
 labeling} samples $N$ queries per question from the current global model
 and labels them, \textit{on-policy pair construction} forms $M$ pairs
 per question, and the \textit{preference objective} trains the adapter
@@ -122,12 +122,12 @@ The warm-up rounds initialize the preference rounds. A pair needs a
 correct sample: sampled in the same way from the pretrained model,
 \fact{warmup.bird.k0.no_correct} of the \fact{cost.bird.pref1.questions}
 BIRD training questions have none, and after \setting{rounds.warmup}
-warm-up rounds \fact{warmup.bird.k2.no_correct} have none. The number of
-warm-up rounds $T_w$ is a setting, not a precondition. The adapter
-$\theta^{0}$ has the standard LoRA initialization, under which
-$\pi_{\theta^{0}}$ is the pretrained model, so with $T_w = 0$ the first
-preference round samples from the pretrained model, which already yields
-pairs, and uses it as reference model. Section~\ref{sec:ablation}
+warm-up rounds \fact{warmup.bird.k2.no_correct} have none. The
+preference rounds can also start directly from the pretrained model
+($T_w = 0$). The adapter $\theta^{0}$ has the standard LoRA
+initialization, under which $\pi_{\theta^{0}}$ is the pretrained model,
+so the first preference round then samples from the pretrained model,
+which already yields pairs, and uses it as reference model. Section~\ref{sec:ablation}
 reports \method{} without warm-up rounds and with other values of $T_w$.
 
 \subsection{Execution labeling and pair construction}\label{sec:labeling}\label{sec:pairs}
