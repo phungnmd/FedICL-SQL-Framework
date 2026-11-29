@@ -268,7 +268,7 @@ to the table of tests in the Supplementary Materials.
   term, B3 the NLL term, B6 in one sentence. Last, B5, the warm-up rounds (owner, 2026-11-29): the row "No warm-up rounds" of Table 4 on BIRD dev at 3 rounds (waits for `bird_k0/round_3`), the value at 2 rounds beside FedAvg SFT, Spider test EX at 0, 2 and 3 warm-up rounds, and the result under TS on the Spider dev sets (Table 7). B7, clients pooled, is a row of Table 4 on Spider (waits),
   with one sentence that says what it is (owner, 2026-11-28, third revision); B8 is not in the
   paper.
-- 5.4 Other models, federated setups and perturbed questions
+- 5.4 Other models, federated setups and Spider variants (title since 2026-11-30; "perturbed questions" in older lines of the notes means these sets)
   (`sec:breadth`; Tables 5, 6, 7). D1 the 0.5B model and D2
   DeepSeek-Coder, on Spider test only (Table 5); D3 IID and alpha 0.5
   with 5 and 10 clients; D4 the gain on Spider dev, Spider-Syn,
