@@ -923,6 +923,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\fact{clients.spider.no_rows_none}` | 3 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1 |
 | `\fact{cost.bird.adapter_mb}` | 73.9 | round record, communication_bytes |
 | `\fact{cost.bird.fedavg4.gpu_total}` | 692 | sum of the GPU minutes of Table 8 |
+| `\fact{cost.bird.k2.gpu_extra_pct}` | 27 | the GPU totals of Table 8 |
 | `\fact{cost.bird.k2.gpu_total}` | 879 | sum of the GPU minutes of Table 8 |
 | `\fact{cost.bird.pref1.all_correct}` | 416 | round record, pair_stats |
 | `\fact{cost.bird.pref1.gpu_min}` | 310 | round records and queue logs |
@@ -948,6 +949,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\fact{cost.spider.adapter_mb}` | 73.9 | round record, communication_bytes |
 | `\fact{cost.spider.fedavg4.gpu_total}` | 496 | sum of the GPU minutes of Table 8 |
 | `\fact{cost.spider.fedavg5.gpu_total}` | 620 | sum of the GPU minutes of Table 8 |
+| `\fact{cost.spider.k2.gpu_extra_pct}` | 12 | the GPU totals of Table 8 |
 | `\fact{cost.spider.k2.gpu_total}` | 555 | sum of the GPU minutes of Table 8 |
 | `\fact{cost.spider.pref1.all_correct}` | 2327 | round record, pair_stats |
 | `\fact{cost.spider.pref1.gpu_min}` | 201 | round records and queue logs |

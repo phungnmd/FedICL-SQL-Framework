@@ -26,12 +26,12 @@ training on the correct samples alone leaves and, on BIRD dev after
 \setting{rounds.total} rounds, raises EX. Renewing the pairs and the
 reference model at each preference round also raises EX on BIRD dev.
 
-The gain leaves communication unchanged, since a client uploads the same
-adapter as in FedAvg SFT, and is paid for in client computation: over
-\setting{rounds.total} rounds on BIRD, the clients use
-\fact{cost.bird.k2.gpu_total} GPU minutes in total against
-\fact{cost.bird.fedavg4.gpu_total} with FedAvg SFT, in addition to the
-execution of the sampled queries. Future work can extend \method{} to
+\method{} leaves communication unchanged, since a client uploads the same
+adapter as in FedAvg SFT, and adds client computation: over
+\setting{rounds.total} rounds, \fact{cost.bird.k2.gpu_extra_pct}\% more
+GPU time than FedAvg SFT on BIRD and \fact{cost.spider.k2.gpu_extra_pct}\%
+more on Spider, in addition to the execution of the sampled queries on
+the CPU. Future work can extend \method{} to
 client sampling, in which only part of the federation trains in each
 round, and to differentially private training of the adapters that the
 clients upload.

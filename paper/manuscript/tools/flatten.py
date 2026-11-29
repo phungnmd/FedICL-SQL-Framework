@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Write the submission copy of the manuscript: one directory, one .tex file.
 
-What a journal asks for (JIIS submission guidelines; the Springer template itself says
-"do not use \\input", "submit as one .tex document"; the copy for CMC is made the same way,
-with the Definitions/ folder of the class of Tech Science Press beside the file):
+What the copy holds, with the Definitions/ folder of the class of Tech Science Press beside
+the file:
 
   - one .tex file: every \\input is put in, the number and setting macros are replaced by
     their values, comment lines are dropped
@@ -14,7 +13,7 @@ with the Definitions/ folder of the class of Tech Science Press beside the file)
 The copy is compiled in its own directory, with nothing else on the TeX path of the
 manuscript, so a file that is missing from it stops the build here and not at the journal.
 
-    python3 tools/flatten.py --journal cmc      # after `make`, which leaves build/main.bbl
+    python3 tools/flatten.py      # after `make`, which leaves build/main.bbl
 """
 from __future__ import annotations
 
@@ -26,9 +25,8 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 MANUSCRIPT = HERE.parent
-# journal -> wrapper, the class files copied beside the flat file, the suffix of its result charts
-WRAPPER = {"jiis": ("main_jiis.tex", ["sn-jnl.cls", "sn-basic.bst"], ""),
-           "cmc": ("main.tex", ["Definitions"], "_cmc")}
+# the wrapper, and the folder of the class and the reference style copied beside the flat file
+WRAPPER, STYLE = "main.tex", "Definitions"
 NAME = "manuscript"
 GENERATED_MACROS = ("generated/numbers", "generated/settings")
 # accessor -> (key prefix, number of mandatory arguments); the optional argument is the model
@@ -118,12 +116,6 @@ def figures(text: str, out: Path) -> str:
     return re.sub(r"\\includegraphics(\[[^\]]*\])?\{([^{}]*)\}", put, text)
 
 
-def charts(text: str, suffix: str) -> str:
-    """Write each \\chart{name} of the sections as the file the wrapper of the journal reads."""
-    text = re.sub(r"\\newcommand\{\\chart\}[^\n]*\n", "", text)
-    return re.sub(r"\\chart\{([^{}]*)\}", lambda m: f"\\includegraphics{{figures/{m.group(1)}{suffix}.pdf}}", text)
-
-
 def listings(text: str, out: Path) -> str:
     """Copy each listing file beside the flat file and point the text at the copy."""
     def put(m: re.Match) -> str:
@@ -137,34 +129,28 @@ def listings(text: str, out: Path) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--journal", choices=sorted(WRAPPER), default="cmc")
     ap.add_argument("--out", default="submit")
     args = ap.parse_args()
-    wrapper, style_files, chart_suffix = WRAPPER[args.journal]
     out = MANUSCRIPT / args.out
     if out.exists():
         shutil.rmtree(out)
     out.mkdir()
     numbers, settings = values()
-    text = expand(inline(read(MANUSCRIPT / wrapper)), numbers, settings)
-    bbl = MANUSCRIPT / "build" / (Path(wrapper).stem + ".bbl")
+    text = expand(inline(read(MANUSCRIPT / WRAPPER)), numbers, settings)
+    bbl = MANUSCRIPT / "build" / (Path(WRAPPER).stem + ".bbl")
     if re.search(r"\\cite", text):
         if not bbl.exists():
             raise SystemExit("STOP: the text cites and build/main.bbl is missing; run `make` first")
         text = re.sub(r"\\bibliography\{[^{}]*\}", lambda m: read(bbl).rstrip("\n"), text)
     else:
         text = re.sub(r"\\bibliography\{[^{}]*\}\n?", "", text)
-    text = listings(figures(charts(text, chart_suffix), out), out)
+    text = listings(figures(text, out), out)
     text = re.sub(r"\n{3,}", "\n\n", text)
     left = re.findall(r"\\(?:input|bibliography)\{[^{}]*\}|\\pn@|\\st@", text)
     if left:
         raise SystemExit(f"STOP: left in the flat file: {sorted(set(left))}")
     (out / f"{NAME}.tex").write_text(text, encoding="utf-8")
-    for f in style_files:
-        if (MANUSCRIPT / f).is_dir():
-            shutil.copytree(MANUSCRIPT / f, out / f)
-        else:
-            shutil.copyfile(MANUSCRIPT / f, out / f)
+    shutil.copytree(MANUSCRIPT / STYLE, out / STYLE)
     for i in range(3):
         run = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", f"{NAME}.tex"], cwd=out,
                              capture_output=True, text=True, errors="replace")
@@ -176,7 +162,7 @@ def main() -> None:
     for f in out.iterdir():
         if f.suffix in {".aux", ".log", ".out", ".toc", ".blg"}:
             f.unlink()
-    if any(f.is_dir() and f.name not in style_files for f in out.iterdir()):
+    if any(f.is_dir() and f.name != STYLE for f in out.iterdir()):
         raise SystemExit("STOP: a subfolder in the submission copy")
     pages = re.search(r"Output written on .*?\((\d+) pages?", log, flags=re.S).group(1)
     print(f"{out}/: " + ", ".join(sorted(f.name for f in out.iterdir())) + f" ({pages} pages)")

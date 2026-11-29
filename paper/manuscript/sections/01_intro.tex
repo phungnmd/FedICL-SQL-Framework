@@ -83,20 +83,19 @@ We evaluate \method{} with the SLM \setting{model} (\setting{model.size}
 parameters)~\cite{hui2024qwen25coder} on BIRD~\cite{li2023bird} and
 Spider~\cite{yu2018spider}, with \fact{split.bird.a0.1.k5.clients}
 clients that hold disjoint sets of databases and all take part in every
-round. At the same number of rounds, \method{} is significantly above
-FedAvg SFT, by \gap{bird}{fedavg}{4}{k2}{4} points of execution accuracy
-(EX) on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} on Spider test, a
-gap that neither further rounds of FedAvg SFT nor FedAvg SFT with the
-training settings of the preference rounds closes. On Spider test, it is
-also significantly above centralized SFT on the pooled data of the
-clients, by \gap{spider}{central}{3}{k2}{4} points: training on
-execution at the clients gives more than pooling their gold SQL queries.
-It is significantly above FedDPO on both benchmarks, by
-\gap{bird}{k2}{4}{feddpo}{4} points on BIRD dev and
-\gap{spider}{k2}{4}{feddpo}{4} on Spider test, with FedDPO trained on the
-execution-labeled pairs of the first preference round of \method.
-Against FedAvg SFT, \method{} makes about half as many execution errors
-on both benchmarks.
+round. At the same number of rounds, \method{} is
+\gap{bird}{fedavg}{4}{k2}{4} points of execution accuracy (EX) above
+FedAvg SFT on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on
+Spider test, and further rounds of FedAvg SFT do not close the gap. On
+Spider test, it is also \gap{spider}{central}{3}{k2}{4} points above
+centralized SFT on the pooled data of the clients: training on execution
+at the clients gives more than pooling their gold SQL queries. It is
+above FedDPO on both benchmarks, by \gap{bird}{k2}{4}{feddpo}{4} points
+on BIRD dev and \gap{spider}{k2}{4}{feddpo}{4} on Spider test, although
+FedDPO trains on the execution-labeled pairs of the first preference
+round of \method. All of these differences are statistically
+significant. Against FedAvg SFT, \method{} also makes about half as many
+execution errors on both benchmarks.
 
 Our contributions are as follows:
 \begin{itemize}

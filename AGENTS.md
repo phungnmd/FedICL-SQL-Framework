@@ -16,8 +16,13 @@ code, GPU and server rules live there.
   journal: a method with a clear story and a visible effect.
 - Rules, defaults and earlier decisions are working defaults, not walls
   (owner, 2026-11-24). A choice has to be not false, help the paper and
-  look sound to a reviewer. When a decision stands in the way of a
-  better paper, say so with the numbers and ask.
+  look sound to a reviewer. A note (`CLAIMS.md`, `OUTLINE.md`, an
+  earlier decision, also one marked with the owner and a date) is never
+  the reason to keep a weaker choice in the text, a table or a figure
+  (owner, 2026-11-29): take the choice that is better for the paper,
+  change the note to match, and report it as done. A change of
+  direction (the method, the journal, a new run) is said with the
+  numbers and asked first.
 - The bar is what the target journal requires and publishes; no demand
   of our own goes on top. What published papers do is open to us once
   it is checked in the paper or its code (name the paper; say when it
@@ -45,8 +50,8 @@ code, GPU and server rules live there.
 Paper: *FedExec-SQL* (name and title set by the owner, 2026-11-27; the
 title is in `paper/manuscript/main.tex`; the code package keeps its
 name, `fedls_sql`), a journal paper written for CMC alone (owner, 2026-11-27;
-`paper/notes/JOURNAL_BAR.md`). JIIS is a later fallback; nothing is
-built or checked for it now.
+`paper/notes/JOURNAL_BAR.md`). The JIIS build was removed (owner,
+2026-11-29).
 
 - Topic: federated Text-to-SQL. Organizations train one small language
   model together, and only that model is deployed.

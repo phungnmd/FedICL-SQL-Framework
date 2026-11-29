@@ -5,19 +5,18 @@ A STOP finding stops a section (exit code 1); a note is advice for the writing s
 
   STOP  a result number or a setting typed by hand (it must be a macro)
         a \\cite key that is not in references.bib; an entry without DOI, arXiv id or address
-        a \\usepackage outside the package list of the journal (for JIIS, the Springer template)
+        a \\usepackage outside the package list of the journal
         the abstract outside the word range of the journal, in several paragraphs or with a citation
         the keyword count outside the range of the journal
         a heading below the third level; a footnote that is only a citation
-        JIIS: a figure caption that ends with a full stop
-        CMC: more than 5 references in one bracket
+        more than 5 references in one bracket
   note  an abbreviation not defined at its first use (abstract and body apart)
         words of the lab (student, arm, queue, run names), file paths, commands
         sentences that tell the making of the paper or certify it
         hedging outside the limitations; em dashes
         an earlier label that TERMS.md replaced (wrong result, right answer); British spelling
 
-    python3 tools/lint.py --journal cmc           # every section
+    python3 tools/lint.py                         # every section
     python3 tools/lint.py sections/03_method.tex  # one file
     python3 tools/lint.py --inventory             # macros and cite keys of every section
 """
@@ -33,19 +32,13 @@ HERE = Path(__file__).resolve().parent
 MANUSCRIPT = HERE.parent
 SECTIONS = MANUSCRIPT / "sections"
 
-JOURNALS = {
-    "jiis": {"abstract": (150, 250), "keywords": (4, 6), "max_cite": None, "caption_stop": True},
-    "cmc": {"abstract": (200, 400), "keywords": (3, 10), "max_cite": 5, "caption_stop": False},
-}
-# the wrapper of each journal and the packages it may load: for JIIS those of the Springer template, for CMC
-# those added to what the class of Tech Science Press loads itself
-WRAPPERS = {
-    "jiis": ("main_jiis.tex", {"graphicx", "multirow", "amsmath", "amssymb", "amsfonts", "amsthm", "mathrsfs", "appendix", "xcolor",
-                               "textcomp", "manyfoot", "booktabs", "algorithm", "algorithmicx", "algpseudocode", "listings"}),
-    # xr-hyper reads the labels of the Supplementary Materials while the paper is drafted; the flat source of
-    # make submit has to carry those numbers as text
-    "cmc": ("main.tex", {"algorithm", "algorithmicx", "algpseudocode", "listings", "catchfile", "xr-hyper"}),
-}
+# what the journal (CMC) sets: words of the abstract, keywords, references in one bracket
+ABSTRACT_WORDS, KEYWORDS, MAX_CITE = (200, 400), (3, 10), 5
+# the wrapper and the packages it may load beyond what the class of Tech Science Press loads itself;
+# xr-hyper reads the labels of the Supplementary Materials while the paper is drafted, and the flat source of
+# make submit has to carry those numbers as text
+WRAPPER = "main.tex"
+PACKAGES = {"algorithm", "algorithmicx", "algpseudocode", "listings", "catchfile", "xr-hyper"}
 NUMBER_MACROS = ("ex", "lvl", "nerr", "nwr", "ts", "gain", "gap", "pval", "padj", "errpval", "errpadj", "wrpval", "wrpadj", "nfix", "nbrk", "tsgain", "tsgap", "tspval", "tspadj", "fact", "setting",
                  "expect")  # \expect{value}: a guess for a number that waits, marked in the PDF (macros.tex)
 # names that are not abbreviations to define (datasets, models, tools, the language itself)
@@ -201,7 +194,7 @@ def check_abbreviations(files: list[tuple[Path, str]], rep: Report, part: str) -
                     rep.add("note", path, i, "abbreviation", f"'{ab}' is first used in the {part} without its long form before it")
 
 
-def check_refs(files: list[tuple[Path, str]], rep: Report, journal: dict) -> None:
+def check_refs(files: list[tuple[Path, str]], rep: Report) -> None:
     bib = bib_entries()
     used = set()
     for path, text in files:
@@ -210,8 +203,8 @@ def check_refs(files: list[tuple[Path, str]], rep: Report, journal: dict) -> Non
             for k in keys:
                 if k not in bib:
                     rep.add("STOP", path, line, "reference", f"'{k}' is not in references.bib")
-            if journal["max_cite"] and len(keys) > journal["max_cite"]:
-                rep.add("STOP", path, line, "reference", f"{len(keys)} references in one bracket (at most {journal['max_cite']})")
+            if len(keys) > MAX_CITE:
+                rep.add("STOP", path, line, "reference", f"{len(keys)} references in one bracket (at most {MAX_CITE})")
     bibpath = MANUSCRIPT / "references.bib"
     for k, body in bib.items():
         if not re.search(r"\b(?:doi|eprint)\s*=", body, flags=re.I):
@@ -223,12 +216,12 @@ def check_refs(files: list[tuple[Path, str]], rep: Report, journal: dict) -> Non
             rep.add("note", bibpath, 0, "reference", f"'{k}' is not cited")
 
 
-def check_front(rep: Report, journal: dict) -> None:
+def check_front(rep: Report) -> None:
     ab = SECTIONS / "00_abstract.tex"
     text = "\n".join(strip_comment(l) for l in ab.read_text(encoding="utf-8").split("\n")).strip()
     if text:
         words = len(re.findall(r"[A-Za-z0-9][\w'-]*", re.sub(r"\\[a-zA-Z]+", " w ", prose(text))))
-        lo, hi = journal["abstract"]
+        lo, hi = ABSTRACT_WORDS
         if not lo <= words <= hi:
             rep.add("STOP", ab, 1, "abstract", f"{words} words (the journal asks for {lo} to {hi})")
         if re.search(r"\n\s*\n", text):
@@ -238,33 +231,20 @@ def check_front(rep: Report, journal: dict) -> None:
     kw = SECTIONS / "00_keywords.tex"
     text = "\n".join(strip_comment(l) for l in kw.read_text(encoding="utf-8").split("\n")).strip()
     if text:
-        n = len([k for k in re.split(r",|;|\\kwsep|\\sep", text) if k.strip()])
-        lo, hi = journal["keywords"]
+        n = len([k for k in re.split(r",|;|\\kwsep", text) if k.strip()])
+        lo, hi = KEYWORDS
         if not lo <= n <= hi:
             rep.add("STOP", kw, 1, "keywords", f"{n} keywords (the journal asks for {lo} to {hi})")
 
 
-def check_preamble(rep: Report, journal_name: str) -> None:
-    wrapper, packages = WRAPPERS[journal_name]
-    for name in (wrapper, "macros.tex"):
+def check_preamble(rep: Report) -> None:
+    for name in (WRAPPER, "macros.tex"):
         path = MANUSCRIPT / name
         for i, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
             for m in re.finditer(r"\\usepackage(?:\[[^\]]*\])?\{([^{}]*)\}", strip_comment(line)):
                 for pkg in m.group(1).split(","):
-                    if pkg.strip() not in packages:
-                        rep.add("STOP", path, i, "package", f"'{pkg.strip()}' is not in the package list of this journal (tools/lint.py)")
-
-
-def check_captions(files: list[tuple[Path, str]], rep: Report, journal: dict) -> None:
-    if not journal["caption_stop"]:
-        return
-    for path, text in files:
-        clean = "\n".join(strip_comment(l) for l in text.split("\n"))
-        for m in re.finditer(r"\\begin\{figure\*?\}.*?\\end\{figure\*?\}", clean, flags=re.S):
-            cap = re.search(r"\\caption\{((?:[^{}]|\{[^{}]*\})*)\}", m.group(0), flags=re.S)
-            if cap and cap.group(1).rstrip().endswith("."):
-                line = clean[:m.start() + cap.start()].count("\n") + 1
-                rep.add("STOP", path, line, "caption", "a figure caption ends with a full stop")
+                    if pkg.strip() not in PACKAGES:
+                        rep.add("STOP", path, i, "package", f"'{pkg.strip()}' is not in the package list of the journal (tools/lint.py)")
 
 
 def inventory(files: list[tuple[Path, str]]) -> None:
@@ -284,7 +264,6 @@ def inventory(files: list[tuple[Path, str]]) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("files", nargs="*", help="section files (default: every section)")
-    ap.add_argument("--journal", choices=sorted(JOURNALS), default="cmc")
     ap.add_argument("--inventory", action="store_true")
     args = ap.parse_args()
     paths = [Path(f) if Path(f).is_absolute() else MANUSCRIPT / f for f in args.files] or sorted(SECTIONS.glob("*.tex"))
@@ -292,7 +271,6 @@ def main() -> None:
     if args.inventory:
         inventory(files)
         return
-    journal = JOURNALS[args.journal]
     rep = Report()
     for path, text in files:
         if path.name.startswith(("B_", "A_")):  # the appendices hold the prompt and the generated settings table
@@ -302,11 +280,10 @@ def main() -> None:
     body = [(p, t) for p, t in files if not p.name.startswith(("00_", "90_", "A_", "B_"))]
     check_abbreviations([(p, t) for p, t in files if p.name == "00_abstract.tex"], rep, "abstract")
     check_abbreviations(body, rep, "text")
-    check_refs(files, rep, journal)
-    check_captions(files, rep, journal)
+    check_refs(files, rep)
     if not args.files:
-        check_front(rep, journal)
-        check_preamble(rep, args.journal)
+        check_front(rep)
+        check_preamble(rep)
     sys.exit(rep.show())
 
 

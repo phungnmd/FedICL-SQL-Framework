@@ -29,7 +29,7 @@ Fig.~\ref{fig:rounds}).
 
 \begin{figure}[!t]
 \centering
-\includegraphics{figures/fig_rounds_cmc.pdf}
+\includegraphics{figures/fig_rounds.pdf}
 \caption{EX by round on \panel{a} BIRD dev and \panel{b} Spider test.
 Round~0 is the pretrained model. \method{} and FedDPO continue from the
 FedAvg SFT model of round~\setting{rounds.warmup}, and FedAvg SFT has a
@@ -80,7 +80,7 @@ significantly (Table~\ref{tab:ts} in the Supplementary Materials).
 
 \begin{figure}[!t]
 \centering
-\includegraphics{figures/fig_errors_cmc.pdf}
+\includegraphics{figures/fig_errors.pdf}
 \caption{Incorrect predictions by round on \panel{a} BIRD dev and
 \panel{b} Spider test, split into execution errors (lower part of each
 bar) and incorrect results (upper part), with the count of each part.
@@ -295,7 +295,7 @@ is higher than without them by \tsgap{spiderdev}{k0}{4}{k2}{4} to
 
 \begin{table}[!ht]
 \centering
-\caption{Cost of a round in the main setups, summed over the
+\caption{Cost of a round and of the \setting{rounds.total} rounds in the main setups, summed over the
 \fact{split.bird.a0.1.k5.clients} clients run one after another on one
 GPU. ``Trained on'': the questions of a FedAvg SFT round, or those that
 yield pairs and their pairs. GPU minutes cover sampling and training,
@@ -306,29 +306,34 @@ client uploads one adapter of \fact{cost.bird.adapter_mb}~MB.}\label{tab:cost}
 \input{generated/tab_cost}
 \end{table}
 
-A preference round adds client computation and no communication
-(Table~\ref{tab:cost}): in every round of either kind, a client uploads
-one adapter and one integer. The two preference rounds take
-\fact{cost.bird.pref1.gpu_ratio} and \fact{cost.bird.pref2.gpu_ratio}
-times the GPU minutes of a FedAvg SFT round on BIRD and
-\fact{cost.spider.pref1.gpu_ratio} and \fact{cost.spider.pref2.gpu_ratio}
-times on Spider. Training in the second is shorter than in the first,
-as fewer questions yield pairs: on BIRD train,
+\method{} leaves communication unchanged and adds client computation
+(Table~\ref{tab:cost}). In every round of either kind, a client uploads
+one adapter and one integer. Over \setting{rounds.total} rounds,
+\method{} takes \fact{cost.bird.k2.gpu_extra_pct}\% more GPU time than
+FedAvg SFT on BIRD (\fact{cost.bird.k2.gpu_total} against
+\fact{cost.bird.fedavg4.gpu_total} minutes) and
+\fact{cost.spider.k2.gpu_extra_pct}\% more on Spider
+(\fact{cost.spider.k2.gpu_total} against
+\fact{cost.spider.fedavg4.gpu_total}). More GPU time does not close the
+gap for FedAvg SFT: on Spider, its fifth round brings it to
+\fact{cost.spider.fedavg5.gpu_total} GPU minutes, above the total of
+\method, and it remains \gap{spider}{fedavg}{5}{k2}{4} EX points below
+(Section~\ref{sec:main}).
+
+The added time falls from the first preference round to the second. The
+first takes \fact{cost.bird.pref1.gpu_ratio} times the GPU minutes of a
+FedAvg SFT round on BIRD and \fact{cost.spider.pref1.gpu_ratio} times on
+Spider, and the second \fact{cost.bird.pref2.gpu_ratio} and
+\fact{cost.spider.pref2.gpu_ratio} times, since fewer questions yield
+pairs as the model improves: on BIRD train,
 \fact{cost.bird.pref2.all_correct} questions have only correct samples
 in the second preference round, against
-\fact{cost.bird.pref1.all_correct} in the first. Over \setting{rounds.total}
-rounds, \method{} takes \fact{cost.bird.k2.gpu_total} GPU minutes on
-BIRD against \fact{cost.bird.fedavg4.gpu_total} for FedAvg SFT, and
-\fact{cost.spider.k2.gpu_total} against
-\fact{cost.spider.fedavg4.gpu_total} on Spider, where five rounds of
-FedAvg SFT take \fact{cost.spider.fedavg5.gpu_total}. Executing the
-samples on processor threads adds elapsed time, which we report apart
-from the GPU time. The labeling step executes about as many samples on
-BIRD train as on Spider train in each preference round,
-\fact{train.bird.samples.pref1} against \fact{train.spider.samples.pref1},
-and takes far longer on BIRD because its queries run longer: in the first
-preference round, the gold SQL query exceeds the time limit for
-\fact{train.bird.gold_timeout.pref1} training questions of BIRD and for
-none of Spider. All figures are sums over clients trained one after
-another, not the elapsed time of a federation whose clients train in
-parallel.
+\fact{cost.bird.pref1.all_correct} in the first. Labeling executes the
+samples on the CPU and uses no GPU. On \setting{pref.label_threads}
+threads, a preference round labels the \fact{train.spider.samples.pref1}
+samples of Spider train in \fact{cost.spider.pref1.label_min} minutes
+and the \fact{train.bird.samples.pref1} samples of BIRD train in
+\fact{cost.bird.pref1.label_min} to \fact{cost.bird.pref2.label_min}
+minutes, since queries on the BIRD databases take longer to execute. All
+times are sums over clients trained one after another on one GPU; in a
+federation, the clients train in parallel.

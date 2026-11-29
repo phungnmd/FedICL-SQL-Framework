@@ -908,13 +908,21 @@ def table_cost(c: dict) -> str:
              "\\midrule"]
     for i, ds in enumerate(("bird", "spider")):
         t = c[f"cost.{ds}.sft.train"]
-        lines.append(row([TRAIN_NAME[ds] + " train", "FedAvg SFT", count(c[f"cost.{ds}.pref1.questions"]), "",
+        gpu, label = [], []
+        lines.append(row([TRAIN_NAME[ds] + " train", "FedAvg SFT round", count(c[f"cost.{ds}.pref1.questions"]), "",
                           "", minutes(t), minutes(t), ""]))
         for r in range(1, ROUNDS - WARMUP + 1):
             s, la, tr = (c[f"cost.{ds}.pref{r}.{k_}"] for k_ in ("sample", "label", "train"))
             lines.append(row(["", f"Preference round {r}", count(c[f"cost.{ds}.pref{r}.paired"]),
                               count(c[f"cost.{ds}.pref{r}.pairs"]), *minutes_of_steps([s, tr]),
                               minutes(s + tr), minutes(la)]))
+            gpu.append(int(minutes(s + tr)))
+            label.append(int(minutes(la)))
+        # the whole training: sums of the minutes printed above, as the facts cost.*.gpu_total
+        sft = int(minutes(t))
+        lines += ["\\addlinespace",
+                  row(["", f"{ROUNDS} rounds, FedAvg SFT", "", "", "", "", str(ROUNDS * sft), ""]),
+                  row(["", f"{ROUNDS} rounds, \\method", "", "", "", "", str(WARMUP * sft + sum(gpu)), str(sum(label))])]
         if i == 0:
             lines.append("\\midrule")
     lines.append("\\bottomrule")
@@ -1050,6 +1058,9 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
         facts[f"cost.{ds}.k2.gpu_total"] = (WARMUP * sft + pref, "sum of the GPU minutes of Table 8")
         for n in sft_rounds:
             facts[f"cost.{ds}.fedavg{n}.gpu_total"] = (n * sft, "sum of the GPU minutes of Table 8")
+        # what the method adds to the GPU time of FedAvg SFT over the same rounds, in percent
+        extra = 100 * ((WARMUP * sft + pref) / (ROUNDS * sft) - 1)
+        facts[f"cost.{ds}.k2.gpu_extra_pct"] = (f"{extra:.0f}", "the GPU totals of Table 8")
     for k_, v in cost.items():
         if k_.endswith(".rounds"):
             continue

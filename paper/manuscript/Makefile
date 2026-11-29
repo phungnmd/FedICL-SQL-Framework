@@ -3,28 +3,22 @@
 #                   waits for its result prints as ?? (STRICT=1, used by submit, stops on it)
 #                   and a guess written with \expect{value} prints as value?? and counts the same
 #   make numbers    macros, tables and settings from the committed results and configs
-#   make figures    the result charts (JOURNAL=cmc or jiis) and copies of the diagrams
+#   make figures    the result charts and copies of the diagrams
 #                   (drawn in paper/figures, rendered there with render.py)
 #   make floats     every table and figure on its own, for reading the cells
-#   make lint       the checks of tools/lint.py (JOURNAL=cmc or jiis)
+#   make lint       the checks of tools/lint.py
 #   make inventory  macros and \cite keys of every section, for a before/after diff
 #   make overlap    runs of five or more words that a section shares with the closest papers
 #                   (their arXiv sources in .sources/, outside Git: 2411.05199, 2402.06954)
 #                   and with the example papers (.sources/examples/)
 #   make submit     the flat one-directory source the journal asks for, compiled
-# The target journal is CMC (owner, 2026-11-27): main.tex on the Tech Science Press class in
-# Definitions/. JOURNAL=jiis builds the Springer wrapper, main_jiis.tex, into build/main_jiis.pdf.
-JOURNAL ?= cmc
-ifeq ($(JOURNAL),jiis)
-MAIN    := main_jiis
-STYLE   := sn-jnl.cls sn-basic.bst
-else
+# The journal is CMC (owner, 2026-11-27): main.tex on the Tech Science Press class in
+# Definitions/.
 MAIN    := main
 STYLE   := $(wildcard Definitions/*)
-# the Supplementary Materials of the CMC manuscript: a PDF of its own (build/supplement.pdf),
-# built with the manuscript because the two read each other's labels (xr)
+# the Supplementary Materials: a PDF of its own (build/supplement.pdf), built with the
+# manuscript because the two read each other's labels (xr)
 SUPP    := supplement
-endif
 BUILD   := build
 # STRICT=1 stops on a number without a committed result; a draft prints it as ??, or as
 # value?? where \expect{value} gives a guess
@@ -46,33 +40,32 @@ all: pdf
 
 pdf: $(BUILD)/$(MAIN).pdf
 
-$(BUILD)/$(MAIN).pdf: $(SOURCES) $(addsuffix .tex,$(SUPP))
+$(BUILD)/$(MAIN).pdf: $(SOURCES) $(SUPP).tex
 	@mkdir -p $(BUILD)
-	$(if $(SUPP),$(LATEX) -output-directory=$(BUILD) $(SUPP).tex > $(BUILD)/supp1.out || (tail -30 $(BUILD)/supp1.out; exit 1))
+	$(LATEX) -output-directory=$(BUILD) $(SUPP).tex > $(BUILD)/supp1.out || (tail -30 $(BUILD)/supp1.out; exit 1)
 	$(LATEX) -output-directory=$(BUILD) $(MAIN).tex > $(BUILD)/pass1.out || (tail -30 $(BUILD)/pass1.out; exit 1)
 	@if grep -q '\\citation' $(BUILD)/$(MAIN).aux; then bibtex $(BUILD)/$(MAIN) > $(BUILD)/bibtex.out || (cat $(BUILD)/bibtex.out; exit 1); fi
 	$(LATEX) -output-directory=$(BUILD) $(MAIN).tex > $(BUILD)/pass2.out || (tail -30 $(BUILD)/pass2.out; exit 1)
-	$(if $(SUPP),$(LATEX) -output-directory=$(BUILD) $(SUPP).tex > $(BUILD)/supp2.out || (tail -30 $(BUILD)/supp2.out; exit 1))
+	$(LATEX) -output-directory=$(BUILD) $(SUPP).tex > $(BUILD)/supp2.out || (tail -30 $(BUILD)/supp2.out; exit 1)
 	$(LATEX) -output-directory=$(BUILD) $(MAIN).tex > $(BUILD)/pass3.out || (tail -30 $(BUILD)/pass3.out; exit 1)
-	$(if $(SUPP),$(LATEX) -output-directory=$(BUILD) $(SUPP).tex > $(BUILD)/supp3.out || (tail -30 $(BUILD)/supp3.out; exit 1))
-	@if [ -n "$(SUPP)" ]; then \
-	   if grep -n -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(SUPP).log; then \
-	     echo "STOP: undefined reference or number in the Supplementary Materials (lines above)"; exit 1; fi; \
-	   echo "Supplementary Materials: $$(grep -o 'Output written on .*' $(BUILD)/$(SUPP).log | grep -o '[0-9]* page')s, $(BUILD)/$(SUPP).pdf"; fi
+	$(LATEX) -output-directory=$(BUILD) $(SUPP).tex > $(BUILD)/supp3.out || (tail -30 $(BUILD)/supp3.out; exit 1)
+	@if grep -n -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(SUPP).log; then \
+	   echo "STOP: undefined reference or number in the Supplementary Materials (lines above)"; exit 1; fi
+	@echo "Supplementary Materials: $$(grep -o 'Output written on .*' $(BUILD)/$(SUPP).log | grep -o '[0-9]* page')s, $(BUILD)/$(SUPP).pdf"
 	@n=$$(grep -c "No committed number" $(BUILD)/$(MAIN).log); if [ "$$n" -gt 0 ]; then \
 	   if [ "$(STRICT)" = "1" ]; then grep -n "No committed number" $(BUILD)/$(MAIN).log; \
 	     echo "STOP: $$n numbers have no committed result"; exit 1; \
 	   else echo "draft: $$n numbers wait for a committed result and print as ??"; fi; fi
 	@if grep -n -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(MAIN).log; then \
 	   echo "STOP: undefined reference, citation or number (lines above)"; rm -f $@; exit 1; fi
-	@$(PYTHON) tools/pages.py $(BUILD)/$(MAIN).log --journal $(JOURNAL)
+	@$(PYTHON) tools/pages.py $(BUILD)/$(MAIN).log
 
 numbers:
 	$(PYTHON) tools/paper_numbers.py
 	$(PYTHON) tools/paper_settings.py
 
 figures:
-	$(PLOT_PY) tools/charts.py --journal $(JOURNAL)
+	$(PLOT_PY) tools/charts.py
 	cp ../figures/fig_method_overview.pdf figures/fig_method_overview.pdf
 	cp ../figures/fig_idea.pdf figures/fig_idea.pdf
 
@@ -83,7 +76,7 @@ floats:
 	@echo "$(BUILD)/floats.pdf"
 
 lint:
-	$(PYTHON) tools/lint.py --journal $(JOURNAL)
+	$(PYTHON) tools/lint.py
 
 inventory:
 	$(PYTHON) tools/lint.py --inventory > $(BUILD)/inventory.txt
@@ -100,7 +93,7 @@ overlap: $(EXAMPLES)
 
 submit:
 	$(MAKE) -B pdf STRICT=1
-	$(PYTHON) tools/flatten.py --journal $(JOURNAL)
+	$(PYTHON) tools/flatten.py
 
 clean:
 	rm -rf $(BUILD) submit

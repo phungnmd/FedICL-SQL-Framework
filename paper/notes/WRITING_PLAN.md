@@ -362,17 +362,14 @@ paper/manuscript/
   tools/
 ```
 
-`main_jiis.tex`, `sn-jnl.cls`, `sn-basic.bst`,
-`sections/90_declarations.tex` and the `jiis` branches of the tools are
-the JIIS fallback, not kept up. The files of the earlier workflow (the
-briefs, outlines and notes of a separate writer, the voice and writing
-guides) are at the tag `archive/writing-workflow-2026-11-28`.
+The files of the earlier workflow (the briefs, outlines and notes of a
+separate writer, the voice and writing guides) are at the tag
+`archive/writing-workflow-2026-11-28`.
 
 ## 8. CMC requirements
 
-From the author instructions, read in full on 2026-11-26; `tools/lint.py
---journal cmc` and `tools/charts.py --journal cmc` check what can be
-checked.
+From the author instructions, read in full on 2026-11-26; `tools/lint.py`
+and `tools/charts.py` check what can be checked.
 
 - Abstract: one paragraph of 200 to 400 words, no citation, ending with
   the main numbers; 3 to 10 keywords. An abbreviation is defined at

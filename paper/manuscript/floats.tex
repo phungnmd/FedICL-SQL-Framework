@@ -1,14 +1,37 @@
 %% Every generated table and figure on its own, to read the cells (make floats).
-%% Not part of the paper; the captions here are file names.
-\documentclass[pdflatex,sn-basic,Numbered]{sn-jnl}
-\usepackage{graphicx}
-\usepackage{multirow}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{booktabs}
+%% Not part of the paper; the captions here are file names. Set in the class of the
+%% manuscript (main.tex), so that a table has the text width of the paper.
+\documentclass[cmc,article,submit,oneauthor,pdftex]{Definitions/tsp}
+\input{Definitions/package}
+\input{Definitions/unicode}
+
+%% Internal commands of the class, as its template sets them.
+\continuouspages{yes}
+\firstpage{1}
+\makeatletter
+\setcounter{page}{\@firstpage}
+\makeatother
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{12345}
+\pubyear{2026}
+\copyrightyear{2026}
+\datereceived{Day Month Year}
+\dateaccepted{Day Month Year}
+\datepublished{Day Month Year}
+\renewcommand{\ttdefault}{lmtt}
+\renewcommand{\sfdefault}{lmss}
+
+%% No title block: the class prints these three after the preamble.
+\renewcommand{\maketitle}{}
+\renewcommand{\maketitlen}{}
+\renewcommand{\abstractkeywords}{}
+
 \input{macros}
 \input{generated/numbers}
 \input{generated/settings}
-\newcommand{\showtab}[1]{\begin{table}[p]\caption{\texttt{\detokenize{#1}}}\centering\input{generated/#1}\end{table}\clearpage}
+%% a table at the size the paper sets every table in
+\newcommand{\showtab}[1]{\begin{table}[p]\caption{\texttt{\detokenize{#1}}}\centering\footnotesize\input{generated/#1}\end{table}\clearpage}
 \newcommand{\showfig}[1]{\IfFileExists{figures/#1.pdf}{\begin{figure}[p]\centering\includegraphics{figures/#1.pdf}\caption{\texttt{\detokenize{#1}}}\end{figure}\clearpage}{}}
 \begin{document}
 \showtab{tab_setups}

@@ -1,7 +1,6 @@
 %% FedExec-SQL manuscript: wrapper for Computers, Materials & Continua
 %% (Tech Science Press class tsp.cls, TSP-Latex.zip of 2024-12-18, in Definitions/).
 %% The section bodies are in sections/ and use no command of this class.
-%% The wrapper of the second journal is main_jiis.tex (make JOURNAL=jiis).
 \documentclass[cmc,article,submit,oneauthor,pdftex]{Definitions/tsp}
 \input{Definitions/package}
 \input{Definitions/unicode}
@@ -38,9 +37,8 @@
 \usepackage{xr-hyper}
 \externaldocument{build/supplement}
 
-%% What differs by journal in the section bodies.
+%% Forms of the journal that the section bodies use.
 \newcommand{\panel}[1]{(\textbf{\MakeUppercase{#1}})}        % a panel of a figure, named in a caption
-\newcommand{\chart}[1]{\includegraphics{figures/#1_cmc.pdf}} % a result chart, lettered A, B
 \newcommand{\kwsep}{; }                                      % between two keywords
 
 \Title{\method: A Federated Learning Framework for Text-to-SQL with Preference Optimization from Client-Side Execution}

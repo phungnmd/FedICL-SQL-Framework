@@ -36,6 +36,38 @@ number, test or Holm family changed: `generated/numbers.tex`,
   2.2, the text on Table 5 (rows wait), the `\small` of the cost table,
   the JIIS charts (the counts of Fig. 4 do not fit bars at 119 mm).
 
+## 2026-11-29 (night): the cost as the paper tells it, the Introduction, JIIS removed
+
+- Cost (owner's question: is the labeling time measured soundly, should
+  it be the slowest client, how to tell it without the method reading
+  as expensive). The labeling time is the elapsed time of the label
+  step on 16 CPU threads, summed over the 5 clients (BIRD from the round
+  record, Spider from the queue logs). By the slowest client the method
+  reads worse, not better: BIRD client 5 takes 190 GPU minutes in the
+  first preference round against 85 in a FedAvg SFT round (2.2 times;
+  2.8 with its labeling, estimated from the shares of
+  `run_times/bird/read.json`), against 1.8 times on the sums; Spider 80
+  against 43 (1.9 against 1.6). The sums stay. On BIRD the label step
+  averages about 1.5 thread-seconds a query (Spider 0.03); the 172
+  samples and 87 gold SQL queries at the 30 s limit are about 5% of it.
+- What changed in the paper: the abstract and the conclusion give the
+  cost as GPU time over the 4 rounds relative to FedAvg SFT (27% more on
+  BIRD, 12% on Spider; new facts `cost.*.k2.gpu_extra_pct`); Section 5.5
+  opens with these totals and the fifth FedAvg SFT round on Spider (620
+  GPU minutes, above the method's 555, still 4.28 below), then the
+  rounds, then labeling as a CPU step; the sentence on gold SQL queries
+  over the time limit is out of 5.5. Table 7 has two rows for the 4
+  rounds of each setup.
+- Introduction: the clause on FedAvg SFT at the settings of the
+  preference rounds is out (the control is in 5.3; `CLAIMS.md`, B9); one
+  sentence says that the differences are significant.
+- `AGENTS.md`: a note or an earlier decision is not a reason to keep a
+  weaker choice; the JIIS build is removed (owner): `main_jiis.tex`, the
+  Springer class, `90_declarations.tex`, the JIIS charts, the `JOURNAL`
+  switch of the Makefile and the tools. The charts are
+  `fig_rounds.pdf` and `fig_errors.pdf`; `floats.tex` is set in the
+  class of the journal.
+
 ## 2026-11-29 (22:30): IID round 3 on Spider, IID round 1 on BIRD, local SFT of BIRD client 1 at 2 epochs
 
 Read from the committed predictions and records (`fedicl-sql` at

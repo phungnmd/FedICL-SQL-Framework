@@ -387,7 +387,7 @@ of the plan; the subsections share the reduction in proportion. Against
 the outline of 2026-11-26 (8,510 words, 18.6 pages) this one adds
 Fig. 1 (about 0.4 page), Section 3.2, the test suite of BIRD in 4.1 and
 its results in 5.2; these additions are estimates, not measured. These
-budgets were set for the 25 pages of JIIS. The paper is written for CMC
+budgets were set for a limit of 25 pages. The paper is written for CMC
 (owner, 2026-11-27), which has no page limit and charges for each page
 above 15; the draft is complete first and trimmed later
 (`WRITING_PLAN.md`, sections 1 and 6).
