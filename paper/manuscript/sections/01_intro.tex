@@ -65,7 +65,7 @@ execution labels, since only the client holds the database.
 
 We propose \method, a federated learning framework for Text-to-SQL that
 trains on this execution-derived supervision (Section~\ref{sec:method}).
-Its first rounds are rounds of FedAvg SFT, after which fewer training
+Its first rounds are warm-up rounds of FedAvg SFT, after which fewer training
 questions have only incorrect samples. In each following preference
 round, every client labels several samples per question from the current
 global model in this way and pairs correct with incorrect samples of the
@@ -95,9 +95,10 @@ the first preference round of \method, remains
 \gap{spider}{k2}{4}{feddpo}{4} on Spider test. The gain over FedAvg SFT
 holds under test-suite accuracy (TS)~\cite{zhong2020testsuite}, by
 \tsgap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
-\tsgap{spiderdev}{fedavg}{4}{k2}{4} on Spider dev, and on Spider dev and its variants with a test suite, after
-\setting{rounds.total} rounds, the warm-up rounds raise TS while changing
-EX by less than a point. Against FedAvg SFT, \method{} also makes about
+\tsgap{spiderdev}{fedavg}{4}{k2}{4} on Spider dev; without the warm-up
+rounds, EX on both stays within a point at the rounds compared, but a
+test suite rejects a larger share of the predictions correct under EX,
+and TS is lower. Against FedAvg SFT, \method{} also makes about
 half as many execution errors on both benchmarks.
 
 Our contributions are as follows:

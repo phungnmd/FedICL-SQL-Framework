@@ -726,12 +726,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{fedavg}{4}{k0}{4}` | 107 | text |
 | `\tsgain{spider}{fedavg}{4}{k0}{4}` | +0.51 | text |
 | `\tsgap{spider}{fedavg}{4}{k0}{4}` | 0.51 | text |
-| `\gain{spider}{fedavg}{4}{k2}{4}` | +3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
-| `\gap{spider}{fedavg}{4}{k2}{4}` | 3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
-| `\nfix{spider}{fedavg}{4}{k2}{4}` | 150 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
-| `\nbrk{spider}{fedavg}{4}{k2}{4}` | 75 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
-| `\tsgain{spider}{fedavg}{4}{k2}{4}` | +2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
-| `\tsgap{spider}{fedavg}{4}{k2}{4}` | 2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
+| `\gain{spider}{fedavg}{4}{k2}{4}` | +3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+| `\gap{spider}{fedavg}{4}{k2}{4}` | 3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+| `\nfix{spider}{fedavg}{4}{k2}{4}` | 150 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+| `\nbrk{spider}{fedavg}{4}{k2}{4}` | 75 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+| `\tsgain{spider}{fedavg}{4}{k2}{4}` | +2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+| `\tsgap{spider}{fedavg}{4}{k2}{4}` | 2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
 | `\gain{spider}{fedavg}{4}{k3}{4}` | +3.26 | text |
 | `\gap{spider}{fedavg}{4}{k3}{4}` | 3.26 | text |
 | `\nfix{spider}{fedavg}{4}{k3}{4}` | 146 | text |
@@ -756,12 +756,6 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{k0}{3}{k2}{3}` | 124 | text |
 | `\tsgain{spider}{k0}{3}{k2}{3}` | +1.58 | text |
 | `\tsgap{spider}{k0}{3}{k2}{3}` | 1.58 | text |
-| `\gain{spider}{k0}{4}{k2}{4}` | +0.18 | Table 7, Spider test |
-| `\gap{spider}{k0}{4}{k2}{4}` | 0.18 | Table 7, Spider test |
-| `\nfix{spider}{k0}{4}{k2}{4}` | 120 | Table 7, Spider test |
-| `\nbrk{spider}{k0}{4}{k2}{4}` | 116 | Table 7, Spider test |
-| `\tsgain{spider}{k0}{4}{k2}{4}` | +1.54 | Table 7, Spider test |
-| `\tsgap{spider}{k0}{4}{k2}{4}` | 1.54 | Table 7, Spider test |
 | `\gain{spider}{k2}{3}{fedavgp}{3}` | -2.01 | Table 4, Spider test |
 | `\gap{spider}{k2}{3}{fedavgp}{3}` | 2.01 | Table 4, Spider test |
 | `\nfix{spider}{k2}{3}{fedavgp}{3}` | 83 | Table 4, Spider test |
@@ -884,7 +878,6 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{spider}{fedavg}{5}{k2}{4}` | 165 | 73 | 2.3e-9 | 140 | 82 | 1.2e-4 |  |
 | `{spider}{feddpo}{4}{fixed}{4}` | 154 | 53 | 1.3e-12 | 154 | 55 | 4.8e-12 |  |
 | `{spider}{k0}{3}{k2}{3}` | 119 | 124 | 0.80 | 155 | 121 | 0.047 |  |
-| `{spider}{k0}{4}{k2}{4}` | 120 | 116 | 0.85 | 152 | 119 | 0.052 |  |
 | `{spider}{k2}{3}{fedavgp}{3}` | 83 | 126 | 0.0036 |  |  |  |  |
 | `{spider}{k2}{3}{feddpo}{3}` | 62 | 145 | 7.6e-9 | 65 | 153 | 2.3e-9 |  |
 | `{spider}{k2}{3}{k2}{4}` | 48 | 32 | 0.093 | 56 | 38 | 0.079 |  |

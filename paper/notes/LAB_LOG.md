@@ -61,11 +61,30 @@ What this shows.
   sentences of the paper on centralized SFT are under EX and stay so;
   whether a row for it under the suite is printed is the owner's call.
 
-Paper: Table of Section 5.5 gains Spider test columns; new generated
-table `tab_rejected`; facts `ts.<set>.<line>.<round>.rejected_pct`,
-`lucky.*`, `suite.spider.*` (`03bd2a5`). Text by the writer: Section
-5.5, Discussion, abstract, introduction, conclusion, Section 4.1, the
-suite section of the Supplementary Materials.
+Paper, as decided the same evening: test-suite accuracy on Spider test
+is not printed and stays here, ready for a reviewer. The paper prints
+it on BIRD dev (generated suite) and on Spider dev, Spider-Syn and
+Spider-Realistic (official suite), as before. Reasons, in numbers: the
+gain over FedAvg SFT keeps 79% of its size under the suite on BIRD dev
+(4.89 of 6.19), 96% on Spider dev (2.42 of 2.51), 95% on Spider-Syn,
+all of it on Spider-Realistic, and 59% on Spider test (2.05 of 3.49);
+the row of centralized SFT is not separated from the method there; the
+suite of Spider test is ours and its agreement with an official suite
+is measured on Spider dev only. A first version with Spider test
+columns was written and withdrawn before it was committed as text (the
+generator commit `03bd2a5` had them; the next commit takes them out).
+
+What the paper gains from this read without printing Spider test: the
+finding on the warm-up rounds is stated on the share of EX-correct
+predictions that a suite rejects (new generated table `tab_rejected`
+with the four printed sets, Table 7 of the PDF; facts
+`ts.<set>.<line>.<round>.rejected_pct`), with the join written as a
+subquery as the main kind of rejected prediction (`lucky.*`) and one
+example from Spider dev; the reading of the Discussion no longer puts
+the cause in the label. Text: Section 5.5, Discussion, one sentence
+each in the abstract, the introduction and the conclusion. Corrected on
+the way: the commit `03bd2a5` had also narrowed the column spacing of
+the table of clients by mistake; restored.
 
 ## 2026-11-30 (afternoon): the effect of the warm-up rounds is stated at the rounds compared
 

@@ -253,7 +253,8 @@ sample, and thus without a pair, than the model after the warm-up rounds
 \ex{spider}{k2}{4}\% and \ex{spider}{k3}{4}\% with $T_w$ equal to 0,
 \setting{rounds.warmup} and 3, all above the \ex{spider}{fedavg}{4}\% of
 FedAvg SFT. Section~\ref{sec:perturbed} gives the effect of the warm-up
-rounds under TS on every set with a test suite.
+rounds on TS and on the share of the predictions correct under EX that a
+test suite rejects.
 
 The choice of aggregation weights has little effect on EX: weighting the
 server average by the numbers of questions or equally, instead of by the
@@ -300,11 +301,21 @@ comparison in the three other partitions of BIRD train
 variants after \setting{rounds.total} rounds. TS uses on BIRD dev the
 suite that we generate (Section~\ref{sup:suite} of the Supplementary
 Materials) and on the Spider sets the official suite of the Spider dev
-databases; Spider-DK has none. In the lower part, $\Delta$ is the EX or
-TS of \method{} minus that of FedAvg SFT, and minus that of \method{}
-without warm-up rounds, in points.}\label{tab:robust}
+databases; Spider-DK has none. In the lower part, $\Delta$ is the EX or TS of
+\method{} minus that of FedAvg SFT, and minus that of \method{} without
+warm-up rounds, in points.}\label{tab:robust}
 \footnotesize
 \input{generated/tab_robust}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Share (\%) of the predictions correct under EX that the test
+suite rejects, after \setting{rounds.total} rounds, under the suites of
+Table~\ref{tab:robust}. No training is the pretrained
+model.}\label{tab:rejected}
+\footnotesize
+\input{generated/tab_rejected}
 \end{table}
 
 The gain of \method{} over FedAvg SFT holds under TS. After
@@ -312,39 +323,92 @@ The gain of \method{} over FedAvg SFT holds under TS. After
 points above that of FedAvg SFT on BIRD dev, and
 \tsgap{spiderdev}{fedavg}{4}{k2}{4}, \tsgap{syn}{fedavg}{4}{k2}{4} and
 \tsgap{realistic}{fedavg}{4}{k2}{4} points above it on Spider dev,
-Spider-Syn and Spider-Realistic (Table~\ref{tab:robust}). Under EX,
-\method{} is above FedAvg SFT on Spider dev and its three variants as
-well, by \gap{spiderdev}{fedavg}{4}{k2}{4} to
-\gap{dk}{fedavg}{4}{k2}{4} points.
+Spider-Syn and Spider-Realistic (Table~\ref{tab:robust}). Under EX, \method{} is above
+FedAvg SFT on Spider dev and its three variants as well, by
+\gap{spiderdev}{fedavg}{4}{k2}{4} to \gap{dk}{fedavg}{4}{k2}{4} points.
 
-The gain under TS holds with the warm-up rounds. At the rounds compared
-here, they change EX by less than a point on every set with a suite: without them,
-\method{} is \gap{bird}{k2}{3}{k0}{3} points lower on BIRD dev after
-three rounds and, after \setting{rounds.total} rounds,
+The warm-up rounds change the share of the predictions correct under EX
+that the suite rejects (Table~\ref{tab:rejected}). For the pretrained
+model, this share is between \fact{ts.spiderdev.base.0.rejected_pct}\% and
+\fact{ts.realistic.base.0.rejected_pct}\%, and FedAvg SFT lowers it on
+every set, to between \fact{ts.spiderdev.fedavg.4.rejected_pct}\% and
+\fact{ts.bird.fedavg.4.rejected_pct}\% after \setting{rounds.total}
+rounds. The preference rounds started
+from the pretrained model leave it close to that of the pretrained
+model: without warm-up rounds, the share is between
+\fact{ts.spiderdev.k0.4.rejected_pct}\% and
+\fact{ts.realistic.k0.4.rejected_pct}\% on the three Spider sets with a
+suite, and \fact{ts.bird.k0.3.rejected_pct}\% on BIRD dev after three
+rounds, against \fact{ts.bird.k2.3.rejected_pct}\% for \method{} and
+\fact{ts.bird.fedavg.3.rejected_pct}\% for FedAvg SFT. With the warm-up
+rounds, it is between \fact{ts.spiderdev.k2.4.rejected_pct}\% and
+\fact{ts.bird.k2.4.rejected_pct}\%, close to that of FedAvg SFT. The
+share without warm-up rounds stays above those of FedAvg SFT and
+\method{} after every round scored: it ranges from
+\fact{ts.spiderdev.k0.4.rejected_pct}\% to
+\fact{ts.spiderdev.k0.1.rejected_pct}\% over the \setting{rounds.total}
+rounds on Spider dev and from \fact{ts.bird.k0.2.rejected_pct}\% to
+\fact{ts.bird.k0.1.rejected_pct}\% over three rounds on BIRD dev,
+whereas those of FedAvg SFT and \method{} are at most
+\fact{ts.spiderdev.fedavg.1.rejected_pct}\% and
+\fact{ts.bird.k2.3.rejected_pct}\% on these sets after any round.
+
+At about the same EX, a larger share gives a lower TS. At the rounds
+compared here, the warm-up rounds change EX by less than a point on
+every set with a suite: without them, \method{} is
+\gap{bird}{k2}{3}{k0}{3} points lower on BIRD dev after three rounds
+and, after \setting{rounds.total} rounds,
 \gap{spiderdev}{k0}{4}{k2}{4} and \gap{syn}{k0}{4}{k2}{4} points lower
 on Spider dev and Spider-Syn and \gap{realistic}{k0}{4}{k2}{4} points
-higher on Spider-Realistic. Its TS is lower on all four sets: by
-\tsgap{bird}{k2}{3}{k0}{3} points on BIRD dev after three rounds
-(Table~\ref{tab:ts} in the Supplementary Materials) and by
+higher on Spider-Realistic. At these rounds, its TS without them is
+lower: by
+\tsgap{bird}{k2}{3}{k0}{3} points on BIRD dev (Table~\ref{tab:ts} in the
+Supplementary Materials) and by
 \tsgap{spiderdev}{k0}{4}{k2}{4}, \tsgap{syn}{k0}{4}{k2}{4} and
-\tsgap{realistic}{k0}{4}{k2}{4} points on the three Spider sets after
-\setting{rounds.total} rounds (Table~\ref{tab:robust}). On these three
-sets, \method{} without warm-up rounds is above FedAvg SFT under EX,
-but its TS is not above that of FedAvg SFT.
+\tsgap{realistic}{k0}{4}{k2}{4} points on Spider dev, Spider-Syn and
+Spider-Realistic (Table~\ref{tab:robust}). Without the warm-up rounds,
+the EX gain over FedAvg SFT thus does not hold under the suite on the
+Spider sets: after \setting{rounds.total} rounds on Spider dev,
+Spider-Syn and Spider-Realistic, \method{} without them is above FedAvg
+SFT under EX, but its TS is not above that of FedAvg SFT.
 
-The warm-up rounds also change the form of the correct predictions
+Without the warm-up rounds, more of the predictions that the official
+suite rejects write a join of the gold SQL query as a subquery, by a
+structural comparison of the parsed prediction with the gold SQL query.
+After \setting{rounds.total} rounds, they are
+\fact{lucky.spiderdev.k0.4.subquery} of the
+\fact{lucky.spiderdev.k0.4.all} rejected predictions on Spider dev,
+against \fact{lucky.spiderdev.k2.4.subquery} of
+\fact{lucky.spiderdev.k2.4.all} with the warm-up rounds,
+\fact{lucky.spiderdev.fedavg.4.subquery} of
+\fact{lucky.spiderdev.fedavg.4.all} for FedAvg SFT and
+\fact{lucky.spiderdev.base.0.subquery} of
+\fact{lucky.spiderdev.base.0.all} for the pretrained model, and
+\fact{lucky.syn.k0.4.subquery} of \fact{lucky.syn.k0.4.all} on
+Spider-Syn and \fact{lucky.realistic.k0.4.subquery} of
+\fact{lucky.realistic.k0.4.all} on Spider-Realistic, against
+\fact{lucky.syn.k2.4.subquery} of \fact{lucky.syn.k2.4.all} and
+\fact{lucky.realistic.k2.4.subquery} of \fact{lucky.realistic.k2.4.all}
+with them. On Spider dev, for the question ``Find the id of the pet
+owned by student whose last name is `Smith'.'', the gold SQL query joins
+\texttt{student} and \texttt{has\_pet}, and \method{} without warm-up
+rounds predicts \texttt{SELECT PetID FROM Has\_Pet WHERE StuID = (SELECT
+StuID FROM Student WHERE LName = \textquotesingle Smith\textquotesingle)}:
+the scalar subquery keeps one student, so that the two queries agree on
+a database with one student of that name and differ on a variant with
+several.
+
+More of the correct predictions without the warm-up rounds also read
+other tables or columns than those of the gold SQL query
 (Section~\ref{sup:form} and Table~\ref{tab:form} of the Supplementary
-Materials). Without them, \method{} has \fact{form.bird.k0.3.other_right}
-correct predictions on other tables or columns than those of the gold
-SQL query on BIRD dev after three rounds, against
-\fact{form.bird.k2.3.other_right} with them, and
-\fact{form.spider.k0.4.other_right} against
+Materials): \fact{form.bird.k0.3.other_right} against
+\fact{form.bird.k2.3.other_right} with them on BIRD dev after three
+rounds, and \fact{form.spider.k0.4.other_right} against
 \fact{form.spider.k2.4.other_right} on Spider test after
 \setting{rounds.total} rounds. On BIRD dev, the suite rejects
 \fact{form.bird.k0.3.other_ts_fail_pct}\% and
-\fact{form.bird.k2.3.other_ts_fail_pct}\% of these EX-correct
-predictions, without and with the warm-up rounds, against
-\fact{form.bird.k0.3.gold_ts_fail_pct}\% and
+\fact{form.bird.k2.3.other_ts_fail_pct}\% of these, without and with the
+warm-up rounds, against \fact{form.bird.k0.3.gold_ts_fail_pct}\% and
 \fact{form.bird.k2.3.gold_ts_fail_pct}\% of those on the tables and
 columns of the gold SQL query.
 

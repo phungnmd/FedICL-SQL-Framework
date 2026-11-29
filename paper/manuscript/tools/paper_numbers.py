@@ -339,12 +339,12 @@ def table_robust(d: Data) -> str:
     """Table 7: BIRD dev (the generated suite), Spider dev and the perturbed sets, EX and test-suite
     accuracy, at ROUNDS rounds, with the difference of the method from FedAvg SFT and from itself
     without warm-up rounds; no test (owner, 2026-11-30: the table of the results under TS)."""
-    cols = [("bird", "ex"), ("bird", "ts"), ("spider", "ex"), ("spider", "ts"), ("spiderdev", "ex"), ("spiderdev", "ts"),
-            ("syn", "ex"), ("syn", "ts"), ("realistic", "ex"), ("realistic", "ts"), ("dk", "ex")]
+    cols = [("bird", "ex"), ("bird", "ts"), ("spiderdev", "ex"), ("spiderdev", "ts"), ("syn", "ex"), ("syn", "ts"),
+            ("realistic", "ex"), ("realistic", "ts"), ("dk", "ex")]
     lines = ["\\toprule",
-             row(["", "\\multicolumn{2}{c}{BIRD dev}", "\\multicolumn{2}{c}{Spider test}", "\\multicolumn{2}{c}{Spider dev}",
-                  "\\multicolumn{2}{c}{Spider-Syn}", "\\multicolumn{2}{c}{Spider-Realistic}", "Spider-DK"]),
-             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\\cmidrule(lr){10-11}\\cmidrule(lr){12-12}",
+             row(["", "\\multicolumn{2}{c}{BIRD dev}", "\\multicolumn{2}{c}{Spider dev}", "\\multicolumn{2}{c}{Spider-Syn}",
+                  "\\multicolumn{2}{c}{Spider-Realistic}", "Spider-DK"]),
+             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\\cmidrule(lr){10-10}",
              row([""] + ["EX" if m == "ex" else "TS" for _, m in cols]),
              "\\midrule"]
     rows = [("No training", "base", 0), ("FedAvg SFT", "fedavg", ROUNDS), ("\\method, no warm-up rounds", "k0", ROUNDS),
@@ -366,10 +366,12 @@ def table_robust(d: Data) -> str:
             deltas.append(MISSING if t is None or (m == "ts" and "dts" not in t) else signed(t["d"] if m == "ex" else t["dts"]))
         lines.append(row(["$\\Delta$ " + label] + deltas))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrrrrrrrrr@{}", lines, sep="2.6pt")
+    return tabular("@{}lrrrrrrrrr@{}", lines)
 
 
-REJECTED_SETS = ("bird", "spider", "spiderdev", "syn", "realistic")
+# The sets printed under a test suite. Spider test also has scores, under a suite generated for it
+# (LAB_LOG.md, 2026-11-30); they stay in the notes and in the facts.
+REJECTED_SETS = ("bird", "spiderdev", "syn", "realistic")
 
 
 def table_rejected(d: Data) -> str:
@@ -390,7 +392,7 @@ def table_rejected(d: Data) -> str:
             cells.append(MISSING if share is None else f"{share[2]:.1f}")
         lines.append(row([name] + cells))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrrr@{}", lines)
+    return tabular("@{}lrrrr@{}", lines)
 
 
 # The rows of Table 4 by block: (name, line, the sets the row is run on; None for both). A blank cell
@@ -844,7 +846,7 @@ def table_clients(stats: dict) -> str:
                               share(s1, "samples_exec_error"), share(s2, "samples_exec_error"),
                               share(rft, "samples_exec_error") if rft else ""]))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrrrrrrrrr@{}", lines, sep="2.6pt")
+    return tabular("@{}lrrrrrrrrrrr@{}", lines)
 
 
 # The records of the adapters of the first preference round averaged again (rows reaggq, reagge)

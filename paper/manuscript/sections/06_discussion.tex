@@ -34,19 +34,22 @@ from it in how it interprets the question.
 
 The warm-up rounds matter beyond EX. From the pretrained model, the
 preference rounds reach an EX within \gap{bird}{k2}{3}{k0}{3} points of
-\method{} after as many rounds on BIRD dev and Spider test
-(Section~\ref{sec:ablation}). Under TS, however, they are
-\tsgap{bird}{k2}{3}{k0}{3} points below it on BIRD dev, and on Spider dev
-and its variants with a test suite, the gain over FedAvg SFT holds only
-with the warm-up rounds (Section~\ref{sec:perturbed}), so they are kept
-in the default configuration. Our reading is that an execution label
-certifies only that a query returns the gold result on the client's
-database, not that it is the query that the question asks for, whereas
-the warm-up rounds train on the gold SQL queries themselves. Without
-them, the preference rounds reach about the same EX with more correct
-predictions on other tables or columns than those of the gold SQL
-query, the kind that a suite rejects more often
-(Section~\ref{sec:perturbed}).
+\method{} at the rounds compared on BIRD dev and Spider test
+(Section~\ref{sec:ablation}), but a test suite rejects a larger share of
+their predictions correct under EX, and their TS is lower, by
+\tsgap{bird}{k2}{3}{k0}{3} points on BIRD dev after three rounds and
+\tsgap{spiderdev}{k0}{4}{k2}{4} on Spider dev after
+\setting{rounds.total}. On Spider dev and its variants with a test
+suite, they gain no TS points over FedAvg SFT
+(Section~\ref{sec:perturbed}), so the warm-up rounds are kept in the
+default configuration. Our reading is that the correct sample of a pair
+is a query that the model itself generated, so that a preference round
+reinforces the forms by which the model already reaches a correct
+result: started from the pretrained model, these are its forms, of which
+a suite rejects a larger share than of those after FedAvg SFT, whereas
+the warm-up rounds first train on the gold SQL queries, which lowers
+that share, and the preference rounds then start from the forms that
+they leave (Section~\ref{sec:perturbed}).
 
 \method{} applies where a client holds a gold SQL query for each
 training question and databases on which it can execute queries. The
