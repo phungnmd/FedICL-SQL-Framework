@@ -160,6 +160,23 @@ alpha, 10 / 20 / 30 clients and local epochs.
 Plain FedAvg of the LoRA matrices A and B (FedIT) is the reference every
 LoRA aggregation paper compares with.
 
+The local baseline, read in the full text on 2026-11-29:
+
+- OpenFedLLM (https://arxiv.org/html/2402.06954, v1): "trained by using
+  one client's dataset without collaboration" (Section 4.1), one "Local"
+  row in Tables 4 to 7 and 9, on the same benchmarks as the federated
+  models; which client is not stated. Section 4.6 trains each of its 4
+  clients locally, one row per client (Table 8). The training budget of
+  the local runs is not stated.
+- FS-LLM (https://arxiv.org/html/2309.00363, v1): "each client
+  independently fine-tunes LLMs with its own fine-tuning dataset"
+  (Section 6.1), on the same benchmarks (HumanEval, HELM, GSM8K-test),
+  one value per table cell (mean and standard deviation over 3 seeds);
+  whether it is a mean over clients, and the local budget, are not
+  stated.
+- Zhang et al. (section 2.1): local fine-tuning per client, each client
+  on its own test split, macro and micro averages.
+
 ### 2.6 Public data at the server, and the privacy wording
 
 - FedBiOT: "Assume there is a public dataset D_public available on the
