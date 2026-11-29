@@ -13,9 +13,10 @@ setup, the databases are grouped into four tiers by the quartiles of
 their share of hard and extra-hard questions. For each tier, the shares
 of the clients are drawn from a Dirichlet distribution with
 concentration $\alpha$, and the databases of the tier are assigned in
-these shares. This is the label-distribution skew of NIID-Bench
-(Section~\ref{sec:fed-setups} of the main paper cites it) with the tier
-as label and the database as unit, including its rule that a client
+these shares. The partition follows the label-distribution skew of
+NIID-Bench, cited in Section~\ref{sec:fed-setups} of the main paper,
+with the tier as label and the database as unit, including its rule that
+a client
 that already holds its equal share of the databases when a tier is
 assigned receives none of that tier. A client can thus exceed its equal
 share within one tier. The partition is drawn again until every client

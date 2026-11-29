@@ -344,7 +344,7 @@ def table_robust(d: Data) -> str:
              "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-8}",
              row([""] + ["EX" if m == "ex" else "TS" for _, m in cols]),
              "\\midrule"]
-    rows = [("No training", "base", 0), ("FedAvg SFT", "fedavg", ROUNDS), ("\\method, no warm-up", "k0", ROUNDS),
+    rows = [("No training", "base", 0), ("FedAvg SFT", "fedavg", ROUNDS), ("\\method, no warm-up rounds", "k0", ROUNDS),
             ("\\method", "k2", ROUNDS)]
     for name, line, r in rows:
         cells = []
@@ -356,7 +356,7 @@ def table_robust(d: Data) -> str:
         lines.append(row([name] + cells))
     # the method against FedAvg SFT, and against itself without the warm-up rounds
     lines.append("\\midrule")
-    for label, other in (("against FedAvg SFT", "fedavg"), ("against no warm-up", "k0")):
+    for label, other in (("against FedAvg SFT", "fedavg"), ("against no warm-up rounds", "k0")):
         deltas = []
         for ds, m in cols:
             t = d.test(key(ds, other, ROUNDS), key(ds, "k2", ROUNDS), f"Table 7, {SET_NAME[ds]}")
@@ -380,7 +380,7 @@ ABLATION = [
         ("Fixed pairs and reference", "fixed", None),
         ("No preference term", "rft", ("bird",)),
         # the two preference rounds on the union of the clients' data, without aggregation (B7)
-        ("Clients pooled", "pooled", ("spider",)),
+        ("Preference rounds at one site", "pooled", ("spider",)),
     ]),
     (f"{ROUNDS - 1} rounds", ROUNDS - 1, [
         ("\\method", "k2", None),
@@ -1186,7 +1186,7 @@ def table_form(form: dict) -> str:
     lines = ["\\toprule",
              row(["", "\\multicolumn{4}{c}{BIRD dev}", "\\multicolumn{2}{c}{Spider test}"]),
              "\\cmidrule(lr){2-5}\\cmidrule(lr){6-7}",
-             row(["", "\\multicolumn{2}{c}{Other}", "\\multicolumn{2}{c}{Gold SQL's}", "Other", "Gold SQL's"]),
+             row(["", "\\multicolumn{2}{c}{Other}", "\\multicolumn{2}{c}{As gold SQL}", "Other", "As gold SQL"]),
              "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
              row(["", "EX", "TS", "EX", "TS", "EX", "EX"]), "\\midrule"]
     rows = [("No training", "base", 0)] + [(f"FedAvg SFT, round {r}", "fedavg", r) for r in range(WARMUP, ROUNDS + 1)]

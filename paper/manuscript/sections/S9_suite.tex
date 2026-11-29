@@ -2,11 +2,10 @@
 
 \subsection{Generation}
 
-BIRD has no official
-test suite, and we generate one for BIRD dev with the fuzzing procedure
-of the test-suite evaluation (Section~\ref{sec:datasets} of the main
-paper cites it), which we reimplement: \fact{suite.variants} variants of
-each of its \fact{suite.bird.databases} databases. A variant keeps the
+BIRD has no official test suite, and we generate one for BIRD dev by
+reimplementing the fuzzing procedure of the test-suite evaluation cited
+in Section~\ref{sec:datasets} of the main paper: \fact{suite.variants}
+variants of each of its \fact{suite.bird.databases} databases. A variant keeps the
 schema of its database, and its tables are filled in foreign-key order
 with random values of the column types, mixed with values of the source
 database and with the literals of the gold SQL queries. Without a
@@ -50,8 +49,8 @@ those of \method.
 \begin{table}[!ht]
 \centering
 \caption{EX and TS (\%) on BIRD dev, TS under the generated suite.
-$\Delta$ compares the TS of each row with that of \method{} after
-the same number of rounds; the rows are those of
+$\Delta$ is the TS of the row minus that of \method{} after the same
+number of rounds, in points; the rows are those of
 Table~\ref{tab:ablation} of the main paper.}\label{tab:ts}
 \footnotesize
 \input{generated/tab_ts}
@@ -92,10 +91,11 @@ columns of the gold SQL query, and for the pretrained model
 
 \begin{table}[!ht]
 \centering
-\caption{Correct predictions on the tables and columns of the gold SQL
-query (``Gold SQL's'') and on other tables or columns (``Other''), under
-EX and, on BIRD dev, under the generated suite (TS). On Spider test, the
-predictions are split for the pretrained model and after
+\caption{Numbers of correct predictions on the tables and columns of the
+gold SQL query (``As gold SQL'') and on other tables or columns
+(``Other''), under EX and, on BIRD dev, under the generated suite (TS).
+A prediction that does not parse counts under ``Other''. On Spider test,
+the predictions are split for the pretrained model and after
 \setting{rounds.total} rounds only.}\label{tab:form}
 \footnotesize
 \input{generated/tab_form}

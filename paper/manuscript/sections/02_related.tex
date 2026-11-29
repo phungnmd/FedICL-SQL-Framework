@@ -21,11 +21,12 @@ here.
 
 Direct preference optimization (DPO)~\cite{rafailov2023dpo} trains a
 model on pairs of a preferred and a dispreferred response without a
-reward model, through the negative log-sigmoid
-of the scaled difference of their log-ratios under the trained model and
-a reference model, usually the SFT model.
+reward model. From each pair, it learns to raise the likelihood of the
+preferred response over that of the dispreferred one, with both
+likelihoods measured as ratios to those of a reference model, usually
+the SFT model.
 
-Execution first served Text-to-SQL at inference, where
+Execution was first used for Text-to-SQL at inference:
 LEVER~\cite{ni2023lever} reranks sampled programs with a verifier that
 reads their execution results. In training, Group Relative Policy
 Optimization (GRPO) is applied with rewards computed by
@@ -41,10 +42,10 @@ preference pairs of queries that execute and queries that fail in that
 dialect. ExCoT~\cite{zhai2025excot} continues
 DPO in on-policy rounds on new samples of the model, labeled again by
 execution, and rejection sampling fine-tuning~\cite{yuan2023rft} trains
-on the correct outputs of the model without a preference term.
+on the model's correct outputs without a preference term.
 
-For a likelihood term on the preferred response beside the DPO term,
-published results range from a large gain to none. Iterative reasoning
+Adding a likelihood term on the preferred response to the DPO term gives
+a large gain in some published results and none in others. Iterative reasoning
 preference optimization~\cite{pang2024irpo} pairs correct with incorrect
 chains of thought sampled from the current model and trains with the DPO
 term plus a length-normalized NLL term, reaching 73.1 on GSM8K after one

@@ -1,14 +1,16 @@
 \section{EX by round}\label{sup:rounds}
 
 Table~\ref{tab:rounds} gives the EX of FedAvg SFT and of \method{} after
-each round, the values of Fig.~\ref{fig:rounds} of the main paper.
+each round, the values of these two lines in Fig.~\ref{fig:rounds} of
+the main paper.
 
 \begin{table}[!ht]
 \centering
 \caption{EX (\%) after each round on BIRD dev and Spider test. \method{}
 continues from FedAvg SFT after round~\setting{rounds.warmup}, and FedAvg
-SFT has a fifth round on Spider test only. $\Delta$ compares each row
-with \method{} after \setting{rounds.total} rounds.}\label{tab:rounds}
+SFT has a fifth round on Spider test only. $\Delta$ is the EX of the row
+minus that of \method{} after \setting{rounds.total} rounds, in
+points.}\label{tab:rounds}
 \footnotesize
 \input{generated/tab_rounds}
 \end{table}

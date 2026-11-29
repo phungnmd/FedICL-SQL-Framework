@@ -323,7 +323,7 @@ table. These carry no argument and are assembled by the main session.
 
 Evidence that waits on the GPU, written with its macro and printed as a
 placeholder: A5 on BIRD (centralized SFT), local SFT on BIRD, FedDPO on
-Spider (Tables 3 and 4), clients pooled on Spider (B7, Table 4), the
+Spider (Tables 3 and 4), the preference rounds at one site on Spider (B7, Table 4), the
 control at 4 rounds (Table 4, and its TS
 in Table S6), D2, D3 (the rows of `generated/missing.txt`, 2026-11-28).
 Figs. 1 and 2 wait for the owner's decision on the images.

@@ -5,6 +5,46 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (later): pass on wording and flow after two reads
+
+The kept reviewer (turn 22 of its log in `manuscript/cold_reviews/`) and
+Codex (`gpt-6.2-sol`, in the repository, read only; it could not render
+pages, so it read the tables as text and saw Figs. 1 and 2 only) read
+the version of `ddbfdd3` for voice, wording, flow and presentation.
+Neither raised a major point. Fixed by the writer and checked in the
+PDF; no number changed.
+
+- 5.1 in a new order: the headline, where the method and FedAvg SFT
+  part (the first preference round), further FedAvg SFT rounds,
+  centralized SFT, FedDPO, the sentence on the tests (subject first),
+  TS on BIRD dev. One sentence states that differences are percentage
+  points of EX. Fig. 3 follows the first paragraph.
+- Section 6 opens with the reading (the pairs change with the global
+  model, the gold SQL queries do not) instead of a summary of Section 5;
+  one site is its own paragraph; future work stands in Section 7 only.
+  Section 7 keeps the headline comparisons, the errors, the cost and one
+  closing sentence; the walk through the ablations is out.
+- The abstract opens with three sentences instead of one (277 words by
+  the count of lint, 282 before). The Introduction describes the
+  mechanism once. Overloaded sentences split in 2.2, 3.1, 3.2, 3.4, 4.1,
+  4.2 and 4.4.
+- Terms: "execution labels" for the verdicts and "execution-derived
+  supervision" for the idea; "an adapter of the same size" instead of
+  "the same adapter"; "reduce" execution errors; "pooled" for
+  centralized SFT only, so the row "Clients pooled" of the ablation
+  table is "Preference rounds at one site"; 5.4 is "Other models,
+  federated setups and Spider variants"; "within 0.32 points" for
+  centralized SFT against FedAvg SFT on Spider test.
+- Captions give the direction and unit of every delta; the statement on
+  the Supplementary Materials lists the tests; Table S7 has the header
+  "As gold SQL".
+- Not taken: lead-in paragraphs for Sections 3 to 5, moving numbers out
+  of the text, changes to Figs. 3 and 4 (Codex had not seen them), the
+  opening sentence and paragraph order of 5.3.
+- Open: the caption of the main table gives epochs for centralized SFT
+  only; local SFT also trains 3 epochs in the generator, and the paper
+  has no setting for it yet (its rows are not in).
+
 ## 2026-11-30: the tests leave the result tables
 
 Owner, 2026-11-29: the paper states differences in points and prints no

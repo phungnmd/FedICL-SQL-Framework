@@ -16,7 +16,8 @@ knowledge that the benchmark attaches to the question
 serves training, sampling and evaluation. In round $t$ of $T$, every
 client trains the global adapter $\theta^{t-1}$ locally into
 $\theta_k^{t}$ with a newly initialized optimizer, and the server
-aggregates the results into $\theta^{t}$. In FedAvg SFT~\cite{mcmahan2017fedavg,ye2024openfedllm},
+aggregates the results into $\theta^{t}$; the model with the global
+adapter, $\pi_{\theta^{t-1}}$, is the global model of round $t$. In FedAvg SFT~\cite{mcmahan2017fedavg,ye2024openfedllm},
 client $k$ minimizes the token-averaged NLL of the gold SQL queries,
 \begin{equation}
   \mathcal{L}_k^{\mathrm{SFT}}(\theta) = \frac{1}{n_k}
@@ -40,41 +41,44 @@ A SQL query, however, can be checked by execution. Let
 $\mathrm{exec}(y, d)$ denote the result of a query $y$ on $d$. A query
 $y$ that the model generates for $q$ is labeled correct when
 $\mathrm{exec}(y, d) = \mathrm{exec}(y^\star, d)$ and incorrect
-otherwise. Execution thus turns the single gold SQL query of a question
-into many labeled queries that the model itself generates, and since it
-needs both $d$ and $y^\star$, this execution-derived supervision can be
-computed only at the client. It is available for most training
-questions: when \setting{pref.samples} queries per question are sampled
-from the global model after \setting{rounds.warmup} rounds of FedAvg SFT,
-the defaults of Section~\ref{sec:overview}, they include both a
-correct and an incorrect one for \fact{cost.bird.pref1.paired_pct}\% of
-the BIRD training questions.
+otherwise. With the result of the gold SQL query as reference, execution
+thus labels many queries that the model itself generates for a question,
+and since it needs both $d$ and $y^\star$, this execution-derived
+supervision can be computed only at the client. It is available for most
+training questions. Under the defaults of Section~\ref{sec:overview},
+the global model after \setting{rounds.warmup} rounds of FedAvg SFT
+samples \setting{pref.samples} queries per question, and they include
+both a correct and an incorrect one for
+\fact{cost.bird.pref1.paired_pct}\% of the BIRD training questions.
 
 \subsection{Overview and warm-up rounds}\label{sec:overview}\label{sec:warmup}
 
 \begin{figure}[!t]
 \centering
 \includegraphics{figures/fig_method_overview.pdf}
-\caption{Overview of \method. ``Global model $\theta^{t-1}$'' is the
-global adapter, and ``count'' is $n_k$ in a warm-up round and
-$\lvert\mathcal{P}_k^{t}\rvert$ in a preference round. In steps~1
-and~4, $\theta^{t-1}$ is the reference model $\pi_{\mathrm{ref}}$ of
-Eq.~\eqref{eq:logratio}, and $L_{\mathrm{DPO}}$ and $L_{\mathrm{NLL}}$
-are the terms of Eq.~\eqref{eq:loss}. Step~1 shows the default
+\caption{Overview of \method. The server sends the global adapter
+$\theta^{t-1}$ (``Global model $\theta^{t-1}$''), and a client returns
+its adapter and a count, $n_k$ in a warm-up round and
+$\lvert\mathcal{P}_k^{t}\rvert$ in a preference round. The global model
+$\pi_{\theta^{t-1}}$ samples the queries in step~1 and is the reference
+model $\pi_{\mathrm{ref}}$ of Eq.~\eqref{eq:logratio} in step~4, and
+$L_{\mathrm{DPO}}$ and $L_{\mathrm{NLL}}$ are the terms of
+Eq.~\eqref{eq:loss}. Step~1 shows the default
 $N = {}$\setting{pref.samples}.}
 \label{fig:overview}
 \end{figure}
 
-The \method{} framework (Fig.~\ref{fig:overview},
-Algorithm~\ref{alg:method}) consists of four components, which form two
-kinds of round that differ in the role of the gold SQL query. In the
-warm-up rounds $1, \dots, T_w$, \textit{supervised warm-up} trains on it
-as FedAvg SFT does. In the preference rounds $T_w + 1, \dots, T$, it is
-executed to label samples and is not a training target: \textit{client-side execution
-labeling} samples $N$ queries per question from the current global model
-and labels them, \textit{on-policy pair construction} forms $M$ pairs
-per question, and the \textit{preference objective} trains the adapter
-on them with the current global model as reference model. By default, $T = {}$\setting{rounds.total},
+The two kinds of rounds of \method{} (Fig.~\ref{fig:overview},
+Algorithm~\ref{alg:method}) differ in the role of the gold SQL query. In
+the warm-up rounds $1, \dots, T_w$, it is the training target:
+\textit{supervised warm-up} trains on it as FedAvg SFT does. In the
+preference rounds $T_w + 1, \dots, T$, it is executed to label samples
+and is not a training target. Three components act in these rounds:
+\textit{client-side execution labeling} samples $N$ queries per question
+from the current global model and labels them, \textit{on-policy pair
+construction} forms $M$ pairs per question, and the \textit{preference
+objective} trains the adapter on them with the current global model as
+reference model. By default, $T = {}$\setting{rounds.total},
 $T_w = {}$\setting{rounds.warmup}, $N = {}$\setting{pref.samples} and
 $M = {}$\setting{pref.pairs}, with \setting{sft.epochs} local epoch
 per warm-up round and \setting{pref.epochs} per preference round.
@@ -166,9 +170,9 @@ samples, so that every question that yields pairs contributes equally to
 a local epoch.
 
 Because the pairs are constructed in every round, one iteration of
-preference optimization, sampling from the current model and training
-on its labeled samples, coincides with one communication round, and the
-incorrect queries of the current global model are identified in every
+preference optimization, sampling from the current global model and
+training on its labeled samples, coincides with one communication round,
+and the incorrect queries of the current global model are identified in every
 preference round at no added communication. A question without pairs
 contributes to neither term of the objective in that round and is
 sampled again in the next. Section~\ref{sec:ablation} compares this
@@ -203,22 +207,22 @@ log-likelihoods in Eq.~\eqref{eq:logratio} are sums over tokens, whereas
 $L_{\mathrm{NLL}}$, like Eq.~\eqref{eq:sft}, is a token mean.
 
 The reference model is reset to the global model at the start of each
-preference round, whereas FedDPO keeps one for the whole process. It
-generated both samples of each pair, and local training starts from it,
-so $m_\theta = 0$ for every pair when training begins. The preference
-term raises the likelihood of the correct sample relative to that of the
-incorrect one and is the only term that uses the incorrect sample. It
-constrains only a difference of log-ratios: it is invariant to a common
-shift of $\log \pi_\theta(y^{+} \mid x)$ and
-$\log \pi_\theta(y^{-} \mid x)$ and can decrease while both likelihoods
-decrease. The NLL term, which the loss of FedDPO does not contain, acts
+preference round, whereas FedDPO keeps one for the whole process. The
+global model of the round generated both samples of each pair, and local
+training starts from it, so $m_\theta = 0$ for every pair when training
+begins. The preference term raises the likelihood of the correct sample
+relative to that of the incorrect one and is the only term that uses the
+incorrect sample. It constrains only a difference of log-ratios: it is
+invariant to a common shift of $\log \pi_\theta(y^{+} \mid x)$ and
+$\log \pi_\theta(y^{-} \mid x)$, and $L_{\mathrm{DPO}}$ can decrease
+while both likelihoods decrease. The NLL term, which the loss of FedDPO does not contain, acts
 on what this difference leaves undetermined: it raises the likelihood of
 the correct sample itself. Section~\ref{sec:ablation} removes each term
 in turn.
 
 In a preference round, a client uploads its adapter and its pair count $\lvert\mathcal{P}_k^{t}\rvert$,
 as it uploads the adapter and $n_k$ in a warm-up round, so communication
-per round is the same in both kinds of round. Samples, execution
+per round is the same in both kinds of rounds. Samples, execution
 results, labels and pairs remain at the client, and apart from the
 adapter, the pair count is the only quantity derived from the labels
 that leaves it. The server aggregates by Eq.~\eqref{eq:aggregation} with
