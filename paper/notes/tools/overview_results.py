@@ -64,6 +64,8 @@ ARMS = {
     "fedpref_bird_base_p2_dpo_ddl_a01_r1": ("k0", 1),
     "fedavg_bird_ddl_a01_r3": ("fedavg", 3),
     "fedpref_bird_base_p2_dpo_ddl_a01_r2": ("k0", 2),
+    "fedpref_bird_base_p2_dpo_ddl_a01_r3": ("k0", 3),
+    "fedpref_bird_base_p2_dpo_ddl_a01_r4": ("k0", 4),
     "fedpref_bird_base_p2_goldrule_dpo_ddl_a01_r1": ("k0gold", 1),
     "fedpref_bird_base_p2_goldnll_dpo_ddl_a01_r2": ("k0goldnll", 2),
     "fedpref_bird_base_p2_fixed_dpo_ddl_a01_r2": ("k0fixed", 2),

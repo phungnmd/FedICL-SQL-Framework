@@ -76,6 +76,13 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{bird}{fixed}{4}` | 91 | 7f68fe95 |
 | `\nwr{bird}{fixed}{4}` | 735 | 7f68fe95 |
 | `\ts{bird}{fixed}{4}` | 39.05 | 7f68fe95 |
+| `\ex{bird}{k0}{2}` | 43.02 | d246d243 |
+| `\lvl{bird}{k0}{2}{simple}` | 50.70 | d246d243 |
+| `\lvl{bird}{k0}{2}{moderate}` | 35.13 | d246d243 |
+| `\lvl{bird}{k0}{2}{challenging}` | 19.31 | d246d243 |
+| `\nerr{bird}{k0}{2}` | 250 | d246d243 |
+| `\nwr{bird}{k0}{2}` | 624 | d246d243 |
+| `\ts{bird}{k0}{2}` | 35.27 | d246d243 |
 | `\ex{bird}{k2}{3}` | 46.22 | 7e36808c |
 | `\lvl{bird}{k2}{3}{simple}` | 53.08 | 7e36808c |
 | `\lvl{bird}{k2}{3}{moderate}` | 36.85 | 7e36808c |
@@ -451,6 +458,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nbrk{bird}{fedavg}{2}{feddpo}{3}` | 130 | text |
 | `\tsgain{bird}{fedavg}{2}{feddpo}{3}` | +2.81 | text |
 | `\tsgap{bird}{fedavg}{2}{feddpo}{3}` | 2.81 | text |
+| `\gain{bird}{fedavg}{2}{k0}{2}` | +0.32 | text |
+| `\gap{bird}{fedavg}{2}{k0}{2}` | 0.32 | text |
+| `\nfix{bird}{fedavg}{2}{k0}{2}` | 133 | text |
+| `\nbrk{bird}{fedavg}{2}{k0}{2}` | 128 | text |
+| `\tsgain{bird}{fedavg}{2}{k0}{2}` | -0.84 | text |
+| `\tsgap{bird}{fedavg}{2}{k0}{2}` | 0.84 | text |
 | `\gain{bird}{fedavg}{2}{k2}{3}` | +3.52 | text |
 | `\gap{bird}{fedavg}{2}{k2}{3}` | 3.52 | text |
 | `\nfix{bird}{fedavg}{2}{k2}{3}` | 135 | text |

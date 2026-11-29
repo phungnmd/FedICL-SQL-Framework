@@ -141,8 +141,9 @@ and its weight in the server average, its pair count, reflects this.
 \caption{Ablation study: EX (\%) on \panel{a}~BIRD dev and
 \panel{b}~Spider test, each with the rows run on that benchmark. $\Delta$
 and $p$ compare each row with \method{} after the same number of rounds,
-as in Table~\ref{tab:main}. Every row starts from the FedAvg SFT model
-after \setting{rounds.warmup} rounds, listed first. ``Preference-round
+as in Table~\ref{tab:main}. Every row but ``No warm-up rounds'' starts
+from the FedAvg SFT model after \setting{rounds.warmup} rounds, listed
+first, and that row from the pretrained model. ``Preference-round
 settings'' continues FedAvg SFT with the training settings of the
 preference rounds, and after three rounds the row without the NLL term
 is the first round of FedDPO.}\label{tab:ablation}
@@ -150,8 +151,7 @@ is the first round of FedDPO.}\label{tab:ablation}
 \input{generated/tab_ablation}
 \end{table}
 
-Table~\ref{tab:ablation} changes one part of a preference round at a
-time. ``Fixed pairs and reference'' trains the second preference round
+Table~\ref{tab:ablation} changes one part of \method{} at a time. ``Fixed pairs and reference'' trains the second preference round
 on the pairs and with the reference model of the first, and FedDPO keeps
 both and has no NLL term. ``Clients pooled'' runs the two preference
 rounds on the union of the clients' data of Spider train at one site,
@@ -206,6 +206,30 @@ counts moves EX after one preference round by at most
 \fact{weights.bird.ex_max} points on BIRD dev and
 \fact{weights.spider.ex_max} on Spider test.
 
+The warm-up rounds \expect{raise} EX on BIRD dev and do not change it
+on Spider test. Without them, every round is a preference round, and the first one
+samples from the pretrained model. On BIRD dev, \method{} without
+warm-up rounds reaches \ex{bird}{k0}{2}\% after two rounds,
+\gap{bird}{fedavg}{2}{k0}{2} points above the \ex{bird}{fedavg}{2}\% of
+FedAvg SFT after as many rounds, and \ex{bird}{k0}{3}\% after three
+rounds, \expect{significantly} below the \ex{bird}{k2}{3}\% of \method{}
+with its \setting{rounds.warmup} warm-up rounds, by
+\gap{bird}{k2}{3}{k0}{3} points (Table~\ref{tab:ablation}). The
+pretrained model leaves more BIRD training questions without a correct
+sample, and thus without a pair, than the model after the warm-up rounds
+(Section~\ref{sec:warmup}). On Spider test after
+\setting{rounds.total} rounds, \method{} reaches \ex{spider}{k0}{4}\%,
+\ex{spider}{k2}{4}\% and \ex{spider}{k3}{4}\% with $T_w$ equal to 0,
+\setting{rounds.warmup} and 3, against \ex{spider}{fedavg}{4}\% for
+FedAvg SFT, so that the gain over FedAvg SFT is there for each value.
+On the sets of Table~\ref{tab:robust} after \setting{rounds.total}
+rounds, the warm-up rounds carry the gain over to TS: without them,
+\method{} is above FedAvg SFT under EX on all four sets, but on the
+three with a suite its TS is not above that of FedAvg SFT; with
+\setting{rounds.warmup} warm-up rounds, TS is higher than without by
+\tsgap{spiderdev}{k0}{4}{k2}{4} to \tsgap{realistic}{k0}{4}{k2}{4}
+points, significantly on Spider-Syn.
+
 \subsection{Other models, federated setups and perturbed questions}\label{sec:breadth}\label{sec:perturbed}
 
 \begin{table}[!ht]
@@ -248,21 +272,8 @@ comparison in the three other partitions of BIRD train
 On Spider dev and the three sets built from Spider, \method{} is above
 FedAvg SFT under EX and, where a suite exists, under TS, by
 \tsgap{spiderdev}{fedavg}{4}{k2}{4} to \gap{dk}{fedavg}{4}{k2}{4} points,
-significantly on Spider-Syn (Table~\ref{tab:robust}).
-
-The number of warm-up rounds $T_w$ is a setting of \method. On Spider
-test after \setting{rounds.total} rounds, \method{} reaches
-\ex{spider}{k0}{4}\%, \ex{spider}{k2}{4}\% and \ex{spider}{k3}{4}\% with
-$T_w$ equal to 0, \setting{rounds.warmup} and 3, against
-\ex{spider}{fedavg}{4}\% for FedAvg SFT, so that the gain over FedAvg SFT
-is there for each value. With \setting{rounds.warmup} warm-up rounds, it
-also holds under TS. Without them, \method{} is above FedAvg SFT under EX
-on all four sets of Table~\ref{tab:robust}, but on the three with a
-suite its TS is not above that of FedAvg SFT; with
-\setting{rounds.warmup} warm-up rounds, TS is higher than without
-warm-up by
-\tsgap{spiderdev}{k0}{4}{k2}{4} to \tsgap{realistic}{k0}{4}{k2}{4}
-points, significantly on Spider-Syn.
+significantly on Spider-Syn (Table~\ref{tab:robust}), whose row without
+warm-up rounds Section~\ref{sec:ablation} discusses.
 
 \subsection{Computation and communication cost}\label{sec:cost}
 

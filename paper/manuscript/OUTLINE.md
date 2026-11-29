@@ -263,18 +263,15 @@ counts.
   The control (B9) first: FedAvg SFT at the settings of the preference
   rounds, at 3 and 4 rounds. Then B1 pairs and reference renewed each
   round, B2 the second preference round (Table S4), B4 the preference
-  term, B3 the NLL term, B6 in one sentence. The warm-up rounds are a
-  setting, not a row of Table 4 (owner, 2026-11-28, fourth revision): B5 is read in 5.4. B7, clients pooled, is a row of Table 4 on Spider (waits),
+  term, B3 the NLL term, B6 in one sentence. Last, B5, the warm-up rounds (owner, 2026-11-29): the row "No warm-up rounds" of Table 4 on BIRD dev at 3 rounds (waits for `bird_k0/round_3`), the value at 2 rounds beside FedAvg SFT, Spider test EX at 0, 2 and 3 warm-up rounds, and the result under TS on the Spider dev sets (Table 7). B7, clients pooled, is a row of Table 4 on Spider (waits),
   with one sentence that says what it is (owner, 2026-11-28, third revision); B8 is not in the
   paper.
 - 5.4 Other models, federated setups and perturbed questions
   (`sec:breadth`; Tables 5, 6, 7). D1 the 0.5B model and D2
   DeepSeek-Coder, on Spider test only (Table 5); D3 IID and alpha 0.5
   with 5 and 10 clients; D4 the gain on Spider dev, Spider-Syn,
-  Spider-Realistic and Spider-DK under both metrics; B5, the number of
-  warm-up rounds as a setting: one sentence with Spider test EX at 0, 2
-  and 3 warm-up rounds beside FedAvg SFT, then the gain under TS with two
-  warm-up rounds (Table 7, row without warm-up) (owner, 2026-11-28, fourth revision).
+  Spider-Realistic and Spider-DK under both metrics. The row without
+  warm-up of Table 7 is read in 5.3 (B5).
 - 5.5 Computation and communication cost (`sec:cost`; Table 8). E1 no
   added communication; E2 GPU time and label time of a round.
 
@@ -358,8 +355,10 @@ the Supplementary Materials.
 
 ## Open with this outline
 
-1. B5 on BIRD: the rows without warm-up and with three warm-up rounds
-   are not run (owner, 2026-11-28), so B5 is read on Spider in 5.4.
+1. B5 on BIRD: the row without warm-up at 3 rounds waits for
+   `bird_k0/round_3` (queued first, 2026-11-29); the paragraph of 5.3 is
+   read again when it is committed. Round 4 without warm-up is parked;
+   three warm-up rounds on BIRD are not run.
 2. No baseline of federated reinforcement learning with verifiable
    rewards is planned; 2.3 and Table 1 state the difference in kind.
 

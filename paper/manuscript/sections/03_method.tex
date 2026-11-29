@@ -127,8 +127,8 @@ warm-up rounds $T_w$ is a setting, not a precondition. The adapter
 $\theta^{0}$ has the standard LoRA initialization, under which
 $\pi_{\theta^{0}}$ is the pretrained model, so with $T_w = 0$ the first
 preference round samples from the pretrained model, which already yields
-pairs, and uses it as reference model. Section~\ref{sec:breadth} reports
-\method{} with other values of $T_w$.
+pairs, and uses it as reference model. Section~\ref{sec:ablation}
+reports \method{} without warm-up rounds and with other values of $T_w$.
 
 \subsection{Execution labeling and pair construction}\label{sec:labeling}\label{sec:pairs}
 
