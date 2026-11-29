@@ -62,7 +62,6 @@ Headings and labels:
 - `\subsection{Federated setups}` `sec:fed-setups`
 - `\subsection{Models and baselines}` `sec:models`, `sec:baselines`
 - `\subsection{Implementation}` `sec:implementation`
-- `\subsection{Statistical test}` `sec:stat-test`
 
 Floats:
 

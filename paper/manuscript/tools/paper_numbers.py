@@ -6,10 +6,12 @@ the functions that fill the overview page, so a cell of the paper and the same c
 the page are one value. A row enters by one line in ARMS of that script.
 
 Writes, under paper/manuscript/generated/:
-  numbers.tex   one macro per cell and per test the paper prints
-  numbers.md    the same macros with their values and result commits (for reading)
-  tab_*.tex     the tabular of each table (Tables 3 to 8 of the paper, Tables S3 to S6 of the
-                Supplementary Materials); captions are written with the section
+  numbers.tex   one macro per number the paper prints; none for a p
+  numbers.md    the same macros with their values and result commits, and the exact McNemar
+                test of every pair a table or the text compares (for reading)
+  tab_*.tex     the tabular of each table (Tables 3 to 8 of the paper, Tables S3 to S7 and the
+                table of tests of the Supplementary Materials); captions are written with the
+                section. No table but the table of tests (tab_tests) prints a p.
   missing.txt   the rows a table needs that are not committed
 
     python3 tools/paper_numbers.py            # write the files
@@ -38,7 +40,7 @@ SET_NAME = {"bird": "BIRD dev", "spider": "Spider test", "spiderdev": "Spider de
             "realistic": "Spider-Realistic", "dk": "Spider-DK"}
 LEVELS = {"bird": (("simple", "s"), ("moderate", "mo"), ("challenging", "c"))}
 SPIDER_LEVELS = (("easy", "e"), ("medium", "m"), ("hard", "h"), ("extra", "x"))
-ALPHA = 0.05  # level of the star, after the Holm correction
+ALPHA = 0.05  # the level of the tests of the table of tests; a p that rounds onto it gets a third digit
 MISSING = "--"
 TABCOLSEP = "3.5pt"  # the text is 131 mm wide; the default padding overfills it
 
@@ -55,7 +57,7 @@ LOCAL = [f"local{c}" for c in range(1, 6)]
 
 # Comparisons the text quotes in points and counts that no table prints: (set, model, line a, round a,
 # line b, round b), read b against a. They get a difference and the counts of the questions that only
-# one row answers, and no p (owner, 2026-11-28): the prose names a test only where a table prints it.
+# one row answers; their exact McNemar p is kept in numbers.md with the others, and has no macro.
 TEXT_DIFFS = [
     ("bird", MAIN, "fedavg", 2, "k2", 3),      # the first preference round against its start (A4)
     ("spider", MAIN, "fedavg", 2, "k2", 3),
@@ -106,19 +108,14 @@ def p_shown(p: float) -> str:
 
 
 def p_tex(p: float) -> str:
+    """The p as the table of tests prints it: below 0.001 in scientific form."""
     s = p_shown(p)
     m = re.fullmatch(r"(\d(?:\.\d)?)e-(\d+)", s)
     return f"${m.group(1)}\\times10^{{-{m.group(2)}}}$" if m else s
 
 
-def p_cell(p: float) -> str:
-    """The p as a table cell prints it: below 0.001 as <0.001, otherwise as p_tex. The macros
-    of the text (\\pval, \\padj) keep p_tex."""
-    return "${<}0.001$" if p < 0.001 else p_tex(p)
-
-
 def holm(ps: dict) -> dict:
-    """Holm-adjusted p of every test of one family (key -> exact p)."""
+    """Holm-adjusted p of every test of one family (key -> exact p): the rows of the table of tests."""
     order = sorted(ps, key=lambda k: ps[k])
     m, out, running = len(order), {}, 0.0
     for i, k in enumerate(order):
@@ -136,19 +133,6 @@ class Data:
         self.used_tests: dict = {}   # (a, b) -> tables
         self.missing: dict = {}      # key -> tables
         self._tests: dict = {}
-        self._pending: list = []     # p cells, written once the Holm family is complete
-
-    def defer(self, a: tuple, b: tuple, kind: str) -> str:
-        self._pending.append((a, b, kind))
-        return f"<<P{len(self._pending) - 1}>>"
-
-    def resolve(self, text: str) -> str:
-        def cell(m: re.Match) -> str:
-            a, b, kind = self._pending[int(m.group(1))]
-            t = self._tests[(a, b)]
-            adj = t["padj"] if kind == "ex" else t["tspadj"]
-            return p_cell(adj) + ("\\textsuperscript{*}" if adj < ALPHA else "")
-        return re.sub(r"<<P(\d+)>>", cell, text)
 
     def run(self, key: tuple, where: str) -> dict | None:
         x = self.runs.get(key)
@@ -159,7 +143,8 @@ class Data:
         return x
 
     def test(self, a: tuple, b: tuple, where: str) -> dict | None:
-        """b against a (fixed: wrong under a and right under b), None when a row is missing."""
+        """b against a (fixed: wrong under a and right under b), None when a row is missing. The
+        exact McNemar p is kept for the record of numbers.md; only table_tests prints one."""
         if a not in self.runs or b not in self.runs:
             return None
         if (a, b) not in self._tests:
@@ -172,33 +157,6 @@ class Data:
             self._tests[(a, b)] = t
         self.used_tests.setdefault((a, b), []).append(where)
         return self._tests[(a, b)]
-
-    def adjust(self) -> None:
-        """Holm inside each table: the tests of a table answer one question and form one family.
-
-        A test is counted once, in the first table that prints it (the main rows come back in
-        Tables 4 to 6 and in the Supplementary Materials). A test-suite test belongs to the table
-        that prints it. A comparison that no table prints gets no p (owner, 2026-11-28): the text
-        quotes it in points and counts."""
-        families: dict = {}
-        for (a, b), where in self.used_tests.items():
-            t = self._tests[(a, b)]
-            ex = family_of([w for w in where if not w.endswith(":ts")])
-            if ex:
-                families.setdefault(ex, {})[(a, b, "ex")] = t["pexact"]
-            ts = family_of([w for w in where if w.endswith(":ts")])
-            if "tspexact" in t and ts:
-                families.setdefault(ts, {})[(a, b, "ts")] = t["tspexact"]
-        self.families = {name: len(tests) for name, tests in sorted(families.items())}
-        for tests in families.values():
-            for (a, b, kind), v in holm(tests).items():
-                self._tests[(a, b)]["padj" if kind == "ex" else "tspadj"] = v
-
-
-def family_of(where: list[str]) -> str | None:
-    """The first table that prints a test; None for a comparison that only the text quotes."""
-    tables = sorted({w.removesuffix(":ts").split(",")[0] for w in where if w.startswith("Table")})
-    return tables[0] if tables else None
 
 
 def key(ds: str, line: str, r: int, model: str = MAIN, seed: int = 0) -> tuple:
@@ -241,12 +199,10 @@ def ex_cells(d: Data, ds: str, rows: list[dict], where: str) -> list[list[str]]:
     return out
 
 
-def diff_cells(d: Data, a: tuple, b: tuple, where: str) -> list[str]:
-    """Difference of b over a and the Holm-adjusted p of the exact McNemar test, starred below ALPHA."""
+def diff_cell(d: Data, a: tuple, b: tuple, where: str) -> str:
+    """Difference of b over a in EX points, MISSING when a row waits."""
     t = d.test(a, b, where)
-    if t is None:
-        return [MISSING, MISSING]
-    return [signed(t["d"]), d.defer(a, b, "ex")]
+    return MISSING if t is None else signed(t["d"])
 
 
 def local_cells(d: Data, ds: str, where: str) -> list[str] | None:
@@ -262,7 +218,9 @@ def local_cells(d: Data, ds: str, where: str) -> list[str] | None:
 
 
 def table_main(d: Data) -> str:
-    """Table 3: the main rows on BIRD dev and Spider test at ROUNDS rounds."""
+    """Table 3: the main rows on BIRD dev and Spider test at ROUNDS rounds, each row but local SFT
+    with its difference from FedAvg SFT of its block. No test: the tests of the headline
+    comparisons are in table_tests."""
     lines = ["\\toprule"]
     for ds in ("bird", "spider"):
         where = f"Table 3, {SET_NAME[ds]}"
@@ -279,39 +237,36 @@ def table_main(d: Data) -> str:
             {"name": "\\method", "key": key(ds, "k2", ROUNDS)},
         ]
         cells = ex_cells(d, ds, rows, where)
-        # a note row: the method against centralized SFT, the test of the headline claim A5
-        # (owner, 2026-11-28); its EX cells are those of the two rows above
-        note = diff_cells(d, key(ds, "central", EPOCHS), key(ds, "k2", ROUNDS), where)
-        lines.append(row([SET_NAME[ds], "EX"] + [name.capitalize() for name, _ in levels] + pad + ["$\\Delta$", "$p$"]))
+        lines.append(row([SET_NAME[ds], "EX"] + [name.capitalize() for name, _ in levels] + pad + ["$\\Delta$"]))
         lines.append("\\midrule")
         for r_, c in zip(rows, cells):
             if r_.get("local"):
                 lc = local_cells(d, ds, where)
                 c = lc if lc else c
-                tail = ["", ""] if lc else [MISSING, MISSING]
+                tail = "" if lc else MISSING
             elif r_.get("base"):
-                tail = ["", ""]
+                tail = ""
             else:
-                tail = diff_cells(d, r_.get("against", fed), r_["key"], where)
-            lines.append(row([r_["name"]] + c + pad + tail))
-        lines.append(row(["\\method{} against centralized SFT"] + [""] * (len(cells[0]) + len(pad)) + note))
+                tail = diff_cell(d, r_.get("against", fed), r_["key"], where)
+            lines.append(row([r_["name"]] + c + pad + [tail]))
         lines.append("\\midrule" if ds == "bird" else "\\bottomrule")
-    return tabular("@{}lrrrrrrl@{}", lines)
+    return tabular("@{}lrrrrrr@{}", lines)
 
 
 def table_models(d: Data) -> str:
     """Table 5: the three models on Spider test, FedAvg SFT against the method at ROUNDS rounds.
     The other models are not run on BIRD (owner, 2026-11-28), so the table has no BIRD block: its one
-    row would repeat Table 3."""
+    row would repeat Table 3. The difference is the method less FedAvg SFT; no test (table_tests
+    has those of the two other models)."""
     ds, where = "spider", "Table 5"
-    lines = ["\\toprule", row(["Model", "No training", "FedAvg SFT", "\\method", "$\\Delta$", "$p$"]), "\\midrule"]
+    lines = ["\\toprule", row(["Model", "No training", "FedAvg SFT", "\\method", "$\\Delta$"]), "\\midrule"]
     for m in ("qwen15", "qwen05", "dsc13"):
         a, b = key(ds, "fedavg", ROUNDS, model=m), key(ds, "k2", ROUNDS, model=m)
         got = [d.run(key(ds, "base", 0, model=m), where), d.run(a, where), d.run(b, where)]
         cells = [f2(x["ex"]) if x else MISSING for x in got]
-        lines.append(row([MODEL_NAME[m]] + cells + diff_cells(d, a, b, where)))
+        lines.append(row([MODEL_NAME[m]] + cells + [diff_cell(d, a, b, where)]))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrrl@{}", lines)
+    return tabular("@{}lrrrr@{}", lines)
 
 
 SETUPS = [
@@ -363,22 +318,24 @@ def table_setups() -> tuple[str, dict]:
 
 
 def table_federated(d: Data) -> str:
-    """Table 6: FedAvg SFT against the method in the five setups at ROUNDS rounds."""
+    """Table 6: FedAvg SFT against the method in the five setups at ROUNDS rounds, with the
+    difference of the method; no test."""
     where = "Table 6"
-    lines = ["\\toprule", row(["Clients' data", "Partition", "Clients", "Evaluated on", "FedAvg SFT", "\\method", "$\\Delta$", "$p$"]),
+    lines = ["\\toprule", row(["Clients' data", "Partition", "Clients", "Evaluated on", "FedAvg SFT", "\\method", "$\\Delta$"]),
              "\\midrule"]
     for ds, split, label, la, lb in SETUPS:
         f = split_facts(split)
         a, b = key(ds, la, ROUNDS), key(ds, lb, ROUNDS)
         got = [d.run(a, where), d.run(b, where)]
         cells = [f2(x["ex"]) if x else MISSING for x in got]
-        lines.append(row([TRAIN_NAME[ds] + " train", label, str(f["clients"]), SET_NAME[ds]] + cells + diff_cells(d, a, b, where)))
+        lines.append(row([TRAIN_NAME[ds] + " train", label, str(f["clients"]), SET_NAME[ds]] + cells + [diff_cell(d, a, b, where)]))
     lines.append("\\bottomrule")
-    return tabular("@{}llrlrrrl@{}", lines)
+    return tabular("@{}llrlrrr@{}", lines)
 
 
 def table_robust(d: Data) -> str:
-    """Table 7: Spider dev and the perturbed sets, EX and test-suite accuracy, at ROUNDS rounds."""
+    """Table 7: Spider dev and the perturbed sets, EX and test-suite accuracy, at ROUNDS rounds, with
+    the difference of the method from FedAvg SFT and from itself without warm-up rounds; no test."""
     cols = [("spiderdev", "ex"), ("spiderdev", "ts"), ("syn", "ex"), ("syn", "ts"), ("realistic", "ex"), ("realistic", "ts"),
             ("dk", "ex")]
     lines = ["\\toprule",
@@ -392,24 +349,19 @@ def table_robust(d: Data) -> str:
     for name, line, r in rows:
         cells = []
         for ds, m in cols:
-            x = d.run(key(ds, line, r), f"Table 7, {SET_NAME[ds]}" + (":ts" if m == "ts" else ""))
+            x = d.run(key(ds, line, r), f"Table 7, {SET_NAME[ds]}")
             cells.append(MISSING if x is None or x.get(m) is None else f2(x[m]))
             if x is not None and x.get(m) is None:
                 d.missing.setdefault(key(ds, line, r), []).append(f"Table 7, {SET_NAME[ds]}, test-suite accuracy")
         lines.append(row([name] + cells))
     # the method against FedAvg SFT, and against itself without the warm-up rounds
+    lines.append("\\midrule")
     for label, other in (("against FedAvg SFT", "fedavg"), ("against no warm-up", "k0")):
-        deltas, ps = [], []
+        deltas = []
         for ds, m in cols:
-            a, b = key(ds, other, ROUNDS), key(ds, "k2", ROUNDS)
-            t = d.test(a, b, f"Table 7, {SET_NAME[ds]}" + (":ts" if m == "ts" else ""))
-            if t is None or (m == "ts" and "dts" not in t):
-                deltas.append(MISSING), ps.append(MISSING)
-            else:
-                deltas.append(signed(t["d"] if m == "ex" else t["dts"])), ps.append(d.defer(a, b, m))
-        lines.append("\\midrule")
+            t = d.test(key(ds, other, ROUNDS), key(ds, "k2", ROUNDS), f"Table 7, {SET_NAME[ds]}")
+            deltas.append(MISSING if t is None or (m == "ts" and "dts" not in t) else signed(t["d"] if m == "ex" else t["dts"]))
         lines.append(row(["$\\Delta$ " + label] + deltas))
-        lines.append(row(["$p$"] + ps))
     lines.append("\\bottomrule")
     return tabular("@{}lrrrrrrr@{}", lines)
 
@@ -444,14 +396,13 @@ ABLATION = [
 
 
 def against_method(d: Data, where: str, me: tuple, k_: tuple, m: str) -> list[str]:
-    """The row less the method under metric m, and the p of the paired test. A FedAvg SFT row is
-    tested as the method against FedAvg SFT (the test of Table 3 at ROUNDS rounds), so its
-    difference changes sign."""
+    """The row less the method under metric m, as one cell. A FedAvg SFT row is read from the pair
+    of Table 3 (the method against FedAvg SFT), so its difference changes sign."""
     a_, b_, sign = (k_, me, -1) if k_[3] == "fedavg" else (me, k_, 1)
     t = d.test(a_, b_, where)
     if t is None or (m == "ts" and "dts" not in t):
-        return [MISSING, MISSING]
-    return [signed(sign * (t["d"] if m == "ex" else t["dts"])), d.defer(a_, b_, m)]
+        return [MISSING]
+    return [signed(sign * (t["d"] if m == "ex" else t["dts"]))]
 
 
 def run_value(d: Data, k_: tuple, m: str, where: str, label: str) -> str:
@@ -463,70 +414,69 @@ def run_value(d: Data, k_: tuple, m: str, where: str, label: str) -> str:
 
 
 def table_ablation(d: Data) -> str:
-    """Table 4: the parts of a preference round, each row against the method at the same rounds, EX,
-    with BIRD dev and Spider test side by side; the rows are those of ABLATION run on either
-    benchmark, and a row not run on one is blank there. Test-suite accuracy on BIRD dev is in the
-    Supplementary Materials (table_ts)."""
+    """Table 4: the parts of a preference round, EX with BIRD dev and Spider test side by side, and
+    the difference of each row from the method at the same rounds; no test. The rows are those of
+    ABLATION run on either benchmark, and a row not run on one is blank there. Test-suite accuracy
+    on BIRD dev is in the Supplementary Materials (table_ts)."""
     sets = ("bird", "spider")
     lines = ["\\toprule",
-             row([""] + [f"\\multicolumn{{3}}{{c}}{{{SET_NAME[ds]}}}" for ds in sets]),
-             "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}",
-             row([""] + ["EX", "$\\Delta$", "$p$"] * len(sets)), "\\midrule"]
-    # the model every row starts its preference rounds from: no test
+             row([""] + [f"\\multicolumn{{2}}{{c}}{{{SET_NAME[ds]}}}" for ds in sets]),
+             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
+             row([""] + ["EX", "$\\Delta$"] * len(sets)), "\\midrule"]
+    # the model every row starts its preference rounds from: no difference
     cells = [f"FedAvg SFT, {WARMUP} rounds"]
     for ds in sets:
         where = f"Table 4, {SET_NAME[ds]}"
-        cells += [run_value(d, key(ds, "fedavg", WARMUP), "ex", where, where), "", ""]
+        cells += [run_value(d, key(ds, "fedavg", WARMUP), "ex", where, where), ""]
     lines.append(row(cells))
     for label, r, rows in ABLATION:
-        lines += ["\\addlinespace", row([f"\\multicolumn{{{1 + 3 * len(sets)}}}{{@{{}}l}}{{\\textit{{{label}}}}}"])]
+        lines += ["\\addlinespace", row([f"\\multicolumn{{{1 + 2 * len(sets)}}}{{@{{}}l}}{{\\textit{{{label}}}}}"])]
         for name, line, only in rows:
             cells = [name]
             for ds in sets:
                 if only and ds not in only:
-                    cells += ["", "", ""]
+                    cells += ["", ""]
                     continue
                 where = f"Table 4, {SET_NAME[ds]}"
                 me, k_ = key(ds, "k2", r), key(ds, line, r)
-                cells += [run_value(d, k_, "ex", where, where)] + (["", ""] if line == "k2" else against_method(d, where, me, k_, "ex"))
+                cells += [run_value(d, k_, "ex", where, where)] + ([""] if line == "k2" else against_method(d, where, me, k_, "ex"))
             lines.append(row(cells))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrlrrl@{}", lines)
+    return tabular("@{}lrrrr@{}", lines)
 
 
 def table_ts(d: Data) -> str:
-    """Table S5 of the Supplementary Materials: EX and test-suite accuracy on BIRD dev (the generated
-    suite) of the rows of Table 4 run on BIRD dev, each row against the method at the same rounds
-    under test-suite accuracy. Its tests form a family of their own (owner, 2026-11-28)."""
+    """Table S6 of the Supplementary Materials: EX and test-suite accuracy on BIRD dev (the generated
+    suite) of the rows of Table 4 run on BIRD dev, and the difference of each row from the method at
+    the same rounds under test-suite accuracy; no test."""
     ds = "bird"
-    where, label = f"Table S5, {SET_NAME[ds]}:ts", f"Table S5, {SET_NAME[ds]}"
-    lines = ["\\toprule", row(["", "EX", "TS", "$\\Delta$", "$p$"]), "\\midrule"]
+    where = f"Table S6, {SET_NAME[ds]}"
+    lines = ["\\toprule", row(["", "EX", "TS", "$\\Delta$"]), "\\midrule"]
     k_ = key(ds, "fedavg", WARMUP)
-    lines.append(row([f"FedAvg SFT, {WARMUP} rounds", run_value(d, k_, "ex", label, label),
-                      run_value(d, k_, "ts", label, label), "", ""]))
+    lines.append(row([f"FedAvg SFT, {WARMUP} rounds", run_value(d, k_, "ex", where, where),
+                      run_value(d, k_, "ts", where, where), ""]))
     for block, r, rows in ABLATION:
-        lines += ["\\midrule", row([f"\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{{block}}}}}"]), "\\midrule"]
+        lines += ["\\midrule", row([f"\\multicolumn{{4}}{{@{{}}l}}{{\\textit{{{block}}}}}"]), "\\midrule"]
         for name, line, only in rows:
             if only and ds not in only:
                 continue
             me, k_ = key(ds, "k2", r), key(ds, line, r)
-            cells = [name, run_value(d, k_, "ex", label, label), run_value(d, k_, "ts", label, label)]
-            cells += ["", ""] if line == "k2" else against_method(d, where, me, k_, "ts")
+            cells = [name, run_value(d, k_, "ex", where, where), run_value(d, k_, "ts", where, where)]
+            cells += [""] if line == "k2" else against_method(d, where, me, k_, "ts")
             lines.append(row(cells))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrl@{}", lines)
+    return tabular("@{}lrrr@{}", lines)
 
 
 def table_rounds(d: Data) -> str:
     """Table S4 of the Supplementary Materials: EX after each round of FedAvg SFT and of the method
-    (the values of Fig. 3), each row against the method after ROUNDS rounds. A round that is not run
-    on a set is blank. Its tests form a family of their own; the FedAvg SFT row after ROUNDS rounds
-    is the test of Table 3, printed again."""
+    (the values of Fig. 3), and the difference of each row from the method after ROUNDS rounds; no
+    test. A round that is not run on a set is blank."""
     sets = ("bird", "spider")
     lines = ["\\toprule",
-             row(["", "\\multicolumn{3}{c}{BIRD dev}", "\\multicolumn{3}{c}{Spider test}"]),
-             "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}",
-             row(["", "EX", "$\\Delta$", "$p$", "EX", "$\\Delta$", "$p$"]), "\\midrule"]
+             row(["", "\\multicolumn{2}{c}{BIRD dev}", "\\multicolumn{2}{c}{Spider test}"]),
+             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
+             row(["", "EX", "$\\Delta$", "EX", "$\\Delta$"]), "\\midrule"]
     last = max(max(CURVES[ds]["fedavg"]) for ds in sets)
     rows = [(f"FedAvg SFT, round {r}", "fedavg", r) for r in range(1, last + 1)]
     rows += [(f"\\method, round {r}", "k2", r) for r in range(WARMUP + 1, ROUNDS + 1)]
@@ -536,20 +486,80 @@ def table_rounds(d: Data) -> str:
         cells = [name]
         for ds in sets:
             if r not in CURVES[ds][line]:
-                cells += ["", "", ""]
+                cells += ["", ""]
                 continue
             where = f"Table S4, {SET_NAME[ds]}"
             me, k_ = key(ds, "k2", ROUNDS), key(ds, line, r)
             cells += [run_value(d, k_, "ex", where, where)]
-            # the method's own rounds are tested as earlier round against the method after ROUNDS rounds
+            # the pair is the method after ROUNDS rounds against the earlier row; the cell is the row
+            # less the method
             if k_ == me:
-                cells += ["", ""]
+                cells += [""]
             else:
                 t = d.test(k_, me, where)
-                cells += [MISSING, MISSING] if t is None else [signed(-t["d"]), d.defer(k_, me, "ex")]
+                cells += [MISSING if t is None else signed(-t["d"])]
         lines.append(row(cells))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrlrrl@{}", lines)
+    return tabular("@{}lrrrr@{}", lines)
+
+
+# The headline comparisons of the table of tests, in the order of its rows (by set, then model, then
+# the row compared with): (set, model, line, round of the row the method after ROUNDS rounds is
+# compared with).
+HEADLINE = [
+    ("bird", MAIN, "fedavg", ROUNDS), ("bird", MAIN, "feddpo", ROUNDS), ("bird", MAIN, "central", EPOCHS),
+    ("spider", MAIN, "fedavg", ROUNDS), ("spider", MAIN, "feddpo", ROUNDS), ("spider", MAIN, "central", EPOCHS),
+    ("spider", "qwen05", "fedavg", ROUNDS), ("spider", "dsc13", "fedavg", ROUNDS),
+]
+# A pair is tested in one order, the one the other tables and the text use, so that it has one set of
+# macros: FedDPO against the method (Table 4), the method against the other rows.
+AGAINST_METHOD = ("feddpo",)
+COMPARED_NAME = {"fedavg": "FedAvg SFT", "feddpo": "FedDPO", "central": "Centralized SFT"}
+
+
+def table_tests(d: Data) -> str:
+    """The table of tests of the Supplementary Materials (tab:tests), the only table that prints a p:
+    the exact McNemar test of each comparison of HEADLINE on one evaluation set. Its cells: the
+    difference in EX points (the method less the baseline), the questions that only the method
+    answers correctly and those that only the baseline answers correctly, and the p, Holm-adjusted
+    over the committed rows of this table (the one family of the paper), without a mark. A row that
+    waits prints MISSING. The set and the model are printed on the first row that has them."""
+    lines = ["\\toprule",
+             row(["", "", "", "", "\\multicolumn{2}{c}{Correct only with}", ""]),
+             "\\cmidrule(lr){5-6}",
+             row(["Evaluated on", "Model", "Compared with", "$\\Delta$", "\\method", "Baseline", "$p$"])]
+    got = []
+    for ds, model, line, r in HEADLINE:
+        where = f"Table S5, {SET_NAME[ds]}"
+        me, other = key(ds, "k2", ROUNDS, model=model), key(ds, line, r, model=model)
+        d.run(other, where), d.run(me, where)
+        if line in AGAINST_METHOD:
+            t = d.test(me, other, where)
+            cells = None if t is None else (-t["d"], t["broke"], t["fixed"])
+        else:
+            t = d.test(other, me, where)
+            cells = None if t is None else (t["d"], t["fixed"], t["broke"])
+        if t is not None:  # the difference is the share of the questions that only one row answers
+            diff, ours, theirs = cells
+            if abs(100 * (ours - theirs) / d.runs[me]["n"] - diff) > 0.01 + 1e-9:
+                raise SystemExit(f"table of tests, {me} against {other}: the counts do not give the difference {diff}")
+        got.append((ds, model, line, t, cells))
+    adj = holm({i: t["pexact"] for i, (_, _, _, t, _) in enumerate(got) if t is not None})
+    shown = (None, None)
+    for i, (ds, model, line, t, cells) in enumerate(got):
+        if shown[0] != ds:
+            lines.append("\\midrule")
+        name = [SET_NAME[ds] if shown[0] != ds else "", MODEL_NAME[model] if shown != (ds, model) else "",
+                COMPARED_NAME[line]]
+        shown = (ds, model)
+        if t is None:
+            lines.append(row(name + [MISSING] * 4))
+            continue
+        t["holm"] = adj[i]
+        diff, ours, theirs = cells
+        lines.append(row(name + [signed(diff), count(ours), count(theirs), p_tex(adj[i])]))
+    lines.append("\\bottomrule")
+    return tabular("@{}lllrrrl@{}", lines)
 
 
 # ---------------------------------------------------------------- cost (Table 8)
@@ -695,7 +705,7 @@ def pair_facts() -> dict:
 
 
 # The samples of the labeling step at each client, on its own training questions (owner,
-# 2026-11-28: the per-client result of Section 5.2 and Table S7). "start": dpo/round_1, drawn from
+# 2026-11-28: the per-client result of Section 5.2 and Table S8). "start": dpo/round_1, drawn from
 # the FedAvg SFT model after the warm-up rounds; "pref": dpo/round_2, drawn from the global model
 # after one preference round; "rft": rft/round_2, drawn from the global model after one round
 # without the preference term (committed on BIRD only; a missing record leaves its cells out).
@@ -726,7 +736,7 @@ def share(s: dict, key_: str) -> str:
 
 def client_facts(stats: dict) -> dict:
     """The ranges over clients of the change that one round brings to the share of correct samples
-    and of execution errors, from the shares as Table S7 prints them. The sentence of Section 5.2
+    and of execution errors, from the shares as Table S8 prints them. The sentence of Section 5.2
     says that the change has the same sign at every client, and on BIRD that it is larger with the
     preference term at every client: the run stops if the records say otherwise."""
     facts = {}
@@ -772,7 +782,7 @@ def client_facts(stats: dict) -> dict:
 
 
 def table_clients(stats: dict) -> str:
-    """Table S7 of the Supplementary Materials: at each client, its training questions, the
+    """Table S8 of the Supplementary Materials: at each client, its training questions, the
     questions that yield pairs and the pairs of each preference round, and the shares of correct
     samples and of execution errors among the samples of the labeling step, drawn from the model
     at the start of the preference rounds, after one preference round and, on BIRD, after one round
@@ -941,21 +951,14 @@ ACCESSORS = r"""%% Written by tools/paper_numbers.py from the committed evaluati
 \newcommand{\nerr}[4][qwen15]{\pn@get{err/#1/#2/#3/#4}}
 \newcommand{\nwr}[4][qwen15]{\pn@get{wr/#1/#2/#3/#4}}
 \newcommand{\ts}[4][qwen15]{\pn@get{ts/#1/#2/#3/#4}}
-%% a comparison: \gain[model]{set}{line a}{round a}{line b}{round b}, b against a
+%% a comparison: \gain[model]{set}{line a}{round a}{line b}{round b}, b against a. No macro
+%% prints a p: only the table of tests (tab_tests) prints one.
 \newcommand{\gain}[6][qwen15]{\pn@get{gain/#1/#2/#3/#4/#5/#6}}
 \newcommand{\gap}[6][qwen15]{\pn@get{gap/#1/#2/#3/#4/#5/#6}}
-\newcommand{\pval}[6][qwen15]{\pn@get{pval/#1/#2/#3/#4/#5/#6}}
-\newcommand{\padj}[6][qwen15]{\pn@get{padj/#1/#2/#3/#4/#5/#6}}
-\newcommand{\errpval}[6][qwen15]{\pn@get{errpval/#1/#2/#3/#4/#5/#6}}
-\newcommand{\errpadj}[6][qwen15]{\pn@get{errpadj/#1/#2/#3/#4/#5/#6}}
-\newcommand{\wrpval}[6][qwen15]{\pn@get{wrpval/#1/#2/#3/#4/#5/#6}}
-\newcommand{\wrpadj}[6][qwen15]{\pn@get{wrpadj/#1/#2/#3/#4/#5/#6}}
 \newcommand{\nfix}[6][qwen15]{\pn@get{nfix/#1/#2/#3/#4/#5/#6}}
 \newcommand{\nbrk}[6][qwen15]{\pn@get{nbrk/#1/#2/#3/#4/#5/#6}}
 \newcommand{\tsgain}[6][qwen15]{\pn@get{tsgain/#1/#2/#3/#4/#5/#6}}
 \newcommand{\tsgap}[6][qwen15]{\pn@get{tsgap/#1/#2/#3/#4/#5/#6}}
-\newcommand{\tspval}[6][qwen15]{\pn@get{tspval/#1/#2/#3/#4/#5/#6}}
-\newcommand{\tspadj}[6][qwen15]{\pn@get{tspadj/#1/#2/#3/#4/#5/#6}}
 %% a count or a cost: \fact{name}
 \newcommand{\fact}[1]{\pn@get{fact/#1}}
 """
@@ -987,31 +990,41 @@ def macros(d: Data, facts: dict) -> tuple[str, str]:
         put(f"wr/{rid}/{ds}/{line}/{r}", count(x["wr"]), f"\\nwr{opt}{arg}", str(x["wr"]), x["sha"])
         if x.get("ts") is not None:
             put(f"ts/{rid}/{ds}/{line}/{r}", f2(x["ts"]), f"\\ts{opt}{arg}", f2(x["ts"]), x["sha"])
+    def pair(a: tuple, b: tuple) -> tuple[str, str, str]:
+        rid = run_id(a)
+        opt = "" if rid == MAIN else f"[{rid}]"
+        return (opt, f"{{{a[0]}}}{{{a[3]}}}{{{a[4]}}}{{{b[3]}}}{{{b[4]}}}", f"{rid}/{a[0]}/{a[3]}/{a[4]}/{b[3]}/{b[4]}")
+
     md += ["", "## Comparisons (b against a)", "",
-           "`\\pval` is the exact McNemar p, `\\padj` its Holm-adjusted value inside the table that prints the test "
-           "(tests per family: " + ", ".join(f"{k} {v}" for k, v in d.families.items()) + "). "
-           "A comparison that only the text quotes has a difference and counts, and no p.", "",
+           "A difference in points and the questions that only one row answers correctly (`\\nfix`: only b, "
+           "`\\nbrk`: only a). The tests of the pairs are in the next section, with no macro.", "",
            "| Macro | Value | Used in |", "|---|---|---|"]
     for (a, b) in sorted(d.used_tests):
         t = d._tests[(a, b)]
-        ds, rid = a[0], run_id(a)
-        opt = "" if rid == MAIN else f"[{rid}]"
-        arg = f"{{{ds}}}{{{a[3]}}}{{{a[4]}}}{{{b[3]}}}{{{b[4]}}}"
-        tail = f"{rid}/{ds}/{a[3]}/{a[4]}/{b[3]}/{b[4]}"
-        where = "; ".join(sorted(set(w.removesuffix(":ts") for w in d.used_tests[(a, b)])))
+        opt, arg, tail = pair(a, b)
+        where = "; ".join(sorted(set(d.used_tests[(a, b)])))
         put(f"gain/{tail}", signed(t["d"]), f"\\gain{opt}{arg}", f"{t['d']:+.2f}", where)
         put(f"gap/{tail}", f2(abs(t["d"])), f"\\gap{opt}{arg}", f2(abs(t["d"])), where)
-        if "padj" in t:  # a test a table prints; a comparison of the text alone has no p
-            put(f"pval/{tail}", p_tex(t["pexact"]), f"\\pval{opt}{arg}", p_shown(t["pexact"]), where)
-            put(f"padj/{tail}", p_tex(t["padj"]), f"\\padj{opt}{arg}", p_shown(t["padj"]), where)
         put(f"nfix/{tail}", count(t["fixed"]), f"\\nfix{opt}{arg}", str(t["fixed"]), where)
         put(f"nbrk/{tail}", count(t["broke"]), f"\\nbrk{opt}{arg}", str(t["broke"]), where)
         if "dts" in t:
             put(f"tsgain/{tail}", signed(t["dts"]), f"\\tsgain{opt}{arg}", f"{t['dts']:+.2f}", where)
             put(f"tsgap/{tail}", f2(abs(t["dts"])), f"\\tsgap{opt}{arg}", f2(abs(t["dts"])), where)
-        if "tspadj" in t:
-            put(f"tspval/{tail}", p_tex(t["tspexact"]), f"\\tspval{opt}{arg}", p_shown(t["tspexact"]), where)
-            put(f"tspadj/{tail}", p_tex(t["tspadj"]), f"\\tspadj{opt}{arg}", p_shown(t["tspadj"]), where)
+    # The exact McNemar test of every pair: a record for the notes, ready if a reviewer asks for a test.
+    # No macro and no table prints these, except the Holm-adjusted p of the table of tests.
+    family = sum(1 for t in d._tests.values() if "holm" in t)
+    md += ["", "## Exact McNemar tests (b against a)", "",
+           "Two-sided binomial test on the questions that only one row answers correctly, under EX and, where both "
+           f"rows have test-suite scores, under TS. Holm: one family, the {family} committed rows of the table of "
+           "tests (tab_tests), the only table that prints a p.", "",
+           "| Pair | Only b | Only a | p | TS only b | TS only a | TS p | Holm p (tab_tests) |",
+           "|---|---|---|---|---|---|---|---|"]
+    for (a, b) in sorted(d.used_tests):
+        t = d._tests[(a, b)]
+        opt, arg, _ = pair(a, b)
+        ts = [str(t["tsfixed"]), str(t["tsbroke"]), p_shown(t["tspexact"])] if "tspexact" in t else ["", "", ""]
+        md.append(f"| `{opt}{arg}` | {t['fixed']} | {t['broke']} | {p_shown(t['pexact'])} | " + " | ".join(ts)
+                  + f" | {p_shown(t['holm']) if 'holm' in t else ''} |")
     md += ["", "## Counts and costs", "", "| Macro | Value | Source |", "|---|---|---|"]
     for name in sorted(facts):
         v, src = facts[name]
@@ -1028,7 +1041,7 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
         if len(n) != 1:
             raise SystemExit(f"{ds}: evaluations of different sizes {n}")
         facts[f"questions.{ds}"] = (n.pop(), f"rows of the {name} evaluations")
-    facts["test.alpha"] = (f"{ALPHA:g}", "tools/paper_numbers.py, ALPHA: the level of the star in the tables")
+    facts["test.alpha"] = (f"{ALPHA:g}", "tools/paper_numbers.py, ALPHA: the level of the tests of the table of tests")
     for ds in ("bird", "spider"):  # local SFT: mean, lowest and highest client, once the five rows are in
         got = [d.runs.get(key(ds, line, EPOCHS)) for line in LOCAL]
         if all(got):
@@ -1163,7 +1176,7 @@ def form_facts(d: Data) -> dict:
 
 
 def table_form(form: dict) -> str:
-    """Table S6 of the Supplementary Materials: correct predictions of the rows of FORM by whether
+    """Table S7 of the Supplementary Materials: correct predictions of the rows of FORM by whether
     they read the tables and columns of the gold SQL query, under EX and, on BIRD dev, under the
     generated suite (owner, 2026-11-28: the detail of CLAIMS.md, C3, moves there). No test."""
     def cell(ds: str, line: str, r: int, name: str) -> str:
@@ -1324,6 +1337,7 @@ def main() -> None:
         "tab_ablation": table_ablation(d),
         "tab_rounds": table_rounds(d),
         "tab_ts": table_ts(d),
+        "tab_tests": table_tests(d),
     }
     for ds, model, la, ra, lb, rb in TEXT_DIFFS:
         a, b = (ds, model, 0, la, ra), (ds, model, 0, lb, rb)
@@ -1334,19 +1348,17 @@ def main() -> None:
     tables["tab_form"] = table_form(form)
     per_client = client_stats()
     tables["tab_clients"] = table_clients(per_client)
-    d.adjust()
     GEN.mkdir(exist_ok=True)
     for name, text in tables.items():
-        (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + d.resolve(text),
-                                         encoding="utf-8")
+        (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")
     tex, md = macros(d, {**all_facts(d, splits, cost), **form, **moved_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client)})
     (GEN / "numbers.tex").write_text(tex, encoding="utf-8")
     (GEN / "numbers.md").write_text(md, encoding="utf-8")
     (GEN / "missing.txt").write_text(missing_text(d), encoding="utf-8")
     for name, text in prompt_files(d).items():
         (GEN / name).write_text(text, encoding="utf-8")
-    families = ", ".join(f"{k} {v}" for k, v in d.families.items())
-    print(f"{len(d.used_runs)} rows, {len(d.used_tests)} comparisons (Holm families: {families}), "
+    family = sum(1 for t in d._tests.values() if "holm" in t)
+    print(f"{len(d.used_runs)} rows, {len(d.used_tests)} comparisons ({family} tests in the table of tests), "
           f"{len(d.missing)} rows missing -> {GEN.relative_to(ROOT)}")
     if args.check:
         check_page(d)

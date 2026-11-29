@@ -41,9 +41,8 @@ suite of BIRD dev itself could be compared.
 \subsection{Results under the suite}
 
 Table~\ref{tab:ts} gives TS on BIRD dev for the rows of
-Table~\ref{tab:ablation} of the main paper that were run on BIRD dev,
-each tested against \method{} after the same number of rounds. Its tests
-form one family of the Holm correction. After \setting{rounds.total}
+Table~\ref{tab:ablation} of the main paper that were run on BIRD dev.
+After \setting{rounds.total}
 rounds, the suite rejects \fact{ts.bird.fedavg.4.rejected} of the
 EX-correct predictions of FedAvg SFT and \fact{ts.bird.k2.4.rejected} of
 those of \method.
@@ -51,7 +50,7 @@ those of \method.
 \begin{table}[!ht]
 \centering
 \caption{EX and TS (\%) on BIRD dev, TS under the generated suite.
-$\Delta$ and $p$ compare the TS of each row with that of \method{} after
+$\Delta$ compares the TS of each row with that of \method{} after
 the same number of rounds; the rows are those of
 Table~\ref{tab:ablation} of the main paper.}\label{tab:ts}
 \footnotesize

@@ -1,0 +1,27 @@
+\section{Statistical tests}\label{sup:tests}
+
+Table~\ref{tab:tests} gives a statistical test for the differences in
+EX of \method{} after \setting{rounds.total} rounds against FedAvg SFT
+and FedDPO on BIRD dev and Spider test, and on Spider test against
+centralized SFT and against FedAvg SFT with the two other models of
+Table~\ref{tab:models} of the main paper. The test is the exact McNemar
+test on the paired per-question outcomes of the two models, a two-sided
+binomial test on the questions that exactly one of them answers
+correctly, and its $p$-values are adjusted by the Holm correction over
+the rows of the table (both are cited in Section~\ref{sec:main} of the
+main paper). A difference is significant when its adjusted $p$ is below
+\fact{test.alpha}.
+
+\begin{table}[!ht]
+\centering
+\caption{\method{} after \setting{rounds.total} rounds against a
+baseline on one evaluation set (centralized SFT after
+\setting{central.epochs} epochs). The columns give the evaluation set,
+the pretrained model from which both are trained, the baseline, the
+difference in EX points (\method{} minus the baseline), the number of
+questions that only \method{} answers correctly, the number that only
+the baseline answers correctly, and the $p$-value of the exact McNemar
+test, Holm-adjusted over the rows of the table.}\label{tab:tests}
+\footnotesize
+\input{generated/tab_tests}
+\end{table}

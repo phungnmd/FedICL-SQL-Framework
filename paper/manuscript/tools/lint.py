@@ -39,7 +39,8 @@ ABSTRACT_WORDS, KEYWORDS, MAX_CITE = (200, 400), (3, 10), 5
 # make submit has to carry those numbers as text
 WRAPPER = "main.tex"
 PACKAGES = {"algorithm", "algorithmicx", "algpseudocode", "listings", "catchfile", "xr-hyper"}
-NUMBER_MACROS = ("ex", "lvl", "nerr", "nwr", "ts", "gain", "gap", "pval", "padj", "errpval", "errpadj", "wrpval", "wrpadj", "nfix", "nbrk", "tsgain", "tsgap", "tspval", "tspadj", "fact", "setting",
+# no macro prints a p: only the table of tests of the Supplementary Materials prints one
+NUMBER_MACROS = ("ex", "lvl", "nerr", "nwr", "ts", "gain", "gap", "nfix", "nbrk", "tsgain", "tsgap", "fact", "setting",
                  "expect")  # \expect{value}: a guess for a number that waits, marked in the PDF (macros.tex)
 # names that are not abbreviations to define (datasets, models, tools, the language itself)
 KNOWN_NAMES = {"SQL", "BIRD", "SQLITE", "II", "III", "IV", "RQ", "ID", "DDL", "GPU", "CUDA", "MB", "GB", "EX", "TS",

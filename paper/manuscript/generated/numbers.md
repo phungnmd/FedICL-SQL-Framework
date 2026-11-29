@@ -434,14 +434,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 
 ## Comparisons (b against a)
 
-`\pval` is the exact McNemar p, `\padj` its Holm-adjusted value inside the table that prints the test (tests per family: Table 3 8, Table 4 16, Table 5 2, Table 7 14, Table S4 9, Table S5 9). A comparison that only the text quotes has a difference and counts, and no p.
+A difference in points and the questions that only one row answers correctly (`\nfix`: only b, `\nbrk`: only a). The tests of the pairs are in the next section, with no macro.
 
 | Macro | Value | Used in |
 |---|---|---|
 | `\gain{bird}{fedavg}{1}{k2}{4}` | +9.91 | Table S4, BIRD dev |
 | `\gap{bird}{fedavg}{1}{k2}{4}` | 9.91 | Table S4, BIRD dev |
-| `\pval{bird}{fedavg}{1}{k2}{4}` | 8.4e-19 | Table S4, BIRD dev |
-| `\padj{bird}{fedavg}{1}{k2}{4}` | 7.6e-18 | Table S4, BIRD dev |
 | `\nfix{bird}{fedavg}{1}{k2}{4}` | 228 | Table S4, BIRD dev |
 | `\nbrk{bird}{fedavg}{1}{k2}{4}` | 76 | Table S4, BIRD dev |
 | `\tsgain{bird}{fedavg}{1}{k2}{4}` | +8.60 | Table S4, BIRD dev |
@@ -472,8 +470,6 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\tsgap{bird}{fedavg}{2}{k2}{3}` | 2.94 | text |
 | `\gain{bird}{fedavg}{2}{k2}{4}` | +6.06 | Table S4, BIRD dev |
 | `\gap{bird}{fedavg}{2}{k2}{4}` | 6.06 | Table S4, BIRD dev |
-| `\pval{bird}{fedavg}{2}{k2}{4}` | 3.4e-10 | Table S4, BIRD dev |
-| `\padj{bird}{fedavg}{2}{k2}{4}` | 2.3e-9 | Table S4, BIRD dev |
 | `\nfix{bird}{fedavg}{2}{k2}{4}` | 157 | Table S4, BIRD dev |
 | `\nbrk{bird}{fedavg}{2}{k2}{4}` | 64 | Table S4, BIRD dev |
 | `\tsgain{bird}{fedavg}{2}{k2}{4}` | +5.48 | Table S4, BIRD dev |
@@ -484,28 +480,20 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nbrk{bird}{fedavg}{3}{fedavgp}{3}` | 46 | text |
 | `\tsgain{bird}{fedavg}{3}{fedavgp}{3}` | -0.26 | text |
 | `\tsgap{bird}{fedavg}{3}{fedavgp}{3}` | 0.26 | text |
-| `\gain{bird}{fedavg}{3}{k2}{3}` | +2.54 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gap{bird}{fedavg}{3}{k2}{3}` | 2.54 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\pval{bird}{fedavg}{3}{k2}{3}` | 0.0087 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\padj{bird}{fedavg}{3}{k2}{3}` | 0.052 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nfix{bird}{fedavg}{3}{k2}{3}` | 125 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nbrk{bird}{fedavg}{3}{k2}{3}` | 86 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgain{bird}{fedavg}{3}{k2}{3}` | +1.83 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgap{bird}{fedavg}{3}{k2}{3}` | 1.83 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspval{bird}{fedavg}{3}{k2}{3}` | 0.0499 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspadj{bird}{fedavg}{3}{k2}{3}` | 0.15 | Table 4, BIRD dev; Table S5, BIRD dev |
+| `\gain{bird}{fedavg}{3}{k2}{3}` | +2.54 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gap{bird}{fedavg}{3}{k2}{3}` | 2.54 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nfix{bird}{fedavg}{3}{k2}{3}` | 125 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nbrk{bird}{fedavg}{3}{k2}{3}` | 86 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgain{bird}{fedavg}{3}{k2}{3}` | +1.83 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgap{bird}{fedavg}{3}{k2}{3}` | 1.83 | Table 4, BIRD dev; Table S6, BIRD dev |
 | `\gain{bird}{fedavg}{3}{k2}{4}` | +5.08 | Table S4, BIRD dev |
 | `\gap{bird}{fedavg}{3}{k2}{4}` | 5.08 | Table S4, BIRD dev |
-| `\pval{bird}{fedavg}{3}{k2}{4}` | 4.9e-8 | Table S4, BIRD dev |
-| `\padj{bird}{fedavg}{3}{k2}{4}` | 1.9e-7 | Table S4, BIRD dev |
 | `\nfix{bird}{fedavg}{3}{k2}{4}` | 141 | Table S4, BIRD dev |
 | `\nbrk{bird}{fedavg}{3}{k2}{4}` | 63 | Table S4, BIRD dev |
 | `\tsgain{bird}{fedavg}{3}{k2}{4}` | +4.37 | Table S4, BIRD dev |
 | `\tsgap{bird}{fedavg}{3}{k2}{4}` | 4.37 | Table S4, BIRD dev |
 | `\gain{bird}{fedavg}{4}{base}{0}` | -13.10 | Table 3, BIRD dev |
 | `\gap{bird}{fedavg}{4}{base}{0}` | 13.10 | Table 3, BIRD dev |
-| `\pval{bird}{fedavg}{4}{base}{0}` | 1.2e-27 | Table 3, BIRD dev |
-| `\padj{bird}{fedavg}{4}{base}{0}` | 9.6e-27 | Table 3, BIRD dev |
 | `\nfix{bird}{fedavg}{4}{base}{0}` | 78 | Table 3, BIRD dev |
 | `\nbrk{bird}{fedavg}{4}{base}{0}` | 279 | Table 3, BIRD dev |
 | `\tsgain{bird}{fedavg}{4}{base}{0}` | -12.25 | Table 3, BIRD dev |
@@ -518,22 +506,16 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\tsgap{bird}{fedavg}{4}{fedavgp}{4}` | 0.13 | text |
 | `\gain{bird}{fedavg}{4}{feddpo}{4}` | +2.93 | Table 3, BIRD dev |
 | `\gap{bird}{fedavg}{4}{feddpo}{4}` | 2.93 | Table 3, BIRD dev |
-| `\pval{bird}{fedavg}{4}{feddpo}{4}` | 0.0072 | Table 3, BIRD dev |
-| `\padj{bird}{fedavg}{4}{feddpo}{4}` | 0.022 | Table 3, BIRD dev |
 | `\nfix{bird}{fedavg}{4}{feddpo}{4}` | 157 | Table 3, BIRD dev |
 | `\nbrk{bird}{fedavg}{4}{feddpo}{4}` | 112 | Table 3, BIRD dev |
 | `\tsgain{bird}{fedavg}{4}{feddpo}{4}` | +0.91 | Table 3, BIRD dev |
 | `\tsgap{bird}{fedavg}{4}{feddpo}{4}` | 0.91 | Table 3, BIRD dev |
-| `\gain{bird}{fedavg}{4}{k2}{4}` | +6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
-| `\gap{bird}{fedavg}{4}{k2}{4}` | 6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
-| `\pval{bird}{fedavg}{4}{k2}{4}` | 4.6e-11 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
-| `\padj{bird}{fedavg}{4}{k2}{4}` | 2.7e-10 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
-| `\nfix{bird}{fedavg}{4}{k2}{4}` | 153 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
-| `\nbrk{bird}{fedavg}{4}{k2}{4}` | 58 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
-| `\tsgain{bird}{fedavg}{4}{k2}{4}` | +4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
-| `\tsgap{bird}{fedavg}{4}{k2}{4}` | 4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
-| `\tspval{bird}{fedavg}{4}{k2}{4}` | 4.2e-8 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
-| `\tspadj{bird}{fedavg}{4}{k2}{4}` | 3.7e-7 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
+| `\gain{bird}{fedavg}{4}{k2}{4}` | +6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\gap{bird}{fedavg}{4}{k2}{4}` | 6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\nfix{bird}{fedavg}{4}{k2}{4}` | 153 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\nbrk{bird}{fedavg}{4}{k2}{4}` | 58 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\tsgain{bird}{fedavg}{4}{k2}{4}` | +4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\tsgap{bird}{fedavg}{4}{k2}{4}` | 4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
 | `\gain{bird}{fedavg}{4}{rft}{4}` | +2.67 | text |
 | `\gap{bird}{fedavg}{4}{rft}{4}` | 2.67 | text |
 | `\nfix{bird}{fedavg}{4}{rft}{4}` | 94 | text |
@@ -552,138 +534,88 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nbrk{bird}{feddpo}{4}{fixed}{4}` | 73 | text |
 | `\tsgain{bird}{feddpo}{4}{fixed}{4}` | +1.44 | text |
 | `\tsgap{bird}{feddpo}{4}{fixed}{4}` | 1.44 | text |
-| `\gain{bird}{k2}{3}{fedavgp}{3}` | -3.06 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gap{bird}{k2}{3}{fedavgp}{3}` | 3.06 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\pval{bird}{k2}{3}{fedavgp}{3}` | 0.0014 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\padj{bird}{k2}{3}{fedavgp}{3}` | 0.011 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nfix{bird}{k2}{3}{fedavgp}{3}` | 81 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nbrk{bird}{k2}{3}{fedavgp}{3}` | 128 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgain{bird}{k2}{3}{fedavgp}{3}` | -2.09 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgap{bird}{k2}{3}{fedavgp}{3}` | 2.09 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspval{bird}{k2}{3}{fedavgp}{3}` | 0.023 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspadj{bird}{k2}{3}{fedavgp}{3}` | 0.091 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gain{bird}{k2}{3}{feddpo}{3}` | -1.24 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gap{bird}{k2}{3}{feddpo}{3}` | 1.24 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\pval{bird}{k2}{3}{feddpo}{3}` | 0.17 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\padj{bird}{k2}{3}{feddpo}{3}` | 0.50 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nfix{bird}{k2}{3}{feddpo}{3}` | 75 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nbrk{bird}{k2}{3}{feddpo}{3}` | 94 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgain{bird}{k2}{3}{feddpo}{3}` | -0.13 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgap{bird}{k2}{3}{feddpo}{3}` | 0.13 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspval{bird}{k2}{3}{feddpo}{3}` | 0.94 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspadj{bird}{k2}{3}{feddpo}{3}` | 0.94 | Table 4, BIRD dev; Table S5, BIRD dev |
+| `\gain{bird}{k2}{3}{fedavgp}{3}` | -3.06 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gap{bird}{k2}{3}{fedavgp}{3}` | 3.06 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nfix{bird}{k2}{3}{fedavgp}{3}` | 81 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nbrk{bird}{k2}{3}{fedavgp}{3}` | 128 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgain{bird}{k2}{3}{fedavgp}{3}` | -2.09 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgap{bird}{k2}{3}{fedavgp}{3}` | 2.09 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gain{bird}{k2}{3}{feddpo}{3}` | -1.24 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gap{bird}{k2}{3}{feddpo}{3}` | 1.24 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nfix{bird}{k2}{3}{feddpo}{3}` | 75 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nbrk{bird}{k2}{3}{feddpo}{3}` | 94 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgain{bird}{k2}{3}{feddpo}{3}` | -0.13 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgap{bird}{k2}{3}{feddpo}{3}` | 0.13 | Table 4, BIRD dev; Table S6, BIRD dev |
 | `\gain{bird}{k2}{3}{k2}{4}` | +2.54 | Table S4, BIRD dev |
 | `\gap{bird}{k2}{3}{k2}{4}` | 2.54 | Table S4, BIRD dev |
-| `\pval{bird}{k2}{3}{k2}{4}` | 2.1e-4 | Table S4, BIRD dev |
-| `\padj{bird}{k2}{3}{k2}{4}` | 4.1e-4 | Table S4, BIRD dev |
 | `\nfix{bird}{k2}{3}{k2}{4}` | 73 | Table S4, BIRD dev |
 | `\nbrk{bird}{k2}{3}{k2}{4}` | 34 | Table S4, BIRD dev |
 | `\tsgain{bird}{k2}{3}{k2}{4}` | +2.54 | Table S4, BIRD dev |
 | `\tsgap{bird}{k2}{3}{k2}{4}` | 2.54 | Table S4, BIRD dev |
-| `\gain{bird}{k2}{3}{rft}{3}` | -1.83 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gap{bird}{k2}{3}{rft}{3}` | 1.83 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\pval{bird}{k2}{3}{rft}{3}` | 0.057 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\padj{bird}{k2}{3}{rft}{3}` | 0.23 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nfix{bird}{k2}{3}{rft}{3}` | 87 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nbrk{bird}{k2}{3}{rft}{3}` | 115 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgain{bird}{k2}{3}{rft}{3}` | -1.70 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgap{bird}{k2}{3}{rft}{3}` | 1.70 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspval{bird}{k2}{3}{rft}{3}` | 0.062 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspadj{bird}{k2}{3}{rft}{3}` | 0.15 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gain{bird}{k2}{4}{fedavgp}{4}` | -5.67 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gap{bird}{k2}{4}{fedavgp}{4}` | 5.67 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\pval{bird}{k2}{4}{fedavgp}{4}` | 1.9e-9 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\padj{bird}{k2}{4}{fedavgp}{4}` | 2.9e-8 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nfix{bird}{k2}{4}{fedavgp}{4}` | 62 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nbrk{bird}{k2}{4}{fedavgp}{4}` | 149 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgain{bird}{k2}{4}{fedavgp}{4}` | -4.76 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgap{bird}{k2}{4}{fedavgp}{4}` | 4.76 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspval{bird}{k2}{4}{fedavgp}{4}` | 2.5e-7 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspadj{bird}{k2}{4}{fedavgp}{4}` | 2.0e-6 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gain{bird}{k2}{4}{feddpo}{4}` | -3.26 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gap{bird}{k2}{4}{feddpo}{4}` | 3.26 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\pval{bird}{k2}{4}{feddpo}{4}` | 1.4e-4 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\padj{bird}{k2}{4}{feddpo}{4}` | 0.0014 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nfix{bird}{k2}{4}{feddpo}{4}` | 59 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nbrk{bird}{k2}{4}{feddpo}{4}` | 109 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgain{bird}{k2}{4}{feddpo}{4}` | -3.98 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgap{bird}{k2}{4}{feddpo}{4}` | 3.98 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspval{bird}{k2}{4}{feddpo}{4}` | 6.8e-6 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspadj{bird}{k2}{4}{feddpo}{4}` | 4.8e-5 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gain{bird}{k2}{4}{fixed}{4}` | -2.61 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gap{bird}{k2}{4}{fixed}{4}` | 2.61 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\pval{bird}{k2}{4}{fixed}{4}` | 5.7e-4 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\padj{bird}{k2}{4}{fixed}{4}` | 0.0051 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nfix{bird}{k2}{4}{fixed}{4}` | 45 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nbrk{bird}{k2}{4}{fixed}{4}` | 85 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgain{bird}{k2}{4}{fixed}{4}` | -2.54 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgap{bird}{k2}{4}{fixed}{4}` | 2.54 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspval{bird}{k2}{4}{fixed}{4}` | 6.2e-4 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspadj{bird}{k2}{4}{fixed}{4}` | 0.0031 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gain{bird}{k2}{4}{rft}{4}` | -3.52 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\gap{bird}{k2}{4}{rft}{4}` | 3.52 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\pval{bird}{k2}{4}{rft}{4}` | 5.2e-5 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\padj{bird}{k2}{4}{rft}{4}` | 6.2e-4 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nfix{bird}{k2}{4}{rft}{4}` | 60 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\nbrk{bird}{k2}{4}{rft}{4}` | 114 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgain{bird}{k2}{4}{rft}{4}` | -3.39 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tsgap{bird}{k2}{4}{rft}{4}` | 3.39 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspval{bird}{k2}{4}{rft}{4}` | 9.0e-5 | Table 4, BIRD dev; Table S5, BIRD dev |
-| `\tspadj{bird}{k2}{4}{rft}{4}` | 5.4e-4 | Table 4, BIRD dev; Table S5, BIRD dev |
+| `\gain{bird}{k2}{3}{rft}{3}` | -1.83 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gap{bird}{k2}{3}{rft}{3}` | 1.83 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nfix{bird}{k2}{3}{rft}{3}` | 87 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nbrk{bird}{k2}{3}{rft}{3}` | 115 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgain{bird}{k2}{3}{rft}{3}` | -1.70 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgap{bird}{k2}{3}{rft}{3}` | 1.70 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gain{bird}{k2}{4}{fedavgp}{4}` | -5.67 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gap{bird}{k2}{4}{fedavgp}{4}` | 5.67 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nfix{bird}{k2}{4}{fedavgp}{4}` | 62 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nbrk{bird}{k2}{4}{fedavgp}{4}` | 149 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgain{bird}{k2}{4}{fedavgp}{4}` | -4.76 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgap{bird}{k2}{4}{fedavgp}{4}` | 4.76 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gain{bird}{k2}{4}{feddpo}{4}` | -3.26 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\gap{bird}{k2}{4}{feddpo}{4}` | 3.26 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\nfix{bird}{k2}{4}{feddpo}{4}` | 59 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\nbrk{bird}{k2}{4}{feddpo}{4}` | 109 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\tsgain{bird}{k2}{4}{feddpo}{4}` | -3.98 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\tsgap{bird}{k2}{4}{feddpo}{4}` | 3.98 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\gain{bird}{k2}{4}{fixed}{4}` | -2.61 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gap{bird}{k2}{4}{fixed}{4}` | 2.61 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nfix{bird}{k2}{4}{fixed}{4}` | 45 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nbrk{bird}{k2}{4}{fixed}{4}` | 85 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgain{bird}{k2}{4}{fixed}{4}` | -2.54 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgap{bird}{k2}{4}{fixed}{4}` | 2.54 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gain{bird}{k2}{4}{rft}{4}` | -3.52 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gap{bird}{k2}{4}{rft}{4}` | 3.52 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nfix{bird}{k2}{4}{rft}{4}` | 60 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\nbrk{bird}{k2}{4}{rft}{4}` | 114 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgain{bird}{k2}{4}{rft}{4}` | -3.39 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\tsgap{bird}{k2}{4}{rft}{4}` | 3.39 | Table 4, BIRD dev; Table S6, BIRD dev |
 | `\gain{dk}{fedavg}{4}{k2}{4}` | +3.92 | Table 7, Spider-DK |
 | `\gap{dk}{fedavg}{4}{k2}{4}` | 3.92 | Table 7, Spider-DK |
-| `\pval{dk}{fedavg}{4}{k2}{4}` | 0.017 | Table 7, Spider-DK |
-| `\padj{dk}{fedavg}{4}{k2}{4}` | 0.15 | Table 7, Spider-DK |
 | `\nfix{dk}{fedavg}{4}{k2}{4}` | 46 | Table 7, Spider-DK |
 | `\nbrk{dk}{fedavg}{4}{k2}{4}` | 25 | Table 7, Spider-DK |
 | `\gain{dk}{k0}{4}{k2}{4}` | -3.55 | Table 7, Spider-DK |
 | `\gap{dk}{k0}{4}{k2}{4}` | 3.55 | Table 7, Spider-DK |
-| `\pval{dk}{k0}{4}{k2}{4}` | 0.032 | Table 7, Spider-DK |
-| `\padj{dk}{k0}{4}{k2}{4}` | 0.19 | Table 7, Spider-DK |
 | `\nfix{dk}{k0}{4}{k2}{4}` | 26 | Table 7, Spider-DK |
 | `\nbrk{dk}{k0}{4}{k2}{4}` | 45 | Table 7, Spider-DK |
 | `\gain{realistic}{fedavg}{4}{k2}{4}` | +2.75 | Table 7, Spider-Realistic |
 | `\gap{realistic}{fedavg}{4}{k2}{4}` | 2.75 | Table 7, Spider-Realistic |
-| `\pval{realistic}{fedavg}{4}{k2}{4}` | 0.10 | Table 7, Spider-Realistic |
-| `\padj{realistic}{fedavg}{4}{k2}{4}` | 0.41 | Table 7, Spider-Realistic |
 | `\nfix{realistic}{fedavg}{4}{k2}{4}` | 39 | Table 7, Spider-Realistic |
 | `\nbrk{realistic}{fedavg}{4}{k2}{4}` | 25 | Table 7, Spider-Realistic |
 | `\tsgain{realistic}{fedavg}{4}{k2}{4}` | +3.34 | Table 7, Spider-Realistic |
 | `\tsgap{realistic}{fedavg}{4}{k2}{4}` | 3.34 | Table 7, Spider-Realistic |
-| `\tspval{realistic}{fedavg}{4}{k2}{4}` | 0.036 | Table 7, Spider-Realistic |
-| `\tspadj{realistic}{fedavg}{4}{k2}{4}` | 0.19 | Table 7, Spider-Realistic |
 | `\gain{realistic}{k0}{4}{k2}{4}` | -0.79 | Table 7, Spider-Realistic |
 | `\gap{realistic}{k0}{4}{k2}{4}` | 0.79 | Table 7, Spider-Realistic |
-| `\pval{realistic}{k0}{4}{k2}{4}` | 0.72 | Table 7, Spider-Realistic |
-| `\padj{realistic}{k0}{4}{k2}{4}` | 1.00 | Table 7, Spider-Realistic |
 | `\nfix{realistic}{k0}{4}{k2}{4}` | 32 | Table 7, Spider-Realistic |
 | `\nbrk{realistic}{k0}{4}{k2}{4}` | 36 | Table 7, Spider-Realistic |
 | `\tsgain{realistic}{k0}{4}{k2}{4}` | +5.11 | Table 7, Spider-Realistic |
 | `\tsgap{realistic}{k0}{4}{k2}{4}` | 5.11 | Table 7, Spider-Realistic |
-| `\tspval{realistic}{k0}{4}{k2}{4}` | 0.0067 | Table 7, Spider-Realistic |
-| `\tspadj{realistic}{k0}{4}{k2}{4}` | 0.073 | Table 7, Spider-Realistic |
-| `\gain[dsc13]{spider}{fedavg}{4}{k2}{4}` | +5.40 | Table 5 |
-| `\gap[dsc13]{spider}{fedavg}{4}{k2}{4}` | 5.40 | Table 5 |
-| `\pval[dsc13]{spider}{fedavg}{4}{k2}{4}` | 1.6e-13 | Table 5 |
-| `\padj[dsc13]{spider}{fedavg}{4}{k2}{4}` | 3.2e-13 | Table 5 |
-| `\nfix[dsc13]{spider}{fedavg}{4}{k2}{4}` | 184 | Table 5 |
-| `\nbrk[dsc13]{spider}{fedavg}{4}{k2}{4}` | 68 | Table 5 |
-| `\gain[qwen05]{spider}{fedavg}{4}{k2}{4}` | +2.10 | Table 5 |
-| `\gap[qwen05]{spider}{fedavg}{4}{k2}{4}` | 2.10 | Table 5 |
-| `\pval[qwen05]{spider}{fedavg}{4}{k2}{4}` | 0.0056 | Table 5 |
-| `\padj[qwen05]{spider}{fedavg}{4}{k2}{4}` | 0.0056 | Table 5 |
-| `\nfix[qwen05]{spider}{fedavg}{4}{k2}{4}` | 149 | Table 5 |
-| `\nbrk[qwen05]{spider}{fedavg}{4}{k2}{4}` | 104 | Table 5 |
-| `\gain{spider}{central}{3}{k2}{4}` | +3.17 | Table 3, Spider test |
-| `\gap{spider}{central}{3}{k2}{4}` | 3.17 | Table 3, Spider test |
-| `\pval{spider}{central}{3}{k2}{4}` | 2.4e-5 | Table 3, Spider test |
-| `\padj{spider}{central}{3}{k2}{4}` | 9.5e-5 | Table 3, Spider test |
-| `\nfix{spider}{central}{3}{k2}{4}` | 161 | Table 3, Spider test |
-| `\nbrk{spider}{central}{3}{k2}{4}` | 93 | Table 3, Spider test |
+| `\gain[dsc13]{spider}{fedavg}{4}{k2}{4}` | +5.40 | Table 5; Table S5, Spider test |
+| `\gap[dsc13]{spider}{fedavg}{4}{k2}{4}` | 5.40 | Table 5; Table S5, Spider test |
+| `\nfix[dsc13]{spider}{fedavg}{4}{k2}{4}` | 184 | Table 5; Table S5, Spider test |
+| `\nbrk[dsc13]{spider}{fedavg}{4}{k2}{4}` | 68 | Table 5; Table S5, Spider test |
+| `\gain[qwen05]{spider}{fedavg}{4}{k2}{4}` | +2.10 | Table 5; Table S5, Spider test |
+| `\gap[qwen05]{spider}{fedavg}{4}{k2}{4}` | 2.10 | Table 5; Table S5, Spider test |
+| `\nfix[qwen05]{spider}{fedavg}{4}{k2}{4}` | 149 | Table 5; Table S5, Spider test |
+| `\nbrk[qwen05]{spider}{fedavg}{4}{k2}{4}` | 104 | Table 5; Table S5, Spider test |
+| `\gain{spider}{central}{3}{k2}{4}` | +3.17 | Table S5, Spider test |
+| `\gap{spider}{central}{3}{k2}{4}` | 3.17 | Table S5, Spider test |
+| `\nfix{spider}{central}{3}{k2}{4}` | 161 | Table S5, Spider test |
+| `\nbrk{spider}{central}{3}{k2}{4}` | 93 | Table S5, Spider test |
 | `\gain{spider}{fedavg}{1}{k2}{4}` | +5.77 | Table S4, Spider test |
 | `\gap{spider}{fedavg}{1}{k2}{4}` | 5.77 | Table S4, Spider test |
-| `\pval{spider}{fedavg}{1}{k2}{4}` | 1.9e-14 | Table S4, Spider test |
-| `\padj{spider}{fedavg}{1}{k2}{4}` | 1.6e-13 | Table S4, Spider test |
 | `\nfix{spider}{fedavg}{1}{k2}{4}` | 196 | Table S4, Spider test |
 | `\nbrk{spider}{fedavg}{1}{k2}{4}` | 72 | Table S4, Spider test |
 | `\gain{spider}{fedavg}{2}{fedavg}{3}` | +0.61 | text |
@@ -696,8 +628,6 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nbrk{spider}{fedavg}{2}{k2}{3}` | 74 | text |
 | `\gain{spider}{fedavg}{2}{k2}{4}` | +4.10 | Table S4, Spider test |
 | `\gap{spider}{fedavg}{2}{k2}{4}` | 4.10 | Table S4, Spider test |
-| `\pval{spider}{fedavg}{2}{k2}{4}` | 1.9e-9 | Table S4, Spider test |
-| `\padj{spider}{fedavg}{2}{k2}{4}` | 1.2e-8 | Table S4, Spider test |
 | `\nfix{spider}{fedavg}{2}{k2}{4}` | 152 | Table S4, Spider test |
 | `\nbrk{spider}{fedavg}{2}{k2}{4}` | 64 | Table S4, Spider test |
 | `\gain{spider}{fedavg}{3}{fedavgp}{3}` | +0.74 | text |
@@ -706,26 +636,18 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nbrk{spider}{fedavg}{3}{fedavgp}{3}` | 35 | text |
 | `\gain{spider}{fedavg}{3}{k2}{3}` | +2.75 | Table 4, Spider test |
 | `\gap{spider}{fedavg}{3}{k2}{3}` | 2.75 | Table 4, Spider test |
-| `\pval{spider}{fedavg}{3}{k2}{3}` | 5.4e-5 | Table 4, Spider test |
-| `\padj{spider}{fedavg}{3}{k2}{3}` | 6.2e-4 | Table 4, Spider test |
 | `\nfix{spider}{fedavg}{3}{k2}{3}` | 134 | Table 4, Spider test |
 | `\nbrk{spider}{fedavg}{3}{k2}{3}` | 75 | Table 4, Spider test |
 | `\gain{spider}{fedavg}{3}{k2}{4}` | +3.49 | Table S4, Spider test |
 | `\gap{spider}{fedavg}{3}{k2}{4}` | 3.49 | Table S4, Spider test |
-| `\pval{spider}{fedavg}{3}{k2}{4}` | 2.3e-7 | Table S4, Spider test |
-| `\padj{spider}{fedavg}{3}{k2}{4}` | 6.9e-7 | Table S4, Spider test |
 | `\nfix{spider}{fedavg}{3}{k2}{4}` | 142 | Table S4, Spider test |
 | `\nbrk{spider}{fedavg}{3}{k2}{4}` | 67 | Table S4, Spider test |
 | `\gain{spider}{fedavg}{4}{base}{0}` | -6.66 | Table 3, Spider test |
 | `\gap{spider}{fedavg}{4}{base}{0}` | 6.66 | Table 3, Spider test |
-| `\pval{spider}{fedavg}{4}{base}{0}` | 1.4e-15 | Table 3, Spider test |
-| `\padj{spider}{fedavg}{4}{base}{0}` | 1.0e-14 | Table 3, Spider test |
 | `\nfix{spider}{fedavg}{4}{base}{0}` | 92 | Table 3, Spider test |
 | `\nbrk{spider}{fedavg}{4}{base}{0}` | 235 | Table 3, Spider test |
 | `\gain{spider}{fedavg}{4}{central}{3}` | +0.32 | Table 3, Spider test |
 | `\gap{spider}{fedavg}{4}{central}{3}` | 0.32 | Table 3, Spider test |
-| `\pval{spider}{fedavg}{4}{central}{3}` | 0.69 | Table 3, Spider test |
-| `\padj{spider}{fedavg}{4}{central}{3}` | 0.69 | Table 3, Spider test |
 | `\nfix{spider}{fedavg}{4}{central}{3}` | 113 | Table 3, Spider test |
 | `\nbrk{spider}{fedavg}{4}{central}{3}` | 106 | Table 3, Spider test |
 | `\gain{spider}{fedavg}{4}{fedavgp}{4}` | +0.37 | text |
@@ -734,28 +656,22 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nbrk{spider}{fedavg}{4}{fedavgp}{4}` | 58 | text |
 | `\gain{spider}{fedavg}{4}{feddpo}{4}` | -1.40 | Table 3, Spider test |
 | `\gap{spider}{fedavg}{4}{feddpo}{4}` | 1.40 | Table 3, Spider test |
-| `\pval{spider}{fedavg}{4}{feddpo}{4}` | 0.11 | Table 3, Spider test |
-| `\padj{spider}{fedavg}{4}{feddpo}{4}` | 0.21 | Table 3, Spider test |
 | `\nfix{spider}{fedavg}{4}{feddpo}{4}` | 146 | Table 3, Spider test |
 | `\nbrk{spider}{fedavg}{4}{feddpo}{4}` | 176 | Table 3, Spider test |
 | `\gain{spider}{fedavg}{4}{k0}{4}` | +3.31 | text |
 | `\gap{spider}{fedavg}{4}{k0}{4}` | 3.31 | text |
 | `\nfix{spider}{fedavg}{4}{k0}{4}` | 178 | text |
 | `\nbrk{spider}{fedavg}{4}{k0}{4}` | 107 | text |
-| `\gain{spider}{fedavg}{4}{k2}{4}` | +3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test |
-| `\gap{spider}{fedavg}{4}{k2}{4}` | 3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test |
-| `\pval{spider}{fedavg}{4}{k2}{4}` | 6.4e-7 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test |
-| `\padj{spider}{fedavg}{4}{k2}{4}` | 3.2e-6 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test |
-| `\nfix{spider}{fedavg}{4}{k2}{4}` | 150 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test |
-| `\nbrk{spider}{fedavg}{4}{k2}{4}` | 75 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test |
+| `\gain{spider}{fedavg}{4}{k2}{4}` | +3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+| `\gap{spider}{fedavg}{4}{k2}{4}` | 3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+| `\nfix{spider}{fedavg}{4}{k2}{4}` | 150 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+| `\nbrk{spider}{fedavg}{4}{k2}{4}` | 75 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
 | `\gain{spider}{fedavg}{4}{k3}{4}` | +3.26 | text |
 | `\gap{spider}{fedavg}{4}{k3}{4}` | 3.26 | text |
 | `\nfix{spider}{fedavg}{4}{k3}{4}` | 146 | text |
 | `\nbrk{spider}{fedavg}{4}{k3}{4}` | 76 | text |
 | `\gain{spider}{fedavg}{5}{k2}{4}` | +4.28 | Table S4, Spider test |
 | `\gap{spider}{fedavg}{5}{k2}{4}` | 4.28 | Table S4, Spider test |
-| `\pval{spider}{fedavg}{5}{k2}{4}` | 2.3e-9 | Table S4, Spider test |
-| `\padj{spider}{fedavg}{5}{k2}{4}` | 1.2e-8 | Table S4, Spider test |
 | `\nfix{spider}{fedavg}{5}{k2}{4}` | 165 | Table S4, Spider test |
 | `\nbrk{spider}{fedavg}{5}{k2}{4}` | 73 | Table S4, Spider test |
 | `\gain{spider}{feddpo}{4}{fixed}{4}` | +4.71 | text |
@@ -764,92 +680,126 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nbrk{spider}{feddpo}{4}{fixed}{4}` | 53 | text |
 | `\gain{spider}{k2}{3}{fedavgp}{3}` | -2.01 | Table 4, Spider test |
 | `\gap{spider}{k2}{3}{fedavgp}{3}` | 2.01 | Table 4, Spider test |
-| `\pval{spider}{k2}{3}{fedavgp}{3}` | 0.0036 | Table 4, Spider test |
-| `\padj{spider}{k2}{3}{fedavgp}{3}` | 0.025 | Table 4, Spider test |
 | `\nfix{spider}{k2}{3}{fedavgp}{3}` | 83 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{3}{fedavgp}{3}` | 126 | Table 4, Spider test |
 | `\gain{spider}{k2}{3}{feddpo}{3}` | -3.87 | Table 4, Spider test |
 | `\gap{spider}{k2}{3}{feddpo}{3}` | 3.87 | Table 4, Spider test |
-| `\pval{spider}{k2}{3}{feddpo}{3}` | 7.6e-9 | Table 4, Spider test |
-| `\padj{spider}{k2}{3}{feddpo}{3}` | 1.1e-7 | Table 4, Spider test |
 | `\nfix{spider}{k2}{3}{feddpo}{3}` | 62 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{3}{feddpo}{3}` | 145 | Table 4, Spider test |
 | `\gain{spider}{k2}{3}{k2}{4}` | +0.74 | Table S4, Spider test |
 | `\gap{spider}{k2}{3}{k2}{4}` | 0.74 | Table S4, Spider test |
-| `\pval{spider}{k2}{3}{k2}{4}` | 0.093 | Table S4, Spider test |
-| `\padj{spider}{k2}{3}{k2}{4}` | 0.093 | Table S4, Spider test |
 | `\nfix{spider}{k2}{3}{k2}{4}` | 48 | Table S4, Spider test |
 | `\nbrk{spider}{k2}{3}{k2}{4}` | 32 | Table S4, Spider test |
 | `\gain{spider}{k2}{3}{rft}{3}` | -1.59 | Table 4, Spider test |
 | `\gap{spider}{k2}{3}{rft}{3}` | 1.59 | Table 4, Spider test |
-| `\pval{spider}{k2}{3}{rft}{3}` | 0.015 | Table 4, Spider test |
-| `\padj{spider}{k2}{3}{rft}{3}` | 0.077 | Table 4, Spider test |
 | `\nfix{spider}{k2}{3}{rft}{3}` | 76 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{3}{rft}{3}` | 110 | Table 4, Spider test |
 | `\gain{spider}{k2}{4}{fedavgp}{4}` | -3.12 | Table 4, Spider test |
 | `\gap{spider}{k2}{4}{fedavgp}{4}` | 3.12 | Table 4, Spider test |
-| `\pval{spider}{k2}{4}{fedavgp}{4}` | 5.7e-6 | Table 4, Spider test |
-| `\padj{spider}{k2}{4}{fedavgp}{4}` | 7.5e-5 | Table 4, Spider test |
 | `\nfix{spider}{k2}{4}{fedavgp}{4}` | 74 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{4}{fedavgp}{4}` | 141 | Table 4, Spider test |
-| `\gain{spider}{k2}{4}{feddpo}{4}` | -4.89 | Table 4, Spider test |
-| `\gap{spider}{k2}{4}{feddpo}{4}` | 4.89 | Table 4, Spider test |
-| `\pval{spider}{k2}{4}{feddpo}{4}` | 2.1e-12 | Table 4, Spider test |
-| `\padj{spider}{k2}{4}{feddpo}{4}` | 3.3e-11 | Table 4, Spider test |
-| `\nfix{spider}{k2}{4}{feddpo}{4}` | 61 | Table 4, Spider test |
-| `\nbrk{spider}{k2}{4}{feddpo}{4}` | 166 | Table 4, Spider test |
+| `\gain{spider}{k2}{4}{feddpo}{4}` | -4.89 | Table 4, Spider test; Table S5, Spider test |
+| `\gap{spider}{k2}{4}{feddpo}{4}` | 4.89 | Table 4, Spider test; Table S5, Spider test |
+| `\nfix{spider}{k2}{4}{feddpo}{4}` | 61 | Table 4, Spider test; Table S5, Spider test |
+| `\nbrk{spider}{k2}{4}{feddpo}{4}` | 166 | Table 4, Spider test; Table S5, Spider test |
 | `\gain{spider}{k2}{4}{fixed}{4}` | -0.18 | Table 4, Spider test |
 | `\gap{spider}{k2}{4}{fixed}{4}` | 0.18 | Table 4, Spider test |
-| `\pval{spider}{k2}{4}{fixed}{4}` | 0.78 | Table 4, Spider test |
-| `\padj{spider}{k2}{4}{fixed}{4}` | 0.78 | Table 4, Spider test |
 | `\nfix{spider}{k2}{4}{fixed}{4}` | 54 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{4}{fixed}{4}` | 58 | Table 4, Spider test |
 | `\gain{spider}{k2}{4}{pooled}{4}` | +0.75 | Table 4, Spider test |
 | `\gap{spider}{k2}{4}{pooled}{4}` | 0.75 | Table 4, Spider test |
-| `\pval{spider}{k2}{4}{pooled}{4}` | 0.26 | Table 4, Spider test |
-| `\padj{spider}{k2}{4}{pooled}{4}` | 0.52 | Table 4, Spider test |
 | `\nfix{spider}{k2}{4}{pooled}{4}` | 97 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{4}{pooled}{4}` | 81 | Table 4, Spider test |
 | `\gain{spiderdev}{fedavg}{4}{k2}{4}` | +2.51 | Table 7, Spider dev |
 | `\gap{spiderdev}{fedavg}{4}{k2}{4}` | 2.51 | Table 7, Spider dev |
-| `\pval{spiderdev}{fedavg}{4}{k2}{4}` | 0.021 | Table 7, Spider dev |
-| `\padj{spiderdev}{fedavg}{4}{k2}{4}` | 0.17 | Table 7, Spider dev |
 | `\nfix{spiderdev}{fedavg}{4}{k2}{4}` | 72 | Table 7, Spider dev |
 | `\nbrk{spiderdev}{fedavg}{4}{k2}{4}` | 46 | Table 7, Spider dev |
 | `\tsgain{spiderdev}{fedavg}{4}{k2}{4}` | +2.42 | Table 7, Spider dev |
 | `\tsgap{spiderdev}{fedavg}{4}{k2}{4}` | 2.42 | Table 7, Spider dev |
-| `\tspval{spiderdev}{fedavg}{4}{k2}{4}` | 0.027 | Table 7, Spider dev |
-| `\tspadj{spiderdev}{fedavg}{4}{k2}{4}` | 0.19 | Table 7, Spider dev |
 | `\gain{spiderdev}{k0}{4}{k2}{4}` | +0.39 | Table 7, Spider dev |
 | `\gap{spiderdev}{k0}{4}{k2}{4}` | 0.39 | Table 7, Spider dev |
-| `\pval{spiderdev}{k0}{4}{k2}{4}` | 0.80 | Table 7, Spider dev |
-| `\padj{spiderdev}{k0}{4}{k2}{4}` | 1.00 | Table 7, Spider dev |
 | `\nfix{spiderdev}{k0}{4}{k2}{4}` | 69 | Table 7, Spider dev |
 | `\nbrk{spiderdev}{k0}{4}{k2}{4}` | 65 | Table 7, Spider dev |
 | `\tsgain{spiderdev}{k0}{4}{k2}{4}` | +3.20 | Table 7, Spider dev |
 | `\tsgap{spiderdev}{k0}{4}{k2}{4}` | 3.20 | Table 7, Spider dev |
-| `\tspval{spiderdev}{k0}{4}{k2}{4}` | 0.01 | Table 7, Spider dev |
-| `\tspadj{spiderdev}{k0}{4}{k2}{4}` | 0.10 | Table 7, Spider dev |
 | `\gain{syn}{fedavg}{4}{k2}{4}` | +3.87 | Table 7, Spider-Syn |
 | `\gap{syn}{fedavg}{4}{k2}{4}` | 3.87 | Table 7, Spider-Syn |
-| `\pval{syn}{fedavg}{4}{k2}{4}` | 6.3e-4 | Table 7, Spider-Syn |
-| `\padj{syn}{fedavg}{4}{k2}{4}` | 0.0082 | Table 7, Spider-Syn |
 | `\nfix{syn}{fedavg}{4}{k2}{4}` | 86 | Table 7, Spider-Syn |
 | `\nbrk{syn}{fedavg}{4}{k2}{4}` | 46 | Table 7, Spider-Syn |
 | `\tsgain{syn}{fedavg}{4}{k2}{4}` | +3.67 | Table 7, Spider-Syn |
 | `\tsgap{syn}{fedavg}{4}{k2}{4}` | 3.67 | Table 7, Spider-Syn |
-| `\tspval{syn}{fedavg}{4}{k2}{4}` | 4.2e-4 | Table 7, Spider-Syn |
-| `\tspadj{syn}{fedavg}{4}{k2}{4}` | 0.0059 | Table 7, Spider-Syn |
 | `\gain{syn}{k0}{4}{k2}{4}` | +0.87 | Table 7, Spider-Syn |
 | `\gap{syn}{k0}{4}{k2}{4}` | 0.87 | Table 7, Spider-Syn |
-| `\pval{syn}{k0}{4}{k2}{4}` | 0.54 | Table 7, Spider-Syn |
-| `\padj{syn}{k0}{4}{k2}{4}` | 1.00 | Table 7, Spider-Syn |
 | `\nfix{syn}{k0}{4}{k2}{4}` | 90 | Table 7, Spider-Syn |
 | `\nbrk{syn}{k0}{4}{k2}{4}` | 81 | Table 7, Spider-Syn |
 | `\tsgain{syn}{k0}{4}{k2}{4}` | +4.16 | Table 7, Spider-Syn |
 | `\tsgap{syn}{k0}{4}{k2}{4}` | 4.16 | Table 7, Spider-Syn |
-| `\tspval{syn}{k0}{4}{k2}{4}` | 0.0014 | Table 7, Spider-Syn |
-| `\tspadj{syn}{k0}{4}{k2}{4}` | 0.017 | Table 7, Spider-Syn |
+
+## Exact McNemar tests (b against a)
+
+Two-sided binomial test on the questions that only one row answers correctly, under EX and, where both rows have test-suite scores, under TS. Holm: one family, the 7 committed rows of the table of tests (tab_tests), the only table that prints a p.
+
+| Pair | Only b | Only a | p | TS only b | TS only a | TS p | Holm p (tab_tests) |
+|---|---|---|---|---|---|---|---|
+| `{bird}{fedavg}{1}{k2}{4}` | 228 | 76 | 8.4e-19 | 200 | 68 | 3.0e-16 |  |
+| `{bird}{fedavg}{2}{fedavg}{3}` | 45 | 30 | 0.11 | 44 | 27 | 0.057 |  |
+| `{bird}{fedavg}{2}{feddpo}{3}` | 165 | 130 | 0.048 | 159 | 116 | 0.011 |  |
+| `{bird}{fedavg}{2}{k0}{2}` | 133 | 128 | 0.80 | 121 | 134 | 0.45 |  |
+| `{bird}{fedavg}{2}{k2}{3}` | 135 | 81 | 2.9e-4 | 121 | 76 | 0.0017 |  |
+| `{bird}{fedavg}{2}{k2}{4}` | 157 | 64 | 3.4e-10 | 145 | 61 | 4.5e-9 |  |
+| `{bird}{fedavg}{3}{fedavgp}{3}` | 38 | 46 | 0.45 | 38 | 42 | 0.74 |  |
+| `{bird}{fedavg}{3}{k2}{3}` | 125 | 86 | 0.0087 | 109 | 81 | 0.0499 |  |
+| `{bird}{fedavg}{3}{k2}{4}` | 141 | 63 | 4.9e-8 | 128 | 61 | 1.2e-6 |  |
+| `{bird}{fedavg}{4}{base}{0}` | 78 | 279 | 1.2e-27 | 63 | 251 | 1.0e-27 |  |
+| `{bird}{fedavg}{4}{fedavgp}{4}` | 57 | 49 | 0.50 | 52 | 50 | 0.92 |  |
+| `{bird}{fedavg}{4}{feddpo}{4}` | 157 | 112 | 0.0072 | 136 | 122 | 0.42 |  |
+| `{bird}{fedavg}{4}{k2}{4}` | 153 | 58 | 4.6e-11 | 131 | 56 | 4.2e-8 | 2.3e-10 |
+| `{bird}{fedavg}{4}{rft}{4}` | 94 | 53 | 9.1e-4 | 85 | 62 | 0.069 |  |
+| `{bird}{feddpo}{3}{feddpo}{4}` | 64 | 56 | 0.52 | 49 | 69 | 0.08 |  |
+| `{bird}{feddpo}{4}{fixed}{4}` | 83 | 73 | 0.47 | 95 | 73 | 0.10 |  |
+| `{bird}{k2}{3}{fedavgp}{3}` | 81 | 128 | 0.0014 | 77 | 109 | 0.023 |  |
+| `{bird}{k2}{3}{feddpo}{3}` | 75 | 94 | 0.17 | 86 | 88 | 0.94 |  |
+| `{bird}{k2}{3}{k2}{4}` | 73 | 34 | 2.1e-4 | 74 | 35 | 2.4e-4 |  |
+| `{bird}{k2}{3}{rft}{3}` | 87 | 115 | 0.057 | 77 | 103 | 0.062 |  |
+| `{bird}{k2}{4}{fedavgp}{4}` | 62 | 149 | 1.9e-9 | 63 | 136 | 2.5e-7 |  |
+| `{bird}{k2}{4}{feddpo}{4}` | 59 | 109 | 1.4e-4 | 60 | 121 | 6.8e-6 | 2.8e-4 |
+| `{bird}{k2}{4}{fixed}{4}` | 45 | 85 | 5.7e-4 | 43 | 82 | 6.2e-4 |  |
+| `{bird}{k2}{4}{rft}{4}` | 60 | 114 | 5.2e-5 | 60 | 112 | 9.0e-5 |  |
+| `{dk}{fedavg}{4}{k2}{4}` | 46 | 25 | 0.017 |  |  |  |  |
+| `{dk}{k0}{4}{k2}{4}` | 26 | 45 | 0.032 |  |  |  |  |
+| `{realistic}{fedavg}{4}{k2}{4}` | 39 | 25 | 0.10 | 38 | 21 | 0.036 |  |
+| `{realistic}{k0}{4}{k2}{4}` | 32 | 36 | 0.72 | 56 | 30 | 0.0067 |  |
+| `[dsc13]{spider}{fedavg}{4}{k2}{4}` | 184 | 68 | 1.6e-13 |  |  |  | 1.1e-12 |
+| `[qwen05]{spider}{fedavg}{4}{k2}{4}` | 149 | 104 | 0.0056 |  |  |  | 0.0056 |
+| `{spider}{central}{3}{k2}{4}` | 161 | 93 | 2.4e-5 |  |  |  | 7.1e-5 |
+| `{spider}{fedavg}{1}{k2}{4}` | 196 | 72 | 1.9e-14 |  |  |  |  |
+| `{spider}{fedavg}{2}{fedavg}{3}` | 61 | 48 | 0.25 |  |  |  |  |
+| `{spider}{fedavg}{2}{k2}{3}` | 146 | 74 | 1.4e-6 |  |  |  |  |
+| `{spider}{fedavg}{2}{k2}{4}` | 152 | 64 | 1.9e-9 |  |  |  |  |
+| `{spider}{fedavg}{3}{fedavgp}{3}` | 51 | 35 | 0.11 |  |  |  |  |
+| `{spider}{fedavg}{3}{k2}{3}` | 134 | 75 | 5.4e-5 |  |  |  |  |
+| `{spider}{fedavg}{3}{k2}{4}` | 142 | 67 | 2.3e-7 |  |  |  |  |
+| `{spider}{fedavg}{4}{base}{0}` | 92 | 235 | 1.4e-15 |  |  |  |  |
+| `{spider}{fedavg}{4}{central}{3}` | 113 | 106 | 0.69 |  |  |  |  |
+| `{spider}{fedavg}{4}{fedavgp}{4}` | 66 | 58 | 0.53 |  |  |  |  |
+| `{spider}{fedavg}{4}{feddpo}{4}` | 146 | 176 | 0.11 |  |  |  |  |
+| `{spider}{fedavg}{4}{k0}{4}` | 178 | 107 | 3.1e-5 |  |  |  |  |
+| `{spider}{fedavg}{4}{k2}{4}` | 150 | 75 | 6.4e-7 |  |  |  | 2.6e-6 |
+| `{spider}{fedavg}{4}{k3}{4}` | 146 | 76 | 3.0e-6 |  |  |  |  |
+| `{spider}{fedavg}{5}{k2}{4}` | 165 | 73 | 2.3e-9 |  |  |  |  |
+| `{spider}{feddpo}{4}{fixed}{4}` | 154 | 53 | 1.3e-12 |  |  |  |  |
+| `{spider}{k2}{3}{fedavgp}{3}` | 83 | 126 | 0.0036 |  |  |  |  |
+| `{spider}{k2}{3}{feddpo}{3}` | 62 | 145 | 7.6e-9 |  |  |  |  |
+| `{spider}{k2}{3}{k2}{4}` | 48 | 32 | 0.093 |  |  |  |  |
+| `{spider}{k2}{3}{rft}{3}` | 76 | 110 | 0.015 |  |  |  |  |
+| `{spider}{k2}{4}{fedavgp}{4}` | 74 | 141 | 5.7e-6 |  |  |  |  |
+| `{spider}{k2}{4}{feddpo}{4}` | 61 | 166 | 2.1e-12 |  |  |  | 1.2e-11 |
+| `{spider}{k2}{4}{fixed}{4}` | 54 | 58 | 0.78 |  |  |  |  |
+| `{spider}{k2}{4}{pooled}{4}` | 97 | 81 | 0.26 |  |  |  |  |
+| `{spiderdev}{fedavg}{4}{k2}{4}` | 72 | 46 | 0.021 | 72 | 47 | 0.027 |  |
+| `{spiderdev}{k0}{4}{k2}{4}` | 69 | 65 | 0.80 | 95 | 62 | 0.01 |  |
+| `{syn}{fedavg}{4}{k2}{4}` | 86 | 46 | 6.3e-4 | 75 | 37 | 4.2e-4 |  |
+| `{syn}{k0}{4}{k2}{4}` | 90 | 81 | 0.54 | 109 | 66 | 0.0014 |  |
 
 ## Counts and costs
 
@@ -1152,7 +1102,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\fact{suite.calib.recall}` | 96.65 | audits/protocol_v2/db_fuzz_probe/suite_calibration_spider_dev_s0/summary.json |
 | `\fact{suite.calib.rows}` | 29986 | audits/protocol_v2/db_fuzz_probe/suite_calibration_spider_dev_s0/summary.json |
 | `\fact{suite.variants}` | 100 | audits/protocol_v2/test_suite/qwen15b_bird_dev/summary.json |
-| `\fact{test.alpha}` | 0.05 | tools/paper_numbers.py, ALPHA: the level of the star in the tables |
+| `\fact{test.alpha}` | 0.05 | tools/paper_numbers.py, ALPHA: the level of the tests of the table of tests |
 | `\fact{timeouts.bird.fedavg.4}` | 2 | committed predictions after the last round, exec_error |
 | `\fact{timeouts.bird.k2.4}` | 6 | committed predictions after the last round, exec_error |
 | `\fact{timeouts.spider.fedavg.4}` | 0 | committed predictions after the last round, exec_error |

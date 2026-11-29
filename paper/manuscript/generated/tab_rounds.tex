@@ -1,18 +1,18 @@
 %% Written by tools/paper_numbers.py. Do not edit.
 \setlength{\tabcolsep}{3.5pt}%
-\begin{tabular}{@{}lrrlrrl@{}}
+\begin{tabular}{@{}lrrrr@{}}
 \toprule
- & \multicolumn{3}{c}{BIRD dev} & \multicolumn{3}{c}{Spider test} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
- & EX & $\Delta$ & $p$ & EX & $\Delta$ & $p$ \\
+ & \multicolumn{2}{c}{BIRD dev} & \multicolumn{2}{c}{Spider test} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & EX & $\Delta$ & EX & $\Delta$ \\
 \midrule
-FedAvg SFT, round 1 & 38.85 & $-$9.91 & ${<}0.001$\textsuperscript{*} & 72.43 & $-$5.77 & ${<}0.001$\textsuperscript{*} \\
-FedAvg SFT, round 2 & 42.70 & $-$6.06 & ${<}0.001$\textsuperscript{*} & 74.10 & $-$4.10 & ${<}0.001$\textsuperscript{*} \\
-FedAvg SFT, round 3 & 43.68 & $-$5.08 & ${<}0.001$\textsuperscript{*} & 74.71 & $-$3.49 & ${<}0.001$\textsuperscript{*} \\
-FedAvg SFT, round 4 & 42.57 & $-$6.19 & ${<}0.001$\textsuperscript{*} & 74.71 & $-$3.49 & ${<}0.001$\textsuperscript{*} \\
-FedAvg SFT, round 5 &  &  &  & 73.92 & $-$4.28 & ${<}0.001$\textsuperscript{*} \\
+FedAvg SFT, round 1 & 38.85 & $-$9.91 & 72.43 & $-$5.77 \\
+FedAvg SFT, round 2 & 42.70 & $-$6.06 & 74.10 & $-$4.10 \\
+FedAvg SFT, round 3 & 43.68 & $-$5.08 & 74.71 & $-$3.49 \\
+FedAvg SFT, round 4 & 42.57 & $-$6.19 & 74.71 & $-$3.49 \\
+FedAvg SFT, round 5 &  &  & 73.92 & $-$4.28 \\
 \midrule
-\method, round 3 & 46.22 & $-$2.54 & ${<}0.001$\textsuperscript{*} & 77.46 & $-$0.74 & 0.093 \\
-\method, round 4 & 48.76 &  &  & 78.20 &  &  \\
+\method, round 3 & 46.22 & $-$2.54 & 77.46 & $-$0.74 \\
+\method, round 4 & 48.76 &  & 78.20 &  \\
 \bottomrule
 \end{tabular}

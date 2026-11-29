@@ -1,0 +1,19 @@
+%% Written by tools/paper_numbers.py. Do not edit.
+\setlength{\tabcolsep}{3.5pt}%
+\begin{tabular}{@{}lllrrrl@{}}
+\toprule
+ &  &  &  & \multicolumn{2}{c}{Correct only with} &  \\
+\cmidrule(lr){5-6}
+Evaluated on & Model & Compared with & $\Delta$ & \method & Baseline & $p$ \\
+\midrule
+BIRD dev & Qwen2.5-Coder-1.5B & FedAvg SFT & +6.19 & 153 & 58 & $2.3\times10^{-10}$ \\
+ &  & FedDPO & +3.26 & 109 & 59 & $2.8\times10^{-4}$ \\
+ &  & Centralized SFT & -- & -- & -- & -- \\
+\midrule
+Spider test & Qwen2.5-Coder-1.5B & FedAvg SFT & +3.49 & 150 & 75 & $2.6\times10^{-6}$ \\
+ &  & FedDPO & +4.89 & 166 & 61 & $1.2\times10^{-11}$ \\
+ &  & Centralized SFT & +3.17 & 161 & 93 & $7.1\times10^{-5}$ \\
+ & Qwen2.5-Coder-0.5B & FedAvg SFT & +2.10 & 149 & 104 & 0.0056 \\
+ & DeepSeek-Coder-1.3B & FedAvg SFT & +5.40 & 184 & 68 & $1.1\times10^{-12}$ \\
+\bottomrule
+\end{tabular}

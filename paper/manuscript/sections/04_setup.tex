@@ -119,14 +119,3 @@ seed \setting{seed}, which sets \setting{seed.role}. All runs use one GPU,
 an \setting{hw.gpu}, and train the clients of a round one after another.
 Tables~\ref{tab:settings} and~\ref{tab:settings-2} (Section~\ref{sup:settings} of the Supplementary Materials) list every
 setting and the software.
-
-\subsection{Statistical test}\label{sec:stat-test}
-
-We compare two models on the same evaluation set with the exact McNemar
-test~\cite{mcnemar1947note} on their paired verdicts per question, a
-two-sided binomial test on the questions that exactly one of the two
-models answers correctly, and adjust the $p$-values by the Holm
-correction~\cite{holm1979simple} over the tests of each table; a test
-that appears in two tables belongs to the family of the first. A difference is significant when its
-adjusted $p$ is below \fact{test.alpha}. The tables print the adjusted
-$p$ and mark a significant difference with an asterisk.

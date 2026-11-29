@@ -6,26 +6,26 @@
 \centering
 \caption{EX (\%) on BIRD dev and Spider test, overall and by
 difficulty level, after \setting{rounds.total} rounds (centralized SFT
-after \setting{central.epochs} epochs). $\Delta$ and $p$
-(Section~\ref{sec:stat-test}) compare each model with FedAvg SFT of its
-block, and the last row of a block \method{} with centralized SFT. Bold marks the highest value of each column within a block.}\label{tab:main}
+after \setting{central.epochs} epochs). $\Delta$ compares each model
+with FedAvg SFT of its block. Bold marks the highest value of each
+column within a block.}\label{tab:main}
 \footnotesize
 \input{generated/tab_main}
 \end{table}
 
-At \setting{rounds.total} rounds, \method{} is significantly above
-FedAvg SFT on both benchmarks, by \gap{bird}{fedavg}{4}{k2}{4} EX points
+At \setting{rounds.total} rounds, \method{} is above FedAvg SFT on both
+benchmarks, by \gap{bird}{fedavg}{4}{k2}{4} EX points
 on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} on Spider test, and it is
 higher at every difficulty level, with the largest gains on the moderate
 questions of BIRD dev and the extra-hard questions of Spider test
 (Table~\ref{tab:main}).
 
 Training at the clients on execution labels also goes beyond pooling
-their gold SQL queries. On Spider test, \method{} is significantly above centralized
+their gold SQL queries. On Spider test, \method{} is above centralized
 SFT, which trains on the union of the clients' data, by
-\gap{spider}{central}{3}{k2}{4} EX points, while centralized SFT does
-not differ significantly from FedAvg SFT (Table~\ref{tab:main},
-Fig.~\ref{fig:rounds}).
+\gap{spider}{central}{3}{k2}{4} EX points, while centralized SFT is
+\gap{spider}{fedavg}{4}{central}{3} points above FedAvg SFT
+(Table~\ref{tab:main}, Fig.~\ref{fig:rounds}).
 
 \begin{figure}[!t]
 \centering
@@ -45,8 +45,8 @@ not improve after its third round on either benchmark
 \gap{bird}{fedavg}{3}{k2}{4} points below \method{}, and on Spider test
 a fifth round, which gives it more GPU time than \method{} uses
 (Section~\ref{sec:cost}), reaches \ex{spider}{fedavg}{5}\%,
-\gap{spider}{fedavg}{5}{k2}{4} points below \method{}; both differences
-are significant (Table~\ref{tab:rounds} in the Supplementary Materials).
+\gap{spider}{fedavg}{5}{k2}{4} points below \method{}
+(Table~\ref{tab:rounds} in the Supplementary Materials).
 From the FedAvg SFT model after \setting{rounds.warmup} rounds, one
 preference round adds \gap{bird}{fedavg}{2}{k2}{3} EX points on BIRD dev
 and \gap{spider}{fedavg}{2}{k2}{3} on Spider test, whereas one further
@@ -56,25 +56,32 @@ above FedAvg SFT by \gap{bird}{fedavg}{3}{k2}{3} points on BIRD dev and
 \gap{spider}{fedavg}{3}{k2}{3} on Spider test
 (Table~\ref{tab:ablation}).
 
-\method{} is significantly above FedDPO on both benchmarks, by
+\method{} is above FedDPO on both benchmarks, by
 \gap{bird}{k2}{4}{feddpo}{4} EX points on BIRD dev and
 \gap{spider}{k2}{4}{feddpo}{4} on Spider test
 (Table~\ref{tab:ablation}, Fig.~\ref{fig:rounds}). Against FedAvg SFT,
-FedDPO is significantly higher on BIRD dev under EX, by
-\gap{bird}{fedavg}{4}{feddpo}{4} points (Table~\ref{tab:main}), and
-\tsgap{bird}{fedavg}{4}{feddpo}{4} points higher under TS
-(Table~\ref{tab:ts} in the Supplementary Materials); on Spider test, it
-is \gap{spider}{fedavg}{4}{feddpo}{4} points lower, not significantly
-(Table~\ref{tab:main}). On BIRD dev, the second preference round adds
+FedDPO is \gap{bird}{fedavg}{4}{feddpo}{4} points higher on BIRD dev
+under EX (Table~\ref{tab:main}) and \tsgap{bird}{fedavg}{4}{feddpo}{4}
+points higher under TS (Table~\ref{tab:ts} in the Supplementary
+Materials); on Spider test, it is \gap{spider}{fedavg}{4}{feddpo}{4}
+points lower (Table~\ref{tab:main}). On BIRD dev, the second preference round adds
 \gap{bird}{k2}{3}{k2}{4} points to \method, and the second round of
 FedDPO adds \gap{bird}{feddpo}{3}{feddpo}{4} to FedDPO. FedDPO differs
 from \method{} in the renewal of the pairs and the reference model and
 in the NLL term, and Section~\ref{sec:ablation} gives the effect of each.
 
+Against FedAvg SFT and FedDPO on both benchmarks, and on Spider test
+against centralized SFT and against FedAvg SFT with the two other models
+of Section~\ref{sec:breadth}, the differences in EX of \method{} after
+\setting{rounds.total} rounds are statistically significant under the
+exact McNemar test~\cite{mcnemar1947note} on the paired per-question
+outcomes, with the Holm correction~\cite{holm1979simple}
+(Table~\ref{tab:tests} in the Supplementary Materials).
+
 On BIRD dev, the gains of \method{} hold under TS: under the generated
 test suite, \method{} is \tsgap{bird}{fedavg}{4}{k2}{4} points above
-FedAvg SFT and \tsgap{bird}{k2}{4}{feddpo}{4} above FedDPO, both
-significantly (Table~\ref{tab:ts} in the Supplementary Materials).
+FedAvg SFT and \tsgap{bird}{k2}{4}{feddpo}{4} above FedDPO
+(Table~\ref{tab:ts} in the Supplementary Materials).
 
 \subsection{Analysis of the predictions}\label{sec:analysis}
 
@@ -148,8 +155,8 @@ BIRD train has any.
 \begin{table}[!ht]
 \centering
 \caption{Ablation study: EX (\%) on BIRD dev and Spider test. $\Delta$
-and $p$ compare each row with \method{} after the same number of rounds,
-as in Table~\ref{tab:main}. Every row but ``No warm-up rounds'' starts
+compares each row with \method{} after the same number of rounds. Every
+row but ``No warm-up rounds'' starts
 from the FedAvg SFT model after \setting{rounds.warmup} rounds, listed
 first, and that row from the pretrained model. ``Preference-round
 settings'' continues FedAvg SFT with the training settings of the
@@ -165,7 +172,8 @@ on the pairs and with the reference model of the first, and FedDPO keeps
 both and has no NLL term. ``Clients pooled'' runs the two preference
 rounds on the union of the clients' data of Spider train at one site,
 without aggregation; it reaches \ex{spider}{pooled}{4}\% on Spider test,
-and \method{} does not differ significantly from it.
+and \method{}, whose data remain at the clients, is within
+\gap{spider}{k2}{4}{pooled}{4} points of it.
 
 The training settings of the preference rounds do not account for the
 gain of the preference rounds. FedAvg SFT continued from round~\setting{rounds.warmup} with the
@@ -175,22 +183,20 @@ four training settings of the preference rounds
 \gap{bird}{fedavg}{3}{fedavgp}{3} points below FedAvg SFT with its own
 settings, and \ex{spider}{fedavgp}{3}\% on Spider test,
 \gap{spider}{fedavg}{3}{fedavgp}{3} points above it. \method{} is
-significantly above this control on both benchmarks, by
+above this control on both benchmarks, by
 \gap{bird}{k2}{3}{fedavgp}{3} points on BIRD dev and
 \gap{spider}{k2}{3}{fedavgp}{3} on Spider test. After four rounds, the
 control reaches \ex{bird}{fedavgp}{4}\% on BIRD dev and
-\ex{spider}{fedavgp}{4}\% on Spider test, and \method{} is significantly
-above it by \gap{bird}{k2}{4}{fedavgp}{4} and
+\ex{spider}{fedavgp}{4}\% on Spider test, and \method{} is above it by \gap{bird}{k2}{4}{fedavgp}{4} and
 \gap{spider}{k2}{4}{fedavgp}{4} points, respectively.
 
 Renewing the pairs and the reference model raises EX on BIRD dev. With
 \setting{rounds.pref} preference rounds, they are renewed once, at the
 second preference round, where \method{} trains on pairs built from new
 samples with the global model of that round as reference. Without the
-renewal, EX on BIRD dev is significantly lower, by
-\gap{bird}{k2}{4}{fixed}{4} points, and the second preference round
-itself adds \gap{bird}{k2}{3}{k2}{4} points there, also significantly
-(Table~\ref{tab:rounds} in the Supplementary Materials).
+renewal, EX on BIRD dev is \gap{bird}{k2}{4}{fixed}{4} points lower,
+and the second preference round itself adds \gap{bird}{k2}{3}{k2}{4}
+points there (Table~\ref{tab:rounds} in the Supplementary Materials).
 
 The preference term removes execution errors and, on BIRD dev after
 \setting{rounds.total} rounds, raises EX. Without it, a preference round trains with the NLL term alone on the
@@ -201,12 +207,12 @@ execution labels. After one preference round, this variant has
 dev and \nerr{spider}{rft}{3} against \nerr{spider}{k2}{3} on Spider
 test. On BIRD dev after \setting{rounds.total} rounds, it is
 \gap{bird}{fedavg}{4}{rft}{4} EX points above FedAvg SFT and
-significantly below \method{}, by \gap{bird}{k2}{4}{rft}{4} points, with
+\gap{bird}{k2}{4}{rft}{4} points below \method{}, with
 \nerr{bird}{rft}{4} execution errors against \nerr{bird}{k2}{4}.
 
 On Spider test, the NLL term is needed: the first preference round
-without it is significantly below \method{}, by
-\gap{spider}{k2}{3}{feddpo}{3} EX points, and at
+without it is \gap{spider}{k2}{3}{feddpo}{3} EX points below \method,
+and at
 \ex{spider}{feddpo}{3}\% below the \ex{spider}{fedavg}{2}\% of the model
 it starts from. With the pairs and the reference model of the first
 preference round held fixed, two preference rounds with the NLL term
@@ -220,9 +226,9 @@ samples from the pretrained model. On BIRD dev, \method{} without
 warm-up rounds reaches \ex{bird}{k0}{2}\% after two rounds,
 \gap{bird}{fedavg}{2}{k0}{2} points above the \ex{bird}{fedavg}{2}\% of
 FedAvg SFT after as many rounds, and \ex{bird}{k0}{3}\% after three
-rounds, \expect{significantly} below the \ex{bird}{k2}{3}\% of \method{}
-with its \setting{rounds.warmup} warm-up rounds, by
-\gap{bird}{k2}{3}{k0}{3} points (Table~\ref{tab:ablation}). The
+rounds, \gap{bird}{k2}{3}{k0}{3} points below the \ex{bird}{k2}{3}\% of
+\method{} with its \setting{rounds.warmup} warm-up rounds
+(Table~\ref{tab:ablation}). The
 pretrained model leaves more BIRD training questions without a correct
 sample, and thus without a pair, than the model after the warm-up rounds
 (Section~\ref{sec:warmup}). On Spider test after
@@ -244,8 +250,8 @@ pair counts, changes EX after one preference round by at most
 \centering
 \caption{EX (\%) on Spider test of three models after
 \setting{rounds.total} rounds in the main setup: the pretrained model
-(No training), FedAvg SFT and \method. $\Delta$ and $p$ compare
-\method{} with FedAvg SFT, as in Table~\ref{tab:main}.}\label{tab:models}
+(No training), FedAvg SFT and \method. $\Delta$ compares \method{} with
+FedAvg SFT.}\label{tab:models}
 \footnotesize
 \input{generated/tab_models}
 \end{table}
@@ -254,8 +260,8 @@ pair counts, changes EX after one preference round by at most
 \centering
 \caption{EX (\%) of FedAvg SFT and \method{} after \setting{rounds.total}
 rounds in the federated setups of Table~\ref{tab:setups}, each evaluated
-on the evaluation set of its benchmark. $\Delta$ and $p$ as in
-Table~\ref{tab:main}.}\label{tab:federated}
+on the evaluation set of its benchmark. $\Delta$ compares \method{}
+with FedAvg SFT.}\label{tab:federated}
 \footnotesize
 \input{generated/tab_federated}
 \end{table}
@@ -265,14 +271,14 @@ Table~\ref{tab:main}.}\label{tab:federated}
 \caption{EX and TS (\%) on Spider dev and the three sets built from
 Spider after \setting{rounds.total} rounds. TS uses the official suite of
 the Spider dev databases, and Spider-DK has none. The lower part gives
-$\Delta$ and $p$ of \method{} against FedAvg SFT and against \method{}
-without warm-up rounds, as in Table~\ref{tab:main}.}\label{tab:robust}
+$\Delta$ of \method{} against FedAvg SFT and against \method{} without
+warm-up rounds.}\label{tab:robust}
 \footnotesize
 \input{generated/tab_robust}
 \end{table}
 
-On Spider test, \method{} is also significantly above FedAvg SFT with
-the two other models, by \gap[qwen05]{spider}{fedavg}{4}{k2}{4} EX points
+On Spider test, \method{} is also above FedAvg SFT with the two other
+models, by \gap[qwen05]{spider}{fedavg}{4}{k2}{4} EX points
 with the smaller \fact{model.qwen05}-Instruct and by
 \gap[dsc13]{spider}{fedavg}{4}{k2}{4} points with
 \fact{model.dsc13}-Instruct, a model of another family
@@ -283,13 +289,12 @@ comparison in the three other partitions of BIRD train
 On Spider dev and the three sets built from Spider, \method{} is above
 FedAvg SFT after \setting{rounds.total} rounds under EX and, where a
 suite exists, under TS, by \tsgap{spiderdev}{fedavg}{4}{k2}{4} to
-\gap{dk}{fedavg}{4}{k2}{4} points, significantly on Spider-Syn
-(Table~\ref{tab:robust}). Under TS, this gain holds only with the
+\gap{dk}{fedavg}{4}{k2}{4} points (Table~\ref{tab:robust}). Under TS, this gain holds only with the
 warm-up rounds. Without them, \method{} is above FedAvg SFT under EX on
 all four sets, but on the three sets with a suite its TS is not above
 that of FedAvg SFT. With \setting{rounds.warmup} warm-up rounds, its TS
 is higher than without them by \tsgap{spiderdev}{k0}{4}{k2}{4} to
-\tsgap{realistic}{k0}{4}{k2}{4} points, significantly on Spider-Syn.
+\tsgap{realistic}{k0}{4}{k2}{4} points.
 
 \subsection{Computation and communication cost}\label{sec:cost}
 

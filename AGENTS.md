@@ -75,7 +75,7 @@ name, `fedls_sql`), a journal paper written for CMC alone (owner, 2026-11-27;
   it. Its places are fixed: `RESEARCH_STATE.md`, section 3.6, in the
   notes; in the paper, the text of Section 2.2 (what it does and where
   ours differs, once), a citation at the objective, and one sentence in
-  Section 4.5 on the settings that follow it. Table 1 lists the
+  Section 4.4 (Implementation) on the settings that follow it. Table 1 lists the
   federated methods only (owner, 2026-11-28).
 - Default setup: Qwen2.5-Coder-1.5B-Instruct, 5 clients on BIRD train
   and 5 on Spider train (`alpha_0.1/k5` each). Another model or setting

@@ -29,11 +29,11 @@ MANUSCRIPT = HERE.parent
 WRAPPER, STYLE = "main.tex", "Definitions"
 NAME = "manuscript"
 GENERATED_MACROS = ("generated/numbers", "generated/settings")
-# accessor -> (key prefix, number of mandatory arguments); the optional argument is the model
+# accessor -> (key prefix, number of mandatory arguments); the optional argument is the model. No
+# accessor prints a p: only the table of tests prints one.
 ACCESSORS = {"ex": ("ex", 3), "lvl": ("lvl", 4), "nerr": ("err", 3), "nwr": ("wr", 3), "ts": ("ts", 3),
-             "gain": ("gain", 5), "gap": ("gap", 5), "pval": ("pval", 5), "padj": ("padj", 5), "nfix": ("nfix", 5),
-             "nbrk": ("nbrk", 5), "tsgain": ("tsgain", 5), "tsgap": ("tsgap", 5), "tspval": ("tspval", 5),
-             "errpval": ("errpval", 5), "errpadj": ("errpadj", 5), "wrpval": ("wrpval", 5), "wrpadj": ("wrpadj", 5)}
+             "gain": ("gain", 5), "gap": ("gap", 5), "nfix": ("nfix", 5), "nbrk": ("nbrk", 5),
+             "tsgain": ("tsgain", 5), "tsgap": ("tsgap", 5)}
 
 
 def read(path: Path) -> str:

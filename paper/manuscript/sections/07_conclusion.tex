@@ -8,13 +8,13 @@ trains on pairs of a correct and an incorrect sample. The databases, the
 samples and their labels remain at the clients.
 
 With \setting{model} and \fact{split.bird.a0.1.k5.clients} clients,
-\method{} is significantly above FedAvg SFT at the same number of rounds,
-by \gap{bird}{fedavg}{4}{k2}{4} EX points on BIRD dev and
+\method{} is above FedAvg SFT at the same number of rounds, by
+\gap{bird}{fedavg}{4}{k2}{4} EX points on BIRD dev and
 \gap{spider}{fedavg}{4}{k2}{4} on Spider test, a gap that further rounds
-of FedAvg SFT do not close. On Spider test, it is also significantly
-above centralized SFT on the pooled data of the clients, by
-\gap{spider}{central}{3}{k2}{4} points. It is significantly above FedDPO
-on both benchmarks, by \gap{bird}{k2}{4}{feddpo}{4} points on BIRD dev
+of FedAvg SFT do not close. On Spider test, it is also above centralized
+SFT on the pooled data of the clients, by
+\gap{spider}{central}{3}{k2}{4} points. It is above FedDPO on both
+benchmarks, by \gap{bird}{k2}{4}{feddpo}{4} points on BIRD dev
 and \gap{spider}{k2}{4}{feddpo}{4} on Spider test, and its predictions
 contain about half as many execution errors as those of FedAvg SFT. The
 gain over FedAvg SFT also holds with \fact{model.qwen05}-Instruct and

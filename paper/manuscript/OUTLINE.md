@@ -34,10 +34,11 @@ Supplementary Materials (`supplement.tex`, built by `make` into
 `build/supplement.pdf`): S1 the prompt, S2 the settings and software,
 S3 the federated setups and the partition procedure (Table S3), S4
 execution labeling and the time limits, S5 EX by round (Table S4), S6
-the generated suite of BIRD dev, TS on BIRD dev for the rows of the
-ablation (Table S5) and the correct predictions on other tables or
-columns (S6.4, Table S6) (owner, 2026-11-28), S7 the labels at each
-client (Table S7) (owner, 2026-11-28). The revision of
+the tests of the headline comparisons (Table S5) (owner, 2026-11-29),
+S7 the generated suite of BIRD dev, TS on BIRD dev for the rows of the
+ablation (Table S6) and the correct predictions on other tables or
+columns (S7.4, Table S7) (owner, 2026-11-28), S8 the labels at each
+client (Table S8) (owner, 2026-11-28). The revision of
 2026-11-28 (owner) brought the paper to what CMC publishes: rows that
 the journal's papers do not carry left the tables (FedProx SFT, the
 second seed, local SFT on Spider, DeepSeek-Coder on BIRD, the variants
@@ -213,7 +214,7 @@ experiments.
   5.4; execution accuracy and test-suite accuracy. The test suites:
   the official ones for Spider dev, Spider-Syn and Spider-Realistic,
   and one sentence that points to the generated suite of BIRD dev in
-  Section S6 (owner, 2026-11-28).
+  Section S7 (owner, 2026-11-28).
 - 4.2 Federated setups (Table 2): how the training sets are split over
   clients; the setups of 5.4.
 - 4.3 Models: Qwen2.5-Coder-1.5B-Instruct, the 0.5B model, and
@@ -227,9 +228,9 @@ experiments.
   setting); one sentence on the settings of the preference rounds that
   follow CodeLutra, with its ten pairs per question beside the two
   here; one run with one seed.
-- 4.6 Statistical test: the exact McNemar test on paired predictions,
-  Holm correction inside each table, a test printed in two tables
-  counting in the first; no family of the text (owner, 2026-11-28).
+- No subsection on a statistical test (owner, 2026-11-29): the tests
+  of the headline comparisons are one table of the Supplementary
+  Materials (`tab:tests`), named by one sentence of Section 5.1.
 
 **Transition to next**: the results, from the gain to its cost.
 
@@ -237,10 +238,9 @@ experiments.
 
 **Purpose**: show the gain, what it consists of, which component
 accounts for it, how far it carries and what it costs. Owner,
-2026-11-28: no p in the prose of Sections 5 and 6; "significant" only
-for a test that a table of the paper or of the Supplementary Materials
-prints; a comparison that no table prints is stated in points and
-counts.
+2026-11-29: differences in points throughout, no p in a table or in the
+prose; "significant" once, in the sentence of Section 5.1 that points
+to the table of tests in the Supplementary Materials.
 **Content**:
 
 - 5.1 Main results (`sec:main`; Table 3, Fig. 3). BIRD first,
@@ -250,18 +250,18 @@ counts.
   preference round against one more SFT round, two sentences; A5
   above centralized SFT on Spider test, a headline claim in its own
   sentence, tested in the note row of Table 3 (owner, 2026-11-28, third revision); A6 FedDPO (and local SFT on BIRD when its rows are
-  in); C4 in one sentence, with FedDPO beside it (Table S5).
+  in); C4 in one sentence, with FedDPO beside it (Table S6).
 - 5.2 Analysis of the predictions (`sec:analysis`; Fig. 4). C1
   execution errors halve and C2 incorrect results do not fall, as
   counts; C5 in one sentence; C6 the change at every client, three
-  sentences with Table S7 (owner, 2026-11-28); C7 what execution can
-  label differs by client, two sentences (owner, 2026-11-28, third revision). C3 is not in Section 5.2: it stands in S6.4 with Table S6 (owner, 2026-11-28, fourth revision).
+  sentences with Table S8 (owner, 2026-11-28); C7 what execution can
+  label differs by client, two sentences (owner, 2026-11-28, third revision). C3 is not in Section 5.2: it stands in S7.4 with Table S7 (owner, 2026-11-28, fourth revision).
 - 5.3 Ablation study (`sec:ablation`; Table 4). The parts of a
   preference round; EX in one table with BIRD dev and Spider test as
   two column groups side by side, a row not run on a benchmark blank
   there (2026-11-29, pass on presentation; it replaces the two panels
   without blank cells of 2026-11-28, fourth revision), each
-  row tested against the method; TS of the BIRD rows in Table S5.
+  row tested against the method; TS of the BIRD rows in Table S6.
   The control (B9) first: FedAvg SFT at the settings of the preference
   rounds, at 3 and 4 rounds. Then B1 pairs and reference renewed each
   round, B2 the second preference round (Table S4), B4 the preference
@@ -315,7 +315,7 @@ table. These carry no argument and are assembled by the main session.
 | 3 | E1 (in kind); decision 9 of `CLAIMS.md`, section 7 | Fig. 2, Algorithm 1 | the method as built; settings from `generated/settings.tex`; the counts of 3.2 and 3.4 from the round records |
 | 4 | none | Table 2; Appendix A, B | datasets, models, baselines, settings |
 | 5.1 | A1 to A6, C4 | Table 3, Fig. 3; Tables S4, S5 | results and paired tests |
-| 5.2 | C1, C2, C5, C6, C7 | Fig. 4; Table S7 | error counts, label statistics per client |
+| 5.2 | C1, C2, C5, C6, C7 | Fig. 4; Table S8 | error counts, label statistics per client |
 | 5.3 | B1 to B4, B6, B7, B9 | Table 4; Tables S4, S5 | results and paired tests |
 | 5.4 | D1 to D4, B5 | Tables 5, 6, 7 | results and paired tests |
 | 5.5 | E1, E2 | Table 8 | measured times |
@@ -325,7 +325,7 @@ Evidence that waits on the GPU, written with its macro and printed as a
 placeholder: A5 on BIRD (centralized SFT), local SFT on BIRD, FedDPO on
 Spider (Tables 3 and 4), clients pooled on Spider (B7, Table 4), the
 control at 4 rounds (Table 4, and its TS
-in Table S5), D2, D3 (the rows of `generated/missing.txt`, 2026-11-28).
+in Table S6), D2, D3 (the rows of `generated/missing.txt`, 2026-11-28).
 Figs. 1 and 2 wait for the owner's decision on the images.
 
 ## Tables and figures
@@ -347,9 +347,10 @@ Numbered in the order of first mention.
 | Table 7 | Spider dev and the perturbed sets | `tab_robust` |
 | Table 8 | cost | `tab_cost` |
 | Table S4 | EX by round | `tab_rounds` |
-| Table S5 | TS on BIRD dev for the rows of Table 4 | `tab_ts` |
-| Table S6 | correct predictions on the gold SQL's or other tables or columns | `tab_form` |
-| Table S7 | the labels at each client | `tab_clients` |
+| Table S5 | exact McNemar tests of the headline comparisons | `tab_tests` |
+| Table S6 | TS on BIRD dev for the rows of Table 4 | `tab_ts` |
+| Table S7 | correct predictions on the gold SQL's or other tables or columns | `tab_form` |
+| Table S8 | the labels at each client | `tab_clients` |
 
 The PDF numbers each table of the paper one lower than this list
 (Table 3 here is Table 2 in the PDF), since the table of setups is in

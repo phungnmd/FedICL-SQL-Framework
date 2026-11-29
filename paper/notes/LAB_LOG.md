@@ -5,6 +5,40 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30: the tests leave the result tables
+
+Owner, 2026-11-29: the paper states differences in points and prints no
+p; a second seed is run only if a reviewer asks (`bird_sft_s1` and
+`bird_k2_s1` stay parked). Basis: of the 7 CMC papers of
+`JOURNAL_BAR.md`, none prints a significance test. No run; no EX value,
+difference or count changed (`numbers.tex` lost only its p macros).
+
+- Tables 2 to 6, S4 and S6 have no p column, p row or asterisk. Table 2
+  lost the row "FedExec-SQL against centralized SFT" of each block.
+- Section 4.5 (Statistical test) is removed. One sentence of 5.1 says
+  that the headline differences are significant and points to the new
+  Table S5 (`tab_tests`, Section S6): the method after 4 rounds against
+  FedAvg SFT and FedDPO on BIRD dev and Spider test, against
+  centralized SFT on Spider test (the BIRD dev row waits), and with the
+  0.5B and DeepSeek models against FedAvg SFT. Exact McNemar, Holm over
+  its 7 committed rows; the largest adjusted p is 0.0056 (the 0.5B
+  model). The tables after it moved by one (TS on BIRD dev is S6, form
+  S7, clients S8).
+- "Significant" stands nowhere else. "Clients pooled" (78.95 against
+  78.20 on Spider test) is now worded as the method being within 0.75
+  points of the same rounds at one site (5.3 and Section 6).
+- `paper_numbers.py`: one Holm family (the table of tests); the macros
+  `\pval`, `\padj`, `\tspval`, `\tspadj` are gone. `numbers.md` keeps,
+  for all 59 pairs, the discordant counts and the raw exact p under EX
+  and, where scored, under TS: the record for a reviewer who asks for a
+  test.
+- Not printed any more, kept here: the second preference round on
+  Spider (+0.74) had adjusted p 0.093 in the old Table S4, and on the
+  perturbed sets only Spider-Syn was significant after correction.
+- Known, not from this change: `paper_numbers.py --check` stops on 3
+  BIRD pairs because `overview.html` (2026-11-25) has no TS p for rows
+  scored later; the EX counts agree.
+
 ## 2026-11-29 (late): pass on the presentation of the manuscript
 
 A read of the whole PDF for voice, structure, flow, figures and tables,

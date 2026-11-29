@@ -80,7 +80,7 @@ of this plan, the checks file of its section) and starts the reviewer.
    comes from. Federated learning is the setting, Text-to-SQL the task.
    Novelty is stated against FedAvg SFT and federated DPO as published.
    CodeLutra has its fixed places: Section 2.2 with Table 1, a citation
-   at the objective, one sentence in Section 4.5
+   at the objective, one sentence in Section 4.4
    (`paper/notes/RESEARCH_STATE.md`, section 3.6).
 6. The limits of the journal (section 8).
 
@@ -155,9 +155,11 @@ Numbers and tables: `tools/paper_numbers.py` writes one macro per cell
 and one `tab_*.tex` per table from the committed evaluations (through
 `paper/notes/tools/overview_results.py`; a row enters by one line in
 `ARMS`) and lists the rows that wait in `generated/missing.txt`. The
-Holm correction runs inside each table; a test is counted once, in the
-first table that prints it, and the comparisons quoted only in the text
-form a family of their own. `tools/paper_settings.py` writes the
+result tables print differences in points and no p (owner, 2026-11-29);
+the exact McNemar tests of the headline comparisons are the table
+`tab_tests` of the Supplementary Materials, Holm-corrected over its
+rows, and `generated/numbers.md` keeps the raw p of every pair.
+`tools/paper_settings.py` writes the
 settings from the committed configs. When an evaluation is committed
 later: one line in `ARMS`, `make numbers`, `make`; the sentences that
 use that row are read again and its `\expect` guesses replaced.
@@ -174,7 +176,7 @@ has started: two fresh reviewers read the full draft (one reject with
 resubmission, one major revision; their points are placed in
 `REVIEW_NOTES.md`, A34 and A48 to A54, and in the open points below);
 the pass on repeated results is done (Section 5 and its tables are the
-one place of each number and test; the tables print the adjusted p);
+one place of each number; since 2026-11-29 the tables print no p);
 the claims of `CLAIMS.md` were checked against the text of `5e5a9dc`
 and none is lost or stated above its ceiling; 18 works cited by name
 only (datasets, tools, tests) have no row in `checks/`. The trim is done (owner's
