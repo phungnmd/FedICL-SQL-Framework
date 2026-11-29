@@ -21,3 +21,5 @@ Table 6 | BIRD dev | Qwen2.5-Coder-1.5B | k2_iid | round 4
 Table 7, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | k0 | round 4
 
 Table S5, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | central | round 3
+
+table of rejected predictions, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | k0 | round 4

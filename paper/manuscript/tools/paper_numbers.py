@@ -337,12 +337,12 @@ def table_robust(d: Data) -> str:
     """Table 7: BIRD dev (the generated suite), Spider dev and the perturbed sets, EX and test-suite
     accuracy, at ROUNDS rounds, with the difference of the method from FedAvg SFT and from itself
     without warm-up rounds; no test (owner, 2026-11-30: the table of the results under TS)."""
-    cols = [("bird", "ex"), ("bird", "ts"), ("spiderdev", "ex"), ("spiderdev", "ts"), ("syn", "ex"), ("syn", "ts"),
-            ("realistic", "ex"), ("realistic", "ts"), ("dk", "ex")]
+    cols = [("bird", "ex"), ("bird", "ts"), ("spider", "ex"), ("spider", "ts"), ("spiderdev", "ex"), ("spiderdev", "ts"),
+            ("syn", "ex"), ("syn", "ts"), ("realistic", "ex"), ("realistic", "ts"), ("dk", "ex")]
     lines = ["\\toprule",
-             row(["", "\\multicolumn{2}{c}{BIRD dev}", "\\multicolumn{2}{c}{Spider dev}", "\\multicolumn{2}{c}{Spider-Syn}",
-                  "\\multicolumn{2}{c}{Spider-Realistic}", "Spider-DK"]),
-             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\\cmidrule(lr){10-10}",
+             row(["", "\\multicolumn{2}{c}{BIRD dev}", "\\multicolumn{2}{c}{Spider test}", "\\multicolumn{2}{c}{Spider dev}",
+                  "\\multicolumn{2}{c}{Spider-Syn}", "\\multicolumn{2}{c}{Spider-Realistic}", "Spider-DK"]),
+             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\\cmidrule(lr){10-11}\\cmidrule(lr){12-12}",
              row([""] + ["EX" if m == "ex" else "TS" for _, m in cols]),
              "\\midrule"]
     rows = [("No training", "base", 0), ("FedAvg SFT", "fedavg", ROUNDS), ("\\method, no warm-up rounds", "k0", ROUNDS),
@@ -364,7 +364,31 @@ def table_robust(d: Data) -> str:
             deltas.append(MISSING if t is None or (m == "ts" and "dts" not in t) else signed(t["d"] if m == "ex" else t["dts"]))
         lines.append(row(["$\\Delta$ " + label] + deltas))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrrrrrrr@{}", lines)
+    return tabular("@{}lrrrrrrrrrrr@{}", lines, sep="2.6pt")
+
+
+REJECTED_SETS = ("bird", "spider", "spiderdev", "syn", "realistic")
+
+
+def table_rejected(d: Data) -> str:
+    """The table of the predictions that a test suite rejects (Section 5.5): of the predictions
+    correct under EX, the share (%) that is not correct under the test suite, at ROUNDS rounds."""
+    lines = ["\\toprule", row([""] + [SET_NAME[ds] for ds in REJECTED_SETS]), "\\midrule"]
+    rows = [("No training", "base", 0), ("FedAvg SFT", "fedavg", ROUNDS), ("\\method, no warm-up rounds", "k0", ROUNDS),
+            ("\\method", "k2", ROUNDS)]
+    for name, line, r in rows:
+        cells = []
+        for ds in REJECTED_SETS:
+            k = key(ds, line, r)
+            where = f"table of rejected predictions, {SET_NAME[ds]}"
+            x = d.run(k, where)
+            share = rejected_share(d, k)
+            if x is not None and share is None:
+                d.missing.setdefault(k, []).append(where + ", test-suite accuracy")
+            cells.append(MISSING if share is None else f"{share[2]:.1f}")
+        lines.append(row([name] + cells))
+    lines.append("\\bottomrule")
+    return tabular("@{}lrrrrr@{}", lines)
 
 
 # The rows of Table 4 by block: (name, line, the sets the row is run on; None for both). A blank cell
@@ -655,6 +679,7 @@ def train_facts() -> dict:
 
 
 SUITE_BIRD = "audits/protocol_v2/test_suite/qwen15b_bird_dev/summary.json"
+SUITE_SPIDER = "audits/protocol_v2/test_suite/qwen15b_spider_test/summary.json"
 SUITE_CALIBRATION = "audits/protocol_v2/db_fuzz_probe/suite_calibration_spider_dev_s0/summary.json"
 
 
@@ -668,7 +693,14 @@ def suite_facts() -> dict:
     if cal["chosen_n_by_rule"] != n:
         raise SystemExit(f"the suite of BIRD dev has {n} variants, the calibration on Spider dev chose {cal['chosen_n_by_rule']}")
     at_n, cover = cal["curve"][f"n{n}"], bird["coverage"]["overall"]
+    spider = json.loads((CODE / SUITE_SPIDER).read_text())
+    if spider["suite"]["n_variants"] != n or spider["suite"]["count_rule_text"] != bird["suite"]["count_rule_text"]:
+        raise SystemExit("the suites of BIRD dev and Spider test differ in their variants or in the rule that counts a variant")
+    cover_s = spider["coverage"]["overall"]
     return {
+        "suite.spider.databases": (len(spider["suite"]["databases"]), SUITE_SPIDER),
+        "suite.spider.counted": (cover_s["one_or_more"], SUITE_SPIDER),
+        "suite.spider.none": (cover_s["none"], SUITE_SPIDER),
         "suite.variants": (n, SUITE_BIRD),
         "suite.bird.databases": (len(bird["suite"]["databases"]), SUITE_BIRD),
         "suite.bird.counted": (cover["one_or_more"], SUITE_BIRD),
@@ -810,7 +842,7 @@ def table_clients(stats: dict) -> str:
                               share(s1, "samples_exec_error"), share(s2, "samples_exec_error"),
                               share(rft, "samples_exec_error") if rft else ""]))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrrrrrrrrr@{}", lines)
+    return tabular("@{}lrrrrrrrrrrr@{}", lines, sep="2.6pt")
 
 
 # The records of the adapters of the first preference round averaged again (rows reaggq, reagge)
@@ -1205,6 +1237,67 @@ def table_form(form: dict) -> str:
 
 
 # ---------------------------------------------------------------- where the predictions move
+def rejected_share(d: Data, k: tuple) -> tuple | None:
+    """(rejected, correct under EX, share in %) of a row: its predictions correct under EX that the
+    test suite rejects; None for a row without test-suite scores."""
+    ts, rows = d.ts_of.get(k), d.rows_of.get(k)
+    if ts is None or rows is None:
+        return None
+    right = [row_id for row_id, x in rows.items() if x["ex"] == "1"]
+    n = sum(1 for row_id in right if not ts[row_id])
+    return n, len(right), 100 * n / len(right)
+
+
+def rejected_facts(d: Data) -> dict:
+    """Predictions correct under EX that the test suite rejects, for every row of the main model
+    that has test-suite scores: their number (`ts.<set>.<line>.<round>.rejected`) and their share
+    of the predictions correct under EX (`.rejected_pct`)."""
+    facts = {}
+    src = "committed predictions correct under EX and not under the test suite"
+    for k in d.ts_of:
+        ds, model, seed, line, r = k
+        if model != MAIN or seed != 0 or k not in d.rows_of:
+            continue
+        n, right, share = rejected_share(d, k)
+        facts[f"ts.{ds}.{line}.{r}.rejected"] = (n, src)
+        facts[f"ts.{ds}.{line}.{r}.rejected_pct"] = (f"{share:.1f}", src + f", of {right} correct under EX")
+    return facts
+
+
+# The audit of the predictions that are correct on the Spider dev database and that the official
+# suite rejects, by the kind of their difference from the gold SQL (scripts/lucky_sql.py of the
+# code repository). Its labels name the round of a line, not the total number of rounds.
+LUCKY_AUDIT = "audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv"
+LUCKY_ROWS = {"base": ("base", 0), "fedavg_r4": ("fedavg", ROUNDS), "k0_r4": ("k0", ROUNDS), "k2_r2": ("k2", ROUNDS)}
+LUCKY_SETS = {"dev": "spiderdev", "syn": "syn", "realistic": "realistic"}
+
+
+def lucky_facts(d: Data) -> dict:
+    """Of the predictions the official suite rejects, how many write a join of the gold SQL as a
+    subquery (`lucky.<set>.<line>.<round>.subquery`), with the number audited (`.all`), which must
+    equal the count of rejected predictions of that row."""
+    import csv as _csv
+    facts, n = {}, {}
+    with open(CODE / LUCKY_AUDIT, encoding="utf-8", newline="") as h:
+        for x in _csv.DictReader(h):
+            if x["model"] != "1.5B" or x["label"] not in LUCKY_ROWS or x["set"] not in LUCKY_SETS:
+                continue
+            k = (LUCKY_SETS[x["set"]], *LUCKY_ROWS[x["label"]])
+            c = n.setdefault(k, {"all": 0, "subquery": 0})
+            c["all"] += 1
+            c["subquery"] += x["primary"] == "tables_joins" and x["primary_detail"] == "join_vs_subquery"
+    src = f"{LUCKY_AUDIT} (structural comparison with the gold SQL)"
+    for (ds, line, r), c in n.items():
+        ts, rows = d.ts_of.get(key(ds, line, r)), d.rows_of.get(key(ds, line, r))
+        if ts is not None and rows is not None:
+            rejected = sum(1 for row_id, x in rows.items() if x["ex"] == "1" and not ts[row_id])
+            if rejected != c["all"]:
+                raise SystemExit(f"lucky audit, {ds} {line} {r}: {c['all']} rows against {rejected} rejected predictions")
+        for name, v in c.items():
+            facts[f"lucky.{ds}.{line}.{r}.{name}"] = (v, src)
+    return facts
+
+
 def timeout_facts(d: Data) -> dict:
     """Predictions that reach the time limit of the evaluation (their execution error is the
     message of a run that met its budget), for FedAvg SFT and the method after the last round."""
@@ -1338,6 +1431,7 @@ def main() -> None:
         "tab_models": table_models(d),
         "tab_federated": table_federated(d),
         "tab_robust": table_robust(d),
+        "tab_rejected": table_rejected(d),
         "tab_cost": table_cost(cost),
         "tab_ablation": table_ablation(d),
         "tab_rounds": table_rounds(d),
@@ -1356,7 +1450,7 @@ def main() -> None:
     GEN.mkdir(exist_ok=True)
     for name, text in tables.items():
         (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")
-    tex, md = macros(d, {**all_facts(d, splits, cost), **form, **moved_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client)})
+    tex, md = macros(d, {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client)})
     (GEN / "numbers.tex").write_text(tex, encoding="utf-8")
     (GEN / "numbers.md").write_text(md, encoding="utf-8")
     (GEN / "missing.txt").write_text(missing_text(d), encoding="utf-8")

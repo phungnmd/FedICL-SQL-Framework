@@ -247,6 +247,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{base}{0}{extra}` | 45.94 | 12456b56 |
 | `\nerr{spider}{base}{0}` | 287 | 12456b56 |
 | `\nwr{spider}{base}{0}` | 399 | 12456b56 |
+| `\ts{spider}{base}{0}` | 59.71 | 12456b56 |
 | `\ex{spider}{central}{3}` | 75.03 | 16f82c69 |
 | `\lvl{spider}{central}{3}{easy}` | 91.06 | 16f82c69 |
 | `\lvl{spider}{central}{3}{medium}` | 78.30 | 16f82c69 |
@@ -254,6 +255,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{central}{3}{extra}` | 56.30 | 16f82c69 |
 | `\nerr{spider}{central}{3}` | 159 | 16f82c69 |
 | `\nwr{spider}{central}{3}` | 377 | 16f82c69 |
+| `\ts{spider}{central}{3}` | 69.07 | 16f82c69 |
 | `\ex{spider}{fedavg}{1}` | 72.43 | d6bfc763 |
 | `\lvl{spider}{fedavg}{1}{easy}` | 89.15 | d6bfc763 |
 | `\lvl{spider}{fedavg}{1}{medium}` | 75.26 | d6bfc763 |
@@ -261,6 +263,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{fedavg}{1}{extra}` | 54.90 | d6bfc763 |
 | `\nerr{spider}{fedavg}{1}` | 215 | d6bfc763 |
 | `\nwr{spider}{fedavg}{1}` | 377 | d6bfc763 |
+| `\ts{spider}{fedavg}{1}` | 65.11 | d6bfc763 |
 | `\ex{spider}{fedavg}{2}` | 74.10 | 0699ac6d |
 | `\lvl{spider}{fedavg}{2}{easy}` | 89.36 | 0699ac6d |
 | `\lvl{spider}{fedavg}{2}{medium}` | 78.65 | 0699ac6d |
@@ -268,6 +271,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{fedavg}{2}{extra}` | 54.62 | 0699ac6d |
 | `\nerr{spider}{fedavg}{2}` | 183 | 0699ac6d |
 | `\nwr{spider}{fedavg}{2}` | 373 | 0699ac6d |
+| `\ts{spider}{fedavg}{2}` | 67.16 | 0699ac6d |
 | `\ex{spider}{fedavg}{3}` | 74.71 | 6558ebfe |
 | `\lvl{spider}{fedavg}{3}{easy}` | 90.21 | 6558ebfe |
 | `\lvl{spider}{fedavg}{3}{medium}` | 78.88 | 6558ebfe |
@@ -275,6 +279,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{fedavg}{3}{extra}` | 54.06 | 6558ebfe |
 | `\nerr{spider}{fedavg}{3}` | 164 | 6558ebfe |
 | `\nwr{spider}{fedavg}{3}` | 379 | 6558ebfe |
+| `\ts{spider}{fedavg}{3}` | 68.10 | 6558ebfe |
 | `\ex{spider}{fedavg}{4}` | 74.71 | da0871d4 |
 | `\lvl{spider}{fedavg}{4}{easy}` | 90.64 | da0871d4 |
 | `\lvl{spider}{fedavg}{4}{medium}` | 78.18 | da0871d4 |
@@ -282,6 +287,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{fedavg}{4}{extra}` | 55.74 | da0871d4 |
 | `\nerr{spider}{fedavg}{4}` | 173 | da0871d4 |
 | `\nwr{spider}{fedavg}{4}` | 370 | da0871d4 |
+| `\ts{spider}{fedavg}{4}` | 68.05 | da0871d4 |
 | `\ex{spider}{fedavg}{5}` | 73.92 | 1e6c9737 |
 | `\lvl{spider}{fedavg}{5}{easy}` | 90.64 | 1e6c9737 |
 | `\lvl{spider}{fedavg}{5}{medium}` | 79.11 | 1e6c9737 |
@@ -289,6 +295,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{fedavg}{5}{extra}` | 51.82 | 1e6c9737 |
 | `\nerr{spider}{fedavg}{5}` | 188 | 1e6c9737 |
 | `\nwr{spider}{fedavg}{5}` | 372 | 1e6c9737 |
+| `\ts{spider}{fedavg}{5}` | 67.40 | 1e6c9737 |
 | `\ex{spider}{fedavgp}{3}` | 75.45 | 1d85aa58 |
 | `\lvl{spider}{fedavgp}{3}{easy}` | 90.43 | 1d85aa58 |
 | `\lvl{spider}{fedavgp}{3}{medium}` | 79.46 | 1d85aa58 |
@@ -310,6 +317,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{feddpo}{3}{extra}` | 56.02 | f8485b4b |
 | `\nerr{spider}{feddpo}{3}` | 167 | f8485b4b |
 | `\nwr{spider}{feddpo}{3}` | 400 | f8485b4b |
+| `\ts{spider}{feddpo}{3}` | 65.16 | f8485b4b |
 | `\ex{spider}{feddpo}{4}` | 73.31 | 9f9aeb37 |
 | `\lvl{spider}{feddpo}{4}{easy}` | 88.72 | 9f9aeb37 |
 | `\lvl{spider}{feddpo}{4}{medium}` | 75.61 | 9f9aeb37 |
@@ -317,6 +325,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{feddpo}{4}{extra}` | 56.58 | 9f9aeb37 |
 | `\nerr{spider}{feddpo}{4}` | 163 | 9f9aeb37 |
 | `\nwr{spider}{feddpo}{4}` | 410 | 9f9aeb37 |
+| `\ts{spider}{feddpo}{4}` | 64.51 | 9f9aeb37 |
 | `\ex{spider}{fixed}{4}` | 78.02 | aaae06ad |
 | `\lvl{spider}{fixed}{4}{easy}` | 91.70 | aaae06ad |
 | `\lvl{spider}{fixed}{4}{medium}` | 81.56 | aaae06ad |
@@ -324,6 +333,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{fixed}{4}{extra}` | 61.34 | aaae06ad |
 | `\nerr{spider}{fixed}{4}` | 97 | aaae06ad |
 | `\nwr{spider}{fixed}{4}` | 375 | aaae06ad |
+| `\ts{spider}{fixed}{4}` | 69.12 | aaae06ad |
 | `\ex{spider}{k0}{4}` | 78.02 | 4215a7e1 |
 | `\lvl{spider}{k0}{4}{easy}` | 88.94 | 4215a7e1 |
 | `\lvl{spider}{k0}{4}{medium}` | 81.10 | 4215a7e1 |
@@ -331,6 +341,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{k0}{4}{extra}` | 63.31 | 4215a7e1 |
 | `\nerr{spider}{k0}{4}` | 69 | 4215a7e1 |
 | `\nwr{spider}{k0}{4}` | 403 | 4215a7e1 |
+| `\ts{spider}{k0}{4}` | 68.56 | 4215a7e1 |
 | `\ex{spider}{k2}{3}` | 77.46 | be787676 |
 | `\lvl{spider}{k2}{3}{easy}` | 91.49 | be787676 |
 | `\lvl{spider}{k2}{3}{medium}` | 80.63 | be787676 |
@@ -338,6 +349,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{k2}{3}{extra}` | 59.66 | be787676 |
 | `\nerr{spider}{k2}{3}` | 99 | be787676 |
 | `\nwr{spider}{k2}{3}` | 385 | be787676 |
+| `\ts{spider}{k2}{3}` | 69.26 | be787676 |
 | `\ex{spider}{k2}{4}` | 78.20 | 5c33e622 |
 | `\lvl{spider}{k2}{4}{easy}` | 91.91 | 5c33e622 |
 | `\lvl{spider}{k2}{4}{medium}` | 81.91 | 5c33e622 |
@@ -345,6 +357,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{k2}{4}{extra}` | 60.50 | 5c33e622 |
 | `\nerr{spider}{k2}{4}` | 84 | 5c33e622 |
 | `\nwr{spider}{k2}{4}` | 384 | 5c33e622 |
+| `\ts{spider}{k2}{4}` | 70.10 | 5c33e622 |
 | `\ex{spider}{k3}{4}` | 77.97 | b3075597 |
 | `\lvl{spider}{k3}{4}{easy}` | 91.28 | b3075597 |
 | `\lvl{spider}{k3}{4}{medium}` | 80.86 | b3075597 |
@@ -352,6 +365,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{k3}{4}{extra}` | 60.78 | b3075597 |
 | `\nerr{spider}{k3}{4}` | 112 | b3075597 |
 | `\nwr{spider}{k3}{4}` | 361 | b3075597 |
+| `\ts{spider}{k3}{4}` | 70.33 | b3075597 |
 | `\ex{spider}{pooled}{4}` | 78.95 | 06b493cb |
 | `\lvl{spider}{pooled}{4}{easy}` | 92.98 | 06b493cb |
 | `\lvl{spider}{pooled}{4}{medium}` | 82.03 | 06b493cb |
@@ -359,6 +373,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{pooled}{4}{extra}` | 63.03 | 06b493cb |
 | `\nerr{spider}{pooled}{4}` | 79 | 06b493cb |
 | `\nwr{spider}{pooled}{4}` | 373 | 06b493cb |
+| `\ts{spider}{pooled}{4}` | 70.47 | 06b493cb |
 | `\ex{spider}{reagge}{3}` | 76.94 | 7196832a |
 | `\lvl{spider}{reagge}{3}{easy}` | 90.85 | 7196832a |
 | `\lvl{spider}{reagge}{3}{medium}` | 80.40 | 7196832a |
@@ -633,22 +648,32 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{spider}{central}{3}{k2}{4}` | 3.17 | Table S5, Spider test |
 | `\nfix{spider}{central}{3}{k2}{4}` | 161 | Table S5, Spider test |
 | `\nbrk{spider}{central}{3}{k2}{4}` | 93 | Table S5, Spider test |
+| `\tsgain{spider}{central}{3}{k2}{4}` | +1.03 | Table S5, Spider test |
+| `\tsgap{spider}{central}{3}{k2}{4}` | 1.03 | Table S5, Spider test |
 | `\gain{spider}{fedavg}{1}{k2}{4}` | +5.77 | Table S4, Spider test |
 | `\gap{spider}{fedavg}{1}{k2}{4}` | 5.77 | Table S4, Spider test |
 | `\nfix{spider}{fedavg}{1}{k2}{4}` | 196 | Table S4, Spider test |
 | `\nbrk{spider}{fedavg}{1}{k2}{4}` | 72 | Table S4, Spider test |
+| `\tsgain{spider}{fedavg}{1}{k2}{4}` | +4.99 | Table S4, Spider test |
+| `\tsgap{spider}{fedavg}{1}{k2}{4}` | 4.99 | Table S4, Spider test |
 | `\gain{spider}{fedavg}{2}{fedavg}{3}` | +0.61 | text |
 | `\gap{spider}{fedavg}{2}{fedavg}{3}` | 0.61 | text |
 | `\nfix{spider}{fedavg}{2}{fedavg}{3}` | 61 | text |
 | `\nbrk{spider}{fedavg}{2}{fedavg}{3}` | 48 | text |
+| `\tsgain{spider}{fedavg}{2}{fedavg}{3}` | +0.94 | text |
+| `\tsgap{spider}{fedavg}{2}{fedavg}{3}` | 0.94 | text |
 | `\gain{spider}{fedavg}{2}{k2}{3}` | +3.36 | text |
 | `\gap{spider}{fedavg}{2}{k2}{3}` | 3.36 | text |
 | `\nfix{spider}{fedavg}{2}{k2}{3}` | 146 | text |
 | `\nbrk{spider}{fedavg}{2}{k2}{3}` | 74 | text |
+| `\tsgain{spider}{fedavg}{2}{k2}{3}` | +2.10 | text |
+| `\tsgap{spider}{fedavg}{2}{k2}{3}` | 2.10 | text |
 | `\gain{spider}{fedavg}{2}{k2}{4}` | +4.10 | Table S4, Spider test |
 | `\gap{spider}{fedavg}{2}{k2}{4}` | 4.10 | Table S4, Spider test |
 | `\nfix{spider}{fedavg}{2}{k2}{4}` | 152 | Table S4, Spider test |
 | `\nbrk{spider}{fedavg}{2}{k2}{4}` | 64 | Table S4, Spider test |
+| `\tsgain{spider}{fedavg}{2}{k2}{4}` | +2.94 | Table S4, Spider test |
+| `\tsgap{spider}{fedavg}{2}{k2}{4}` | 2.94 | Table S4, Spider test |
 | `\gain{spider}{fedavg}{3}{fedavgp}{3}` | +0.74 | text |
 | `\gap{spider}{fedavg}{3}{fedavgp}{3}` | 0.74 | text |
 | `\nfix{spider}{fedavg}{3}{fedavgp}{3}` | 51 | text |
@@ -657,18 +682,26 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{spider}{fedavg}{3}{k2}{3}` | 2.75 | Table 4, Spider test |
 | `\nfix{spider}{fedavg}{3}{k2}{3}` | 134 | Table 4, Spider test |
 | `\nbrk{spider}{fedavg}{3}{k2}{3}` | 75 | Table 4, Spider test |
+| `\tsgain{spider}{fedavg}{3}{k2}{3}` | +1.16 | Table 4, Spider test |
+| `\tsgap{spider}{fedavg}{3}{k2}{3}` | 1.16 | Table 4, Spider test |
 | `\gain{spider}{fedavg}{3}{k2}{4}` | +3.49 | Table S4, Spider test |
 | `\gap{spider}{fedavg}{3}{k2}{4}` | 3.49 | Table S4, Spider test |
 | `\nfix{spider}{fedavg}{3}{k2}{4}` | 142 | Table S4, Spider test |
 | `\nbrk{spider}{fedavg}{3}{k2}{4}` | 67 | Table S4, Spider test |
+| `\tsgain{spider}{fedavg}{3}{k2}{4}` | +2.00 | Table S4, Spider test |
+| `\tsgap{spider}{fedavg}{3}{k2}{4}` | 2.00 | Table S4, Spider test |
 | `\gain{spider}{fedavg}{4}{base}{0}` | -6.66 | Table 3, Spider test |
 | `\gap{spider}{fedavg}{4}{base}{0}` | 6.66 | Table 3, Spider test |
 | `\nfix{spider}{fedavg}{4}{base}{0}` | 92 | Table 3, Spider test |
 | `\nbrk{spider}{fedavg}{4}{base}{0}` | 235 | Table 3, Spider test |
+| `\tsgain{spider}{fedavg}{4}{base}{0}` | -8.34 | Table 3, Spider test |
+| `\tsgap{spider}{fedavg}{4}{base}{0}` | 8.34 | Table 3, Spider test |
 | `\gain{spider}{fedavg}{4}{central}{3}` | +0.32 | Table 3, Spider test |
 | `\gap{spider}{fedavg}{4}{central}{3}` | 0.32 | Table 3, Spider test |
 | `\nfix{spider}{fedavg}{4}{central}{3}` | 113 | Table 3, Spider test |
 | `\nbrk{spider}{fedavg}{4}{central}{3}` | 106 | Table 3, Spider test |
+| `\tsgain{spider}{fedavg}{4}{central}{3}` | +1.02 | Table 3, Spider test |
+| `\tsgap{spider}{fedavg}{4}{central}{3}` | 1.02 | Table 3, Spider test |
 | `\gain{spider}{fedavg}{4}{fedavgp}{4}` | +0.37 | text |
 | `\gap{spider}{fedavg}{4}{fedavgp}{4}` | 0.37 | text |
 | `\nfix{spider}{fedavg}{4}{fedavgp}{4}` | 66 | text |
@@ -677,26 +710,44 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{spider}{fedavg}{4}{feddpo}{4}` | 1.40 | Table 3, Spider test |
 | `\nfix{spider}{fedavg}{4}{feddpo}{4}` | 146 | Table 3, Spider test |
 | `\nbrk{spider}{fedavg}{4}{feddpo}{4}` | 176 | Table 3, Spider test |
+| `\tsgain{spider}{fedavg}{4}{feddpo}{4}` | -3.54 | Table 3, Spider test |
+| `\tsgap{spider}{fedavg}{4}{feddpo}{4}` | 3.54 | Table 3, Spider test |
 | `\gain{spider}{fedavg}{4}{k0}{4}` | +3.31 | text |
 | `\gap{spider}{fedavg}{4}{k0}{4}` | 3.31 | text |
 | `\nfix{spider}{fedavg}{4}{k0}{4}` | 178 | text |
 | `\nbrk{spider}{fedavg}{4}{k0}{4}` | 107 | text |
-| `\gain{spider}{fedavg}{4}{k2}{4}` | +3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
-| `\gap{spider}{fedavg}{4}{k2}{4}` | 3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
-| `\nfix{spider}{fedavg}{4}{k2}{4}` | 150 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
-| `\nbrk{spider}{fedavg}{4}{k2}{4}` | 75 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+| `\tsgain{spider}{fedavg}{4}{k0}{4}` | +0.51 | text |
+| `\tsgap{spider}{fedavg}{4}{k0}{4}` | 0.51 | text |
+| `\gain{spider}{fedavg}{4}{k2}{4}` | +3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
+| `\gap{spider}{fedavg}{4}{k2}{4}` | 3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
+| `\nfix{spider}{fedavg}{4}{k2}{4}` | 150 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
+| `\nbrk{spider}{fedavg}{4}{k2}{4}` | 75 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
+| `\tsgain{spider}{fedavg}{4}{k2}{4}` | +2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
+| `\tsgap{spider}{fedavg}{4}{k2}{4}` | 2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test |
 | `\gain{spider}{fedavg}{4}{k3}{4}` | +3.26 | text |
 | `\gap{spider}{fedavg}{4}{k3}{4}` | 3.26 | text |
 | `\nfix{spider}{fedavg}{4}{k3}{4}` | 146 | text |
 | `\nbrk{spider}{fedavg}{4}{k3}{4}` | 76 | text |
+| `\tsgain{spider}{fedavg}{4}{k3}{4}` | +2.28 | text |
+| `\tsgap{spider}{fedavg}{4}{k3}{4}` | 2.28 | text |
 | `\gain{spider}{fedavg}{5}{k2}{4}` | +4.28 | Table S4, Spider test |
 | `\gap{spider}{fedavg}{5}{k2}{4}` | 4.28 | Table S4, Spider test |
 | `\nfix{spider}{fedavg}{5}{k2}{4}` | 165 | Table S4, Spider test |
 | `\nbrk{spider}{fedavg}{5}{k2}{4}` | 73 | Table S4, Spider test |
+| `\tsgain{spider}{fedavg}{5}{k2}{4}` | +2.70 | Table S4, Spider test |
+| `\tsgap{spider}{fedavg}{5}{k2}{4}` | 2.70 | Table S4, Spider test |
 | `\gain{spider}{feddpo}{4}{fixed}{4}` | +4.71 | text |
 | `\gap{spider}{feddpo}{4}{fixed}{4}` | 4.71 | text |
 | `\nfix{spider}{feddpo}{4}{fixed}{4}` | 154 | text |
 | `\nbrk{spider}{feddpo}{4}{fixed}{4}` | 53 | text |
+| `\tsgain{spider}{feddpo}{4}{fixed}{4}` | +4.61 | text |
+| `\tsgap{spider}{feddpo}{4}{fixed}{4}` | 4.61 | text |
+| `\gain{spider}{k0}{4}{k2}{4}` | +0.18 | Table 7, Spider test |
+| `\gap{spider}{k0}{4}{k2}{4}` | 0.18 | Table 7, Spider test |
+| `\nfix{spider}{k0}{4}{k2}{4}` | 120 | Table 7, Spider test |
+| `\nbrk{spider}{k0}{4}{k2}{4}` | 116 | Table 7, Spider test |
+| `\tsgain{spider}{k0}{4}{k2}{4}` | +1.54 | Table 7, Spider test |
+| `\tsgap{spider}{k0}{4}{k2}{4}` | 1.54 | Table 7, Spider test |
 | `\gain{spider}{k2}{3}{fedavgp}{3}` | -2.01 | Table 4, Spider test |
 | `\gap{spider}{k2}{3}{fedavgp}{3}` | 2.01 | Table 4, Spider test |
 | `\nfix{spider}{k2}{3}{fedavgp}{3}` | 83 | Table 4, Spider test |
@@ -705,10 +756,14 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{spider}{k2}{3}{feddpo}{3}` | 3.87 | Table 4, Spider test |
 | `\nfix{spider}{k2}{3}{feddpo}{3}` | 62 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{3}{feddpo}{3}` | 145 | Table 4, Spider test |
+| `\tsgain{spider}{k2}{3}{feddpo}{3}` | -4.10 | Table 4, Spider test |
+| `\tsgap{spider}{k2}{3}{feddpo}{3}` | 4.10 | Table 4, Spider test |
 | `\gain{spider}{k2}{3}{k2}{4}` | +0.74 | Table S4, Spider test |
 | `\gap{spider}{k2}{3}{k2}{4}` | 0.74 | Table S4, Spider test |
 | `\nfix{spider}{k2}{3}{k2}{4}` | 48 | Table S4, Spider test |
 | `\nbrk{spider}{k2}{3}{k2}{4}` | 32 | Table S4, Spider test |
+| `\tsgain{spider}{k2}{3}{k2}{4}` | +0.84 | Table S4, Spider test |
+| `\tsgap{spider}{k2}{3}{k2}{4}` | 0.84 | Table S4, Spider test |
 | `\gain{spider}{k2}{3}{rft}{3}` | -1.59 | Table 4, Spider test |
 | `\gap{spider}{k2}{3}{rft}{3}` | 1.59 | Table 4, Spider test |
 | `\nfix{spider}{k2}{3}{rft}{3}` | 76 | Table 4, Spider test |
@@ -721,14 +776,20 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{spider}{k2}{4}{feddpo}{4}` | 4.89 | Table 4, Spider test; Table S5, Spider test |
 | `\nfix{spider}{k2}{4}{feddpo}{4}` | 61 | Table 4, Spider test; Table S5, Spider test |
 | `\nbrk{spider}{k2}{4}{feddpo}{4}` | 166 | Table 4, Spider test; Table S5, Spider test |
+| `\tsgain{spider}{k2}{4}{feddpo}{4}` | -5.59 | Table 4, Spider test; Table S5, Spider test |
+| `\tsgap{spider}{k2}{4}{feddpo}{4}` | 5.59 | Table 4, Spider test; Table S5, Spider test |
 | `\gain{spider}{k2}{4}{fixed}{4}` | -0.18 | Table 4, Spider test |
 | `\gap{spider}{k2}{4}{fixed}{4}` | 0.18 | Table 4, Spider test |
 | `\nfix{spider}{k2}{4}{fixed}{4}` | 54 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{4}{fixed}{4}` | 58 | Table 4, Spider test |
+| `\tsgain{spider}{k2}{4}{fixed}{4}` | -0.98 | Table 4, Spider test |
+| `\tsgap{spider}{k2}{4}{fixed}{4}` | 0.98 | Table 4, Spider test |
 | `\gain{spider}{k2}{4}{pooled}{4}` | +0.75 | Table 4, Spider test |
 | `\gap{spider}{k2}{4}{pooled}{4}` | 0.75 | Table 4, Spider test |
 | `\nfix{spider}{k2}{4}{pooled}{4}` | 97 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{4}{pooled}{4}` | 81 | Table 4, Spider test |
+| `\tsgain{spider}{k2}{4}{pooled}{4}` | +0.37 | Table 4, Spider test |
+| `\tsgap{spider}{k2}{4}{pooled}{4}` | 0.37 | Table 4, Spider test |
 | `\gain{spiderdev}{fedavg}{4}{k2}{4}` | +2.51 | Table 7, Spider dev |
 | `\gap{spiderdev}{fedavg}{4}{k2}{4}` | 2.51 | Table 7, Spider dev |
 | `\nfix{spiderdev}{fedavg}{4}{k2}{4}` | 72 | Table 7, Spider dev |
@@ -791,31 +852,32 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{realistic}{k0}{4}{k2}{4}` | 32 | 36 | 0.72 | 56 | 30 | 0.0067 |  |
 | `[dsc13]{spider}{fedavg}{4}{k2}{4}` | 184 | 68 | 1.6e-13 |  |  |  | 1.1e-12 |
 | `[qwen05]{spider}{fedavg}{4}{k2}{4}` | 149 | 104 | 0.0056 |  |  |  | 0.0056 |
-| `{spider}{central}{3}{k2}{4}` | 161 | 93 | 2.4e-5 |  |  |  | 7.1e-5 |
-| `{spider}{fedavg}{1}{k2}{4}` | 196 | 72 | 1.9e-14 |  |  |  |  |
-| `{spider}{fedavg}{2}{fedavg}{3}` | 61 | 48 | 0.25 |  |  |  |  |
-| `{spider}{fedavg}{2}{k2}{3}` | 146 | 74 | 1.4e-6 |  |  |  |  |
-| `{spider}{fedavg}{2}{k2}{4}` | 152 | 64 | 1.9e-9 |  |  |  |  |
+| `{spider}{central}{3}{k2}{4}` | 161 | 93 | 2.4e-5 | 147 | 125 | 0.20 | 7.1e-5 |
+| `{spider}{fedavg}{1}{k2}{4}` | 196 | 72 | 1.9e-14 | 182 | 75 | 1.9e-11 |  |
+| `{spider}{fedavg}{2}{fedavg}{3}` | 61 | 48 | 0.25 | 70 | 50 | 0.082 |  |
+| `{spider}{fedavg}{2}{k2}{3}` | 146 | 74 | 1.4e-6 | 129 | 84 | 0.0025 |  |
+| `{spider}{fedavg}{2}{k2}{4}` | 152 | 64 | 1.9e-9 | 129 | 66 | 7.6e-6 |  |
 | `{spider}{fedavg}{3}{fedavgp}{3}` | 51 | 35 | 0.11 |  |  |  |  |
-| `{spider}{fedavg}{3}{k2}{3}` | 134 | 75 | 5.4e-5 |  |  |  |  |
-| `{spider}{fedavg}{3}{k2}{4}` | 142 | 67 | 2.3e-7 |  |  |  |  |
-| `{spider}{fedavg}{4}{base}{0}` | 92 | 235 | 1.4e-15 |  |  |  |  |
-| `{spider}{fedavg}{4}{central}{3}` | 113 | 106 | 0.69 |  |  |  |  |
+| `{spider}{fedavg}{3}{k2}{3}` | 134 | 75 | 5.4e-5 | 110 | 85 | 0.085 |  |
+| `{spider}{fedavg}{3}{k2}{4}` | 142 | 67 | 2.3e-7 | 114 | 71 | 0.0019 |  |
+| `{spider}{fedavg}{4}{base}{0}` | 92 | 235 | 1.4e-15 | 86 | 265 | 2.4e-22 |  |
+| `{spider}{fedavg}{4}{central}{3}` | 113 | 106 | 0.69 | 130 | 108 | 0.17 |  |
 | `{spider}{fedavg}{4}{fedavgp}{4}` | 66 | 58 | 0.53 |  |  |  |  |
-| `{spider}{fedavg}{4}{feddpo}{4}` | 146 | 176 | 0.11 |  |  |  |  |
-| `{spider}{fedavg}{4}{k0}{4}` | 178 | 107 | 3.1e-5 |  |  |  |  |
-| `{spider}{fedavg}{4}{k2}{4}` | 150 | 75 | 6.4e-7 |  |  |  | 2.6e-6 |
-| `{spider}{fedavg}{4}{k3}{4}` | 146 | 76 | 3.0e-6 |  |  |  |  |
-| `{spider}{fedavg}{5}{k2}{4}` | 165 | 73 | 2.3e-9 |  |  |  |  |
-| `{spider}{feddpo}{4}{fixed}{4}` | 154 | 53 | 1.3e-12 |  |  |  |  |
+| `{spider}{fedavg}{4}{feddpo}{4}` | 146 | 176 | 0.11 | 128 | 204 | 3.6e-5 |  |
+| `{spider}{fedavg}{4}{k0}{4}` | 178 | 107 | 3.1e-5 | 155 | 144 | 0.56 |  |
+| `{spider}{fedavg}{4}{k2}{4}` | 150 | 75 | 6.4e-7 | 121 | 77 | 0.0022 | 2.6e-6 |
+| `{spider}{fedavg}{4}{k3}{4}` | 146 | 76 | 3.0e-6 | 134 | 85 | 0.0011 |  |
+| `{spider}{fedavg}{5}{k2}{4}` | 165 | 73 | 2.3e-9 | 140 | 82 | 1.2e-4 |  |
+| `{spider}{feddpo}{4}{fixed}{4}` | 154 | 53 | 1.3e-12 | 154 | 55 | 4.8e-12 |  |
+| `{spider}{k0}{4}{k2}{4}` | 120 | 116 | 0.85 | 152 | 119 | 0.052 |  |
 | `{spider}{k2}{3}{fedavgp}{3}` | 83 | 126 | 0.0036 |  |  |  |  |
-| `{spider}{k2}{3}{feddpo}{3}` | 62 | 145 | 7.6e-9 |  |  |  |  |
-| `{spider}{k2}{3}{k2}{4}` | 48 | 32 | 0.093 |  |  |  |  |
+| `{spider}{k2}{3}{feddpo}{3}` | 62 | 145 | 7.6e-9 | 65 | 153 | 2.3e-9 |  |
+| `{spider}{k2}{3}{k2}{4}` | 48 | 32 | 0.093 | 56 | 38 | 0.079 |  |
 | `{spider}{k2}{3}{rft}{3}` | 76 | 110 | 0.015 |  |  |  |  |
 | `{spider}{k2}{4}{fedavgp}{4}` | 74 | 141 | 5.7e-6 |  |  |  |  |
-| `{spider}{k2}{4}{feddpo}{4}` | 61 | 166 | 2.1e-12 |  |  |  | 1.2e-11 |
-| `{spider}{k2}{4}{fixed}{4}` | 54 | 58 | 0.78 |  |  |  |  |
-| `{spider}{k2}{4}{pooled}{4}` | 97 | 81 | 0.26 |  |  |  |  |
+| `{spider}{k2}{4}{feddpo}{4}` | 61 | 166 | 2.1e-12 | 57 | 177 | 1.7e-15 | 1.2e-11 |
+| `{spider}{k2}{4}{fixed}{4}` | 54 | 58 | 0.78 | 48 | 69 | 0.064 |  |
+| `{spider}{k2}{4}{pooled}{4}` | 97 | 81 | 0.26 | 102 | 94 | 0.62 |  |
 | `{spiderdev}{fedavg}{4}{k2}{4}` | 72 | 46 | 0.021 | 72 | 47 | 0.027 |  |
 | `{spiderdev}{k0}{4}{k2}{4}` | 69 | 65 | 0.80 | 95 | 62 | 0.01 |  |
 | `{syn}{fedavg}{4}{k2}{4}` | 86 | 46 | 6.3e-4 | 75 | 37 | 4.2e-4 |  |
@@ -1007,24 +1069,64 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{form.bird.k2.4.unparsed}` | 10 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.base.0.gold}` | 1551 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.base.0.gold_right}` | 1378 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.base.0.gold_right_ts}` | 1243 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.spider.base.0.gold_ts_fail_pct}` | 9.8 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.spider.base.0.other}` | 596 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.base.0.other_right}` | 83 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.base.0.other_right_ts}` | 39 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.spider.base.0.other_ts_fail_pct}` | 53.0 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.spider.base.0.unparsed}` | 0 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.fedavg.4.gold}` | 1678 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.fedavg.4.gold_right}` | 1521 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.fedavg.4.gold_right_ts}` | 1417 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.spider.fedavg.4.gold_ts_fail_pct}` | 6.8 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.spider.fedavg.4.other}` | 469 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.fedavg.4.other_right}` | 83 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.fedavg.4.other_right_ts}` | 44 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.spider.fedavg.4.other_ts_fail_pct}` | 47.0 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.spider.fedavg.4.unparsed}` | 2 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.k0.4.gold}` | 1722 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.k0.4.gold_right}` | 1534 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.k0.4.gold_right_ts}` | 1403 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.spider.k0.4.gold_ts_fail_pct}` | 8.5 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.spider.k0.4.other}` | 425 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.k0.4.other_right}` | 141 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.k0.4.other_right_ts}` | 69 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.spider.k0.4.other_ts_fail_pct}` | 51.1 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.spider.k0.4.unparsed}` | 3 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.k2.4.gold}` | 1747 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.k2.4.gold_right}` | 1576 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.k2.4.gold_right_ts}` | 1454 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.spider.k2.4.gold_ts_fail_pct}` | 7.7 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.spider.k2.4.other}` | 400 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.spider.k2.4.other_right}` | 103 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{form.spider.k2.4.other_right_ts}` | 51 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
+| `\fact{form.spider.k2.4.other_ts_fail_pct}` | 50.5 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.spider.k2.4.unparsed}` | 2 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{lucky.realistic.base.0.all}` | 71 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.realistic.base.0.subquery}` | 4 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.realistic.fedavg.4.all}` | 45 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.realistic.fedavg.4.subquery}` | 7 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.realistic.k0.4.all}` | 72 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.realistic.k0.4.subquery}` | 23 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.realistic.k2.4.all}` | 42 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.realistic.k2.4.subquery}` | 9 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.spiderdev.base.0.all}` | 110 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.spiderdev.base.0.subquery}` | 15 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.spiderdev.fedavg.4.all}` | 74 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.spiderdev.fedavg.4.subquery}` | 7 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.spiderdev.k0.4.all}` | 104 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.spiderdev.k0.4.subquery}` | 43 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.spiderdev.k2.4.all}` | 75 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.spiderdev.k2.4.subquery}` | 16 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.syn.base.0.all}` | 109 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.syn.base.0.subquery}` | 5 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.syn.fedavg.4.all}` | 75 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.syn.fedavg.4.subquery}` | 3 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.syn.k0.4.all}` | 111 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.syn.k0.4.subquery}` | 27 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.syn.k2.4.all}` | 77 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
+| `\fact{lucky.syn.k2.4.subquery}` | 11 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
 | `\fact{model.dsc13}` | DeepSeek-Coder-1.3B | tools/paper_numbers.py, MODEL_NAME |
 | `\fact{model.qwen05}` | Qwen2.5-Coder-0.5B | tools/paper_numbers.py, MODEL_NAME |
 | `\fact{model.qwen15}` | Qwen2.5-Coder-1.5B | tools/paper_numbers.py, MODEL_NAME |
@@ -1135,6 +1237,9 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{suite.calib.ours_only}` | 62 | audits/protocol_v2/db_fuzz_probe/suite_calibration_spider_dev_s0/summary.json |
 | `\fact{suite.calib.recall}` | 96.65 | audits/protocol_v2/db_fuzz_probe/suite_calibration_spider_dev_s0/summary.json |
 | `\fact{suite.calib.rows}` | 29986 | audits/protocol_v2/db_fuzz_probe/suite_calibration_spider_dev_s0/summary.json |
+| `\fact{suite.spider.counted}` | 2117 | audits/protocol_v2/test_suite/qwen15b_spider_test/summary.json |
+| `\fact{suite.spider.databases}` | 40 | audits/protocol_v2/test_suite/qwen15b_spider_test/summary.json |
+| `\fact{suite.spider.none}` | 30 | audits/protocol_v2/test_suite/qwen15b_spider_test/summary.json |
 | `\fact{suite.variants}` | 100 | audits/protocol_v2/test_suite/qwen15b_bird_dev/summary.json |
 | `\fact{test.alpha}` | 0.05 | tools/paper_numbers.py, ALPHA: the level of the tests of the table of tests |
 | `\fact{timeouts.bird.fedavg.4}` | 2 | committed predictions after the last round, exec_error |
@@ -1161,12 +1266,149 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{train.spider.truncated.pref2}` | 38 | round record, pair_stats |
 | `\fact{train.spider.with_rows}` | 6900 | round record, pair_stats |
 | `\fact{ts.bird.base.0.rejected}` | 77 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.base.0.rejected_pct}` | 17.0 | committed predictions correct under EX and not under the test suite, of 452 correct under EX |
+| `\fact{ts.bird.fedavg.1.rejected}` | 90 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.fedavg.1.rejected_pct}` | 15.1 | committed predictions correct under EX and not under the test suite, of 596 correct under EX |
 | `\fact{ts.bird.fedavg.2.rejected}` | 101 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.fedavg.2.rejected_pct}` | 15.4 | committed predictions correct under EX and not under the test suite, of 655 correct under EX |
 | `\fact{ts.bird.fedavg.3.rejected}` | 99 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.fedavg.3.rejected_pct}` | 14.8 | committed predictions correct under EX and not under the test suite, of 670 correct under EX |
 | `\fact{ts.bird.fedavg.4.rejected}` | 90 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.fedavg.4.rejected_pct}` | 13.8 | committed predictions correct under EX and not under the test suite, of 653 correct under EX |
+| `\fact{ts.bird.fedavgp.3.rejected}` | 95 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.fedavgp.3.rejected_pct}` | 14.4 | committed predictions correct under EX and not under the test suite, of 662 correct under EX |
+| `\fact{ts.bird.fedavgp.4.rejected}` | 96 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.fedavgp.4.rejected_pct}` | 14.5 | committed predictions correct under EX and not under the test suite, of 661 correct under EX |
+| `\fact{ts.bird.feddpo.3.rejected}` | 93 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.feddpo.3.rejected_pct}` | 13.5 | committed predictions correct under EX and not under the test suite, of 690 correct under EX |
+| `\fact{ts.bird.feddpo.4.rejected}` | 121 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.feddpo.4.rejected_pct}` | 17.3 | committed predictions correct under EX and not under the test suite, of 698 correct under EX |
+| `\fact{ts.bird.fixed.4.rejected}` | 109 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.fixed.4.rejected_pct}` | 15.4 | committed predictions correct under EX and not under the test suite, of 708 correct under EX |
+| `\fact{ts.bird.k0.1.rejected}` | 128 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.k0.1.rejected_pct}` | 19.9 | committed predictions correct under EX and not under the test suite, of 642 correct under EX |
+| `\fact{ts.bird.k0.2.rejected}` | 119 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.k0.2.rejected_pct}` | 18.0 | committed predictions correct under EX and not under the test suite, of 660 correct under EX |
 | `\fact{ts.bird.k0.3.rejected}` | 130 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.k0.3.rejected_pct}` | 18.7 | committed predictions correct under EX and not under the test suite, of 695 correct under EX |
+| `\fact{ts.bird.k0fixed.2.rejected}` | 114 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.k0fixed.2.rejected_pct}` | 18.2 | committed predictions correct under EX and not under the test suite, of 626 correct under EX |
+| `\fact{ts.bird.k0gold.1.rejected}` | 121 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.k0gold.1.rejected_pct}` | 20.1 | committed predictions correct under EX and not under the test suite, of 602 correct under EX |
+| `\fact{ts.bird.k0goldnll.2.rejected}` | 113 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.k0goldnll.2.rejected_pct}` | 17.4 | committed predictions correct under EX and not under the test suite, of 650 correct under EX |
+| `\fact{ts.bird.k1.2.rejected}` | 125 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.k1.2.rejected_pct}` | 18.4 | committed predictions correct under EX and not under the test suite, of 679 correct under EX |
 | `\fact{ts.bird.k2.3.rejected}` | 110 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.k2.3.rejected_pct}` | 15.5 | committed predictions correct under EX and not under the test suite, of 709 correct under EX |
 | `\fact{ts.bird.k2.4.rejected}` | 110 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.k2.4.rejected_pct}` | 14.7 | committed predictions correct under EX and not under the test suite, of 748 correct under EX |
+| `\fact{ts.bird.reagge.3.rejected}` | 109 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.reagge.3.rejected_pct}` | 15.4 | committed predictions correct under EX and not under the test suite, of 706 correct under EX |
+| `\fact{ts.bird.reaggq.3.rejected}` | 106 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.reaggq.3.rejected_pct}` | 15.0 | committed predictions correct under EX and not under the test suite, of 709 correct under EX |
+| `\fact{ts.bird.rft.3.rejected}` | 108 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.rft.3.rejected_pct}` | 15.9 | committed predictions correct under EX and not under the test suite, of 681 correct under EX |
+| `\fact{ts.bird.rft.4.rejected}` | 108 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.bird.rft.4.rejected_pct}` | 15.6 | committed predictions correct under EX and not under the test suite, of 694 correct under EX |
+| `\fact{ts.realistic.base.0.rejected}` | 71 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.realistic.base.0.rejected_pct}` | 21.5 | committed predictions correct under EX and not under the test suite, of 331 correct under EX |
+| `\fact{ts.realistic.central.2.rejected}` | 42 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.realistic.central.2.rejected_pct}` | 12.3 | committed predictions correct under EX and not under the test suite, of 341 correct under EX |
+| `\fact{ts.realistic.fedavg.4.rejected}` | 45 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.realistic.fedavg.4.rejected_pct}` | 13.1 | committed predictions correct under EX and not under the test suite, of 344 correct under EX |
+| `\fact{ts.realistic.fixed.4.rejected}` | 48 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.realistic.fixed.4.rejected_pct}` | 13.4 | committed predictions correct under EX and not under the test suite, of 359 correct under EX |
+| `\fact{ts.realistic.k0.4.rejected}` | 72 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.realistic.k0.4.rejected_pct}` | 19.9 | committed predictions correct under EX and not under the test suite, of 362 correct under EX |
+| `\fact{ts.realistic.k2.4.rejected}` | 42 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.realistic.k2.4.rejected_pct}` | 11.7 | committed predictions correct under EX and not under the test suite, of 358 correct under EX |
+| `\fact{ts.spider.base.0.rejected}` | 179 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.base.0.rejected_pct}` | 12.3 | committed predictions correct under EX and not under the test suite, of 1461 correct under EX |
+| `\fact{ts.spider.central.3.rejected}` | 128 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.central.3.rejected_pct}` | 7.9 | committed predictions correct under EX and not under the test suite, of 1611 correct under EX |
+| `\fact{ts.spider.fedavg.1.rejected}` | 157 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.fedavg.1.rejected_pct}` | 10.1 | committed predictions correct under EX and not under the test suite, of 1555 correct under EX |
+| `\fact{ts.spider.fedavg.2.rejected}` | 149 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.fedavg.2.rejected_pct}` | 9.4 | committed predictions correct under EX and not under the test suite, of 1591 correct under EX |
+| `\fact{ts.spider.fedavg.3.rejected}` | 142 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.fedavg.3.rejected_pct}` | 8.9 | committed predictions correct under EX and not under the test suite, of 1604 correct under EX |
+| `\fact{ts.spider.fedavg.4.rejected}` | 143 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.fedavg.4.rejected_pct}` | 8.9 | committed predictions correct under EX and not under the test suite, of 1604 correct under EX |
+| `\fact{ts.spider.fedavg.5.rejected}` | 140 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.fedavg.5.rejected_pct}` | 8.8 | committed predictions correct under EX and not under the test suite, of 1587 correct under EX |
+| `\fact{ts.spider.feddpo.3.rejected}` | 181 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.feddpo.3.rejected_pct}` | 11.5 | committed predictions correct under EX and not under the test suite, of 1580 correct under EX |
+| `\fact{ts.spider.feddpo.4.rejected}` | 189 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.feddpo.4.rejected_pct}` | 12.0 | committed predictions correct under EX and not under the test suite, of 1574 correct under EX |
+| `\fact{ts.spider.fixed.4.rejected}` | 191 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.fixed.4.rejected_pct}` | 11.4 | committed predictions correct under EX and not under the test suite, of 1675 correct under EX |
+| `\fact{ts.spider.k0.1.rejected}` | 225 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.k0.1.rejected_pct}` | 13.8 | committed predictions correct under EX and not under the test suite, of 1629 correct under EX |
+| `\fact{ts.spider.k0.2.rejected}` | 227 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.k0.2.rejected_pct}` | 13.7 | committed predictions correct under EX and not under the test suite, of 1657 correct under EX |
+| `\fact{ts.spider.k0.3.rejected}` | 215 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.k0.3.rejected_pct}` | 12.9 | committed predictions correct under EX and not under the test suite, of 1668 correct under EX |
+| `\fact{ts.spider.k0.4.rejected}` | 203 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.k0.4.rejected_pct}` | 12.1 | committed predictions correct under EX and not under the test suite, of 1675 correct under EX |
+| `\fact{ts.spider.k2.3.rejected}` | 176 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.k2.3.rejected_pct}` | 10.6 | committed predictions correct under EX and not under the test suite, of 1663 correct under EX |
+| `\fact{ts.spider.k2.4.rejected}` | 174 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.k2.4.rejected_pct}` | 10.4 | committed predictions correct under EX and not under the test suite, of 1679 correct under EX |
+| `\fact{ts.spider.k3.4.rejected}` | 164 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.k3.4.rejected_pct}` | 9.8 | committed predictions correct under EX and not under the test suite, of 1674 correct under EX |
+| `\fact{ts.spider.pooled.4.rejected}` | 182 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spider.pooled.4.rejected_pct}` | 10.7 | committed predictions correct under EX and not under the test suite, of 1695 correct under EX |
+| `\fact{ts.spiderdev.base.0.rejected}` | 110 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.base.0.rejected_pct}` | 15.4 | committed predictions correct under EX and not under the test suite, of 713 correct under EX |
+| `\fact{ts.spiderdev.central.2.rejected}` | 68 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.central.2.rejected_pct}` | 9.0 | committed predictions correct under EX and not under the test suite, of 755 correct under EX |
+| `\fact{ts.spiderdev.fedavg.1.rejected}` | 77 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.fedavg.1.rejected_pct}` | 10.5 | committed predictions correct under EX and not under the test suite, of 736 correct under EX |
+| `\fact{ts.spiderdev.fedavg.2.rejected}` | 72 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.fedavg.2.rejected_pct}` | 9.6 | committed predictions correct under EX and not under the test suite, of 752 correct under EX |
+| `\fact{ts.spiderdev.fedavg.3.rejected}` | 73 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.fedavg.3.rejected_pct}` | 9.6 | committed predictions correct under EX and not under the test suite, of 757 correct under EX |
+| `\fact{ts.spiderdev.fedavg.4.rejected}` | 74 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.fedavg.4.rejected_pct}` | 9.5 | committed predictions correct under EX and not under the test suite, of 777 correct under EX |
+| `\fact{ts.spiderdev.fedavg.5.rejected}` | 72 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.fedavg.5.rejected_pct}` | 9.4 | committed predictions correct under EX and not under the test suite, of 767 correct under EX |
+| `\fact{ts.spiderdev.feddpo.3.rejected}` | 87 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.feddpo.3.rejected_pct}` | 11.6 | committed predictions correct under EX and not under the test suite, of 750 correct under EX |
+| `\fact{ts.spiderdev.fixed.4.rejected}` | 70 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.fixed.4.rejected_pct}` | 8.9 | committed predictions correct under EX and not under the test suite, of 788 correct under EX |
+| `\fact{ts.spiderdev.k0.1.rejected}` | 123 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.k0.1.rejected_pct}` | 15.3 | committed predictions correct under EX and not under the test suite, of 805 correct under EX |
+| `\fact{ts.spiderdev.k0.2.rejected}` | 113 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.k0.2.rejected_pct}` | 14.1 | committed predictions correct under EX and not under the test suite, of 804 correct under EX |
+| `\fact{ts.spiderdev.k0.3.rejected}` | 112 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.k0.3.rejected_pct}` | 13.5 | committed predictions correct under EX and not under the test suite, of 828 correct under EX |
+| `\fact{ts.spiderdev.k0.4.rejected}` | 104 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.k0.4.rejected_pct}` | 13.0 | committed predictions correct under EX and not under the test suite, of 799 correct under EX |
+| `\fact{ts.spiderdev.k2.3.rejected}` | 68 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.k2.3.rejected_pct}` | 8.8 | committed predictions correct under EX and not under the test suite, of 776 correct under EX |
+| `\fact{ts.spiderdev.k2.4.rejected}` | 75 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.k2.4.rejected_pct}` | 9.3 | committed predictions correct under EX and not under the test suite, of 803 correct under EX |
+| `\fact{ts.spiderdev.k3.4.rejected}` | 68 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.k3.4.rejected_pct}` | 8.6 | committed predictions correct under EX and not under the test suite, of 791 correct under EX |
+| `\fact{ts.spiderdev.rft.3.rejected}` | 72 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.rft.3.rejected_pct}` | 9.3 | committed predictions correct under EX and not under the test suite, of 772 correct under EX |
+| `\fact{ts.spiderdev.strict.3.rejected}` | 62 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.strict.3.rejected_pct}` | 8.0 | committed predictions correct under EX and not under the test suite, of 775 correct under EX |
+| `\fact{ts.spiderdev.strictd.3.rejected}` | 60 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.spiderdev.strictd.3.rejected_pct}` | 7.8 | committed predictions correct under EX and not under the test suite, of 774 correct under EX |
+| `\fact{ts.syn.base.0.rejected}` | 109 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.syn.base.0.rejected_pct}` | 18.6 | committed predictions correct under EX and not under the test suite, of 587 correct under EX |
+| `\fact{ts.syn.central.2.rejected}` | 80 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.syn.central.2.rejected_pct}` | 12.7 | committed predictions correct under EX and not under the test suite, of 629 correct under EX |
+| `\fact{ts.syn.fedavg.4.rejected}` | 75 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.syn.fedavg.4.rejected_pct}` | 12.3 | committed predictions correct under EX and not under the test suite, of 611 correct under EX |
+| `\fact{ts.syn.fixed.4.rejected}` | 69 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.syn.fixed.4.rejected_pct}` | 11.0 | committed predictions correct under EX and not under the test suite, of 628 correct under EX |
+| `\fact{ts.syn.k0.4.rejected}` | 111 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.syn.k0.4.rejected_pct}` | 17.3 | committed predictions correct under EX and not under the test suite, of 642 correct under EX |
+| `\fact{ts.syn.k2.4.rejected}` | 77 | committed predictions correct under EX and not under the test suite |
+| `\fact{ts.syn.k2.4.rejected_pct}` | 11.8 | committed predictions correct under EX and not under the test suite, of 651 correct under EX |
 | `\fact{warmup.bird.k0.all_correct}` | 156 | round record of fedpref_bird_base_p2_ddl_alpha01_ev3_s0, pair_stats |
 | `\fact{warmup.bird.k0.no_correct}` | 4035 | round record of fedpref_bird_base_p2_ddl_alpha01_ev3_s0, pair_stats |
 | `\fact{warmup.bird.k0.no_label}` | 380 | round record of fedpref_bird_base_p2_ddl_alpha01_ev3_s0, pair_stats |
