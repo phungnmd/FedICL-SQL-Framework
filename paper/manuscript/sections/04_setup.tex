@@ -49,11 +49,12 @@ into four tiers by their share of hard and extra-hard questions, and the
 shares of the clients in each tier are drawn from a Dirichlet
 distribution with $\alpha = {}$\fact{split.bird.a0.1.k5.alpha}, the
 label-distribution skew of NIID-Bench~\cite{li2022niidbench}.
-Section~\ref{sec:breadth} adds a partition of Spider train that is independent and identically
-distributed (IID) over databases, not over questions, and two with
-$\alpha = {}$\fact{split.spider.a0.5.k5.alpha}, with
-\fact{split.spider.a0.5.k5.clients} and
-\fact{split.spider.a0.5.k10.clients} clients (Table~\ref{tab:setups},
+Section~\ref{sec:breadth} adds three partitions of BIRD train: one that
+is independent and identically distributed (IID) over databases, not
+over questions, and two with
+$\alpha = {}$\fact{split.bird.a0.5.k5.alpha}, with
+\fact{split.bird.a0.5.k5.clients} and
+\fact{split.bird.a0.5.k10.clients} clients (Table~\ref{tab:setups},
 Section~\ref{sup:setups} of the Supplementary Materials). All clients
 take part in every round.
 

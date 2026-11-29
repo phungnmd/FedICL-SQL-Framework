@@ -45,7 +45,7 @@ TABCOLSEP = "3.5pt"  # the text is 131 mm wide; the default padding overfills it
 # Rows of the paper. A cell is (set, model, seed, line, round); the line names are those of
 # ARMS in overview_results.py. Lines that no evaluation carries yet keep the names below:
 #   local1 .. local5   local SFT of each client, 3 epochs
-#   fedavg_iid, k2_iid, fedavg_a05, k2_a05, fedavg_a05k10, k2_a05k10   the other Spider setups
+#   fedavg_iid, k2_iid, fedavg_a05, k2_a05, fedavg_a05k10, k2_a05k10   the other BIRD setups
 # The line fedavgp is FedAvg SFT rounds 3 and 4 from FedAvg SFT round 2 at the settings of the
 # preference rounds (learning rate, weight decay, warm-up, LoRA dropout): the control of Table 4.
 ROUNDS = 4          # total rounds of the main rows
@@ -306,10 +306,10 @@ def table_models(d: Data) -> str:
 SETUPS = [
     # (set, split directory, partition label, FedAvg SFT line, method line)
     ("bird", "BIRD/original_train9428_dev1534/federated/alpha_0.1/k5", "$\\alpha=0.1$", "fedavg", "k2"),
+    ("bird", "BIRD/original_train9428_dev1534/federated/alpha_0.5/k5", "$\\alpha=0.5$", "fedavg_a05", "k2_a05"),
+    ("bird", "BIRD/original_train9428_dev1534/federated/iid/k5", "IID", "fedavg_iid", "k2_iid"),
+    ("bird", "BIRD/original_train9428_dev1534/federated/alpha_0.5/k10", "$\\alpha=0.5$", "fedavg_a05k10", "k2_a05k10"),
     ("spider", "SPIDER/processed_train8659_dev1034/federated/alpha_0.1/k5", "$\\alpha=0.1$", "fedavg", "k2"),
-    ("spider", "SPIDER/processed_train8659_dev1034/federated/alpha_0.5/k5", "$\\alpha=0.5$", "fedavg_a05", "k2_a05"),
-    ("spider", "SPIDER/processed_train8659_dev1034/federated/iid/k5", "IID", "fedavg_iid", "k2_iid"),
-    ("spider", "SPIDER/processed_train8659_dev1034/federated/alpha_0.5/k10", "$\\alpha=0.5$", "fedavg_a05k10", "k2_a05k10"),
 ]
 TRAIN_NAME = {"bird": "BIRD", "spider": "Spider"}
 
