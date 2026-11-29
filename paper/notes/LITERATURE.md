@@ -668,6 +668,27 @@ None of the four reports an SFT row at the preference stage's settings
 next to a method that changes them, or SFT trained for the method's
 extra stage; CodeLutra avoids the first by using one recipe for both.
 
+Which checkpoint a reported number comes from (checked 2026-11-30 in the
+full HTML text of each paper; figures were read by caption only):
+
+| Paper | Federated or iterated method | Baselines (SFT, centralized, local) | Selection set | Curves or rounds shown | Seeds |
+|---|---|---|---|---|---|
+| OpenFedLLM ([html](https://arxiv.org/html/2402.06954)), Sec. 4.1, 4.4, Table 9 | preset budget: 200 rounds of 10 steps (instruction tuning), 100 rounds (FedDPO; "models fine-tuned for 1,000 steps"); medical "at round 100, where ... both local training and FedAvg have converged"; last or best not stated | local training: budget and client not stated; no centralized row | none | no | not stated |
+| FL4SP ([ar5iv](https://ar5iv.labs.arxiv.org/html/2305.17221)), App. A.1 | 60 rounds, the global model tested "on the merged dev set for every 5 communication rounds to choose the best model"; reported on the test sets | local finetuning and centralized: at most 200 epochs, best on the client's dev set or on the merged dev set; budget not matched to the federated runs | a dev set apart from the test sets | dev curves (Fig. 5, 6) | not stated |
+| Fed-GRPO ([html](https://arxiv.org/html/2610.11502)), Sec. 6.1, App. C | 12 rounds of 5 steps; "we report the best accuracy achieved across checkpoints" | centralized and local-only "trained for an equivalent number of gradient updates", checkpoint every 10 steps, best reported | the reported benchmarks | no accuracy curve | not stated |
+| PubSwap ([html](https://arxiv.org/html/2604.12160)), Sec. 4.1, App. B.2 | preset budget (360 or 540 GRPO steps); the final checkpoint in the main text and the best checkpoint in the appendix | no centralized or local row | none described | no | not stated |
+| CodeLutra ([html v3](https://arxiv.org/html/2411.05199v3)), Table 1, Sec. 5.2 | 4 iterations, all printed; abstract and introduction quote iteration 3, the best (Spider 76.6 against 76.3 at iteration 4; BIRD 43.1 against 42.6) | SFT: 1 epoch, no selection stated | the evaluation set | every iteration in Table 1 | not stated |
+| SPFT-SQL ([html v2](https://arxiv.org/html/2509.03937v2)), App. A.4, A.6 | iterates "until the model converges", count not stated; the amount of synthetic data chosen on the reported sets (Table 7) | SFT: 3 epochs, no selection stated | the evaluation sets | Fig. 3 by iteration on the dev sets | not stated |
+| ExCoT ([html](https://arxiv.org/html/2503.19988)), Sec. 4.1, 4.2 | preset schedule (1 off-policy and 2 on-policy rounds), its end reported; a third round tried and said to degrade | SFT: 2 epochs, no selection stated | none stated | one number per stage | not stated |
+| OmniSQL ([html](https://arxiv.org/html/2503.02240)), Sec. 6.1.3 | not applicable | SFT: 2 epochs, no selection stated | none stated | no | not stated |
+
+Three conventions: a preset budget with its end reported and no selection
+stated (OpenFedLLM, SPFT-SQL's SFT, ExCoT, OmniSQL, PubSwap's main text);
+the best checkpoint on the reported set, for every row alike (Fed-GRPO;
+CodeLutra for its method); the best checkpoint on a separate dev set
+(FL4SP). No paper selects the checkpoint for one row and not for the
+others, and none reports seeds or a statistical test.
+
 ### 1.20 Counterexamples for local preference labels (2026-11-18)
 
 Two SQL queries can return the same rows by accident. Zhong, Yu and Klein
