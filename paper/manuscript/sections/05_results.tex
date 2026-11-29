@@ -234,9 +234,12 @@ without warm-up rounds, as in Table~\ref{tab:main}.}\label{tab:robust}
 \input{generated/tab_robust}
 \end{table}
 
-On Spider test, \method{} is also significantly above FedAvg SFT with a
-smaller model, by \gap[qwen05]{spider}{fedavg}{4}{k2}{4} EX points with
-\fact{model.qwen05}-Instruct (Table~\ref{tab:models}). Table~\ref{tab:federated} repeats the
+On Spider test, \method{} is also significantly above FedAvg SFT with
+the two other models, by \gap[qwen05]{spider}{fedavg}{4}{k2}{4} EX points
+with the smaller \fact{model.qwen05}-Instruct and by
+\gap[dsc13]{spider}{fedavg}{4}{k2}{4} points with
+\fact{model.dsc13}-Instruct, a model of another family
+(Table~\ref{tab:models}). Table~\ref{tab:federated} repeats the
 comparison in the three other partitions of Spider train
 (Section~\ref{sec:fed-setups}).
 

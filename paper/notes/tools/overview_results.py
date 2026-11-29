@@ -123,6 +123,12 @@ ARMS["fedpref_qwen05b_sftr6_p2_dpo_ddl_rows_a01_r1"] = ("k6", 7)
 ARMS["fedpref_pooled_sftr2_p2_dpo_ddl_rows_r1"] = ("pooled", 3)
 ARMS["fedpref_pooled_sftr2_p2_dpo_ddl_rows_r2"] = ("pooled", 4)
 ARMS["fedpref_sftr2_nearest_dpo_ddl_rows_a01_r2"] = ("nearest", 4)
+# the 1.5B line on the other Spider partitions: IID, alpha 0.5 with 5 clients, alpha 0.5 with 10
+for _s in ("iid", "a05", "a05k10"):
+    for _r in (1, 2, 3, 4):
+        ARMS[f"fedavg_ddl_rows_{_s}_r{_r}"] = (f"fedavg_{_s}", _r)
+    ARMS[f"fedpref_sftr2_p2_dpo_ddl_rows_{_s}_r1"] = (f"k2_{_s}", 3)
+    ARMS[f"fedpref_sftr2_p2_dpo_ddl_rows_{_s}_r2"] = (f"k2_{_s}", 4)
 # prompt B, kept in the notes only; zs_dsc13b: DeepSeek with a tokenizer that dropped
 # every space and newline (fixed in code 58cd89f7), not a result
 SKIP = {"zs_ddl_values", "zs_dsc13b_ddl_rows"}

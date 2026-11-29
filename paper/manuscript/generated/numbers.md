@@ -185,6 +185,20 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl[dsc13]{spider}{base}{0}{extra}` | 35.29 | 12c4ccd3 |
 | `\nerr[dsc13]{spider}{base}{0}` | 152 | 12c4ccd3 |
 | `\nwr[dsc13]{spider}{base}{0}` | 796 | 12c4ccd3 |
+| `\ex[dsc13]{spider}{fedavg}{4}` | 70.80 | 04a21ef1 |
+| `\lvl[dsc13]{spider}{fedavg}{4}{easy}` | 85.96 | 04a21ef1 |
+| `\lvl[dsc13]{spider}{fedavg}{4}{medium}` | 74.80 | 04a21ef1 |
+| `\lvl[dsc13]{spider}{fedavg}{4}{hard}` | 60.04 | 04a21ef1 |
+| `\lvl[dsc13]{spider}{fedavg}{4}{extra}` | 55.18 | 04a21ef1 |
+| `\nerr[dsc13]{spider}{fedavg}{4}` | 244 | 04a21ef1 |
+| `\nwr[dsc13]{spider}{fedavg}{4}` | 383 | 04a21ef1 |
+| `\ex[dsc13]{spider}{k2}{4}` | 76.20 | 64187e79 |
+| `\lvl[dsc13]{spider}{k2}{4}{easy}` | 88.94 | 64187e79 |
+| `\lvl[dsc13]{spider}{k2}{4}{medium}` | 81.45 | 64187e79 |
+| `\lvl[dsc13]{spider}{k2}{4}{hard}` | 67.39 | 64187e79 |
+| `\lvl[dsc13]{spider}{k2}{4}{extra}` | 58.26 | 64187e79 |
+| `\nerr[dsc13]{spider}{k2}{4}` | 91 | 64187e79 |
+| `\nwr[dsc13]{spider}{k2}{4}` | 420 | 64187e79 |
 | `\ex[qwen05]{spider}{base}{0}` | 54.40 | db26468f |
 | `\lvl[qwen05]{spider}{base}{0}{easy}` | 80.43 | db26468f |
 | `\lvl[qwen05]{spider}{base}{0}{medium}` | 60.09 | db26468f |
@@ -413,7 +427,7 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 
 ## Comparisons (b against a)
 
-`\pval` is the exact McNemar p, `\padj` its Holm-adjusted value inside the table that prints the test (tests per family: Table 3 8, Table 4 16, Table 5 1, Table 7 14, Table S4 9, Table S5 9). A comparison that only the text quotes has a difference and counts, and no p.
+`\pval` is the exact McNemar p, `\padj` its Holm-adjusted value inside the table that prints the test (tests per family: Table 3 8, Table 4 16, Table 5 2, Table 7 14, Table S4 9, Table S5 9). A comparison that only the text quotes has a difference and counts, and no p.
 
 | Macro | Value | Used in |
 |---|---|---|
@@ -635,6 +649,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\tsgap{realistic}{k0}{4}{k2}{4}` | 5.11 | Table 7, Spider-Realistic |
 | `\tspval{realistic}{k0}{4}{k2}{4}` | 0.0067 | Table 7, Spider-Realistic |
 | `\tspadj{realistic}{k0}{4}{k2}{4}` | 0.073 | Table 7, Spider-Realistic |
+| `\gain[dsc13]{spider}{fedavg}{4}{k2}{4}` | +5.40 | Table 5 |
+| `\gap[dsc13]{spider}{fedavg}{4}{k2}{4}` | 5.40 | Table 5 |
+| `\pval[dsc13]{spider}{fedavg}{4}{k2}{4}` | 1.6e-13 | Table 5 |
+| `\padj[dsc13]{spider}{fedavg}{4}{k2}{4}` | 3.2e-13 | Table 5 |
+| `\nfix[dsc13]{spider}{fedavg}{4}{k2}{4}` | 184 | Table 5 |
+| `\nbrk[dsc13]{spider}{fedavg}{4}{k2}{4}` | 68 | Table 5 |
 | `\gain[qwen05]{spider}{fedavg}{4}{k2}{4}` | +2.10 | Table 5 |
 | `\gap[qwen05]{spider}{fedavg}{4}{k2}{4}` | 2.10 | Table 5 |
 | `\pval[qwen05]{spider}{fedavg}{4}{k2}{4}` | 0.0056 | Table 5 |
