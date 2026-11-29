@@ -5,7 +5,7 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
-## 2026-11-30 (evening): a test suite for Spider test; the warm-up finding is stated on the share a suite rejects
+## 2026-11-30 (about 06:20): a test suite for Spider test; the warm-up finding is stated on the share a suite rejects
 
 Spider test had no test-suite accuracy: the official suite covers the
 Spider dev databases only. A suite was generated for its 40 databases
@@ -61,7 +61,7 @@ What this shows.
   sentences of the paper on centralized SFT are under EX and stay so;
   whether a row for it under the suite is printed is the owner's call.
 
-Paper, as decided the same evening: test-suite accuracy on Spider test
+Paper, as decided in the same session: test-suite accuracy on Spider test
 is not printed and stays here, ready for a reviewer. The paper prints
 it on BIRD dev (generated suite) and on Spider dev, Spider-Syn and
 Spider-Realistic (official suite), as before. Reasons, in numbers: the
@@ -86,9 +86,9 @@ each in the abstract, the introduction and the conclusion. Corrected on
 the way: the commit `03bd2a5` had also narrowed the column spacing of
 the table of clients by mistake; restored.
 
-## 2026-11-30 (afternoon): the effect of the warm-up rounds is stated at the rounds compared
+## 2026-11-30 (about 05:35): the effect of the warm-up rounds is stated at the rounds compared
 
-The sentences written at midday said "at equal rounds" in general
+The sentences written at about 05:20 said "at equal rounds" in general
 (abstract, introduction, Sections 5.3 and 5.5, Discussion, conclusion).
 Against the rows by round on Spider dev (entry of 2026-11-24) that is
 too wide: after 3 rounds the line without warm-up rounds is 5.03 higher
@@ -113,7 +113,7 @@ labels checked on 10 variants of the client's databases, tried with
 warm-up rounds, moved neither EX nor test-suite accuracy (direction
 closed).
 
-## 2026-11-30 (midday): test-suite accuracy is the second finding of the paper; `bird_k0/round_4` queued (owner)
+## 2026-11-30 (about 05:20): test-suite accuracy is the second finding of the paper; `bird_k0/round_4` queued (owner)
 
 Owner, on the read of the morning: yes to both.
 
