@@ -5,6 +5,45 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (13:04): the kept reviewer read the revision of the day; wording fixed on its points
+
+The kept reviewer (`tmp.QhmK21oy`, turn 23, PDFs of `0d32df8`; report
+at the end of `manuscript/cold_reviews/2026-11-28_1037_section3_1.md`)
+read voice and presentation: no major point, three minor ones (the
+undefined word "forms" in the Discussion, three senses of "variant",
+the paragraph of shares in Section 5.5 with numbers by round that no
+table prints), the rest remarks. Fixed in the text:
+
+- One name, "rejected share", defined in Section 5.5 and in the caption
+  of Table 7, used from there on; the introduction says "a test suite
+  then rejects a larger share of the predictions that are correct under
+  EX".
+- Section 5.5: the sentence on the shares after every round is out (the
+  shares by round are notes only); the paragraph opens "The warm-up
+  rounds lower the rejected share"; the counts of joins written as a
+  subquery stand in two sentences, the way of counting in its own; the
+  example is told without the quoted question.
+- Section 5.3: no "the warm-up rounds raise EX" (no test of that row is
+  printed); the row is given in points.
+- Discussion: "forms" is gone (the ways of writing a query, with the
+  join written as a scalar subquery as the example), the numbers of
+  Section 5.5 are not repeated, and "does not change this" is "adds
+  little to FedAvg SFT".
+- "Variant" is kept for the databases of a suite: the three Spider sets
+  are "sets derived from" Spider dev, an ablation row is a row or a
+  configuration.
+- Section 4.2 gives both reasons for sqlglot on BIRD train (no
+  difficulty labels; the parser of the Spider script); the definition
+  of the global model of a round; the caption of Table 6; the abstract
+  names the subject of "lower".
+
+Left as they are: one sentence on the finding in the abstract, the
+introduction and the conclusion each (decided 2026-11-30); "holds under
+TS" for Spider dev (2.42 against 2.51 under EX; notes: p 0.027); no
+opening paragraph for Sections 3 to 5 (not checked in the journal's
+papers). 23 and 9 pages, lint 0 STOP.
+
+
 ## 2026-11-30 (12:50): `bird_k0/round_4` read; on BIRD dev after 4 rounds the warm-up rounds raise EX and test-suite accuracy
 
 - `bird_k0/round_4` (`fedicl-sql` `c114744c`, `f95ac4f1`, published

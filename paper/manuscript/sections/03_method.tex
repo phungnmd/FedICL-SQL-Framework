@@ -16,8 +16,9 @@ knowledge that the benchmark attaches to the question
 serves training, sampling and evaluation. In round $t$ of $T$, every
 client trains the global adapter $\theta^{t-1}$ locally into
 $\theta_k^{t}$ with a newly initialized optimizer, and the server
-aggregates the results into $\theta^{t}$; the model with the global
-adapter, $\pi_{\theta^{t-1}}$, is the global model of round $t$. In FedAvg SFT~\cite{mcmahan2017fedavg,ye2024openfedllm},
+aggregates the results into $\theta^{t}$; we call
+$\pi_{\theta^{t-1}}$, the model that round $t$ starts from, the global
+model of round $t$. In FedAvg SFT~\cite{mcmahan2017fedavg,ye2024openfedllm},
 client $k$ minimizes the token-averaged NLL of the gold SQL queries,
 \begin{equation}
   \mathcal{L}_k^{\mathrm{SFT}}(\theta) = \frac{1}{n_k}

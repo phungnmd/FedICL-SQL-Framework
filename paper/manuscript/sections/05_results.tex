@@ -74,9 +74,9 @@ Spider test, it is \gap{spider}{fedavg}{4}{feddpo}{4} points lower
 \gap{bird}{k2}{3}{k2}{4} points to \method, and the second round of
 FedDPO adds \gap{bird}{feddpo}{3}{feddpo}{4} to FedDPO. FedDPO keeps the
 pairs and the reference model of the first preference round and has no
-NLL term. Section~\ref{sec:ablation} separates the two with a variant of
-\method{} that keeps the pairs and the reference model fixed but has the
-NLL term, and with the first preference round without the NLL term.
+NLL term. Section~\ref{sec:ablation} separates the two: one row keeps
+the pairs and the reference model fixed but has the NLL term, and
+another is the first preference round without the NLL term.
 
 The differences in EX of \method{} after \setting{rounds.total} rounds
 are statistically significant under the exact McNemar
@@ -221,7 +221,7 @@ The preference term reduces execution errors and, on BIRD dev after
 trains with the NLL term alone on the
 correct sample of each pair, a form of rejection sampling
 fine-tuning~\cite{yuan2023rft} in federated rounds that still uses the
-execution labels. After one preference round, this variant has
+execution labels. After one preference round, this configuration has
 \nerr{bird}{rft}{3} execution errors against \nerr{bird}{k2}{3} on BIRD
 dev and \nerr{spider}{rft}{3} against \nerr{spider}{k2}{3} on Spider
 test. On BIRD dev after \setting{rounds.total} rounds, it is
@@ -238,11 +238,10 @@ reach \ex{spider}{fixed}{4}\%. Two rounds without it, which are FedDPO,
 reach \ex{spider}{feddpo}{4}\%, \gap{spider}{feddpo}{4}{fixed}{4} points
 lower.
 
-The warm-up rounds raise EX on BIRD dev after \setting{rounds.total}
-rounds. Without them, every round is a preference round, and the first
-one samples from the pretrained model, which leaves more BIRD training
-questions without a correct sample, and thus without a pair, than the
-model after the warm-up rounds (Section~\ref{sec:warmup}). After
+Without the warm-up rounds, every round is a preference round, and the
+first one samples from the pretrained model, which leaves more BIRD
+training questions without a correct sample, and thus without a pair,
+than the model after the warm-up rounds (Section~\ref{sec:warmup}). After
 \setting{rounds.total} rounds, \method{} without warm-up rounds reaches
 \ex{bird}{k0}{4}\% on BIRD dev, \gap{bird}{k0}{4}{k2}{4} points below
 \method{} with its \setting{rounds.warmup} warm-up rounds and
@@ -295,11 +294,11 @@ comparison in the three other partitions of BIRD train
 
 \begin{table}[!ht]
 \centering
-\caption{EX and TS (\%) on BIRD dev and on Spider dev and its three
-variants after \setting{rounds.total} rounds. TS uses on BIRD dev the
-suite that we generate (Section~\ref{sup:suite} of the Supplementary
-Materials) and on the Spider sets the official suite of the Spider dev
-databases; Spider-DK has none. In the lower part, $\Delta$ is the EX or TS of
+\caption{EX and TS (\%) on BIRD dev, on Spider dev and on the three
+sets derived from it, after \setting{rounds.total} rounds. On BIRD dev,
+TS uses the suite that we generate (Section~\ref{sup:suite} of the
+Supplementary Materials); on the Spider sets, the official suite of the
+Spider dev databases. Spider-DK has none. In the lower part, $\Delta$ is the EX or TS of
 \method{} minus that of FedAvg SFT, and minus that of \method{} without
 warm-up rounds, in points.}\label{tab:robust}
 \footnotesize
@@ -308,9 +307,9 @@ warm-up rounds, in points.}\label{tab:robust}
 
 \begin{table}[!ht]
 \centering
-\caption{Share (\%) of the predictions correct under EX that the test
-suite rejects, after \setting{rounds.total} rounds, under the suites of
-Table~\ref{tab:robust}. No training is the pretrained
+\caption{Rejected share (\%): the share of the predictions correct
+under EX that the test suite rejects, after \setting{rounds.total}
+rounds, under the suites of Table~\ref{tab:robust}. No training is the pretrained
 model.}\label{tab:rejected}
 \footnotesize
 \input{generated/tab_rejected}
@@ -322,33 +321,23 @@ points above that of FedAvg SFT on BIRD dev, and
 \tsgap{spiderdev}{fedavg}{4}{k2}{4}, \tsgap{syn}{fedavg}{4}{k2}{4} and
 \tsgap{realistic}{fedavg}{4}{k2}{4} points above it on Spider dev,
 Spider-Syn and Spider-Realistic (Table~\ref{tab:robust}). Under EX, \method{} is above
-FedAvg SFT on Spider dev and its three variants as well, by
+FedAvg SFT on Spider dev and the three sets derived from it as well, by
 \gap{spiderdev}{fedavg}{4}{k2}{4} to \gap{dk}{fedavg}{4}{k2}{4} points.
 
-The warm-up rounds change the share of the predictions correct under EX
-that the suite rejects (Table~\ref{tab:rejected}). For the pretrained
-model, this share is between \fact{ts.spiderdev.base.0.rejected_pct}\% and
+The warm-up rounds lower the \textit{rejected share}, the share of the
+predictions correct under EX that the test suite rejects
+(Table~\ref{tab:rejected}). For the pretrained model, the rejected
+share is between \fact{ts.spiderdev.base.0.rejected_pct}\% and
 \fact{ts.realistic.base.0.rejected_pct}\%, and FedAvg SFT lowers it on
 every set, to between \fact{ts.spiderdev.fedavg.4.rejected_pct}\% and
 \fact{ts.bird.fedavg.4.rejected_pct}\% after \setting{rounds.total}
-rounds. The preference rounds started
-from the pretrained model leave it close to that of the pretrained
-model: without warm-up rounds, the share is between
-\fact{ts.spiderdev.k0.4.rejected_pct}\% and
-\fact{ts.realistic.k0.4.rejected_pct}\%; on BIRD dev, it is
-\fact{ts.bird.k0.4.rejected_pct}\%, against
-\fact{ts.bird.base.0.rejected_pct}\% for the pretrained model. With the
-warm-up rounds, it is between \fact{ts.spiderdev.k2.4.rejected_pct}\% and
-\fact{ts.bird.k2.4.rejected_pct}\%, close to that of FedAvg SFT. The
-share without warm-up rounds stays above those of FedAvg SFT and
-\method{} after every round scored: it ranges from
-\fact{ts.spiderdev.k0.4.rejected_pct}\% to
-\fact{ts.spiderdev.k0.1.rejected_pct}\% over the \setting{rounds.total}
-rounds on Spider dev and from \fact{ts.bird.k0.4.rejected_pct}\% to
-\fact{ts.bird.k0.1.rejected_pct}\% on BIRD dev,
-whereas those of FedAvg SFT and \method{} are at most
-\fact{ts.spiderdev.fedavg.1.rejected_pct}\% and
-\fact{ts.bird.k2.3.rejected_pct}\% on these sets after any round.
+rounds. With the warm-up rounds, that of \method{} is between
+\fact{ts.spiderdev.k2.4.rejected_pct}\% and
+\fact{ts.bird.k2.4.rejected_pct}\%, close to that of FedAvg SFT.
+Without them, it is between \fact{ts.spiderdev.k0.4.rejected_pct}\% and
+\fact{ts.realistic.k0.4.rejected_pct}\%, close to that of the
+pretrained model: on BIRD dev, \fact{ts.bird.k0.4.rejected_pct}\%
+against \fact{ts.bird.base.0.rejected_pct}\%.
 
 Without the warm-up rounds, TS after \setting{rounds.total} rounds is
 lower on every set with a suite: by \tsgap{bird}{k0}{4}{k2}{4} points
@@ -360,7 +349,7 @@ the three Spider sets, EX is within a point of that of \method{}
 (\gap{spiderdev}{k0}{4}{k2}{4} and \gap{syn}{k0}{4}{k2}{4} points lower
 on Spider dev and Spider-Syn, \gap{realistic}{k0}{4}{k2}{4} points
 higher on Spider-Realistic), so the lower TS comes from the larger
-share that the suite rejects. Most of the EX gain over FedAvg SFT is
+rejected share. Most of the EX gain over FedAvg SFT is
 then lost under the suite: on BIRD dev, \method{} without warm-up
 rounds is \gap{bird}{fedavg}{4}{k0}{4} points above FedAvg SFT under EX
 and \tsgap{bird}{fedavg}{4}{k0}{4} under TS, against
@@ -369,24 +358,26 @@ and \tsgap{bird}{fedavg}{4}{k0}{4} under TS, against
 FedAvg SFT under EX, but its TS is not above that of FedAvg SFT.
 
 Without the warm-up rounds, more of the predictions that the official
-suite rejects write a join of the gold SQL query as a subquery, by a
-structural comparison of the parsed prediction with the gold SQL query.
-After \setting{rounds.total} rounds, they are
+suite rejects write a join of the gold SQL query as a subquery. We count
+them by a structural comparison of the parsed prediction with the gold
+SQL query. After \setting{rounds.total} rounds on Spider dev, they are
 \fact{lucky.spiderdev.k0.4.subquery} of the
-\fact{lucky.spiderdev.k0.4.all} rejected predictions on Spider dev,
-against \fact{lucky.spiderdev.k2.4.subquery} of
-\fact{lucky.spiderdev.k2.4.all} with the warm-up rounds,
+\fact{lucky.spiderdev.k0.4.all} rejected predictions without the
+warm-up rounds, against \fact{lucky.spiderdev.k2.4.subquery} of
+\fact{lucky.spiderdev.k2.4.all} with them,
 \fact{lucky.spiderdev.fedavg.4.subquery} of
 \fact{lucky.spiderdev.fedavg.4.all} for FedAvg SFT and
 \fact{lucky.spiderdev.base.0.subquery} of
-\fact{lucky.spiderdev.base.0.all} for the pretrained model, and
-\fact{lucky.syn.k0.4.subquery} of \fact{lucky.syn.k0.4.all} on
-Spider-Syn and \fact{lucky.realistic.k0.4.subquery} of
-\fact{lucky.realistic.k0.4.all} on Spider-Realistic, against
-\fact{lucky.syn.k2.4.subquery} of \fact{lucky.syn.k2.4.all} and
-\fact{lucky.realistic.k2.4.subquery} of \fact{lucky.realistic.k2.4.all}
-with them. On Spider dev, for the question ``Find the id of the pet
-owned by student whose last name is `Smith'.'', the gold SQL query joins
+\fact{lucky.spiderdev.base.0.all} for the pretrained model. Without and
+with the warm-up rounds, they are \fact{lucky.syn.k0.4.subquery} of
+\fact{lucky.syn.k0.4.all} and \fact{lucky.syn.k2.4.subquery} of
+\fact{lucky.syn.k2.4.all} on Spider-Syn, and
+\fact{lucky.realistic.k0.4.subquery} of
+\fact{lucky.realistic.k0.4.all} and
+\fact{lucky.realistic.k2.4.subquery} of
+\fact{lucky.realistic.k2.4.all} on Spider-Realistic. One question of
+Spider dev asks for the id of the pet owned by the student whose last
+name is Smith: the gold SQL query joins
 \texttt{student} and \texttt{has\_pet}, and \method{} without warm-up
 rounds predicts \texttt{SELECT PetID FROM Has\_Pet WHERE StuID = (SELECT
 StuID FROM Student WHERE LName = \textquotesingle Smith\textquotesingle)}:

@@ -13,8 +13,8 @@ FedAvg SFT, and it also adds more than a further round trained with the
 settings of the preference rounds (Sections~\ref{sec:main}
 and~\ref{sec:ablation}).
 
-Pooling the gold SQL queries of all clients at one site does not change
-this: on Spider test, centralized SFT is within
+Pooling the gold SQL queries of all clients at one site adds little to
+FedAvg SFT: on Spider test, centralized SFT is within
 \gap{spider}{fedavg}{4}{central}{3} EX points of FedAvg SFT, and
 \method{} is above both (Section~\ref{sec:main}). Running the preference
 rounds at the clients and averaging their adapters stays within
@@ -33,21 +33,19 @@ schema, whereas one that executes and returns another result can differ
 from it in how it interprets the question.
 
 Without the warm-up rounds, \method{} after \setting{rounds.total}
-rounds is \gap{bird}{k0}{4}{k2}{4} EX points lower on BIRD dev and
-\tsgap{spiderdev}{k0}{4}{k2}{4} to \tsgap{realistic}{k0}{4}{k2}{4} TS
-points lower on every set with a test suite. With them, the share of the
-predictions correct under EX that a suite rejects stays close to that of
-FedAvg SFT. Started from the pretrained model, the preference rounds
-leave it close to that of the pretrained model, and on Spider dev and
-its variants with a test suite they then gain no TS points over FedAvg
-SFT (Section~\ref{sec:perturbed}). Our reading is that the correct sample of a pair
-is a query that the model itself generated, so that a preference round
-reinforces the forms by which the model already reaches a correct
-result: started from the pretrained model, these are its forms, of which
-a suite rejects a larger share than of those after FedAvg SFT, whereas
-the warm-up rounds first train on the gold SQL queries, which lowers
-that share, and the preference rounds then start from the forms that
-they leave (Section~\ref{sec:perturbed}).
+rounds is lower under EX on BIRD dev and under TS on every set with a
+test suite, and on Spider dev, Spider-Syn
+and Spider-Realistic it gains no TS points over FedAvg SFT
+(Section~\ref{sec:perturbed}). Our reading is that the correct sample of
+a pair is a query that the model itself generated, so a preference
+round reinforces the ways of writing a query by which the model already
+reaches a correct result. For the pretrained model, more of these return
+the gold result on the database at hand without being equivalent to the
+gold SQL query, such as the join written as a scalar subquery of
+Section~\ref{sec:perturbed}, and the rejected share stays close to that
+of the pretrained model. The warm-up rounds first train on the gold SQL
+queries, which lowers the rejected share, and the preference rounds
+then start from that model.
 
 \method{} applies where a client holds a gold SQL query for each
 training question and databases on which it can execute queries. The

@@ -95,13 +95,11 @@ the first preference round of \method, remains
 \gap{spider}{k2}{4}{feddpo}{4} on Spider test. The gain over FedAvg SFT
 holds under test-suite accuracy (TS)~\cite{zhong2020testsuite}, by
 \tsgap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
-\tsgap{spiderdev}{fedavg}{4}{k2}{4} on Spider dev. Without the warm-up
-rounds, TS after the same number of rounds is
-\tsgap{bird}{k0}{4}{k2}{4} points lower on BIRD dev and
-\tsgap{spiderdev}{k0}{4}{k2}{4} on Spider dev: the warm-up rounds keep
-the share of the predictions correct under EX that a test suite rejects
-close to that of FedAvg SFT, whereas preference rounds started from the
-pretrained model leave it close to that of the pretrained model.
+\tsgap{spiderdev}{fedavg}{4}{k2}{4} on Spider dev. Without its warm-up
+rounds, \method{} is \tsgap{bird}{k0}{4}{k2}{4} TS points lower on BIRD
+dev and \tsgap{spiderdev}{k0}{4}{k2}{4} on Spider dev after the same
+number of rounds: a test suite then rejects a larger share of the
+predictions that are correct under EX.
 Against FedAvg SFT, \method{} also makes about
 half as many execution errors on both benchmarks.
 

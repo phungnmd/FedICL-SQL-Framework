@@ -11,7 +11,7 @@ test set of BIRD is not public, we evaluate on BIRD dev
 (\fact{questions.bird} questions on \fact{suite.bird.databases}
 databases) and on Spider test (\fact{questions.spider}). The models trained on Spider are also
 evaluated on Spider dev (\fact{questions.spiderdev}) and on three
-variants built from it: Spider-Syn~\cite{gan2021spidersyn} (\fact{questions.syn}),
+sets derived from it: Spider-Syn~\cite{gan2021spidersyn} (\fact{questions.syn}),
 with synonyms for schema words, Spider-Realistic~\cite{deng2021realistic}
 (\fact{questions.realistic}), without explicit column names, and
 Spider-DK~\cite{gan2021spiderdk} (\fact{questions.dk}), which requires
@@ -51,9 +51,10 @@ assign the databases of BIRD train to \fact{split.bird.a0.1.k5.clients}
 clients and those of Spider train to
 \fact{split.spider.a0.1.k5.clients}, non-IID in the difficulty of the
 questions. The difficulty of a question is the level of its gold SQL
-query under the criteria of the Spider evaluation script, which we apply
-to the queries of BIRD as parsed by sqlglot, since BIRD train has no
-difficulty labels. The partition takes two
+query under the criteria of the Spider evaluation script. BIRD train has
+no difficulty labels, so we apply the same criteria to its queries,
+parsed with sqlglot because the parser of the script does not read many
+of them. The partition takes two
 steps: the databases are grouped into four tiers by their share of hard
 and extra-hard questions, and the shares of the clients in each tier are
 drawn from a Dirichlet distribution with
