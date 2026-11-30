@@ -128,6 +128,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{bird}{local3}{3}{challenging}` | 22.07 | 2158a276 |
 | `\nerr{bird}{local3}{3}` | 342 | 2158a276 |
 | `\nwr{bird}{local3}{3}` | 594 | 2158a276 |
+| `\ex{bird}{local4}{3}` | 34.16 | c7b5a689 |
+| `\lvl{bird}{local4}{3}{simple}` | 41.62 | c7b5a689 |
+| `\lvl{bird}{local4}{3}{moderate}` | 22.63 | c7b5a689 |
+| `\lvl{bird}{local4}{3}{challenging}` | 23.45 | c7b5a689 |
+| `\nerr{bird}{local4}{3}` | 490 | c7b5a689 |
+| `\nwr{bird}{local4}{3}` | 520 | c7b5a689 |
 | `\ex{bird}{reagge}{3}` | 46.02 | 7196832a |
 | `\lvl{bird}{reagge}{3}{simple}` | 52.32 | 7196832a |
 | `\lvl{bird}{reagge}{3}{moderate}` | 37.50 | 7196832a |

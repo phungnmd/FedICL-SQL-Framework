@@ -30,6 +30,7 @@ right only in the second.
   | 1 | 2,011 | 34.94 | 35.66 | 34.81 | 7.76 (206 / 87, p 2.7e-12) | 13.95 (289 / 75) | `d2416af7` |
   | 2 | 1,595 | 34.35 | 37.35 | 37.68 | 4.89 (157 / 82, p 1.4e-06) | 11.08 (250 / 80) | `1686ec94` |
   | 3 | 2,080 | 37.87 | 39.63 | 38.98 | 3.59 (133 / 78, p 0.00019) | 9.78 (213 / 63) | `2158a276` |
+  | 4 | 683 | 31.23 | 32.14 | 34.16 | 8.41 (212 / 83, p 3.6e-14) | 14.60 (298 / 74) | `c7b5a689` |
 
   Mean of the three at epoch 3: 37.16. The best local row so far,
   client 3 at epoch 2 (39.63), is 2.93 below FedAvg SFT at 4 rounds
@@ -38,6 +39,9 @@ right only in the second.
   client 3 46.16 / 29.96 / 22.07 (FedAvg SFT round 4: 51.35 / 29.96 /
   26.90). An epoch trained in 20 min on client 2 and 31 min on client
   3; peak reserved 12.55 and 12.61 GiB.
+  Client 4 added at 18:16 (pulled to `d4eaf1b3`, published 17:21): 12
+  min an epoch, peak reserved 17.94 GiB; mean of the four at epoch 3:
+  36.41. Client 5 (3,059 rows) runs since 17:21.
 - For `bird_local_k2` (queued only if the best client is within about
   2 points of FedAvg SFT at 4 rounds): the three clients read are 3.59
   to 7.76 below at epoch 3. Clients 4 and 5 are left.
