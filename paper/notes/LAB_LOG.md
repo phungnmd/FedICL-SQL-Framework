@@ -5,6 +5,57 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (16:45): `bird_iid_sft/round_4` and local SFT of BIRD clients 2 and 3 read
+
+Pulled `fedicl-sql` to `3508de3c` (last result published 16:26). All
+rows on BIRD dev, exact McNemar, questions as right only in the first /
+right only in the second.
+
+- `bird_iid_sft/round_4` (`e1d0a5b7`, `3359f6b0`, published 12:58 and
+  13:06): 42.50 (simple 50.05, moderate 32.76, challenging 25.52; 264
+  execution errors, 618 wrong results), after 38.46, 41.40 and 42.76.
+  Level with alpha 0.1 at round 4 (42.57; 65 / 66, p 1.0) and with its
+  own round 3 (37 / 41, p 0.73). By round against alpha 0.1 (38.85,
+  42.70, 43.68, 42.57): -0.39, -1.30 (p 0.067), -0.91 (p 0.25), -0.07.
+  FedAvg SFT reaches the same level on the IID partition as on alpha
+  0.1: the partition costs it nothing on BIRD dev. The round was
+  trained in two calls: the call that published trained the rest of
+  client 4 (14 min) and client 5 (25 min), so it began near 12:15, and
+  the first call stopped near 06:00 inside client 4.
+- Local SFT (`bird_local`), 3 epochs each, the row of the paper reads
+  epoch 3:
+
+  | Client | Rows | Epoch 1 | Epoch 2 | Epoch 3 | FedAvg SFT at 4 rounds (42.57) above epoch 3 | The method (48.76) above epoch 3 | Commit |
+  |---|---|---|---|---|---|---|---|
+  | 1 | 2,011 | 34.94 | 35.66 | 34.81 | 7.76 (206 / 87, p 2.7e-12) | 13.95 (289 / 75) | `d2416af7` |
+  | 2 | 1,595 | 34.35 | 37.35 | 37.68 | 4.89 (157 / 82, p 1.4e-06) | 11.08 (250 / 80) | `1686ec94` |
+  | 3 | 2,080 | 37.87 | 39.63 | 38.98 | 3.59 (133 / 78, p 0.00019) | 9.78 (213 / 63) | `2158a276` |
+
+  Mean of the three at epoch 3: 37.16. The best local row so far,
+  client 3 at epoch 2 (39.63), is 2.93 below FedAvg SFT at 4 rounds
+  (126 / 81, p 0.0021) and level with FedAvg SFT after one round
+  (38.85; p 0.47). Epoch 3 by level: client 2 45.19 / 27.16 / 23.45,
+  client 3 46.16 / 29.96 / 22.07 (FedAvg SFT round 4: 51.35 / 29.96 /
+  26.90). An epoch trained in 20 min on client 2 and 31 min on client
+  3; peak reserved 12.55 and 12.61 GiB.
+- For `bird_local_k2` (queued only if the best client is within about
+  2 points of FedAvg SFT at 4 rounds): the three clients read are 3.59
+  to 7.76 below at epoch 3. Clients 4 and 5 are left.
+- Cards. One chain has published since 13:06 (`bird_local` clients 2
+  and 3). `bird_iid_k2/round_1` is ready since 00:47 and stands before
+  `bird_local` in the file, and the publishing worker passed over it at
+  13:06; a worker passes over a ready task only when another live
+  worker holds it or it carries a failed marker. So either the worker
+  that published `bird_k0/round_4` at 12:18 runs it (a round of that
+  kind took 7 h 50 min, `bird_k2/round_1`: publication near 20:10,
+  estimate) or it failed. Not confirmed: the status command shows it.
+- Paper: `make numbers` fills the FedAvg SFT cell of the IID row of
+  Table 6 (42.50) and the macros of local clients 2 and 3; no sentence
+  changes. 9 rows still wait: local clients 4 and 5, centralized SFT,
+  FedProx SFT, the method on IID, both alpha 0.5 lines. 23 and 9 pages,
+  lint 0 STOP.
+
+
 ## 2026-11-30 (13:04): the kept reviewer read the revision of the day; wording fixed on its points
 
 The kept reviewer (`tmp.QhmK21oy`, turn 23, PDFs of `0d32df8`; report
