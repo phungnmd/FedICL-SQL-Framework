@@ -32,16 +32,15 @@ in a way that the pair shows directly, such as a name absent from the
 schema, whereas one that executes and returns another result can differ
 from it in how it interprets the question.
 
-The effect of the warm-up rounds shows under a test suite. With them,
-the share of the predictions correct under EX that a suite rejects
-stays close to that of FedAvg SFT. Started from the pretrained model,
-the preference rounds leave it close to that of the pretrained model,
-and their TS is lower, by \tsgap{bird}{k2}{3}{k0}{3} points on BIRD dev
-after three rounds and \tsgap{spiderdev}{k0}{4}{k2}{4} on Spider dev
-after \setting{rounds.total}; on Spider dev and its variants with a
-test suite, they then gain no TS points over FedAvg SFT
-(Section~\ref{sec:perturbed}), so the warm-up rounds are part of the
-default configuration. Our reading is that the correct sample of a pair
+Without the warm-up rounds, \method{} after \setting{rounds.total}
+rounds is \gap{bird}{k0}{4}{k2}{4} EX points lower on BIRD dev and
+\tsgap{spiderdev}{k0}{4}{k2}{4} to \tsgap{realistic}{k0}{4}{k2}{4} TS
+points lower on every set with a test suite. With them, the share of the
+predictions correct under EX that a suite rejects stays close to that of
+FedAvg SFT. Started from the pretrained model, the preference rounds
+leave it close to that of the pretrained model, and on Spider dev and
+its variants with a test suite they then gain no TS points over FedAvg
+SFT (Section~\ref{sec:perturbed}). Our reading is that the correct sample of a pair
 is a query that the model itself generated, so that a preference round
 reinforces the forms by which the model already reaches a correct
 result: started from the pretrained model, these are its forms, of which

@@ -2,6 +2,24 @@
 
 ## Status
 
+Read 2026-11-30, 12:50 (`fedicl-sql` `f95ac4f1`, published 12:18; suite
+scored on the Mac, `68a66c87`): `bird_k0/round_4`, the BIRD line
+without warm-up rounds at 4 total rounds, is 45.70 on BIRD dev and
+37.87 on the generated suite. Against the method (48.76; 41.59): 3.06
+below under EX (p 0.0021) and 3.72 below under the suite (p 0.00015).
+Against FedAvg SFT (42.57; 36.70): 3.13 above under EX (p 0.0047) and
+1.17 above under the suite (p 0.29). The suite rejects 17.1% of its
+EX-correct predictions (the method 14.7%, FedAvg SFT 13.8%, the
+pretrained model 17.0%). By the rule of 06:55 BIRD dev joins the
+4-round statements, and the paper is updated: the row "No warm-up
+rounds" stands in the block of 4 rounds of Table 4 and Table S6, on
+both benchmarks; Sections 5.3 and 5.5, the Discussion, the abstract,
+the introduction and the conclusion state the warm-up rounds after 4
+rounds (`LAB_LOG.md`, same time). The line `bird_k0` is finished.
+Since 03:41 (`bird_iid_sft/round_3`) only this line has published: no
+row of `bird_iid_sft`, `bird_local` or another line came in 8.5 h, so
+one card seems to have no worker (step 1 of `Run now` shows it).
+
 Queued 2026-11-30, 08:14 (owner; `fedicl-sql` `6bb25431`, pushed):
 `bird_prox`, FedProx SFT rounds 1 to 4 on the BIRD clients of the main
 split, a fifth baseline of Table 3 (BIRD block). It is the line of
@@ -19,28 +37,8 @@ Read 2026-11-30 morning (`fedicl-sql` `6e216115`, published 04:47):
 rounds, is 45.31 on BIRD dev: 0.91 below `bird_k2/round_1` (46.22;
 p 0.42) and 1.63 above `bird_sft/round_3` (43.68; p 0.15). On the
 generated suite (scored on the Mac, `df934cc4`) it is 36.83: 2.22 below
-the method (39.05; p 0.034) and 0.39 below FedAvg SFT (37.22). By the
-rule set before the result this is "below without a separation", and
-`bird_k0/round_4` (about 8 h) moves into the queue: done on
-2026-11-30 (owner; `fedicl-sql` `9232969d`, pushed), after round 3 of
-its line, ahead of the tasks that wait. A worker reads the new queue
-at its next pull (each publication pulls); no restart is needed. It is
-read at 4 rounds against `bird_k2/round_2` (48.76; suite 41.59) and
-`bird_sft/round_4` (42.57; suite 36.70), under EX and on the suite: it
-fills the BIRD dev cells of the row without warm-up rounds in Table 7
-and Table S7. At the read, on the Mac: pull, score the suite
-(`scripts.score_test_suite`, as for round 3), `make numbers`, `make`. The
-read decides how the paper treats the warm-up rounds (owner,
-2026-11-30, 06:55): they stay a component with a stated role under
-test-suite accuracy, as written now (Section 5.5, the table of the
-share a suite rejects). If on BIRD dev after 4 rounds the line without
-warm-up rounds is still below the method under the suite, with a
-larger rejected share, BIRD dev joins the 4-round statements. If that
-difference is gone, the proposal to the owner is to state the warm-up
-rounds as a setting and keep only "the gain holds under test-suite
-accuracy". Not confirmed at 06:42: whether a card has started the
-task (no publication since 04:47, before the push of the queue;
-step 1 of `Run now` shows it). Also read: `bird_iid_sft/round_3` is 42.76 on BIRD dev
+the method (39.05; p 0.034) and 0.39 below FedAvg SFT (37.22). Round 4 of the line was queued on it and is read above.
+Also read: `bird_iid_sft/round_3` is 42.76 on BIRD dev
 (`9ee9371d`, 03:41; alpha 0.1 at round 3: 43.68).
 
 Two cards ran at once on the evening of 2026-11-29 (read from the
@@ -96,7 +94,7 @@ does not hold):
 | 2 | `pooled_k2` rounds 1 and 2 with their evaluations, `pooled_dev/*` (Spider dev) | Table 4, Spider: Clients pooled (the DPO + NLL rounds at one site, no aggregation) | done 2026-11-29 04:23 (77.08, 78.95 test) |
 | 3 | `deepseek13b_sft` rounds 3 and 4, `deepseek13b_k2/round_2`, their rows on Spider dev and the variant sets (`deepseek13b_dev/*`, `deepseek13b_var/*`) | Table 5, Spider: DeepSeek-Coder-1.3B, the third model | done 2026-11-29 11:44 (76.20 against 70.80) |
 | first | `bird_k0/round_3` with its evaluation (queued 2026-11-29 night) | Table 4, BIRD: No warm-up rounds, 3 rounds; Table S6 under test-suite accuracy | done 2026-11-30 04:47 (45.31; suite 36.83) |
-| first | `bird_k0/round_4` with its evaluation (queued 2026-11-30) | Table 7 and Table S7, BIRD dev: no warm-up rounds at 4 rounds, EX and test-suite accuracy | 8 h |
+| first | `bird_k0/round_4` with its evaluation (queued 2026-11-30) | Table 4, Table S6, Table 7 and Table S7, BIRD dev: no warm-up rounds at 4 rounds, EX and test-suite accuracy | done 2026-11-30 12:18 (45.70; suite 37.87) |
 | 4 | `bird_iid_sft` rounds 2 to 4, `bird_iid_k2` rounds 1 and 2 | Table 6, BIRD: IID | 25 h (`iid_sft/round_3` on Spider and `bird_iid_sft/round_1` are published) |
 | 5 | `bird_local/client_1` to `client_5` | Table 3, BIRD: Local SFT (mean, lowest and highest client) | 11.5 h |
 | 6 | `bird_a05_sft` rounds 1 to 4, `bird_a05_k2` rounds 1 and 2 | Table 6, BIRD: alpha 0.5, 5 clients | 28 h |
@@ -104,21 +102,10 @@ does not hold):
 | 7b | `bird_prox` rounds 1 to 4, each with its evaluation (queued 2026-11-30) | Table 3, BIRD: FedProx SFT (mu 0.01); Table S5: its test against the method | 11.5 h |
 | 8 | `bird_a05k10_sft` rounds 1 to 4, `bird_a05k10_k2` rounds 1 and 2 (optional: runs only if a card is free) | Table 6, BIRD: alpha 0.5, 10 clients; the row leaves the table if it does not run | 28 h |
 
-About 118.5 GPU hours left for `bird_k0/round_4` and rows 4 to 8 with row 7b as counted on 2026-11-29, less what has run since (estimate; 90.5 without row 8): all of it in wall time on one card, near half on two (estimate). The parked
+About 110.5 GPU hours left for rows 4 to 8 with row 7b as counted on 2026-11-29, less what has run since (estimate; 82.5 without row 8): all of it in wall time on one card, near half on two (estimate). The parked
 lines are 74.5 h.
 
-How `bird_k0/round_3` is read (set before the result, 2026-11-29): at 3
-total rounds against the method, `bird_k2/round_1` (46.22), with the
-adjusted p of Table 4. Below the method with an adjusted p under 0.05:
-the row carries the claim on BIRD (`CLAIMS.md`, B5), the marked guess
-of Section 5.3 becomes a result, round 4 stays parked. Level with the
-method or above it: the BIRD claim is dropped, Section 5.3 states the
-number of warm-up rounds as a setting, the owner decides whether the
-method on BIRD is written without warm-up rounds. Below without a
-separation: `bird_k0/round_4` (about 8 h) moves from
-`queues/parked.toml` into the queue, read against `bird_k2/round_2`
-(48.76). At the read, on the Mac: pull, score the test suite of BIRD
-dev for the new row, `make numbers`, `make`. The manuscript does not wait for any of them: it is
+The manuscript does not wait for any of them: it is
 completed with placeholders and marked guesses (`AGENTS.md`, Writing).
 
 Read 2026-11-28 on BIRD dev (`LAB_LOG.md`): at 4 rounds the method
@@ -531,9 +518,6 @@ estimates).
     4 and the method, 2 h;
   - `spider_sets_var/*`, `qwen05b_var/*`: Spider-Syn, Realistic and DK,
     the 1.5B rows by round and the ten 0.5B rows, evaluations only, 2 h;
-  - `bird_k0/round_4` with its evaluation: BIRD, no warm-up rounds at 4
-    total rounds, 8 h; it waits for the read of `bird_k0/round_3` (rule
-    in `Status`);
   - `iid_sft/round_4`, `iid_k2/*`, `a05_*`, `a05k10_*`: the federated
     setups on Spider (parked 2026-11-29, owner: they run on BIRD), 8 h,
     13 h and 13 h; the IID blocks go back after `iid_sft/publish_eval_3`.

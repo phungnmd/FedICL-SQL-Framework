@@ -75,8 +75,8 @@ TEXT_DIFFS = [
     ("spider", MAIN, "fedavg", ROUNDS, "fedavgp", ROUNDS),
     ("spider", MAIN, "fedavg", ROUNDS, "k0", ROUNDS),   # the method with 0 and 3 warm-up rounds against
     ("spider", MAIN, "fedavg", ROUNDS, "k3", ROUNDS),   # FedAvg SFT on Spider test (B5, Section 5.3)
-    ("bird", MAIN, "fedavg", WARMUP, "k0", WARMUP),     # two preference rounds without warm-up against
-                                                        # two FedAvg SFT rounds on BIRD dev (B5)
+    ("bird", MAIN, "fedavg", ROUNDS, "k0", ROUNDS),     # the method without warm-up rounds against FedAvg
+                                                        # SFT on BIRD dev (B5, Sections 5.3 and 5.5)
     ("spider", MAIN, "k0", 3, "k2", 3),                 # with and without warm-up rounds after three rounds
                                                         # on Spider test (C4)
 ]
@@ -413,6 +413,8 @@ ABLATION = [
         ("No preference term", "rft", ("bird",)),
         # the two preference rounds on the union of the clients' data, without aggregation (B7)
         ("Preference rounds at one site", "pooled", ("spider",)),
+        # the method from the pretrained model: every round a preference round, no warm-up round
+        ("No warm-up rounds", "k0", None),
     ]),
     (f"{ROUNDS - 1} rounds", ROUNDS - 1, [
         ("\\method", "k2", None),
@@ -420,9 +422,6 @@ ABLATION = [
         ("FedAvg SFT, preference-round settings", "fedavgp", None),
         ("No NLL term", "feddpo", None),
         ("No preference term", "rft", None),
-        # the method from the pretrained model: three preference rounds, no warm-up round (owner,
-        # 2026-11-29). The row is on BIRD dev; Section 5.3 gives the Spider test values in the text.
-        ("No warm-up rounds", "k0", ("bird",)),
     ]),
 ]
 

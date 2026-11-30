@@ -18,8 +18,9 @@ It is above FedDPO by \gap{bird}{k2}{4}{feddpo}{4} points on BIRD dev
 and \gap{spider}{k2}{4}{feddpo}{4} on Spider test and, on Spider test,
 above centralized SFT on the pooled data of the clients by
 \gap{spider}{central}{3}{k2}{4} points. The gain over FedAvg SFT holds
-under TS, and the warm-up rounds keep the share of the predictions
-correct under EX that a test suite rejects close to that of FedAvg SFT.
+under TS, and without the warm-up rounds TS is
+\tsgap{bird}{k0}{4}{k2}{4} points lower on BIRD dev and
+\tsgap{spiderdev}{k0}{4}{k2}{4} on Spider dev.
 Its predictions contain about
 half as many execution errors as those of FedAvg SFT. Communication is
 unchanged, since a client uploads an adapter of the same size as in

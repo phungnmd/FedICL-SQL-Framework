@@ -5,6 +5,63 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (12:50): `bird_k0/round_4` read; on BIRD dev after 4 rounds the warm-up rounds raise EX and test-suite accuracy
+
+- `bird_k0/round_4` (`fedicl-sql` `c114744c`, `f95ac4f1`, published
+  12:08 and 12:18), BIRD dev, 4 total rounds, no warm-up: EX 45.70
+  (simple 52.86, moderate 38.15, challenging 24.14; 160 execution
+  errors, 673 wrong results), after 41.85, 43.02 and 45.31 at rounds 1
+  to 3. TS on the generated suite, scored on the Mac
+  (`audits/protocol_v2/test_suite/qwen15b_bird_dev_k0_r4`, `68a66c87`;
+  EX of the three rows reproduced): 37.87.
+
+  | Against, at 4 rounds | EX | Difference | Questions | p | TS | Difference | Questions | p |
+  |---|---|---|---|---|---|---|---|---|
+  | The method (`bird_k2/round_2`) | 48.76 | 3.06 below | 89 / 136 | 0.0021 | 41.59 | 3.72 below | 82 / 139 | 0.00015 |
+  | FedAvg SFT (`bird_sft/round_4`) | 42.57 | 3.13 above | 163 / 115 | 0.0047 | 36.70 | 1.17 above | 140 / 122 | 0.29 |
+
+  On the 1,452 questions with a counted variant the method is 4.27
+  above under TS (p 1.9e-5). Share of EX-correct predictions that the
+  suite rejects: 17.1% (120 of 701), against 14.7% for the method,
+  13.8% for FedAvg SFT and 17.0% for the pretrained model; by round
+  19.9, 18.0, 18.7, 17.1.
+- Reading. From round 3 to round 4 the line without warm-up rounds
+  gains 0.39 EX points and the method 2.54, so the difference under EX,
+  0.91 at 3 rounds (p 0.42), is 3.06 at 4. By the rule of 06:55 (below
+  the method under the suite, with a larger rejected share) BIRD dev
+  joins the 4-round statements. On BIRD dev the warm-up rounds now
+  carry half of the EX gain over FedAvg SFT (3.06 of 6.19) and three
+  quarters of the TS gain (3.72 of 4.89). On Spider nothing changes:
+  EX level at 4 rounds (78.02 against 78.20 on Spider test), TS 3.20 to
+  5.11 lower without them on the sets of the official suite.
+- Paper (decided in the session, on the result): the warm-up rounds
+  are stated after 4 rounds, as every result of the paper. Table 4 and
+  Table S6: the row "No warm-up rounds" moves to the block of 4 rounds,
+  on BIRD dev (45.70, 3.06 below) and Spider test (78.02, 0.18 below);
+  its values at 2 and 3 rounds leave the paper. Section 5.3: "The
+  warm-up rounds raise EX on BIRD dev after 4 rounds", with the row.
+  Section 5.5: the share on BIRD dev at 4 rounds beside that of the
+  pretrained model; TS lower on the four sets; on BIRD dev the line
+  without warm-up rounds keeps 1.17 of its 3.13 EX points over FedAvg
+  SFT under the suite, against 4.89 of 6.19 for the method. Discussion,
+  abstract, introduction and conclusion: the effect in points (TS 3.72
+  lower on BIRD dev and 3.20 on Spider dev without them); the share
+  stays in the introduction and the Discussion as the reason. Before,
+  these places carried the share alone; that form still holds. Section
+  S7: the rejected count and the form of the predictions at 4 rounds.
+  `CLAIMS.md`: B5, C4, limit 5, decided 3. No p is printed for the row,
+  so the text has points and no significance word. 23 and 9 pages, lint
+  0 STOP.
+- Not changed: no EX gain of the warm-up rounds on Spider; Spider-DK
+  stays 3.55 higher without them (printed in Table 6); on Spider dev at
+  3 rounds the line without them is above the method (notes only).
+- Queue: the line `bird_k0` is finished. Since 03:41
+  (`bird_iid_sft/round_3`) only it has published (04:38 to 04:47,
+  12:08 to 12:18); no row of `bird_iid_sft`, `bird_local` or another
+  line in those 8.5 h, so one card seems to be without a worker. Not confirmed: the status command
+  shows it.
+
+
 ## 2026-11-30 (08:14): FedProx SFT on BIRD queued, before the line of 10 clients (owner; queue `6bb25431`)
 
 Owner, on a read of the risks left in the paper: the setup is non-IID
