@@ -228,6 +228,17 @@ deviate.
   for a reviewer. A true sentence whose test a table prints is not
   misleading: a reviewer's point that would only weaken it is noted,
   not proposed as a fix (owner, 2026-11-29).
+- No defensive writing (owner, 2026-11-30). A part of the method is
+  stated by what it does, on the measure where its effect shows, never
+  by what it leaves unchanged ("EX stays within a point"). When a
+  sentence is true only with a hedge or with a scope the reader cannot
+  resolve where it stands ("at the rounds compared"), the fix is
+  another claim, the one that holds as written, not a narrower wording
+  of the weak one. The abstract, the introduction, the contributions
+  and the conclusion carry only such claims; a comparison that needs
+  its rounds or sets named is made once, in the results section beside
+  the table that names them. A limit in `CLAIMS.md` bounds the strength
+  of a claim; it is not a sentence to print.
 - `PIPELINE_NEXT.md` answers on its first screen what to run now and
   what is running: `Status`, `Run now` (numbered steps, one full command
   each, what to send back), `Running and queued`, `Reference`. No

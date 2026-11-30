@@ -174,7 +174,16 @@ Spider-Syn of D4, the Spider-DK row of B5, and C2 outside Section 5.2.
    and none for the weights of the average. Their effect is stated
    on the share of EX-correct predictions that a suite rejects and
    under test-suite accuracy, at the rounds compared (B5, C4), never
-   from rows of unequal total rounds.
+   from rows of unequal total rounds. Since 2026-11-30 (owner: no
+   defensive writing, `AGENTS.md`, Writing) the abstract, the
+   introduction and the conclusion state it on the share alone, in the
+   positive form ("the warm-up rounds keep the share close to that of
+   FedAvg SFT"), which holds on every set and after every round scored;
+   no sentence there says that EX is unchanged, and none carries "at
+   the rounds compared". The comparisons under EX and TS with their
+   rounds stand in Sections 5.3 and 5.5 beside their tables; the
+   paragraph of Section 5.3 opens on the questions without a correct
+   sample, and the Discussion opens on the share.
 6. C2: wrong results do not fall against FedAvg SFT.
 7. "To our knowledge" on the first contribution, and its scope is
    federated training for Text-to-SQL. FL4SP is the earlier federated

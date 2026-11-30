@@ -5,6 +5,35 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (morning, after 06:55): no defensive writing; the warm-up rounds stated by what they do (owner)
+
+Owner, after an assessment of the warm-up rounds and of test-suite
+accuracy (both stay): the sentence on the warm-up rounds in the
+abstract, the introduction and the conclusion is changed, and the rule
+is written so that such sentences are not written again.
+
+- Before: "without the warm-up rounds, EX on both stays within a point
+  at the rounds compared, but a test suite rejects a larger share of the
+  predictions correct under EX, and test-suite accuracy is lower". It
+  told the reader of the abstract that a component has no EX effect and
+  carried a scope phrase that cannot be resolved there.
+- Now, in the three places: the warm-up rounds keep the share of the
+  predictions correct under EX that a test suite rejects close to that
+  of FedAvg SFT (the introduction adds the preference rounds started
+  from the pretrained model, which leave it close to that of the
+  pretrained model). This form holds on every set and after every round
+  scored (entry of about 06:20).
+- Same pattern, same topic: the paragraph of Section 5.3 no longer
+  opens on "change EX by less than a point" but on the questions
+  without a correct sample (a sentence it already had, moved up; the
+  rows and their differences are unchanged); the Discussion opens on
+  the share and no longer restates the EX comparison. The comparisons
+  under EX and TS with their rounds stay in Sections 5.3 and 5.5, beside
+  their tables. No number changed; no other part of the paper was read
+  for the pattern.
+- Rule: `AGENTS.md`, Writing, "No defensive writing"; `CLAIMS.md`,
+  limit 5.
+
 ## 2026-11-30 (06:55): the warm-up rounds stay a component of the method; `bird_k0/round_4` decides how far (owner)
 
 Owner, asked why the warm-up rounds are kept: keep them as written
