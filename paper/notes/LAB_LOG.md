@@ -5,6 +5,48 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-01 (03:30): a referee read with a research phase, and three follow-ups
+
+No GPU run. An isolated session (Fable 5.2, effort high, template
+`referee` of the cold-session skill, told to take the numbers as
+complete and stable) read `main.pdf` and `supplement.pdf`, researched
+the journal and the related work first, and recommends major revision
+with no new method work
+(`paper/manuscript/cold_reviews/2026-12-01_referee_fable/`). Its major
+points: (1) the claim against centralized SFT (the row at one site is
+0.75 above the method; SPFT-SQL prints 78.0 on Spider test for SFT of
+the same model); (2) the split of the BIRD gain by tables and columns is
+in the supplement only, and the BIRD suite is ours; (3) the statements
+and the repository are placeholders.
+
+Three Opus agents followed, nothing in the manuscript changed:
+
+- `sft_level_scan_2026-12-01.md`: ExSPIN (Entropy 2025, the same five
+  authors as SPFT-SQL, the same model and Spider test set) prints for
+  the 1.5B model without training 58.4 on Spider test and 20.2 on BIRD
+  dev, where SPFT-SQL prints 72.3 and 40.6 (read from the bars of its
+  figures by the agent; not checked again). Our levels (68.05, 29.47)
+  sit with the other published rows (BIRD 27.44 to 28.6; Spider test
+  67.61 and 69.2). SPFT-SQL's prompt, decoding and code were not found.
+- `citation_audit_2026-12-01.md`: 10 of the 42 cited entries are
+  preprints (the five CMC papers read: 3% to 28%). Published versions
+  exist for Think2SQL (TMLR 2026, another title, trained with DAPO) and
+  pFedDPO (AAAI Symposium Series 2026); PubSwap was a workshop poster at
+  ICML 2026. `sheng2025slmsql` has the main-proceedings title and is in
+  Findings; the `@misc` entries print "et al..".
+- `audits/bird_form_audit_2026-12-01/`: 100 of the method's 191 correct
+  predictions on other tables or columns (BIRD dev, round 4), judged by
+  an agent with a counterexample run for every coincidence: 76
+  equivalent, 8 right another way, 16 coincidences (95% interval 11.5%
+  to 22.0% of the 191). The suite rejects 13 of the 16 and 18 of the 84
+  correct ones; 28 of the 100 differ only by `COUNT(*)` against
+  `COUNT(key)`. The judge is not a human.
+
+Skill: the cold-session skill has the template `referee`, and a prompt
+may be written by the main session for a role no template covers
+(owner, 2026-12-01).
+
+
 ## 2026-11-30 (23:57): `bird_iid_k2` rounds 1 and 2 read; the IID line on BIRD is finished
 
 Pulled `fedicl-sql` to `31793cbc` (last result published 23:54). BIRD
