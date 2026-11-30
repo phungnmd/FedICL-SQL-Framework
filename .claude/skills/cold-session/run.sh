@@ -162,7 +162,7 @@ Files in your working directory:$names"
 fi
 
 claude_args
-mkdir -p "$outdir"
+mkdir -p "$outdir"; outdir="$(cd "$outdir" && pwd)"  # absolute: a turn runs inside the session directory
 stamp="$(date +%Y-%m-%d_%H%M)"; ext=md; [ "$write" = 0 ] || ext=log
 dirs=(); pids=(); outs=(); sids=(); fdirs=()
 
