@@ -31,10 +31,19 @@ in its scratchpad.
    paragraph on the bar of CMC (owner, 2026-11-28; facts from
    `paper/notes/JOURNAL_BAR.md`): reviews are judged at that journal's level,
    and requests beyond it are listed apart. Another journal (`-j`) needs its
-   own paragraph. Do not write your own prompt, add context, name the
-   weaknesses you expect, or summarize the paper; that is the framing this
-   skill exists to remove. If the owner's question needs a new template, show
-   it to the owner before using it.
+   own paragraph. For a full referee read with a research phase first:
+   `-t referee -w` (owner, 2026-12-01). That session finds the bar of the
+   journal and the related work on the web itself, saves `research_notes.md`,
+   then writes `report.md`; the template carries no bar paragraph, and tells
+   the reviewer to take the numbers as complete and stable.
+   When the owner asks for a role or a task no template covers, this session
+   writes the prompt (owner, 2026-12-01): the role, the task, its phases, the
+   output and the conditions the owner gave, as a new template or a file
+   passed with `-f`, so the output header records it; the report to the owner
+   says that the prompt is ours and where it is. Such a prompt still carries
+   nothing of the project: no context from the notes, no summary of the
+   paper, no weakness you expect, no decision to defend. That is the framing
+   this skill exists to remove.
 3. **Run** (in the background; a full review takes several minutes):
    ```bash
    .claude/skills/cold-session/run.sh -n 2 paper/manuscript/build/main.pdf
@@ -42,9 +51,20 @@ in its scratchpad.
    .claude/skills/cold-session/run.sh -q "<owner's words>" paper/figures/x.png
    ```
    `-n 2` or more gives independent reviewers; agreement between them is the
-   signal. Model defaults to Opus (project rule for delegated work); change it
-   only when the owner asks. Outputs go to `paper/manuscript/cold_reviews/`
-   with the prompt, file hashes and paper SHA in the header.
+   signal. Model defaults to Opus (project rule for delegated work); another
+   model or effort when the owner asks, for example
+   `-m claude-fable-5-2 -e high`. Outputs go to
+   `paper/manuscript/cold_reviews/` with the prompt, file hashes and paper SHA
+   in the header.
+   A session works freely inside its limits: it reads its files, searches and
+   fetches the web (unless `-N`), with `-w` writes notes and reports in its
+   directory (give `-o` a directory of its own), and takes as many steps as
+   it needs in a turn; `-k` gives it further turns. It has no Bash: a shell
+   would reach the files outside its directory.
+   ```bash
+   .claude/skills/cold-session/run.sh -t referee -w -m claude-fable-5-2 -e high \
+     -o paper/manuscript/cold_reviews/<date>_referee paper/manuscript/build/main.pdf paper/manuscript/build/supplement.pdf
+   ```
 4. **Report in two separate parts.** First what the reviewer(s) said, faithful
    and unsoftened, with the output path. Then, labelled as this session's view,
    where it agrees or conflicts with the notes and the current direction, with
