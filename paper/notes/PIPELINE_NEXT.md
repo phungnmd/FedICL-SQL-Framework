@@ -17,7 +17,18 @@ read at 4 rounds against `bird_k2/round_2` (48.76; suite 41.59) and
 `bird_sft/round_4` (42.57; suite 36.70), under EX and on the suite: it
 fills the BIRD dev cells of the row without warm-up rounds in Table 7
 and Table S7. At the read, on the Mac: pull, score the suite
-(`scripts.score_test_suite`, as for round 3), `make numbers`, `make`. Also read: `bird_iid_sft/round_3` is 42.76 on BIRD dev
+(`scripts.score_test_suite`, as for round 3), `make numbers`, `make`. The
+read decides how the paper treats the warm-up rounds (owner,
+2026-11-30, 06:55): they stay a component with a stated role under
+test-suite accuracy, as written now (Section 5.5, the table of the
+share a suite rejects). If on BIRD dev after 4 rounds the line without
+warm-up rounds is still below the method under the suite, with a
+larger rejected share, BIRD dev joins the 4-round statements. If that
+difference is gone, the proposal to the owner is to state the warm-up
+rounds as a setting and keep only "the gain holds under test-suite
+accuracy". Not confirmed at 06:42: whether a card has started the
+task (no publication since 04:47, before the push of the queue;
+step 1 of `Run now` shows it). Also read: `bird_iid_sft/round_3` is 42.76 on BIRD dev
 (`9ee9371d`, 03:41; alpha 0.1 at round 3: 43.68).
 
 Two cards ran at once on the evening of 2026-11-29 (read from the

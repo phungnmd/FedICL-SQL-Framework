@@ -5,6 +5,28 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (06:55): the warm-up rounds stay a component of the method; `bird_k0/round_4` decides how far (owner)
+
+Owner, asked why the warm-up rounds are kept: keep them as written
+(a component with a stated role under test-suite accuracy) and wait for
+`bird_k0/round_4`. The reasons on record: the comparison from the same
+start (from FedAvg SFT after 2 rounds on BIRD dev, a preference round
+adds 3.52 and a further FedAvg SFT round 0.98); on BIRD the line
+without warm-up rounds is level with FedAvg SFT after 2 rounds (43.02
+against 42.70) and 0.91 below the method after 3; the gain holds under
+a test suite with them; and they need no sampling (GPU time of the line
+without them is not measured cleanly). Under EX they give no gain, and
+two rows go the other way (Spider dev after 3 rounds, Spider-DK after
+4). Every row of the paper is measured with 2 warm-up rounds.
+
+At the read of `bird_k0/round_4`: if the line without warm-up rounds is
+still below the method under the suite on BIRD dev after 4 rounds, the
+statements of 4 rounds include BIRD dev; if not, the proposal is to
+state the warm-up rounds as a setting and keep "the gain holds under
+test-suite accuracy" alone. Queue order: the task is first among those
+that wait (`9232969d`, pushed 05:24); at 06:42 no publication since
+04:47, so no card had read the new queue yet.
+
 ## 2026-11-30 (about 06:20): a test suite for Spider test; the warm-up finding is stated on the share a suite rejects
 
 Spider test had no test-suite accuracy: the official suite covers the
