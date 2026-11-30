@@ -110,6 +110,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{bird}{k2}{4}` | 128 | 7fec4eae |
 | `\nwr{bird}{k2}{4}` | 658 | 7fec4eae |
 | `\ts{bird}{k2}{4}` | 41.59 | 7fec4eae |
+| `\ex{bird}{k2_iid}{4}` | 48.37 | 31793cbc |
+| `\lvl{bird}{k2_iid}{4}{simple}` | 55.68 | 31793cbc |
+| `\lvl{bird}{k2_iid}{4}{moderate}` | 39.44 | 31793cbc |
+| `\lvl{bird}{k2_iid}{4}{challenging}` | 30.34 | 31793cbc |
+| `\nerr{bird}{k2_iid}{4}` | 158 | 31793cbc |
+| `\nwr{bird}{k2_iid}{4}` | 634 | 31793cbc |
 | `\ex{bird}{local1}{3}` | 34.81 | d2416af7 |
 | `\lvl{bird}{local1}{3}{simple}` | 42.49 | d2416af7 |
 | `\lvl{bird}{local1}{3}{moderate}` | 23.49 | d2416af7 |
@@ -582,6 +588,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{fedavg}{4}{rft}{4}` | 53 | text |
 | `\tsgain{bird}{fedavg}{4}{rft}{4}` | +1.50 | text |
 | `\tsgap{bird}{fedavg}{4}{rft}{4}` | 1.50 | text |
+| `\gain{bird}{fedavg_iid}{4}{k2_iid}{4}` | +5.87 | Table 6 |
+| `\gap{bird}{fedavg_iid}{4}{k2_iid}{4}` | 5.87 | Table 6 |
+| `\nfix{bird}{fedavg_iid}{4}{k2_iid}{4}` | 160 | Table 6 |
+| `\nbrk{bird}{fedavg_iid}{4}{k2_iid}{4}` | 70 | Table 6 |
 | `\gain{bird}{feddpo}{3}{feddpo}{4}` | +0.52 | text |
 | `\gap{bird}{feddpo}{3}{feddpo}{4}` | 0.52 | text |
 | `\nfix{bird}{feddpo}{3}{feddpo}{4}` | 64 | text |
@@ -879,6 +889,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{fedavg}{4}{k0}{4}` | 163 | 115 | 0.0047 | 140 | 122 | 0.29 |  |
 | `{bird}{fedavg}{4}{k2}{4}` | 153 | 58 | 4.6e-11 | 131 | 56 | 4.2e-8 | 2.3e-10 |
 | `{bird}{fedavg}{4}{rft}{4}` | 94 | 53 | 9.1e-4 | 85 | 62 | 0.069 |  |
+| `{bird}{fedavg_iid}{4}{k2_iid}{4}` | 160 | 70 | 2.8e-9 |  |  |  |  |
 | `{bird}{feddpo}{3}{feddpo}{4}` | 64 | 56 | 0.52 | 49 | 69 | 0.08 |  |
 | `{bird}{feddpo}{4}{fixed}{4}` | 83 | 73 | 0.47 | 95 | 73 | 0.10 |  |
 | `{bird}{k0}{4}{k2}{4}` | 136 | 89 | 0.0021 | 139 | 82 | 1.5e-4 |  |

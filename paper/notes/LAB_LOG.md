@@ -5,6 +5,45 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (23:57): `bird_iid_k2` rounds 1 and 2 read; the IID line on BIRD is finished
+
+Pulled `fedicl-sql` to `31793cbc` (last result published 23:54). BIRD
+dev, exact McNemar, questions right only in the first / right only in
+the second.
+
+| Row | EX | Against | Difference | Commit |
+|---|---|---|---|---|
+| `bird_iid_k2/round_1` (3 rounds) | 46.41 | IID FedAvg SFT round 3 (42.76) | +3.65 (132 / 76, p 0.00013) | `c584c55c` |
+| | | its start, IID FedAvg SFT round 2 (41.40) | +5.01 (149 / 72, p 2.4e-07) | |
+| | | alpha 0.1, `bird_k2/round_1` (46.22) | +0.19 (72 / 69, p 0.87) | |
+| `bird_iid_k2/round_2` (4 rounds) | 48.37 | IID FedAvg SFT round 4 (42.50) | +5.87 (160 / 70, p 2.8e-09) | `31793cbc` |
+| | | its round 1 (46.41) | +1.96 (68 / 38, p 0.0046) | |
+| | | alpha 0.1, `bird_k2/round_2` (48.76) | -0.39 (65 / 71, p 0.67) | |
+
+- The gain over FedAvg SFT at 4 rounds is 5.87 on the IID partition
+  and 6.19 on alpha 0.1; both lines reach the same level at each
+  round. The partition changes neither FedAvg SFT nor the method on
+  BIRD dev.
+- Round 4 by level: simple 55.68, moderate 39.44, challenging 30.34;
+  158 execution errors, 634 wrong results.
+- Pairs: 11,696 in round 1, 7,012 in round 2; questions with no correct
+  sample 2,747 and 2,532 (of 9,428). Peak reserved 18.91 and 18.93 GiB
+  (client 2).
+- Times (from `timing.json`): round 1 sampled from 04:48, stopped
+  inside the labels of client 3 after 06:46 and went on from 13:01
+  (clients 3 to 5 sampled again), published 18:45; round 2 ran 18:53 to
+  23:45 (sampling 26 min, labels 2 h 53 min), evaluation 23:54.
+- `bird_local/client_5`: no epoch published since 17:21, although an
+  epoch of the other clients took 12 to 31 min. Its worker has likely
+  stopped (failed or closed); not confirmed, step 1 of `Run now` shows
+  it.
+- Paper: `make numbers` fills the method cell of the IID row of Table 6
+  (48.37, +5.87) and its test (160 / 70, p 2.8e-9); no sentence changes
+  (the paragraph of Table 6 is written when the alpha 0.5 rows come). 7
+  rows still wait: local client 5, centralized SFT, FedProx SFT, both
+  alpha 0.5 lines. 23 and 9 pages, lint 0 STOP.
+
+
 ## 2026-11-30 (16:45): `bird_iid_sft/round_4` and local SFT of BIRD clients 2 and 3 read
 
 Pulled `fedicl-sql` to `3508de3c` (last result published 16:26). All

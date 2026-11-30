@@ -11,7 +11,6 @@ Table 6 | BIRD dev | Qwen2.5-Coder-1.5B | fedavg_a05 | round 4
 Table 6 | BIRD dev | Qwen2.5-Coder-1.5B | fedavg_a05k10 | round 4
 Table 6 | BIRD dev | Qwen2.5-Coder-1.5B | k2_a05 | round 4
 Table 6 | BIRD dev | Qwen2.5-Coder-1.5B | k2_a05k10 | round 4
-Table 6 | BIRD dev | Qwen2.5-Coder-1.5B | k2_iid | round 4
 
 Table S5, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | central | round 3
 Table S5, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | fedprox | round 4
