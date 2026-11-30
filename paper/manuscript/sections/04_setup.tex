@@ -89,6 +89,11 @@ baseline.
 are the warm-up rounds of \method, so that the two share that model
 exactly. On Spider, it also runs a fifth round, which gives it more GPU
 time than \method{} uses (Section~\ref{sec:cost}).
+\textit{FedProx SFT}~\cite{li2020fedprox} is FedAvg SFT on the BIRD
+clients with a proximal term that keeps the adapter of a client close to
+the global model of the round, with coefficient $\mu =
+\setting{fedprox.mu}$, the default of
+OpenFedLLM~\cite{ye2024openfedllm}.
 \textit{FedDPO}~\cite{ye2024openfedllm} trains every
 client in every round on one fixed preference dataset against one fixed
 reference model with the DPO loss alone. As the clients hold no

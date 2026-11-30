@@ -213,14 +213,16 @@ Baselines (main table, BIRD dev first, Spider test next to it):
 | Local SFT | each client alone; mean, minimum and maximum over the 5 clients | running (`bird_local`); client 1 after 1 and 2 epochs: 34.94, 35.66 on BIRD dev, 6.91 below FedAvg SFT at 4 rounds (p 9.6e-11); epoch 3 and four clients left | not planned (curves defined; ready if a reviewer asks) |
 | Centralized SFT | the union of the clients, 3 epochs | queued (`bird_central`, seventh: an upper-bound reference), about 8.5 h | run |
 | FedAvg SFT | gold SQL, FedAvg, rounds 1 to 4 | run | run |
+| FedProx SFT | FedAvg SFT with the proximal term of FedProx, mu 0.01 (the default of the OpenFedLLM code), rounds 1 to 4 from the base student | queued 2026-11-30 (`bird_prox`, after `bird_central`), about 11.5 h (estimate) | not planned |
 | Federated DPO as published | pairs from the first DPO round's samples made once, reference fixed for all rounds, no NLL term (OpenFedLLM's FedDPO); same pair count | run (44.98 at 3 rounds, 45.50 at 4) | run: 73.59 at 3 rounds, 73.31 at 4 (4.89 below the method, p 2.1e-12; 1.40 below FedAvg SFT, p 0.11) |
 | Method | 2 FedAvg SFT rounds, then 2 DPO + NLL rounds | run (48.76) | run (78.20) |
 
-FedNTD and FedProx are not planned (FedProx ready if a reviewer asks,
-about 11.5 h on BIRD, mu not set): with local, centralized and FedAvg
-SFT and federated DPO as published the table has four baselines, within
+FedProx SFT on BIRD is queued since 2026-11-30 (owner): the setup is
+non-IID (alpha 0.1) and FedAvg SFT was the only supervised federated
+baseline. With local, centralized, FedAvg and FedProx SFT and federated
+DPO as published the BIRD block has five baselines, the upper end of
 the 4 to 5 of CMC's language-model papers (`JOURNAL_BAR.md`, section
-2).
+2). FedNTD is not planned.
 
 Ablations (BIRD dev, 4 rounds in all, from FedAvg SFT round 2; the
 Spider rows next to them are run, but for RFT round 2, parked):
@@ -298,7 +300,7 @@ of 16 samples (`bird_vote`), wrong-result rejects first on BIRD
 0.5B rows on Syn, Realistic and DK (`spider_sets_var`, `qwen05b_var`);
 66.5 h. The Spider setups (IID round 4 and the method, alpha 0.5 with 5
 and with 10 clients), 34 h, parked on 2026-11-29 when the setups moved
-to BIRD. Without queue lines: FedProx SFT on BIRD and on Spider,
+to BIRD. Without queue lines: FedProx SFT on Spider,
 k = 3 on BIRD, DeepSeek-Coder-1.3B on BIRD, `bird_k2/round_3` with `bird_sft/round_5`,
 the clients pooled on BIRD, local SFT on Spider.
 
@@ -402,7 +404,7 @@ Options, each tried only if the numbers below point to it:
 | Weights by question count | as FedAvg SFT | probe only; it gives weight to clients with nothing left to teach |
 | FedNova-style normalisation (Wang et al., NeurIPS 2020): each update divided by its number of local steps | local steps follow the pair count, which differs about 5 times across clients, so FedAvg drifts toward the clients with more steps | client updates diverge (cosine, norms) or the probe shows a gain |
 | Exact LoRA aggregation: A frozen and only B averaged (FFA-LoRA; the code has `restore_frozen_lora_a`), or FedEx-LoRA / FLoRA | the average of the factors is not the average of the products B A | `overall_relative_product_error` of the round records is large |
-| FedProx in the DPO rounds | client drift | likely redundant: the DPO term already keeps each client near its reference, the round's global model; as an SFT baseline not planned since 2026-11-28, ready if a reviewer asks |
+| FedProx in the DPO rounds | client drift | likely redundant: the DPO term already keeps each client near its reference, the round's global model; as an SFT baseline queued on BIRD since 2026-11-30 (`bird_prox`, mu 0.01) |
 | Server optimisers (FedAdam, FedYogi), SCAFFOLD | slow convergence, drift | not planned: few rounds; SCAFFOLD doubles the state |
 
 Read from every DPO round (already logged): the weight of each client,
@@ -460,9 +462,10 @@ cosine of client updates in SFT and DPO rounds measures it (phase 2).
    execution deciding whether the repair is kept? (`DPO_RESEARCH.md`,
    section 3.7.)
 6. Baselines with the new prompt: section 3.4. Local SFT runs 3 epochs,
-   as centralized SFT. FedProx is not planned since 2026-11-28; if a
-   reviewer asks for it, mu is to set first (0.0001 in Zhang et al. by our notes,
-   not checked in the paper again).
+   as centralized SFT. FedProx SFT is queued on BIRD since 2026-11-30 with
+   mu 0.01, the default of the OpenFedLLM code (`config.py`, `prox_mu`,
+   read 2026-11-30; the 0.0001 of Zhang et al. in our notes was not
+   checked in the paper).
 7. The client split. In `alpha_0.1/k5` the share of hard and extra
    questions runs from 20% to 60% across the clients, and the clients
    hold 734 to 3,479 questions (table in `LAB_LOG.md`, 2026-11-17). No

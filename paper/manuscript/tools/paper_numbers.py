@@ -48,6 +48,7 @@ TABCOLSEP = "3.5pt"  # the text is 131 mm wide; the default padding overfills it
 # ARMS in overview_results.py. Lines that no evaluation carries yet keep the names below:
 #   local1 .. local5   local SFT of each client, 3 epochs
 #   fedavg_iid, k2_iid, fedavg_a05, k2_a05, fedavg_a05k10, k2_a05k10   the other BIRD setups
+#   fedprox            FedProx SFT on the BIRD clients of the main split, 4 rounds (queued 2026-11-30)
 # The line fedavgp is FedAvg SFT rounds 3 and 4 from FedAvg SFT round 2 at the settings of the
 # preference rounds (learning rate, weight decay, warm-up, LoRA dropout): the control of Table 4.
 ROUNDS = 4          # total rounds of the main rows
@@ -229,12 +230,14 @@ def table_main(d: Data) -> str:
         levels = LEVELS.get(ds, SPIDER_LEVELS)
         pad = [""] * (4 - len(levels))
         fed = key(ds, "fedavg", ROUNDS)
-        # FedProx SFT, the second training seed and local SFT on Spider are not run (owner, 2026-11-28)
+        # FedProx SFT runs on BIRD (owner, 2026-11-30); the second training seed, local SFT on Spider
+        # and FedProx SFT on Spider are not run (owner, 2026-11-28)
         rows = [
             {"name": "No training", "key": key(ds, "base", 0), "ref": True},
             *([{"name": "Local SFT", "local": True, "ref": True}] if ds == "bird" else []),
             {"name": "Centralized SFT", "key": key(ds, "central", EPOCHS), "ref": True},
             {"name": "FedAvg SFT", "key": fed, "base": True},
+            *([{"name": "FedProx SFT", "key": key(ds, "fedprox", ROUNDS)}] if ds == "bird" else []),
             {"name": "FedDPO", "key": key(ds, "feddpo", ROUNDS)},
             {"name": "\\method", "key": key(ds, "k2", ROUNDS)},
         ]
@@ -536,14 +539,15 @@ def table_rounds(d: Data) -> str:
 # the row compared with): (set, model, line, round of the row the method after ROUNDS rounds is
 # compared with).
 HEADLINE = [
-    ("bird", MAIN, "fedavg", ROUNDS), ("bird", MAIN, "feddpo", ROUNDS), ("bird", MAIN, "central", EPOCHS),
+    ("bird", MAIN, "fedavg", ROUNDS), ("bird", MAIN, "fedprox", ROUNDS), ("bird", MAIN, "feddpo", ROUNDS),
+    ("bird", MAIN, "central", EPOCHS),
     ("spider", MAIN, "fedavg", ROUNDS), ("spider", MAIN, "feddpo", ROUNDS), ("spider", MAIN, "central", EPOCHS),
     ("spider", "qwen05", "fedavg", ROUNDS), ("spider", "dsc13", "fedavg", ROUNDS),
 ]
 # A pair is tested in one order, the one the other tables and the text use, so that it has one set of
 # macros: FedDPO against the method (Table 4), the method against the other rows.
 AGAINST_METHOD = ("feddpo",)
-COMPARED_NAME = {"fedavg": "FedAvg SFT", "feddpo": "FedDPO", "central": "Centralized SFT"}
+COMPARED_NAME = {"fedavg": "FedAvg SFT", "fedprox": "FedProx SFT", "feddpo": "FedDPO", "central": "Centralized SFT"}
 
 
 def table_tests(d: Data) -> str:

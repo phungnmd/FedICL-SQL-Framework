@@ -5,6 +5,48 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-11-30 (08:14): FedProx SFT on BIRD queued, before the line of 10 clients (owner; queue `6bb25431`)
+
+Owner, on a read of the risks left in the paper: the setup is non-IID
+(alpha 0.1) and the paper had two federated baselines, FedAvg SFT and
+FedDPO, so a reviewer of a federated paper asks first for FedProx; it
+runs before the line of 10 clients, which is beyond what the journal's
+federated papers vary (clients or alpha; alpha has three levels here).
+The other points of that read are left as they are (each part of the
+method shows on one benchmark; novelty; equal rounds against equal
+compute; the suite of BIRD dev is ours; one seed; the level on BIRD
+dev): the bar of the journal is met on each, and no run is added.
+
+- Line `bird_prox` (`fedicl-sql` `6bb25431`, pushed): FedProx SFT rounds
+  1 to 4 on the BIRD clients of `alpha_0.1/k5`, each with its
+  evaluation on BIRD dev, after `bird_central`. About 11.5 h
+  (estimate). All four rounds train: the term changes round 1 too, so
+  no round of `bird_sft` is shared.
+- mu = 0.01: the default of the OpenFedLLM code (`config.py`,
+  `prox_mu`; read 2026-11-30), whose client adds
+  `mu / 2 * ||w - w_global||^2` over the trainable parameters, the term
+  of `fedls_sql/training/lora_trainer.py`. Table 10 of its paper, which
+  lists the chosen coefficients, was not read verbatim. Not taken: the
+  0.0001 of Zhang et al. in `FEDERATED_DATA_SETUP.md`, never checked in
+  that paper.
+- Checks before queuing: the resolved setup recipe and the client
+  fingerprint of `bird_prox/round_1` and `round_4` differ from those of
+  `bird_sft` in `client_prox_mu` alone (0.0 against 0.01); same prompt
+  identity (`ddl`, `bird_with_evidence`); one BIRD dev prompt
+  (`toxicology`) with its target rendered through `build_examples` and
+  read decoded from its token ids (schema, the two external-knowledge
+  lines, the answer line, the gold SQL without `;`, the end-of-turn
+  token). A queue test holds the commands and the place in the file;
+  635 tests pass. Memory: expected as `bird_sft` (19.86 GiB on client
+  5), to be read on round 1 (`docs/A5000_RUN_CONFIG.md`).
+- Paper: Table 3 has the row "FedProx SFT" in its BIRD block and the
+  table of tests a row for it (both print `--`); Section 4.3 describes
+  the baseline with `\setting{fedprox.mu}`; Section 5.1 has one
+  sentence with the placeholder and a marked guess ("below"). 23 and 9
+  pages, lint 0 STOP, 3 numbers wait.
+- Not confirmed at 08:14: whether both cards have a worker (no
+  publication since 04:47).
+
 ## 2026-11-30 (morning, after 06:55): no defensive writing; the warm-up rounds stated by what they do (owner)
 
 Owner, after an assessment of the warm-up rounds and of test-suite

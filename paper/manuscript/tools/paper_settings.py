@@ -296,6 +296,17 @@ def collect() -> list[tuple]:
                     for name in ("DPO2_ROUND", "BIRD_K2")], "threads of the label step")
     add(g, "Threads of the execution labels", "pref.label_threads", threads, source="queues/active.toml")
 
+    # FedProx SFT on the BIRD clients: the coefficient of the queued line, and of its round records
+    # once they are committed (a record with another coefficient stops the build)
+    g = "FedProx SFT round"
+    mu = float(re.search(r'^BIRD_PROX_FED = ".*--client-prox-mu (\S+)"', queue, re.M).group(1))
+    prox = [load(f)["client_prox_mu"] for f in sorted((CODE / "experiments/federated/results").glob("*/config.json"))
+            if load(f).get("client_prox_mu", 0.0) > 0 and load(f).get("client_dataset_profile") == "bird_with_evidence"]
+    if any(x != mu for x in prox):
+        raise SystemExit(f"STOP: FedProx SFT records on BIRD train with mu {sorted(set(prox))}, the queue says {mu:g}")
+    in_code("fedls_sql/training/lora_trainer.py", r"return squared_distance \* \(prox_mu / 2\.0\)", "the proximal term of FedProx")
+    add(g, "Proximal coefficient $\\mu$", "fedprox.mu", f"{mu:g}", source="queues/active.toml; FedProx SFT round records")
+
     g = "Evaluation"
     add(g, "Decoding", "eval.decoding", "greedy, one output", source="fedls_sql/models/vllm_student.py")
     add(g, "New tokens", "eval.tokens", eval_tokens, source="fedls_sql/eval/loop.py")

@@ -54,6 +54,7 @@ Written by `tools/paper_settings.py` from the committed configs.
 | Preference round | Averaging weights | `\setting{pref.weights}` | pair count | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Time limit of the execution labels | `\setting{pref.timeout}` | the time limit of evaluation on the benchmark | fedls_sql/eval/metrics.py |
 | Preference round | Threads of the execution labels | `\setting{pref.label_threads}` | 16 | queues/active.toml |
+| FedProx SFT round | Proximal coefficient mu | `\setting{fedprox.mu}` | 0.01 | queues/active.toml; FedProx SFT round records |
 | Evaluation | Decoding | `\setting{eval.decoding}` | greedy, one output | fedls_sql/models/vllm_student.py |
 | Evaluation | New tokens | `\setting{eval.tokens}` | 256 | fedls_sql/eval/loop.py |
 | Evaluation | Repetition penalty | `\setting{eval.penalty}` | none | evaluation records (config.json, metrics.json) |

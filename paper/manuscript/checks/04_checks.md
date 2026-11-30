@@ -58,6 +58,8 @@ citation keys by section.
 
 ### `sections/04_setup.tex`
 
+- FedProx SFT (Section 4.3; owner, 2026-11-30): FedAvg SFT on the BIRD clients with the proximal term `mu / 2 * ||w - w_global||^2` over the trainable LoRA parameters, `\setting{fedprox.mu}` 0.01. "The default of OpenFedLLM" is the default of its code: `prox_mu: Optional[float] = field(default=0.01, ...)` in https://raw.githubusercontent.com/rui-ye/OpenFedLLM/main/config.py, and its client adds `self.mu / 2 * torch.norm(param - self.global_state[name]) ** 2` for every trainable parameter (https://raw.githubusercontent.com/rui-ye/OpenFedLLM/main/federated_learning/fed_local_sft.py), both read 2026-11-30. Table 10 of the paper (arXiv 2402.06954, Appendix A.1), which lists the chosen coefficients, was not read verbatim. The row runs on BIRD only; the sentence of Section 5.1 on it carries a marked guess until the row is committed, and the paragraph on the tests names FedProx SFT only then.
+
 Headings and labels:
 
 - `\section{Experimental setup}` `sec:setup`

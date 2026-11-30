@@ -137,6 +137,9 @@ for _s in ("iid", "a05", "a05k10"):
         ARMS[f"fedavg_bird_ddl_{_s}_r{_r}"] = (f"fedavg_{_s}", _r)
     ARMS[f"fedpref_bird_sftr2_p2_dpo_ddl_{_s}_r1"] = (f"k2_{_s}", 3)
     ARMS[f"fedpref_bird_sftr2_p2_dpo_ddl_{_s}_r2"] = (f"k2_{_s}", 4)
+# FedProx SFT on the BIRD clients of the main split, mu 0.01 (owner, 2026-11-30)
+for _r in (1, 2, 3, 4):
+    ARMS[f"fedprox_bird_ddl_a01_r{_r}"] = ("fedprox", _r)
 # prompt B, kept in the notes only; zs_dsc13b: DeepSeek with a tokenizer that dropped
 # every space and newline (fixed in code 58cd89f7), not a result
 SKIP = {"zs_ddl_values", "zs_dsc13b_ddl_rows"}
