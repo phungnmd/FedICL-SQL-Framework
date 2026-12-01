@@ -39,22 +39,22 @@ MM = 1 / 25.4
 WIDTH, MAX_HEIGHT = 165.1, 200  # mm
 LETTERS = "AB"
 FONT, SIZE = "Arial", 8
-# STYLE.md: a baseline is neutral (grey), the method has the method colour
-GREY, GREY_SOFT, METHOD, INK = "#3F3F46", "#71717A", "#2563EB", "#000000"
-GRID, AXIS = "#D4D4D8", "#71717A"
+# STYLE.md: FedAvg SFT has the blue of the diagrams, the method its violet; no line is grey
+BLUE, AMBER, METHOD, INK = "#0284C7", "#D97706", "#7C3AED", "#000000"
+DARK, GRID, AXIS = "#27272A", "#D4D4D8", "#71717A"
 # a stacked bar has two shades of its line: the deeper one for the part the figure is about
-GREY_FILL, METHOD_FILL = "#DCDCE0", "#BFDBFE"
-GREY_DEEP, METHOD_DEEP = "#A6A6AE", "#3B82F6"
+BLUE_FILL, METHOD_FILL = "#BAE6FD", "#DDD6FE"
+BLUE_DEEP, METHOD_DEEP = "#38BDF8", "#8B5CF6"
 SETS = [("bird", "BIRD dev"), ("spider", "Spider test")]
 SERIES = {
-    "fedavg": {"label": "FedAvg SFT", "color": GREY, "fill": GREY_FILL, "deep": GREY_DEEP, "marker": "o",
-               "dash": "solid", "width": 1.2, "size": 4.5},
-    "feddpo": {"label": "FedDPO", "color": GREY_SOFT, "marker": "^", "dash": (0, (3.5, 1.5)), "width": 1.2, "size": 5},
+    "fedavg": {"label": "FedAvg SFT", "color": BLUE, "fill": BLUE_FILL, "deep": BLUE_DEEP, "marker": "o",
+               "dash": "solid", "width": 1.4, "size": 4.5},
+    "feddpo": {"label": "FedDPO", "color": AMBER, "marker": "^", "dash": (0, (3.5, 1.5)), "width": 1.4, "size": 5},
     "k2": {"label": "FedExec-SQL", "color": METHOD, "fill": METHOD_FILL, "deep": METHOD_DEEP, "marker": "s",
-           "dash": "solid", "width": 1.8, "size": 5},
+           "dash": "solid", "width": 2.0, "size": 5},
 }
-# centralized SFT, a horizontal dotted line: a baseline, neutral
-CENTRAL = {"label": "Centralized SFT", "color": GREY, "dash": (0, (1, 1.8))}
+# centralized SFT, a horizontal dotted line: a reference, not a federated line
+CENTRAL = {"label": "Centralized SFT", "color": DARK, "dash": (0, (1, 1.8))}
 # a count inside a bar is moved down by 0.8 pt: digits have no descender, so this centres them on the segment
 DIGITS = -0.8
 

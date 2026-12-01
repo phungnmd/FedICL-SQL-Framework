@@ -49,6 +49,13 @@ show several clients, and the two charts did not look good.
   baseline lines `#3F3F46` and `#71717A`, deeper bar shades `#A6A6AE`
   and `#3B82F6`.
 
+- Last pass (owner: the point was not a darker grey; a grey part reads
+  as faded and without meaning): no party, round or line is grey.
+  Blue (`#0284C7`) for the server, the arrows to and from it and
+  FedAvg SFT (the warm-up rounds, panel A of Fig. 1, its lines and
+  bars); violet (`#7C3AED`) for the method; FedDPO an amber dashed
+  line in Fig. 3; centralized SFT dotted, near black.
+
 `make`: 18 pages, 3 `??`; `make lint`: 0 STOP.
 
 

@@ -11,23 +11,26 @@
     .sub { font-size: 6px; }
     .mid { text-anchor: middle; }
     .end { text-anchor: end; }
-    .method { fill: #DBEAFE; stroke: #2563EB; stroke-width: 0.75; }
+    .blue { fill: #E0F2FE; stroke: #0284C7; stroke-width: 0.75; }
+    .method { fill: #EDE9FE; stroke: #7C3AED; stroke-width: 0.75; }
     .plain { fill: #E9E9EC; stroke: #71717A; stroke-width: 0.75; }
     .client { fill: #FFF7E6; }
     .boundary { fill: none; stroke: #B45309; stroke-width: 0.75; stroke-dasharray: 3 2; }
     .card { fill: #FFFFFF; }
-    .card-band { fill: #E9E9EC; }
-    .card-line { fill: none; stroke: #71717A; stroke-width: 0.75; }
-    .card-badge { fill: #BFDBFE; }
+    .card-band { fill: #F5F3FF; }
+    .card-line { fill: none; stroke: #A78BFA; stroke-width: 0.75; }
+    .card-badge { fill: #DDD6FE; }
     .rule { fill: none; stroke: #A1A1AA; stroke-width: 0.5; }
     .chip { fill: #FFFFFF; stroke: #71717A; stroke-width: 0.5; }
-    .chip-method { fill: #DBEAFE; stroke: #2563EB; stroke-width: 0.5; }
+    .chip-blue { fill: #FFFFFF; stroke: #0284C7; stroke-width: 0.5; }
+    .chip-method { fill: #EDE9FE; stroke: #7C3AED; stroke-width: 0.5; }
     .chip-ok { fill: #DDF3EB; stroke: #009E73; stroke-width: 0.5; }
     .chip-bad { fill: #FBE5D8; stroke: #D55E00; stroke-width: 0.5; }
     .flow { fill: none; stroke: #27272A; stroke-width: 0.75; marker-end: url(#arrow); }
-    .comm { fill: none; stroke: #27272A; stroke-width: 1.25; marker-end: url(#arrow-comm); }
+    .comm { fill: none; stroke: #0284C7; stroke-width: 1.25; marker-end: url(#arrow-comm); }
     .ic { stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
-    .ic-method { stroke: #1D4ED8; fill: #BFDBFE; }
+    .ic-blue { stroke: #0369A1; fill: #BAE6FD; }
+    .ic-method { stroke: #6D28D9; fill: #DDD6FE; }
     .ic-slate { stroke: #3F3F46; fill: #D4D4D8; }
     .ic-amber { stroke: #B45309; fill: #FBDFA6; }
     .ok { fill: none; stroke: #009E73; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
@@ -38,7 +41,7 @@
       <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#27272A"/>
     </marker>
     <marker id="arrow-comm" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#27272A"/>
+      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#0284C7"/>
     </marker>
     <!-- two-tone icons: line and tint come from the class on <use> -->
     <g id="icon-model" class="ic">
@@ -87,14 +90,14 @@
   <text x="62" y="64">language_corpus</text>
 
   <!-- A: FedAvg SFT -->
-  <rect class="plain" x="9" y="77" width="450" height="34" rx="4"/>
+  <rect class="blue" x="9" y="77" width="450" height="34" rx="4"/>
   <text class="h" x="15" y="97">A</text>
   <text class="h" x="27" y="97">FedAvg SFT</text>
   <path class="flow" d="M134 94 H146"/>
   <path class="flow" d="M172 94 H196"/>
   <rect class="chip" x="100" y="88" width="34" height="12" rx="2.5"/>
   <text class="mid" x="117" y="96.6">Prompt</text>
-  <use href="#icon-model" class="ic-slate" x="148" y="83"/>
+  <use href="#icon-model" class="ic-blue" x="148" y="83"/>
   <text class="mid" x="184" y="90">NLL</text>
   <rect class="chip" x="198" y="88" width="42" height="12" rx="2.5"/>
   <text class="mid" x="219" y="96.6">Gold SQL</text>

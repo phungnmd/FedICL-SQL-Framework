@@ -11,23 +11,26 @@
     .sub { font-size: 6px; }
     .mid { text-anchor: middle; }
     .end { text-anchor: end; }
-    .method { fill: #DBEAFE; stroke: #2563EB; stroke-width: 0.75; }
+    .blue { fill: #E0F2FE; stroke: #0284C7; stroke-width: 0.75; }
+    .method { fill: #EDE9FE; stroke: #7C3AED; stroke-width: 0.75; }
     .plain { fill: #E9E9EC; stroke: #71717A; stroke-width: 0.75; }
     .client { fill: #FFF7E6; }
     .boundary { fill: none; stroke: #B45309; stroke-width: 0.75; stroke-dasharray: 3 2; }
     .card { fill: #FFFFFF; }
-    .card-band { fill: #E9E9EC; }
-    .card-line { fill: none; stroke: #71717A; stroke-width: 0.75; }
-    .card-badge { fill: #BFDBFE; }
+    .card-band { fill: #F5F3FF; }
+    .card-line { fill: none; stroke: #A78BFA; stroke-width: 0.75; }
+    .card-badge { fill: #DDD6FE; }
     .rule { fill: none; stroke: #A1A1AA; stroke-width: 0.5; }
     .chip { fill: #FFFFFF; stroke: #71717A; stroke-width: 0.5; }
-    .chip-method { fill: #DBEAFE; stroke: #2563EB; stroke-width: 0.5; }
+    .chip-blue { fill: #FFFFFF; stroke: #0284C7; stroke-width: 0.5; }
+    .chip-method { fill: #EDE9FE; stroke: #7C3AED; stroke-width: 0.5; }
     .chip-ok { fill: #DDF3EB; stroke: #009E73; stroke-width: 0.5; }
     .chip-bad { fill: #FBE5D8; stroke: #D55E00; stroke-width: 0.5; }
     .flow { fill: none; stroke: #27272A; stroke-width: 0.75; marker-end: url(#arrow); }
-    .comm { fill: none; stroke: #27272A; stroke-width: 1.25; marker-end: url(#arrow-comm); }
+    .comm { fill: none; stroke: #0284C7; stroke-width: 1.25; marker-end: url(#arrow-comm); }
     .ic { stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
-    .ic-method { stroke: #1D4ED8; fill: #BFDBFE; }
+    .ic-blue { stroke: #0369A1; fill: #BAE6FD; }
+    .ic-method { stroke: #6D28D9; fill: #DDD6FE; }
     .ic-slate { stroke: #3F3F46; fill: #D4D4D8; }
     .ic-amber { stroke: #B45309; fill: #FBDFA6; }
     .ok { fill: none; stroke: #009E73; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
@@ -38,7 +41,7 @@
       <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#27272A"/>
     </marker>
     <marker id="arrow-comm" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#27272A"/>
+      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#0284C7"/>
     </marker>
     <!-- two-tone icons: line and tint come from the class on <use> -->
     <g id="icon-model" class="ic">
@@ -72,17 +75,17 @@
   <!-- surfaces: a role colour only where the role is named; steps are neutral cards -->
   <text class="h" x="1" y="9">Surfaces and cards</text>
 
-  <rect class="plain" x="1" y="16" width="86" height="46" rx="4"/>
+  <rect class="blue" x="1" y="16" width="86" height="46" rx="4"/>
   <text class="h" x="9" y="35">Server</text>
-  <text x="9" y="47">Neutral party</text>
+  <text x="9" y="47">and FedAvg SFT</text>
 
   <rect class="method" x="96" y="16" width="86" height="46" rx="4"/>
   <text class="h" x="104" y="35">Method</text>
-  <text x="104" y="47">Ours, by a baseline</text>
+  <text x="104" y="47">Our part</text>
 
   <rect class="plain" x="191" y="16" width="86" height="46" rx="4"/>
-  <text class="h" x="199" y="35">Baseline</text>
-  <text x="199" y="47">Neutral part</text>
+  <text class="h" x="199" y="35">Neutral</text>
+  <text x="199" y="47">Rarely used</text>
 
   <rect class="client" x="286" y="16" width="86" height="46" rx="4"/>
   <rect class="boundary" x="286" y="16" width="86" height="46" rx="4"/>
@@ -116,11 +119,11 @@
   <text class="h" x="1" y="121">Icons</text>
   <use href="#icon-model" class="ic-method" x="1" y="128"/>
   <text x="27" y="142">Model</text>
-  <use href="#icon-model" class="ic-slate" x="66" y="128"/>
-  <text x="92" y="142">Model, baseline</text>
+  <use href="#icon-model" class="ic-blue" x="66" y="128"/>
+  <text x="92" y="142">Model, FedAvg SFT</text>
   <use href="#icon-db" class="ic-amber" x="166" y="128"/>
   <text x="188" y="142">Database</text>
-  <use href="#icon-server" class="ic-slate" x="238" y="129"/>
+  <use href="#icon-server" class="ic-blue" x="238" y="129"/>
   <text x="262" y="142">Server</text>
   <use href="#icon-doc" class="ic-amber" x="304" y="130"/>
   <text x="322" y="142">Text, SQL</text>

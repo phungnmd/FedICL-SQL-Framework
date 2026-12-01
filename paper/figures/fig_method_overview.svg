@@ -11,23 +11,26 @@
     .sub { font-size: 6px; }
     .mid { text-anchor: middle; }
     .end { text-anchor: end; }
-    .method { fill: #DBEAFE; stroke: #2563EB; stroke-width: 0.75; }
+    .blue { fill: #E0F2FE; stroke: #0284C7; stroke-width: 0.75; }
+    .method { fill: #EDE9FE; stroke: #7C3AED; stroke-width: 0.75; }
     .plain { fill: #E9E9EC; stroke: #71717A; stroke-width: 0.75; }
     .client { fill: #FFF7E6; }
     .boundary { fill: none; stroke: #B45309; stroke-width: 0.75; stroke-dasharray: 3 2; }
     .card { fill: #FFFFFF; }
-    .card-band { fill: #E9E9EC; }
-    .card-line { fill: none; stroke: #71717A; stroke-width: 0.75; }
-    .card-badge { fill: #BFDBFE; }
+    .card-band { fill: #F5F3FF; }
+    .card-line { fill: none; stroke: #A78BFA; stroke-width: 0.75; }
+    .card-badge { fill: #DDD6FE; }
     .rule { fill: none; stroke: #A1A1AA; stroke-width: 0.5; }
     .chip { fill: #FFFFFF; stroke: #71717A; stroke-width: 0.5; }
-    .chip-method { fill: #DBEAFE; stroke: #2563EB; stroke-width: 0.5; }
+    .chip-blue { fill: #FFFFFF; stroke: #0284C7; stroke-width: 0.5; }
+    .chip-method { fill: #EDE9FE; stroke: #7C3AED; stroke-width: 0.5; }
     .chip-ok { fill: #DDF3EB; stroke: #009E73; stroke-width: 0.5; }
     .chip-bad { fill: #FBE5D8; stroke: #D55E00; stroke-width: 0.5; }
     .flow { fill: none; stroke: #27272A; stroke-width: 0.75; marker-end: url(#arrow); }
-    .comm { fill: none; stroke: #27272A; stroke-width: 1.25; marker-end: url(#arrow-comm); }
+    .comm { fill: none; stroke: #0284C7; stroke-width: 1.25; marker-end: url(#arrow-comm); }
     .ic { stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
-    .ic-method { stroke: #1D4ED8; fill: #BFDBFE; }
+    .ic-blue { stroke: #0369A1; fill: #BAE6FD; }
+    .ic-method { stroke: #6D28D9; fill: #DDD6FE; }
     .ic-slate { stroke: #3F3F46; fill: #D4D4D8; }
     .ic-amber { stroke: #B45309; fill: #FBDFA6; }
     .ok { fill: none; stroke: #009E73; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
@@ -38,7 +41,7 @@
       <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#27272A"/>
     </marker>
     <marker id="arrow-comm" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#27272A"/>
+      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#0284C7"/>
     </marker>
     <!-- two-tone icons: line and tint come from the class on <use> -->
     <g id="icon-model" class="ic">
@@ -70,19 +73,19 @@
   </defs>
 
   <!-- server -->
-  <rect class="plain" x="1" y="1" width="466" height="32" rx="4"/>
-  <use href="#icon-server" class="ic-slate" x="9" y="7"/>
+  <rect class="blue" x="1" y="1" width="466" height="32" rx="4"/>
+  <use href="#icon-server" class="ic-blue" x="9" y="7"/>
   <text class="h" x="35" y="15">Server</text>
   <text x="35" y="26">FedAvg, weighted by number of questions (warm-up) or of pairs (preference)</text>
-  <rect class="chip" x="318" y="11" width="22" height="12" rx="2.5"/>
+  <rect class="chip-blue" x="318" y="11" width="22" height="12" rx="2.5"/>
   <text class="mid" x="329" y="19.5"><tspan class="i">θ</tspan><tspan class="sub" dy="2">1</tspan><tspan class="sub i" dx="-3.3" dy="-6">t</tspan></text>
-  <rect class="chip" x="343" y="11" width="22" height="12" rx="2.5"/>
+  <rect class="chip-blue" x="343" y="11" width="22" height="12" rx="2.5"/>
   <text class="mid" x="354" y="19.5"><tspan class="i">θ</tspan><tspan class="sub" dy="2">2</tspan><tspan class="sub i" dx="-3.3" dy="-6">t</tspan></text>
   <text class="mid" x="371" y="19.5">…</text>
-  <rect class="chip" x="377" y="11" width="22" height="12" rx="2.5"/>
+  <rect class="chip-blue" x="377" y="11" width="22" height="12" rx="2.5"/>
   <text class="mid" x="388" y="19.5"><tspan class="i">θ</tspan><tspan class="sub i" dy="2">K</tspan><tspan class="sub i" dx="-4" dy="-6">t</tspan></text>
   <path class="flow" d="M403 17 H415"/>
-  <use href="#icon-model" class="ic-slate" x="418" y="6"/>
+  <use href="#icon-model" class="ic-blue" x="418" y="6"/>
   <text x="443" y="19.5"><tspan class="i">θ</tspan><tspan class="sub i" dy="-3.5">t</tspan></text>
 
   <!-- the K clients, each with its exchange with the server -->
@@ -122,14 +125,14 @@
   <text x="24" y="291">Questions, gold SQL and databases <tspan class="b">never leave the client</tspan></text>
 
   <!-- warm-up rounds: FedAvg SFT, the gold SQL is the target -->
-  <rect class="plain" x="9" y="103" width="450" height="34" rx="4"/>
+  <rect class="blue" x="9" y="103" width="450" height="34" rx="4"/>
   <text class="h" x="17" y="117">Warm-up rounds</text>
   <text x="17" y="129"><tspan class="i">t</tspan> = 1, …, <tspan class="i">T</tspan><tspan class="sub" dy="2">w</tspan><tspan dy="-2"></tspan></text>
   <path class="flow" d="M154 120 H166"/>
   <path class="flow" d="M192 120 H216"/>
   <rect class="chip" x="120" y="114" width="34" height="12" rx="2.5"/>
   <text class="mid" x="137" y="122.6">Prompt</text>
-  <use href="#icon-model" class="ic-slate" x="168" y="109"/>
+  <use href="#icon-model" class="ic-blue" x="168" y="109"/>
   <text class="mid" x="204" y="116">NLL</text>
   <rect class="chip" x="218" y="114" width="42" height="12" rx="2.5"/>
   <text class="mid" x="239" y="122.6">Gold SQL</text>
