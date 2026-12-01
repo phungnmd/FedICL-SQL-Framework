@@ -9,7 +9,7 @@
 The points come from `curves()` of paper_numbers.py. The figure rules of CMC
 (paper/figures/STYLE.md) are built in: 165.1 mm wide (the text width, printed at 1:1), at
 most 200 mm high, parts lettered A and B; Arial of one size (8 pt), lines of 0.5 pt or more,
-no title inside the figure, series told apart by marker, dash and hatch as well as colour,
+no title inside the figure, series told apart by marker, dash and shade as well as colour,
 vector PDF with the fonts embedded. The script stops if Arial is not found or a font is not
 embedded.
 
@@ -40,13 +40,15 @@ WIDTH, MAX_HEIGHT = 165.1, 200  # mm
 LETTERS = "AB"
 FONT, SIZE = "Arial", 8
 # STYLE.md: the baseline is neutral (slate), the method has the method colour
-SLATE, METHOD, INK = "#475569", "#A8528A", "#000000"
-SLATE_FILL, METHOD_FILL = "#E2E8F0", "#EFD3E3"
+SLATE, METHOD, INK = "#475569", "#2563EB", "#000000"
+# a stacked bar has two shades of its line: the deeper one for the part the figure is about
+SLATE_FILL, METHOD_FILL = "#E2E8F0", "#DBEAFE"
+SLATE_DEEP, METHOD_DEEP = "#B4C0D0", "#4F8FF7"
 SETS = [("bird", "BIRD dev"), ("spider", "Spider test")]
 SERIES = {
-    "fedavg": {"label": "FedAvg SFT", "color": SLATE, "fill": SLATE_FILL, "marker": "o", "dash": (0, (4, 2))},
+    "fedavg": {"label": "FedAvg SFT", "color": SLATE, "fill": SLATE_FILL, "deep": SLATE_DEEP, "marker": "o", "dash": (0, (4, 2))},
     "feddpo": {"label": "FedDPO", "color": SLATE, "fill": SLATE_FILL, "marker": "^", "dash": (0, (4, 1.5, 1, 1.5))},
-    "k2": {"label": "FedExec-SQL", "color": METHOD, "fill": METHOD_FILL, "marker": "s", "dash": "solid"},
+    "k2": {"label": "FedExec-SQL", "color": METHOD, "fill": METHOD_FILL, "deep": METHOD_DEEP, "marker": "s", "dash": "solid"},
 }
 # centralized SFT, a horizontal dotted line: a baseline, neutral; slate, so that it stands apart from the grid
 CENTRAL = {"label": "Centralized SFT", "color": SLATE, "dash": (0, (1, 1.5))}
@@ -63,7 +65,7 @@ def style() -> None:
         "xtick.labelsize": SIZE, "ytick.labelsize": SIZE, "legend.fontsize": SIZE,
         "text.color": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "axes.edgecolor": INK,
         "axes.linewidth": 0.5, "xtick.major.width": 0.5, "ytick.major.width": 0.5, "lines.linewidth": 1.0,
-        "lines.markersize": 4, "grid.linewidth": 0.5, "grid.color": "#CBD5E1", "hatch.linewidth": 0.5,
+        "lines.markersize": 4, "grid.linewidth": 0.5, "grid.color": "#CBD5E1",
         "pdf.fonttype": 42, "axes.spines.top": False, "axes.spines.right": False,
         "legend.frameon": False, "savefig.transparent": False,
     })
@@ -89,7 +91,9 @@ def fig_rounds(data: dict):
             handles[s["label"]], = ax.plot([p["r"] for p in pts], [p["ex"] for p in pts], color=s["color"],
                                            marker=s["marker"], linestyle=s["dash"],
                                            markerfacecolor=s["color"] if line == "k2" else "white",
-                                           markeredgewidth=1.0, zorder=3 if line == "k2" else 2)
+                                           # a line that continues from FedAvg SFT starts at its marker, drawn on top
+                                           markevery=slice(0 if line == "fedavg" else 1, None),
+                                           markeredgewidth=1.0, zorder={"feddpo": 2, "k2": 3, "fedavg": 4}[line])
         ax.set_xlabel("Round")
         ax.set_xticks(range(0, max(p["r"] for p in data[ds]["fedavg"]) + 1))
         ax.yaxis.set_major_locator(MaxNLocator(steps=[1, 2, 5, 10]))  # whole points; no step of 2.5 on the taller axis
@@ -113,23 +117,15 @@ def fig_errors(data: dict):
     for ax, (ds, name), ch in zip(axes, SETS, LETTERS):
         rounds = [p["r"] for p in data[ds]["fedavg"]]
         both = {p["r"] for p in data[ds]["k2"]} - {pn.WARMUP}   # rounds with a bar of each line
-        lows = []
         for line, off in (("fedavg", -width / 2), ("k2", width / 2)):
             s = SERIES[line]
             pts = [p for p in data[ds][line] if line == "fedavg" or p["r"] in both]  # the shared start is drawn once
             x = [p["r"] + (off if p["r"] in both else 0) for p in pts]
             err, wr = [p["err"] for p in pts], [p["wr"] for p in pts]
-            # execution errors at the bottom, so that those of the two lines share the baseline
-            lows.append((s, x, err, ax.bar(x, err, width, color="white", edgecolor=s["color"], linewidth=0.5, hatch="////")))
-            ax.bar_label(ax.bar(x, wr, width, bottom=err, color=s["fill"], edgecolor=s["color"], linewidth=0.5),
-                         label_type="center", padding=DIGITS)
-        # the count of a hatched segment sits on a white band across the bar (about 9 pt high), its outline drawn again on top
-        ax.set_ylim(0, ax.get_ylim()[1])
-        band = 0.062 * ax.get_ylim()[1]
-        for s, x, err, low in lows:
-            ax.bar(x, band, width, bottom=[e / 2 - band / 2 for e in err], color="white", linewidth=0, zorder=1.5)
-            ax.bar(x, err, width, fill=False, edgecolor=s["color"], linewidth=0.5, zorder=1.6)
-            ax.bar_label(low, label_type="center", padding=DIGITS)
+            # execution errors at the bottom, in the deeper shade, so that those of the two lines share the baseline
+            for low, high, fill in ((0, err, s["deep"]), (err, wr, s["fill"])):
+                ax.bar_label(ax.bar(x, high, width, bottom=low, color=fill, edgecolor=s["color"], linewidth=0.5),
+                             label_type="center", padding=DIGITS)
         ax.set_xlabel("Round")
         ax.set_xticks(rounds)
         ax.set_xlim(rounds[0] - 0.5, rounds[-1] + 0.5)
@@ -138,10 +134,9 @@ def fig_errors(data: dict):
         letter(ax, ch, name)
     axes[0].set_ylabel("Incorrect predictions")
     from matplotlib.patches import Patch
-    handles = [Patch(facecolor="white", edgecolor=SLATE, linewidth=0.5, hatch="////", label="FedAvg SFT, execution error"),
-               Patch(facecolor=SERIES["fedavg"]["fill"], edgecolor=SLATE, linewidth=0.5, label="FedAvg SFT, incorrect result"),
-               Patch(facecolor="white", edgecolor=METHOD, linewidth=0.5, hatch="////", label="FedExec-SQL, execution error"),
-               Patch(facecolor=SERIES["k2"]["fill"], edgecolor=METHOD, linewidth=0.5, label="FedExec-SQL, incorrect result")]
+    handles = [Patch(facecolor=s[shade], edgecolor=s["color"], linewidth=0.5, label=f"{s['label']}, {part}")
+               for s in (SERIES["fedavg"], SERIES["k2"])
+               for shade, part in (("deep", "execution error"), ("fill", "incorrect result"))]
     fig.legend(handles=handles, loc="lower center", ncol=2, handlelength=1.6, columnspacing=1.6, bbox_to_anchor=(0.5, 0.0))
     fig.tight_layout(pad=0.3, w_pad=1.2, rect=(0, 9.9 / h, 1, 1))
     return fig

@@ -19,10 +19,10 @@ A new figure starts as a copy of `template.svg`: keep its `<style>` and
 ## The look
 
 Few colours on white, each a pale fill with a line of the same colour,
-used only where a role has to be told apart: blue for the server and
-what is sent to it, amber for what is private to a client, and the
-method colour for our part where it stands beside a baseline. Steps,
-baselines and everything else are neutral: white cards, slate lines.
+used only where a role has to be told apart: amber for what is private
+to a client, and the method colour, blue, for our part where it stands
+beside a baseline. The server, steps, baselines and everything else are
+neutral: white cards, slate lines.
 Icons are two-tone (a line and a tint) and large enough to anchor a
 block. The figure shows its content where it can (a sample as a chip, a
 label as a mark, a pair as two chips) and uses a sentence only where a
@@ -61,10 +61,9 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
 
 | Role | Classes | Fill | Line |
 |---|---|---|---|
-| Server and what is sent to it | `blue`, `chip-blue`, `ic-blue`, `comm` | `#E8F0FE` | `#2563EB` |
 | Private to a client: panel, boundary, data | `client`, `boundary`, `ic-amber` | `#FFF7E6`, icon tint `#FBDFA6` | `#B45309`, boundary dashed 3 2 |
-| Our part beside a baseline | `method`, `chip-method`, `ic-method`, `card-badge` | `#F8EAF2`, tint `#EFD3E3` | `#A8528A` |
-| Neutral: steps, baselines, everything else | `plain`, `card`, `card-band`, `card-line`, `chip`, `ic-slate`, `flow`, `rule` | `#F1F5F9`, card white | `#94A3B8`, icons `#475569`, arrows `#334155` |
+| Our part beside a baseline | `method`, `chip-method`, `ic-method`, `card-badge` | `#E8F0FE`, tint `#C9DCFC` | `#2563EB`, icons `#1D4ED8` |
+| Neutral: the server, steps, baselines, everything else | `plain`, `card`, `card-band`, `card-line`, `chip`, `ic-slate`, `flow`, `comm`, `rule` | `#F1F5F9`, card white | `#94A3B8`, icons `#475569`, arrows `#334155` |
 | Correct / incorrect | `chip-ok`, `ok` / `chip-bad`, `bad` | `#DDF3EB` / `#FBE5D8` | `#009E73` / `#D55E00` |
 
 - A colour is used only for its role, the same in every figure and
@@ -74,12 +73,22 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
   badges and model icons.
 - Green and vermillion appear only as correct and incorrect, always
   with a check or a cross, or as the two sides of a pair with a `>`
-  between them (Okabe-Ito colours).
+  between them (Okabe-Ito colours). No other part of a figure or chart
+  is red, orange or pink: the method colour was a pink-violet until
+  2026-12-01 and read as an error (owner).
+- A stacked bar of a chart has two shades of its line colour, the
+  deeper one for the part the figure is about (execution errors:
+  `#B4C0D0` for the baseline, `#4F8FF7` for the method), the pale one
+  for the rest; no hatching. The two deeper shades differ in lightness,
+  so the series stay apart in grey.
 - Colour is never the only carrier: every role is also named in text or
-  drawn by shape (the dashed boundary, a check or cross). The three role
-  colours stay apart under red-green colour blindness; checked by
-  simulation on 2026-11-28 (blue against method colour, Machado 2009,
-  deutan: distance 148 of 255; the earlier violet scored 2).
+  drawn by shape (the dashed boundary, a check or cross). The colours
+  stay apart under red-green colour blindness; checked by simulation
+  on 2026-12-01 (Machado 2009, deutan and protan, distance in sRGB of
+  255: method blue against amber 265, against the slate of a baseline
+  line 149, against green 183, against vermillion 272; the two deeper
+  bar shades 110). The pale fills of a method panel and a neutral panel
+  are close (11): their outlines and names tell them apart.
 - No colour key: the figure names its parts. No paper of the seven read
   for this standard (three in CMC, four on Text-to-SQL and federated
   fine-tuning) has one.
@@ -91,8 +100,8 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
 - A step is a white card: a band 18 high (badge of radius 6 with the
   step number, then the title), a picture, and its caption under the
   picture.
-- Two arrows only: flow inside one party, 0.75, slate; what is sent
-  between parties, 1.25, blue. A step that is only a transfer (receive,
+- Two arrows only, both slate: flow inside one party, 0.75; what is
+  sent between parties, 1.25. A step that is only a transfer (receive,
   send) is a label on its arrow, not a card.
 - Connectors are horizontal or vertical, never diagonal. Draw them after
   the surfaces they cross and before the cards and chips they join. Two
@@ -100,7 +109,8 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
   behind a shape it does not belong to.
 - A label sits beside its arrow, never on it.
 - Icons come from the set in `template.svg` (model, database, server,
-  text or SQL, lock), take the colour of the role they stand in, and
+  text or SQL, lock), take the colour of the role they stand in (the
+  model is blue where it is the model of our method, slate elsewhere), and
   stand where they carry meaning: the database at the step that
   executes, the model where it samples or trains.
 - No line is thinner than 0.5.
@@ -112,10 +122,11 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
 - Reading order is left to right, then top to bottom. Steps in sequence
   sit in one row; a loop closes through the other party, its arrows
   ending on the shape of the party they reach.
-- Several parties of one kind are a row of small panels (Client 1, ...,
-  Client k, ..., Client K), each with its own pair of arrows to the
-  server, labelled once. The party shown in detail is a tab of that row
-  that opens into one panel below it, under one outline.
+- Several parties of one kind are a stack: the party shown in detail
+  is the panel in front ("Client k of K"), the others are two outlines
+  behind it, 4 units to the right and below each. One pair of arrows
+  joins the server and the panel in front, at its top edge, which the
+  stack leaves free.
 - Kinds of round that share the exchange with the server are rows of
   one client panel, each named with its rounds (t = 1, ..., T_w).
 - About six cards and twelve flow arrows at most; the arrows between
@@ -137,7 +148,9 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
   the client as subscript (the global model of round *t* is sent as
   *θ* with superscript *t*−1 and aggregated into *θ* with superscript
   *t*), *K* clients, *N* samples. A superscript is set as a subscript
-  is, at 6 pt.
+  is, at 6 pt, and an index that is a variable (*t*, *k*, *K*) is
+  italic there as in the text; a label (w, DPO, NLL) and a number are
+  upright.
 - Every abbreviation in a figure is spelled out in its caption.
 - A worked example comes from a committed result and is printed as it
   is there, each step included: the pairs a question gave in the run,

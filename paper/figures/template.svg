@@ -11,26 +11,23 @@
     .sub { font-size: 6px; }
     .mid { text-anchor: middle; }
     .end { text-anchor: end; }
-    .blue { fill: #E8F0FE; stroke: #2563EB; stroke-width: 0.75; }
-    .method { fill: #F8EAF2; stroke: #A8528A; stroke-width: 0.75; }
+    .method { fill: #E8F0FE; stroke: #2563EB; stroke-width: 0.75; }
     .plain { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 0.5; }
     .client { fill: #FFF7E6; }
     .boundary { fill: none; stroke: #B45309; stroke-width: 0.75; stroke-dasharray: 3 2; }
     .card { fill: #FFFFFF; }
     .card-band { fill: #F1F5F9; }
     .card-line { fill: none; stroke: #94A3B8; stroke-width: 0.75; }
-    .card-badge { fill: #EFD3E3; }
+    .card-badge { fill: #C9DCFC; }
     .rule { fill: none; stroke: #CBD5E1; stroke-width: 0.5; }
     .chip { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 0.5; }
-    .chip-blue { fill: #FFFFFF; stroke: #2563EB; stroke-width: 0.5; }
-    .chip-method { fill: #F8EAF2; stroke: #A8528A; stroke-width: 0.5; }
+    .chip-method { fill: #E8F0FE; stroke: #2563EB; stroke-width: 0.5; }
     .chip-ok { fill: #DDF3EB; stroke: #009E73; stroke-width: 0.5; }
     .chip-bad { fill: #FBE5D8; stroke: #D55E00; stroke-width: 0.5; }
     .flow { fill: none; stroke: #334155; stroke-width: 0.75; marker-end: url(#arrow); }
-    .comm { fill: none; stroke: #2563EB; stroke-width: 1.25; marker-end: url(#arrow-comm); }
+    .comm { fill: none; stroke: #334155; stroke-width: 1.25; marker-end: url(#arrow-comm); }
     .ic { stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
-    .ic-blue { stroke: #1D4ED8; fill: #C9DCFC; }
-    .ic-method { stroke: #8E3F74; fill: #EFD3E3; }
+    .ic-method { stroke: #1D4ED8; fill: #C9DCFC; }
     .ic-slate { stroke: #475569; fill: #E2E8F0; }
     .ic-amber { stroke: #B45309; fill: #FBDFA6; }
     .ok { fill: none; stroke: #009E73; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
@@ -41,7 +38,7 @@
       <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#334155"/>
     </marker>
     <marker id="arrow-comm" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#2563EB"/>
+      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#334155"/>
     </marker>
     <!-- two-tone icons: line and tint come from the class on <use> -->
     <g id="icon-model" class="ic">
@@ -75,9 +72,9 @@
   <!-- surfaces: a role colour only where the role is named; steps are neutral cards -->
   <text class="h" x="1" y="9">Surfaces and cards</text>
 
-  <rect class="blue" x="1" y="16" width="86" height="46" rx="4"/>
+  <rect class="plain" x="1" y="16" width="86" height="46" rx="4"/>
   <text class="h" x="9" y="35">Server</text>
-  <text x="9" y="47">Federated side</text>
+  <text x="9" y="47">Neutral party</text>
 
   <rect class="method" x="96" y="16" width="86" height="46" rx="4"/>
   <text class="h" x="104" y="35">Method</text>
@@ -108,14 +105,12 @@
   <text class="mid" x="54" y="97.3">SQL 1</text>
   <rect class="chip-bad" x="77" y="89" width="30" height="11" rx="2.5"/>
   <text class="mid" x="92" y="97.3">SQL 2</text>
-  <rect class="chip-blue" x="115" y="88.5" width="34" height="12" rx="2.5"/>
-  <text class="mid" x="132" y="97">Adapter</text>
-  <rect class="chip-method" x="157" y="88.5" width="34" height="12" rx="2.5"/>
-  <text class="mid" x="174" y="97">Ours</text>
-  <use href="#icon-ok" x="209" y="91"/>
-  <text x="221" y="97.3">correct</text>
-  <use href="#icon-bad" x="263" y="91"/>
-  <text x="274" y="97.3">incorrect</text>
+  <rect class="chip-method" x="115" y="88.5" width="34" height="12" rx="2.5"/>
+  <text class="mid" x="132" y="97">Ours</text>
+  <use href="#icon-ok" x="167" y="91"/>
+  <text x="179" y="97.3">correct</text>
+  <use href="#icon-bad" x="221" y="91"/>
+  <text x="232" y="97.3">incorrect</text>
 
   <!-- icons -->
   <text class="h" x="1" y="121">Icons</text>
@@ -125,7 +120,7 @@
   <text x="92" y="142">Model, baseline</text>
   <use href="#icon-db" class="ic-amber" x="166" y="128"/>
   <text x="188" y="142">Database</text>
-  <use href="#icon-server" class="ic-blue" x="238" y="129"/>
+  <use href="#icon-server" class="ic-slate" x="238" y="129"/>
   <text x="262" y="142">Server</text>
   <use href="#icon-doc" class="ic-amber" x="304" y="130"/>
   <text x="322" y="142">Text, SQL</text>
@@ -144,5 +139,5 @@
   <text class="h" x="286" y="169">Text</text>
   <text class="h" x="286" y="181">Name or heading, 9 pt bold</text>
   <text x="286" y="192">Label, 8 pt, <tspan class="b">key term bold</tspan></text>
-  <text x="286" y="203"><tspan class="i">Note in italic,</tspan> variable <tspan class="i">θ</tspan><tspan class="sub" dy="2">t+1</tspan></text>
+  <text x="286" y="203"><tspan class="i">Note in italic,</tspan> variable <tspan class="i">θ</tspan><tspan class="sub i" dy="2">k</tspan></text>
 </svg>

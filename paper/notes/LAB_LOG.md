@@ -5,6 +5,31 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-01 (22:00): the figures in a new method colour; the clients of Fig. 2 as a stack (owner)
+
+No GPU run. The owner read the pink-violet of the method as an error and
+did not like the layout of the clients in Fig. 2.
+
+- Method colour: blue (`#2563EB`) in the four figures. The server and
+  the arrows between the parties are neutral now, so a diagram has two
+  role colours (amber for what is private to a client, blue for the
+  method) beside green and vermillion for correct and incorrect.
+- Fig. 2: the row of three client tabs with six arrows is replaced by
+  one panel, "Client k of K", with two outlines behind it and one pair
+  of arrows; the sentence on what never leaves the client is in its
+  header. 278 pt high instead of 298. The indices t, k, K are italic,
+  and step 1 says "samples", as Fig. 1 and the text do.
+- Fig. 4: execution errors in the deeper shade of each line, incorrect
+  results in the pale one, no hatching (the hatched segments of the
+  method read as empty boxes, and the two lines were the same grey).
+- Fig. 3: FedDPO and the method start at the marker of FedAvg SFT at
+  round 2 instead of covering it.
+- `paper/figures/STYLE.md` and `template.svg` follow; simulation of
+  red-green colour blindness recorded there.
+
+`make`: 18 pages, 3 `??`; `make lint`: 0 STOP.
+
+
 ## 2026-12-01 (21:15): an isolated read of the whole paper; four presentation fixes and the Spider-DK sentence (owner)
 
 No GPU run. One isolated session (Opus) read `main.pdf` and

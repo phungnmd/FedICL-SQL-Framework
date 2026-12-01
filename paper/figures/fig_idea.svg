@@ -11,26 +11,23 @@
     .sub { font-size: 6px; }
     .mid { text-anchor: middle; }
     .end { text-anchor: end; }
-    .blue { fill: #E8F0FE; stroke: #2563EB; stroke-width: 0.75; }
-    .method { fill: #F8EAF2; stroke: #A8528A; stroke-width: 0.75; }
+    .method { fill: #E8F0FE; stroke: #2563EB; stroke-width: 0.75; }
     .plain { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 0.5; }
     .client { fill: #FFF7E6; }
     .boundary { fill: none; stroke: #B45309; stroke-width: 0.75; stroke-dasharray: 3 2; }
     .card { fill: #FFFFFF; }
     .card-band { fill: #F1F5F9; }
     .card-line { fill: none; stroke: #94A3B8; stroke-width: 0.75; }
-    .card-badge { fill: #EFD3E3; }
+    .card-badge { fill: #C9DCFC; }
     .rule { fill: none; stroke: #CBD5E1; stroke-width: 0.5; }
     .chip { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 0.5; }
-    .chip-blue { fill: #FFFFFF; stroke: #2563EB; stroke-width: 0.5; }
-    .chip-method { fill: #F8EAF2; stroke: #A8528A; stroke-width: 0.5; }
+    .chip-method { fill: #E8F0FE; stroke: #2563EB; stroke-width: 0.5; }
     .chip-ok { fill: #DDF3EB; stroke: #009E73; stroke-width: 0.5; }
     .chip-bad { fill: #FBE5D8; stroke: #D55E00; stroke-width: 0.5; }
     .flow { fill: none; stroke: #334155; stroke-width: 0.75; marker-end: url(#arrow); }
-    .comm { fill: none; stroke: #2563EB; stroke-width: 1.25; marker-end: url(#arrow-comm); }
+    .comm { fill: none; stroke: #334155; stroke-width: 1.25; marker-end: url(#arrow-comm); }
     .ic { stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
-    .ic-blue { stroke: #1D4ED8; fill: #C9DCFC; }
-    .ic-method { stroke: #8E3F74; fill: #EFD3E3; }
+    .ic-method { stroke: #1D4ED8; fill: #C9DCFC; }
     .ic-slate { stroke: #475569; fill: #E2E8F0; }
     .ic-amber { stroke: #B45309; fill: #FBDFA6; }
     .ok { fill: none; stroke: #009E73; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
@@ -41,7 +38,7 @@
       <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#334155"/>
     </marker>
     <marker id="arrow-comm" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#2563EB"/>
+      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#334155"/>
     </marker>
     <!-- two-tone icons: line and tint come from the class on <use> -->
     <g id="icon-model" class="ic">
