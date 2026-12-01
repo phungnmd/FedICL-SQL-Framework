@@ -5,6 +5,23 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-01 (21:00): local SFT of BIRD client 5, epochs 1 and 2 read
+
+Pulled `fedicl-sql` to `8806e71c` (published 20:27). BIRD dev, exact
+McNemar, right only in the first / right only in the second.
+
+- `bird_local/client_5` (3,059 rows): epoch 1 39.31 (`b5340217`,
+  published 18:54), epoch 2 40.09 (`8806e71c`; 308 execution errors).
+  The task ran again from the start: epoch 1 came 25 h after the run
+  of 2026-11-30, 17:21, that published nothing.
+- Epoch 2 against FedAvg SFT at 4 rounds (42.57): 2.48 below (116 / 78,
+  p 0.0077); against the method (48.76): 8.67 below (203 / 70); against
+  FedAvg SFT after one round (38.85): level (97 / 116, p 0.22). Best
+  local row so far, above client 3 at epoch 2 (39.63).
+- `bird_local_k2` (queued if the best client is within about 2 points
+  of 42.57, i.e. 40.57 or more): not yet; epoch 3 decides.
+
+
 ## 2026-12-01 (night): a referee report by another agent read; the gain by database; four wording fixes (owner)
 
 No GPU run. The owner had another agent write a referee report on the
