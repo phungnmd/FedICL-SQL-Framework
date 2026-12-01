@@ -944,6 +944,16 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 
 | Macro | Value | Source |
 |---|---|---|
+| `\fact{bydb.bird.databases}` | 11 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{bydb.bird.gain}` | 10 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{bydb.bird.loo_max}` | 6.65 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{bydb.bird.loo_min}` | 5.20 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{bydb.bird.loss}` | none | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{bydb.spider.databases}` | 40 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{bydb.spider.gain}` | 25 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{bydb.spider.loo_max}` | 3.73 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{bydb.spider.loo_min}` | 2.95 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{bydb.spider.loss}` | 4 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{clients.bird.1.mixed}` | 1{,}363 | client pairs_stats of fedpref_bird_sftr2_p2_ddl_alpha01_s0, dpo/round_1 |
 | `\fact{clients.bird.1.mixed_no_rows}` | 0 | client pairs_stats of fedpref_bird_sftr2_p2_ddl_alpha01_s0, dpo/round_1 |
 | `\fact{clients.bird.1.no_rows}` | 0 | client pairs_stats of fedpref_bird_sftr2_p2_ddl_alpha01_s0, dpo/round_1 |

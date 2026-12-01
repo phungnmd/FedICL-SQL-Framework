@@ -94,7 +94,12 @@ questions of Spider test, \fact{moved.spider.error.correct} and
 \fact{moved.spider.error.wrong}. Incorrect results do not fall:
 \method{} has \nwr{bird}{k2}{4} against \nwr{bird}{fedavg}{4} on BIRD
 dev and \nwr{spider}{k2}{4} against \nwr{spider}{fedavg}{4} on Spider
-test. The pairs contain both kinds of incorrect query: the incorrect
+test. Where both models execute a query, \method{} answers correctly
+\fact{moved.bird.wrong.correct} questions of BIRD dev on which FedAvg
+SFT returns an incorrect result, against
+\fact{moved.bird.correct.wrong} in the other direction, and
+\fact{moved.spider.wrong.correct} against
+\fact{moved.spider.correct.wrong} on Spider test. The pairs contain both kinds of incorrect query: the incorrect
 sample fails to execute or exceeds the time limit in
 \fact{pairs.bird.pref1.neg_error_pct}\% of the pairs of the first
 preference round and \fact{pairs.bird.pref2.neg_error_pct}\% of those of

@@ -47,6 +47,16 @@ the seeds it asks for are queued.
      that of the test-suite evaluation script, the predicted query
      executed unchanged, no value taken from the gold SQL query
      (`fedls_sql/eval/sql_exec.py`), guarded by `paper_settings.py`.
+- Two sentences added afterwards (owner): Section 5.2 says that, where
+  both models execute a query, the method answers correctly 78
+  questions of BIRD dev on which FedAvg SFT returns an incorrect
+  result, against 49 in the other direction (83 against 60 on Spider
+  test; on those 1,224 and 1,945 questions the method is correct on 673
+  against 644 and on 1,612 against 1,589). Section S7 gives the gain by
+  database from new facts `bydb.*` of `paper_numbers.py` (10 of 11
+  databases and none lower on BIRD dev, 25 of 40 and 4 lower on Spider
+  test; 5.20 to 6.65 and 2.95 to 3.73 with one database left out). The
+  last page of the main paper is now full: 18 pages with no free line.
 - Not taken: the name "adapted FedDPO", "single-database EX", the row
   of the preference rounds at one site in Table 2 (its BIRD cell would
   be empty), a contribution framed on CodeLutra. Parked for a reviewer:

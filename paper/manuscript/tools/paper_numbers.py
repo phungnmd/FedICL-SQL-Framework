@@ -1275,6 +1275,37 @@ def moved_facts(d: Data) -> dict:
     return facts
 
 
+def database_facts(d: Data) -> dict:
+    """The difference in EX between the method and FedAvg SFT, both after the last round, by
+    database of the evaluation set: `bydb.<set>.databases`, the databases on which the method
+    has the higher (`gain`) and the lower (`loss`, "none" for 0) EX, and the lowest and highest
+    difference over the whole set with one database left out (`loo_min`, `loo_max`)."""
+    facts = {}
+    src = "committed predictions of FedAvg SFT and the method after the last round, grouped by database"
+    for ds in ("bird", "spider"):
+        a, b = key(ds, "fedavg", ROUNDS), key(ds, "k2", ROUNDS)
+        if a not in d.rows_of or b not in d.rows_of:
+            continue
+        ra, rb = d.rows_of[a], d.rows_of[b]
+        per = {}
+        for i in ra:
+            s = per.setdefault(ra[i]["db_id"], [0, 0, 0])
+            s[0] += 1
+            s[1] += ra[i]["ex"] == "1"
+            s[2] += rb[i]["ex"] == "1"
+        n, ca, cb = (sum(s[j] for s in per.values()) for j in range(3))
+        if f2(100 * (cb - ca) / n) != f2(d.runs[b]["ex"] - d.runs[a]["ex"]):
+            raise SystemExit(f"{ds}: the databases do not add up to the difference in EX of the two rows")
+        loss = sum(s[2] < s[1] for s in per.values())
+        loo = [100 * ((cb - s[2]) - (ca - s[1])) / (n - s[0]) for s in per.values()]
+        facts[f"bydb.{ds}.databases"] = (len(per), src)
+        facts[f"bydb.{ds}.gain"] = (sum(s[2] > s[1] for s in per.values()), src)
+        facts[f"bydb.{ds}.loss"] = (loss or "none", src)
+        facts[f"bydb.{ds}.loo_min"] = (f2(min(loo)), src)
+        facts[f"bydb.{ds}.loo_max"] = (f2(max(loo)), src)
+    return facts
+
+
 # ---------------------------------------------------------------- curves, for charts.py
 def curves(d: Data | None = None) -> dict:
     """EX, execution errors and wrong results by round of the lines Fig. 3 and Fig. 4 draw."""
@@ -1379,7 +1410,7 @@ def main() -> None:
     GEN.mkdir(exist_ok=True)
     for name, text in tables.items():
         (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")
-    tex, md = macros(d, {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client)})
+    tex, md = macros(d, {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client)})
     (GEN / "numbers.tex").write_text(tex, encoding="utf-8")
     (GEN / "numbers.md").write_text(md, encoding="utf-8")
     (GEN / "missing.txt").write_text(missing_text(d), encoding="utf-8")

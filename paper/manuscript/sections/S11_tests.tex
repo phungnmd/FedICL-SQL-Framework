@@ -12,6 +12,18 @@ the rows of the table; Section~\ref{sec:main} of the main paper cites
 both. A difference is significant when its adjusted $p$ is below
 \fact{test.alpha}.
 
+The gain over FedAvg SFT is spread over the databases of the
+evaluation sets. After \setting{rounds.total} rounds, \method{} has the
+higher EX on \fact{bydb.bird.gain} of the \fact{bydb.bird.databases}
+databases of BIRD dev and the lower EX on \fact{bydb.bird.loss}, and
+the higher EX on \fact{bydb.spider.gain} of the
+\fact{bydb.spider.databases} databases of Spider test and the lower EX
+on \fact{bydb.spider.loss}. With any one database left out, its
+difference in EX to FedAvg SFT lies between \fact{bydb.bird.loo_min}
+and \fact{bydb.bird.loo_max} points on BIRD dev and between
+\fact{bydb.spider.loo_min} and \fact{bydb.spider.loo_max} points on
+Spider test.
+
 \begin{table}[!ht]
 \centering
 \caption{\method{} after \setting{rounds.total} rounds against a
