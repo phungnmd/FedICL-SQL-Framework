@@ -140,6 +140,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{bird}{local4}{3}{challenging}` | 23.45 | c7b5a689 |
 | `\nerr{bird}{local4}{3}` | 490 | c7b5a689 |
 | `\nwr{bird}{local4}{3}` | 520 | c7b5a689 |
+| `\ex{bird}{local5}{3}` | 39.50 | b90847de |
+| `\lvl{bird}{local5}{3}{simple}` | 46.92 | b90847de |
+| `\lvl{bird}{local5}{3}{moderate}` | 29.53 | b90847de |
+| `\lvl{bird}{local5}{3}{challenging}` | 24.14 | b90847de |
+| `\nerr{bird}{local5}{3}` | 328 | b90847de |
+| `\nwr{bird}{local5}{3}` | 600 | b90847de |
 | `\ex{bird}{reagge}{3}` | 46.02 | 7196832a |
 | `\lvl{bird}{reagge}{3}{simple}` | 52.32 | 7196832a |
 | `\lvl{bird}{reagge}{3}{moderate}` | 37.50 | 7196832a |
@@ -1179,6 +1185,9 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{form.spider.k2.4.other_right_ts}` | 51 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.spider.k2.4.other_ts_fail_pct}` | 50.5 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `\fact{form.spider.k2.4.unparsed}` | 2 | committed predictions; tables and columns read by gold_tables_columns |
+| `\fact{local.bird.max}` | 39.50 | the local SFT rows of BIRD dev |
+| `\fact{local.bird.mean}` | 37.03 | the local SFT rows of BIRD dev |
+| `\fact{local.bird.min}` | 34.16 | the local SFT rows of BIRD dev |
 | `\fact{lucky.realistic.base.0.all}` | 71 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
 | `\fact{lucky.realistic.base.0.subquery}` | 4 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |
 | `\fact{lucky.realistic.fedavg.4.all}` | 45 | audits/protocol_v2/test_suite/lucky_sql/lucky_rows.csv (structural comparison with the gold SQL) |

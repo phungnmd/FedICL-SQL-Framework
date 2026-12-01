@@ -5,6 +5,27 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-01 (23:30): local SFT of BIRD finished; centralized SFT on BIRD, epoch 1
+
+Pulled `fedicl-sql` to `ee9e4e50` (published 22:00). BIRD dev.
+
+- `bird_local/client_5`, epoch 3: 39.50 (`b90847de`; epoch 2 was
+  40.09). The five clients at epoch 3: 34.81, 37.68, 38.98, 34.16,
+  39.50; mean 37.03. The row "Local SFT" of Table 2 is filled, and
+  Section 5.1 has its sentence (34.16% to 39.50%, below the 42.57% of
+  FedAvg SFT). No client is within 2 points of 42.57, so
+  `bird_local_k2` stays parked.
+- `bird_central`, epoch 1: 43.68 (`aad84a72`), 1.11 above FedAvg SFT at
+  4 rounds; the paper prints epoch 3. On Spider test centralized SFT at
+  epoch 3 is 0.32 above FedAvg SFT. If epoch 3 on BIRD dev is at or
+  above 48.76, the sentence of Section 5.1 "gives more than pooling
+  their gold SQL queries" holds on Spider test only and is rewritten.
+
+Rows the tables still wait for: `bird_central` epoch 3, `bird_prox`
+round 4, the two alpha 0.5 lines (5 and 10 clients). `make`: 18 pages,
+3 `??`; `make lint`: 0 STOP.
+
+
 ## 2026-12-01 (23:00): figures, second pass: grey neutrals, a row of clients in Fig. 2, the two charts restyled (owner)
 
 No GPU run. The owner on the version of 22:00: the blue of the method
