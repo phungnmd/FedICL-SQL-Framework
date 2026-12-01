@@ -83,7 +83,10 @@ result.
    parts come from another paper.
 3. The evidence. On BIRD dev and Spider test, at the same number of
    rounds, the model is 6.19 and 3.49 EX points above FedAvg SFT, and
-   further FedAvg SFT rounds do not close the gap; on BIRD dev it is
+   FedAvg SFT does not improve after its third round on either
+   benchmark (BIRD dev 43.68 then 42.57; Spider test 74.71, 74.71, then
+   73.92 at round 5; reworded on 2026-12-01, since BIRD has no FedAvg SFT
+   round beyond the fourth); on BIRD dev it is
    3.26 above FedDPO trained on the same first pairs, and on Spider test
    4.89 above it. On
    Spider test it is also 3.17 above centralized SFT on the pooled data

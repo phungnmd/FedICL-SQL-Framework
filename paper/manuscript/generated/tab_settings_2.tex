@@ -28,6 +28,8 @@ Threads of the execution labels & 16 \\
 Decoding & greedy, one output \\
 New tokens & 256 \\
 Repetition penalty & none \\
+Result comparison on BIRD & rows as a set, as in the evaluation script of BIRD \\
+Result comparison on Spider & that of the test-suite evaluation script: rows as a multiset, columns in any order, row order when the gold SQL query has ORDER BY; the predicted query is executed unchanged, with no value taken from the gold SQL query \\
 Time limit on BIRD & 30 s for a query and the gold SQL query together \\
 Time limit on Spider & 60 s for each query \\
 \midrule

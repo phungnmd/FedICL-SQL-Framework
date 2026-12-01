@@ -316,6 +316,11 @@ def collect() -> list[tuple]:
     if bird_s != timeout:
         raise SystemExit(f"STOP: the BIRD evaluations ran with a time limit of {timeout} s, the code has {bird_s} s")
     tsrc = esrc + "; fedls_sql/eval/sql_exec.py"
+    in_code("fedls_sql/eval/sql_exec.py", r"set\(pred_rows\) == set\(gold_rows\)", "the result comparison on BIRD")
+    in_code("fedls_sql/eval/sql_exec.py", r"result_eq\(pred_rows, gold_rows, order_matters\)", "the result comparison on Spider")
+    in_code("fedls_sql/eval/_vendor/spider/exec_eval.py", r'return query\.replace\("> =", ">="\)\.replace\("< =", "<="\)\.replace\("! =", "!="\)', "the reading of a query on Spider")
+    add(g, "Result comparison on BIRD", "eval.compare.bird", "rows as a set, as in the evaluation script of BIRD", source="fedls_sql/eval/sql_exec.py")
+    add(g, "Result comparison on Spider", "eval.compare.spider", "that of the test-suite evaluation script: rows as a multiset, columns in any order, row order when the gold SQL query has ORDER BY; the predicted query is executed unchanged, with no value taken from the gold SQL query", source="fedls_sql/eval/sql_exec.py; fedls_sql/eval/_vendor/spider/exec_eval.py")
     add(g, "Time limit on BIRD", "eval.timeout.bird", f"{bird_s} s for a query and the gold SQL query together", source=tsrc)
     add(g, "Time limit on Spider", "eval.timeout.spider", f"{spider_s} s for each query", source=tsrc)
     add(g, "Time limit on BIRD, seconds", "timeout.bird", f"{bird_s} s", source=tsrc)

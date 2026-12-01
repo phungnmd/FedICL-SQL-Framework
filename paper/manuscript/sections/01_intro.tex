@@ -80,7 +80,8 @@ BIRD~\cite{li2023bird} and Spider~\cite{yu2018spider}, with
 databases. At the same number of rounds, \method{} is
 \gap{bird}{fedavg}{4}{k2}{4} points of execution accuracy (EX) above
 FedAvg SFT on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on
-Spider test, and further rounds of FedAvg SFT do not close the gap. It
+Spider test, and FedAvg SFT does not improve after its third round on
+either benchmark. \method{}
 is also above FedDPO on both benchmarks and, on Spider test, above
 centralized SFT on the pooled data of the clients, and it makes about
 half as many execution errors as FedAvg SFT. On Spider dev, its gain

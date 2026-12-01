@@ -58,6 +58,8 @@
 \st@def{eval.decoding}{greedy, one output}
 \st@def{eval.tokens}{256}
 \st@def{eval.penalty}{none}
+\st@def{eval.compare.bird}{rows as a set, as in the evaluation script of BIRD}
+\st@def{eval.compare.spider}{that of the test-suite evaluation script: rows as a multiset, columns in any order, row order when the gold SQL query has ORDER BY; the predicted query is executed unchanged, with no value taken from the gold SQL query}
 \st@def{eval.timeout.bird}{30 s for a query and the gold SQL query together}
 \st@def{eval.timeout.spider}{60 s for each query}
 \st@def{timeout.bird}{30 s}

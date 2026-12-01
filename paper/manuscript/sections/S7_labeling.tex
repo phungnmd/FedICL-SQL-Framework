@@ -10,7 +10,10 @@ is then cut at the first semicolon, and what precedes the first
 \texttt{WITH} keeps its \texttt{WITH} clause. An output without
 \texttt{SELECT} is executed as it is, and a sample of which nothing
 remains contains no query and is labeled incorrect. Every database is
-opened read-only, so a statement that writes fails.
+opened read-only, so a statement that writes fails. The query read from
+a sample serves its execution alone: both terms of the objective
+(Section~\ref{sec:objective} of the main paper) are computed on the
+sample as the model generated it.
 
 \subsection{Time limits}
 

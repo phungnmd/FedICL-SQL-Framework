@@ -58,6 +58,8 @@ Written by `tools/paper_settings.py` from the committed configs.
 | Evaluation | Decoding | `\setting{eval.decoding}` | greedy, one output | fedls_sql/models/vllm_student.py |
 | Evaluation | New tokens | `\setting{eval.tokens}` | 256 | fedls_sql/eval/loop.py |
 | Evaluation | Repetition penalty | `\setting{eval.penalty}` | none | evaluation records (config.json, metrics.json) |
+| Evaluation | Result comparison on BIRD | `\setting{eval.compare.bird}` | rows as a set, as in the evaluation script of BIRD | fedls_sql/eval/sql_exec.py |
+| Evaluation | Result comparison on Spider | `\setting{eval.compare.spider}` | that of the test-suite evaluation script: rows as a multiset, columns in any order, row order when the gold SQL query has ORDER BY; the predicted query is executed unchanged, with no value taken from the gold SQL query | fedls_sql/eval/sql_exec.py; fedls_sql/eval/_vendor/spider/exec_eval.py |
 | Evaluation | Time limit on BIRD | `\setting{eval.timeout.bird}` | 30 s for a query and the gold SQL query together | evaluation records (config.json, metrics.json); fedls_sql/eval/sql_exec.py |
 | Evaluation | Time limit on Spider | `\setting{eval.timeout.spider}` | 60 s for each query | evaluation records (config.json, metrics.json); fedls_sql/eval/sql_exec.py |
 | Evaluation | Time limit on BIRD, seconds | `\setting{timeout.bird}` | 30 s | evaluation records (config.json, metrics.json); fedls_sql/eval/sql_exec.py |

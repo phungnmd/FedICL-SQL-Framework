@@ -308,6 +308,28 @@ to BIRD. Without queue lines: FedProx SFT on Spider,
 k = 3 on BIRD, DeepSeek-Coder-1.3B on BIRD, `bird_k2/round_3` with `bird_sft/round_5`,
 the clients pooled on BIRD, local SFT on Spider.
 
+Answers ready, not printed (2026-12-01, from the referee report of
+another agent; `LAB_LOG.md`):
+
+- Where the settings come from. No setting was searched on an
+  evaluation set of BIRD: the settings of the SFT rounds are common
+  values, those of the preference rounds are fixed values (the ones
+  Section 4.4 lists), and 2 pairs per question is a limit of run time.
+  The number of warm-up rounds was set on Spider (on dev; rounds and
+  settings were read on Spider test, as the setup allows) before the
+  BIRD rows were read, so nothing was chosen on BIRD dev, the set of the
+  headline. Every round is printed (Fig. 3, Table S4), so no checkpoint
+  was picked, and Section 5.3 prints 0, 2 and 3 warm-up rounds on
+  Spider test.
+- Spider-DK without the warm-up rounds: EX 67.10 against 63.55 with
+  them (Table 5 prints the difference, -3.55; the text does not name
+  it). Spider-DK has no suite, so this EX cannot be checked; on the
+  three sets that have one, the suite rejects 13.0% to 19.9% of the
+  predictions of that variant that EX counts as correct, against 9.3%
+  to 11.8% with the warm-up rounds.
+- The gain by database: `LAB_LOG.md`, 2026-12-01 (10 of 11 databases of
+  BIRD dev, 5.20 to 6.65 with one left out).
+
 Not planned: a second seed of the other rows, partial participation, 20
 or more clients, the server
 pre-training, one federation over the BIRD and the Spider clients.

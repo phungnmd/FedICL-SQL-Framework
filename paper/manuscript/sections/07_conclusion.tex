@@ -7,8 +7,8 @@ from the current global model, labels them by execution on its own
 databases and trains on pairs of a correct and an incorrect sample.
 With \setting{model}, \method{} is \gap{bird}{fedavg}{4}{k2}{4} EX
 points above FedAvg SFT on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4}
-on Spider test at the same number of rounds, a gap that further rounds
-of FedAvg SFT do not close. It is also above FedDPO and, on Spider
+on Spider test at the same number of rounds, and FedAvg SFT does not
+improve after its third round on either benchmark. \method{} is also above FedDPO and, on Spider
 test, above centralized SFT on the pooled data of the clients. On Spider
 dev, its gain over FedAvg SFT holds under TS, and without the warm-up
 rounds it is \gap{bird}{k0}{4}{k2}{4} EX points lower on BIRD dev and

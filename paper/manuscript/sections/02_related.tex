@@ -74,8 +74,9 @@ Fed-GRPO~\cite{guo2026fedgrpo}. Neither has been applied to Text-to-SQL.
 
 For federated semantic parsing, Zhang et al.~\cite{zhang2023fl4sp}
 fine-tune T5-base with FedAvg, FedOPT and FedProx on the gold SQL
-queries of eight single-domain clients and score predictions by exact
-match, without executing a query. To our knowledge, no
+queries of eight single-domain clients, propose Lorar, which weights a
+client in the server average by the reduction of its training loss, and
+score predictions by exact match, without executing a query. To our knowledge, no
 earlier method for federated training of Text-to-SQL models uses the
 client databases for execution labels (Table~\ref{tab:related}).
 

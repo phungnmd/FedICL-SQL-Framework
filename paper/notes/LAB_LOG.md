@@ -5,6 +5,60 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-01 (night): a referee report by another agent read; the gain by database; four wording fixes (owner)
+
+No GPU run. The owner had another agent write a referee report on the
+18-page PDF (`review.md` at the workspace root, not committed; the
+Supplementary Materials were not read by it) and asked whether it is
+sound. Every number it quotes was checked against the generated tables
+and is right. About half of its requests are already met in the main
+paper or the supplement (the table by client, the questions without a
+pair, the cost table, the scope of "first", the joint effect of renewed
+pairs and reference, the NLL term under fixed pairs, the fifth FedAvg
+SFT round as the GPU control, the averaging of the two LoRA factors);
+the seeds it asks for are queued.
+
+- The gain by database (`paper/notes/tools/by_database.py`, from the
+  committed predictions of FedAvg SFT and the method after 4 rounds;
+  notes only, beyond what CMC papers print):
+
+  | | BIRD dev (11 databases) | Spider test (40 databases) |
+  |---|---|---|
+  | Databases with a gain / a loss / equal | 10 / 0 / 1 | 25 / 4 / 11 |
+  | Largest and smallest difference | +17.05 (`superhero`), 0.00 (`financial`) | +17.50, -10.00 |
+  | With one database left out | 5.20 to 6.65 | 2.95 to 3.73 |
+  | Mean of the per-database differences | +6.25 | +2.86 |
+  | 95% interval, databases resampled (10,000, seed 0) | +4.06 to +8.83 | +1.78 to +5.26 |
+  | Sign test over databases | 10 of 10, p 0.002 | 25 of 29, p 0.0001 |
+
+  Reading: the gain is not carried by a few databases; without
+  `superhero`, the database with the largest share of it (22 of the 95
+  questions), BIRD dev still shows +5.20.
+- Four fixes in the text, all from the report:
+  1. "Further rounds of FedAvg SFT do not close the gap" (Introduction,
+     Section 5.1, Conclusion) is now "FedAvg SFT does not improve after
+     its third round on either benchmark": BIRD has no FedAvg SFT round
+     beyond the fourth, so the old sentence said more than was run.
+  2. Section 2.2 names Lorar, the reweighting that Zhang et al. propose.
+  3. Section S5 says that both terms of the objective are computed on
+     the sample as generated (`fedls_sql/preference/pairs.py`: a pair
+     holds the `text` of a sample, its `sql` serves execution).
+  4. Table S3 has the result comparison of each benchmark; on Spider,
+     that of the test-suite evaluation script, the predicted query
+     executed unchanged, no value taken from the gold SQL query
+     (`fedls_sql/eval/sql_exec.py`), guarded by `paper_settings.py`.
+- Not taken: the name "adapted FedDPO", "single-database EX", the row
+  of the preference rounds at one site in Table 2 (its BIRD cell would
+  be empty), a contribution framed on CodeLutra. Parked for a reviewer:
+  the two branches at round 4 on BIRD (new pairs with the old reference
+  and the reverse; the paper claims the joint effect only), a check of
+  chance matches among the correct training samples, the comparison on
+  the questions both models execute.
+- Two answers kept ready (`RESEARCH_STATE.md`, section 3.4, "Answers
+  ready"): where the settings come from, and the EX on Spider-DK
+  without the warm-up rounds.
+- Checks: `make` 18 pages, `make lint` 0 STOP, supplement 8 pages.
+
 ## 2026-12-01 (night): the paper cut from 23 to 18 pages and rewritten in one voice (owner)
 
 No run. The owner asked for an assessment of the flow, the voice, the
