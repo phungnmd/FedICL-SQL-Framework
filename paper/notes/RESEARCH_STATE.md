@@ -311,10 +311,13 @@ the clients pooled on BIRD, local SFT on Spider.
 Answers ready, not printed (2026-12-01, from the referee report of
 another agent; `LAB_LOG.md`):
 
-- Where the settings come from. No setting was searched on an
-  evaluation set of BIRD: the settings of the SFT rounds are common
-  values, those of the preference rounds are fixed values (the ones
-  Section 4.4 lists), and 2 pairs per question is a limit of run time.
+- Where the settings come from (owner, 2026-12-01). The settings of
+  the SFT rounds and of the preference rounds are common values, set
+  from common practice and from what ran here; they were not chosen
+  after a paper, and none was searched on an evaluation set of BIRD.
+  Seven of the preference-round values coincide with those of
+  CodeLutra, which is what the sentence of Section 4.4 records; that
+  sentence stays as it is. 2 pairs per question is a limit of run time.
   The number of warm-up rounds was set on Spider (on dev; rounds and
   settings were read on Spider test, as the setup allows) before the
   BIRD rows were read, so nothing was chosen on BIRD dev, the set of the

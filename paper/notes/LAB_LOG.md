@@ -55,8 +55,9 @@ the seeds it asks for are queued.
   chance matches among the correct training samples, the comparison on
   the questions both models execute.
 - Two answers kept ready (`RESEARCH_STATE.md`, section 3.4, "Answers
-  ready"): where the settings come from, and the EX on Spider-DK
-  without the warm-up rounds.
+  ready"): where the settings come from (owner: common values, set from
+  common practice and from what ran, not chosen after a paper), and the
+  EX on Spider-DK without the warm-up rounds.
 - Checks: `make` 18 pages, `make lint` 0 STOP, supplement 8 pages.
 
 ## 2026-12-01 (night): the paper cut from 23 to 18 pages and rewritten in one voice (owner)
