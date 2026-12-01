@@ -82,8 +82,8 @@ databases. At the same number of rounds, \method{} is
 FedAvg SFT on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on
 Spider test, and FedAvg SFT does not improve after its third round on
 either benchmark. \method{}
-is also above FedDPO on both benchmarks and, on Spider test, above
-centralized SFT on the pooled data of the clients, and it makes about
+is also above FedDPO and above centralized SFT on the pooled data of
+the clients on both benchmarks, and it makes about
 half as many execution errors as FedAvg SFT. On Spider dev, its gain
 holds under test-suite accuracy (TS)~\cite{zhong2020testsuite}; without
 the warm-up rounds, \method{} is \gap{bird}{k0}{4}{k2}{4} EX points
@@ -103,8 +103,8 @@ global model of the round as their common reference model, and a client
 uploads only its LoRA adapter and the count that weights it in the
 server average.
 \item We show that \method{} is above FedAvg SFT and FedDPO at the same
-number of rounds and, on Spider test, above centralized SFT on the
-pooled data of the clients, and that its gain over FedAvg SFT holds
+number of rounds and above centralized SFT on the pooled data of the
+clients, and that its gain over FedAvg SFT holds
 under TS. We analyze where the gain comes from, what each component adds
 and what a client pays in computation. The code, the client splits and
 the predictions of all evaluated models are released.

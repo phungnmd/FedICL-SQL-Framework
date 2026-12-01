@@ -2,6 +2,17 @@
 
 ## Status
 
+Read 2026-12-02, 05:30 (`fedicl-sql` `b7b4be94`, published 03:29), BIRD
+dev (`LAB_LOG.md`, same time): `bird_central` is finished. Centralized
+SFT is 43.68, 43.81 and 43.29 after epochs 1 to 3 (peak reserved 19.80
+GiB); the paper prints epoch 3, as on Spider. The method is 5.47 above
+it (167 questions against 83, p 1.2e-7) and it is 0.72 above FedAvg SFT
+(p 0.49): the method is above centralized SFT on both benchmarks now,
+and the text says so. Next in the file is `bird_prox` (4 rounds, about
+11.5 h, estimate), taken by the worker after 03:29 if it runs; its
+round 1 publishes near 06:30 (estimate). Not confirmed: step 1 of `Run
+now` shows the task the worker holds.
+
 Queued 2026-12-01 (owner; `fedicl-sql` `6297dbb0`, pushed): two more
 training seeds of the two main BIRD rows, `bird_sft_s1`, `bird_k2_s1`
 and `bird_sft_s2`, `bird_k2_s2` (44 tasks). Each is the commands of
@@ -412,12 +423,8 @@ its log say whether the second runs 4 at a time cost them.
    & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; git fetch origin; if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }; git merge --ff-only origin/main; if ($LASTEXITCODE -ne 0) { throw 'Merge failed (a publication may be running: run the line again)' }; uv run --no-sync python -m scripts.gpu_worker run --gpu 0; if ($LASTEXITCODE -ne 0) { throw 'Worker stopped (see status)' } }
    ```
 
-3. GPU 1: the same line with `--gpu 1`. The two workers take, in file
-   order: `bird_k0/round_3` (first, since 2026-11-29 night), the IID
-   line on BIRD; the five
-   `bird_local` clients (a second worker starts on them while the IID
-   rounds wait for each other); `bird_central`; `bird_prox` (FedProx
-   SFT); the alpha 0.5 line of 5 clients on BIRD (after `bird_prox`
+3. GPU 1: the same line with `--gpu 1`. The workers take, in file
+   order: `bird_prox` (FedProx SFT; the lines before it are done); the alpha 0.5 line of 5 clients on BIRD (after `bird_prox`
    since 2026-12-01, owner); last the BIRD line of 10 clients
    (optional).
    The peak reserved VRAM of round 1 of `bird_a05_sft`,

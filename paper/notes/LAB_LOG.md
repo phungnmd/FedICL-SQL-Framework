@@ -5,6 +5,30 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-02 (05:30): centralized SFT on BIRD finished; the method is above it on both benchmarks
+
+Pulled `fedicl-sql` to `b7b4be94` (published 03:29). BIRD dev.
+
+- `bird_central`: epoch 2 43.81 (`efc3eda7`), epoch 3 43.29
+  (`fbef1fc5`); epoch 1 was 43.68. Peak reserved 19.80 GiB. The paper
+  prints epoch 3, as on Spider test (where epoch 2 is also the highest,
+  75.73 against 75.03).
+- The method (48.76) is 5.47 above centralized SFT at epoch 3 (167
+  questions against 83, exact McNemar p 1.2e-7, Holm 5.9e-7 in Table
+  S5). Centralized SFT is 0.72 above FedAvg SFT at 4 rounds (110 against
+  99, p 0.49). Against epoch 2, the highest, the method is 4.95 above.
+- Paper: Table 2, Table S5 and Fig. 3 have the BIRD row. The abstract,
+  the introduction (results paragraph and contribution 3), Section 5.1
+  and the conclusion state the method above centralized SFT on both
+  benchmarks, no longer on Spider test alone. `CLAIMS.md` A5 follows.
+- Three sentences shortened (Sections 4.4, 5.2, 7) for length. `make`:
+  19 pages (one reference over page 18; was 18 pages), 3 `??`; `make
+  lint`: 0 STOP. The page will be fitted when the last rows (FedProx,
+  Table 6) are in.
+
+Next in the queue: `bird_prox` (Table 3, Table S5, last row of the BIRD
+block).
+
 ## 2026-12-01 (23:30): local SFT of BIRD finished; centralized SFT on BIRD, epoch 1
 
 Pulled `fedicl-sql` to `ee9e4e50` (published 22:00). BIRD dev.

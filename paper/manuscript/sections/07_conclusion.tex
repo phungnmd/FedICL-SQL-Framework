@@ -8,13 +8,13 @@ databases and trains on pairs of a correct and an incorrect sample.
 With \setting{model}, \method{} is \gap{bird}{fedavg}{4}{k2}{4} EX
 points above FedAvg SFT on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4}
 on Spider test at the same number of rounds, and FedAvg SFT does not
-improve after its third round on either benchmark. \method{} is also above FedDPO and, on Spider
-test, above centralized SFT on the pooled data of the clients. On Spider
+improve after its third round on either benchmark. \method{} is also above FedDPO and above
+centralized SFT on the pooled data of the clients. On Spider
 dev, its gain over FedAvg SFT holds under TS, and without the warm-up
 rounds it is \gap{bird}{k0}{4}{k2}{4} EX points lower on BIRD dev and
 \tsgap{spiderdev}{k0}{4}{k2}{4} TS points lower on Spider dev. Its
 predictions contain about half as many execution errors as those of
 FedAvg SFT, at unchanged communication and at the cost of added client
 computation. Future work can extend \method{} to partial participation
-of the clients and to differentially private training of the adapters
-that they upload.
+of the clients and to differentially private training of the uploaded
+adapters.

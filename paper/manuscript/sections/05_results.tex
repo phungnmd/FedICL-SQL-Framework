@@ -51,13 +51,14 @@ on Spider test, at \ex{spider}{fedavg}{5}\%, is
 \gap{spider}{fedavg}{5}{k2}{4} points below
 (Table~\ref{tab:rounds} in the Supplementary Materials).
 
-On Spider test, \method{} also exceeds centralized SFT, by
-\gap{spider}{central}{3}{k2}{4} points, while centralized SFT is within
+\method{} also exceeds centralized SFT, by
+\gap{bird}{central}{3}{k2}{4} and \gap{spider}{central}{3}{k2}{4} points
+on BIRD dev and Spider test, while centralized SFT is within \gap{bird}{fedavg}{4}{central}{3} and
 \gap{spider}{fedavg}{4}{central}{3} points of FedAvg SFT
 (Table~\ref{tab:main}): training on execution labels at the clients
 gives more than pooling their gold SQL queries. FedDPO is
-\gap{bird}{k2}{4}{feddpo}{4} points below \method{} on BIRD dev and
-\gap{spider}{k2}{4}{feddpo}{4} below on Spider test; against FedAvg SFT,
+\gap{bird}{k2}{4}{feddpo}{4} and \gap{spider}{k2}{4}{feddpo}{4} points
+below \method{} on the two benchmarks; against FedAvg SFT,
 it is \gap{bird}{fedavg}{4}{feddpo}{4} points higher on BIRD dev and
 \gap{spider}{fedavg}{4}{feddpo}{4} lower on Spider test. FedDPO differs
 from \method{} in keeping the pairs and the reference model of the first
@@ -148,8 +149,8 @@ training settings of the preference
 rounds do not account for the gain. FedAvg SFT continued from
 round~\setting{rounds.warmup} with the four settings in which the two
 kinds of rounds differ (Section~\ref{sec:implementation}) reaches
-\ex{bird}{fedavgp}{3}\% on BIRD dev and \ex{spider}{fedavgp}{3}\% on
-Spider test after three rounds, and \ex{bird}{fedavgp}{4}\% and
+\ex{bird}{fedavgp}{3}\% and \ex{spider}{fedavgp}{3}\% on BIRD dev and
+Spider test after three rounds and \ex{bird}{fedavgp}{4}\% and
 \ex{spider}{fedavgp}{4}\% after four, \gap{bird}{k2}{4}{fedavgp}{4} and
 \gap{spider}{k2}{4}{fedavgp}{4} points below \method.
 
