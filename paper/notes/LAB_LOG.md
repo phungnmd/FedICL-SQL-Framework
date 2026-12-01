@@ -58,7 +58,7 @@ and the referee's format points):
   benchmark; two sources remain for the sentence). Think2SQL stays the
   preprint: the TMLR paper has another title and trains with DAPO, and
   our sentence is about GRPO. ReST-EM is not added beside Yuan et al.
-  41 references are cited.
+  40 references are cited.
 - `vancouver.bst`: a sentence that ends in a period gets no second one
   ("et al.." in four references).
 - Section 2.3: the 62.55 of Zhang et al. is their best variant, FedOPT
