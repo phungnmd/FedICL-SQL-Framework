@@ -5,6 +5,34 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-01 (21:15): an isolated read of the whole paper; four presentation fixes and the Spider-DK sentence (owner)
+
+No GPU run. One isolated session (Opus) read `main.pdf` and
+`supplement.pdf` at `56997ea`
+(`paper/manuscript/cold_reviews/2026-12-01_2009_question_1.md`, not
+committed). It recomputed about 80 numbers and found none wrong; what it
+lists as required is what waits for the 7 BIRD rows and for the owner
+(statements, author block, DOI).
+
+- Taken (owner): the abstract sentence on TS and the warm-up rounds
+  split in two, with TS defined there; the sentence that introduces
+  "federated Text-to-SQL" in Section 1; the pairing row of Table S3
+  (each set drawn without replacement, the two sets independently);
+  Section S7 named "Statistical tests and the gain by database".
+- Taken (owner): Section 5.5 states the EX of the variant without
+  warm-up rounds on Spider-Realistic (0.79 higher) and on Spider-DK
+  (3.55 higher, no suite), as what EX does not show of the difference
+  under TS. Both readers of the day raised the silence on Spider-DK.
+- Not taken: fewer numbers in the introduction and the conclusion; one
+  direction of the difference in every table (each caption states it);
+  wall-clock time with labeling added (Section 5.6 prints the labeling
+  minutes); a fifth round of the method (parked, ready if asked).
+- Still raised and answered in the notes only: one seed (seeds 1 and 2
+  queued), how the settings were fixed (`RESEARCH_STATE.md`).
+
+`make`: 18 pages, 3 `??`; `make lint`: 0 STOP; supplement 8 pages.
+
+
 ## 2026-12-01 (21:00): local SFT of BIRD client 5, epochs 1 and 2 read
 
 Pulled `fedicl-sql` to `8806e71c` (published 20:27). BIRD dev, exact

@@ -325,8 +325,10 @@ another agent; `LAB_LOG.md`):
   was picked, and Section 5.3 prints 0, 2 and 3 warm-up rounds on
   Spider test.
 - Spider-DK without the warm-up rounds: EX 67.10 against 63.55 with
-  them (Table 5 prints the difference, -3.55; the text does not name
-  it). Spider-DK has no suite, so this EX cannot be checked; on the
+  them (Table 5 prints the difference, -3.55; since 2026-12-01 Section
+  5.5 states it, beside the 0.79 on Spider-Realistic, owner). Not
+  printed, ready for a reviewer: Spider-DK has no suite, so this EX
+  cannot be checked; on the
   three sets that have one, the suite rejects 13.0% to 19.9% of the
   predictions of that variant that EX counts as correct, against 9.3%
   to 11.8% with the warm-up rounds.

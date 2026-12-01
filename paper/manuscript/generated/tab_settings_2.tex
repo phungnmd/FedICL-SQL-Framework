@@ -8,7 +8,7 @@ Samples per question & 10 \\
 Sampling & temperature 1, top-$p$ 1, no top-$k$ \\
 New tokens per sample & 256 \\
 Pairs per question & 2 \\
-Pairing & 2 correct and 2 incorrect samples of the question, drawn uniformly and independently, each without replacement when the question has at least 2 samples of that label and with replacement otherwise; paired in the order drawn \\
+Pairing & 2 correct samples and 2 incorrect samples of the question, each set drawn uniformly, without replacement when the question has at least 2 samples of that label and with replacement otherwise; the two sets are drawn independently and paired in the order drawn \\
 Sample without query text & labeled incorrect \\
 Sample truncated at the token limit & not executed, not labeled \\
 Questions on a database without rows & give no pair \\

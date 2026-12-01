@@ -268,9 +268,9 @@ def collect() -> list[tuple]:
             "the draw of the samples of a pair")
     in_code("fedls_sql/preference/pairs.py", r"chosen, rejected = draw\(correct\), draw\(wrong\)", "the two draws of a pair")
     add(g, "Pairing", "pref.rule",
-        {"random": f"{m_pairs} correct and {m_pairs} incorrect samples of the question, drawn uniformly and independently, "
-                   f"each without replacement when the question has at least {m_pairs} samples of that label and with replacement "
-                   "otherwise; paired in the order drawn"}[s["pair_rule"]["rule"]], source=psrc + "; fedls_sql/preference/pairs.py")
+        {"random": f"{m_pairs} correct samples and {m_pairs} incorrect samples of the question, each set drawn uniformly, "
+                   f"without replacement when the question has at least {m_pairs} samples of that label and with replacement "
+                   "otherwise; the two sets are drawn independently and paired in the order drawn"}[s["pair_rule"]["rule"]], source=psrc + "; fedls_sql/preference/pairs.py")
     in_code("fedls_sql/preference/sampling.py", r"if not norm:\n\s+outcome, error = EMPTY, None", "the label of a sample without query text")
     add(g, "Sample without query text", "pref.blank", "labeled incorrect", source="fedls_sql/preference/sampling.py")
     in_code("fedls_sql/preference/sampling.py", r'finished = \[s for s in record\["samples"\] if s\["finish_reason"\] == "eos"\]',

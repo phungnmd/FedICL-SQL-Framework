@@ -15,8 +15,8 @@ A single organization, however, typically holds few databases and few
 annotated question-SQL pairs, and data isolation precludes pooling them
 across organizations. Federated learning~\cite{mcmahan2017fedavg} lets
 several organizations train one shared model while their data remain on
-their premises. We use \textit{federated Text-to-SQL} for the federated
-training of a shared Text-to-SQL model, following Zhang et
+their premises. We refer to its use for training a shared Text-to-SQL
+model as \textit{federated Text-to-SQL}, following Zhang et
 al.~\cite{zhang2023fl4sp}. Federated frameworks for LLMs train a
 low-rank adaptation (LoRA) adapter~\cite{hu2022lora} under federated
 averaging with supervised fine-tuning (FedAvg

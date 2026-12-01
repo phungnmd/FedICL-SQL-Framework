@@ -266,9 +266,12 @@ them, it is between \fact{ts.spiderdev.k0.4.rejected_pct}\% and
 \fact{ts.realistic.k0.4.rejected_pct}\%, close to that of the pretrained
 model. Accordingly, TS without the warm-up rounds is
 \tsgap{spiderdev}{k0}{4}{k2}{4}, \tsgap{syn}{k0}{4}{k2}{4} and
-\tsgap{realistic}{k0}{4}{k2}{4} points lower on the three sets, where
-the two variants differ by less than a point of EX, and does not exceed
-the TS of FedAvg SFT (Table~\ref{tab:robust}).
+\tsgap{realistic}{k0}{4}{k2}{4} points lower on the three sets and does
+not exceed the TS of FedAvg SFT (Table~\ref{tab:robust}). EX does not
+show this difference: the two variants differ by less than a point of EX
+on the three sets, and the variant without warm-up rounds has the higher
+EX on Spider-Realistic, by \gap{realistic}{k0}{4}{k2}{4} points, and on
+Spider-DK, which has no test suite, by \gap{dk}{k0}{4}{k2}{4} points.
 
 Without the warm-up rounds, more of the rejected predictions write a
 join of the gold SQL query as a subquery. A structural comparison of the

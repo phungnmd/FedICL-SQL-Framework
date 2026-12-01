@@ -39,7 +39,7 @@ Written by `tools/paper_settings.py` from the committed configs.
 | Preference round | Temperature | `\setting{pref.t}` | 1 | preference round records (setup.json, arm.json, round.json) |
 | Preference round | New tokens per sample | `\setting{pref.tokens}` | 256 | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Pairs per question | `\setting{pref.pairs}` | 2 | preference round records (setup.json, arm.json, round.json) |
-| Preference round | Pairing | `\setting{pref.rule}` | 2 correct and 2 incorrect samples of the question, drawn uniformly and independently, each without replacement when the question has at least 2 samples of that label and with replacement otherwise; paired in the order drawn | preference round records (setup.json, arm.json, round.json); fedls_sql/preference/pairs.py |
+| Preference round | Pairing | `\setting{pref.rule}` | 2 correct samples and 2 incorrect samples of the question, each set drawn uniformly, without replacement when the question has at least 2 samples of that label and with replacement otherwise; the two sets are drawn independently and paired in the order drawn | preference round records (setup.json, arm.json, round.json); fedls_sql/preference/pairs.py |
 | Preference round | Sample without query text | `\setting{pref.blank}` | labeled incorrect | fedls_sql/preference/sampling.py |
 | Preference round | Sample truncated at the token limit | `\setting{pref.truncated}` | not executed, not labeled | fedls_sql/preference/sampling.py |
 | Preference round | Questions on a database without rows | `\setting{pref.empty}` | give no pair | preference round records (setup.json, arm.json, round.json) |
