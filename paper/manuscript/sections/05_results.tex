@@ -66,10 +66,8 @@ FedDPO is below \method{} on both benchmarks, by
 \gap{bird}{k2}{4}{feddpo}{4} points on BIRD dev and
 \gap{spider}{k2}{4}{feddpo}{4} on Spider test (Table~\ref{tab:ablation},
 Fig.~\ref{fig:rounds}). Against FedAvg SFT, FedDPO is
-\gap{bird}{fedavg}{4}{feddpo}{4} points higher on BIRD dev under EX
-(Table~\ref{tab:main}) and \tsgap{bird}{fedavg}{4}{feddpo}{4} points
-higher under TS (Table~\ref{tab:ts} in the Supplementary Materials); on
-Spider test, it is \gap{spider}{fedavg}{4}{feddpo}{4} points lower
+\gap{bird}{fedavg}{4}{feddpo}{4} points higher on BIRD dev and
+\gap{spider}{fedavg}{4}{feddpo}{4} points lower on Spider test
 (Table~\ref{tab:main}). On BIRD dev, the second preference round adds
 \gap{bird}{k2}{3}{k2}{4} points to \method, and the second round of
 FedDPO adds \gap{bird}{feddpo}{3}{feddpo}{4} to FedDPO. FedDPO keeps the
@@ -86,12 +84,6 @@ against FedAvg SFT and FedDPO on both benchmarks, and on Spider test
 against centralized SFT and, with the two other models of
 Section~\ref{sec:breadth}, against FedAvg SFT (Table~\ref{tab:tests} in
 the Supplementary Materials).
-
-On BIRD dev, the gains of \method{} hold under TS: under the generated
-test suite, its TS exceeds that of FedAvg SFT by
-\tsgap{bird}{fedavg}{4}{k2}{4} points (Table~\ref{tab:robust}) and that
-of FedDPO by \tsgap{bird}{k2}{4}{feddpo}{4} (Table~\ref{tab:ts} in the
-Supplementary Materials).
 
 \subsection{Analysis of the predictions}\label{sec:analysis}
 
@@ -250,7 +242,7 @@ than the model after the warm-up rounds (Section~\ref{sec:warmup}). After
 \ex{spider}{k0}{4}\%, \ex{spider}{k2}{4}\% and \ex{spider}{k3}{4}\%
 with $T_w$ equal to 0, \setting{rounds.warmup} and 3, all above the
 \ex{spider}{fedavg}{4}\% of FedAvg SFT. Under TS, \method{} without
-warm-up rounds is lower on every set with a test suite
+warm-up rounds is lower on every set that has a test suite
 (Section~\ref{sec:perturbed}).
 
 The choice of aggregation weights has little effect on EX: weighting the
@@ -294,11 +286,9 @@ comparison in the three other partitions of BIRD train
 
 \begin{table}[!ht]
 \centering
-\caption{EX and TS (\%) on BIRD dev, on Spider dev and on the three
-sets derived from it, after \setting{rounds.total} rounds. On BIRD dev,
-TS uses the suite that we generate (Section~\ref{sup:suite} of the
-Supplementary Materials); on the Spider sets, the official suite of the
-Spider dev databases. Spider-DK has none. In the lower part, $\Delta$ is the EX or TS of
+\caption{EX and TS (\%) on Spider dev and on the three sets derived
+from it, after \setting{rounds.total} rounds. TS uses the official suite
+of the Spider dev databases; Spider-DK has none. In the lower part, $\Delta$ is the EX or TS of
 \method{} minus that of FedAvg SFT, and minus that of \method{} without
 warm-up rounds, in points.}\label{tab:robust}
 \footnotesize
@@ -309,18 +299,16 @@ warm-up rounds, in points.}\label{tab:robust}
 \centering
 \caption{Rejected share (\%): the share of the predictions correct
 under EX that the test suite rejects, after \setting{rounds.total}
-rounds, under the suites of Table~\ref{tab:robust}. No training is the pretrained
-model.}\label{tab:rejected}
+rounds. No training is the pretrained model.}\label{tab:rejected}
 \footnotesize
 \input{generated/tab_rejected}
 \end{table}
 
 The gain of \method{} over FedAvg SFT holds under TS. After
-\setting{rounds.total} rounds, its TS is \tsgap{bird}{fedavg}{4}{k2}{4}
-points above that of FedAvg SFT on BIRD dev, and
+\setting{rounds.total} rounds, its TS is
 \tsgap{spiderdev}{fedavg}{4}{k2}{4}, \tsgap{syn}{fedavg}{4}{k2}{4} and
-\tsgap{realistic}{fedavg}{4}{k2}{4} points above it on Spider dev,
-Spider-Syn and Spider-Realistic (Table~\ref{tab:robust}). Under EX, \method{} is above
+\tsgap{realistic}{fedavg}{4}{k2}{4} points above that of FedAvg SFT on
+Spider dev, Spider-Syn and Spider-Realistic (Table~\ref{tab:robust}). Under EX, \method{} is above
 FedAvg SFT on Spider dev and the three sets derived from it as well, by
 \gap{spiderdev}{fedavg}{4}{k2}{4} to \gap{dk}{fedavg}{4}{k2}{4} points.
 
@@ -330,31 +318,24 @@ predictions correct under EX that the test suite rejects
 share is between \fact{ts.spiderdev.base.0.rejected_pct}\% and
 \fact{ts.realistic.base.0.rejected_pct}\%, and FedAvg SFT lowers it on
 every set, to between \fact{ts.spiderdev.fedavg.4.rejected_pct}\% and
-\fact{ts.bird.fedavg.4.rejected_pct}\% after \setting{rounds.total}
+\fact{ts.realistic.fedavg.4.rejected_pct}\% after \setting{rounds.total}
 rounds. With the warm-up rounds, that of \method{} is between
 \fact{ts.spiderdev.k2.4.rejected_pct}\% and
-\fact{ts.bird.k2.4.rejected_pct}\%, close to that of FedAvg SFT.
+\fact{ts.syn.k2.4.rejected_pct}\%, close to that of FedAvg SFT.
 Without them, it is between \fact{ts.spiderdev.k0.4.rejected_pct}\% and
 \fact{ts.realistic.k0.4.rejected_pct}\%, close to that of the
-pretrained model: on BIRD dev, \fact{ts.bird.k0.4.rejected_pct}\%
-against \fact{ts.bird.base.0.rejected_pct}\%.
+pretrained model.
 
 Without the warm-up rounds, TS after \setting{rounds.total} rounds is
-lower on every set with a suite: by \tsgap{bird}{k0}{4}{k2}{4} points
-on BIRD dev and by \tsgap{spiderdev}{k0}{4}{k2}{4},
+lower by \tsgap{spiderdev}{k0}{4}{k2}{4},
 \tsgap{syn}{k0}{4}{k2}{4} and \tsgap{realistic}{k0}{4}{k2}{4} points on
-Spider dev, Spider-Syn and Spider-Realistic (Table~\ref{tab:robust}). On
-BIRD dev, EX is lower as well, by \gap{bird}{k0}{4}{k2}{4} points. On
-the three Spider sets, EX is within a point of that of \method{}
+Spider dev, Spider-Syn and Spider-Realistic (Table~\ref{tab:robust}),
+while EX is within a point of that of \method{}
 (\gap{spiderdev}{k0}{4}{k2}{4} and \gap{syn}{k0}{4}{k2}{4} points lower
 on Spider dev and Spider-Syn, \gap{realistic}{k0}{4}{k2}{4} points
-higher on Spider-Realistic), so the lower TS comes from the larger
-rejected share. Most of the EX gain over FedAvg SFT is
-then lost under the suite: on BIRD dev, \method{} without warm-up
-rounds is \gap{bird}{fedavg}{4}{k0}{4} points above FedAvg SFT under EX
-and \tsgap{bird}{fedavg}{4}{k0}{4} under TS, against
-\gap{bird}{fedavg}{4}{k2}{4} and \tsgap{bird}{fedavg}{4}{k2}{4} for
-\method, and on Spider dev, Spider-Syn and Spider-Realistic it is above
+higher on Spider-Realistic): the lower TS comes from the larger
+rejected share. The EX gain over FedAvg SFT is then lost under the
+suite: on these three sets, \method{} without warm-up rounds is above
 FedAvg SFT under EX, but its TS is not above that of FedAvg SFT.
 
 Without the warm-up rounds, more of the predictions that the official
@@ -384,20 +365,6 @@ StuID FROM Student WHERE LName = \textquotesingle Smith\textquotesingle)}:
 the scalar subquery keeps one student, so that the two queries agree on
 a database with one student of that name and differ on a variant with
 several.
-
-More of the correct predictions without the warm-up rounds also read
-other tables or columns than those of the gold SQL query
-(Section~\ref{sup:form} and Table~\ref{tab:form} of the Supplementary
-Materials): after \setting{rounds.total} rounds,
-\fact{form.bird.k0.4.other_right} against
-\fact{form.bird.k2.4.other_right} with them on BIRD dev, and
-\fact{form.spider.k0.4.other_right} against
-\fact{form.spider.k2.4.other_right} on Spider test. On BIRD dev, the
-suite rejects \fact{form.bird.k0.4.other_ts_fail_pct}\% and
-\fact{form.bird.k2.4.other_ts_fail_pct}\% of these, without and with the
-warm-up rounds, against \fact{form.bird.k0.4.gold_ts_fail_pct}\% and
-\fact{form.bird.k2.4.gold_ts_fail_pct}\% of those on the tables and
-columns of the gold SQL query.
 
 \subsection{Computation and communication cost}\label{sec:cost}
 

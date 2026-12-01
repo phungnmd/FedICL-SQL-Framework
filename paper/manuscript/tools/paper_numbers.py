@@ -76,7 +76,8 @@ TEXT_DIFFS = [
     ("spider", MAIN, "fedavg", ROUNDS, "k0", ROUNDS),   # the method with 0 and 3 warm-up rounds against
     ("spider", MAIN, "fedavg", ROUNDS, "k3", ROUNDS),   # FedAvg SFT on Spider test (B5, Section 5.3)
     ("bird", MAIN, "fedavg", ROUNDS, "k0", ROUNDS),     # the method without warm-up rounds against FedAvg
-                                                        # SFT on BIRD dev (B5, Sections 5.3 and 5.5)
+                                                        # SFT on BIRD dev (B5, Section 5.3)
+    ("bird", MAIN, "k0", ROUNDS, "k2", ROUNDS),         # with and without warm-up rounds on BIRD dev (B5)
     ("spider", MAIN, "k0", 3, "k2", 3),                 # with and without warm-up rounds after three rounds
                                                         # on Spider test (C4)
 ]
@@ -339,15 +340,16 @@ def table_federated(d: Data) -> str:
 
 
 def table_robust(d: Data) -> str:
-    """Table 7: BIRD dev (the generated suite), Spider dev and the perturbed sets, EX and test-suite
-    accuracy, at ROUNDS rounds, with the difference of the method from FedAvg SFT and from itself
-    without warm-up rounds; no test (owner, 2026-11-30: the table of the results under TS)."""
-    cols = [("bird", "ex"), ("bird", "ts"), ("spiderdev", "ex"), ("spiderdev", "ts"), ("syn", "ex"), ("syn", "ts"),
+    """Table 7: Spider dev and the perturbed sets, EX and test-suite accuracy under the official
+    suite, at ROUNDS rounds, with the difference of the method from FedAvg SFT and from itself
+    without warm-up rounds; no test. BIRD dev is not in it (owner, 2026-12-01: the paper prints
+    test-suite accuracy under the official suite only)."""
+    cols = [("spiderdev", "ex"), ("spiderdev", "ts"), ("syn", "ex"), ("syn", "ts"),
             ("realistic", "ex"), ("realistic", "ts"), ("dk", "ex")]
     lines = ["\\toprule",
-             row(["", "\\multicolumn{2}{c}{BIRD dev}", "\\multicolumn{2}{c}{Spider dev}", "\\multicolumn{2}{c}{Spider-Syn}",
+             row(["", "\\multicolumn{2}{c}{Spider dev}", "\\multicolumn{2}{c}{Spider-Syn}",
                   "\\multicolumn{2}{c}{Spider-Realistic}", "Spider-DK"]),
-             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}\\cmidrule(lr){10-10}",
+             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-8}",
              row([""] + ["EX" if m == "ex" else "TS" for _, m in cols]),
              "\\midrule"]
     rows = [("No training", "base", 0), ("FedAvg SFT", "fedavg", ROUNDS), ("\\method, no warm-up rounds", "k0", ROUNDS),
@@ -369,12 +371,13 @@ def table_robust(d: Data) -> str:
             deltas.append(MISSING if t is None or (m == "ts" and "dts" not in t) else signed(t["d"] if m == "ex" else t["dts"]))
         lines.append(row(["$\\Delta$ " + label] + deltas))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrrrrrrr@{}", lines)
+    return tabular("@{}lrrrrrrr@{}", lines)
 
 
-# The sets printed under a test suite. Spider test also has scores, under a suite generated for it
-# (LAB_LOG.md, 2026-11-30); they stay in the notes and in the facts.
-REJECTED_SETS = ("bird", "spiderdev", "syn", "realistic")
+# The sets printed under a test suite: those of the official suite. BIRD dev and Spider test also
+# have scores, under suites generated for them (LAB_LOG.md, 2026-11-27 and 2026-11-30); they stay in
+# the notes and in the facts (owner, 2026-12-01).
+REJECTED_SETS = ("spiderdev", "syn", "realistic")
 
 
 def table_rejected(d: Data) -> str:
@@ -395,7 +398,7 @@ def table_rejected(d: Data) -> str:
             cells.append(MISSING if share is None else f"{share[2]:.1f}")
         lines.append(row([name] + cells))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrr@{}", lines)
+    return tabular("@{}lrrr@{}", lines)
 
 
 # The rows of Table 4 by block: (name, line, the sets the row is run on; None for both). A blank cell
@@ -447,8 +450,7 @@ def run_value(d: Data, k_: tuple, m: str, where: str, label: str) -> str:
 def table_ablation(d: Data) -> str:
     """Table 4: the parts of a preference round, EX with BIRD dev and Spider test side by side, and
     the difference of each row from the method at the same rounds; no test. The rows are those of
-    ABLATION run on either benchmark, and a row not run on one is blank there. Test-suite accuracy
-    on BIRD dev is in the Supplementary Materials (table_ts)."""
+    ABLATION run on either benchmark, and a row not run on one is blank there."""
     sets = ("bird", "spider")
     lines = ["\\toprule",
              row([""] + [f"\\multicolumn{{2}}{{c}}{{{SET_NAME[ds]}}}" for ds in sets]),
@@ -474,29 +476,6 @@ def table_ablation(d: Data) -> str:
             lines.append(row(cells))
     lines.append("\\bottomrule")
     return tabular("@{}lrrrr@{}", lines)
-
-
-def table_ts(d: Data) -> str:
-    """Table S6 of the Supplementary Materials: EX and test-suite accuracy on BIRD dev (the generated
-    suite) of the rows of Table 4 run on BIRD dev, and the difference of each row from the method at
-    the same rounds under test-suite accuracy; no test."""
-    ds = "bird"
-    where = f"Table S6, {SET_NAME[ds]}"
-    lines = ["\\toprule", row(["", "EX", "TS", "$\\Delta$"]), "\\midrule"]
-    k_ = key(ds, "fedavg", WARMUP)
-    lines.append(row([f"FedAvg SFT, {WARMUP} rounds", run_value(d, k_, "ex", where, where),
-                      run_value(d, k_, "ts", where, where), ""]))
-    for block, r, rows in ABLATION:
-        lines += ["\\midrule", row([f"\\multicolumn{{4}}{{@{{}}l}}{{\\textit{{{block}}}}}"]), "\\midrule"]
-        for name, line, only in rows:
-            if only and ds not in only:
-                continue
-            me, k_ = key(ds, "k2", r), key(ds, line, r)
-            cells = [name, run_value(d, k_, "ex", where, where), run_value(d, k_, "ts", where, where)]
-            cells += [""] if line == "k2" else against_method(d, where, me, k_, "ts")
-            lines.append(row(cells))
-    lines.append("\\bottomrule")
-    return tabular("@{}lrrr@{}", lines)
 
 
 def table_rounds(d: Data) -> str:
@@ -1216,33 +1195,6 @@ def form_facts(d: Data) -> dict:
     return facts
 
 
-def table_form(form: dict) -> str:
-    """Table S7 of the Supplementary Materials: correct predictions of the rows of FORM by whether
-    they read the tables and columns of the gold SQL query, under EX and, on BIRD dev, under the
-    generated suite (owner, 2026-11-28: the detail of CLAIMS.md, C3, moves there). No test."""
-    def cell(ds: str, line: str, r: int, name: str) -> str:
-        x = form.get(f"form.{ds}.{line}.{r}.{name}")
-        if x is None:  # a row of FORM that waits for its run prints MISSING; a row not in FORM is blank
-            return MISSING if (ds, line, r) in FORM and not (ds == "spider" and name.endswith("_ts")) else ""
-        return count(x[0])
-
-    lines = ["\\toprule",
-             row(["", "\\multicolumn{4}{c}{BIRD dev}", "\\multicolumn{2}{c}{Spider test}"]),
-             "\\cmidrule(lr){2-5}\\cmidrule(lr){6-7}",
-             row(["", "\\multicolumn{2}{c}{Other}", "\\multicolumn{2}{c}{As gold SQL}", "Other", "As gold SQL"]),
-             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
-             row(["", "EX", "TS", "EX", "TS", "EX", "EX"]), "\\midrule"]
-    rows = [("No training", "base", 0)] + [(f"FedAvg SFT, round {r}", "fedavg", r) for r in range(WARMUP, ROUNDS + 1)]
-    rows += [(f"\\method, round {r}", "k2", r) for r in range(WARMUP + 1, ROUNDS + 1)]
-    rows += [(f"\\method, no warm-up rounds, round {r}", "k0", r) for r in range(WARMUP + 1, ROUNDS + 1)]
-    for name, line, r in rows:
-        lines.append(row([name, cell("bird", line, r, "other_right"), cell("bird", line, r, "other_right_ts"),
-                          cell("bird", line, r, "gold_right"), cell("bird", line, r, "gold_right_ts"),
-                          cell("spider", line, r, "other_right"), cell("spider", line, r, "gold_right")]))
-    lines.append("\\bottomrule")
-    return tabular("@{}lrrrrrr@{}", lines)
-
-
 # ---------------------------------------------------------------- where the predictions move
 def rejected_share(d: Data, k: tuple) -> tuple | None:
     """(rejected, correct under EX, share in %) of a row: its predictions correct under EX that the
@@ -1442,7 +1394,6 @@ def main() -> None:
         "tab_cost": table_cost(cost),
         "tab_ablation": table_ablation(d),
         "tab_rounds": table_rounds(d),
-        "tab_ts": table_ts(d),
         "tab_tests": table_tests(d),
     }
     for ds, model, la, ra, lb, rb in TEXT_DIFFS:
@@ -1451,7 +1402,6 @@ def main() -> None:
         d.test(a, b, "text")
     curves(d)
     form = form_facts(d)
-    tables["tab_form"] = table_form(form)
     per_client = client_stats()
     tables["tab_clients"] = table_clients(per_client)
     GEN.mkdir(exist_ok=True)

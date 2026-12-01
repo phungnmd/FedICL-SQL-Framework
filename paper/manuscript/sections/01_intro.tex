@@ -92,14 +92,14 @@ execution labels at the clients gives more than pooling their gold SQL
 queries. FedDPO, although it trains on the execution-labeled pairs of
 the first preference round of \method, remains
 \gap{bird}{k2}{4}{feddpo}{4} points below it on BIRD dev and
-\gap{spider}{k2}{4}{feddpo}{4} on Spider test. The gain over FedAvg SFT
-holds under test-suite accuracy (TS)~\cite{zhong2020testsuite}, by
-\tsgap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
-\tsgap{spiderdev}{fedavg}{4}{k2}{4} on Spider dev. Without its warm-up
-rounds, \method{} is \tsgap{bird}{k0}{4}{k2}{4} TS points lower on BIRD
-dev and \tsgap{spiderdev}{k0}{4}{k2}{4} on Spider dev after the same
-number of rounds: a test suite then rejects a larger share of the
-predictions that are correct under EX.
+\gap{spider}{k2}{4}{feddpo}{4} on Spider test. On Spider dev, the gain
+over FedAvg SFT holds under test-suite accuracy
+(TS)~\cite{zhong2020testsuite}, by \tsgap{spiderdev}{fedavg}{4}{k2}{4}
+points. Without its warm-up rounds, \method{} after the same number of
+rounds is \gap{bird}{k0}{4}{k2}{4} EX points lower on BIRD dev and
+\tsgap{spiderdev}{k0}{4}{k2}{4} TS points lower on Spider dev, where the
+test suite then rejects a larger share of the predictions that are
+correct under EX.
 Against FedAvg SFT, \method{} also makes about
 half as many execution errors on both benchmarks.
 
@@ -117,8 +117,8 @@ sends only the LoRA adapter and one count, which weights the adapter in
 the server average.
 \item We show that it is above FedAvg SFT and FedDPO at the same number
 of rounds and, on Spider test, above centralized SFT on the pooled data
-of the clients, and we check the gain over FedAvg SFT under TS, with a
-suite that we generate for BIRD dev, which has no official one; we analyze where the gain comes from and what each
-component adds, and measure what a client pays in computation. The code, the client
+of the clients, and that its gain over FedAvg SFT holds under TS; we
+analyze where the gain comes from and what each component adds, and
+measure what a client pays in computation. The code, the client
 splits and the predictions of every row are released.
 \end{itemize}

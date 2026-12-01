@@ -5,6 +5,39 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-01 (later): the generated suite of BIRD dev leaves the paper (owner)
+
+No run. After the audit of 100 predictions the owner asked whether the
+suite generated for BIRD dev still serves the paper. What was weighed:
+
+- It follows the fuzzing step of the test-suite paper, not its neighbor
+  queries or distillation, and it skips a variant where the gold SQL
+  returns no row. Its power is measured on Spider dev only (against the
+  official suite); on BIRD dev 66% of the (question, variant) cells
+  count, against 82% on Spider dev, and 82 questions have none.
+- Under it the gain over FedAvg SFT keeps 79% of its EX size (6.19 to
+  4.89), against 96% on Spider dev under the official suite (2.51 to
+  2.42), and the rejected share of the method is above that of FedAvg
+  SFT (14.7% against 13.8%), where it is below on the three Spider
+  sets. The effect of the warm-up rounds on BIRD dev is mostly one of
+  EX (3.06 EX, 3.72 TS).
+- What it added to the paper: a TS gain that is significant after
+  correction (padj 2.9e-7); on the Spider sets only Spider-Syn is.
+
+Decision (owner): the paper prints test-suite accuracy under the
+official suite alone. Removed: the BIRD columns of Table 7 and of the
+table of rejected shares, the sentences on TS on BIRD dev (abstract,
+Sections 1, 4.1, 5.1, 5.5, 6, 7), the section of the Supplementary
+Materials on the suite with Table S6 (TS on BIRD dev) and Table S7 (the
+form of the correct predictions, C3). The abstract, the introduction
+and the conclusion now give the warm-up rounds as 3.06 EX points on
+BIRD dev and 3.20 TS points on Spider dev. A neighbor-query run on BIRD
+dev was considered and is not run. The suite, its scores, the
+calibration and the audit stay in the notes and in `fedicl-sql`, ready
+if a reviewer asks. `CLAIMS.md`, `OUTLINE.md` and `AGENTS.md` updated;
+`make` and `make lint` pass (0 STOP).
+
+
 ## 2026-12-01 (03:30): a referee read with a research phase, and three follow-ups
 
 No GPU run. An isolated session (Fable 5.2, effort high, template

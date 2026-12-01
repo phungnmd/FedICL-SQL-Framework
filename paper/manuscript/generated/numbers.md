@@ -540,12 +540,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{fedavg}{3}{fedavgp}{3}` | 46 | text |
 | `\tsgain{bird}{fedavg}{3}{fedavgp}{3}` | -0.26 | text |
 | `\tsgap{bird}{fedavg}{3}{fedavgp}{3}` | 0.26 | text |
-| `\gain{bird}{fedavg}{3}{k2}{3}` | +2.54 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gap{bird}{fedavg}{3}{k2}{3}` | 2.54 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nfix{bird}{fedavg}{3}{k2}{3}` | 125 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nbrk{bird}{fedavg}{3}{k2}{3}` | 86 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgain{bird}{fedavg}{3}{k2}{3}` | +1.83 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgap{bird}{fedavg}{3}{k2}{3}` | 1.83 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gain{bird}{fedavg}{3}{k2}{3}` | +2.54 | Table 4, BIRD dev |
+| `\gap{bird}{fedavg}{3}{k2}{3}` | 2.54 | Table 4, BIRD dev |
+| `\nfix{bird}{fedavg}{3}{k2}{3}` | 125 | Table 4, BIRD dev |
+| `\nbrk{bird}{fedavg}{3}{k2}{3}` | 86 | Table 4, BIRD dev |
+| `\tsgain{bird}{fedavg}{3}{k2}{3}` | +1.83 | Table 4, BIRD dev |
+| `\tsgap{bird}{fedavg}{3}{k2}{3}` | 1.83 | Table 4, BIRD dev |
 | `\gain{bird}{fedavg}{3}{k2}{4}` | +5.08 | Table S4, BIRD dev |
 | `\gap{bird}{fedavg}{3}{k2}{4}` | 5.08 | Table S4, BIRD dev |
 | `\nfix{bird}{fedavg}{3}{k2}{4}` | 141 | Table S4, BIRD dev |
@@ -576,12 +576,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{fedavg}{4}{k0}{4}` | 115 | text |
 | `\tsgain{bird}{fedavg}{4}{k0}{4}` | +1.17 | text |
 | `\tsgap{bird}{fedavg}{4}{k0}{4}` | 1.17 | text |
-| `\gain{bird}{fedavg}{4}{k2}{4}` | +6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\gap{bird}{fedavg}{4}{k2}{4}` | 6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\nfix{bird}{fedavg}{4}{k2}{4}` | 153 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\nbrk{bird}{fedavg}{4}{k2}{4}` | 58 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\tsgain{bird}{fedavg}{4}{k2}{4}` | +4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\tsgap{bird}{fedavg}{4}{k2}{4}` | 4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table 7, BIRD dev; Table S4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
+| `\gain{bird}{fedavg}{4}{k2}{4}` | +6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
+| `\gap{bird}{fedavg}{4}{k2}{4}` | 6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
+| `\nfix{bird}{fedavg}{4}{k2}{4}` | 153 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
+| `\nbrk{bird}{fedavg}{4}{k2}{4}` | 58 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
+| `\tsgain{bird}{fedavg}{4}{k2}{4}` | +4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
+| `\tsgap{bird}{fedavg}{4}{k2}{4}` | 4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
 | `\gain{bird}{fedavg}{4}{rft}{4}` | +2.67 | text |
 | `\gap{bird}{fedavg}{4}{rft}{4}` | 2.67 | text |
 | `\nfix{bird}{fedavg}{4}{rft}{4}` | 94 | text |
@@ -604,66 +604,66 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{feddpo}{4}{fixed}{4}` | 73 | text |
 | `\tsgain{bird}{feddpo}{4}{fixed}{4}` | +1.44 | text |
 | `\tsgap{bird}{feddpo}{4}{fixed}{4}` | 1.44 | text |
-| `\gain{bird}{k0}{4}{k2}{4}` | +3.06 | Table 7, BIRD dev |
-| `\gap{bird}{k0}{4}{k2}{4}` | 3.06 | Table 7, BIRD dev |
-| `\nfix{bird}{k0}{4}{k2}{4}` | 136 | Table 7, BIRD dev |
-| `\nbrk{bird}{k0}{4}{k2}{4}` | 89 | Table 7, BIRD dev |
-| `\tsgain{bird}{k0}{4}{k2}{4}` | +3.72 | Table 7, BIRD dev |
-| `\tsgap{bird}{k0}{4}{k2}{4}` | 3.72 | Table 7, BIRD dev |
-| `\gain{bird}{k2}{3}{fedavgp}{3}` | -3.06 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gap{bird}{k2}{3}{fedavgp}{3}` | 3.06 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nfix{bird}{k2}{3}{fedavgp}{3}` | 81 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nbrk{bird}{k2}{3}{fedavgp}{3}` | 128 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgain{bird}{k2}{3}{fedavgp}{3}` | -2.09 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgap{bird}{k2}{3}{fedavgp}{3}` | 2.09 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gain{bird}{k2}{3}{feddpo}{3}` | -1.24 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gap{bird}{k2}{3}{feddpo}{3}` | 1.24 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nfix{bird}{k2}{3}{feddpo}{3}` | 75 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nbrk{bird}{k2}{3}{feddpo}{3}` | 94 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgain{bird}{k2}{3}{feddpo}{3}` | -0.13 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgap{bird}{k2}{3}{feddpo}{3}` | 0.13 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gain{bird}{k0}{4}{k2}{4}` | +3.06 | text |
+| `\gap{bird}{k0}{4}{k2}{4}` | 3.06 | text |
+| `\nfix{bird}{k0}{4}{k2}{4}` | 136 | text |
+| `\nbrk{bird}{k0}{4}{k2}{4}` | 89 | text |
+| `\tsgain{bird}{k0}{4}{k2}{4}` | +3.72 | text |
+| `\tsgap{bird}{k0}{4}{k2}{4}` | 3.72 | text |
+| `\gain{bird}{k2}{3}{fedavgp}{3}` | -3.06 | Table 4, BIRD dev |
+| `\gap{bird}{k2}{3}{fedavgp}{3}` | 3.06 | Table 4, BIRD dev |
+| `\nfix{bird}{k2}{3}{fedavgp}{3}` | 81 | Table 4, BIRD dev |
+| `\nbrk{bird}{k2}{3}{fedavgp}{3}` | 128 | Table 4, BIRD dev |
+| `\tsgain{bird}{k2}{3}{fedavgp}{3}` | -2.09 | Table 4, BIRD dev |
+| `\tsgap{bird}{k2}{3}{fedavgp}{3}` | 2.09 | Table 4, BIRD dev |
+| `\gain{bird}{k2}{3}{feddpo}{3}` | -1.24 | Table 4, BIRD dev |
+| `\gap{bird}{k2}{3}{feddpo}{3}` | 1.24 | Table 4, BIRD dev |
+| `\nfix{bird}{k2}{3}{feddpo}{3}` | 75 | Table 4, BIRD dev |
+| `\nbrk{bird}{k2}{3}{feddpo}{3}` | 94 | Table 4, BIRD dev |
+| `\tsgain{bird}{k2}{3}{feddpo}{3}` | -0.13 | Table 4, BIRD dev |
+| `\tsgap{bird}{k2}{3}{feddpo}{3}` | 0.13 | Table 4, BIRD dev |
 | `\gain{bird}{k2}{3}{k2}{4}` | +2.54 | Table S4, BIRD dev |
 | `\gap{bird}{k2}{3}{k2}{4}` | 2.54 | Table S4, BIRD dev |
 | `\nfix{bird}{k2}{3}{k2}{4}` | 73 | Table S4, BIRD dev |
 | `\nbrk{bird}{k2}{3}{k2}{4}` | 34 | Table S4, BIRD dev |
 | `\tsgain{bird}{k2}{3}{k2}{4}` | +2.54 | Table S4, BIRD dev |
 | `\tsgap{bird}{k2}{3}{k2}{4}` | 2.54 | Table S4, BIRD dev |
-| `\gain{bird}{k2}{3}{rft}{3}` | -1.83 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gap{bird}{k2}{3}{rft}{3}` | 1.83 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nfix{bird}{k2}{3}{rft}{3}` | 87 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nbrk{bird}{k2}{3}{rft}{3}` | 115 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgain{bird}{k2}{3}{rft}{3}` | -1.70 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgap{bird}{k2}{3}{rft}{3}` | 1.70 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gain{bird}{k2}{4}{fedavgp}{4}` | -5.67 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gap{bird}{k2}{4}{fedavgp}{4}` | 5.67 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nfix{bird}{k2}{4}{fedavgp}{4}` | 62 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nbrk{bird}{k2}{4}{fedavgp}{4}` | 149 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgain{bird}{k2}{4}{fedavgp}{4}` | -4.76 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgap{bird}{k2}{4}{fedavgp}{4}` | 4.76 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gain{bird}{k2}{4}{feddpo}{4}` | -3.26 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\gap{bird}{k2}{4}{feddpo}{4}` | 3.26 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\nfix{bird}{k2}{4}{feddpo}{4}` | 59 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\nbrk{bird}{k2}{4}{feddpo}{4}` | 109 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\tsgain{bird}{k2}{4}{feddpo}{4}` | -3.98 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\tsgap{bird}{k2}{4}{feddpo}{4}` | 3.98 | Table 4, BIRD dev; Table S5, BIRD dev; Table S6, BIRD dev |
-| `\gain{bird}{k2}{4}{fixed}{4}` | -2.61 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gap{bird}{k2}{4}{fixed}{4}` | 2.61 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nfix{bird}{k2}{4}{fixed}{4}` | 45 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nbrk{bird}{k2}{4}{fixed}{4}` | 85 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgain{bird}{k2}{4}{fixed}{4}` | -2.54 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgap{bird}{k2}{4}{fixed}{4}` | 2.54 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gain{bird}{k2}{4}{k0}{4}` | -3.06 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gap{bird}{k2}{4}{k0}{4}` | 3.06 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nfix{bird}{k2}{4}{k0}{4}` | 89 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nbrk{bird}{k2}{4}{k0}{4}` | 136 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgain{bird}{k2}{4}{k0}{4}` | -3.72 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgap{bird}{k2}{4}{k0}{4}` | 3.72 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gain{bird}{k2}{4}{rft}{4}` | -3.52 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\gap{bird}{k2}{4}{rft}{4}` | 3.52 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nfix{bird}{k2}{4}{rft}{4}` | 60 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\nbrk{bird}{k2}{4}{rft}{4}` | 114 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgain{bird}{k2}{4}{rft}{4}` | -3.39 | Table 4, BIRD dev; Table S6, BIRD dev |
-| `\tsgap{bird}{k2}{4}{rft}{4}` | 3.39 | Table 4, BIRD dev; Table S6, BIRD dev |
+| `\gain{bird}{k2}{3}{rft}{3}` | -1.83 | Table 4, BIRD dev |
+| `\gap{bird}{k2}{3}{rft}{3}` | 1.83 | Table 4, BIRD dev |
+| `\nfix{bird}{k2}{3}{rft}{3}` | 87 | Table 4, BIRD dev |
+| `\nbrk{bird}{k2}{3}{rft}{3}` | 115 | Table 4, BIRD dev |
+| `\tsgain{bird}{k2}{3}{rft}{3}` | -1.70 | Table 4, BIRD dev |
+| `\tsgap{bird}{k2}{3}{rft}{3}` | 1.70 | Table 4, BIRD dev |
+| `\gain{bird}{k2}{4}{fedavgp}{4}` | -5.67 | Table 4, BIRD dev |
+| `\gap{bird}{k2}{4}{fedavgp}{4}` | 5.67 | Table 4, BIRD dev |
+| `\nfix{bird}{k2}{4}{fedavgp}{4}` | 62 | Table 4, BIRD dev |
+| `\nbrk{bird}{k2}{4}{fedavgp}{4}` | 149 | Table 4, BIRD dev |
+| `\tsgain{bird}{k2}{4}{fedavgp}{4}` | -4.76 | Table 4, BIRD dev |
+| `\tsgap{bird}{k2}{4}{fedavgp}{4}` | 4.76 | Table 4, BIRD dev |
+| `\gain{bird}{k2}{4}{feddpo}{4}` | -3.26 | Table 4, BIRD dev; Table S5, BIRD dev |
+| `\gap{bird}{k2}{4}{feddpo}{4}` | 3.26 | Table 4, BIRD dev; Table S5, BIRD dev |
+| `\nfix{bird}{k2}{4}{feddpo}{4}` | 59 | Table 4, BIRD dev; Table S5, BIRD dev |
+| `\nbrk{bird}{k2}{4}{feddpo}{4}` | 109 | Table 4, BIRD dev; Table S5, BIRD dev |
+| `\tsgain{bird}{k2}{4}{feddpo}{4}` | -3.98 | Table 4, BIRD dev; Table S5, BIRD dev |
+| `\tsgap{bird}{k2}{4}{feddpo}{4}` | 3.98 | Table 4, BIRD dev; Table S5, BIRD dev |
+| `\gain{bird}{k2}{4}{fixed}{4}` | -2.61 | Table 4, BIRD dev |
+| `\gap{bird}{k2}{4}{fixed}{4}` | 2.61 | Table 4, BIRD dev |
+| `\nfix{bird}{k2}{4}{fixed}{4}` | 45 | Table 4, BIRD dev |
+| `\nbrk{bird}{k2}{4}{fixed}{4}` | 85 | Table 4, BIRD dev |
+| `\tsgain{bird}{k2}{4}{fixed}{4}` | -2.54 | Table 4, BIRD dev |
+| `\tsgap{bird}{k2}{4}{fixed}{4}` | 2.54 | Table 4, BIRD dev |
+| `\gain{bird}{k2}{4}{k0}{4}` | -3.06 | Table 4, BIRD dev |
+| `\gap{bird}{k2}{4}{k0}{4}` | 3.06 | Table 4, BIRD dev |
+| `\nfix{bird}{k2}{4}{k0}{4}` | 89 | Table 4, BIRD dev |
+| `\nbrk{bird}{k2}{4}{k0}{4}` | 136 | Table 4, BIRD dev |
+| `\tsgain{bird}{k2}{4}{k0}{4}` | -3.72 | Table 4, BIRD dev |
+| `\tsgap{bird}{k2}{4}{k0}{4}` | 3.72 | Table 4, BIRD dev |
+| `\gain{bird}{k2}{4}{rft}{4}` | -3.52 | Table 4, BIRD dev |
+| `\gap{bird}{k2}{4}{rft}{4}` | 3.52 | Table 4, BIRD dev |
+| `\nfix{bird}{k2}{4}{rft}{4}` | 60 | Table 4, BIRD dev |
+| `\nbrk{bird}{k2}{4}{rft}{4}` | 114 | Table 4, BIRD dev |
+| `\tsgain{bird}{k2}{4}{rft}{4}` | -3.39 | Table 4, BIRD dev |
+| `\tsgap{bird}{k2}{4}{rft}{4}` | 3.39 | Table 4, BIRD dev |
 | `\gain{dk}{fedavg}{4}{k2}{4}` | +3.92 | Table 7, Spider-DK |
 | `\gap{dk}{fedavg}{4}{k2}{4}` | 3.92 | Table 7, Spider-DK |
 | `\nfix{dk}{fedavg}{4}{k2}{4}` | 46 | Table 7, Spider-DK |

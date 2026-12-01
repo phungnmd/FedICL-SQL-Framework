@@ -83,9 +83,11 @@ name, `fedls_sql`), a journal paper written for CMC alone (owner, 2026-11-27;
 - Datasets (owner, 2026-11-25): BIRD is the main dataset (the main rows,
   every baseline, the ablations, and since 2026-11-29 the federated
   setups); Spider carries the breadth rows (other models, variant
-  sets). Test-suite accuracy is read on both (owner, 2026-11-30): the
-  gain under it and the role of the warm-up rounds are the second
-  finding of the paper, and EX stays the headline metric. The rows the
+  sets). Test-suite accuracy is printed under the official suite alone,
+  on the Spider dev sets (owner, 2026-12-01): the gain under it and the
+  role of the warm-up rounds are the second finding of the paper, and
+  EX stays the headline metric. The suite generated for BIRD dev and
+  its numbers stay in the notes, ready if a reviewer asks. The rows the
   paper needs: `RESEARCH_STATE.md`, section 3.4.
 - BIRD numbers are BIRD dev (1,534 rows; its test set is not public, and
   the k of the BIRD rows was set on Spider). Spider numbers are Spider

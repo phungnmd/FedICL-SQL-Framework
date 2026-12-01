@@ -33,10 +33,9 @@ schema, whereas one that executes and returns another result can differ
 from it in how it interprets the question.
 
 Without the warm-up rounds, \method{} after \setting{rounds.total}
-rounds is lower under EX on BIRD dev and under TS on every set with a
-test suite, and on Spider dev, Spider-Syn
-and Spider-Realistic it gains no TS points over FedAvg SFT
-(Section~\ref{sec:perturbed}). Our reading is that the correct sample of
+rounds is lower under EX on BIRD dev and under TS on Spider dev,
+Spider-Syn and Spider-Realistic, where it gains no TS points over FedAvg
+SFT (Section~\ref{sec:perturbed}). Our reading is that the correct sample of
 a pair is a query that the model itself generated, so a preference
 round reinforces the ways of writing a query by which the model already
 reaches a correct result. For the pretrained model, more of these return

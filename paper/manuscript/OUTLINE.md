@@ -36,10 +36,13 @@ Supplementary Materials (`supplement.tex`, built by `make` into
 S3 the federated setups and the partition procedure (Table S3), S4
 execution labeling and the time limits, S5 EX by round (Table S4), S6
 the tests of the headline comparisons (Table S5) (owner, 2026-11-29),
-S7 the generated suite of BIRD dev, TS on BIRD dev for the rows of the
-ablation (Table S6) and the correct predictions on other tables or
-columns (S7.4, Table S7) (owner, 2026-11-28), S8 the labels at each
-client (Table S8) (owner, 2026-11-28). The revision of
+S7 the labels at each client (Table S6) (owner, 2026-11-28). The
+section on the generated suite of BIRD dev, with TS on BIRD dev for the
+rows of the ablation and the correct predictions on other tables or
+columns, was removed on 2026-12-01 (owner): the paper prints test-suite
+accuracy under the official suite alone, and an entry below that names
+the generated suite, TS on BIRD dev, C3 or C4 on BIRD dev is notes
+only. The revision of
 2026-11-28 (owner) brought the paper to what CMC publishes: rows that
 the journal's papers do not carry left the tables (FedProx SFT, the
 second seed, local SFT on Spider, DeepSeek-Coder on BIRD, the variants
@@ -270,7 +273,7 @@ to the table of tests in the Supplementary Materials.
   with one sentence that says what it is (owner, 2026-11-28, third revision); B8 is not in the
   paper.
 - 5.4 Other models and federated setups (`sec:breadth`; Tables 5 and 6). Until 2026-11-30 it also held the Spider variants, now in 5.5.
-- 5.5 Test-suite accuracy and the warm-up rounds (`sec:perturbed`; Table 7, with BIRD dev on the generated suite beside Spider dev and its variants; owner, 2026-11-30: the gain under test-suite accuracy and the role of the warm-up rounds are the second finding of the paper, named in the abstract, the introduction and the conclusion). "Perturbed questions" in older lines of the notes means the Spider variants.
+- 5.5 Test-suite accuracy and the warm-up rounds (`sec:perturbed`; Table 7, Spider dev and its variants under the official suite, without BIRD dev since 2026-12-01; owner, 2026-11-30: the gain under test-suite accuracy and the role of the warm-up rounds are the second finding of the paper, named in the abstract, the introduction and the conclusion). "Perturbed questions" in older lines of the notes means the Spider variants.
   (`sec:breadth`; Tables 5, 6, 7). D1 the 0.5B model and D2
   DeepSeek-Coder, on Spider test only (Table 5); D3 IID and alpha 0.5
   with 5 and 10 clients; D4 the gain on Spider dev, Spider-Syn,
@@ -351,9 +354,7 @@ Numbered in the order of first mention.
 | Table 8 | cost | `tab_cost` |
 | Table S4 | EX by round | `tab_rounds` |
 | Table S5 | exact McNemar tests of the headline comparisons | `tab_tests` |
-| Table S6 | TS on BIRD dev for the rows of Table 4 | `tab_ts` |
-| Table S7 | correct predictions on the gold SQL's or other tables or columns | `tab_form` |
-| Table S8 | the labels at each client | `tab_clients` |
+| Table S6 | the labels at each client | `tab_clients` |
 
 The PDF numbers each table of the paper one lower than this list
 (Table 3 here is Table 2 in the PDF), since the table of setups is in
