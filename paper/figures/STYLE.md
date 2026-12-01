@@ -23,7 +23,9 @@ used only where a role has to be told apart: amber for what is private
 to a client, and the method colour, blue, for our part where it stands
 beside a baseline. The server, steps, baselines and everything else are
 neutral: white cards, grey lines. The neutral grey has no blue in it,
-so that a neutral panel stands apart from a panel of the method.
+so that a neutral panel stands apart from a panel of the method, and
+it is dark enough to read as a shape (a paler grey looked washed out;
+owner, 2026-12-01).
 Icons are two-tone (a line and a tint) and large enough to anchor a
 block. The figure shows its content where it can (a sample as a chip, a
 label as a mark, a pair as two chips) and uses a sentence only where a
@@ -64,7 +66,7 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
 |---|---|---|---|
 | Private to a client: panel, boundary, data | `client`, `boundary`, `ic-amber` | `#FFF7E6`, icon tint `#FBDFA6` | `#B45309`, boundary dashed 3 2 |
 | Our part beside a baseline | `method`, `chip-method`, `ic-method`, `card-badge` | `#DBEAFE`, tint `#BFDBFE` | `#2563EB`, icons `#1D4ED8` |
-| Neutral: the server, steps, baselines, everything else | `plain`, `card`, `card-band`, `card-line`, `chip`, `ic-slate`, `flow`, `comm`, `rule` | `#F4F4F5`, card white | `#A1A1AA`, icons `#52525B`, arrows `#3F3F46` |
+| Neutral: the server, steps, baselines, everything else | `plain`, `card`, `card-band`, `card-line`, `chip`, `ic-slate`, `flow`, `comm`, `rule` | `#E9E9EC`, card white | `#71717A`, icons `#3F3F46`, arrows `#27272A` |
 | Correct / incorrect | `chip-ok`, `ok` / `chip-bad`, `bad` | `#DDF3EB` / `#FBE5D8` | `#009E73` / `#D55E00` |
 
 - A colour is used only for its role, the same in every figure and
@@ -79,7 +81,7 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
   2026-12-01 and read as an error (owner).
 - A stacked bar of a chart has two shades of its line colour, the
   deeper one for the part the figure is about (execution errors:
-  `#B5B5BD` for the baseline, `#4F8FF7` for the method), the pale one
+  `#A6A6AE` for the baseline, `#3B82F6` for the method), the pale one
   for the rest; no hatching and no outline, the segments are parted by
   a white line. The two deeper shades differ in lightness, so the
   series stay apart in grey.
@@ -88,7 +90,7 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
   grey and dashed. Markers have a white edge. The headline difference
   is a bracket with its number beside the last points of the two
   lines. A chart has no vertical axis line, only the horizontal grid
-  (`#E4E4E7`).
+  (`#D4D4D8`). A baseline line is `#3F3F46`, a second one `#71717A`.
 - Colour is never the only carrier: every role is also named in text or
   drawn by shape (the dashed boundary, a check or cross). The colours
   stay apart under red-green colour blindness; checked by simulation

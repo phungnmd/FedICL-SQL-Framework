@@ -40,11 +40,11 @@ WIDTH, MAX_HEIGHT = 165.1, 200  # mm
 LETTERS = "AB"
 FONT, SIZE = "Arial", 8
 # STYLE.md: a baseline is neutral (grey), the method has the method colour
-GREY, GREY_SOFT, METHOD, INK = "#52525B", "#8E8E97", "#2563EB", "#000000"
-GRID, AXIS = "#E4E4E7", "#A1A1AA"
+GREY, GREY_SOFT, METHOD, INK = "#3F3F46", "#71717A", "#2563EB", "#000000"
+GRID, AXIS = "#D4D4D8", "#71717A"
 # a stacked bar has two shades of its line: the deeper one for the part the figure is about
-GREY_FILL, METHOD_FILL = "#E4E4E7", "#C7DBFD"
-GREY_DEEP, METHOD_DEEP = "#B5B5BD", "#4F8FF7"
+GREY_FILL, METHOD_FILL = "#DCDCE0", "#BFDBFE"
+GREY_DEEP, METHOD_DEEP = "#A6A6AE", "#3B82F6"
 SETS = [("bird", "BIRD dev"), ("spider", "Spider test")]
 SERIES = {
     "fedavg": {"label": "FedAvg SFT", "color": GREY, "fill": GREY_FILL, "deep": GREY_DEEP, "marker": "o",

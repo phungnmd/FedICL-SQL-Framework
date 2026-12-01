@@ -44,6 +44,10 @@ show several clients, and the two charts did not look good.
   rounds (+6.19, +3.49); the caption names the bracket.
 - Fig. 4: no outlines, segments parted by a white line.
 - `STYLE.md` and `template.svg` follow.
+- Later the same night (owner: the row of four clients is right, the
+  grey was too faint): neutral fill `#E9E9EC` with line `#71717A`,
+  baseline lines `#3F3F46` and `#71717A`, deeper bar shades `#A6A6AE`
+  and `#3B82F6`.
 
 `make`: 18 pages, 3 `??`; `make lint`: 0 STOP.
 
