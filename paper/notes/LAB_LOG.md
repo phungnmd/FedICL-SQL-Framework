@@ -16,7 +16,11 @@ Pulled `fedicl-sql` to `b7b4be94` (published 03:29). BIRD dev.
 - The method (48.76) is 5.47 above centralized SFT at epoch 3 (167
   questions against 83, exact McNemar p 1.2e-7, Holm 5.9e-7 in Table
   S5). Centralized SFT is 0.72 above FedAvg SFT at 4 rounds (110 against
-  99, p 0.49). Against epoch 2, the highest, the method is 4.95 above.
+  99, p 0.49). Against epoch 2, the highest, the method is 4.95 above (158 against
+  82, p 1.1e-6); on Spider test 2.47 above (159 against 106, p 0.0014).
+  FedAvg SFT round 3 (43.68) is 0.39 above centralized SFT epoch 3 (105
+  against 111, p 0.73): level, the two SFT curves sit on the same
+  plateau. Notes only, ready if a reviewer asks for the best epoch.
 - Paper: Table 2, Table S5 and Fig. 3 have the BIRD row. The abstract,
   the introduction (results paragraph and contribution 3), Section 5.1
   and the conclusion state the method above centralized SFT on both
