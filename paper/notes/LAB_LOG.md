@@ -5,6 +5,34 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-01 (night): the paper cut from 23 to 18 pages and rewritten in one voice (owner)
+
+No run. The owner asked for an assessment of the flow, the voice, the
+wording and the length, then for the revision by the main session, with
+18 pages as the target. A cold read of the PDF with the owner's
+question (`cold_reviews/2026-12-01_0946_flow_voice_length_1.md`) and
+the main session's read agreed: the headline numbers stood in 4 to 6
+places, the contrast with FedDPO was explained about 7 times, the
+Discussion repeated Sections 5.1 and 5.3, Section 5 carried 166 numbers
+in 69 sentences, and chains of "X of the Y" made the text stiff.
+
+- Text: every section rewritten (body prose from about 6,800 to about
+  5,300 words; the numbers in it from 263 to about 200). Numbers repeated less (`CLAIMS.md`, Compact build);
+  "client databases" and "pair count" for the chains with "of the".
+- Floats: Algorithm 1 and the cost table went to the Supplementary
+  Materials (Algorithm S1, Table S7); the table of rejected shares was
+  removed (its ranges are in the text); the tables of the other models
+  and of the other setups are one float; Figs. 3 and 4 are 66 mm high
+  (78 and 76 before). The counts of the databases without rows at the
+  Spider clients went to Section S8.
+- References: LEVER, KGRFL and ExeSQL removed, 37 printed.
+- Checks: `make` 18 pages, the same 3 `??`; `make lint` 0 STOP; the
+  supplement has 8 pages. The last page of the main paper has about 6
+  free lines, so the statements and the author block, once filled, can
+  bring page 19 back.
+- Not done: no cold read of the rewritten text.
+
+
 ## 2026-12-01 (night): two more training seeds of the two main BIRD rows queued (owner)
 
 No result yet. The owner queued seeds 1 and 2 of FedAvg SFT (rounds 1

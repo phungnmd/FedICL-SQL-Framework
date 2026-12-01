@@ -8,6 +8,17 @@ Claim numbers (A1 to E2) are those of `CLAIMS.md`. A section is written
 from its entry here. The bibliography keys come from `bib/report.md`,
 which names the sources of each subsection.
 
+Compact build (owner, 2026-12-01): 18 pages. Floats of the main paper:
+Fig. 1 (Section 1), Table 1 (Section 2), Fig. 2 (Section 3), Table 2 and
+Fig. 3 (5.1), Fig. 4 (5.2), Table 3 (5.3), Table 4 (5.4: the other
+models on top, the other setups below), Table 5 (5.5). In the
+Supplementary Materials: S1 prompt (Fig. S1), S2 algorithm (Algorithm
+S1), S3 setups (Table S1), S4 settings (Tables S2, S3), S5 labeling, S6
+EX by round (Table S4), S7 tests (Table S5), S8 clients (Table S6, with
+the counts of the databases without rows), S9 cost (Table S7). Where an
+entry below names another float number or a word count, this paragraph
+and `CLAIMS.md` (Compact build) hold.
+
 ## Structure
 
 Seven sections. The results section has subsections named by their

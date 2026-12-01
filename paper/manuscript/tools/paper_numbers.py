@@ -374,33 +374,6 @@ def table_robust(d: Data) -> str:
     return tabular("@{}lrrrrrrr@{}", lines)
 
 
-# The sets printed under a test suite: those of the official suite. BIRD dev and Spider test also
-# have scores, under suites generated for them (LAB_LOG.md, 2026-11-27 and 2026-11-30); they stay in
-# the notes and in the facts (owner, 2026-12-01).
-REJECTED_SETS = ("spiderdev", "syn", "realistic")
-
-
-def table_rejected(d: Data) -> str:
-    """The table of the predictions that a test suite rejects (Section 5.5): of the predictions
-    correct under EX, the share (%) that is not correct under the test suite, at ROUNDS rounds."""
-    lines = ["\\toprule", row([""] + [SET_NAME[ds] for ds in REJECTED_SETS]), "\\midrule"]
-    rows = [("No training", "base", 0), ("FedAvg SFT", "fedavg", ROUNDS), ("\\method, no warm-up rounds", "k0", ROUNDS),
-            ("\\method", "k2", ROUNDS)]
-    for name, line, r in rows:
-        cells = []
-        for ds in REJECTED_SETS:
-            k = key(ds, line, r)
-            where = f"table of rejected predictions, {SET_NAME[ds]}"
-            x = d.run(k, where)
-            share = rejected_share(d, k)
-            if x is not None and share is None:
-                d.missing.setdefault(k, []).append(where + ", test-suite accuracy")
-            cells.append(MISSING if share is None else f"{share[2]:.1f}")
-        lines.append(row([name] + cells))
-    lines.append("\\bottomrule")
-    return tabular("@{}lrrr@{}", lines)
-
-
 # The rows of Table 4 by block: (name, line, the sets the row is run on; None for both). A blank cell
 # is a variant not run on that set; a run that waits prints MISSING. The FedAvg SFT row of a block
 # is the method without its preference rounds; "FedAvg SFT, preference-round settings" (fedavgp) is
@@ -1390,7 +1363,6 @@ def main() -> None:
         "tab_models": table_models(d),
         "tab_federated": table_federated(d),
         "tab_robust": table_robust(d),
-        "tab_rejected": table_rejected(d),
         "tab_cost": table_cost(cost),
         "tab_ablation": table_ablation(d),
         "tab_rounds": table_rounds(d),

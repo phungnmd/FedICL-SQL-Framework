@@ -1,50 +1,28 @@
 \section{Discussion}\label{sec:discussion}
 
-The preference rounds draw their training signal from the current
-global model, whereas FedAvg SFT trains on the same gold SQL queries in
-every round. A preference round builds its pairs from queries that the
-global model of that round generates, so the pairs change as the model
-changes, while
-FedAvg SFT does not improve after its third round on either benchmark.
-From the FedAvg SFT model after \setting{rounds.warmup} rounds, one
-preference round adds \gap{bird}{fedavg}{2}{k2}{3} EX points on BIRD
-dev, against \gap{bird}{fedavg}{2}{fedavg}{3} for a further round of
-FedAvg SFT, and it also adds more than a further round trained with the
-settings of the preference rounds (Sections~\ref{sec:main}
-and~\ref{sec:ablation}).
-
-Pooling the gold SQL queries of all clients at one site adds little to
-FedAvg SFT: on Spider test, centralized SFT is within
-\gap{spider}{fedavg}{4}{central}{3} EX points of FedAvg SFT, and
-\method{} is above both (Section~\ref{sec:main}). Running the preference
-rounds at the clients and averaging their adapters stays within
-\gap{spider}{k2}{4}{pooled}{4} EX points of running them at one site: on
-Spider test, the same two rounds on the union of the clients' data,
-without aggregation, reach \ex{spider}{pooled}{4}\%, against
-\ex{spider}{k2}{4}\% for \method{} (Section~\ref{sec:ablation}).
-
-The preference rounds reduce execution errors
-(Section~\ref{sec:analysis}), and on BIRD dev at \setting{rounds.total}
-rounds the reduction comes largely with the preference term
-(Section~\ref{sec:ablation}). We read this as a matter of what a pair
-exposes: a query that fails to execute differs from the correct sample
+The preference rounds draw their training signal from the current global
+model: the pairs of a round change as the model changes, whereas FedAvg
+SFT trains on the same gold SQL queries in every round and does not
+improve after its third (Section~\ref{sec:main}). The reduction of
+execution errors comes largely with the preference term
+(Section~\ref{sec:ablation}). We attribute this to what a pair makes
+explicit: a query that fails to execute differs from the correct sample
 in a way that the pair shows directly, such as a name absent from the
-schema, whereas one that executes and returns another result can differ
-from it in how it interprets the question.
+schema. A query that executes and returns another result can instead
+differ from the correct sample in how it interprets the question.
 
-Without the warm-up rounds, \method{} after \setting{rounds.total}
-rounds is lower under EX on BIRD dev and under TS on Spider dev,
-Spider-Syn and Spider-Realistic, where it gains no TS points over FedAvg
-SFT (Section~\ref{sec:perturbed}). Our reading is that the correct sample of
-a pair is a query that the model itself generated, so a preference
-round reinforces the ways of writing a query by which the model already
-reaches a correct result. For the pretrained model, more of these return
-the gold result on the database at hand without being equivalent to the
-gold SQL query, such as the join written as a scalar subquery of
-Section~\ref{sec:perturbed}, and the rejected share stays close to that
-of the pretrained model. The warm-up rounds first train on the gold SQL
-queries, which lowers the rejected share, and the preference rounds
-then start from that model.
+Without the warm-up rounds, \method{} is lower under EX on BIRD dev and
+under TS on Spider dev, Spider-Syn and Spider-Realistic
+(Sections~\ref{sec:ablation} and~\ref{sec:perturbed}). The correct
+sample of a pair is a query that the model itself generated, so a
+preference round reinforces the ways of writing a query by which the
+model already reaches a correct result. For the pretrained model, more
+of these return the gold result on the database at hand without being
+equivalent to the gold SQL query, such as the join written as a scalar
+subquery. Without the warm-up rounds, the rejected share therefore
+stays close to that of the pretrained model. The warm-up rounds first train on the gold SQL queries, which
+lowers the rejected share, and the preference rounds then start from
+that model.
 
 \method{} applies where a client holds a gold SQL query for each
 training question and databases on which it can execute queries. The

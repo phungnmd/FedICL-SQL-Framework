@@ -13,15 +13,15 @@ highest value of each column within a block.}\label{tab:main}
 \input{generated/tab_main}
 \end{table}
 
-At \setting{rounds.total} rounds, \method{} is above FedAvg SFT on both
-benchmarks, by \gap{bird}{fedavg}{4}{k2}{4} points of EX on BIRD dev and
-\gap{spider}{fedavg}{4}{k2}{4} on Spider test, and it is higher at every
+After \setting{rounds.total} rounds, \method{} is above FedAvg SFT on
+both benchmarks, by \gap{bird}{fedavg}{4}{k2}{4} points of EX on BIRD
+dev and \gap{spider}{fedavg}{4}{k2}{4} on Spider test, and at every
 difficulty level, with the largest gains on the moderate questions of
 BIRD dev and the extra-hard questions of Spider test
 (Table~\ref{tab:main}). FedProx SFT reaches
 \ex{bird}{fedprox}{4}\% on BIRD dev,
 \gap{bird}{fedprox}{4}{k2}{4} points \expect{below} \method. Here and
-below, differences are in percentage points of EX unless TS is named.
+below, differences are in points of EX unless TS is named.
 
 \begin{figure}[!t]
 \centering
@@ -34,55 +34,39 @@ fifth round on Spider test. The dotted line is centralized SFT after
 \label{fig:rounds}
 \end{figure}
 
-\method{} and FedAvg SFT diverge at the first preference round. From the
-FedAvg SFT model after \setting{rounds.warmup} rounds, one preference
-round adds \gap{bird}{fedavg}{2}{k2}{3} points on BIRD dev and
-\gap{spider}{fedavg}{2}{k2}{3} on Spider test, whereas one further round
-of FedAvg SFT adds \gap{bird}{fedavg}{2}{fedavg}{3} and
-\gap{spider}{fedavg}{2}{fedavg}{3}. After three rounds, \method{} thus leads FedAvg SFT by
-\gap{bird}{fedavg}{3}{k2}{3} points on BIRD dev and
-\gap{spider}{fedavg}{3}{k2}{3} on Spider test (Table~\ref{tab:ablation},
-Fig.~\ref{fig:rounds}).
+The two methods separate at the first preference round
+(Fig.~\ref{fig:rounds}). From the FedAvg SFT model after
+\setting{rounds.warmup} rounds, one preference round adds
+\gap{bird}{fedavg}{2}{k2}{3} points on BIRD dev and
+\gap{spider}{fedavg}{2}{k2}{3} on Spider test, whereas a third round of
+FedAvg SFT adds \gap{bird}{fedavg}{2}{fedavg}{3} and
+\gap{spider}{fedavg}{2}{fedavg}{3}. Further rounds do not close the gap,
+since FedAvg SFT does not improve after its third round on either
+benchmark. Its highest EX on BIRD dev, \ex{bird}{fedavg}{3}\%, is
+\gap{bird}{fedavg}{3}{k2}{4} points below \method, and its fifth round
+on Spider test, at \ex{spider}{fedavg}{5}\%, is
+\gap{spider}{fedavg}{5}{k2}{4} points below
+(Table~\ref{tab:rounds} in the Supplementary Materials).
 
-Further rounds of FedAvg SFT do not catch up, since FedAvg SFT does not
-improve after its third round on either benchmark
-(Fig.~\ref{fig:rounds}). Its highest EX on BIRD dev,
-\ex{bird}{fedavg}{3}\% after the third round, is
-\gap{bird}{fedavg}{3}{k2}{4} points below \method{}. On Spider test, a
-fifth round reaches \ex{spider}{fedavg}{5}\%,
-\gap{spider}{fedavg}{5}{k2}{4} points below \method{}
-(Table~\ref{tab:rounds} in the Supplementary Materials), although five
-rounds of FedAvg SFT take more GPU time than the \setting{rounds.total}
-rounds of \method{} (Section~\ref{sec:cost}).
-
-Training on execution labels at the clients also goes beyond pooling
-their gold SQL queries. On Spider test, \method{} exceeds centralized
-SFT, which trains on the union of the clients' data, by
+On Spider test, \method{} also exceeds centralized SFT, by
 \gap{spider}{central}{3}{k2}{4} points, while centralized SFT is within
 \gap{spider}{fedavg}{4}{central}{3} points of FedAvg SFT
-(Table~\ref{tab:main}, Fig.~\ref{fig:rounds}).
+(Table~\ref{tab:main}): training on execution labels at the clients
+gives more than pooling their gold SQL queries. FedDPO is
+\gap{bird}{k2}{4}{feddpo}{4} points below \method{} on BIRD dev and
+\gap{spider}{k2}{4}{feddpo}{4} below on Spider test; against FedAvg SFT,
+it is \gap{bird}{fedavg}{4}{feddpo}{4} points higher on BIRD dev and
+\gap{spider}{fedavg}{4}{feddpo}{4} lower on Spider test. FedDPO differs
+from \method{} in keeping the pairs and the reference model of the first
+preference round and in having no NLL term, and
+Section~\ref{sec:ablation} separates the two.
 
-FedDPO is below \method{} on both benchmarks, by
-\gap{bird}{k2}{4}{feddpo}{4} points on BIRD dev and
-\gap{spider}{k2}{4}{feddpo}{4} on Spider test (Table~\ref{tab:ablation},
-Fig.~\ref{fig:rounds}). Against FedAvg SFT, FedDPO is
-\gap{bird}{fedavg}{4}{feddpo}{4} points higher on BIRD dev and
-\gap{spider}{fedavg}{4}{feddpo}{4} points lower on Spider test
-(Table~\ref{tab:main}). On BIRD dev, the second preference round adds
-\gap{bird}{k2}{3}{k2}{4} points to \method, and the second round of
-FedDPO adds \gap{bird}{feddpo}{3}{feddpo}{4} to FedDPO. FedDPO keeps the
-pairs and the reference model of the first preference round and has no
-NLL term. Section~\ref{sec:ablation} separates the two: one row keeps
-the pairs and the reference model fixed but has the NLL term, and
-another is the first preference round without the NLL term.
-
-The differences in EX of \method{} after \setting{rounds.total} rounds
-are statistically significant under the exact McNemar
-test~\cite{mcnemar1947note} on the paired per-question outcomes, with
-the Holm correction~\cite{holm1979simple}, in each of these comparisons:
-against FedAvg SFT and FedDPO on both benchmarks, and on Spider test
-against centralized SFT and, with the two other models of
-Section~\ref{sec:breadth}, against FedAvg SFT (Table~\ref{tab:tests} in
+The differences between \method{} after \setting{rounds.total} rounds
+and FedAvg SFT, FedDPO and centralized SFT stated above, and those
+against FedAvg SFT with the two other models of
+Section~\ref{sec:breadth}, are statistically significant under the exact
+McNemar test~\cite{mcnemar1947note} on the paired per-question outcomes
+with the Holm correction~\cite{holm1979simple} (Table~\ref{tab:tests} in
 the Supplementary Materials).
 
 \subsection{Analysis of the predictions}\label{sec:analysis}
@@ -99,60 +83,41 @@ FedAvg SFT after round~\setting{rounds.warmup}.}
 \end{figure}
 
 The gain over FedAvg SFT comes with about half as many execution errors
-(Fig.~\ref{fig:errors}): at \setting{rounds.total} rounds, they go from
-\nerr{bird}{fedavg}{4} with FedAvg SFT to \nerr{bird}{k2}{4} with
-\method{} on BIRD dev and from \nerr{spider}{fedavg}{4} to
-\nerr{spider}{k2}{4} on Spider test. Incorrect results do not fall:
-\method{} has \nwr{bird}{k2}{4} against \nwr{bird}{fedavg}{4} for FedAvg
-SFT on BIRD dev, and \nwr{spider}{k2}{4} against
-\nwr{spider}{fedavg}{4} on Spider test. Of the \nerr{bird}{fedavg}{4}
-questions of BIRD dev on which FedAvg SFT has an execution error,
-\method{} answers \fact{moved.bird.error.correct} correctly, and on
-\fact{moved.bird.error.wrong} its prediction executes and returns an
-incorrect result. Of the \nerr{spider}{fedavg}{4} such questions of
-Spider test, it answers \fact{moved.spider.error.correct} correctly and
-returns an incorrect result on \fact{moved.spider.error.wrong}. The
-pairs contain both kinds of incorrect query. On BIRD, the incorrect
+(Fig.~\ref{fig:errors}): after \setting{rounds.total} rounds,
+\nerr{bird}{k2}{4} against \nerr{bird}{fedavg}{4} on BIRD dev and
+\nerr{spider}{k2}{4} against \nerr{spider}{fedavg}{4} on Spider test. Of
+the \nerr{bird}{fedavg}{4} questions of BIRD dev on which FedAvg SFT has
+an execution error, \method{} answers \fact{moved.bird.error.correct}
+correctly and returns an incorrect result on
+\fact{moved.bird.error.wrong}; of the \nerr{spider}{fedavg}{4} such
+questions of Spider test, \fact{moved.spider.error.correct} and
+\fact{moved.spider.error.wrong}. Incorrect results do not fall:
+\method{} has \nwr{bird}{k2}{4} against \nwr{bird}{fedavg}{4} on BIRD
+dev and \nwr{spider}{k2}{4} against \nwr{spider}{fedavg}{4} on Spider
+test. The pairs contain both kinds of incorrect query: the incorrect
 sample fails to execute or exceeds the time limit in
 \fact{pairs.bird.pref1.neg_error_pct}\% of the pairs of the first
-preference round and in \fact{pairs.bird.pref2.neg_error_pct}\% of those
-of the second; on Spider, in \fact{pairs.spider.pref1.neg_error_pct}\%
-and \fact{pairs.spider.pref2.neg_error_pct}\%, respectively.
+preference round and \fact{pairs.bird.pref2.neg_error_pct}\% of those of
+the second on BIRD, and in \fact{pairs.spider.pref1.neg_error_pct}\% and
+\fact{pairs.spider.pref2.neg_error_pct}\% on Spider.
 
-The samples that the clients draw in training give other evidence of the
-same change, at every client. In the labeling step, each client samples
-queries for its own training questions, and among these samples an
-execution error is one that fails to execute or reaches the time limit
+The samples that the clients draw for their own training questions in
+the labeling step show the same change at every client
 (Table~\ref{tab:clients} in the Supplementary Materials). After one
 preference round, the share of correct samples has risen at each client
 by \fact{clients.bird.correct_gain_min} to
 \fact{clients.bird.correct_gain_max} points on BIRD and by
 \fact{clients.spider.correct_gain_min} to
 \fact{clients.spider.correct_gain_max} points on Spider. The share of
-execution errors has fallen at each client by
-\fact{clients.bird.error_fall_min} to \fact{clients.bird.error_fall_max}
-points on BIRD and by \fact{clients.spider.error_fall_min} to
-\fact{clients.spider.error_fall_max} points on Spider. On BIRD, a round
-without the preference term changes both shares by less at every client:
-the share of correct samples rises by
-\fact{clients.bird.rft.correct_gain_min} to
-\fact{clients.bird.rft.correct_gain_max} points, and the share of
-execution errors falls by \fact{clients.bird.rft.error_fall_min} to
-\fact{clients.bird.rft.error_fall_max} points.
-
-The number of pairs that a client contributes, and with it the weight of
-the client in the server average (Section~\ref{sec:objective}), depends
-on its databases. On a database without rows, queries of different
-meaning return the same result, so its questions yield no pair
-(Section~\ref{sec:pairs}). At client~4 of Spider train,
-\fact{clients.spider.4.no_rows} of its \fact{clients.spider.4.questions}
-training questions are on databases without rows. Of its
-\fact{clients.spider.4.mixed} questions with correct and incorrect
-samples, \fact{clients.spider.4.mixed_no_rows} are on such databases, so
-that \fact{clients.spider.4.paired} yield pairs. Client~3 has
-\fact{clients.spider.3.no_rows} questions on databases without rows, the
-other \fact{clients.spider.no_rows_none} clients none, and no client of
-BIRD train has any.
+execution errors has fallen by \fact{clients.bird.error_fall_min} to
+\fact{clients.bird.error_fall_max} points on BIRD and by
+\fact{clients.spider.error_fall_min} to
+\fact{clients.spider.error_fall_max} on Spider. On BIRD, a round without
+the preference term changes both shares by less at every client. The
+pair count of a client, and with it its weight in the server average,
+depends on its databases, since questions on a database without rows
+yield no pair (Section~\ref{sup:clients} of the Supplementary
+Materials).
 
 \subsection{Ablation study}\label{sec:ablation}
 
@@ -163,113 +128,90 @@ is the EX of the row minus that of \method{} after the same number of
 rounds, in points. All rows start from the FedAvg SFT model after
 \setting{rounds.warmup} rounds (first row), except ``No warm-up
 rounds'', whose \setting{rounds.total} rounds are all preference rounds
-from the pretrained model. ``FedAvg SFT,
-preference-round settings'' continues FedAvg SFT with the training
-settings of the preference rounds. ``Fixed pairs and reference'' trains
-the second preference round on the pairs and with the reference model of
-the first. ``Preference rounds at one site'' runs the two preference
-rounds on the union of the clients' data, without aggregation. After
-three rounds, the row without the NLL term is the first round of FedDPO.
-An empty cell marks a row not run on that benchmark.}\label{tab:ablation}
+from the pretrained model. After three rounds, the row without the NLL
+term is the first round of FedDPO. An empty cell marks a row not run on
+that benchmark.}\label{tab:ablation}
 \footnotesize
 \input{generated/tab_ablation}
 \end{table}
 
-Table~\ref{tab:ablation} changes one part of \method{} at a time.
-``Fixed pairs and reference'' trains the second preference round on the
-pairs and with the reference model of the first, and FedDPO keeps both
-and has no NLL term. ``Preference rounds at one site'' runs the two
-preference rounds on the union of the clients' data of Spider train at
-one site, without aggregation; it reaches \ex{spider}{pooled}{4}\% on
-Spider test, and \method{}, whose data remain at the clients, is within
-\gap{spider}{k2}{4}{pooled}{4} points of it.
-
-The training settings of the preference rounds do not account for the
-gain of the preference rounds. FedAvg SFT continued from round~\setting{rounds.warmup} with the
-four training settings of the preference rounds
-(Section~\ref{sec:implementation}) reaches, after three rounds,
-\ex{bird}{fedavgp}{3}\% on BIRD dev,
-\gap{bird}{fedavg}{3}{fedavgp}{3} points below FedAvg SFT with its own
-settings, and \ex{spider}{fedavgp}{3}\% on Spider test,
-\gap{spider}{fedavg}{3}{fedavgp}{3} points above it. \method{} is
-above this control on both benchmarks, by
-\gap{bird}{k2}{3}{fedavgp}{3} points on BIRD dev and
-\gap{spider}{k2}{3}{fedavgp}{3} on Spider test. After four rounds, the
-control reaches \ex{bird}{fedavgp}{4}\% on BIRD dev and
-\ex{spider}{fedavgp}{4}\% on Spider test and trails \method{} by
-\gap{bird}{k2}{4}{fedavgp}{4} and \gap{spider}{k2}{4}{fedavgp}{4}
-points, respectively.
+Table~\ref{tab:ablation} changes one part of \method{} at a time. The
+training settings of the preference
+rounds do not account for the gain. FedAvg SFT continued from
+round~\setting{rounds.warmup} with the four settings in which the two
+kinds of rounds differ (Section~\ref{sec:implementation}) reaches
+\ex{bird}{fedavgp}{3}\% on BIRD dev and \ex{spider}{fedavgp}{3}\% on
+Spider test after three rounds, and \ex{bird}{fedavgp}{4}\% and
+\ex{spider}{fedavgp}{4}\% after four, \gap{bird}{k2}{4}{fedavgp}{4} and
+\gap{spider}{k2}{4}{fedavgp}{4} points below \method.
 
 Renewing the pairs and the reference model raises EX on BIRD dev. With
 \setting{rounds.pref} preference rounds, they are renewed once, at the
-second preference round, where \method{} trains on pairs built from new
-samples with the global model of that round as reference. Without the
-renewal, EX on BIRD dev is \gap{bird}{k2}{4}{fixed}{4} points lower,
-and the second preference round itself adds \gap{bird}{k2}{3}{k2}{4}
-points there (Table~\ref{tab:rounds} in the Supplementary Materials).
+second preference round. When that round
+instead trains on the pairs and with the reference model of the first
+(``Fixed pairs and reference''), EX on BIRD dev is
+\gap{bird}{k2}{4}{fixed}{4} points lower. The second preference round
+itself adds \gap{bird}{k2}{3}{k2}{4} points there
+(Table~\ref{tab:rounds} in the Supplementary Materials).
 
-The preference term reduces execution errors and, on BIRD dev after
-\setting{rounds.total} rounds, raises EX. Without it, a preference round
-trains with the NLL term alone on the
-correct sample of each pair, a form of rejection sampling
-fine-tuning~\cite{yuan2023rft} in federated rounds that still uses the
-execution labels. After one preference round, this configuration has
-\nerr{bird}{rft}{3} execution errors against \nerr{bird}{k2}{3} on BIRD
-dev and \nerr{spider}{rft}{3} against \nerr{spider}{k2}{3} on Spider
-test. On BIRD dev after \setting{rounds.total} rounds, it is
+The preference term reduces execution errors
+and, on BIRD dev after \setting{rounds.total} rounds, raises EX. Without
+it, a preference round trains with the NLL term alone on the correct
+sample of each pair, a federated form of rejection sampling
+fine-tuning~\cite{yuan2023rft} that still uses the execution labels.
+After one preference round, this variant has \nerr{bird}{rft}{3}
+execution errors against \nerr{bird}{k2}{3} on BIRD dev and
+\nerr{spider}{rft}{3} against \nerr{spider}{k2}{3} on Spider test. After
+\setting{rounds.total} rounds on BIRD dev, it is
 \gap{bird}{fedavg}{4}{rft}{4} points above FedAvg SFT and
 \gap{bird}{k2}{4}{rft}{4} points below \method{}, with
 \nerr{bird}{rft}{4} execution errors against \nerr{bird}{k2}{4}.
 
-On Spider test, the NLL term is needed: the first preference round
-without it is \gap{spider}{k2}{3}{feddpo}{3} points below \method, and
-at \ex{spider}{feddpo}{3}\% below the \ex{spider}{fedavg}{2}\% of the
-model it starts from. With the pairs and the reference model of the first
-preference round held fixed, two preference rounds with the NLL term
-reach \ex{spider}{fixed}{4}\%. Two rounds without it, which are FedDPO,
-reach \ex{spider}{feddpo}{4}\%, \gap{spider}{feddpo}{4}{fixed}{4} points
-lower.
+On Spider test, the NLL term is needed: the first
+preference round without it is \gap{spider}{k2}{3}{feddpo}{3} points
+below \method{} and, at \ex{spider}{feddpo}{3}\%, below the
+\ex{spider}{fedavg}{2}\% of the model it starts from. With the pairs and
+the reference model held fixed, two preference rounds reach
+\ex{spider}{fixed}{4}\% with the NLL term and \ex{spider}{feddpo}{4}\%
+without it, which is FedDPO.
 
-Without the warm-up rounds, every round is a preference round, and the
-first one samples from the pretrained model, which leaves more BIRD
-training questions without a correct sample, and thus without a pair,
-than the model after the warm-up rounds (Section~\ref{sec:warmup}). After
-\setting{rounds.total} rounds, \method{} without warm-up rounds reaches
-\ex{bird}{k0}{4}\% on BIRD dev, \gap{bird}{k0}{4}{k2}{4} points below
-\method{} with its \setting{rounds.warmup} warm-up rounds and
-\gap{bird}{fedavg}{4}{k0}{4} points above FedAvg SFT
-(Table~\ref{tab:ablation}). On Spider test, \method{} reaches
-\ex{spider}{k0}{4}\%, \ex{spider}{k2}{4}\% and \ex{spider}{k3}{4}\%
-with $T_w$ equal to 0, \setting{rounds.warmup} and 3, all above the
-\ex{spider}{fedavg}{4}\% of FedAvg SFT. Under TS, \method{} without
-warm-up rounds is lower on every set that has a test suite
-(Section~\ref{sec:perturbed}).
+Without the warm-up rounds, every round is a
+preference round, and the first one samples from the pretrained model,
+which leaves more BIRD training questions without a correct sample
+(Section~\ref{sec:warmup}). After \setting{rounds.total} rounds, this
+variant reaches \ex{bird}{k0}{4}\% on BIRD dev,
+\gap{bird}{k0}{4}{k2}{4} points below \method{} and
+\gap{bird}{fedavg}{4}{k0}{4} points above FedAvg SFT. On Spider test,
+\method{} reaches \ex{spider}{k0}{4}\%, \ex{spider}{k2}{4}\% and
+\ex{spider}{k3}{4}\% with $T_w$ equal to 0, \setting{rounds.warmup} and
+3, all above the \ex{spider}{fedavg}{4}\% of FedAvg SFT; under TS, the
+variant without warm-up rounds is lower on every set that has a test
+suite (Section~\ref{sec:perturbed}).
 
-The choice of aggregation weights has little effect on EX: weighting the
-server average by the numbers of questions or equally, instead of by the
-pair counts, changes EX after one preference round by at most
-\fact{weights.bird.ex_max} points on BIRD dev and
+Two further results concern aggregation. Running the two preference
+rounds on the union of
+the Spider clients' data at one site, without aggregation, reaches
+\ex{spider}{pooled}{4}\% on Spider test, and \method{}, whose data
+remain at the clients, is within \gap{spider}{k2}{4}{pooled}{4} points
+of it. Weighting the server average by the numbers of questions or
+equally, instead of by the pair counts, changes EX after one preference
+round by at most \fact{weights.bird.ex_max} points on BIRD dev and
 \fact{weights.spider.ex_max} points on Spider test.
 
 \subsection{Other models and federated setups}\label{sec:breadth}
 
 \begin{table}[!ht]
 \centering
-\caption{EX (\%) on Spider test of three models after
-\setting{rounds.total} rounds in the main setup: the pretrained model
-(No training), FedAvg SFT and \method. $\Delta$ is the EX of \method{}
-minus that of FedAvg SFT, in points.}\label{tab:models}
+\caption{EX (\%) of FedAvg SFT and \method{} after
+\setting{rounds.total} rounds: on Spider test with three models in the
+main setup, where No training is the pretrained model (top), and in the
+federated setups of Table~\ref{tab:setups} (bottom). $\Delta$ is the EX
+of \method{} minus that of FedAvg SFT, in
+points.}\label{tab:models}\label{tab:federated}
 \footnotesize
 \input{generated/tab_models}
-\end{table}
 
-\begin{table}[!ht]
-\centering
-\caption{EX (\%) of FedAvg SFT and \method{} after \setting{rounds.total}
-rounds in the federated setups of Table~\ref{tab:setups}. $\Delta$ is
-the EX of \method{} minus that of FedAvg SFT, in
-points.}\label{tab:federated}
-\footnotesize
+\medskip
 \input{generated/tab_federated}
 \end{table}
 
@@ -278,9 +220,11 @@ models, by \gap[qwen05]{spider}{fedavg}{4}{k2}{4} points with the
 smaller \fact{model.qwen05}-Instruct and by
 \gap[dsc13]{spider}{fedavg}{4}{k2}{4} points with
 \fact{model.dsc13}-Instruct, a model of another family
-(Table~\ref{tab:models}). Table~\ref{tab:federated} repeats the
-comparison in the three other partitions of BIRD train
-(Section~\ref{sec:fed-setups}).
+(Table~\ref{tab:models}, top). The bottom part repeats the comparison in
+the three other partitions of BIRD train
+(Section~\ref{sec:fed-setups}); under the IID partition, \method{} is
+\gap{bird}{fedavg_iid}{4}{k2_iid}{4} points above FedAvg SFT on BIRD
+dev.
 
 \subsection{Test-suite accuracy and the warm-up rounds}\label{sec:perturbed}
 
@@ -288,128 +232,80 @@ comparison in the three other partitions of BIRD train
 \centering
 \caption{EX and TS (\%) on Spider dev and on the three sets derived
 from it, after \setting{rounds.total} rounds. TS uses the official suite
-of the Spider dev databases; Spider-DK has none. In the lower part, $\Delta$ is the EX or TS of
-\method{} minus that of FedAvg SFT, and minus that of \method{} without
-warm-up rounds, in points.}\label{tab:robust}
+of the Spider dev databases; Spider-DK has none. In the lower part,
+$\Delta$ is the EX or TS of \method{} minus that of the named row, in
+points.}\label{tab:robust}
 \footnotesize
 \input{generated/tab_robust}
-\end{table}
-
-\begin{table}[!ht]
-\centering
-\caption{Rejected share (\%): the share of the predictions correct
-under EX that the test suite rejects, after \setting{rounds.total}
-rounds. No training is the pretrained model.}\label{tab:rejected}
-\footnotesize
-\input{generated/tab_rejected}
 \end{table}
 
 The gain of \method{} over FedAvg SFT holds under TS. After
 \setting{rounds.total} rounds, its TS is
 \tsgap{spiderdev}{fedavg}{4}{k2}{4}, \tsgap{syn}{fedavg}{4}{k2}{4} and
 \tsgap{realistic}{fedavg}{4}{k2}{4} points above that of FedAvg SFT on
-Spider dev, Spider-Syn and Spider-Realistic (Table~\ref{tab:robust}). Under EX, \method{} is above
-FedAvg SFT on Spider dev and the three sets derived from it as well, by
-\gap{spiderdev}{fedavg}{4}{k2}{4} to \gap{dk}{fedavg}{4}{k2}{4} points.
+Spider dev, Spider-Syn and Spider-Realistic, and its EX is
+\gap{spiderdev}{fedavg}{4}{k2}{4} to \gap{dk}{fedavg}{4}{k2}{4} points
+higher on these sets and Spider-DK (Table~\ref{tab:robust}).
 
 The warm-up rounds lower the \textit{rejected share}, the share of the
-predictions correct under EX that the test suite rejects
-(Table~\ref{tab:rejected}). For the pretrained model, the rejected
-share is between \fact{ts.spiderdev.base.0.rejected_pct}\% and
-\fact{ts.realistic.base.0.rejected_pct}\%, and FedAvg SFT lowers it on
-every set, to between \fact{ts.spiderdev.fedavg.4.rejected_pct}\% and
+predictions correct under EX that the test suite rejects. For the
+pretrained model, it is between
+\fact{ts.spiderdev.base.0.rejected_pct}\% and
+\fact{ts.realistic.base.0.rejected_pct}\% on the three sets, and FedAvg
+SFT lowers it to between \fact{ts.spiderdev.fedavg.4.rejected_pct}\% and
 \fact{ts.realistic.fedavg.4.rejected_pct}\% after \setting{rounds.total}
 rounds. With the warm-up rounds, that of \method{} is between
 \fact{ts.spiderdev.k2.4.rejected_pct}\% and
-\fact{ts.syn.k2.4.rejected_pct}\%, close to that of FedAvg SFT.
-Without them, it is between \fact{ts.spiderdev.k0.4.rejected_pct}\% and
-\fact{ts.realistic.k0.4.rejected_pct}\%, close to that of the
-pretrained model.
+\fact{ts.syn.k2.4.rejected_pct}\%, at the level of FedAvg SFT; without
+them, it is between \fact{ts.spiderdev.k0.4.rejected_pct}\% and
+\fact{ts.realistic.k0.4.rejected_pct}\%, close to that of the pretrained
+model. Accordingly, TS without the warm-up rounds is
+\tsgap{spiderdev}{k0}{4}{k2}{4}, \tsgap{syn}{k0}{4}{k2}{4} and
+\tsgap{realistic}{k0}{4}{k2}{4} points lower on the three sets, where
+the two variants differ by less than a point of EX, and does not exceed
+the TS of FedAvg SFT (Table~\ref{tab:robust}).
 
-Without the warm-up rounds, TS after \setting{rounds.total} rounds is
-lower by \tsgap{spiderdev}{k0}{4}{k2}{4},
-\tsgap{syn}{k0}{4}{k2}{4} and \tsgap{realistic}{k0}{4}{k2}{4} points on
-Spider dev, Spider-Syn and Spider-Realistic (Table~\ref{tab:robust}),
-while EX is within a point of that of \method{}
-(\gap{spiderdev}{k0}{4}{k2}{4} and \gap{syn}{k0}{4}{k2}{4} points lower
-on Spider dev and Spider-Syn, \gap{realistic}{k0}{4}{k2}{4} points
-higher on Spider-Realistic): the lower TS comes from the larger
-rejected share. The EX gain over FedAvg SFT is then lost under the
-suite: on these three sets, \method{} without warm-up rounds is above
-FedAvg SFT under EX, but its TS is not above that of FedAvg SFT.
-
-Without the warm-up rounds, more of the predictions that the official
-suite rejects write a join of the gold SQL query as a subquery. We count
-them by a structural comparison of the parsed prediction with the gold
-SQL query. After \setting{rounds.total} rounds on Spider dev, they are
-\fact{lucky.spiderdev.k0.4.subquery} of the
-\fact{lucky.spiderdev.k0.4.all} rejected predictions without the
-warm-up rounds, against \fact{lucky.spiderdev.k2.4.subquery} of
-\fact{lucky.spiderdev.k2.4.all} with them,
-\fact{lucky.spiderdev.fedavg.4.subquery} of
-\fact{lucky.spiderdev.fedavg.4.all} for FedAvg SFT and
-\fact{lucky.spiderdev.base.0.subquery} of
-\fact{lucky.spiderdev.base.0.all} for the pretrained model. Without and
-with the warm-up rounds, they are \fact{lucky.syn.k0.4.subquery} of
-\fact{lucky.syn.k0.4.all} and \fact{lucky.syn.k2.4.subquery} of
-\fact{lucky.syn.k2.4.all} on Spider-Syn, and
-\fact{lucky.realistic.k0.4.subquery} of
-\fact{lucky.realistic.k0.4.all} and
-\fact{lucky.realistic.k2.4.subquery} of
-\fact{lucky.realistic.k2.4.all} on Spider-Realistic. One question of
-Spider dev asks for the id of the pet owned by the student whose last
-name is Smith: the gold SQL query joins
-\texttt{student} and \texttt{has\_pet}, and \method{} without warm-up
-rounds predicts \texttt{SELECT PetID FROM Has\_Pet WHERE StuID = (SELECT
-StuID FROM Student WHERE LName = \textquotesingle Smith\textquotesingle)}:
-the scalar subquery keeps one student, so that the two queries agree on
-a database with one student of that name and differ on a variant with
-several.
+Without the warm-up rounds, more of the rejected predictions write a
+join of the gold SQL query as a subquery. A structural comparison of the
+parsed prediction with the gold SQL query finds
+\fact{lucky.spiderdev.k0.4.subquery} such predictions among the
+\fact{lucky.spiderdev.k0.4.all} rejected on Spider dev, against
+\fact{lucky.spiderdev.k2.4.subquery} of \fact{lucky.spiderdev.k2.4.all}
+with the warm-up rounds. For a question that
+asks for the id of the pet owned by the student whose last name is
+Smith, the gold SQL query joins \texttt{student} and \texttt{has\_pet},
+whereas \method{} without warm-up rounds predicts \texttt{SELECT PetID
+FROM Has\_Pet WHERE StuID = (SELECT StuID FROM Student WHERE LName =
+\textquotesingle Smith\textquotesingle)}. The scalar subquery keeps one
+student, so the two queries agree on a database with one student of that
+name and differ on a variant with several.
 
 \subsection{Computation and communication cost}\label{sec:cost}
 
-\begin{table}[!ht]
-\centering
-\caption{Cost of a round and of the \setting{rounds.total} rounds in the main setups, summed over the
-\fact{split.bird.a0.1.k5.clients} clients run one after another on one
-GPU. In a FedAvg SFT round, ``Trained on'' counts the training
-questions. In a preference round, it counts the questions that yield
-pairs and their pairs. GPU minutes cover sampling and training,
-and labeling minutes the elapsed time of executing the samples on
-\setting{pref.label_threads} threads. In every round of either kind, a
-client uploads one adapter of \fact{cost.bird.adapter_mb}~MB.}\label{tab:cost}
-\footnotesize
-\input{generated/tab_cost}
-\end{table}
-
-\method{} leaves communication unchanged and adds client computation
-(Table~\ref{tab:cost}). In every round of either kind, a client uploads
-one adapter and one integer. Over \setting{rounds.total} rounds,
-\method{} takes \fact{cost.bird.k2.gpu_extra_pct}\% more GPU time than
-FedAvg SFT on BIRD (\fact{cost.bird.k2.gpu_total} against
+\method{} leaves communication unchanged and adds client computation.
+In every round, a client uploads one adapter of
+\fact{cost.bird.adapter_mb}~MB and one integer. Over
+\setting{rounds.total} rounds, \method{} takes
+\fact{cost.bird.k2.gpu_extra_pct}\% more GPU time for sampling and
+training than FedAvg SFT on BIRD (\fact{cost.bird.k2.gpu_total} against
 \fact{cost.bird.fedavg4.gpu_total} minutes) and
 \fact{cost.spider.k2.gpu_extra_pct}\% more on Spider
 (\fact{cost.spider.k2.gpu_total} against
-\fact{cost.spider.fedavg4.gpu_total}). More GPU time does not close the
-gap for FedAvg SFT: on Spider, its fifth round brings it to
+\fact{cost.spider.fedavg4.gpu_total}; Table~\ref{tab:cost} in the
+Supplementary Materials). More GPU time does not close the gap for
+FedAvg SFT: on Spider, its fifth round brings it to
 \fact{cost.spider.fedavg5.gpu_total} GPU minutes, above the total of
-\method, and it remains \gap{spider}{fedavg}{5}{k2}{4} EX points below
-(Section~\ref{sec:main}).
+\method, and it remains \gap{spider}{fedavg}{5}{k2}{4} EX points below.
 
-The added time falls from the first preference round to the second. The
-first takes \fact{cost.bird.pref1.gpu_ratio} times the GPU minutes of a
-FedAvg SFT round on BIRD and \fact{cost.spider.pref1.gpu_ratio} times on
-Spider; the second takes \fact{cost.bird.pref2.gpu_ratio} times on BIRD
-and \fact{cost.spider.pref2.gpu_ratio} times on Spider, since fewer questions yield
-pairs as the model improves: on BIRD train,
-\fact{cost.bird.pref2.all_correct} questions have only correct samples
-in the second preference round, against
-\fact{cost.bird.pref1.all_correct} in the first. Labeling executes the
-samples on the CPU and uses no GPU. On \setting{pref.label_threads}
-threads, a preference round labels the \fact{train.spider.samples.pref1}
-samples of Spider train in \fact{cost.spider.pref1.label_min} minutes
-and the \fact{train.bird.samples.pref1} samples of BIRD train in
+The two preference rounds take \fact{cost.bird.pref1.gpu_ratio} and
+\fact{cost.bird.pref2.gpu_ratio} times the GPU minutes of a FedAvg SFT
+round on BIRD and \fact{cost.spider.pref1.gpu_ratio} and
+\fact{cost.spider.pref2.gpu_ratio} times on Spider, the second less than
+the first since fewer questions yield pairs as the model improves.
+Labeling executes the samples on the CPU: on
+\setting{pref.label_threads} threads, a preference round takes
+\fact{cost.spider.pref1.label_min} minutes on Spider train and
 \fact{cost.bird.pref1.label_min} to \fact{cost.bird.pref2.label_min}
-minutes, since queries on the BIRD databases take longer to execute. All
-times are sums over clients trained one after another on one GPU; in a
+minutes on BIRD train, whose queries take longer to execute. All times
+are sums over clients trained one after another on one GPU; in a
 federation, the clients train in parallel.

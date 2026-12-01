@@ -77,7 +77,7 @@ def letter(ax, ch: str, name: str) -> None:
 
 
 def fig_rounds(data: dict):
-    h = 78  # mm; panels tall enough that the lines stand apart at rounds 3 and 4
+    h = 66  # mm; panels tall enough that the lines stand apart at rounds 3 and 4
     fig, axes = plt.subplots(1, 2, figsize=(WIDTH * MM, h * MM))
     handles: dict = {}
     for ax, (ds, name), ch in zip(axes, SETS, LETTERS):
@@ -107,7 +107,7 @@ def fig_rounds(data: dict):
 def fig_errors(data: dict):
     # panel widths in proportion to the rounds, so that a bar is as wide in both and its count fits inside it
     n = [len(data[ds]["fedavg"]) for ds, _ in SETS]
-    h = 76  # mm; tall enough that the shortest segment holds its count
+    h = 66  # mm; tall enough that the shortest segment holds its count
     fig, axes = plt.subplots(1, 2, figsize=(WIDTH * MM, h * MM), gridspec_kw={"width_ratios": n})
     width = 0.42
     for ax, (ds, name), ch in zip(axes, SETS, LETTERS):

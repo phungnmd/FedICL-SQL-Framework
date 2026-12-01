@@ -25,6 +25,29 @@ lower there while EX is level; on BIRD dev the warm-up rounds are
 stated under EX (3.06 points). FedDPO against FedAvg SFT on BIRD dev
 is stated under EX. The table of the labels at each client is Table S6.
 
+Compact build (owner, 2026-12-01: 18 pages, one voice for the journal).
+The main paper has 18 pages (23 before). Where a row below names a
+place, a table number or a sentence that this paragraph changes, this
+paragraph holds. Moved to the Supplementary Materials: Algorithm 1
+(Algorithm S1, Section S2), the cost table (Table S7, Section S9; the
+text of Section 5.6 keeps the totals, the ratios and the label times),
+and the counts of C7 (Section S8, with one sentence in Section 5.2).
+Removed: the table of rejected shares (its ranges stay in the text of
+Section 5.5; a share is (EX - TS) / EX of Table 5), the counts of
+subqueries on Spider-Syn and Spider-Realistic and for FedAvg SFT and
+the pretrained model, the references LEVER, KGRFL and ExeSQL (37 references),
+the numbers of FL4SP. The tables of the other models and of the other
+setups are one float (Table 4, top and bottom), so the main paper has
+Tables 1 to 5 and Figs. 1 to 4: Table 2 main, Table 3 ablation, Table
+5 EX and TS on the Spider dev sets. Each headline number is stated in
+the abstract, once in the introduction (against FedAvg SFT, and the
+two numbers of the warm-up rounds), in its results subsection and in
+the conclusion; the Discussion gives the readings without numbers, and
+neither it nor the conclusion repeats the results of the other models,
+of centralized SFT against FedAvg SFT or of the rounds at one site.
+The introduction gives the two numbers of the warm-up rounds without
+the rejected share, which Section 5.5 defines.
+
 ## 1. Thesis
 
 In federated Text-to-SQL a client holds two things, questions with gold
