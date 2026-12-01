@@ -5,6 +5,35 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-01 (night): two more training seeds of the two main BIRD rows queued (owner)
+
+No result yet. The owner queued seeds 1 and 2 of FedAvg SFT (rounds 1
+to 4) and of the method (DPO + NLL rounds 1 and 2 from FedAvg SFT round
+2 of the same seed) on the BIRD clients of `alpha_0.1/k5`; seed 0 is
+42.57 and 48.76 on BIRD dev at 4 rounds. CMC does not require them
+(`JOURNAL_BAR.md`, section 2).
+
+- Queue: `fedicl-sql` `6297dbb0`. The seed 1 block came back unchanged
+  from `queues/parked.toml`; the seed 2 block is its text with the seed
+  changed. 44 tasks, last in the file order, after `bird_a05k10`. About
+  28 h a seed, 56 h in all on one card (estimate).
+- Checked before queuing: the resolved commands of
+  `bird_sft_s2/round_1`, `bird_k2_s2/round_1` and `bird_k2_s2/eval_2`
+  differ from those of seed 0 in `--seed`, the stage labels, the roots
+  and the arm names only (`tests/test_active_queue.py`, for both
+  seeds); one BIRD prompt rendered as training builds it and decoded
+  from its token ids (dev database `student_club`, `ddl`, evidence,
+  target `SELECT MAX(spent) FROM budget<|im_end|>`), the same renderer
+  and settings as seed 0. 637 tests pass.
+- What `--seed` changes: the LoRA initialisation, the order of the
+  training rows, the sampling of the preference rounds and the draw of
+  the pairs. The client split keeps its seed 42.
+- Open: how the paper prints three seeds (the note of `CLAIMS.md` on
+  one training seed and the limitation of Section 6 are revised when
+  the rows are read). Pooled tests over seeds use the
+  question-clustered test.
+
+
 ## 2026-12-01 (later): the generated suite of BIRD dev leaves the paper (owner)
 
 No run. After the audit of 100 predictions the owner asked whether the

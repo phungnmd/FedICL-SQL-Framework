@@ -181,8 +181,10 @@ Spider-Syn of D4, the Spider-DK row of B5, and C2 outside Section 5.2.
    exact McNemar tests of the headline comparisons, Holm-corrected over
    their one table, are in the Supplementary Materials (owner,
    2026-11-29). The paper has no
-   second-seed rows (owner, 2026-11-28): a second seed is ready if a
-   reviewer asks, and Section 6 states one run as a limitation.
+   rows of another seed so far, and Section 6 states one run as a
+   limitation. Seeds 1 and 2 of the two main BIRD rows are queued
+   (owner, 2026-12-01); this limit and Section 6 are revised when they
+   are read.
 3. BIRD numbers are on BIRD dev; its test set is not public. No number
    is called held-out, on either dataset.
 4. B1 and B2 are stated for BIRD.

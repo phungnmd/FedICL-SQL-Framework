@@ -269,11 +269,15 @@ after 1 and 2 rounds (72.15 and 74.80 against 72.43 and 74.10; p 0.59,
 last Spider IID row, kept in the notes. The Spider setup lines are
 parked (`queues/parked.toml`).
 
-Seeds (owner, 2026-11-26; revised 2026-11-28): every row keeps one
-training seed with per-question McNemar tests. The second training seed
-of the two main BIRD rows (`bird_sft_s1`, `bird_k2_s1`, about 28 h) is
-parked, ready if a reviewer asks: one of the seven CMC papers states
-seeds and none runs a significance test (`JOURNAL_BAR.md`, section 2).
+Seeds (owner, 2026-11-26; revised 2026-11-28 and 2026-12-01): every
+row keeps one training seed with per-question McNemar tests, but for
+the two main BIRD rows, which run seeds 1 and 2 as well (`bird_sft_s1`,
+`bird_k2_s1`, `bird_sft_s2`, `bird_k2_s2`, queued 2026-12-01 after the
+alpha 0.5 lines, about 28 h a seed). One of the seven CMC papers states
+seeds and none runs a significance test (`JOURNAL_BAR.md`, section 2),
+so the journal does not require them. How the paper prints the three
+seeds is open until they are read; pooled tests over seeds use the
+question-clustered test.
 
 Without a GPU: a cost table (client time per round for sampling, labels
 and training, and communication by adapter size, from the logs); a Holm

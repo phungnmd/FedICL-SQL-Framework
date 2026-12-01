@@ -2,6 +2,15 @@
 
 ## Status
 
+Queued 2026-12-01 (owner; `fedicl-sql` `6297dbb0`, pushed): two more
+training seeds of the two main BIRD rows, `bird_sft_s1`, `bird_k2_s1`
+and `bird_sft_s2`, `bird_k2_s2` (44 tasks). Each is the commands of
+`bird_sft` (rounds 1 to 4) and `bird_k2` (rounds 1 and 2 from FedAvg
+SFT round 2 of the same seed) with `--seed`, the roots, the stage
+labels and the arm names changed. They stand last in the file, after
+the line of 10 clients: about 28 h a seed, 56 h in all on one card
+(estimate). No restart: the worker rereads the queue before each task.
+
 Read 2026-11-30, 23:57 (`fedicl-sql` `31793cbc`, published 23:54), BIRD
 dev (`LAB_LOG.md`, same time): the IID line on BIRD is finished. The
 method on the IID clients is 46.41 at 3 rounds and 48.37 at 4 rounds:
@@ -414,7 +423,9 @@ its log say whether the second runs 4 at a time cost them.
    The peak reserved VRAM of round 1 of `bird_a05_sft`,
    `bird_a05k10_sft` and `bird_prox` is to be read when they come (expected near the
    19.86 GiB of `bird_sft`, the same longest rows; `bird_iid_sft`
-   round 1: 19.84 GiB).
+   round 1: 19.84 GiB). After the line of 10 clients come seeds 1 and
+   2 of the two main BIRD rows (`bird_sft_s1`, `bird_k2_s1`, then
+   `bird_sft_s2`, `bird_k2_s2`; queued 2026-12-01, owner).
 
    ```powershell
    & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; git fetch origin; if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }; git merge --ff-only origin/main; if ($LASTEXITCODE -ne 0) { throw 'Merge failed (a publication may be running: run the line again)' }; uv run --no-sync python -m scripts.gpu_worker run --gpu 1; if ($LASTEXITCODE -ne 0) { throw 'Worker stopped (see status)' } }
@@ -469,6 +480,7 @@ its log say whether the second runs 4 at a time cost them.
 | 45 | `bird_central/sft` | centralized SFT on the union of the BIRD clients, 3 epochs, each with its evaluation on BIRD dev | about 8.5 h (estimate) | queued 2026-11-25 (`684723d7`); after `bird_local` since 2026-12-01 (owner: the rows of Table 3 first), before `bird_prox` and the alpha 0.5 lines |
 | 53 | `bird_prox/round_1` to `round_4`, each with its evaluation | a second supervised federated baseline on the non-IID main split of BIRD: FedProx SFT, the commands of `bird_sft` with `--client-prox-mu 0.01` (the default of the OpenFedLLM code, `config.py`), all four rounds trained (the term changes round 1 too), own root `fedprox_bird_base_ddl_alpha01_mu001_s0`; read against FedAvg SFT (38.85, 42.70, 43.68, 42.57) and the method (48.76) | about 11.5 h (estimate: 4 rounds of about 2 h 55 min with their evaluations) | queued 2026-11-30 (`6bb25431`); after `bird_central`, before the alpha 0.5 lines since 2026-12-01 (owner) |
 | 52 | `bird_a05k10_sft/round_1` to `round_4`, `bird_a05k10_k2/round_1`, `round_2`, each with its evaluation | the same on `alpha_0.5/k10` of BIRD train: 10 clients against 5 at the same alpha | about 28 h (estimate; 10 clients over the same 9,428 rows) | queued 2026-11-29 (`0d98fb7c`); last in the file order, optional: it runs only if a card is free, and its row leaves Table 6 otherwise |
+| 54 | `bird_sft_s1/*`, `bird_k2_s1/*`, then `bird_sft_s2/*`, `bird_k2_s2/*`: FedAvg SFT rounds 1 to 4 and DPO + NLL rounds 1 and 2 from FedAvg SFT round 2 of the same seed, with the evaluations of rounds 2 to 4 of FedAvg SFT and of both preference rounds | the two main BIRD rows over three training seeds (seed 0: 42.57 and 48.76 on BIRD dev at 4 rounds): the commands of `bird_sft` and `bird_k2` with `--seed` 1 and 2, own roots (`fedavg_bird_base_ddl_alpha01_s1`, `fedpref_bird_sftr2_p2_ddl_alpha01_s1`, the same with `_s2`), stage labels and arm names; the client split keeps its seed 42 | about 28 h a seed, 56 h in all (estimate) | queued 2026-12-01 (`6297dbb0`), last in the file order, after `bird_a05k10`; peak reserved expected as seed 0 (19.86 GiB FedAvg SFT, 18.90 GiB DPO + NLL, client 5) |
 | 31 | `spider_sets_dev/*`, `spider_sets_var/*`, `qwen05b_var/*` | evaluations only, the rounds on the other Spider sets: the two ablation rounds of the 1.5B on Spider dev; the 1.5B rows by round and the ten 0.5B rows on Syn, Realistic and DK | about 2 h (estimate: 3 min a row on dev, 6 min on the three sets) | queued 2026-11-23 19:15 (`e425fa42`); `spider_sets_dev/*` committed; `spider_sets_var/*` and `qwen05b_var/*` not committed, parked on the evening of 2026-11-28 (owner: no cell of a table needs them); `pooled_dev/*` runs with `pooled_k2` (row 28) |
 | 30 | `spider_dev/fedavg_r1` to `r3`, `spider_dev/k0_r1` to `r3`, `spider_dev/k2_r1`, `spider_dev/k3_r1`, `spider_dev/publish_rounds` | the 1.5B rows by round on Spider dev, so that the start of the DPO + NLL rounds (k = 0, 2, 3) reads on dev at every count of rounds; dev holds k = 0 and k = 2 at 4 rounds only (77.27, 77.66) | about 25 min, no training (estimate) | queued 2026-11-23 18:55 (`185d41cd`), first in the file. With `spider_dev/k3_r1` k is read on Spider dev at 4 rounds (k = 0, 2, 3); test-suite accuracy on the Mac after its publication |
 | 33 | `reagg/*` | the FedAvg weights of a DPO round: `dpo_k2/round_1` (Spider) and `bird_k2/round_1` (BIRD) aggregated again by questions and equally from the saved client adapters (pairs: the round itself, a check); read against 77.46 / 75.05 and 46.22 | about 45 min, no training (estimate) | read 2026-11-24: no weighting separated from pair counts (within 0.51 on Spider test, dev and BIRD dev); pair counts kept |
@@ -542,8 +554,6 @@ estimates).
     SFT on BIRD is read (owner, 2026-11-28 night): it enters the queue
     if the best client is within about 2 points of FedAvg SFT at 4
     rounds (42.57 on BIRD dev);
-  - `bird_sft_s1/*`, `bird_k2_s1/*`: the second training seed of the
-    two main BIRD rows, 28 h;
   - `bird_nonll/round_2`: BIRD, no NLL term at 4 rounds, on-policy,
     8 h;
   - `bird_wrfirst/*`: BIRD, wrong-result rejects first, 5 h;
