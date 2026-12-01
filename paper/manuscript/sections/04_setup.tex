@@ -121,10 +121,7 @@ of the preference rounds as a control. An update takes
 \setting{pref.batch} pairs in a preference round, and the schedule, like
 the optimizer, starts anew at every client in every round.
 
-The learning rate of the warm-up and FedAvg SFT rounds and the number of
-epochs of centralized and local SFT follow
-SPFT-SQL~\cite{zhang2025spftsql}, which fine-tunes the same model with
-LoRA. The number of samples per question, the sampling
+The number of samples per question, the sampling
 temperature, $\beta$, the learning rate, the number of pairs per update,
 the number of epochs and the weight decay of the preference rounds
 follow CodeLutra~\cite{tao2024codelutra}, which constructs ten pairs per

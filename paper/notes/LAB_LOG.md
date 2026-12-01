@@ -37,6 +37,17 @@ calibration and the audit stay in the notes and in `fedicl-sql`, ready
 if a reviewer asks. `CLAIMS.md`, `OUTLINE.md` and `AGENTS.md` updated;
 `make` and `make lint` pass (0 STOP).
 
+The same day (owner's question): SPFT-SQL is no longer cited. Section
+4.4 named it as the source of the SFT learning rate and of the epochs
+of centralized and local SFT; both values stay printed in the text and
+in Table S1, and where a setting was taken from is a matter of the
+notes (`checks/04_checks.md`). Its SFT and no-training levels for the
+same model are not explained by any other published row
+(`sft_level_scan_2026-12-01.md`), and its prompt, decoding and code
+were not found. The scan and the comparison with ExSPIN stay ready for
+a reviewer who brings its numbers. The sentence that would anchor our
+no-training level on BIRD dev to SLM-SQL is not added.
+
 
 ## 2026-12-01 (03:30): a referee read with a research phase, and three follow-ups
 
