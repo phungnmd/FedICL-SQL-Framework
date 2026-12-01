@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="468" height="278" viewBox="0 0 468 278" role="img" aria-labelledby="fig-method-title fig-method-desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="468" height="300" viewBox="0 0 468 300" role="img" aria-labelledby="fig-method-title fig-method-desc">
   <title id="fig-method-title">Method overview</title>
-  <desc id="fig-method-desc">Every round, the server sends the global model to each of the K clients and averages the adapters they return; the panel shows client k, one of the K clients stacked behind it. In the warm-up rounds a client trains on the gold SQL queries with the NLL loss, as in FedAvg SFT. In each preference round it samples SQL queries from the global model, executes them on its private databases to label each sample correct or incorrect against the result of the gold SQL query, pairs correct with incorrect samples and trains its LoRA adapter with the preference term and the NLL term. Only the adapter and one count leave a client.</desc>
+  <desc id="fig-method-desc">Every round, the server sends the global model to each of the K clients and averages the adapters they return; the panel under the row of clients shows what client k does. In the warm-up rounds a client trains on the gold SQL queries with the NLL loss, as in FedAvg SFT. In each preference round it samples SQL queries from the global model, executes them on its private databases to label each sample correct or incorrect against the result of the gold SQL query, pairs correct with incorrect samples and trains its LoRA adapter with the preference term and the NLL term. Only the adapter and one count leave a client.</desc>
 
   <!-- Copy this style block and the defs into every figure, unchanged. -->
   <style>
@@ -11,34 +11,34 @@
     .sub { font-size: 6px; }
     .mid { text-anchor: middle; }
     .end { text-anchor: end; }
-    .method { fill: #E8F0FE; stroke: #2563EB; stroke-width: 0.75; }
-    .plain { fill: #F1F5F9; stroke: #94A3B8; stroke-width: 0.5; }
+    .method { fill: #DBEAFE; stroke: #2563EB; stroke-width: 0.75; }
+    .plain { fill: #F4F4F5; stroke: #A1A1AA; stroke-width: 0.5; }
     .client { fill: #FFF7E6; }
     .boundary { fill: none; stroke: #B45309; stroke-width: 0.75; stroke-dasharray: 3 2; }
     .card { fill: #FFFFFF; }
-    .card-band { fill: #F1F5F9; }
-    .card-line { fill: none; stroke: #94A3B8; stroke-width: 0.75; }
-    .card-badge { fill: #C9DCFC; }
-    .rule { fill: none; stroke: #CBD5E1; stroke-width: 0.5; }
-    .chip { fill: #FFFFFF; stroke: #94A3B8; stroke-width: 0.5; }
-    .chip-method { fill: #E8F0FE; stroke: #2563EB; stroke-width: 0.5; }
+    .card-band { fill: #F4F4F5; }
+    .card-line { fill: none; stroke: #A1A1AA; stroke-width: 0.75; }
+    .card-badge { fill: #BFDBFE; }
+    .rule { fill: none; stroke: #D4D4D8; stroke-width: 0.5; }
+    .chip { fill: #FFFFFF; stroke: #A1A1AA; stroke-width: 0.5; }
+    .chip-method { fill: #DBEAFE; stroke: #2563EB; stroke-width: 0.5; }
     .chip-ok { fill: #DDF3EB; stroke: #009E73; stroke-width: 0.5; }
     .chip-bad { fill: #FBE5D8; stroke: #D55E00; stroke-width: 0.5; }
-    .flow { fill: none; stroke: #334155; stroke-width: 0.75; marker-end: url(#arrow); }
-    .comm { fill: none; stroke: #334155; stroke-width: 1.25; marker-end: url(#arrow-comm); }
+    .flow { fill: none; stroke: #3F3F46; stroke-width: 0.75; marker-end: url(#arrow); }
+    .comm { fill: none; stroke: #3F3F46; stroke-width: 1.25; marker-end: url(#arrow-comm); }
     .ic { stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
-    .ic-method { stroke: #1D4ED8; fill: #C9DCFC; }
-    .ic-slate { stroke: #475569; fill: #E2E8F0; }
+    .ic-method { stroke: #1D4ED8; fill: #BFDBFE; }
+    .ic-slate { stroke: #52525B; fill: #E4E4E7; }
     .ic-amber { stroke: #B45309; fill: #FBDFA6; }
     .ok { fill: none; stroke: #009E73; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
     .bad { fill: none; stroke: #D55E00; stroke-width: 1.25; stroke-linecap: round; }
   </style>
   <defs>
     <marker id="arrow" viewBox="0 0 6 6" refX="5.6" refY="3" markerWidth="4.5" markerHeight="4.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#334155"/>
+      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#3F3F46"/>
     </marker>
     <marker id="arrow-comm" viewBox="0 0 6 6" refX="5.2" refY="3" markerWidth="5.5" markerHeight="5.5" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
-      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#334155"/>
+      <path d="M0 0.4 L6 3 L0 5.6 Z" fill="#3F3F46"/>
     </marker>
     <!-- two-tone icons: line and tint come from the class on <use> -->
     <g id="icon-model" class="ic">
@@ -85,52 +85,69 @@
   <use href="#icon-model" class="ic-slate" x="418" y="6"/>
   <text x="443" y="19.5"><tspan class="i">θ</tspan><tspan class="sub i" dy="-3.5">t</tspan></text>
 
-  <!-- the K clients as a stack: client k in front, the others behind it -->
-  <rect class="client" x="9" y="67" width="458" height="210" rx="4"/>
-  <rect class="boundary" x="9" y="67" width="458" height="210" rx="4"/>
-  <rect class="client" x="5" y="63" width="458" height="210" rx="4"/>
-  <rect class="boundary" x="5" y="63" width="458" height="210" rx="4"/>
-  <rect class="client" x="1" y="59" width="458" height="210" rx="4"/>
-  <rect class="boundary" x="1" y="59" width="458" height="210" rx="4"/>
-  <use href="#icon-db" class="ic-amber" x="9" y="62"/>
-  <text class="h" x="33" y="76.5">Client <tspan class="i">k</tspan></text>
-  <text x="73" y="76.5">of <tspan class="i">K</tspan></text>
-  <use href="#icon-lock" class="ic-amber" x="224" y="66.5"/>
-  <text class="end" x="451" y="76.5">Questions, gold SQL and databases <tspan class="b">never leave the client</tspan></text>
+  <!-- the K clients, each with its exchange with the server -->
+  <rect class="client" x="1" y="57" width="92" height="26" rx="4"/>
+  <rect class="boundary" x="1" y="57" width="92" height="26" rx="4"/>
+  <use href="#icon-db" class="ic-amber" x="10" y="59"/>
+  <text class="h" x="36" y="73.5">Client 1</text>
+  <path class="comm" d="M37 33 V57"/>
+  <path class="comm" d="M57 57 V33"/>
+  <rect class="client" x="101" y="57" width="92" height="26" rx="4"/>
+  <rect class="boundary" x="101" y="57" width="92" height="26" rx="4"/>
+  <use href="#icon-db" class="ic-amber" x="110" y="59"/>
+  <text class="h" x="136" y="73.5">Client 2</text>
+  <path class="comm" d="M137 33 V57"/>
+  <path class="comm" d="M157 57 V33"/>
+  <rect class="client" x="237" y="57" width="92" height="26" rx="4"/>
+  <rect class="boundary" x="237" y="57" width="92" height="26" rx="4"/>
+  <use href="#icon-db" class="ic-amber" x="246" y="59"/>
+  <text class="h" x="272" y="73.5">Client <tspan class="i">k</tspan></text>
+  <path class="comm" d="M273 33 V57"/>
+  <path class="comm" d="M293 57 V33"/>
+  <rect class="client" x="375" y="57" width="92" height="26" rx="4"/>
+  <rect class="boundary" x="375" y="57" width="92" height="26" rx="4"/>
+  <use href="#icon-db" class="ic-amber" x="384" y="59"/>
+  <text class="h" x="410" y="73.5">Client <tspan class="i">K</tspan></text>
+  <path class="comm" d="M411 33 V57"/>
+  <path class="comm" d="M431 57 V33"/>
+  <text class="mid h" x="215" y="73">…</text>
+  <text class="mid h" x="352" y="73">…</text>
+  <text class="end" x="267" y="48">Global model <tspan class="i">θ</tspan><tspan class="sub i" dy="-3.5">t</tspan><tspan class="sub">−1</tspan></text>
+  <text x="299" y="48">Adapter <tspan class="i">θ</tspan><tspan class="sub i" dy="2">k</tspan><tspan class="sub i" dx="-3" dy="-6">t</tspan><tspan dx="3.5" dy="4">and count</tspan></text>
 
-  <!-- what travels between the server and a client -->
-  <path class="comm" d="M210 33 V59"/>
-  <path class="comm" d="M250 59 V33"/>
-  <text class="end" x="204" y="49">Global model <tspan class="i">θ</tspan><tspan class="sub i" dy="-3.5">t</tspan><tspan class="sub">−1</tspan></text>
-  <text x="256" y="49">Adapter <tspan class="i">θ</tspan><tspan class="sub i" dy="2">k</tspan><tspan class="sub i" dx="-3" dy="-6">t</tspan><tspan dx="3.5" dy="4">and count</tspan></text>
+  <!-- what client k does: a panel that points at its box -->
+  <path class="client" d="M1 99 A4 4 0 0 1 5 95 H275 L283 86 L291 95 H463 A4 4 0 0 1 467 99 V295 A4 4 0 0 1 463 299 H5 A4 4 0 0 1 1 295 Z"/>
+  <path class="boundary" d="M1 99 A4 4 0 0 1 5 95 H275 L283 86 L291 95 H463 A4 4 0 0 1 467 99 V295 A4 4 0 0 1 463 299 H5 A4 4 0 0 1 1 295 Z"/>
+  <use href="#icon-lock" class="ic-amber" x="9" y="281"/>
+  <text x="24" y="291">Questions, gold SQL and databases <tspan class="b">never leave the client</tspan></text>
 
   <!-- warm-up rounds: FedAvg SFT, the gold SQL is the target -->
-  <rect class="plain" x="9" y="87" width="442" height="34" rx="4"/>
-  <text class="h" x="17" y="101">Warm-up rounds</text>
-  <text x="17" y="113"><tspan class="i">t</tspan> = 1, …, <tspan class="i">T</tspan><tspan class="sub" dy="2">w</tspan><tspan dy="-2"></tspan></text>
-  <path class="flow" d="M154 104 H166"/>
-  <path class="flow" d="M192 104 H216"/>
-  <rect class="chip" x="120" y="98" width="34" height="12" rx="2.5"/>
-  <text class="mid" x="137" y="106.6">Prompt</text>
-  <use href="#icon-model" class="ic-slate" x="168" y="93"/>
-  <text class="mid" x="204" y="100">NLL</text>
-  <rect class="chip" x="218" y="98" width="42" height="12" rx="2.5"/>
-  <text class="mid" x="239" y="106.6">Gold SQL</text>
-  <text class="i end" x="443" y="107">as in FedAvg SFT: gold SQL is the training target</text>
+  <rect class="plain" x="9" y="103" width="450" height="34" rx="4"/>
+  <text class="h" x="17" y="117">Warm-up rounds</text>
+  <text x="17" y="129"><tspan class="i">t</tspan> = 1, …, <tspan class="i">T</tspan><tspan class="sub" dy="2">w</tspan><tspan dy="-2"></tspan></text>
+  <path class="flow" d="M154 120 H166"/>
+  <path class="flow" d="M192 120 H216"/>
+  <rect class="chip" x="120" y="114" width="34" height="12" rx="2.5"/>
+  <text class="mid" x="137" y="122.6">Prompt</text>
+  <use href="#icon-model" class="ic-slate" x="168" y="109"/>
+  <text class="mid" x="204" y="116">NLL</text>
+  <rect class="chip" x="218" y="114" width="42" height="12" rx="2.5"/>
+  <text class="mid" x="239" y="122.6">Gold SQL</text>
+  <text class="i end" x="451" y="123">as in FedAvg SFT: gold SQL is the training target</text>
 
   <!-- preference rounds: the four steps -->
-  <rect class="method" x="9" y="129" width="442" height="132" rx="4"/>
-  <text class="h" x="17" y="143">Preference rounds</text>
-  <text x="104" y="143"><tspan class="i">t</tspan> = <tspan class="i">T</tspan><tspan class="sub" dy="2">w</tspan><tspan dy="-2"> + 1, …, </tspan><tspan class="i">T</tspan></text>
-  <text class="i end" x="443" y="143">gold SQL is the reference for the labels, not a target</text>
-  <path class="flow" d="M116 193 H125"/>
-  <path class="flow" d="M225 193 H234"/>
-  <path class="flow" d="M334 193 H343"/>
+  <rect class="method" x="9" y="145" width="450" height="132" rx="4"/>
+  <text class="h" x="17" y="159">Preference rounds</text>
+  <text x="104" y="159"><tspan class="i">t</tspan> = <tspan class="i">T</tspan><tspan class="sub" dy="2">w</tspan><tspan dy="-2"> + 1, …, </tspan><tspan class="i">T</tspan></text>
+  <text class="i end" x="451" y="159">gold SQL is the reference for the labels, not a target</text>
+  <path class="flow" d="M118 209 H127"/>
+  <path class="flow" d="M229 209 H238"/>
+  <path class="flow" d="M340 209 H349"/>
 
-  <g transform="translate(17 151)">
-    <rect class="card" x="0" y="0" width="99" height="102" rx="4"/>
-    <path class="card-band" d="M0 18 V4 A4 4 0 0 1 4 0 H95 A4 4 0 0 1 99 4 V18 Z"/>
-    <rect class="card-line" x="0" y="0" width="99" height="102" rx="4"/>
+  <g transform="translate(17 167)">
+    <rect class="card" x="0" y="0" width="101" height="102" rx="4"/>
+    <path class="card-band" d="M0 18 V4 A4 4 0 0 1 4 0 H97 A4 4 0 0 1 101 4 V18 Z"/>
+    <rect class="card-line" x="0" y="0" width="101" height="102" rx="4"/>
     <circle class="card-badge" cx="12" cy="9" r="6"/>
     <text class="b mid" x="12" y="12">1</text>
     <text class="b" x="23" y="12">Sample</text>
@@ -147,10 +164,10 @@
     <text x="8" y="76"><tspan class="i">N</tspan> = 10 samples per</text>
     <text x="8" y="86">question, from <tspan class="i">θ</tspan><tspan class="sub i" dy="-3.5">t</tspan><tspan class="sub">−1</tspan></text>
   </g>
-  <g transform="translate(126 151)">
-    <rect class="card" x="0" y="0" width="99" height="102" rx="4"/>
-    <path class="card-band" d="M0 18 V4 A4 4 0 0 1 4 0 H95 A4 4 0 0 1 99 4 V18 Z"/>
-    <rect class="card-line" x="0" y="0" width="99" height="102" rx="4"/>
+  <g transform="translate(128 167)">
+    <rect class="card" x="0" y="0" width="101" height="102" rx="4"/>
+    <path class="card-band" d="M0 18 V4 A4 4 0 0 1 4 0 H97 A4 4 0 0 1 101 4 V18 Z"/>
+    <rect class="card-line" x="0" y="0" width="101" height="102" rx="4"/>
     <circle class="card-badge" cx="12" cy="9" r="6"/>
     <text class="b mid" x="12" y="12">2</text>
     <text class="b" x="23" y="12">Execute</text>
@@ -168,31 +185,31 @@
     <text x="8" y="86">databases:</text>
     <text class="b" x="8" y="96">execution label</text>
   </g>
-  <g transform="translate(235 151)">
-    <rect class="card" x="0" y="0" width="99" height="102" rx="4"/>
-    <path class="card-band" d="M0 18 V4 A4 4 0 0 1 4 0 H95 A4 4 0 0 1 99 4 V18 Z"/>
-    <rect class="card-line" x="0" y="0" width="99" height="102" rx="4"/>
+  <g transform="translate(239 167)">
+    <rect class="card" x="0" y="0" width="101" height="102" rx="4"/>
+    <path class="card-band" d="M0 18 V4 A4 4 0 0 1 4 0 H97 A4 4 0 0 1 101 4 V18 Z"/>
+    <rect class="card-line" x="0" y="0" width="101" height="102" rx="4"/>
     <circle class="card-badge" cx="12" cy="9" r="6"/>
     <text class="b mid" x="12" y="12">3</text>
     <text class="b" x="23" y="12">Pair</text>
-    <rect class="chip-ok" x="12" y="30" width="30" height="11" rx="2.5"/>
-    <text class="mid" x="27" y="38.3">SQL 1</text>
-    <text class="b mid" x="50" y="38.3">&gt;</text>
-    <rect class="chip-bad" x="57" y="30" width="30" height="11" rx="2.5"/>
-    <text class="mid" x="72" y="38.3">SQL 2</text>
-    <rect class="chip-ok" x="12" y="46" width="30" height="11" rx="2.5"/>
-    <text class="mid" x="27" y="54.3">SQL 1</text>
-    <text class="b mid" x="50" y="54.3">&gt;</text>
-    <rect class="chip-bad" x="57" y="46" width="30" height="11" rx="2.5"/>
-    <text class="mid" x="72" y="54.3">SQL 3</text>
+    <rect class="chip-ok" x="13" y="30" width="30" height="11" rx="2.5"/>
+    <text class="mid" x="28" y="38.3">SQL 1</text>
+    <text class="b mid" x="51" y="38.3">&gt;</text>
+    <rect class="chip-bad" x="58" y="30" width="30" height="11" rx="2.5"/>
+    <text class="mid" x="73" y="38.3">SQL 2</text>
+    <rect class="chip-ok" x="13" y="46" width="30" height="11" rx="2.5"/>
+    <text class="mid" x="28" y="54.3">SQL 1</text>
+    <text class="b mid" x="51" y="54.3">&gt;</text>
+    <rect class="chip-bad" x="58" y="46" width="30" height="11" rx="2.5"/>
+    <text class="mid" x="73" y="54.3">SQL 3</text>
     <text class="b" x="8" y="76">Preference pairs:</text>
     <text x="8" y="86">correct over</text>
     <text x="8" y="96">incorrect</text>
   </g>
-  <g transform="translate(344 151)">
-    <rect class="card" x="0" y="0" width="99" height="102" rx="4"/>
-    <path class="card-band" d="M0 18 V4 A4 4 0 0 1 4 0 H95 A4 4 0 0 1 99 4 V18 Z"/>
-    <rect class="card-line" x="0" y="0" width="99" height="102" rx="4"/>
+  <g transform="translate(350 167)">
+    <rect class="card" x="0" y="0" width="101" height="102" rx="4"/>
+    <path class="card-band" d="M0 18 V4 A4 4 0 0 1 4 0 H97 A4 4 0 0 1 101 4 V18 Z"/>
+    <rect class="card-line" x="0" y="0" width="101" height="102" rx="4"/>
     <circle class="card-badge" cx="12" cy="9" r="6"/>
     <text class="b mid" x="12" y="12">4</text>
     <text class="b" x="23" y="12">Train</text>
@@ -200,7 +217,7 @@
     <text class="b mid" x="42" y="38.5">+</text>
     <rect class="chip-method" x="49" y="29" width="32" height="12" rx="2.5"/>
     <text class="mid" x="65" y="37.8">LoRA</text>
-    <text class="mid" x="49.5" y="60"><tspan class="i">ℓ</tspan> = <tspan class="i">L</tspan><tspan class="sub" dy="2">DPO</tspan><tspan dy="-2"> + </tspan><tspan class="i">λL</tspan><tspan class="sub" dy="2">NLL</tspan></text>
+    <text class="mid" x="50.5" y="60"><tspan class="i">ℓ</tspan> = <tspan class="i">L</tspan><tspan class="sub" dy="2">DPO</tspan><tspan dy="-2"> + </tspan><tspan class="i">λL</tspan><tspan class="sub" dy="2">NLL</tspan></text>
     <text class="b" x="8" y="76">DPO + NLL</text>
     <text x="8" y="86">on the pairs,</text>
     <text x="8" y="96">reference = <tspan class="i">θ</tspan><tspan class="sub i" dy="-3.5">t</tspan><tspan class="sub">−1</tspan></text>

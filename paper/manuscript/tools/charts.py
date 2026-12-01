@@ -39,19 +39,22 @@ MM = 1 / 25.4
 WIDTH, MAX_HEIGHT = 165.1, 200  # mm
 LETTERS = "AB"
 FONT, SIZE = "Arial", 8
-# STYLE.md: the baseline is neutral (slate), the method has the method colour
-SLATE, METHOD, INK = "#475569", "#2563EB", "#000000"
+# STYLE.md: a baseline is neutral (grey), the method has the method colour
+GREY, GREY_SOFT, METHOD, INK = "#52525B", "#8E8E97", "#2563EB", "#000000"
+GRID, AXIS = "#E4E4E7", "#A1A1AA"
 # a stacked bar has two shades of its line: the deeper one for the part the figure is about
-SLATE_FILL, METHOD_FILL = "#E2E8F0", "#DBEAFE"
-SLATE_DEEP, METHOD_DEEP = "#B4C0D0", "#4F8FF7"
+GREY_FILL, METHOD_FILL = "#E4E4E7", "#C7DBFD"
+GREY_DEEP, METHOD_DEEP = "#B5B5BD", "#4F8FF7"
 SETS = [("bird", "BIRD dev"), ("spider", "Spider test")]
 SERIES = {
-    "fedavg": {"label": "FedAvg SFT", "color": SLATE, "fill": SLATE_FILL, "deep": SLATE_DEEP, "marker": "o", "dash": (0, (4, 2))},
-    "feddpo": {"label": "FedDPO", "color": SLATE, "fill": SLATE_FILL, "marker": "^", "dash": (0, (4, 1.5, 1, 1.5))},
-    "k2": {"label": "FedExec-SQL", "color": METHOD, "fill": METHOD_FILL, "deep": METHOD_DEEP, "marker": "s", "dash": "solid"},
+    "fedavg": {"label": "FedAvg SFT", "color": GREY, "fill": GREY_FILL, "deep": GREY_DEEP, "marker": "o",
+               "dash": "solid", "width": 1.2, "size": 4.5},
+    "feddpo": {"label": "FedDPO", "color": GREY_SOFT, "marker": "^", "dash": (0, (3.5, 1.5)), "width": 1.2, "size": 5},
+    "k2": {"label": "FedExec-SQL", "color": METHOD, "fill": METHOD_FILL, "deep": METHOD_DEEP, "marker": "s",
+           "dash": "solid", "width": 1.8, "size": 5},
 }
-# centralized SFT, a horizontal dotted line: a baseline, neutral; slate, so that it stands apart from the grid
-CENTRAL = {"label": "Centralized SFT", "color": SLATE, "dash": (0, (1, 1.5))}
+# centralized SFT, a horizontal dotted line: a baseline, neutral
+CENTRAL = {"label": "Centralized SFT", "color": GREY, "dash": (0, (1, 1.8))}
 # a count inside a bar is moved down by 0.8 pt: digits have no descender, so this centres them on the segment
 DIGITS = -0.8
 
@@ -63,10 +66,10 @@ def style() -> None:
     plt.rcParams.update({
         "font.family": FONT, "font.size": SIZE, "axes.labelsize": SIZE, "axes.titlesize": SIZE,
         "xtick.labelsize": SIZE, "ytick.labelsize": SIZE, "legend.fontsize": SIZE,
-        "text.color": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "axes.edgecolor": INK,
-        "axes.linewidth": 0.5, "xtick.major.width": 0.5, "ytick.major.width": 0.5, "lines.linewidth": 1.0,
-        "lines.markersize": 4, "grid.linewidth": 0.5, "grid.color": "#CBD5E1",
-        "pdf.fonttype": 42, "axes.spines.top": False, "axes.spines.right": False,
+        "text.color": INK, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK, "axes.edgecolor": AXIS,
+        "axes.linewidth": 0.5, "xtick.major.width": 0.5, "xtick.major.size": 2.5, "ytick.major.size": 0,
+        "lines.linewidth": 1.0, "grid.linewidth": 0.5, "grid.color": GRID,
+        "pdf.fonttype": 42, "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False,
         "legend.frameon": False, "savefig.transparent": False,
     })
 
@@ -76,6 +79,14 @@ def letter(ax, ch: str, name: str) -> None:
     ax.text(0.0, 1.04, ch, transform=ax.transAxes, fontweight="bold", ha="left", va="bottom")
     ax.annotate(name, (0.0, 1.04), xycoords="axes fraction", xytext=(14, 0), textcoords="offset points",
                 ha="left", va="bottom")
+
+
+def frame(ax) -> None:
+    """Horizontal grid under the data, no vertical axis line; the tick labels of the x axis keep their colour."""
+    ax.grid(axis="y")
+    ax.set_axisbelow(True)
+    ax.tick_params(axis="x", color=AXIS)
+    ax.set_xlabel("Round")
 
 
 def fig_rounds(data: dict):
@@ -89,16 +100,23 @@ def fig_rounds(data: dict):
         for line in ("fedavg", "feddpo", "k2"):
             s, pts = SERIES[line], data[ds][line]
             handles[s["label"]], = ax.plot([p["r"] for p in pts], [p["ex"] for p in pts], color=s["color"],
-                                           marker=s["marker"], linestyle=s["dash"],
-                                           markerfacecolor=s["color"] if line == "k2" else "white",
+                                           marker=s["marker"], linestyle=s["dash"], linewidth=s["width"],
+                                           markersize=s["size"], markeredgecolor="white", markeredgewidth=0.7,
                                            # a line that continues from FedAvg SFT starts at its marker, drawn on top
                                            markevery=slice(0 if line == "fedavg" else 1, None),
-                                           markeredgewidth=1.0, zorder={"feddpo": 2, "k2": 3, "fedavg": 4}[line])
-        ax.set_xlabel("Round")
-        ax.set_xticks(range(0, max(p["r"] for p in data[ds]["fedavg"]) + 1))
+                                           zorder={"feddpo": 2, "k2": 3, "fedavg": 4}[line])
+        # the difference to FedAvg SFT at the last round both have, as a bracket beside the two points
+        last = data[ds]["k2"][-1]
+        base = next(p for p in data[ds]["fedavg"] if p["r"] == last["r"])
+        x, lo, hi = last["r"] + 0.2, base["ex"], last["ex"]
+        ax.plot([x - 0.06, x, x, x - 0.06], [lo, lo, hi, hi], color=INK, linewidth=0.6, solid_capstyle="butt", zorder=5)
+        ax.annotate(f"+{round(hi, 2) - round(lo, 2):.2f}", (x, (lo + hi) / 2), xytext=(3, DIGITS), textcoords="offset points",
+                    ha="left", va="center", fontweight="bold")
+        rounds = range(0, max(p["r"] for p in data[ds]["fedavg"]) + 1)
+        ax.set_xticks(rounds)
+        ax.set_xlim(-0.25, max(rounds[-1] + 0.25, last["r"] + 0.95))  # room for the bracket and its number
         ax.yaxis.set_major_locator(MaxNLocator(steps=[1, 2, 5, 10]))  # whole points; no step of 2.5 on the taller axis
-        ax.grid(axis="y")
-        ax.set_axisbelow(True)
+        frame(ax)
         letter(ax, ch, name)
     axes[0].set_ylabel("EX (%)")
     order = [x for x in ("FedAvg SFT", "FedDPO", CENTRAL["label"], "FedExec-SQL") if x in handles]
@@ -113,28 +131,27 @@ def fig_errors(data: dict):
     n = [len(data[ds]["fedavg"]) for ds, _ in SETS]
     h = 66  # mm; tall enough that the shortest segment holds its count
     fig, axes = plt.subplots(1, 2, figsize=(WIDTH * MM, h * MM), gridspec_kw={"width_ratios": n})
-    width = 0.42
+    width = 0.4
     for ax, (ds, name), ch in zip(axes, SETS, LETTERS):
         rounds = [p["r"] for p in data[ds]["fedavg"]]
         both = {p["r"] for p in data[ds]["k2"]} - {pn.WARMUP}   # rounds with a bar of each line
-        for line, off in (("fedavg", -width / 2), ("k2", width / 2)):
+        for line, off in (("fedavg", -width / 2 - 0.015), ("k2", width / 2 + 0.015)):
             s = SERIES[line]
             pts = [p for p in data[ds][line] if line == "fedavg" or p["r"] in both]  # the shared start is drawn once
             x = [p["r"] + (off if p["r"] in both else 0) for p in pts]
             err, wr = [p["err"] for p in pts], [p["wr"] for p in pts]
-            # execution errors at the bottom, in the deeper shade, so that those of the two lines share the baseline
+            # execution errors at the bottom, in the deeper shade, so that those of the two lines share the baseline;
+            # the segments are parted by a white line, not outlined
             for low, high, fill in ((0, err, s["deep"]), (err, wr, s["fill"])):
-                ax.bar_label(ax.bar(x, high, width, bottom=low, color=fill, edgecolor=s["color"], linewidth=0.5),
+                ax.bar_label(ax.bar(x, high, width, bottom=low, color=fill, edgecolor="white", linewidth=0.8),
                              label_type="center", padding=DIGITS)
-        ax.set_xlabel("Round")
         ax.set_xticks(rounds)
         ax.set_xlim(rounds[0] - 0.5, rounds[-1] + 0.5)
-        ax.grid(axis="y")
-        ax.set_axisbelow(True)
+        frame(ax)
         letter(ax, ch, name)
     axes[0].set_ylabel("Incorrect predictions")
     from matplotlib.patches import Patch
-    handles = [Patch(facecolor=s[shade], edgecolor=s["color"], linewidth=0.5, label=f"{s['label']}, {part}")
+    handles = [Patch(facecolor=s[shade], edgecolor="none", label=f"{s['label']}, {part}")
                for s in (SERIES["fedavg"], SERIES["k2"])
                for shade, part in (("deep", "execution error"), ("fill", "incorrect result"))]
     fig.legend(handles=handles, loc="lower center", ncol=2, handlelength=1.6, columnspacing=1.6, bbox_to_anchor=(0.5, 0.0))

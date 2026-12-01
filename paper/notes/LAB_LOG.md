@@ -5,6 +5,28 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-01 (23:00): figures, second pass: grey neutrals, a row of clients in Fig. 2, the two charts restyled (owner)
+
+No GPU run. The owner on the version of 22:00: the blue of the method
+was too close to the warm-up panel and the server, the stack did not
+show several clients, and the two charts did not look good.
+
+- Neutral colour: grey without blue (`#F4F4F5` fill, `#A1A1AA` line)
+  in place of slate, and a fuller method tint (`#DBEAFE`). Distance of
+  the two panel fills in sRGB 28, before 11.
+- Fig. 2: a row of four client boxes (Client 1, Client 2, Client k,
+  Client K), each with its database and its pair of arrows; the panel
+  of client k under the row, with a pointer at its box. 300 pt high.
+- Fig. 3: the method as the heavier line, baselines grey (FedDPO
+  lighter and dashed), filled markers with a white edge, no vertical
+  axis line, and a bracket with the difference to FedAvg SFT after 4
+  rounds (+6.19, +3.49); the caption names the bracket.
+- Fig. 4: no outlines, segments parted by a white line.
+- `STYLE.md` and `template.svg` follow.
+
+`make`: 18 pages, 3 `??`; `make lint`: 0 STOP.
+
+
 ## 2026-12-01 (22:00): the figures in a new method colour; the clients of Fig. 2 as a stack (owner)
 
 No GPU run. The owner read the pink-violet of the method as an error and

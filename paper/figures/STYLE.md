@@ -22,7 +22,8 @@ Few colours on white, each a pale fill with a line of the same colour,
 used only where a role has to be told apart: amber for what is private
 to a client, and the method colour, blue, for our part where it stands
 beside a baseline. The server, steps, baselines and everything else are
-neutral: white cards, slate lines.
+neutral: white cards, grey lines. The neutral grey has no blue in it,
+so that a neutral panel stands apart from a panel of the method.
 Icons are two-tone (a line and a tint) and large enough to anchor a
 block. The figure shows its content where it can (a sample as a chip, a
 label as a mark, a pair as two chips) and uses a sentence only where a
@@ -62,8 +63,8 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
 | Role | Classes | Fill | Line |
 |---|---|---|---|
 | Private to a client: panel, boundary, data | `client`, `boundary`, `ic-amber` | `#FFF7E6`, icon tint `#FBDFA6` | `#B45309`, boundary dashed 3 2 |
-| Our part beside a baseline | `method`, `chip-method`, `ic-method`, `card-badge` | `#E8F0FE`, tint `#C9DCFC` | `#2563EB`, icons `#1D4ED8` |
-| Neutral: the server, steps, baselines, everything else | `plain`, `card`, `card-band`, `card-line`, `chip`, `ic-slate`, `flow`, `comm`, `rule` | `#F1F5F9`, card white | `#94A3B8`, icons `#475569`, arrows `#334155` |
+| Our part beside a baseline | `method`, `chip-method`, `ic-method`, `card-badge` | `#DBEAFE`, tint `#BFDBFE` | `#2563EB`, icons `#1D4ED8` |
+| Neutral: the server, steps, baselines, everything else | `plain`, `card`, `card-band`, `card-line`, `chip`, `ic-slate`, `flow`, `comm`, `rule` | `#F4F4F5`, card white | `#A1A1AA`, icons `#52525B`, arrows `#3F3F46` |
 | Correct / incorrect | `chip-ok`, `ok` / `chip-bad`, `bad` | `#DDF3EB` / `#FBE5D8` | `#009E73` / `#D55E00` |
 
 - A colour is used only for its role, the same in every figure and
@@ -78,17 +79,23 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
   2026-12-01 and read as an error (owner).
 - A stacked bar of a chart has two shades of its line colour, the
   deeper one for the part the figure is about (execution errors:
-  `#B4C0D0` for the baseline, `#4F8FF7` for the method), the pale one
-  for the rest; no hatching. The two deeper shades differ in lightness,
-  so the series stay apart in grey.
+  `#B5B5BD` for the baseline, `#4F8FF7` for the method), the pale one
+  for the rest; no hatching and no outline, the segments are parted by
+  a white line. The two deeper shades differ in lightness, so the
+  series stay apart in grey.
+- A line chart draws the method as the heavier line (1.8 against 1.2)
+  with filled markers; a baseline is grey, a second baseline a lighter
+  grey and dashed. Markers have a white edge. The headline difference
+  is a bracket with its number beside the last points of the two
+  lines. A chart has no vertical axis line, only the horizontal grid
+  (`#E4E4E7`).
 - Colour is never the only carrier: every role is also named in text or
   drawn by shape (the dashed boundary, a check or cross). The colours
   stay apart under red-green colour blindness; checked by simulation
   on 2026-12-01 (Machado 2009, deutan and protan, distance in sRGB of
-  255: method blue against amber 265, against the slate of a baseline
-  line 149, against green 183, against vermillion 272; the two deeper
-  bar shades 110). The pale fills of a method panel and a neutral panel
-  are close (11): their outlines and names tell them apart.
+  255, the lower of the two: method blue against amber 265, against
+  the grey of a baseline line 164, against green 183, against
+  vermillion 272; the two deeper bar shades 110).
 - No colour key: the figure names its parts. No paper of the seven read
   for this standard (three in CMC, four on Text-to-SQL and federated
   fine-tuning) has one.
@@ -100,7 +107,7 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
 - A step is a white card: a band 18 high (badge of radius 6 with the
   step number, then the title), a picture, and its caption under the
   picture.
-- Two arrows only, both slate: flow inside one party, 0.75; what is
+- Two arrows only, both grey: flow inside one party, 0.75; what is
   sent between parties, 1.25. A step that is only a transfer (receive,
   send) is a label on its arrow, not a card.
 - Connectors are horizontal or vertical, never diagonal. Draw them after
@@ -110,7 +117,7 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
 - A label sits beside its arrow, never on it.
 - Icons come from the set in `template.svg` (model, database, server,
   text or SQL, lock), take the colour of the role they stand in (the
-  model is blue where it is the model of our method, slate elsewhere), and
+  model is blue where it is the model of our method, grey elsewhere), and
   stand where they carry meaning: the database at the step that
   executes, the model where it samples or trains.
 - No line is thinner than 0.5.
@@ -122,11 +129,12 @@ picture would not carry it. Nothing decorative: no gradients, shadows,
 - Reading order is left to right, then top to bottom. Steps in sequence
   sit in one row; a loop closes through the other party, its arrows
   ending on the shape of the party they reach.
-- Several parties of one kind are a stack: the party shown in detail
-  is the panel in front ("Client k of K"), the others are two outlines
-  behind it, 4 units to the right and below each. One pair of arrows
-  joins the server and the panel in front, at its top edge, which the
-  stack leaves free.
+- Several parties of one kind are a row of equal boxes (Client 1,
+  Client 2, ..., Client k, ..., Client K), each with its icon and its
+  own pair of arrows to the server, labelled once. What the party
+  shown in detail does is one panel under the row, whose outline has a
+  pointer at the box of that party (the only diagonal lines of a
+  figure).
 - Kinds of round that share the exchange with the server are rows of
   one client panel, each named with its rounds (t = 1, ..., T_w).
 - About six cards and twelve flow arrows at most; the arrows between

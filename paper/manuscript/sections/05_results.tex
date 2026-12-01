@@ -30,7 +30,8 @@ below, differences are in points of EX unless TS is named.
 Round~0 is the pretrained model. \method{} and FedDPO continue from the
 FedAvg SFT model of round~\setting{rounds.warmup}, and FedAvg SFT has a
 fifth round on Spider test. The dotted line is centralized SFT after
-\setting{central.epochs} epochs.}
+\setting{central.epochs} epochs, and the bracket gives the difference
+between \method{} and FedAvg SFT after \setting{rounds.total} rounds.}
 \label{fig:rounds}
 \end{figure}
 
