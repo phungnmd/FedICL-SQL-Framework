@@ -32,8 +32,10 @@ text merges them (3.1 with 3.2, 3.3 with 3.4, 3.5 with 3.6; 4.3 with
 4.4; 5.4 with 5.5). The word counts in the headings are those of the
 text after the cut. What a reader needs only to reproduce is in the
 Supplementary Materials (`supplement.tex`, built by `make` into
-`build/supplement.pdf`): S1 the prompt, S2 the settings and software,
-S3 the federated setups and the partition procedure (Table S3), S4
+`build/supplement.pdf`): S1 the prompt, S2 the federated setups and the
+partition procedure (Table S1), S3 the settings and software (Tables S2
+and S3; the two sections changed places on 2026-12-01, so that the
+tables are first cited in their order), S4
 execution labeling and the time limits, S5 EX by round (Table S4), S6
 the tests of the headline comparisons (Table S5) (owner, 2026-11-29),
 S7 the labels at each client (Table S6) (owner, 2026-11-28). The
@@ -207,7 +209,7 @@ order of a run.
 
 **Transition to next**: the experiments.
 
-### 4. Experimental setup (~990 words; the table of setups is Table S3)
+### 4. Experimental setup (~990 words; the table of setups is Table S1)
 
 **Purpose**: everything a reader needs to judge and repeat the
 experiments.
@@ -345,7 +347,7 @@ Numbered in the order of first mention.
 | Fig. 3 | EX by round | `fig_rounds` |
 | Fig. 4 | incorrect predictions by round | `fig_errors` |
 | Table 1 | the closest methods by property | written with Section 2 |
-| Table 2 | federated setups (Table S3 in the PDF) | `tab_setups` |
+| Table 2 | federated setups (Table S1 in the PDF) | `tab_setups` |
 | Table 3 | main rows | `tab_main` |
 | Table 4 | ablation, EX, with the control; panels BIRD dev and Spider test | `tab_ablation` |
 | Table 5 | other models, Spider test | `tab_models` |

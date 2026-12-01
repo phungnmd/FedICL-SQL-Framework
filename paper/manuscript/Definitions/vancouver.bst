@@ -124,7 +124,7 @@ STRINGS { s t}
 FUNCTION {output.nonnull.original}
 { 's :=
   output.state mid.sentence =
-    { ". " * write$ }
+    { add.period$ " " * write$ }
     { output.state after.block =
         { add.period$ write$
           newline$

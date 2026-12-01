@@ -99,7 +99,7 @@ pair are in `generated/numbers.md`. Section numbers are those of the
 paper (5.4 holds the other models, setups and perturbed questions, 5.5
 the cost). Table numbers of the paper are those of `OUTLINE.md`: the
 PDF prints each one lower (Table 3 here is Table 2 in the PDF), since
-the table of setups is Table S3. In the Supplementary Materials: Table
+the table of setups is Table S1. In the Supplementary Materials: Table
 S4 EX by round, Table S5 the tests of the headline comparisons
 (owner, 2026-11-29), Table S6 the labels at each client (owner,
 2026-11-28; Table S8 until 2026-12-01, when the tables of TS on BIRD

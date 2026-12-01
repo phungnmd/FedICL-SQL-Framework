@@ -37,16 +37,59 @@ calibration and the audit stay in the notes and in `fedicl-sql`, ready
 if a reviewer asks. `CLAIMS.md`, `OUTLINE.md` and `AGENTS.md` updated;
 `make` and `make lint` pass (0 STOP).
 
-The same day (owner's question): SPFT-SQL is no longer cited. Section
-4.4 named it as the source of the SFT learning rate and of the epochs
-of centralized and local SFT; both values stay printed in the text and
-in Table S1, and where a setting was taken from is a matter of the
-notes (`checks/04_checks.md`). Its SFT and no-training levels for the
+The same day (owner): SPFT-SQL is removed from the paper and from
+`references.bib`. Section 4.4 named it as the source of the SFT
+learning rate and of the epochs of centralized and local SFT. That was
+wrong: both values are the owner's own choice, and SPFT-SQL was found
+afterwards to use the same two (`checks/04_checks.md`). They stay
+printed in the text and in the table of settings. Its SFT and no-training levels for the
 same model are not explained by any other published row
 (`sft_level_scan_2026-12-01.md`), and its prompt, decoding and code
 were not found. The scan and the comparison with ExSPIN stay ready for
 a reviewer who brings its numbers. The sentence that would anchor our
 no-training level on BIRD dev to SLM-SQL is not added.
+
+References and format, the same day (from `citation_audit_2026-12-01.md`
+and the referee's format points):
+
+- SLM-SQL: booktitle of the Findings volume. pFedDPO: its published
+  version (Proc AAAI Symp Ser 10(1):1040-4). Journal names abbreviated
+  (NLM). Kulkarni and Srikumar dropped (a preprint on another
+  benchmark; two sources remain for the sentence). Think2SQL stays the
+  preprint: the TMLR paper has another title and trains with DAPO, and
+  our sentence is about GRPO. ReST-EM is not added beside Yuan et al.
+  41 references are cited.
+- `vancouver.bst`: a sentence that ends in a period gets no second one
+  ("et al.." in four references).
+- Section 2.3: the 62.55 of Zhang et al. is their best variant, FedOPT
+  with their re-weighting of the clients, and the sentence says so.
+- Supplementary Materials: no line numbers (the journal's instruction,
+  as the referee read it); the section of the setups stands before the
+  one of the settings, so that Tables S1 to S6 are first cited in order.
+  In the main paper the tables are now first cited in order as well
+  (the early citation of Table 7 left with the BIRD suite).
+- Left as they are: the footer text and "the Author" (printed by the
+  journal's class in its submission mode); AI assistance with the code
+  is named in the Acknowledgement, which the journal's policy accepts
+  (`JOURNAL_BAR.md`); no citation is added for the separate averaging
+  of the two LoRA factors.
+
+Referee points weighed with the owner and accepted as they stand, no
+change to the paper:
+
+- Warm-up rounds: they raise EX on BIRD dev (3.06) and TS on the three
+  Spider sets (3.20, 4.16, 5.11) and leave EX on Spider test level
+  (78.20 against 78.02). Spider-DK is 3.55 lower with them; Table 7
+  prints it, and it is not significant after correction (padj 0.19).
+- Weights of the server average: the pair count is FedAvg's own rule
+  (a client weighs by its training examples, here its pairs), as
+  Section 3 says; it is not a design that needs a measured effect.
+- Cost: the abstract names the CPU execution without its minutes;
+  Table 8 prints them.
+- Tests: no p is needed for the TS results (no CMC paper read prints a
+  test); the tests of the headline comparisons stay (Table S5).
+- Novelty: an application and combination with a careful study, which
+  meets the journal's bar; no new method work.
 
 
 ## 2026-12-01 (03:30): a referee read with a research phase, and three follow-ups
