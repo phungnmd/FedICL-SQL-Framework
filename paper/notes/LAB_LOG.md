@@ -4,6 +4,21 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-03: advisor feedback on version 1; writing rules slimmed
+
+- The advisor sent an outline, an illustration of the method, a problem
+  formulation and an example paper. How each point is handled, against
+  the method and the CMC instructions: `MENTOR_FEEDBACK_V1.md`.
+- Owner: apply all. `AGENTS.md`, Writing, now holds the rules on the
+  text once (about 400 words, from about 750); voice "concise", the idea
+  and an example before the formal detail; limitations are one paragraph
+  of scope and future work. `WRITING_PLAN.md` keeps workflow, voice,
+  checks, tools and CMC (187 lines, from 408); its state and open
+  points of 2026-11-28 were deleted (at `a314656`). `OUTLINE.md` holds
+  the version-2 structure (research questions, Preliminaries, Algorithm 1
+  and the cost table in the main text), no word budget. `CLAIMS.md` was
+  rebuilt as flat tables from the committed numbers, with local SFT on
+  BIRD (A7) and the IID partition (D3) added.
 
 ## 2026-12-02 (19:45): FedProx SFT on BIRD finished; alpha 0.5, FedAvg SFT round 1
 

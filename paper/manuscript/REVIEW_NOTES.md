@@ -3,8 +3,8 @@
 File này dành cho bạn và chỉ giữ hai loại việc: việc cần bạn quyết định
 (phần A) và câu hỏi reviewer có thể đặt (phần C). Mục đã quyết thì xóa
 khỏi đây; kết quả của nó nằm trong file nó liên quan (`CLAIMS.md`,
-`OUTLINE.md`, `checks/`) và trong `LAB_LOG.md`. Số section là của
-`OUTLINE.md` (bảy section).
+`OUTLINE.md`, `checks/`) và trong `LAB_LOG.md`. Số section trong các mục dưới là của bản v1
+(bảy section); cấu trúc v2 ở `OUTLINE.md`.
 
 Cập nhật: 2026-11-28.
 

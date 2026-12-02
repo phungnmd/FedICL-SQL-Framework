@@ -38,9 +38,9 @@ mô tả method thì cần đối chiếu với method thật trước khi dùng
 | 3 | Method chia 3.1 đến 3.9 theo từng bước | 4 mục gộp | Tách theo pipeline, khớp với Fig. 2: initialization (warm-up), sampling, execution labeling, pair construction, local objective, aggregation, algorithm |
 | 4 | 3.9 Training Algorithm trong bài chính | Algorithm nằm ở Supplementary (S1) | Đưa vào bài chính |
 | 5 | Problem formulation có objective toàn cục θ* = argmin Σ p_k L_k(θ) | Formulation trộn với FedAvg SFT, chưa có objective chung | Viết lại theo khung của mentor, đã sửa ở mục "Problem formulation" dưới đây |
-| 6 | Results theo 4 RQ | Results theo chủ đề; nội dung đã trả lời đủ 4 RQ | Gắn nhãn RQ; RQ3 viết lại (xem phần không nên làm). Không cần chạy thêm |
+| 6 | Results theo 4 RQ | Results theo chủ đề; nội dung đã trả lời đủ 4 RQ | Gắn nhãn RQ; RQ3 viết lại (xem phần không nên làm); trong v2, đo chi phí là RQ4. Không cần chạy thêm |
 | 7 | Abstract 150 đến 250 từ | ~290 từ, hơn 10 con số | CMC yêu cầu 200 đến 400 từ cho research article, nên giữ trong khoảng 200 đến 300 từ, không xuống dưới 200. Rút còn 2 đến 3 số chính (gain trên BIRD dev và Spider test so với FedAvg SFT), đặt cuối abstract như các bài CMC |
-| 8 | Conclusion có limitations và extensions | Discussion đã có một đoạn về phạm vi (gold SQL, số client, không có DP) | Giữ 2 đến 3 limitations: chỉ SQLite, label có thể nhận query sai nhưng trùng kết quả (noisy pairs), adapter không có DP. Giữ 2 đến 3 extensions: partial participation, adaptive weighting theo client, DP |
+| 8 | Conclusion có limitations và extensions | Discussion đã có một đoạn về phạm vi (gold SQL, số client, không có DP) | Một đoạn ngắn về phạm vi và future work trong Discussion: cần gold SQL và database chạy được; benchmark SQLite, label so kết quả trên một database như EX; tối đa 10 client tham gia mọi round; data isolation, chưa có DP (`CLAIMS.md`, mục 5) |
 | 9 | Văn phong bài 4: Preliminaries trước Method, hình overview, từng bước có phương trình, roadmap cuối Intro | Không có Preliminaries, không có roadmap; văn dồn nhiều số | Thêm mục Preliminaries (FedAvg + LoRA, DPO), thêm đoạn roadmap, viết giải thích hơn |
 
 ## Phần không nên làm hoặc phải sửa trước khi dùng
@@ -97,14 +97,18 @@ Ký hiệu giữ như v1 (q là câu hỏi, x là prompt) để khớp Eq. (1) �
 
 ## RQ cho v2
 
+Thứ tự RQ đổi so với outline của mentor: components (RQ3) đứng ngay sau breadth, cost (RQ4) đứng cuối. Bản chính thức nằm ở `paper/manuscript/OUTLINE.md`.
+
 | RQ | Câu hỏi | Trả lời bằng |
 |---|---|---|
 | RQ1 | Train trên execution label tại client có tăng EX so với FedAvg SFT và FedDPO ở cùng số round không? | Table 2, Fig. 3, Fig. 4; TS trên Spider dev (Table 5) |
 | RQ2 | Gain có giữ được khi đổi client partition (IID, α = 0.5 với 5 và 10 client) và đổi model không? | Table 4 |
-| RQ3 | Method tốn thêm bao nhiêu so với FedAvg SFT? | Section 5.6 |
-| RQ4 | Mỗi thành phần đóng góp gì: warm-up, DPO term, NLL term, renewed pairs và reference, trọng số aggregation? | Table 3; TS khi bỏ warm-up (Table 5) |
+| RQ3 | Mỗi thành phần đóng góp gì: warm-up, DPO term, NLL term, renewed pairs và reference, trọng số aggregation, aggregation so với chạy ở một site? | Table 3; TS khi bỏ warm-up (Table 5) |
+| RQ4 | Method tốn thêm bao nhiêu so với FedAvg SFT về tính toán và communication? | Table 6 (cost, đưa lại vào bài chính) |
 
 ## Cấu trúc v2
+
+Bản chính thức, kèm floats và claims của từng section: `paper/manuscript/OUTLINE.md`.
 
 1. Introduction: motivation, challenges/gap, method, kết quả chính, 3
    đến 4 contributions, roadmap
