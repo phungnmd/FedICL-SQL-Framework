@@ -1,30 +1,31 @@
 # FedExec-SQL: writing plan
 
-How the manuscript is written. What the paper claims is in
-`manuscript/CLAIMS.md`, its sections and floats in
-`manuscript/OUTLINE.md`, what waits for the owner in
-`manuscript/REVIEW_NOTES.md`. The rules on the text are in `AGENTS.md`,
-Writing; they are not repeated here. Paths are relative to
+How the manuscript is written. Its sections and floats are in
+`manuscript/OUTLINE.md`, the evidence and limit of each claim in
+`manuscript/CLAIMS.md`, what waits for the owner in
+`manuscript/REVIEW_NOTES.md`. What binds the text is in `AGENTS.md`,
+Writing; section 3 here says how the paper should read. Paths are relative to
 `paper/manuscript/` unless they start with a folder of the workspace.
 
 ## 1. Who writes
 
 | Session | Does |
 |---|---|
-| Main session | has full authority over the writing: decides what a section says; gives the writer the facts, macros and files it needs; reads the result; edits the text itself where that is quicker than a message; builds, checks and commits; applies the owner's and the advisor's remarks |
-| Writer | one agent kept for the whole paper, a subagent on Opus (Agent tool, continued with `SendMessage`) unless the owner names another. It reads the paper as it stands, writes and revises the section files on what the main session provides, asks for what is missing, and commits nothing |
+| Main session | has full authority over the writing: decides what a section has to make clear to the reader; points the writer to its sources (the entry of the section in `OUTLINE.md`, its tables and figures, the code of the method, the fact rows of the cited papers) and names the macros; reads the result; edits the text itself where that is quicker than a message; builds, checks and commits; applies the owner's and the advisor's remarks |
+| Writer | one agent kept for the whole paper, a subagent on Opus (Agent tool, continued with `SendMessage`) unless the owner names another. It reads the paper as it stands and the sources of the section, writes and revises the section files in sentences of its own, asks for what is missing, and commits nothing. It is not given `CLAIMS.md` |
 | Reviewer | one isolated `cold-session` on Opus, kept through the writing (`run.sh -t section -k`, then `-r HANDLE`). It sees the PDF alone and reads each part after it is written or revised |
 
 The main session may also start single-purpose helpers on Opus for the
-checks of section 3 (fresh read, claim audit, cited-work audit). There is
+checks of section 4 (fresh read, claim audit, cited-work audit). There is
 no brief or notes file per section: the message to the writer is the
 instruction. The state is in the files, so a new session takes over by
 reading them (section 2).
 
 The loop of a section: the main session gives the task; the writer
-writes; `make` and `make lint`; the reviewer reads the PDF; the main
-session sorts the findings (section 3), fixes or passes on what matters,
-and commits. A section is committed when it is written; the paper is
+writes; `make` and `make lint`; the main session checks each claim of
+the draft against `CLAIMS.md` and corrects what goes beyond its evidence
+or limit; the reviewer reads the PDF; the main session sorts the
+findings (section 4), fixes or passes on what matters, and commits. A section is committed when it is written; the paper is
 complete before it is trimmed.
 
 ## 2. Starting a main session
@@ -33,7 +34,7 @@ Read, in this order:
 
 1. `paper/notes/RESEARCH_STATE.md`, sections 2, 3.1, 3.6 and 5.0; the
    first screen of `paper/notes/PIPELINE_NEXT.md`.
-2. `CLAIMS.md`, `OUTLINE.md`, `TERMS.md`, `REVIEW_NOTES.md`.
+2. `OUTLINE.md`, `TERMS.md`, `CLAIMS.md`, `REVIEW_NOTES.md`.
 3. The sections as written (`sections/`) and the generated numbers and
    tables (`generated/numbers.md`, `settings.md`, `tab_*.tex`).
 4. The checks file of the section in hand (`checks/NN_checks.md`); for
@@ -42,54 +43,74 @@ Read, in this order:
 5. For the method and the setup, the loss and the round in the code
    (`fedicl-sql/fedls_sql/training/dpo.py`,
    `fedicl-sql/fedls_sql/federated/pref_rounds.py`).
-6. The latest advisor feedback and how it is handled:
-   `paper/notes/MENTOR_FEEDBACK_V1.md`.
+6. The advisor's feedback on version 1 and how it is handled:
+   `paper/notes/MENTOR_FEEDBACK_V1.md`; the advisor's files are in
+   `mentor-guideline-feedback/` (outline, illustration, formulation, an
+   example paper for the way a paper leads its reader, three writing
+   guides).
 
-## 3. Voice
+## 3. How the paper reads
 
-- The paper speaks as its authors, in the active voice. "We" introduces
-  a design choice or a finding; a component, a client or the server is
-  the subject of what it does.
-- The idea first, then the detail: a section or subsection opens with
-  what it does and why; an example or a figure carries the intuition
-  before the equations. Every section opens with a short preamble
-  before its first subsection.
+Version 1 was accurate and hard to follow (advisor, 2026-12-03). Its
+abstract, introduction, results and conclusion were assembled from the
+claim notes, so their sentences were those of the notes: "is above" for
+every comparison, "the databases of the clients", the same five numbers
+in six places, a scope phrase in every claim. Version 2 is written for
+the reader of `AGENTS.md`, Writing, and explains.
+
+- The story, which every section serves: in federated Text-to-SQL a
+  client holds databases that federated fine-tuning never executes a
+  query on; executing the model's own queries there gives correct and
+  incorrect examples that only the client can label; training on them
+  after a supervised warm-up improves the shared model, and the client
+  uploads nothing more than before.
+- The introduction follows the order a newcomer needs: the task and why
+  it is trained across organizations; what federated fine-tuning learns
+  from and what it leaves unused (the challenges and the gap, as prose);
+  the idea, with Fig. 1; the framework in brief; the headline result;
+  the contributions, each pointing to its section; the roadmap of the
+  paper.
+- A section or subsection opens by saying what it does and why the
+  reader needs it. A section has a short preamble before its first
+  subsection.
+- A step of the method is told in this order: what the client or the
+  server does, why, how the example of Fig. 1 goes through it, then the
+  equation. A symbol is introduced in words before it stands in an
+  equation. Preliminaries hold only what the method uses.
+- A results subsection answers its research question in words in its
+  first sentences. The table carries the numbers; the text gives the
+  direction and size of the differences that matter and says what they
+  mean. The abstract carries two or three numbers, the introduction the
+  headline ones.
+- The discussion says why the findings hold, compares them with earlier
+  results that measure the same thing, says where they apply and ends
+  with the scope paragraph. The conclusion says what the work shows and
+  what is left; neither repeats the numbers of the results.
 - A point is made once, in the place that owns it; other places refer
-  to it. Each contribution in the introduction points to the section
-  that supports it.
-- A number is in the running text when the reader needs it there. The
-  abstract and the introduction carry the headline numbers; the rest
-  stands beside its table.
-- A transition word stands only where the relation between two
-  sentences is not plain from their content.
-- A caption says what the figure or table does not say itself and can
-  be read without the text.
-- The conclusion gives what the work shows and what is left to do; it
-  does not restate the abstract.
-- The discussion reads the findings (why they hold), compares them with
-  earlier results where both measure the same thing, says where they
-  apply, and ends with the scope paragraph; it does not repeat the
-  numbers of the results.
-- A results subsection opens with the purpose of its table, cites it in
-  brackets, and gives the direction and size of a difference, not the
-  whole table.
-- American spelling; no em dashes. A citation is a pointer, not a word
-  ("Liu et al.~\cite{x} show", not "[12] shows").
-
-The example papers in `.sources/examples/` (LESFT, CMC 87(1); LoRA,
-arXiv 2106.09685) show the form of a paper of this kind; they supply
-neither facts nor wording.
+  to it.
+- Sentences are those of the field. Before writing a section, read the
+  same section of one example paper for how it leads its reader (the
+  advisor's example paper; in `.sources/examples/`, LESFT, CMC 87(1),
+  and LoRA, arXiv 2106.09685). They supply neither facts nor wording.
+  Ordinary verbs and possessives are the default: a method outperforms
+  a baseline or improves EX by a number of points, clients' databases,
+  the current global model.
+- Conventions (the advisor's guides): active voice, with "we" for a
+  design choice or a finding; a citation is a pointer, not a word
+  ("Liu et al.~\cite{x} show", not "[12] shows"); a caption can be read
+  without the text; an abbreviation is defined at first use; American
+  spelling; no em dashes.
 
 ## 4. Checks
 
 | When | Check | Tool | Stops on |
 |---|---|---|---|
 | Every build | Build | `make` | a section that does not compile; an undefined reference; the abstract outside 200 to 400 words. The page count is printed |
-| Every build | Numbers, references, form | `make lint` | a number or a setting typed by hand; a key not in `references.bib`; an entry without DOI, arXiv id or stable address. Its notes (lab words, hedges, an undefined abbreviation) are read, not obeyed |
+| Every build | Numbers, references, form | `make lint` | a number or a setting typed by hand; a key not in `references.bib`; an entry without DOI, arXiv id or stable address. Its notes (lab words, an undefined abbreviation) are read, not obeyed |
 | A section is written | Overlap | `make overlap` | a run of five or more words shared with CodeLutra, OpenFedLLM or an example paper, other than a stock phrase or a name |
 | A section is written or revised | Review | the kept reviewer reads the PDF of the section with the pages before it | nothing; its findings are sorted as below |
 | A full draft; before sending | Fresh read | a new isolated `cold-session` (template `review`) reads the whole PDF | nothing; the same |
-| A full draft; before sending | Claim audit | a helper reads each claim beside its row of `CLAIMS.md` and looks for a committed result that contradicts it | a false sentence; a claim above its ceiling |
+| A section is written; a full draft; before sending | Claim audit | the main session (a helper for a full draft) reads each claim beside its row of `CLAIMS.md` and looks for a committed result that contradicts it | a false sentence; a claim beyond its evidence or limit |
 | The same | Cited-work audit | a helper opens every sentence about a cited paper and every cell of Table 1 at its locator | a statement without a fact row, or a row the paper does not support |
 
 Where a finding goes:
@@ -98,7 +119,8 @@ Where a finding goes:
 |---|---|
 | A fact that stays true whatever the draft says (a number, a setting, what the code does, what a cited paper states) | `checks/NN_checks.md` |
 | How the text reads | fixed in the text; no file |
-| What only the owner can decide; what a reviewer will ask | `REVIEW_NOTES.md` |
+| What only the owner can decide | `REVIEW_NOTES.md` |
+| What a reviewer will ask | `paper/notes/REBUTTAL_NOTES.md`; it is read when a response is written, not when a section is |
 | What was done | `paper/notes/LAB_LOG.md` and the commits |
 
 A cold-read report in `cold_reviews/` is deleted once its findings are
@@ -129,7 +151,6 @@ sentences that use the row and replace its `\expect` guesses.
 | `make submit` | the flat source the journal asks for, compiled (`tools/flatten.py`); stops on a placeholder or a guess. It carries the numbers of the Supplementary Materials as text, since the manuscript reads them through `xr-hyper` |
 | `tools/abstracts.py`, `tools/table_lint.py`, `tools/pages.py` | abstracts of the references into `.sources/`; table conventions; the page count of a build |
 | `cold-session` skill | isolated sessions on Opus: the kept reviewer, the fresh read |
-| `/ars-citation-check`, `/ars-reviewer`, `/ars-disclosure` | single checks; the paper is not run through the ARS pipeline |
 | TeX | TeX Live 2026 basic with the packages of `tsp.cls` in the user tree; the `Makefile` puts the `l3` folders of the system tree first on `TEXINPUTS` |
 
 ```text
@@ -139,7 +160,7 @@ paper/manuscript/
   sections/        00_abstract ... 07_conclusion, 90_statements_cmc, S*_ (Supplementary Materials)
   generated/       numbers, settings, tab_*.tex, missing.txt, the prompts
   figures/         fig_*.pdf (drawn in paper/figures/)
-  CLAIMS.md  OUTLINE.md  TERMS.md  REVIEW_NOTES.md
+  OUTLINE.md  CLAIMS.md  TERMS.md  REVIEW_NOTES.md
   checks/          NN_checks.md, the fact rows of Related work
   bib/report.md    how each reference was verified
   cold_reviews/    reports of the cold reads that are still open
