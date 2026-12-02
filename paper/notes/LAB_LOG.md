@@ -5,6 +5,33 @@ on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 
+## 2026-12-02 (19:45): FedProx SFT on BIRD finished; alpha 0.5, FedAvg SFT round 1
+
+Pulled `fedicl-sql` to `dd03cbb4` (published 19:30). BIRD dev, exact
+McNemar.
+
+- `bird_prox` (mu 0.01; every client record carries `prox_mu` 0.01 and
+  a proximal loss near 0.03 against a CE loss near 0.18): rounds 1 to
+  4 are 38.07, 41.66, 42.57, 42.76 (`87eeaca9`, `218e7752`,
+  `633d3587`, `08669404`). Against FedAvg SFT at the same round: 0.78,
+  1.04 and 1.11 below at rounds 1 to 3 (p 0.20, 0.089, 0.12), 0.19
+  above at round 4 (61 questions against 58, p 0.85): level. Round 4
+  is 0.19 above round 3 (p 0.76). Peak reserved 19.85 GiB, a round
+  about 3 h 15 min with its evaluation (between publications).
+- The method at 4 rounds is 6.00 above FedProx SFT (155 against 63,
+  p 3.9e-10, Holm 2.4e-9 in Table S5); at 3 rounds 3.65 above round 3
+  (137 against 81, p 1.8e-4). FedDPO at 4 rounds is 2.74 above FedProx
+  SFT (153 against 111, p 0.011); centralized SFT 0.53 above (p 0.64).
+- Paper: Table 2 and Table S5 have the FedProx row (generated); the
+  guess "below" in Section 5.1 is now the text. `CLAIMS.md` A6
+  follows. `make`: 19 pages, 1 `??` (Table 6); `make lint`: 0 STOP.
+- `bird_a05_sft/round_1` (alpha 0.5, 5 clients): 38.59 (`dd03cbb4`),
+  level with alpha 0.1 (38.85, p 0.73) and IID (38.46, p 0.91). Peak
+  reserved 19.86 GiB, the round 2 h 48 min.
+
+Next in the queue: `bird_a05_sft` rounds 2 to 4, then `bird_a05_k2`
+rounds 1 and 2 (about 23 h, estimate).
+
 ## 2026-12-02 (05:30): centralized SFT on BIRD finished; the method is above it on both benchmarks
 
 Pulled `fedicl-sql` to `b7b4be94` (published 03:29). BIRD dev.
