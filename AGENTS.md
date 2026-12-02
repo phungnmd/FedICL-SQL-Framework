@@ -172,33 +172,27 @@ deviate.
 - The manuscript (`paper/manuscript/`) is written for a reader of CMC:
   a researcher in applied machine learning who knows federated learning
   or Text-to-SQL, often not both, and has never seen this project. It
-  explains: the problem and the gap, then the idea with an example,
-  then the method step by step, then what the experiments show. It
-  reads like the published papers of the field, in their vocabulary and
-  their sentence patterns. How it is written, checked and formatted for
-  CMC: `paper/notes/WRITING_PLAN.md`.
-- A section is drafted from the method, the tables and the outline, in
-  sentences of the writer's own, and checked against the notes
-  afterwards. `CLAIMS.md`, this file and the lab log are lab shorthand:
-  they say what is true and how far it goes, and are never a source of
-  wording. No count of words, list of words or measure of style steers
-  a sentence.
+  explains: the problem and the gap, the idea with an example, the
+  method step by step, what the experiments show, in the vocabulary and
+  sentence patterns of the published papers of the field. How:
+  `paper/notes/WRITING_PLAN.md`.
+- The main session writes the text itself, from the method, the tables
+  and the outline; no agent drafts or rewrites it. The notes
+  (`CLAIMS.md`, this file, the lab log) are lab shorthand: they say what
+  is true and how far it goes and are never a source of wording. No
+  count of words, list of words or measure of style steers a sentence.
 - Truth binds the text: the hard rules, numbers as generated macros
-  (`??` or `\expect{value}` until a row is committed; `make submit`
-  stops on either), a fact row for every statement about a cited paper,
-  and no claim beyond its evidence and limit in `CLAIMS.md`, which is
-  corrected when it is wrong.
+  (`??` or `\expect{value}` until a row is committed), a fact row for
+  every statement about a cited paper, and no claim beyond its evidence
+  and limit in `CLAIMS.md`, which is corrected when it is wrong.
 - The paper argues its case: it leads with what the method does, on the
   measure where the effect shows. A limit decides which claim is made;
-  it does not become a hedge or a qualifying phrase inside the
-  sentence. Limitations are one short paragraph of scope and future
-  work in the Discussion. Weaknesses are told to the owner, not
-  volunteered in the paper.
-- The text carries nothing of the lab: no note, rule, date, decision,
-  claim number or lab word, and no account of how a value was chosen.
-  Terms are those of `TERMS.md`.
-- Credit: the method is presented as ours; the paper never says it takes
-  its parts from another paper. CodeLutra is described once in the
-  related-work subsection on preference optimization, cited at the
-  objective, and named once in the implementation subsection for the
-  settings that follow it. Table 1 lists federated methods only.
+  it does not become a hedge inside the sentence. Limitations are one
+  short paragraph of scope and future work in the Discussion.
+  Weaknesses are told to the owner, not volunteered in the paper.
+- The text carries nothing of the lab (no note, date, decision, claim
+  number, lab word, or account of how a value was chosen) and uses the
+  terms of `TERMS.md`. The method is presented as ours. CodeLutra is
+  described once in the related-work subsection on preference
+  optimization, cited at the objective, and named once in the
+  implementation subsection; Table 1 lists federated methods only.

@@ -1,6 +1,6 @@
 ---
 name: cold-session
-description: Use when the owner wants an independent, impartial or outside view (cold read, fresh eyes, "góc nhìn độc lập", "công tâm", a reviewer who knows nothing of the project) of the manuscript PDF, a section, a figure or a written plan; or when any task (writing a section of the manuscript, answering a question) must run in a session with no project memory, notes or instructions, seeing only the files given.
+description: Use when the owner wants an independent, impartial or outside view (cold read, fresh eyes, "góc nhìn độc lập", "công tâm", a reviewer who knows nothing of the project) of the manuscript PDF, a section, a figure or a written plan; or when any task (answering a question) must run in a session with no project memory, notes or instructions, seeing only the files given.
 ---
 
 # Cold session
@@ -84,7 +84,7 @@ by the two file names and nothing else added. A full draft is read by a fresh
 session as well, with the `review` template: the kept reviewer knows the
 earlier versions.
 
-## Other uses: the writer, a question, any task
+## Other uses: a question, any task
 
 The caller supplies everything the session reads: a pack directory (copied with
 its paths kept) and prompt files (sent verbatim). The runner adds nothing.
