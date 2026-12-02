@@ -39,7 +39,7 @@ mô tả method thì cần đối chiếu với method thật trước khi dùng
 | 4 | 3.9 Training Algorithm trong bài chính | Algorithm nằm ở Supplementary (S1) | Đưa vào bài chính |
 | 5 | Problem formulation có objective toàn cục θ* = argmin Σ p_k L_k(θ) | Formulation trộn với FedAvg SFT, chưa có objective chung | Viết lại theo khung của mentor, đã sửa ở mục "Problem formulation" dưới đây |
 | 6 | Results theo 4 RQ | Results theo chủ đề; nội dung đã trả lời đủ 4 RQ | Gắn nhãn RQ; RQ3 viết lại (xem phần không nên làm). Không cần chạy thêm |
-| 7 | Abstract 150 đến 250 từ | ~290 từ, hơn 10 con số | Rút còn 2 đến 3 số chính (gain trên BIRD dev và Spider test so với FedAvg SFT) |
+| 7 | Abstract 150 đến 250 từ | ~290 từ, hơn 10 con số | CMC yêu cầu 200 đến 400 từ cho research article, nên giữ trong khoảng 200 đến 300 từ, không xuống dưới 200. Rút còn 2 đến 3 số chính (gain trên BIRD dev và Spider test so với FedAvg SFT), đặt cuối abstract như các bài CMC |
 | 8 | Conclusion có limitations và extensions | Discussion đã có một đoạn về phạm vi (gold SQL, số client, không có DP) | Giữ 2 đến 3 limitations: chỉ SQLite, label có thể nhận query sai nhưng trùng kết quả (noisy pairs), adapter không có DP. Giữ 2 đến 3 extensions: partial participation, adaptive weighting theo client, DP |
 | 9 | Văn phong bài 4: Preliminaries trước Method, hình overview, từng bước có phương trình, roadmap cuối Intro | Không có Preliminaries, không có roadmap; văn dồn nhiều số | Thêm mục Preliminaries (FedAvg + LoRA, DPO), thêm đoạn roadmap, viết giải thích hơn |
 
@@ -57,6 +57,26 @@ mô tả method thì cần đối chiếu với method thật trước khi dùng
 | Hình minh họa của mentor | Thiếu warm-up rounds; ghi "DPO + SFT"; một ô dùng dấu tick cho kết quả sai | Giữ Fig. 1 và Fig. 2 của v1, vì chúng đúng với method và đã có ví dụ end-to-end |
 | 5 limitations + 6 extensions | Vài mục không liên quan (multi-agent, federated RL); list dài làm loãng phần kết | Chọn như ở mục 8 bên trên |
 | Bài 4: giải thích ReLU, MLP | Kiến thức nền, reviewer sẽ thấy thừa | Preliminaries chỉ gồm phần bài thật sự dùng: FedAvg + LoRA, DPO |
+
+## Đối chiếu với yêu cầu của CMC
+
+Nguồn: trang hướng dẫn tác giả của CMC
+(<https://www.techscience.com/cmc/info/auth_instru>, đọc 2026-12-03) và
+7 bài CMC trong `JOURNAL_BAR.md`.
+
+| Góp ý của mentor | CMC | Kết luận |
+|---|---|---|
+| Abstract 150 đến 250 từ | Research article: 200 đến 400 từ, một đoạn, không trích dẫn | Lệch một phần: chỉ 200 đến 250 là hợp cả hai |
+| Bố cục Intro, Related, Method, Setup and Results, Conclusion | Cấu trúc IMRaD là khuyến nghị, không bắt buộc | Phù hợp |
+| 4 contributions cuối Intro | Bài CMC có 3 đến 5 bullet | Phù hợp |
+| Related work 5 mục, khoảng 25 ý | Bài CMC có 400 đến 1,200 từ related work; trang hướng dẫn yêu cầu "as concise as possible" | Dùng khung 5 mục nhưng giữ dưới khoảng 1,200 từ; không viết đủ cả 25 ý |
+| RQ2 heterogeneity, RQ3 chi phí | Mọi bài federated trên CMC đều đổi số client hoặc α và báo chi phí hoặc communication | Phù hợp về chủ đề (RQ3 vẫn phải đổi chữ "giảm") |
+| Research questions, Preliminaries, algorithm trong bài chính | Không quy định; algorithm phải editable, LaTeX đáp ứng | Tự chọn, không vướng |
+| Limitations trong Conclusion | Không yêu cầu mục limitations; bài CMC đặt limitations trong discussion hoặc future work | Phù hợp, giữ ngắn |
+| Outline không có phần cuối bài | Bắt buộc 6 mục: Acknowledgement, Funding, Author Contributions, Availability of Data and Materials, Ethics Approval, Conflicts of Interest; cộng khai báo dùng công cụ AI nếu có | Outline thiếu; giữ `90_statements_cmc.tex` của v1 |
+| Hình minh họa của mentor | Hình giải thích làm bằng công cụ AI phải ghi tên công cụ và version trong caption và khai báo ở Acknowledgement | Nếu hình được tạo bằng công cụ sinh ảnh thì đây thêm một lý do để giữ hình của v1 (vẽ bằng SVG) |
+| Bài mẫu số 4 (IEEE Access) | Tham khảo văn phong; định dạng theo template TSP, trích dẫn Vancouver | Chỉ mượn cách dẫn dắt, không mượn định dạng |
+| Bài dài thêm khoảng 4 đến 6 trang | Không giới hạn trang; phí gồm 15 trang, 100 USD mỗi trang thêm; bài federated trên CMC dài 18 đến 23 trang | Chấp nhận được, nhưng mỗi phần thêm phải có lý do |
 
 ## Problem formulation (bản sửa)
 
