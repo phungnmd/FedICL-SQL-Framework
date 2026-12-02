@@ -40,3 +40,24 @@ từng client trên BIRD (`bird_local_k2`, đang để ngoài queue).
 | C28 | Phần lớn gain là bớt execution error; một bộ lọc execution lúc inference (chạy query, sinh lại khi lỗi) có lấy lại gain mà không cần train không? | Chưa có trong record. Một hàng chỉ evaluate trả lời được; nếu không chạy thì nêu ở Section 6 |
 | C29 | Loại câu hỏi trên database rỗng khỏi pair construction bỏ cả negative hợp lệ (execution error vẫn là execution error) | Chưa trả lời |
 | C30 | Việc của lượt đọc toàn bài | Tên biến thể không warm-up khác nhau giữa các bảng và text; -2.61 xuất hiện ở hai so sánh khác nhau (cả hai đúng); hàng của model chính in ở ba bảng |
+
+## Thêm từ referee report và review ngày 2026-12-01
+
+Lọc từ `review.md` và report của referee trước khi xóa hai file. Số và
+tên bài do reviewer giả lập đọc được ghi "chưa kiểm" khi notes chưa có.
+
+| # | Câu hỏi | Notes đang có gì |
+|---|---|---|
+| R1 | SFT của bài thấp hơn SFT đã công bố cho cùng model (SPFT-SQL, Table 1: 78.0 Spider test, 44.3 BIRD dev; pretrained 72.3 và 40.6, của ta 68.05 và 29.47): prompt hay decoding? | `paper/notes/sft_level_scan_2026-12-01.md` |
+| R2 | Trên BIRD, 55 trong 95 câu tăng thêm là prediction đúng theo EX nhưng đọc bảng hoặc cột khác gold SQL (136 lên 191) | Số ở `CLAIMS.md`, phần notes only; suite sinh cho BIRD dev cũng ở notes. Reviewer đòi kiểm tay khoảng 100 câu: chưa làm |
+| R3 | Câu hỏi cùng database không độc lập: gain có do vài database không? Đòi chênh lệch EX theo database, khoảng tin cậy theo cụm | Chưa làm; tính được từ predictions đã commit |
+| R4 | Evaluator của Spider: phiên bản, `plug_value`, `keep_distinct`; EX của Spider test là trên một database | Chưa ghi trong notes; kiểm config khi viết Section 5.4 |
+| R5 | Gold SQL trả tập rỗng trên database có dữ liệu: mọi sample trả rỗng đều thành correct. Có bao nhiêu câu train như vậy? | Chưa đếm; đếm được từ file labels |
+| R6 | Baseline federated ít: FedProx chỉ trên BIRD, không có server optimizer thích nghi (Zhang et al. thấy FedOPT hơn FedAvg nhiều; số 62.55 của họ có Lorar) | Không chạy thêm; centralized SFT chặn trên mức các biến thể SFT đạt được trên Spider |
+| R7 | Method còn tăng ở round 4, vì sao dừng ở T = 4? FedAvg SFT có round 5 trên Spider, method thì không | Không có round 5 của method |
+| R8 | Federation trong bài không gây hại: IID bằng alpha 0.1, một site 78.95 so với 78.20. Bài không thử heterogeneity làm FedAvg SFT giảm | Hai hàng alpha 0.5 đang chạy; không có partition theo domain |
+| R9 | Biến thể không warm-up có bốn preference round so với hai: số preference round lẫn với điểm xuất phát | Chỉ so ở cùng tổng số round (`CLAIMS.md`, B5) |
+| R10 | Các hàng ablation không có McNemar trong Table S5 | `generated/numbers.md` giữ p của mọi cặp |
+| R11 | Client hoặc cả round có 0 pair thì server làm gì? DPO tính log-probability trên completion thô hay SQL sau khi extract? | Trả lời từ code (`pref_rounds.py`, `dpo.py`) khi viết Section 4 |
+| R12 | Bài chưa cite: Jin et al. về lỗi annotation của BIRD (arXiv 2601.08778); FedEx-LoRA (arXiv 2410.09432); hai bài CMC 88(2), 2026 (Borovčak et al. về Text-to-SQL, Jiang et al. survey federated LLM) | Chưa kiểm cả bốn. Hai bài CMC đáng xem khi viết Related work |
+

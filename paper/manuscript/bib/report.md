@@ -113,11 +113,17 @@ A sentence about a cited paper is limited to what was read.
    second author as "Shuai, Xu Shuai"; arXiv gives "Shuai-Shuai Xu".
    The entry has "Xu, Shuai-Shuai". The Anthology also names the main
    proceedings as booktitle under a Findings id. Both on the PDF of the
-   paper.
+   paper. Settled 2026-12-03: the entry stays as it is. arXiv
+   (<https://export.arxiv.org/api/query?id_list=2507.22478>) lists "Lei
+   Sheng, Shuai-Shuai Xu", the Anthology record
+   (<https://aclanthology.org/2025.findings-ijcnlp.92.bib>) splits the
+   same name wrongly, and its id and DOI are those of Findings.
 2. Holm (1979) has no Crossref record and its JSTOR DOI does not
    resolve. The entry is written from the OpenAlex record (title,
    author, journal, volume 6, pages 65 to 70; no issue number) and
-   carries the stable address of JSTOR.
+   carries the stable address of JSTOR. Settled 2026-12-03: the entry
+   stays as it is; <https://doi.org/10.2307/4615733> returns 404, and
+   CMC asks for a DOI only where one exists.
 3. Six entries were checked on pages outside the planned sources,
    because DBLP and OpenReview answered with a browser challenge: LoRA,
    AdamW, FedBiscuit, CodeLutra and the federated survey on ML

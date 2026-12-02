@@ -30,3 +30,7 @@ codegraph.json
 # Python caches
 __pycache__/
 *.pyc
+
+# Advisor's reference material by third parties (kept local)
+/mentor-guideline-feedback/thamkhao/
+/mentor-guideline-feedback/4-*.pdf

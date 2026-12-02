@@ -79,5 +79,11 @@ each client (Table S6).
    rows (`generated/missing.txt`); the IID partition is committed.
 2. Fig. 2 keeps the warm-up rounds and names the loss as in Eq. (4);
    the advisor's illustration is not used (`MENTOR_FEEDBACK_V1.md`).
-3. The length of version 2 is read from the build once it is written;
-   the federated papers of CMC have 18 to 23 pages.
+3. Length: at most 22 pages for now (owner, 2026-12-03; the fee covers
+   15, USD 100 for each page above). The prompt, the settings and the
+   table of federated setups stay in the Supplementary Materials.
+4. Before submission: first citations of tables in order; no line
+   numbers in the supplement; the author block, the DOI placeholder and
+   the footer text of the template; the four statements that read "To
+   be completed" (left empty for now, owner); the location of the
+   released code.

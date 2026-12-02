@@ -22,6 +22,15 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 - `REVIEW_NOTES.md` holds six open decisions; the reviewer questions
   moved to `REBUTTAL_NOTES.md` and are not read for drafting.
   `tools/lint.py` no longer notes hedge words.
+- Owner, the same day: no agent writes the paper. The main session
+  writes the text itself; a `cold-session` reads the PDF. The writer
+  agent and the three-session loop are gone from `WRITING_PLAN.md` (144
+  lines, from 216) and `AGENTS.md`.
+- Owner, the same day: version 2 has at most 22 pages for now; the
+  statements of CMC stay empty until submission; the two open entries
+  of `references.bib` stay as they are (`bib/report.md`, section 4).
+  The cold reads of version 1 and `review.md` were deleted after their
+  open points went to `REBUTTAL_NOTES.md` (R1 to R12).
 
 ## 2026-12-03: advisor feedback on version 1; writing rules slimmed
 
