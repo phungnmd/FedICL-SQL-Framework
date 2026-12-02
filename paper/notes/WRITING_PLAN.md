@@ -4,8 +4,9 @@ How the manuscript is written. Its sections and floats are in
 `manuscript/OUTLINE.md`, the evidence and limit of each claim in
 `manuscript/CLAIMS.md`, what waits for the owner in
 `manuscript/REVIEW_NOTES.md`. What binds the text is in `AGENTS.md`,
-Writing; section 3 here says how the paper should read. Paths are relative to
-`paper/manuscript/` unless they start with a folder of the workspace.
+Writing; section 3 here says how the paper should read. Paths are
+relative to `paper/manuscript/` unless they start with a folder of the
+workspace.
 
 ## 1. Who writes
 
@@ -25,8 +26,9 @@ The loop of a section: the main session gives the task; the writer
 writes; `make` and `make lint`; the main session checks each claim of
 the draft against `CLAIMS.md` and corrects what goes beyond its evidence
 or limit; the reviewer reads the PDF; the main session sorts the
-findings (section 4), fixes or passes on what matters, and commits. A section is committed when it is written; the paper is
-complete before it is trimmed.
+findings (section 4), fixes or passes on what matters, and commits. A
+section is committed when it is written; the paper is complete before
+it is trimmed.
 
 ## 2. Starting a main session
 

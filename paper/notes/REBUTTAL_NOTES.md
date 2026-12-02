@@ -1,0 +1,42 @@
+# Câu hỏi reviewer có thể đặt
+
+Tư liệu cho thư trả lời reviewer, gom từ các cold read của bản v1. File
+này **không phải input khi viết bài**: bài không viết để trả lời trước
+từng câu ở đây (`AGENTS.md`, Writing). Số section, số bảng và mã claim
+trong cột phải là của bản v1 (commit `a314656`); đối chiếu lại với
+`OUTLINE.md` và `CLAIMS.md` khi dùng. Thêm ba câu chưa có hàng riêng:
+FedAvg SFT round 5 đến 7 trên BIRD ở cùng GPU time (chưa chạy); baseline
+federated GRPO (chưa chạy, chưa đo VRAM); preference round chạy riêng ở
+từng client trên BIRD (`bird_local_k2`, đang để ngoài queue).
+
+| # | Câu hỏi | Paper trả lời ở đâu, còn thiếu gì |
+|---|---|---|
+| C1 | FedExec-SQL là gì ngoài CodeLutra chạy trong FedAvg? Client có database, gold SQL và model nên tự chạy được vòng lặp đó; federation thêm gì? | Section 1 (novelty so với FedAvg SFT và FedDPO); Section 2.2 và Table 1 (so với CodeLutra, một lần); Local SFT ở Table 3 và hàng pooled clients ở Table 4 (chờ GPU). Hàng "preference rounds chạy riêng ở từng client" trên BIRD đã queue ngày 2026-11-28 (`bird_local_k2`) |
+| C2 | Cấu hình mặc định chỉ có một lần dựng lại pairs (hai preference round). Hàng "Fixed pairs and reference" đổi pairs và reference cùng lúc | B1 và B2: trên BIRD pairs và reference cố định thấp hơn 2.61 (p 5.7e-4), round thứ hai thêm +2.54; trên Spider ngang nhau. Tách pairs khỏi reference cần một hàng mới (khoảng 8 giờ GPU, ước lượng); chưa đề xuất chạy |
+| C3 | Trọng số theo số pair giảm trọng số của client mà model sai hết hoặc đúng hết; số pair còn tiết lộ model làm tốt đến đâu trên data của client | B6: ba cách tính trọng số cho kết quả ngang nhau. Section 6.2 giờ nói: trọng số theo số câu hỏi thì không gửi pair count và EX sau một preference round không khác. Đổi mặc định sang số câu hỏi là đổi method, bạn quyết |
+| C4 | Trung bình riêng hai ma trận của LoRA không bằng trung bình tích của chúng | Chưa trả lời; chưa kiểm OpenFedLLM ở điểm này (cùng A35) |
+| C5 | Preference term là tổng theo token ($\beta$ = 0.1), NLL term là trung bình theo token ($\lambda$ = 1): cân bằng giữa hai term đổi theo độ dài query | Chưa trả lời; không có ablation. NLL term của Pang et al. cũng chuẩn hoá theo độ dài |
+| C6 | Câu hỏi không sinh pair không được train trong preference round: 3,551 của 9,428 câu BIRD ở preference round đầu (2,698 all-incorrect, 416 all-correct, 437 không có label); nhóm all-incorrect là các câu khó nhất | Section 3.6 nói hệ quả; B8 (gold SQL làm correct side với $T_w$ = 0 không tăng EX); A3 (gain ở mọi difficulty level); số theo round ở Table 8 |
+| C7 | FedDPO chạy sau 2 warm-up rounds, trên pairs đầu của method, và round thứ hai train lại trên cùng pairs: baseline yếu vì lịch train? FedDPO từ pretrained model thì sao? | Section 4 nói cái gì lấy từ OpenFedLLM (pairs cố định, reference cố định, không NLL) và cái gì là của ta; A6; hàng "Fixed pairs and reference" (giữ NLL). Không có hàng FedDPO từ pretrained model |
+| C8 | Một training seed và một lần rút partition (split seed 42); McNemar chỉ nói về mẫu câu hỏi test | Section 4 nói test là gì; seed thứ hai cho hai hàng chính trên BIRD (chưa chạy); limitation 6 |
+| C9 | Không có validation split: T, $T_w$, learning rate chọn trên dữ liệu nào? Baseline có được tune như method không? Local và centralized SFT train 3 epoch, FedAvg SFT 4 round mỗi round 1 epoch | Section 4 nêu nguồn: recipe SFT của SPFT-SQL (appendix A.4: lr 2e-4, 3 epoch), settings của preference round theo CodeLutra (Table 4). T = 4 và $T_w$ = 2 không có nguồn |
+| C10 | Preference round dùng learning rate 5e-5, SFT round dùng 2e-4: FedAvg SFT ở learning rate thấp có lấy lại một phần gap không? | Hàng "without the preference term" chạy cùng settings của preference round (B4). Không có hàng FedAvg SFT ở 5e-5 (A34) |
+| C11 | "Cùng số round" là cân communication, không cân compute | Table 8: BIRD 879 so với 692 phút GPU, cộng 327 phút label trên CPU. Spider: 5 round FedAvg SFT tốn 620 phút so với 555 và vẫn thấp hơn 4.28. Round 5 của FedAvg SFT trên BIRD chưa chạy (A34) |
+| C12 | EX nhận một query sai nếu nó trùng kết quả với gold SQL trên database đó; gain trên BIRD có bao nhiêu là thật? | C4: suite sinh cho BIRD dev, gain 4.89 dưới test-suite accuracy (6.19 dưới EX); C3 in số dưới suite cạnh số EX; D4 trên Spider; limitation 5 |
+| C13 | Preference term và NLL term mỗi cái thêm gì về EX? | B4: trên BIRD ở 4 round, không có preference term thấp hơn 3.52 (significant), execution error 228 so với 128, nhưng method có nhiều incorrect result hơn. B3: bỏ NLL thì Spider thấp hơn 3.87; BIRD thấp hơn 1.24 (không significant; -0.13 dưới suite). Hàng `bird_nonll` ở 4 round đang chờ |
+| C14 | Vì sao DPO pairs mà không federated GRPO với execution reward? Mức 48.76 trên BIRD dev thấp hơn các hệ SLM một site (reader nhớ mức 60) | Không có hàng GRPO; paper so trong cùng setup, không so mức. Chưa có câu nào nói vì sao chọn DPO; bạn quyết có nói hay không |
+| C15 | Vì sao nhiều tổ chức train chung khi mỗi bên tự fine-tune được open model? | Section 1, đoạn 2: một tổ chức có ít database và ít cặp question-SQL |
+| C16 | Label phụ thuộc time limit và máy chạy: 87 và 92 gold SQL của BIRD train quá limit ở hai preference round; 350 gold SQL lỗi khi chạy | Section 4 in các số; nguyên nhân của 350 lỗi chưa được phân loại |
+| C17 | Setup IID vẫn lệch (tỉ lệ câu hard 34 đến 52%, cỡ client 1,298 đến 2,028); cột "Hard or extra" của Table 2 áp cho BIRD train, vốn dùng thang simple, moderate, challenging | Section 4.2 phải nói rõ; Appendix B có `\setting{split.hardness}`; kiểm lại tên cột của `tab_setups` |
+| C19 | Model 0.5B: margin nhỏ hơn (+2.10 so với +3.49); vì sao? | Paper không nêu lý do. Số theo round của model này chỉ có trong notes, trên Spider dev; muốn nêu thì cần macro |
+| C20 | Spider-DK: method không warm-up (67.10) cao hơn method (63.55), p 0.032, không significant sau Holm | Table 7 in ô này; B5 |
+| C21 | Warm-up để làm gì: trên Spider số câu sinh pair giảm sau warm-up và EX ngang với $T_w$ = 0 | Section 3.4 in đủ bốn loại câu hỏi trên BIRD (cộng bằng 9,428) và một câu về Spider: số câu sinh pair giảm 4,454 xuống 4,013. Section 5.3 trả lời bằng B5 (A47) |
+| C22 | Số câu hỏi BIRD mà cả mười sample đều đúng nhảy từ 416 lên 3,016 sau một preference round: sample ở temperature 1 có mất đa dạng không? | Chưa trả lời; đo được từ file samples |
+| C23 | Thời gian là tổng năm client chạy lần lượt trên một card, không phải wall-clock của một round | Caption Table 8 |
+| C24 | Không có ablation theo $M$, $N$, $\beta$, $\lambda$; gold SQL làm correct side chỉ chạy với $T_w$ = 0 | Paper chỉ nêu lý do của $M$: số pair đặt độ dài local training. $M$ = 10 trên BIRD tốn khoảng một ngày GPU mỗi round (ước lượng) |
+| C25 | Hàng "Clients pooled" không chỉ bỏ federation: train gộp đổi cả thành phần batch và số optimizer step | Khi hàng về, câu của nó nói rõ cái gì giữ nguyên |
+| C26 | Preference round đổi gì là theo loại sample sai trong pairs: hàng "Fixed pairs and reference" có ủng hộ không? | Trên BIRD có, theo số đếm (pairs round đầu: 56% có sample sai là execution error; pairs dựng lại: 25%); trên Spider không. Chỉ viết "consistent with" |
+| C27 | Chạy SQL do model sinh trên database nội bộ của client: load, query chạy lâu (một fresh reviewer: time limit là điểm có thể bị lợi dụng, nên chạy trên bản sao) | Section 3.5 giờ nói database mở read-only và có time limit. Chưa nói về load hay bản sao |
+| C28 | Phần lớn gain là bớt execution error; một bộ lọc execution lúc inference (chạy query, sinh lại khi lỗi) có lấy lại gain mà không cần train không? | Chưa có trong record. Một hàng chỉ evaluate trả lời được; nếu không chạy thì nêu ở Section 6 |
+| C29 | Loại câu hỏi trên database rỗng khỏi pair construction bỏ cả negative hợp lệ (execution error vẫn là execution error) | Chưa trả lời |
+| C30 | Việc của lượt đọc toàn bài | Tên biến thể không warm-up khác nhau giữa các bảng và text; -2.61 xuất hiện ở hai so sánh khác nhau (cả hai đúng); hàng của model chính in ở ba bảng |

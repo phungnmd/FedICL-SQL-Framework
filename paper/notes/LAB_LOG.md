@@ -4,6 +4,25 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-03: why version 1 read badly; the notes no longer supply wording
+
+- Measured on version 1 (`a314656`): runs of 6 words shared with
+  `CLAIMS.md` and `AGENTS.md` were 50 in the introduction (860 words),
+  56 in the results, 39 in the conclusion (185 words) and 3 in the
+  method section (1,325 words), the one written from the code. "above"
+  or "below" stood 31 times in 5,000 words, "outperform" never.
+- `CLAIMS.md`: the column of quoted strongest wordings is now a column
+  of limits (sets, rounds, readings); the file serves the claim audit
+  after a draft and is not given to the writer. Its lab-word table
+  moved to `TERMS.md`, which lost the coined component names and the
+  section numbers of version 1.
+- `AGENTS.md`, Writing, and `WRITING_PLAN.md`, section 3: the reader of
+  CMC, the story, the order of each kind of section; a writer works
+  from the sources of a section, not from notes.
+- `REVIEW_NOTES.md` holds six open decisions; the reviewer questions
+  moved to `REBUTTAL_NOTES.md` and are not read for drafting.
+  `tools/lint.py` no longer notes hedge words.
+
 ## 2026-12-03: advisor feedback on version 1; writing rules slimmed
 
 - The advisor sent an outline, an illustration of the method, a problem

@@ -169,31 +169,36 @@ deviate.
   `PIPELINE_NEXT.md` answers on its first screen what to run now and
   what is running (`Status`, `Run now`, `Running and queued`,
   `Reference`), with no history; estimates are marked as estimates.
-- The manuscript (`paper/manuscript/`) has an academic voice: concise,
-  in the terms of the field, assertive at the strength of the evidence.
-  The idea and an example come before the formal detail. How it is
-  written, checked and formatted for CMC: `paper/notes/WRITING_PLAN.md`.
+- The manuscript (`paper/manuscript/`) is written for a reader of CMC:
+  a researcher in applied machine learning who knows federated learning
+  or Text-to-SQL, often not both, and has never seen this project. It
+  explains: the problem and the gap, then the idea with an example,
+  then the method step by step, then what the experiments show. It
+  reads like the published papers of the field, in their vocabulary and
+  their sentence patterns. How it is written, checked and formatted for
+  CMC: `paper/notes/WRITING_PLAN.md`.
+- A section is drafted from the method, the tables and the outline, in
+  sentences of the writer's own, and checked against the notes
+  afterwards. `CLAIMS.md`, this file and the lab log are lab shorthand:
+  they say what is true and how far it goes, and are never a source of
+  wording. No count of words, list of words or measure of style steers
+  a sentence.
 - Truth binds the text: the hard rules, numbers as generated macros
   (`??` or `\expect{value}` until a row is committed; `make submit`
-  stops on either), a fact row for every statement about a cited paper.
-  `CLAIMS.md` holds each claim's evidence and the strongest wording it
-  carries; a claim is stated at that strength, and `CLAIMS.md` is
-  corrected when a truer or better wording exists.
-- The paper argues its case. It prints what supports the method; a part
-  is stated by what it does, on the measure where its effect shows, not
-  by what it leaves unchanged. A caveat or an unfavourable number goes
-  in only where a claim would be false or misleading without it; a claim
-  that holds only with a hedge or an unresolvable scope phrase is
-  replaced by one that holds as written. Limitations are one short
-  paragraph of scope and future work in the Discussion. Weaknesses are
-  told to the owner, not volunteered in the paper.
+  stops on either), a fact row for every statement about a cited paper,
+  and no claim beyond its evidence and limit in `CLAIMS.md`, which is
+  corrected when it is wrong.
+- The paper argues its case: it leads with what the method does, on the
+  measure where the effect shows. A limit decides which claim is made;
+  it does not become a hedge or a qualifying phrase inside the
+  sentence. Limitations are one short paragraph of scope and future
+  work in the Discussion. Weaknesses are told to the owner, not
+  volunteered in the paper.
 - The text carries nothing of the lab: no note, rule, date, decision,
-  claim number or lab word, and no account of how a value was chosen. It
-  says "the model", never "the student"; terms are those of `TERMS.md`.
+  claim number or lab word, and no account of how a value was chosen.
+  Terms are those of `TERMS.md`.
 - Credit: the method is presented as ours; the paper never says it takes
   its parts from another paper. CodeLutra is described once in the
   related-work subsection on preference optimization, cited at the
   objective, and named once in the implementation subsection for the
   settings that follow it. Table 1 lists federated methods only.
-- No count of words, list of words or measure of style steers a
-  sentence.

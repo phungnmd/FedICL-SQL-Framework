@@ -56,9 +56,6 @@ LAB_TRACES = [r"\b[\w/]+\.(?:py|json|csv|toml|md)\b", r"\bpython3? ", r"\bwe fir
 OFF_TERMS = [(r"\bwrong (?:results?|samples?|quer(?:y|ies)|answers?|predictions?)\b", "incorrect"),
              (r"\bright (?:answers?|quer(?:y|ies)|samples?|results?|predictions?)\b", "correct")]
 BRITISH = r"\b\w*(?:labell|modell|organis|optimis|minimis|maximis|initialis|normalis|generalis|centralis|summaris|behaviour|favour|neighbour)\w*"
-HEDGES = [r"\bmay\b", r"\bmight\b", r"\bappears? to\b", r"\bseems? to\b", r"\bit is worth noting\b", r"\barguably\b", r"\bsomewhat\b",
-          r"\bpotentially\b", r"\bperhaps\b", r"\bto some extent\b", r"\bwe believe\b"]
-LIMITATION_FILES = {"06_discussion.tex"}
 # Related work types the numbers of other papers (model sizes, counts); the cited-work audit checks them against the fact rows
 CITED_NUMBER_FILES = {"02_related.tex"}
 
@@ -154,10 +151,6 @@ def check_text(path: Path, text: str, rep: Report) -> None:
         for pat in LAB_TRACES:
             for m in re.finditer(pat, low):
                 rep.add("note", path, i, "the lab showing", f"'{m.group(0).strip()}'")
-        if path.name not in LIMITATION_FILES:
-            for pat in HEDGES:
-                for m in re.finditer(pat, low):
-                    rep.add("note", path, i, "hedge", f"'{m.group(0)}'")
         for pat, term in OFF_TERMS:
             for m in re.finditer(pat, low):
                 rep.add("note", path, i, "term", f"'{m.group(0)}': the label of the paper is '{term}' (TERMS.md)")

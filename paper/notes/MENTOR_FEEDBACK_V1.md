@@ -37,7 +37,7 @@ mô tả method thì cần đối chiếu với method thật trước khi dùng
 | 2 | Related work có 5 mục (2.1 đến 2.5) | 3 mục, ~850 từ; thiếu execution-guided decoding (Wang et al. 2018), RLHF (Ouyang et al. 2022), các parser kinh điển (RAT-SQL, PICARD), non-IID FL | Mở rộng thành 2.1 Text-to-SQL, 2.2 Execution-guided learning, 2.3 Federated LLM fine-tuning, 2.4 Preference optimization, 2.5 Positioning (dùng lại Table 1) |
 | 3 | Method chia 3.1 đến 3.9 theo từng bước | 4 mục gộp | Tách theo pipeline, khớp với Fig. 2: initialization (warm-up), sampling, execution labeling, pair construction, local objective, aggregation, algorithm |
 | 4 | 3.9 Training Algorithm trong bài chính | Algorithm nằm ở Supplementary (S1) | Đưa vào bài chính |
-| 5 | Problem formulation có objective toàn cục θ* = argmin Σ p_k L_k(θ) | Formulation trộn với FedAvg SFT, chưa có objective chung | Viết lại theo khung của mentor, đã sửa ở mục "Problem formulation" dưới đây |
+| 5 | Problem formulation có objective toàn cục θ* = argmin Σ p_k L_k(θ) | Formulation trộn với FedAvg SFT, chưa có objective chung | Viết lại theo khung của mentor, bản đã sửa ở `OUTLINE.md`, mục Problem formulation |
 | 6 | Results theo 4 RQ | Results theo chủ đề; nội dung đã trả lời đủ 4 RQ | Gắn nhãn RQ; RQ3 viết lại (xem phần không nên làm); trong v2, đo chi phí là RQ4. Không cần chạy thêm |
 | 7 | Abstract 150 đến 250 từ | ~290 từ, hơn 10 con số | CMC yêu cầu 200 đến 400 từ cho research article, nên giữ trong khoảng 200 đến 300 từ, không xuống dưới 200. Rút còn 2 đến 3 số chính (gain trên BIRD dev và Spider test so với FedAvg SFT), đặt cuối abstract như các bài CMC |
 | 8 | Conclusion có limitations và extensions | Discussion đã có một đoạn về phạm vi (gold SQL, số client, không có DP) | Một đoạn ngắn về phạm vi và future work trong Discussion: cần gold SQL và database chạy được; benchmark SQLite, label so kết quả trên một database như EX; tối đa 10 client tham gia mọi round; data isolation, chưa có DP (`CLAIMS.md`, mục 5) |
@@ -78,54 +78,11 @@ Nguồn: trang hướng dẫn tác giả của CMC
 | Bài mẫu số 4 (IEEE Access) | Tham khảo văn phong; định dạng theo template TSP, trích dẫn Vancouver | Chỉ mượn cách dẫn dắt, không mượn định dạng |
 | Bài dài thêm khoảng 4 đến 6 trang | Không giới hạn trang; phí gồm 15 trang, 100 USD mỗi trang thêm; bài federated trên CMC dài 18 đến 23 trang | Chấp nhận được, nhưng mỗi phần thêm phải có lý do |
 
-## Problem formulation (bản sửa)
+## Bản v2
 
-- K clients. Client k giữ D_k = {(q_i, d_i, y_i*)}, i = 1..n_k: q là câu
-  hỏi, d là database (schema và dữ liệu) thuộc tập database của client
-  k, y* là gold SQL. Không phần nào rời client.
-- Môi trường thực thi: exec(y, d) chỉ chạy được tại client giữ d.
-- Execution label của sample y: c(y) = 1 nếu exec(y, d) = exec(y*, d),
-  bằng 0 nếu ngược lại (kể cả lỗi thực thi và timeout).
-- Model π_θ: base model frozen cộng LoRA adapter θ. Chỉ θ được train,
-  gửi đi và aggregate.
-- Objective chung: θ* = argmin_θ Σ_k p_k L_k(θ).
-  - Warm-up round: L_k = NLL trên gold SQL, p_k = n_k / Σ n_j.
-  - Preference round t: L_k^t(θ; θ^{t-1}) = DPO + λ NLL trên các pair
-    P_k^t xây từ sample của θ^{t-1}, p_k^t = |P_k^t| / Σ |P_j^t|.
-
-Ký hiệu giữ như v1 (q là câu hỏi, x là prompt) để khớp Eq. (1) đến (4).
-
-## RQ cho v2
-
-Thứ tự RQ đổi so với outline của mentor: components (RQ3) đứng ngay sau breadth, cost (RQ4) đứng cuối. Bản chính thức nằm ở `paper/manuscript/OUTLINE.md`.
-
-| RQ | Câu hỏi | Trả lời bằng |
-|---|---|---|
-| RQ1 | Train trên execution label tại client có tăng EX so với FedAvg SFT và FedDPO ở cùng số round không? | Table 2, Fig. 3, Fig. 4; TS trên Spider dev (Table 5) |
-| RQ2 | Gain có giữ được khi đổi client partition (IID, α = 0.5 với 5 và 10 client) và đổi model không? | Table 4 |
-| RQ3 | Mỗi thành phần đóng góp gì: warm-up, DPO term, NLL term, renewed pairs và reference, trọng số aggregation, aggregation so với chạy ở một site? | Table 3; TS khi bỏ warm-up (Table 5) |
-| RQ4 | Method tốn thêm bao nhiêu so với FedAvg SFT về tính toán và communication? | Table 6 (cost, đưa lại vào bài chính) |
-
-## Cấu trúc v2
-
-Bản chính thức, kèm floats và claims của từng section: `paper/manuscript/OUTLINE.md`.
-
-1. Introduction: motivation, challenges/gap, method, kết quả chính, 3
-   đến 4 contributions, roadmap
-2. Related Work: 2.1 đến 2.5 như trên
-3. Preliminaries: problem formulation, FedAvg + LoRA, DPO
-4. Method: overview (Fig. 2), initialization (warm-up), sampling,
-   execution labeling, pair construction, local objective, aggregation,
-   algorithm
-5. Experimental Setup: RQ1 đến RQ4, datasets và partition, baselines,
-   metrics, implementation
-6. Results theo RQ
-7. Discussion (có limitations ngắn)
-8. Conclusion
-
-Bài sẽ dài khoảng 23 đến 25 trang, so với 19 trang của v1. Phí CMC đã
-gồm 15 trang, mỗi trang thêm 100 USD. Các bài federated đăng trên CMC
-dài 18 đến 23 trang.
+Cấu trúc, problem formulation đã sửa, bốn RQ và danh sách floats nằm ở
+`paper/manuscript/OUTLINE.md`. Thứ tự RQ khác outline của mentor:
+components là RQ3, cost là RQ4.
 
 ## Nên phản hồi mentor
 
