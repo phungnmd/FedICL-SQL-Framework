@@ -66,6 +66,13 @@ Read, in this order:
   be read without the text.
 - The conclusion gives what the work shows and what is left to do; it
   does not restate the abstract.
+- The discussion reads the findings (why they hold), compares them with
+  earlier results where both measure the same thing, says where they
+  apply, and ends with the scope paragraph; it does not repeat the
+  numbers of the results.
+- A results subsection opens with the purpose of its table, cites it in
+  brackets, and gives the direction and size of a difference, not the
+  whole table.
 - American spelling; no em dashes. A citation is a pointer, not a word
   ("Liu et al.~\cite{x} show", not "[12] shows").
 

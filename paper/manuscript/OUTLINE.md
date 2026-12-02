@@ -15,7 +15,7 @@ version 1 is at commit `a314656`. It holds no word budget.
 | 4 | Method | 4.1 Overview (Fig. 2; the two kinds of round); 4.2 Warm-up rounds (initialization); 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | E1 in kind; the share of questions with a pair (wording 9) |
 | 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | none | none |
 | 6 | Results | 6.1 RQ1, effectiveness; 6.2 RQ2, client partitions and models; 6.3 RQ3, components; 6.4 RQ4, cost | Table 2, Fig. 3, Fig. 4, Table 3, Table 4, Table 5, Table 6 | see below |
-| 7 | Discussion | the readings of the two kinds of round; one paragraph of scope and future work | none | section 5 of `CLAIMS.md` |
+| 7 | Discussion | the readings of the two kinds of round; comparison with earlier results on the same measure (the likelihood term, preference training from execution at one site); where the findings apply; one paragraph of scope and future work | none | section 5 of `CLAIMS.md` |
 | 8 | Conclusion | what the work shows and what is left; not a restatement of the abstract | none | headline only |
 
 Every section opens with a preamble before its first subsection.
