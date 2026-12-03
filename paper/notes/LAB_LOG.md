@@ -4,6 +4,16 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-04: outline revised after review
+
+Applied `OUTLINE_REVISION_PROPOSAL.md` (commit `451d50b`). The formulation
+states expected EX on new databases and connects the execution labels
+to the loss of each preference round. RQ2 covers client heterogeneity,
+and RQ3 covers warm-up, the two loss terms and joint pair/reference
+renewal. The Results outline specifies the EX and TS comparison for
+warm-up and a shorter Fig. 4. The page estimate is 21.2. Claim locations
+follow the revised outline.
+
 ## 2026-12-03 (evening): the three empty cells of the ablation table queued (owner); the numbers that wait are listed in the outline
 
 - Queue: `fedicl-sql` `9172a28f`, pushed. `bird_nonll/*` (the method
