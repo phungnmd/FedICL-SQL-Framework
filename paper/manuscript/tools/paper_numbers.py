@@ -13,6 +13,7 @@ Writes, under paper/manuscript/generated/:
                 table of tests of the Supplementary Materials); captions are written with the
                 section. No table but the table of tests (tab_tests) prints a p.
   missing.txt   the rows a table needs that are not committed
+  results.md    every committed result of the study in one file, for reading (tools/results_book.py)
 
     python3 tools/paper_numbers.py            # write the files
     python3 tools/paper_numbers.py --check    # also compare every cell with overview.html
@@ -33,6 +34,7 @@ CODE = ROOT / "fedicl-sql"
 GEN = MANUSCRIPT / "generated"
 sys.path.insert(0, str(ROOT / "paper" / "notes" / "tools"))
 import overview_results as ov  # noqa: E402
+import results_book  # noqa: E402
 
 MAIN = "qwen15"
 MODEL_NAME = {"qwen15": "Qwen2.5-Coder-1.5B", "qwen05": "Qwen2.5-Coder-0.5B", "dsc13": "DeepSeek-Coder-1.3B"}
@@ -1412,7 +1414,8 @@ def main() -> None:
     GEN.mkdir(exist_ok=True)
     for name, text in tables.items():
         (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")
-    tex, md = macros(d, {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client)})
+    facts = {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client)}
+    tex, md = macros(d, facts)
     (GEN / "numbers.tex").write_text(tex, encoding="utf-8")
     (GEN / "numbers.md").write_text(md, encoding="utf-8")
     (GEN / "missing.txt").write_text(missing_text(d), encoding="utf-8")
@@ -1421,6 +1424,8 @@ def main() -> None:
     family = sum(1 for t in d._tests.values() if "holm" in t)
     print(f"{len(d.used_runs)} rows, {len(d.used_tests)} comparisons ({family} tests in the table of tests), "
           f"{len(d.missing)} rows missing -> {GEN.relative_to(ROOT)}")
+    # every committed result in one file for reading (after the macros: its extra tests add none)
+    results_book.write(d, facts, per_client, GEN / "results.md", GEN / "settings.md")
     if args.check:
         check_page(d)
 

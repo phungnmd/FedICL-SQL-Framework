@@ -2,7 +2,8 @@
 #   make            the PDF (build/main.pdf); stops on an undefined reference; a number that
 #                   waits for its result prints as ?? (STRICT=1, used by submit, stops on it)
 #                   and a guess written with \expect{value} prints as value?? and counts the same
-#   make numbers    macros, tables and settings from the committed results and configs
+#   make numbers    macros, tables and settings from the committed results and configs, and
+#                   generated/results.md, every committed result in one file
 #   make figures    the result charts and copies of the diagrams
 #                   (drawn in paper/figures, rendered there with render.py)
 #   make floats     every table and figure on its own, for reading the cells
@@ -61,8 +62,8 @@ $(BUILD)/$(MAIN).pdf: $(SOURCES) $(SUPP).tex
 	@$(PYTHON) tools/pages.py $(BUILD)/$(MAIN).log
 
 numbers:
-	$(PYTHON) tools/paper_numbers.py
 	$(PYTHON) tools/paper_settings.py
+	$(PYTHON) tools/paper_numbers.py
 
 figures:
 	$(PLOT_PY) tools/charts.py

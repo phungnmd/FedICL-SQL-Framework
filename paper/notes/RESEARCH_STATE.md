@@ -568,6 +568,9 @@ cosine of client updates in SFT and DPO rounds measures it (phase 2).
 
 ## 5. Results
 
+Every committed result, current: `paper/manuscript/generated/results.md`
+(written by `make numbers`). The tables below are readings of their date.
+
 Spider test EX, 2,147 rows, greedy. Details in `LAB_LOG.md`.
 
 | Row | Prompt | EX | Easy | Medium | Hard | Extra |

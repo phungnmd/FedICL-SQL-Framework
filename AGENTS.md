@@ -90,6 +90,8 @@ alone (`paper/notes/JOURNAL_BAR.md`).
    results show, what is open.
 2. `paper/notes/PIPELINE_NEXT.md`: what to run now and what is running.
 3. `paper/notes/LAB_LOG.md`: runs, results and decisions, newest first.
+   Every committed result in one file, for reading and writing:
+   `paper/manuscript/generated/results.md` (written by `make numbers`).
 4. For work on the manuscript: `paper/notes/WRITING_PLAN.md`.
 
 Add another note only when the work needs it.
