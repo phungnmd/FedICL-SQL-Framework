@@ -12,6 +12,8 @@ Sources:
   line "%% P <id>" that names its outline id.
 - paper/manuscript/generated/numbers.md and settings.tex: values of the
   number macros and of \\setting{key} in the written text.
+- paper/manuscript/generated/results.md: the results the paper uses (written by
+  `make numbers`), shown in a tab of its own after the four phases.
 - paper/manuscript/build/main.pdf, main.log and main.aux: the current build,
   its page count and the start page of each section.
 - paper/figures/*.png, or paper/manuscript/figures/*.pdf rendered to PNG:
@@ -53,6 +55,8 @@ PAGE_WIDTH = 1000
 SECTIONS_DIR = MANUSCRIPT / "sections"
 NUMBERS_MD = MANUSCRIPT / "generated" / "numbers.md"
 SETTINGS_TEX = MANUSCRIPT / "generated" / "settings.tex"
+RESULTS_MD = MANUSCRIPT / "generated" / "results.md"
+RESULTS_TAB = "kq"  # the tab of the results, after the four phases
 BUILD_DIR = MANUSCRIPT / "build"
 FIGURE_DIRS = [PAPER / "figures", MANUSCRIPT / "figures"]
 SOURCE_LABEL = "paper/manuscript/OUTLINE.md"
@@ -1240,6 +1244,7 @@ main { padding-block: 12px 48px; }
 
 /* tables */
 .tw { overflow-x: auto; }
+.res code { white-space: nowrap; }
 table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
 th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
 th { font-weight: 600; font-size: 0.8rem; color: var(--muted); background: var(--soft); white-space: nowrap; }
@@ -1434,7 +1439,7 @@ JS = r"""
     panels.forEach(function (p) { p.hidden = p.getAttribute("data-phase") !== String(n); });
   }
   function route() {
-    var m = /^#phase-(\d+)$/.exec(location.hash);
+    var m = /^#phase-([0-9a-z]+)$/.exec(location.hash);
     if (m && document.querySelector('.phase[data-phase="' + m[1] + '"]')) show(m[1]);
     else show((document.getElementById("app") || document.body).getAttribute("data-default-phase") || (tabs[0] && tabs[0].getAttribute("data-phase")));
   }
@@ -1912,6 +1917,32 @@ def build_page(sections_dir: Path, out_dir: Path) -> tuple[str, dict]:
         assets.extend(build["images"])
 
     extra_panels = {"1": "".join(p1), "2": p2, "3": p3, "4": p4}
+
+    # Results: generated/results.md, one panel per section of the file
+    if RESULTS_MD.is_file():
+        rblocks = parse_markdown(RESULTS_MD.read_text(encoding="utf-8"))
+        rtitle, rintro, rsecs = "Kết quả", [], []
+        for b in rblocks:
+            if b.kind == "heading" and b.level == 1:
+                rtitle = b.text
+            elif b.kind == "heading" and b.level == 2:
+                rsecs.append((b.text, []))
+            elif rsecs:
+                rsecs[-1][1].append(b)
+            else:
+                rintro.append(b)
+        rintro = [b for b in rintro if not b.text.startswith("Mục lục")]
+        rlinks = [(f"r-{k}", inline(t), "") for k, (t, _) in enumerate(rsecs)]
+        rstamp = datetime.fromtimestamp(RESULTS_MD.stat().st_mtime).strftime("%Y-%m-%d %H:%M")
+        rhead = (f'<div class="panel"><div class="phead"><span class="pnum">Kết quả</span><h2>{inline(rtitle)}</h2>'
+                 f'<span class="pill muted">ghi lúc {esc(rstamp)}</span></div>'
+                 f'<div class="prose-block small">{render_blocks(rintro)}</div></div>')
+        rbody = "".join(panel(f"r-{k}", inline(t), render_blocks(bs)) for k, (t, bs) in enumerate(rsecs))
+        extra_panels[RESULTS_TAB] = (rhead + '<div class="olayout">' + side_nav(rlinks, "Mục lục kết quả")
+                                     + f'<div class="omain res">{rbody}</div></div>')
+    else:
+        warn(f"không có {RESULTS_MD}: chạy make numbers trong paper/manuscript")
+        extra_panels[RESULTS_TAB] = '<div class="panel"><p class="muted">Chưa có <code>generated/results.md</code>.</p></div>'
     steps = []
     for p in phases:
         n = p["#"].strip()
@@ -1921,10 +1952,14 @@ def build_page(sections_dir: Path, out_dir: Path) -> tuple[str, dict]:
             f'id="tab-{esc(n)}" data-phase="{esc(n)}" data-name="{esc(p["Phase"])}" aria-controls="panel-{esc(n)}" '
             f'aria-selected="{"true" if on else "false"}" tabindex="{0 if on else -1}"><span class="sn">Phase {esc(n)}</span>'
             f'<span class="st">{inline(p["Phase"])}</span>{pill(p["Trạng thái"], PHASE_STATUS)}</button>')
+    steps.append(
+        f'<button type="button" class="step s-ok" role="tab" id="tab-{RESULTS_TAB}" data-phase="{RESULTS_TAB}" '
+        f'data-name="Kết quả" aria-controls="panel-{RESULTS_TAB}" aria-selected="false" tabindex="-1">'
+        f'<span class="sn">Số liệu</span><span class="st">Kết quả</span><span class="pill muted">make numbers</span></button>')
     panels_html = "".join(
         f'<section class="phase" id="panel-{esc(n)}" data-phase="{esc(n)}" role="tabpanel" aria-labelledby="tab-{esc(n)}"'
-        f'{"" if n == default_phase else " hidden"}>{extra_panels.get(n, phase_head(n))}</section>'
-        for n in nums)
+        f'{"" if n == default_phase else " hidden"}>{extra_panels[n] if n in extra_panels else phase_head(n)}</section>'
+        for n in nums + [RESULTS_TAB])
     cur_name = phase_by_num[default_phase]["Phase"]
     page = f"""<title>{esc(PAGE_TITLE)}</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -1937,7 +1972,7 @@ def build_page(sections_dir: Path, out_dir: Path) -> tuple[str, dict]:
 <div class="wrap">
 <header class="top"><h1>{esc(PAGE_TITLE)}</h1>
 <div class="src">Cập nhật {esc(now)} · Nguồn: <code>{esc(SOURCE_LABEL)}</code> ({inline(doc_title)})</div>
-<div class="steps" role="tablist" aria-label="Các phase" style="--n:{len(phases)}">{"".join(steps)}</div>
+<div class="steps" role="tablist" aria-label="Các phase" style="--n:{len(phases) + 1}">{"".join(steps)}</div>
 <div class="legend">{render_blocks(ph_legend)}</div>
 </header>
 <main id="app" data-default-phase="{esc(default_phase)}">{panels_html}</main>
