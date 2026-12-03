@@ -4,6 +4,34 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-03 (evening): the three empty cells of the ablation table queued (owner); the numbers that wait are listed in the outline
+
+- Queue: `fedicl-sql` `9172a28f`, pushed. `bird_nonll/*` (the method
+  without the NLL term at 4 rounds on BIRD, back from
+  `queues/parked.toml` unchanged), `nonll/round_2` (its mirror on
+  Spider, a new block in a root of its own, continuing `decide/nonll`
+  round 1) and `rft/round_2` (without the preference term on Spider,
+  back from the parked file unchanged, with its test and dev
+  evaluations). They stand after the line of 10 clients and before the
+  seed blocks. Estimates: about 8 h, 3.5 h and 3.5 h.
+- Checked before the push: the resolved command of each training task
+  against `bird_k2/round_2` and `dpo_k2/round_2` differs only in the
+  root, the NLL weight or the arm, and the continuation; the committed
+  `setup.json` of the roots continued from equals that of the k = 2
+  lines; one Spider prompt of round 2 was printed from its token ids
+  and read; peak reserved memory of the mirrored rounds 18.88 to 18.97
+  GiB; the full suite passes (639, 5 skipped). Not checked: that the
+  new artifact paths are free on the server (the folder is not on the
+  Mac; the notes record the rounds as never run).
+- Paper side: the arms of the two Spider rows and of seed 2 are in
+  `ARMS`; the ablation table has a "No NLL term" row and the "No
+  preference term" row on both benchmarks in its block of 4 rounds, so
+  `generated/missing.txt` lists 7 rows (4 of alpha 0.5, 3 of the
+  ablation) and their cells print `??`. The seed rows have no table in
+  `tools/paper_numbers.py` yet.
+- `OUTLINE.md`, section 6, has a table of every number that waits: its
+  queue line, the paragraph, table and claim it goes to, its state.
+
 ## 2026-12-03: paragraph outline of version 2, before any text
 
 - Owner: version 1 had too many errors and read badly; version 2 is

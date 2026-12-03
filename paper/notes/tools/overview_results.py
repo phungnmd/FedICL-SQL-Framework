@@ -77,6 +77,10 @@ ARMS = {
     **{f"fedavg_bird_ddl_a01_s1_r{r}": ("fedavg", r) for r in (2, 3, 4)},
     "fedpref_bird_sftr2_p2_dpo_ddl_a01_s1_r1": ("k2", 3),
     "fedpref_bird_sftr2_p2_dpo_ddl_a01_s1_r2": ("k2", 4),
+    # the same two rows with training seed 2
+    **{f"fedavg_bird_ddl_a01_s2_r{r}": ("fedavg", r) for r in (2, 3, 4)},
+    "fedpref_bird_sftr2_p2_dpo_ddl_a01_s2_r1": ("k2", 3),
+    "fedpref_bird_sftr2_p2_dpo_ddl_a01_s2_r2": ("k2", 4),
     # centralized SFT on BIRD train and local SFT of each BIRD client, by epoch
     **{f"central_bird_ddl_e{e}": ("central", e) for e in (1, 2, 3)},
     **{f"local_bird_c{c}_ddl_a01_e{e}": (f"local{c}", e) for c in range(1, 6) for e in (1, 2, 3)},
@@ -97,6 +101,10 @@ ARMS = {
     "fedpref_bird_sftr2_p2_feddpo_dpo_ddl_a01_r2": ("feddpo", 4),
     # the method without the NLL term at 4 rounds: on-policy round 2 from bird_feddpo round 1
     "fedpref_bird_sftr2_p2_nonll_dpo_ddl_a01_r2": ("nonll", 4),
+    # the same on the Spider clients (continues round 1 of the line named feddpo above), and the
+    # second round without the preference term on Spider (continues rft round 1)
+    "fedpref_sftr2_nonll_dpo_ddl_rows_a01_r2": ("nonll", 4),
+    "fedpref_sftr2_rft_ddl_rows_a01_r2": ("rft", 4),
     "fedavg_ddl_rows_a01_r5": ("fedavg", 5),
     # strict labels on 10 database variants: databases with rows only (strict), and with the
     # databases without rows paired under the rule `differs` (strictd)

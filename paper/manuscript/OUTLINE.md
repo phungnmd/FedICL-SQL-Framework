@@ -472,9 +472,8 @@ của các so sánh chính (Table S5); S7 label ở từng client (Table S6).
    contributions; objective viết theo round; bảng TS thuộc RQ2 và
    thành Table 4; C7 đặt ở 6.3.5; RQ3 gộp năm component thành bốn
    nhóm.
-2. Số còn chờ: bốn dòng alpha = 0.5 của Table 3
-   (`generated/missing.txt`), chỉ chặn đoạn 6.2.1. Fact còn thiếu: kích
-   thước adapter so với full model (6.4.1).
+2. Số còn chờ: bảng "Số còn chờ" ở cuối mục này. Mỗi dòng ghi số đó
+   đến từ line nào của queue và vào đoạn, bảng, claim nào của bài.
 3. Citation. Cần thêm vào `references.bib`: RAT-SQL, PICARD (2.1.1),
    execution-guided decoding của Wang et al. 2018 (2.2.1), RLHF của
    Ouyang et al. 2022 (2.4.1). Đã có trong `references.bib` nhưng chưa
@@ -491,3 +490,22 @@ của các so sánh chính (Table S5); S7 label ở từng client (Table S6).
    supplement; khối tác giả, DOI placeholder và footer của template;
    bốn statement đang ghi "To be completed" (để trống, owner); nơi đặt
    code công bố.
+
+Số còn chờ. Danh sách máy ghi là `generated/missing.txt` (`make
+numbers` viết lại mỗi lần chạy); ô chưa có số in `??` trong bảng của
+bài. Khi một dòng về: `make numbers`, `make`, đọc lại đoạn dùng số đó,
+sửa dòng claim trong `CLAIMS.md`, rồi xóa dòng khỏi bảng này.
+
+| Số | Line trong queue | Dùng ở | Claim | Trạng thái |
+|---|---|---|---|---|
+| FedAvg SFT và method sau 4 round, alpha = 0.5, 5 client, BIRD dev | `bird_a05_sft`, `bird_a05_k2` | Table 3; đoạn 6.2.1 | D3 | đang chạy |
+| Như trên với 10 client | `bird_a05k10_sft`, `bird_a05k10_k2` | Table 3; đoạn 6.2.1 | D3 | trong queue |
+| No NLL term sau 4 round, BIRD dev | `bird_nonll` | Table 5; đoạn 6.3.3 | B3 | trong queue |
+| No NLL term sau 4 round, Spider test | `nonll/round_2` | Table 5; đoạn 6.3.3 | B3 | trong queue |
+| No preference term sau 4 round, Spider test | `rft/round_2` | Table 5; đoạn 6.3.3 | B4 | trong queue |
+| FedAvg SFT và method sau 4 round với training seed 1 và 2, BIRD dev | `bird_sft_s1`, `bird_k2_s1`, `bird_sft_s2`, `bird_k2_s2` | một câu ở đoạn 6.1.1 (gain của từng seed), một bảng mới ở Supplementary, câu về seed ở đoạn 5.5.2. Chưa có bảng trong `tools/paper_numbers.py`, nên chưa hiện trong `missing.txt` | A1; limit 2 | trong queue |
+| Kích thước adapter so với full model | không cần chạy: tính từ số tham số | đoạn 6.4.1; Table 6 | E1 | chưa tính |
+
+Khi ba ô của Table 5 về, xét lại bảng: block 3 round có còn cần không,
+và dòng chỉ có trên Spider (preference rounds at one site) có nên thành
+một câu ở đoạn 6.3.5.

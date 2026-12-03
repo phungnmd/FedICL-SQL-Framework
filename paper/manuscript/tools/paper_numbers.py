@@ -386,7 +386,9 @@ ABLATION = [
         ("FedAvg SFT, preference-round settings", "fedavgp", None),
         ("FedDPO", "feddpo", None),
         ("Fixed pairs and reference", "fixed", None),
-        ("No preference term", "rft", ("bird",)),
+        # the method without the NLL term, pairs and reference renewed (FedDPO fixes them as well)
+        ("No NLL term", "nonll", None),
+        ("No preference term", "rft", None),
         # the two preference rounds on the union of the clients' data, without aggregation (B7)
         ("Preference rounds at one site", "pooled", ("spider",)),
         # the method from the pretrained model: every round a preference round, no warm-up round
