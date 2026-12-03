@@ -13,7 +13,7 @@ Writes, under paper/manuscript/generated/:
                 table of tests of the Supplementary Materials); captions are written with the
                 section. No table but the table of tests (tab_tests) prints a p.
   missing.txt   the rows a table needs that are not committed
-  results.md    every committed result of the study in one file, for reading (tools/results_book.py)
+  results.md    the results the paper uses in one file, for reading (tools/results_book.py)
 
     python3 tools/paper_numbers.py            # write the files
     python3 tools/paper_numbers.py --check    # also compare every cell with overview.html

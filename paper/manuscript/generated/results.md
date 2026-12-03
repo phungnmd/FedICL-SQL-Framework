@@ -1,50 +1,45 @@
-# Kết quả nghiên cứu FedExec-SQL
+# Kết quả của bài FedExec-SQL
 
-Sinh bởi `tools/results_book.py` khi chạy `make numbers`, từ các evaluation và audit đã commit trong `fedicl-sql/`. Không sửa tay. Số giống hệt số của bài (cùng hàm nạp dữ liệu); result commit của từng row ở `generated/numbers.md` và ở mục 12.
+Sinh bởi `tools/results_book.py` khi chạy `make numbers`, từ các evaluation và audit đã commit trong `fedicl-sql/`. Không sửa tay. Số giống hệt số của bài (cùng hàm nạp dữ liệu).
+
+Phạm vi: những gì bài dùng, ở main text hoặc Supplementary: row mà bảng, hình và văn đọc (kể cả row còn chờ), so sánh bài nêu, số đếm và chi phí của các `\fact`, setting. Pilot không vào bài nằm ở `paper/notes/LAB_LOG.md` và `overview.html`.
 
 Mặc định, trừ khi bảng ghi khác: model Qwen2.5-Coder-1.5B-Instruct, training seed 0, partition Dirichlet alpha 0.1 với 5 client, greedy decoding. Round là tổng số round (warm-up cộng preference); centralized và local SFT tính theo epoch. BIRD là BIRD dev (1,534 câu hỏi), Spider là Spider test (2,147).
 
-Cột: EX và các mức độ khó (%); TS là test-suite accuracy (chỉ khi đã chấm: suite chính thức trên Spider dev, Spider-Syn, Spider-Realistic; suite sinh riêng, chỉ để trong notes, trên BIRD dev và Spider test); Err là execution error (gồm output bị cắt); Wrong là incorrect result; Δ là chênh lệch EX theo điểm; Chỉ b, Chỉ a là số câu chỉ một trong hai dòng đúng; p là exact McNemar hai phía, chưa hiệu chỉnh Holm (bài chỉ in p ở Table S5). `--` là chưa có.
+Cột: EX và các mức độ khó (%); TS là test-suite accuracy (suite chính thức trên Spider dev, Spider-Syn, Spider-Realistic; suite sinh riêng, chỉ để trong notes, trên BIRD dev và Spider test); Err là execution error (gồm output bị cắt); Wrong là incorrect result; Δ là chênh lệch EX theo điểm; Chỉ b, Chỉ a là số câu chỉ một trong hai dòng đúng; p là exact McNemar hai phía, chưa hiệu chỉnh Holm (bài chỉ in p ở bảng test của Supplementary). `--` là row bài cần nhưng chưa commit.
 
-Mục lục: 1 Các line; 2 Setup; 3 Kết quả chính; 4 Theo round; 5 Component; 6 Partition; 7 Model; 8 Spider dev và biến thể; 9 Training seed; 10 Label và pair theo client; 11 Số đếm và chi phí; 12 Mọi row đầy đủ; 13 Mọi so sánh đã test.
+Mục lục: 1 Các line; 2 Setup; 3 Kết quả chính; 4 Theo round; 5 Component; 6 Partition; 7 Model; 8 Spider dev và biến thể; 9 Training seed; 10 Label và pair theo client; 11 Số đếm và chi phí; 12 Mọi row bài dùng; 13 Mọi so sánh bài dùng.
 
 ## 1. Các line
 
-| Line | Nhóm | Là gì | Đã evaluate trên |
+| Line | Nhóm | Là gì | Bài dùng trên |
 | --- | --- | --- | --- |
-| `base` | Baseline | Pretrained model, không train | BIRD dev; Spider dev; Spider dev (DeepSeek-Coder-1.3B); Spider dev (Qwen2.5-Coder-0.5B); Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-DK; Spider-DK (DeepSeek-Coder-1.3B); Spider-Realistic; Spider-Realistic (DeepSeek-Coder-1.3B); Spider-Syn; Spider-Syn (DeepSeek-Coder-1.3B) |
+| `base` | Baseline | Pretrained model, không train | BIRD dev; Spider dev; Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-DK; Spider-Realistic; Spider-Syn |
 | `local1` | Baseline | Local SFT ở client 1, không federated (epoch) | BIRD dev |
-| `local2` | Baseline | Local SFT ở client 2 (epoch) | BIRD dev |
-| `local3` | Baseline | Local SFT ở client 3 (epoch) | BIRD dev |
-| `local4` | Baseline | Local SFT ở client 4 (epoch) | BIRD dev |
-| `local5` | Baseline | Local SFT ở client 5 (epoch) | BIRD dev |
-| `central` | Baseline | Centralized SFT trên dữ liệu gộp của các client (epoch) | BIRD dev; Spider dev; Spider test; Spider-DK; Spider-Realistic; Spider-Syn |
-| `fedavg` | Baseline | FedAvg SFT | BIRD dev; Spider dev; Spider dev (DeepSeek-Coder-1.3B); Spider dev (Qwen2.5-Coder-0.5B); Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-DK; Spider-DK (DeepSeek-Coder-1.3B); Spider-Realistic; Spider-Realistic (DeepSeek-Coder-1.3B); Spider-Syn; Spider-Syn (DeepSeek-Coder-1.3B) |
+| `local2` | Baseline | Local SFT ở client 2, không federated (epoch) | BIRD dev |
+| `local3` | Baseline | Local SFT ở client 3, không federated (epoch) | BIRD dev |
+| `local4` | Baseline | Local SFT ở client 4, không federated (epoch) | BIRD dev |
+| `local5` | Baseline | Local SFT ở client 5, không federated (epoch) | BIRD dev |
+| `central` | Baseline | Centralized SFT trên dữ liệu gộp của các client (epoch) | BIRD dev; Spider test |
+| `fedavg` | Baseline | FedAvg SFT | BIRD dev; Spider dev; Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-DK; Spider-Realistic; Spider-Syn |
 | `fedprox` | Baseline | FedProx SFT, mu 0.01 | BIRD dev |
-| `feddpo` | Baseline | FedDPO: DPO term, không NLL term, pair và reference của preference round đầu giữ cố định. Round 3 của nó cũng là method không có NLL term sau một preference round | BIRD dev; Spider dev; Spider test |
-| `k2` | Method | FedExec-SQL: 2 warm-up round (FedAvg SFT), rồi preference round | BIRD dev; Spider dev; Spider dev (DeepSeek-Coder-1.3B); Spider dev (Qwen2.5-Coder-0.5B); Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-DK; Spider-DK (DeepSeek-Coder-1.3B); Spider-Realistic; Spider-Realistic (DeepSeek-Coder-1.3B); Spider-Syn; Spider-Syn (DeepSeek-Coder-1.3B) |
+| `feddpo` | Baseline | FedDPO: DPO term, không NLL term, pair và reference của preference round đầu giữ cố định. Round 3 của nó cũng là method không có NLL term sau một preference round | BIRD dev; Spider test |
+| `k2` | Method | FedExec-SQL: 2 warm-up round (FedAvg SFT), rồi preference round | BIRD dev; Spider dev; Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-DK; Spider-Realistic; Spider-Syn |
 | `k0` | Component | Method không warm-up round: mọi round là preference round, từ pretrained model | BIRD dev; Spider dev; Spider test; Spider-DK; Spider-Realistic; Spider-Syn |
-| `k1` | Component | Method với 1 warm-up round | BIRD dev |
-| `k3` | Component | Method với 3 warm-up round | Spider dev; Spider test |
-| `fixed` | Component | Method với pair và reference của preference round đầu giữ cố định | BIRD dev; Spider dev; Spider test; Spider-DK; Spider-Realistic; Spider-Syn |
-| `rft` | Component | Method không có preference term: chỉ NLL trên sample correct | BIRD dev; Spider dev; Spider test |
+| `k3` | Component | Method với 3 warm-up round | Spider test |
+| `fixed` | Component | Method với pair và reference của preference round đầu giữ cố định | BIRD dev; Spider test |
+| `nonll` | Component | Method không có NLL term, pair và reference làm mới mỗi round | BIRD dev; Spider test |
+| `rft` | Component | Method không có preference term: chỉ NLL trên sample correct | BIRD dev; Spider test |
 | `fedavgp` | Component | FedAvg SFT round 3, 4 với training setting của preference round (control) | BIRD dev; Spider test |
-| `pooled` | Component | Preference round của method ở một site (5 client gộp, không aggregation) | Spider dev; Spider test |
-| `reaggq` | Component | Adapter của preference round đầu average lại theo số câu hỏi | BIRD dev; Spider dev; Spider test |
-| `reagge` | Component | Adapter của preference round đầu average lại với trọng số bằng nhau | BIRD dev; Spider dev; Spider test |
-| `fedavg_iid` | Partition | FedAvg SFT, partition IID theo database | BIRD dev; Spider test |
+| `pooled` | Component | Preference round của method ở một site (5 client gộp, không aggregation) | Spider test |
+| `reaggq` | Component | Adapter của preference round đầu average lại theo số câu hỏi | BIRD dev; Spider test |
+| `reagge` | Component | Adapter của preference round đầu average lại với trọng số bằng nhau | BIRD dev; Spider test |
+| `fedavg_iid` | Partition | FedAvg SFT, partition IID theo database | BIRD dev |
 | `k2_iid` | Partition | Method, partition IID | BIRD dev |
 | `fedavg_a05` | Partition | FedAvg SFT, alpha 0.5, 5 client | BIRD dev |
-| `k4` | Thăm dò | Một preference round từ FedAvg SFT round 4 | Spider dev (Qwen2.5-Coder-0.5B); Spider test (Qwen2.5-Coder-0.5B) |
-| `k6` | Thăm dò | Một preference round từ FedAvg SFT round 6 | Spider dev (Qwen2.5-Coder-0.5B); Spider test (Qwen2.5-Coder-0.5B) |
-| `k0gold` | Thăm dò | k0 với gold SQL làm chosen cho câu hỏi không có sample correct, và trên database không có row | BIRD dev; Spider test |
-| `k0goldnll` | Thăm dò | k0 round 2 với NLL trên gold SQL của câu hỏi không có sample correct | BIRD dev |
-| `k0fixed` | Thăm dò | k0 round 2 trên pair và reference của round 1 | BIRD dev |
-| `nearest` | Thăm dò | Pair ghép sample incorrect với sample correct gần nhất | Spider test |
-| `goldchosen` | Thăm dò | Gold SQL làm chosen cho câu hỏi không có sample correct | Spider test |
-| `wrfirst` | Thăm dò | Rejected side ưu tiên incorrect result trước execution error | Spider test |
-| `strict` | Thăm dò | Label nghiêm hơn trên 10 biến thể database, chỉ database có row | Spider dev; Spider test |
-| `strictd` | Thăm dò | Như strict, thêm database không có row với rule differs | Spider dev; Spider test |
+| `k2_a05` | Partition | Method, alpha 0.5, 5 client | BIRD dev |
+| `fedavg_a05k10` | Partition | FedAvg SFT, alpha 0.5, 10 client | BIRD dev |
+| `k2_a05k10` | Partition | Method, alpha 0.5, 10 client | BIRD dev |
 
 ## 2. Setup
 
@@ -162,173 +157,107 @@ Mục lục: 1 Các line; 2 Setup; 3 Kết quả chính; 4 Theo round; 5 Compone
 
 ## 4. Theo round
 
-EX của mọi line theo round, cho từng evaluation set, model và training seed.
+EX theo round của các row bài dùng, cho từng evaluation set, model và training seed.
 
 ### BIRD dev
 
 | Line | 0 | 1 | 2 | 3 | 4 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `base` | 29.47 |  |  |  |  |
-| `local1` |  | 34.94 | 35.66 | 34.81 |  |
-| `local2` |  | 34.35 | 37.35 | 37.68 |  |
-| `local3` |  | 37.87 | 39.63 | 38.98 |  |
-| `local4` |  | 31.23 | 32.14 | 34.16 |  |
-| `local5` |  | 39.31 | 40.09 | 39.50 |  |
-| `central` |  | 43.68 | 43.81 | 43.29 |  |
+| `local1` |  |  |  | 34.81 |  |
+| `local2` |  |  |  | 37.68 |  |
+| `local3` |  |  |  | 38.98 |  |
+| `local4` |  |  |  | 34.16 |  |
+| `local5` |  |  |  | 39.50 |  |
+| `central` |  |  |  | 43.29 |  |
 | `fedavg` |  | 38.85 | 42.70 | 43.68 | 42.57 |
-| `fedprox` |  | 38.07 | 41.66 | 42.57 | 42.76 |
+| `fedprox` |  |  |  |  | 42.76 |
 | `feddpo` |  |  |  | 44.98 | 45.50 |
 | `k2` |  |  |  | 46.22 | 48.76 |
-| `k0` |  | 41.85 | 43.02 | 45.31 | 45.70 |
-| `k1` |  |  | 44.26 |  |  |
+| `k0` |  |  |  | 45.31 | 45.70 |
 | `fixed` |  |  |  |  | 46.15 |
+| `nonll` |  |  |  |  | -- |
 | `rft` |  |  |  | 44.39 | 45.24 |
 | `fedavgp` |  |  |  | 43.16 | 43.09 |
 | `reaggq` |  |  |  | 46.22 |  |
 | `reagge` |  |  |  | 46.02 |  |
-| `fedavg_iid` |  | 38.46 | 41.40 | 42.76 | 42.50 |
-| `k2_iid` |  |  |  | 46.41 | 48.37 |
-| `fedavg_a05` |  | 38.59 | 42.96 |  |  |
-| `k0gold` |  | 39.24 |  |  |  |
-| `k0goldnll` |  |  | 42.37 |  |  |
-| `k0fixed` |  |  | 40.81 |  |  |
+| `fedavg_iid` |  |  |  |  | 42.50 |
+| `k2_iid` |  |  |  |  | 48.37 |
+| `fedavg_a05` |  |  |  |  | -- |
+| `k2_a05` |  |  |  |  | -- |
+| `fedavg_a05k10` |  |  |  |  | -- |
+| `k2_a05k10` |  |  |  |  | -- |
 
 ### Spider test
 
 | Line | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `base` | 68.05 |  |  |  |  |  |
-| `central` |  | 75.08 | 75.73 | 75.03 |  |  |
+| `central` |  |  |  | 75.03 |  |  |
 | `fedavg` |  | 72.43 | 74.10 | 74.71 | 74.71 | 73.92 |
 | `feddpo` |  |  |  | 73.59 | 73.31 |  |
 | `k2` |  |  |  | 77.46 | 78.20 |  |
-| `k0` |  | 75.87 | 77.18 | 77.69 | 78.02 |  |
+| `k0` |  |  |  | 77.69 | 78.02 |  |
 | `k3` |  |  |  |  | 77.97 |  |
-| `fixed` |  |  |  | 77.64 | 78.02 |  |
-| `rft` |  |  |  | 75.87 |  |  |
+| `fixed` |  |  |  |  | 78.02 |  |
+| `nonll` |  |  |  |  | -- |  |
+| `rft` |  |  |  | 75.87 | -- |  |
 | `fedavgp` |  |  |  | 75.45 | 75.08 |  |
-| `pooled` |  |  |  | 77.08 | 78.95 |  |
+| `pooled` |  |  |  |  | 78.95 |  |
 | `reaggq` |  |  |  | 77.78 |  |  |
 | `reagge` |  |  |  | 76.94 |  |  |
-| `fedavg_iid` |  | 72.15 | 74.80 | 76.20 |  |  |
-| `k0gold` |  | 76.67 | 75.73 |  |  |  |
-| `nearest` |  |  |  | 77.08 |  |  |
-| `goldchosen` |  |  |  | 77.41 |  |  |
-| `wrfirst` |  |  |  | 77.27 | 77.69 |  |
-| `strict` |  |  |  | 77.27 |  |  |
-| `strictd` |  |  |  | 76.06 |  |  |
 
 ### Spider dev
 
-| Line | 0 | 1 | 2 | 3 | 4 | 5 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `base` | 68.96 |  |  |  |  |  |
-| `central` |  |  | 73.02 |  |  |  |
-| `fedavg` |  | 71.18 | 72.73 | 73.21 | 75.15 | 74.18 |
-| `feddpo` |  |  |  | 72.53 | 72.05 |  |
-| `k2` |  |  |  | 75.05 | 77.66 |  |
-| `k0` |  | 77.85 | 77.76 | 80.08 | 77.27 |  |
-| `k3` |  |  |  |  | 76.50 |  |
-| `fixed` |  |  |  |  | 76.21 |  |
-| `rft` |  |  |  | 74.66 |  |  |
-| `pooled` |  |  |  | 76.98 | 78.34 |  |
-| `reaggq` |  |  |  | 74.76 |  |  |
-| `reagge` |  |  |  | 75.44 |  |  |
-| `strict` |  |  |  | 74.95 |  |  |
-| `strictd` |  |  |  | 74.85 |  |  |
+| Line | 0 | 4 |
+| --- | ---: | ---: |
+| `base` | 68.96 |  |
+| `fedavg` |  | 75.15 |
+| `k2` |  | 77.66 |
+| `k0` |  | 77.27 |
 
 ### Spider-Syn
 
-| Line | 0 | 2 | 4 |
-| --- | ---: | ---: | ---: |
-| `base` | 56.77 |  |  |
-| `central` |  | 60.83 |  |
-| `fedavg` |  |  | 59.09 |
-| `k2` |  |  | 62.96 |
-| `k0` |  |  | 62.09 |
-| `fixed` |  |  | 60.74 |
+| Line | 0 | 4 |
+| --- | ---: | ---: |
+| `base` | 56.77 |  |
+| `fedavg` |  | 59.09 |
+| `k2` |  | 62.96 |
+| `k0` |  | 62.09 |
 
 ### Spider-Realistic
 
-| Line | 0 | 2 | 4 |
-| --- | ---: | ---: | ---: |
-| `base` | 65.16 |  |  |
-| `central` |  | 67.13 |  |
-| `fedavg` |  |  | 67.72 |
-| `k2` |  |  | 70.47 |
-| `k0` |  |  | 71.26 |
-| `fixed` |  |  | 70.67 |
+| Line | 0 | 4 |
+| --- | ---: | ---: |
+| `base` | 65.16 |  |
+| `fedavg` |  | 67.72 |
+| `k2` |  | 70.47 |
+| `k0` |  | 71.26 |
 
 ### Spider-DK
 
-| Line | 0 | 2 | 4 |
-| --- | ---: | ---: | ---: |
-| `base` | 60.19 |  |  |
-| `central` |  | 60.56 |  |
-| `fedavg` |  |  | 59.63 |
-| `k2` |  |  | 63.55 |
-| `k0` |  |  | 67.10 |
-| `fixed` |  |  | 62.62 |
+| Line | 0 | 4 |
+| --- | ---: | ---: |
+| `base` | 60.19 |  |
+| `fedavg` |  | 59.63 |
+| `k2` |  | 63.55 |
+| `k0` |  | 67.10 |
 
 ### Spider test, DeepSeek-Coder-1.3B
 
-| Line | 0 | 1 | 2 | 3 | 4 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `base` | 55.85 |  |  |  |  |
-| `fedavg` |  | 64.00 | 69.82 | 70.80 | 70.80 |
-| `k2` |  |  |  | 75.08 | 76.20 |
+| Line | 0 | 4 |
+| --- | ---: | ---: |
+| `base` | 55.85 |  |
+| `fedavg` |  | 70.80 |
+| `k2` |  | 76.20 |
 
 ### Spider test, Qwen2.5-Coder-0.5B
 
-| Line | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `base` | 54.40 |  |  |  |  |  |  |  |
-| `fedavg` |  | 58.13 | 60.60 | 62.69 | 64.09 | 64.18 | 64.56 | 64.32 |
-| `k2` |  |  |  | 65.86 | 66.19 |  |  |  |
-| `k4` |  |  |  |  |  | 65.49 |  |  |
-| `k6` |  |  |  |  |  |  |  | 65.44 |
-
-### Spider dev, DeepSeek-Coder-1.3B
-
-| Line | 0 | 1 | 2 | 3 | 4 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `base` | 58.90 |  |  |  |  |
-| `fedavg` |  | 65.18 | 68.47 | 70.12 | 70.50 |
-| `k2` |  |  |  | 73.79 | 75.82 |
-
-### Spider dev, Qwen2.5-Coder-0.5B
-
-| Line | 0 | 3 | 4 | 5 | 6 | 7 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `base` | 55.22 |  |  |  |  |  |
-| `fedavg` |  | 58.99 | 59.77 | 59.48 | 59.28 | 58.03 |
-| `k2` |  | 63.35 | 65.09 |  |  |  |
-| `k4` |  |  |  | 63.15 |  |  |
-| `k6` |  |  |  |  |  | 62.57 |
-
-### Spider-Syn, DeepSeek-Coder-1.3B
-
-| Line | 0 | 1 | 2 | 3 | 4 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `base` | 47.29 |  |  |  |  |
-| `fedavg` |  | 52.80 | 57.54 | 58.90 | 58.51 |
-| `k2` |  |  |  | 62.77 | 62.77 |
-
-### Spider-Realistic, DeepSeek-Coder-1.3B
-
-| Line | 0 | 1 | 2 | 3 | 4 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `base` | 51.18 |  |  |  |  |
-| `fedavg` |  | 59.65 | 63.39 | 65.16 | 63.98 |
-| `k2` |  |  |  | 70.47 | 69.29 |
-
-### Spider-DK, DeepSeek-Coder-1.3B
-
-| Line | 0 | 1 | 2 | 3 | 4 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `base` | 49.72 |  |  |  |  |
-| `fedavg` |  | 50.47 | 52.34 | 53.27 | 53.46 |
-| `k2` |  |  |  | 60.19 | 60.37 |
+| Line | 0 | 4 |
+| --- | ---: | ---: |
+| `base` | 54.40 |  |
+| `fedavg` |  | 64.09 |
+| `k2` |  | 66.19 |
 
 ## 5. Component (ablation)
 
@@ -385,15 +314,8 @@ Mỗi dòng bỏ hoặc thay một phần của method, so ở cùng tổng số
 | `feddpo` | 73.59 | 65.16 | 167 | 400 | -3.87 | 62 | 145 | 7.6e-9 |
 | `rft` | 75.87 | -- | 153 | 365 | -1.59 | 76 | 110 | 0.015 |
 | `k0` | 77.69 | 67.68 | 82 | 397 | +0.23 | 124 | 119 | 0.80 |
-| `fixed` | 77.64 | -- | 99 | 381 | +0.18 | 14 | 10 | 0.54 |
-| `pooled` | 77.08 | -- | 95 | 397 | -0.38 | 103 | 111 | 0.63 |
 | `reaggq` | 77.78 | -- | 99 | 378 | +0.32 | 18 | 11 | 0.26 |
 | `reagge` | 76.94 | -- | 106 | 389 | -0.52 | 12 | 23 | 0.09 |
-| `nearest` | 77.08 | -- | 110 | 382 | -0.38 | 34 | 42 | 0.42 |
-| `goldchosen` | 77.41 | -- | 117 | 368 | -0.05 | 38 | 39 | 1.00 |
-| `wrfirst` | 77.27 | -- | 146 | 342 | -0.19 | 38 | 42 | 0.74 |
-| `strict` | 77.27 | -- | 136 | 352 | -0.19 | 46 | 50 | 0.76 |
-| `strictd` | 76.06 | -- | 128 | 386 | -1.40 | 38 | 68 | 0.0046 |
 
 ## 6. Partition khác
 
@@ -406,7 +328,6 @@ FedAvg SFT và method sau 4 round trên từng partition của train set; Δ là
 | BIRD dev | alpha 0.5, 5 client | -- | -- | -- | -- | -- | -- |
 | BIRD dev | alpha 0.5, 10 client | -- | -- | -- | -- | -- | -- |
 | Spider test | alpha 0.1, 5 client | 74.71 | 78.20 | +3.49 | 150 | 75 | 6.4e-7 |
-| Spider test | IID, 5 client | -- | -- | -- | -- | -- | -- |
 
 ## 7. Model khác
 
@@ -420,7 +341,7 @@ Spider test, sau 4 round; Δ là method trừ FedAvg SFT.
 
 ## 8. Spider dev và biến thể, EX và TS
 
-Model train trên Spider, sau 4 round. Δ là method trừ FedAvg SFT; TS: suite sinh riêng trên Spider test (notes), suite chính thức trên các set còn lại; Spider-DK chưa có suite.
+Model train trên Spider, sau 4 round. Δ là method trừ FedAvg SFT. TS: suite sinh riêng trên Spider test (notes), suite chính thức trên các set còn lại; Spider-DK chưa có suite.
 
 | Set | EX FedAvg SFT | EX method | Δ EX | p EX | TS FedAvg SFT | TS method | Δ TS | p TS | EX k0 | TS k0 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -432,11 +353,13 @@ Model train trên Spider, sau 4 round. Δ là method trừ FedAvg SFT; TS: suite
 
 ## 9. Training seed
 
-BIRD dev, sau 4 round; Δ là method trừ FedAvg SFT của cùng seed.
+BIRD dev, sau 4 round; Δ là method trừ FedAvg SFT của cùng seed. Seed 1 và 2 vào một bảng của Supplementary khi commit.
 
 | Seed | FedAvg SFT | Method | Δ | Chỉ b | Chỉ a | p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 42.57 | 48.76 | +6.19 | 153 | 58 | 4.6e-11 |
+| 1 | -- | -- | -- | -- | -- | -- |
+| 2 | -- | -- | -- | -- | -- | -- |
 
 ## 10. Label và pair theo client
 
@@ -1061,567 +984,225 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `form.spider.k2.4.other_ts_fail_pct` | 50.5 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `form.spider.k2.4.unparsed` | 2 | committed predictions; tables and columns read by gold_tables_columns |
 
-## 12. Mọi row đầy đủ
+## 12. Mọi row bài dùng
+
+Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/paper_numbers.py`).
 
 ### BIRD dev
 
-| Line | Round | EX | Simple | Moderate | Challenging | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 29.47 | 35.89 | 20.47 | 17.24 | 24.45 | 646 | 1 | 436 | bfa497a8 |
-| `local1` | 1 | 34.94 | 41.95 | 25.43 | 20.69 | -- | 385 | 2 | 613 | 327a519a |
-| `local1` | 2 | 35.66 | 43.57 | 24.35 | 21.38 | -- | 347 | 2 | 640 | 566061ef |
-| `local1` | 3 | 34.81 | 42.49 | 23.49 | 22.07 | -- | 349 | 1 | 651 | d2416af7 |
-| `local2` | 1 | 34.35 | 41.51 | 24.78 | 19.31 | -- | 457 | 0 | 550 | c735dcfa |
-| `local2` | 2 | 37.35 | 44.76 | 26.51 | 24.83 | -- | 405 | 2 | 556 | 7a6b89bc |
-| `local2` | 3 | 37.68 | 45.19 | 27.16 | 23.45 | -- | 399 | 2 | 557 | 1686ec94 |
-| `local3` | 1 | 37.87 | 45.84 | 27.16 | 21.38 | -- | 322 | 2 | 631 | 49fa079d |
-| `local3` | 2 | 39.63 | 47.24 | 28.45 | 26.90 | -- | 332 | 3 | 594 | f2d96a55 |
-| `local3` | 3 | 38.98 | 46.16 | 29.96 | 22.07 | -- | 342 | 4 | 594 | 2158a276 |
-| `local4` | 1 | 31.23 | 38.81 | 20.47 | 17.24 | -- | 530 | 3 | 525 | b13e1c74 |
-| `local4` | 2 | 32.14 | 39.14 | 22.20 | 19.31 | -- | 509 | 5 | 532 | 1e50ab8a |
-| `local4` | 3 | 34.16 | 41.62 | 22.63 | 23.45 | -- | 490 | 2 | 520 | c7b5a689 |
-| `local5` | 1 | 39.31 | 47.78 | 28.45 | 20.00 | -- | 363 | 2 | 568 | b5340217 |
-| `local5` | 2 | 40.09 | 48.65 | 28.45 | 22.76 | -- | 310 | 2 | 609 | 8806e71c |
-| `local5` | 3 | 39.50 | 46.92 | 29.53 | 24.14 | -- | 328 | 2 | 600 | b90847de |
-| `central` | 1 | 43.68 | 50.92 | 34.27 | 27.59 | -- | 248 | 2 | 616 | aad84a72 |
-| `central` | 2 | 43.81 | 52.32 | 32.11 | 26.90 | -- | 231 | 2 | 631 | efc3eda7 |
-| `central` | 3 | 43.29 | 52.11 | 32.33 | 22.07 | -- | 209 | 1 | 661 | fbef1fc5 |
-| `fedavg` | 1 | 38.85 | 46.16 | 28.66 | 24.83 | 32.99 | 372 | 1 | 566 | 91e5fcdd |
-| `fedavg` | 2 | 42.70 | 50.49 | 31.25 | 29.66 | 36.11 | 286 | 1 | 593 | 53c7bee1 |
-| `fedavg` | 3 | 43.68 | 51.57 | 32.54 | 28.97 | 37.22 | 276 | 2 | 588 | f5b4eba2 |
-| `fedavg` | 4 | 42.57 | 51.35 | 29.96 | 26.90 | 36.70 | 268 | 1 | 613 | 0603f35a |
-| `fedprox` | 1 | 38.07 | 44.86 | 28.02 | 26.90 | -- | 390 | 2 | 560 | 87eeaca9 |
-| `fedprox` | 2 | 41.66 | 48.76 | 31.47 | 28.97 | -- | 303 | 1 | 592 | 218e7752 |
-| `fedprox` | 3 | 42.57 | 50.81 | 30.17 | 29.66 | -- | 269 | 1 | 612 | 633d3587 |
-| `fedprox` | 4 | 42.76 | 51.46 | 29.53 | 29.66 | -- | 260 | 3 | 618 | 08669404 |
-| `feddpo` | 3 | 44.98 | 52.11 | 35.34 | 30.34 | 38.92 | 133 | 19 | 711 | 42ad870d |
-| `feddpo` | 4 | 45.50 | 52.54 | 35.99 | 31.03 | 37.61 | 139 | 30 | 697 | 15f9df7d |
-| `k2` | 3 | 46.22 | 53.08 | 36.85 | 32.41 | 39.05 | 102 | 11 | 723 | 7e36808c |
-| `k2` | 4 | 48.76 | 56.00 | 39.66 | 31.72 | 41.59 | 128 | 12 | 658 | 7fec4eae |
-| `k0` | 1 | 41.85 | 50.16 | 31.25 | 22.76 | 33.51 | 219 | 8 | 673 | 2dceb56f |
-| `k0` | 2 | 43.02 | 50.70 | 35.13 | 19.31 | 35.27 | 250 | 3 | 624 | d246d243 |
-| `k0` | 3 | 45.31 | 52.97 | 36.21 | 25.52 | 36.83 | 157 | 11 | 682 | 6e216115 |
-| `k0` | 4 | 45.70 | 52.86 | 38.15 | 24.14 | 37.87 | 160 | 7 | 673 | f95ac4f1 |
-| `k1` | 2 | 44.26 | 50.38 | 37.07 | 28.28 | 36.11 | 128 | 8 | 727 | 2913db0c |
-| `fixed` | 4 | 46.15 | 53.51 | 36.64 | 29.66 | 39.05 | 91 | 12 | 735 | 7f68fe95 |
-| `rft` | 3 | 44.39 | 51.78 | 34.70 | 28.28 | 37.35 | 248 | 1 | 605 | 62b41303 |
-| `rft` | 4 | 45.24 | 52.11 | 36.64 | 28.97 | 38.20 | 228 | 3 | 612 | 7dc8e9c3 |
-| `fedavgp` | 3 | 43.16 | 50.92 | 31.68 | 30.34 | 36.96 | 252 | 1 | 620 | 2ec3679e |
-| `fedavgp` | 4 | 43.09 | 51.57 | 31.25 | 26.90 | 36.83 | 228 | 0 | 645 | a87eea60 |
-| `reaggq` | 3 | 46.22 | 53.30 | 37.07 | 30.34 | 39.31 | 105 | 11 | 720 | 7196832a |
-| `reagge` | 3 | 46.02 | 52.32 | 37.50 | 33.10 | 38.92 | 112 | 7 | 716 | 7196832a |
-| `fedavg_iid` | 1 | 38.46 | 44.65 | 30.17 | 25.52 | -- | 375 | 1 | 569 | cd8a8518 |
-| `fedavg_iid` | 2 | 41.40 | 48.65 | 31.25 | 27.59 | -- | 319 | 3 | 580 | 69a80476 |
-| `fedavg_iid` | 3 | 42.76 | 50.16 | 32.33 | 28.97 | -- | 273 | 2 | 605 | 9ee9371d |
-| `fedavg_iid` | 4 | 42.50 | 50.05 | 32.76 | 25.52 | -- | 264 | 3 | 618 | 3359f6b0 |
-| `k2_iid` | 3 | 46.41 | 53.62 | 37.07 | 30.34 | -- | 126 | 5 | 696 | c584c55c |
-| `k2_iid` | 4 | 48.37 | 55.68 | 39.44 | 30.34 | -- | 158 | 5 | 634 | 31793cbc |
-| `fedavg_a05` | 1 | 38.59 | 45.30 | 29.31 | 25.52 | -- | 365 | 2 | 577 | dd03cbb4 |
-| `fedavg_a05` | 2 | 42.96 | 50.16 | 32.76 | 29.66 | -- | 278 | 1 | 597 | 11040d87 |
-| `k0gold` | 1 | 39.24 | 46.38 | 29.74 | 24.14 | 31.36 | 105 | 29 | 827 | ff917437 |
-| `k0goldnll` | 2 | 42.37 | 49.73 | 33.41 | 24.14 | 35.01 | 298 | 1 | 586 | 1a75d23e |
-| `k0fixed` | 2 | 40.81 | 48.22 | 31.03 | 24.83 | 33.38 | 183 | 21 | 725 | b16a365a |
+| Line | Round | EX | Simple | Moderate | Challenging | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `base` | 0 | 29.47 | 35.89 | 20.47 | 17.24 | 24.45 | 646 | 1 | 436 | bfa497a8 | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev |
+| `local1` | 3 | 34.81 | 42.49 | 23.49 | 22.07 | -- | 349 | 1 | 651 | d2416af7 | Table 3, BIRD dev |
+| `local2` | 3 | 37.68 | 45.19 | 27.16 | 23.45 | -- | 399 | 2 | 557 | 1686ec94 | Table 3, BIRD dev |
+| `local3` | 3 | 38.98 | 46.16 | 29.96 | 22.07 | -- | 342 | 4 | 594 | 2158a276 | Table 3, BIRD dev |
+| `local4` | 3 | 34.16 | 41.62 | 22.63 | 23.45 | -- | 490 | 2 | 520 | c7b5a689 | Table 3, BIRD dev |
+| `local5` | 3 | 39.50 | 46.92 | 29.53 | 24.14 | -- | 328 | 2 | 600 | b90847de | Table 3, BIRD dev |
+| `central` | 3 | 43.29 | 52.11 | 32.33 | 22.07 | -- | 209 | 1 | 661 | fbef1fc5 | Fig. 3, BIRD dev; Table 3, BIRD dev; Table S5, BIRD dev |
+| `fedavg` | 1 | 38.85 | 46.16 | 28.66 | 24.83 | 32.99 | 372 | 1 | 566 | 91e5fcdd | Fig. 3 and Fig. 4, BIRD dev; Table S4, BIRD dev |
+| `fedavg` | 2 | 42.70 | 50.49 | 31.25 | 29.66 | 36.11 | 286 | 1 | 593 | 53c7bee1 | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
+| `fedavg` | 3 | 43.68 | 51.57 | 32.54 | 28.97 | 37.22 | 276 | 2 | 588 | f5b4eba2 | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
+| `fedavg` | 4 | 42.57 | 51.35 | 29.96 | 26.90 | 36.70 | 268 | 1 | 613 | 0603f35a | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; text |
+| `fedprox` | 4 | 42.76 | 51.46 | 29.53 | 29.66 | -- | 260 | 3 | 618 | 08669404 | Table 3, BIRD dev; Table S5, BIRD dev |
+| `feddpo` | 3 | 44.98 | 52.11 | 35.34 | 30.34 | 38.92 | 133 | 19 | 711 | 42ad870d | Fig. 3 and Fig. 4, BIRD dev; Table 4, BIRD dev; text |
+| `feddpo` | 4 | 45.50 | 52.54 | 35.99 | 31.03 | 37.61 | 139 | 30 | 697 | 15f9df7d | Fig. 3 and Fig. 4, BIRD dev; Table 3, BIRD dev; Table 4, BIRD dev; Table S5, BIRD dev; text |
+| `k2` | 3 | 46.22 | 53.08 | 36.85 | 32.41 | 39.05 | 102 | 11 | 723 | 7e36808c | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
+| `k2` | 4 | 48.76 | 56.00 | 39.66 | 31.72 | 41.59 | 128 | 12 | 658 | 7fec4eae | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; text |
+| `k0` | 3 | 45.31 | 52.97 | 36.21 | 25.52 | 36.83 | 157 | 11 | 682 | 6e216115 | Section 5.2, form of the answers |
+| `k0` | 4 | 45.70 | 52.86 | 38.15 | 24.14 | 37.87 | 160 | 7 | 673 | f95ac4f1 | Section 5.2, form of the answers; Table 4, BIRD dev; text |
+| `fixed` | 4 | 46.15 | 53.51 | 36.64 | 29.66 | 39.05 | 91 | 12 | 735 | 7f68fe95 | Table 4, BIRD dev; text |
+| `nonll` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4, BIRD dev |
+| `rft` | 3 | 44.39 | 51.78 | 34.70 | 28.28 | 37.35 | 248 | 1 | 605 | 62b41303 | Table 4, BIRD dev |
+| `rft` | 4 | 45.24 | 52.11 | 36.64 | 28.97 | 38.20 | 228 | 3 | 612 | 7dc8e9c3 | Table 4, BIRD dev; text |
+| `fedavgp` | 3 | 43.16 | 50.92 | 31.68 | 30.34 | 36.96 | 252 | 1 | 620 | 2ec3679e | Table 4, BIRD dev; text |
+| `fedavgp` | 4 | 43.09 | 51.57 | 31.25 | 26.90 | 36.83 | 228 | 0 | 645 | a87eea60 | Table 4, BIRD dev; text |
+| `reaggq` | 3 | 46.22 | 53.30 | 37.07 | 30.34 | 39.31 | 105 | 11 | 720 | 7196832a | text |
+| `reagge` | 3 | 46.02 | 52.32 | 37.50 | 33.10 | 38.92 | 112 | 7 | 716 | 7196832a | text |
+| `fedavg_iid` | 4 | 42.50 | 50.05 | 32.76 | 25.52 | -- | 264 | 3 | 618 | 3359f6b0 | Table 6 |
+| `k2_iid` | 4 | 48.37 | 55.68 | 39.44 | 30.34 | -- | 158 | 5 | 634 | 31793cbc | Table 6 |
+| `fedavg_a05` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
+| `k2_a05` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
+| `fedavg_a05k10` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
+| `k2_a05k10` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
 
 ### Spider test
 
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 68.05 | 87.45 | 71.41 | 59.18 | 45.94 | 59.71 | 287 | 0 | 399 | 12456b56 |
-| `central` | 1 | 75.08 | 90.85 | 79.35 | 67.60 | 53.78 | -- | 165 | 1 | 370 | 8a66fad2 |
-| `central` | 2 | 75.73 | 91.49 | 77.48 | 69.55 | 58.82 | -- | 151 | 2 | 370 | 0643b48c |
-| `central` | 3 | 75.03 | 91.06 | 78.30 | 67.17 | 56.30 | 69.07 | 159 | 1 | 377 | 16f82c69 |
-| `fedavg` | 1 | 72.43 | 89.15 | 75.26 | 63.71 | 54.90 | 65.11 | 215 | 0 | 377 | d6bfc763 |
-| `fedavg` | 2 | 74.10 | 89.36 | 78.65 | 65.23 | 54.62 | 67.16 | 183 | 0 | 373 | 0699ac6d |
-| `fedavg` | 3 | 74.71 | 90.21 | 78.88 | 67.17 | 54.06 | 68.10 | 164 | 0 | 379 | 6558ebfe |
-| `fedavg` | 4 | 74.71 | 90.64 | 78.18 | 66.74 | 55.74 | 68.05 | 173 | 0 | 370 | da0871d4 |
-| `fedavg` | 5 | 73.92 | 90.64 | 79.11 | 64.36 | 51.82 | 67.40 | 188 | 1 | 372 | 1e6c9737 |
-| `feddpo` | 3 | 73.59 | 88.94 | 75.50 | 68.03 | 56.02 | 65.16 | 167 | 0 | 400 | f8485b4b |
-| `feddpo` | 4 | 73.31 | 88.72 | 75.61 | 66.31 | 56.58 | 64.51 | 163 | 2 | 410 | 9f9aeb37 |
-| `k2` | 3 | 77.46 | 91.49 | 80.63 | 71.06 | 59.66 | 69.26 | 99 | 0 | 385 | be787676 |
-| `k2` | 4 | 78.20 | 91.91 | 81.91 | 71.06 | 60.50 | 70.10 | 84 | 0 | 384 | 5c33e622 |
-| `k0` | 1 | 75.87 | 90.43 | 79.00 | 68.90 | 58.26 | 65.39 | 101 | 3 | 417 | 96007ff6 |
-| `k0` | 2 | 77.18 | 90.64 | 80.51 | 70.84 | 59.66 | 66.60 | 92 | 0 | 398 | a3fed6d6 |
-| `k0` | 3 | 77.69 | 90.43 | 80.98 | 70.41 | 62.46 | 67.68 | 82 | 0 | 397 | 947ca9d8 |
-| `k0` | 4 | 78.02 | 88.94 | 81.10 | 72.57 | 63.31 | 68.56 | 69 | 0 | 403 | 4215a7e1 |
-| `k3` | 4 | 77.97 | 91.28 | 80.86 | 72.35 | 60.78 | 70.33 | 112 | 1 | 361 | b3075597 |
-| `fixed` | 3 | 77.64 | 91.28 | 81.21 | 71.27 | 59.38 | -- | 99 | 0 | 381 | 67c17163 |
-| `fixed` | 4 | 78.02 | 91.70 | 81.56 | 70.41 | 61.34 | 69.12 | 97 | 0 | 375 | aaae06ad |
-| `rft` | 3 | 75.87 | 90.43 | 79.35 | 67.60 | 59.10 | -- | 153 | 0 | 365 | 424cd93e |
-| `fedavgp` | 3 | 75.45 | 90.43 | 79.46 | 68.03 | 55.74 | -- | 177 | 0 | 350 | 1d85aa58 |
-| `fedavgp` | 4 | 75.08 | 90.43 | 78.76 | 66.52 | 57.14 | -- | 175 | 0 | 360 | 3a4a9a32 |
-| `pooled` | 3 | 77.08 | 91.70 | 80.51 | 70.19 | 58.54 | -- | 95 | 1 | 397 | e8a423fc |
-| `pooled` | 4 | 78.95 | 92.98 | 82.03 | 71.27 | 63.03 | 70.47 | 79 | 1 | 373 | 06b493cb |
-| `reaggq` | 3 | 77.78 | 91.49 | 81.21 | 71.06 | 60.22 | -- | 99 | 0 | 378 | 7196832a |
-| `reagge` | 3 | 76.94 | 90.85 | 80.40 | 69.98 | 59.38 | -- | 106 | 0 | 389 | 7196832a |
-| `fedavg_iid` | 1 | 72.15 | 89.57 | 76.08 | 63.28 | 51.26 | -- | 221 | 0 | 377 | 5b6d49fc |
-| `fedavg_iid` | 2 | 74.80 | 91.06 | 78.18 | 66.74 | 55.74 | -- | 164 | 0 | 377 | 6a8fccdf |
-| `fedavg_iid` | 3 | 76.20 | 91.91 | 80.05 | 67.82 | 57.14 | -- | 164 | 0 | 347 | 54cd91b5 |
-| `k0gold` | 1 | 76.67 | 89.79 | 80.28 | 68.47 | 61.34 | -- | 57 | 4 | 444 | 9e7c66b0 |
-| `k0gold` | 2 | 75.73 | 91.06 | 79.46 | 68.68 | 55.74 | -- | 79 | 3 | 442 | 1abec88c |
-| `nearest` | 3 | 77.08 | 91.70 | 79.70 | 70.63 | 59.94 | -- | 110 | 0 | 382 | 9253ef8e |
-| `goldchosen` | 3 | 77.41 | 90.64 | 80.98 | 70.84 | 59.94 | -- | 117 | 0 | 368 | cf644e95 |
-| `wrfirst` | 3 | 77.27 | 91.06 | 79.70 | 71.49 | 60.78 | -- | 146 | 0 | 342 | cd4727a7 |
-| `wrfirst` | 4 | 77.69 | 91.70 | 80.98 | 70.84 | 60.22 | -- | 107 | 0 | 372 | 06e81fdf |
-| `strict` | 3 | 77.27 | 90.43 | 79.93 | 72.57 | 59.66 | -- | 136 | 0 | 352 | 6382f8d8 |
-| `strictd` | 3 | 76.06 | 89.79 | 79.11 | 70.19 | 58.26 | -- | 128 | 0 | 386 | 0ee1ff52 |
+| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `base` | 0 | 68.05 | 87.45 | 71.41 | 59.18 | 45.94 | 59.71 | 287 | 0 | 399 | 12456b56 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 5 |
+| `central` | 3 | 75.03 | 91.06 | 78.30 | 67.17 | 56.30 | 69.07 | 159 | 1 | 377 | 16f82c69 | Fig. 3, Spider test; Table 3, Spider test; Table S5, Spider test |
+| `fedavg` | 1 | 72.43 | 89.15 | 75.26 | 63.71 | 54.90 | 65.11 | 215 | 0 | 377 | d6bfc763 | Fig. 3 and Fig. 4, Spider test; Table S4, Spider test |
+| `fedavg` | 2 | 74.10 | 89.36 | 78.65 | 65.23 | 54.62 | 67.16 | 183 | 0 | 373 | 0699ac6d | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test; Table S4, Spider test; text |
+| `fedavg` | 3 | 74.71 | 90.21 | 78.88 | 67.17 | 54.06 | 68.10 | 164 | 0 | 379 | 6558ebfe | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test; Table S4, Spider test; text |
+| `fedavg` | 4 | 74.71 | 90.64 | 78.18 | 66.74 | 55.74 | 68.05 | 173 | 0 | 370 | da0871d4 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test; text |
+| `fedavg` | 5 | 73.92 | 90.64 | 79.11 | 64.36 | 51.82 | 67.40 | 188 | 1 | 372 | 1e6c9737 | Fig. 3 and Fig. 4, Spider test; Table S4, Spider test |
+| `feddpo` | 3 | 73.59 | 88.94 | 75.50 | 68.03 | 56.02 | 65.16 | 167 | 0 | 400 | f8485b4b | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test |
+| `feddpo` | 4 | 73.31 | 88.72 | 75.61 | 66.31 | 56.58 | 64.51 | 163 | 2 | 410 | 9f9aeb37 | Fig. 3 and Fig. 4, Spider test; Table 3, Spider test; Table 4, Spider test; Table S5, Spider test; text |
+| `k2` | 3 | 77.46 | 91.49 | 80.63 | 71.06 | 59.66 | 69.26 | 99 | 0 | 385 | be787676 | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test; Table S4, Spider test; text |
+| `k2` | 4 | 78.20 | 91.91 | 81.91 | 71.06 | 60.50 | 70.10 | 84 | 0 | 384 | 5c33e622 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+| `k0` | 3 | 77.69 | 90.43 | 80.98 | 70.41 | 62.46 | 67.68 | 82 | 0 | 397 | 947ca9d8 | text |
+| `k0` | 4 | 78.02 | 88.94 | 81.10 | 72.57 | 63.31 | 68.56 | 69 | 0 | 403 | 4215a7e1 | Section 5.2, form of the answers; Table 4, Spider test; text |
+| `k3` | 4 | 77.97 | 91.28 | 80.86 | 72.35 | 60.78 | 70.33 | 112 | 1 | 361 | b3075597 | text |
+| `fixed` | 4 | 78.02 | 91.70 | 81.56 | 70.41 | 61.34 | 69.12 | 97 | 0 | 375 | aaae06ad | Table 4, Spider test; text |
+| `nonll` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4, Spider test |
+| `rft` | 3 | 75.87 | 90.43 | 79.35 | 67.60 | 59.10 | -- | 153 | 0 | 365 | 424cd93e | Table 4, Spider test |
+| `rft` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4, Spider test |
+| `fedavgp` | 3 | 75.45 | 90.43 | 79.46 | 68.03 | 55.74 | -- | 177 | 0 | 350 | 1d85aa58 | Table 4, Spider test; text |
+| `fedavgp` | 4 | 75.08 | 90.43 | 78.76 | 66.52 | 57.14 | -- | 175 | 0 | 360 | 3a4a9a32 | Table 4, Spider test; text |
+| `pooled` | 4 | 78.95 | 92.98 | 82.03 | 71.27 | 63.03 | 70.47 | 79 | 1 | 373 | 06b493cb | Table 4, Spider test |
+| `reaggq` | 3 | 77.78 | 91.49 | 81.21 | 71.06 | 60.22 | -- | 99 | 0 | 378 | 7196832a | text |
+| `reagge` | 3 | 76.94 | 90.85 | 80.40 | 69.98 | 59.38 | -- | 106 | 0 | 389 | 7196832a | text |
 
 ### Spider dev
 
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 68.96 | 89.11 | 72.20 | 59.20 | 40.36 | 58.32 | 154 | 0 | 167 | 5a8b7c8f |
-| `central` | 2 | 73.02 | 89.92 | 77.13 | 62.07 | 48.19 | 66.44 | 97 | 0 | 182 | 5a8b7c8f |
-| `fedavg` | 1 | 71.18 | 86.69 | 75.56 | 62.07 | 45.78 | 63.73 | 121 | 1 | 177 | 68c38e28 |
-| `fedavg` | 2 | 72.73 | 87.90 | 75.78 | 63.79 | 51.20 | 65.76 | 96 | 3 | 186 | 68c38e28 |
-| `fedavg` | 3 | 73.21 | 88.31 | 77.13 | 60.34 | 53.61 | 66.15 | 85 | 3 | 192 | 68c38e28 |
-| `fedavg` | 4 | 75.15 | 88.71 | 80.72 | 63.22 | 52.41 | 67.99 | 80 | 0 | 177 | 5a8b7c8f |
-| `fedavg` | 5 | 74.18 | 88.71 | 78.03 | 64.37 | 52.41 | 67.21 | 89 | 0 | 178 | 26af69db |
-| `feddpo` | 3 | 72.53 | 87.90 | 74.66 | 61.49 | 55.42 | 64.12 | 77 | 0 | 207 | 7e5ab4e7 |
-| `feddpo` | 4 | 72.05 | 87.10 | 74.89 | 59.77 | 54.82 | -- | 94 | 0 | 195 | cfa7dfd8 |
-| `k2` | 3 | 75.05 | 89.11 | 78.25 | 64.37 | 56.63 | 68.47 | 61 | 0 | 197 | 0ee1ff52 |
-| `k2` | 4 | 77.66 | 90.32 | 79.82 | 68.39 | 62.65 | 70.41 | 52 | 0 | 179 | 5a8b7c8f |
-| `k0` | 1 | 77.85 | 90.32 | 80.72 | 74.71 | 54.82 | 65.96 | 64 | 0 | 165 | 68c38e28 |
-| `k0` | 2 | 77.76 | 89.52 | 81.17 | 75.86 | 53.01 | 66.83 | 58 | 0 | 172 | 68c38e28 |
-| `k0` | 3 | 80.08 | 89.11 | 83.41 | 77.59 | 60.24 | 69.25 | 48 | 0 | 158 | 68c38e28 |
-| `k0` | 4 | 77.27 | 88.71 | 79.37 | 72.41 | 59.64 | 67.21 | 50 | 0 | 185 | 5a8b7c8f |
-| `k3` | 4 | 76.50 | 91.94 | 78.25 | 67.24 | 58.43 | 69.92 | 60 | 1 | 183 | 68c38e28 |
-| `fixed` | 4 | 76.21 | 89.92 | 79.60 | 65.52 | 57.83 | 69.44 | 55 | 0 | 191 | 5a8b7c8f |
-| `rft` | 3 | 74.66 | 88.71 | 77.80 | 63.79 | 56.63 | 67.70 | 88 | 1 | 174 | 7e5ab4e7 |
-| `pooled` | 3 | 76.98 | 87.50 | 80.72 | 67.24 | 61.45 | -- | 56 | 2 | 182 | a4a12250 |
-| `pooled` | 4 | 78.34 | 90.73 | 80.72 | 70.69 | 61.45 | -- | 46 | 0 | 178 | a4a12250 |
-| `reaggq` | 3 | 74.76 | 89.11 | 77.58 | 63.79 | 57.23 | -- | 56 | 0 | 205 | 7196832a |
-| `reagge` | 3 | 75.44 | 89.92 | 77.58 | 66.67 | 57.23 | -- | 62 | 0 | 192 | 7196832a |
-| `strict` | 3 | 74.95 | 89.52 | 79.15 | 64.94 | 52.41 | 68.96 | 73 | 0 | 186 | 6382f8d8 |
-| `strictd` | 3 | 74.85 | 89.92 | 78.48 | 63.22 | 54.82 | 69.05 | 71 | 0 | 189 | 0ee1ff52 |
+| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `base` | 0 | 68.96 | 89.11 | 72.20 | 59.20 | 40.36 | 58.32 | 154 | 0 | 167 | 5a8b7c8f | Table 7, Spider dev |
+| `fedavg` | 4 | 75.15 | 88.71 | 80.72 | 63.22 | 52.41 | 67.99 | 80 | 0 | 177 | 5a8b7c8f | Table 7, Spider dev |
+| `k2` | 4 | 77.66 | 90.32 | 79.82 | 68.39 | 62.65 | 70.41 | 52 | 0 | 179 | 5a8b7c8f | Table 7, Spider dev |
+| `k0` | 4 | 77.27 | 88.71 | 79.37 | 72.41 | 59.64 | 67.21 | 50 | 0 | 185 | 5a8b7c8f | Table 7, Spider dev |
 
 ### Spider-Syn
 
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 56.77 | 72.98 | 59.32 | 50.28 | 33.14 | 46.23 | 218 | 0 | 229 | d246d243 |
-| `central` | 2 | 60.83 | 74.60 | 64.09 | 54.24 | 39.05 | 53.09 | 156 | 0 | 249 | d246d243 |
-| `fedavg` | 4 | 59.09 | 72.18 | 60.68 | 55.37 | 39.64 | 51.84 | 178 | 1 | 245 | d246d243 |
-| `k2` | 4 | 62.96 | 74.19 | 62.95 | 61.02 | 48.52 | 55.51 | 132 | 0 | 251 | ca8c3a18 |
-| `k0` | 4 | 62.09 | 72.98 | 62.27 | 64.41 | 43.20 | 51.35 | 103 | 0 | 289 | ca8c3a18 |
-| `fixed` | 4 | 60.74 | 74.19 | 62.05 | 54.80 | 43.79 | 54.06 | 121 | 2 | 285 | ca8c3a18 |
+| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `base` | 0 | 56.77 | 72.98 | 59.32 | 50.28 | 33.14 | 46.23 | 218 | 0 | 229 | d246d243 | Table 7, Spider-Syn |
+| `fedavg` | 4 | 59.09 | 72.18 | 60.68 | 55.37 | 39.64 | 51.84 | 178 | 1 | 245 | d246d243 | Table 7, Spider-Syn |
+| `k2` | 4 | 62.96 | 74.19 | 62.95 | 61.02 | 48.52 | 55.51 | 132 | 0 | 251 | ca8c3a18 | Table 7, Spider-Syn |
+| `k0` | 4 | 62.09 | 72.98 | 62.27 | 64.41 | 43.20 | 51.35 | 103 | 0 | 289 | ca8c3a18 | Table 7, Spider-Syn |
 
 ### Spider-Realistic
 
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 65.16 | 88.99 | 70.44 | 53.54 | 39.18 | 51.18 | 72 | 0 | 105 | d246d243 |
-| `central` | 2 | 67.13 | 85.32 | 74.88 | 52.53 | 45.36 | 58.86 | 61 | 0 | 106 | d246d243 |
-| `fedavg` | 4 | 67.72 | 88.07 | 75.86 | 53.54 | 42.27 | 58.86 | 54 | 0 | 110 | d246d243 |
-| `k2` | 4 | 70.47 | 84.40 | 77.83 | 61.62 | 48.45 | 62.20 | 37 | 0 | 113 | ca8c3a18 |
-| `k0` | 4 | 71.26 | 82.57 | 77.83 | 65.66 | 50.52 | 57.09 | 32 | 0 | 114 | ca8c3a18 |
-| `fixed` | 4 | 70.67 | 86.24 | 78.33 | 62.63 | 45.36 | 61.22 | 35 | 0 | 114 | ca8c3a18 |
+| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `base` | 0 | 65.16 | 88.99 | 70.44 | 53.54 | 39.18 | 51.18 | 72 | 0 | 105 | d246d243 | Table 7, Spider-Realistic |
+| `fedavg` | 4 | 67.72 | 88.07 | 75.86 | 53.54 | 42.27 | 58.86 | 54 | 0 | 110 | d246d243 | Table 7, Spider-Realistic |
+| `k2` | 4 | 70.47 | 84.40 | 77.83 | 61.62 | 48.45 | 62.20 | 37 | 0 | 113 | ca8c3a18 | Table 7, Spider-Realistic |
+| `k0` | 4 | 71.26 | 82.57 | 77.83 | 65.66 | 50.52 | 57.09 | 32 | 0 | 114 | ca8c3a18 | Table 7, Spider-Realistic |
 
 ### Spider-DK
 
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 60.19 | 80.00 | 62.60 | 47.30 | 42.86 | -- | 86 | 2 | 127 | d246d243 |
-| `central` | 2 | 60.56 | 79.09 | 60.16 | 50.00 | 49.52 | -- | 81 | 0 | 130 | ca8c3a18 |
-| `fedavg` | 4 | 59.63 | 72.73 | 63.01 | 44.59 | 48.57 | -- | 65 | 0 | 151 | d246d243 |
-| `k2` | 4 | 63.55 | 78.18 | 64.63 | 48.65 | 56.19 | -- | 36 | 0 | 159 | ca8c3a18 |
-| `k0` | 4 | 67.10 | 79.09 | 67.48 | 58.11 | 60.00 | -- | 33 | 0 | 143 | ca8c3a18 |
-| `fixed` | 4 | 62.62 | 76.36 | 63.41 | 52.70 | 53.33 | -- | 41 | 2 | 159 | ca8c3a18 |
+| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `base` | 0 | 60.19 | 80.00 | 62.60 | 47.30 | 42.86 | -- | 86 | 2 | 127 | d246d243 | Table 7, Spider-DK |
+| `fedavg` | 4 | 59.63 | 72.73 | 63.01 | 44.59 | 48.57 | -- | 65 | 0 | 151 | d246d243 | Table 7, Spider-DK |
+| `k2` | 4 | 63.55 | 78.18 | 64.63 | 48.65 | 56.19 | -- | 36 | 0 | 159 | ca8c3a18 | Table 7, Spider-DK |
+| `k0` | 4 | 67.10 | 79.09 | 67.48 | 58.11 | 60.00 | -- | 33 | 0 | 143 | ca8c3a18 | Table 7, Spider-DK |
 
 ### Spider test, DeepSeek-Coder-1.3B
 
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 55.85 | 73.40 | 61.84 | 42.76 | 35.29 | -- | 152 | 2 | 796 | 12c4ccd3 |
-| `fedavg` | 1 | 64.00 | 82.98 | 68.49 | 53.78 | 41.46 | -- | 340 | 0 | 433 | 036a2735 |
-| `fedavg` | 2 | 69.82 | 87.45 | 73.05 | 57.88 | 54.34 | -- | 218 | 0 | 430 | 311385de |
-| `fedavg` | 3 | 70.80 | 86.17 | 75.03 | 59.83 | 54.62 | -- | 214 | 0 | 413 | 1b227ac9 |
-| `fedavg` | 4 | 70.80 | 85.96 | 74.80 | 60.04 | 55.18 | -- | 244 | 0 | 383 | 04a21ef1 |
-| `k2` | 3 | 75.08 | 86.60 | 80.98 | 67.39 | 55.74 | -- | 110 | 2 | 425 | bb0c505b |
-| `k2` | 4 | 76.20 | 88.94 | 81.45 | 67.39 | 58.26 | -- | 91 | 0 | 420 | 64187e79 |
+| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `base` | 0 | 55.85 | 73.40 | 61.84 | 42.76 | 35.29 | -- | 152 | 2 | 796 | 12c4ccd3 | Table 5 |
+| `fedavg` | 4 | 70.80 | 85.96 | 74.80 | 60.04 | 55.18 | -- | 244 | 0 | 383 | 04a21ef1 | Table 5; Table S5, Spider test |
+| `k2` | 4 | 76.20 | 88.94 | 81.45 | 67.39 | 58.26 | -- | 91 | 0 | 420 | 64187e79 | Table 5; Table S5, Spider test |
 
 ### Spider test, Qwen2.5-Coder-0.5B
 
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 54.40 | 80.43 | 60.09 | 40.60 | 24.37 | -- | 470 | 2 | 509 | db26468f |
-| `fedavg` | 1 | 58.13 | 83.40 | 62.31 | 46.22 | 30.25 | -- | 476 | 2 | 423 | 4d62bf81 |
-| `fedavg` | 2 | 60.60 | 82.55 | 64.29 | 49.68 | 36.97 | -- | 429 | 1 | 417 | 689a7d93 |
-| `fedavg` | 3 | 62.69 | 82.55 | 66.86 | 51.62 | 40.90 | -- | 392 | 0 | 409 | 102fcb99 |
-| `fedavg` | 4 | 64.09 | 84.47 | 69.08 | 50.11 | 43.42 | -- | 365 | 0 | 406 | 7f9a6d77 |
-| `fedavg` | 5 | 64.18 | 83.62 | 68.49 | 50.54 | 45.94 | -- | 380 | 2 | 389 | 417bfd96 |
-| `fedavg` | 6 | 64.56 | 83.40 | 69.43 | 50.11 | 46.78 | -- | 366 | 0 | 395 | 49346171 |
-| `fedavg` | 7 | 64.32 | 83.83 | 69.19 | 49.24 | 46.50 | -- | 379 | 0 | 387 | 94a7f115 |
-| `k2` | 3 | 65.86 | 84.04 | 70.71 | 54.43 | 45.10 | -- | 305 | 5 | 428 | 1085d38e |
-| `k2` | 4 | 66.19 | 84.04 | 70.95 | 55.08 | 45.66 | -- | 268 | 5 | 458 | ef7ad11a |
-| `k4` | 5 | 65.49 | 82.77 | 70.25 | 53.56 | 46.78 | -- | 292 | 3 | 449 | 8a8974d2 |
-| `k6` | 7 | 65.44 | 84.47 | 70.25 | 50.32 | 48.46 | -- | 332 | 1 | 410 | ca57b242 |
+| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `base` | 0 | 54.40 | 80.43 | 60.09 | 40.60 | 24.37 | -- | 470 | 2 | 509 | db26468f | Table 5 |
+| `fedavg` | 4 | 64.09 | 84.47 | 69.08 | 50.11 | 43.42 | -- | 365 | 0 | 406 | 7f9a6d77 | Table 5; Table S5, Spider test |
+| `k2` | 4 | 66.19 | 84.04 | 70.95 | 55.08 | 45.66 | -- | 268 | 5 | 458 | ef7ad11a | Table 5; Table S5, Spider test |
 
-### Spider dev, DeepSeek-Coder-1.3B
+## 13. Mọi so sánh bài dùng
 
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 58.90 | 81.05 | 63.00 | 44.83 | 29.52 | -- | 71 | 5 | 354 | 7e6d438d |
-| `fedavg` | 1 | 65.18 | 86.69 | 70.85 | 52.30 | 31.33 | -- | 149 | 0 | 211 | 7e6d438d |
-| `fedavg` | 2 | 68.47 | 87.90 | 73.32 | 55.17 | 40.36 | -- | 112 | 0 | 214 | 7e6d438d |
-| `fedavg` | 3 | 70.12 | 87.50 | 75.56 | 58.05 | 42.17 | -- | 106 | 1 | 203 | 7e6d438d |
-| `fedavg` | 4 | 70.50 | 88.31 | 76.23 | 54.60 | 45.18 | -- | 109 | 1 | 196 | 7e6d438d |
-| `k2` | 3 | 73.79 | 87.90 | 77.13 | 65.52 | 52.41 | -- | 62 | 1 | 209 | 7e6d438d |
-| `k2` | 4 | 75.82 | 88.31 | 79.15 | 68.97 | 55.42 | -- | 41 | 1 | 209 | 7e6d438d |
-
-### Spider dev, Qwen2.5-Coder-0.5B
-
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 55.22 | 79.03 | 57.85 | 44.25 | 24.10 | 47.78 | 269 | 1 | 194 | a4c114ec |
-| `fedavg` | 3 | 58.99 | 77.42 | 62.33 | 52.30 | 29.52 | 52.61 | 232 | 1 | 192 | a4c114ec |
-| `fedavg` | 4 | 59.77 | 78.63 | 63.23 | 52.30 | 30.12 | 53.19 | 225 | 0 | 191 | a4c114ec |
-| `fedavg` | 5 | 59.48 | 79.84 | 62.33 | 51.72 | 29.52 | 52.90 | 217 | 2 | 202 | a4c114ec |
-| `fedavg` | 6 | 59.28 | 79.84 | 62.11 | 52.87 | 27.71 | 53.09 | 220 | 1 | 201 | a4c114ec |
-| `fedavg` | 7 | 58.03 | 76.61 | 62.33 | 49.43 | 27.71 | 52.03 | 234 | 3 | 200 | a4c114ec |
-| `k2` | 3 | 63.35 | 78.23 | 67.94 | 56.90 | 35.54 | 56.09 | 176 | 0 | 203 | a4c114ec |
-| `k2` | 4 | 65.09 | 79.03 | 68.83 | 59.77 | 39.76 | 56.87 | 170 | 2 | 191 | a4c114ec |
-| `k4` | 5 | 63.15 | 78.23 | 68.39 | 57.47 | 32.53 | 56.09 | 174 | 1 | 207 | 12f109f0 |
-| `k6` | 7 | 62.57 | 79.84 | 67.94 | 52.30 | 33.13 | 55.90 | 179 | 0 | 208 | a4c114ec |
-
-### Spider-Syn, DeepSeek-Coder-1.3B
-
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 47.29 | 68.55 | 49.55 | 37.29 | 20.71 | -- | 93 | 5 | 452 | 2856eb7d |
-| `fedavg` | 1 | 52.80 | 73.79 | 55.45 | 40.68 | 27.81 | -- | 195 | 1 | 293 | 2856eb7d |
-| `fedavg` | 2 | 57.54 | 77.42 | 58.41 | 49.72 | 34.32 | -- | 154 | 1 | 285 | 2856eb7d |
-| `fedavg` | 3 | 58.90 | 75.00 | 60.91 | 50.28 | 39.05 | -- | 135 | 0 | 290 | 2856eb7d |
-| `fedavg` | 4 | 58.51 | 74.19 | 61.59 | 47.46 | 39.05 | -- | 144 | 1 | 285 | 2856eb7d |
-| `k2` | 3 | 62.77 | 73.79 | 63.64 | 57.63 | 49.70 | -- | 88 | 0 | 297 | 2856eb7d |
-| `k2` | 4 | 62.77 | 72.98 | 64.77 | 61.02 | 44.38 | -- | 70 | 0 | 315 | 2856eb7d |
-
-### Spider-Realistic, DeepSeek-Coder-1.3B
-
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 51.18 | 69.72 | 57.14 | 43.43 | 25.77 | -- | 50 | 3 | 198 | 2856eb7d |
-| `fedavg` | 1 | 59.65 | 77.98 | 68.97 | 50.51 | 28.87 | -- | 78 | 0 | 127 | 2856eb7d |
-| `fedavg` | 2 | 63.39 | 78.90 | 74.38 | 53.54 | 32.99 | -- | 68 | 0 | 118 | 2856eb7d |
-| `fedavg` | 3 | 65.16 | 79.82 | 76.85 | 54.55 | 35.05 | -- | 64 | 0 | 113 | 2856eb7d |
-| `fedavg` | 4 | 63.98 | 77.98 | 75.86 | 51.52 | 36.08 | -- | 68 | 0 | 115 | 2856eb7d |
-| `k2` | 3 | 70.47 | 80.73 | 77.83 | 61.62 | 52.58 | -- | 30 | 0 | 120 | 2856eb7d |
-| `k2` | 4 | 69.29 | 80.73 | 76.35 | 62.63 | 48.45 | -- | 31 | 1 | 125 | 2856eb7d |
-
-### Spider-DK, DeepSeek-Coder-1.3B
-
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `base` | 0 | 49.72 | 70.00 | 53.66 | 33.78 | 30.48 | -- | 46 | 1 | 223 | 2856eb7d |
-| `fedavg` | 1 | 50.47 | 70.91 | 52.03 | 40.54 | 32.38 | -- | 76 | 0 | 189 | 2856eb7d |
-| `fedavg` | 2 | 52.34 | 73.64 | 52.85 | 41.89 | 36.19 | -- | 62 | 0 | 193 | 2856eb7d |
-| `fedavg` | 3 | 53.27 | 73.64 | 54.07 | 40.54 | 39.05 | -- | 55 | 0 | 195 | 2856eb7d |
-| `fedavg` | 4 | 53.46 | 72.73 | 53.66 | 40.54 | 41.90 | -- | 58 | 0 | 191 | 2856eb7d |
-| `k2` | 3 | 60.19 | 72.73 | 60.57 | 48.65 | 54.29 | -- | 37 | 1 | 176 | 2856eb7d |
-| `k2` | 4 | 60.37 | 73.64 | 60.57 | 50.00 | 53.33 | -- | 31 | 2 | 181 | 2856eb7d |
-
-## 13. Mọi so sánh đã test
-
-b so với a, cùng set, model và seed. Gồm: mọi line so với FedAvg SFT ở cùng round, các cặp của bài, và các cặp của `overview_results.TESTS`.
+b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn của bài nêu.
 
 ### BIRD dev
 
-| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-|  | fedavg 4 | base 0 | -13.10 | 78 | 279 | 1.2e-27 | -12.25 | 1.0e-27 |
-|  | fedavg 4 | local1 3 | -7.76 | 87 | 206 | 2.7e-12 |  |  |
-|  | fedavg 4 | local2 3 | -4.89 | 82 | 157 | 1.4e-6 |  |  |
-|  | fedavg 4 | local3 3 | -3.59 | 78 | 133 | 1.9e-4 |  |  |
-|  | fedavg 4 | local4 3 | -8.41 | 83 | 212 | 3.6e-14 |  |  |
-|  | fedavg 4 | local5 3 | -3.07 | 78 | 125 | 0.0012 |  |  |
-|  | fedavg 4 | central 3 | +0.72 | 110 | 99 | 0.49 |  |  |
-|  | base 0 | fedavg 1 | +9.38 | 209 | 65 | 8.4e-19 | +8.54 | 4.0e-18 |
-|  | fedavg 1 | fedavg 2 | +3.85 | 98 | 39 | 4.9e-7 | +3.12 | 2.3e-5 |
-|  | fedavg 2 | fedavg 3 | +0.98 | 45 | 30 | 0.11 | +1.11 | 0.057 |
-|  | k2 3 | fedavg 3 | -2.54 | 86 | 125 | 0.0087 | -1.83 | 0.05 |
-|  | fedavg 3 | fedavg 4 | -1.11 | 30 | 47 | 0.068 | -0.52 | 0.40 |
-|  | k2 4 | fedavg 4 | -6.19 | 58 | 153 | 4.6e-11 | -4.89 | 4.2e-8 |
-|  | fedavg 1 | fedprox 1 | -0.78 | 31 | 43 | 0.20 |  |  |
-|  | fedavg 2 | fedprox 2 | -1.04 | 31 | 47 | 0.089 |  |  |
-|  | fedavg 3 | fedprox 3 | -1.11 | 44 | 61 | 0.12 |  |  |
-|  | fedavg 4 | fedprox 4 | +0.19 | 61 | 58 | 0.85 |  |  |
-|  | fedavg 2 | feddpo 3 | +2.28 | 165 | 130 | 0.048 | +2.81 | 0.011 |
-|  | fedavg 3 | feddpo 3 | +1.30 | 146 | 126 | 0.25 | +1.70 | 0.12 |
-|  | k2 3 | feddpo 3 | -1.24 | 75 | 94 | 0.17 | -0.13 | 0.94 |
-|  | fedavg 4 | feddpo 4 | +2.93 | 157 | 112 | 0.0072 | +0.91 | 0.42 |
-|  | feddpo 3 | feddpo 4 | +0.52 | 64 | 56 | 0.52 | -1.31 | 0.08 |
-|  | k2 4 | feddpo 4 | -3.26 | 59 | 109 | 1.4e-4 | -3.98 | 6.8e-6 |
-|  | fedavg 2 | k2 3 | +3.52 | 135 | 81 | 2.9e-4 | +2.94 | 0.0017 |
-|  | fedavg 3 | k2 3 | +2.54 | 125 | 86 | 0.0087 | +1.83 | 0.05 |
-|  | fedavg 4 | k2 3 | +3.65 | 133 | 77 | 1.4e-4 | +2.35 | 0.01 |
-|  | feddpo 3 | k2 3 | +1.24 | 94 | 75 | 0.17 | +0.13 | 0.94 |
-|  | k0 2 | k2 3 | +3.20 | 151 | 102 | 0.0025 | +3.78 | 2.3e-4 |
-|  | k1 2 | k2 3 | +1.96 | 106 | 76 | 0.031 | +2.94 | 8.3e-4 |
-|  | rft 3 | k2 3 | +1.83 | 115 | 87 | 0.057 | +1.70 | 0.062 |
-|  | central 3 | k2 4 | +5.47 | 167 | 83 | 1.2e-7 |  |  |
-|  | fedavg 1 | k2 4 | +9.91 | 228 | 76 | 8.4e-19 | +8.60 | 3.0e-16 |
-|  | fedavg 2 | k2 4 | +6.06 | 157 | 64 | 3.4e-10 | +5.48 | 4.5e-9 |
-|  | fedavg 3 | k2 4 | +5.08 | 141 | 63 | 4.9e-8 | +4.37 | 1.2e-6 |
-|  | fedavg 4 | k2 4 | +6.19 | 153 | 58 | 4.6e-11 | +4.89 | 4.2e-8 |
-|  | fedprox 4 | k2 4 | +6.00 | 155 | 63 | 3.9e-10 |  |  |
-|  | feddpo 4 | k2 4 | +3.26 | 109 | 59 | 1.4e-4 | +3.98 | 6.8e-6 |
-|  | k2 3 | k2 4 | +2.54 | 73 | 34 | 2.1e-4 | +2.54 | 2.4e-4 |
-|  | k0 4 | k2 4 | +3.06 | 136 | 89 | 0.0021 | +3.72 | 1.5e-4 |
-|  | fixed 4 | k2 4 | +2.61 | 85 | 45 | 5.7e-4 | +2.54 | 6.2e-4 |
-|  | rft 4 | k2 4 | +3.52 | 114 | 60 | 5.2e-5 | +3.39 | 9.0e-5 |
-|  | fedavg 1 | k0 1 | +3.00 | 152 | 106 | 0.005 | +0.52 | 0.64 |
-|  | fedavg 2 | k0 1 | -0.85 | 127 | 140 | 0.46 | -2.60 | 0.016 |
-|  | fedavg 2 | k0 2 | +0.32 | 133 | 128 | 0.80 | -0.84 | 0.45 |
-|  | k0 1 | k0 2 | +1.17 | 85 | 67 | 0.17 | +1.76 | 0.029 |
-|  | k0fixed 2 | k0 2 | +2.21 | 94 | 60 | 0.0076 | +1.89 | 0.021 |
-|  | fedavg 3 | k0 3 | +1.63 | 151 | 126 | 0.15 | -0.39 | 0.76 |
-|  | k2 3 | k0 3 | -0.91 | 122 | 136 | 0.42 | -2.22 | 0.034 |
-|  | fedavg 4 | k0 4 | +3.13 | 163 | 115 | 0.0047 | +1.17 | 0.29 |
-|  | k2 4 | k0 4 | -3.06 | 89 | 136 | 0.0021 | -3.72 | 1.5e-4 |
-|  | fedavg 1 | k1 2 | +5.41 | 173 | 90 | 3.4e-7 | +3.12 | 0.0012 |
-|  | fedavg 2 | k1 2 | +1.56 | 127 | 103 | 0.13 | +0.00 | 1.00 |
-|  | fedavg 3 | k1 2 | +0.58 | 126 | 117 | 0.61 | -1.11 | 0.28 |
-|  | k0 2 | k1 2 | +1.24 | 103 | 84 | 0.19 | +0.84 | 0.37 |
-|  | fedavg 4 | fixed 4 | +3.58 | 144 | 89 | 3.8e-4 | +2.35 | 0.016 |
-|  | feddpo 4 | fixed 4 | +0.65 | 83 | 73 | 0.47 | +1.44 | 0.10 |
-|  | k2 4 | fixed 4 | -2.61 | 45 | 85 | 5.7e-4 | -2.54 | 6.2e-4 |
-|  | fedavg 3 | rft 3 | +0.71 | 58 | 47 | 0.33 | +0.13 | 0.92 |
-|  | k2 3 | rft 3 | -1.83 | 87 | 115 | 0.057 | -1.70 | 0.062 |
-|  | fedavg 4 | rft 4 | +2.67 | 94 | 53 | 9.1e-4 | +1.50 | 0.069 |
-|  | k2 4 | rft 4 | -3.52 | 60 | 114 | 5.2e-5 | -3.39 | 9.0e-5 |
-|  | rft 3 | rft 4 | +0.85 | 39 | 26 | 0.14 | +0.85 | 0.16 |
-|  | fedavg 3 | fedavgp 3 | -0.52 | 38 | 46 | 0.45 | -0.26 | 0.74 |
-|  | k2 3 | fedavgp 3 | -3.06 | 81 | 128 | 0.0014 | -2.09 | 0.023 |
-|  | fedavg 4 | fedavgp 4 | +0.52 | 57 | 49 | 0.50 | +0.13 | 0.92 |
-|  | k2 4 | fedavgp 4 | -5.67 | 62 | 149 | 1.9e-9 | -4.76 | 2.5e-7 |
-|  | fedavg 3 | reaggq 3 | +2.54 | 125 | 86 | 0.0087 | +2.09 | 0.024 |
-|  | k2 3 | reaggq 3 | +0.00 | 10 | 10 | 1.00 | +0.26 | 0.48 |
-|  | fedavg 3 | reagge 3 | +2.34 | 116 | 80 | 0.012 | +1.70 | 0.056 |
-|  | k2 3 | reagge 3 | -0.20 | 27 | 30 | 0.79 | -0.13 | 0.89 |
-|  | fedavg 1 | fedavg_iid 1 | -0.39 | 33 | 39 | 0.56 |  |  |
-|  | fedavg 2 | fedavg_iid 2 | -1.30 | 44 | 64 | 0.067 |  |  |
-|  | fedavg 3 | fedavg_iid 3 | -0.92 | 58 | 72 | 0.25 |  |  |
-|  | fedavg 4 | fedavg_iid 4 | -0.07 | 65 | 66 | 1.00 |  |  |
-|  | fedavg 3 | k2_iid 3 | +2.73 | 130 | 88 | 0.0054 |  |  |
-|  | fedavg 4 | k2_iid 4 | +5.80 | 157 | 68 | 2.8e-9 |  |  |
-|  | fedavg_iid 4 | k2_iid 4 | +5.87 | 160 | 70 | 2.8e-9 |  |  |
-|  | fedavg 1 | fedavg_a05 1 | -0.26 | 37 | 41 | 0.73 |  |  |
-|  | fedavg 2 | fedavg_a05 2 | +0.26 | 55 | 51 | 0.77 |  |  |
-|  | fedavg 1 | k0gold 1 | +0.39 | 141 | 135 | 0.76 | -1.63 | 0.12 |
-|  | k0 1 | k0gold 1 | -2.61 | 86 | 126 | 0.0073 | -2.15 | 0.024 |
-|  | fedavg 2 | k0goldnll 2 | -0.33 | 118 | 123 | 0.80 | -1.10 | 0.30 |
-|  | k0 2 | k0goldnll 2 | -0.65 | 59 | 69 | 0.43 | -0.26 | 0.77 |
-|  | k1 2 | k0goldnll 2 | -1.89 | 83 | 112 | 0.045 | -1.10 | 0.23 |
-|  | fedavg 2 | k0fixed 2 | -1.89 | 125 | 154 | 0.093 | -2.73 | 0.013 |
+| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS | Dùng ở |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+|  | fedavg 4 | base 0 | -13.10 | 78 | 279 | 1.2e-27 | -12.25 | 1.0e-27 | Table 3, BIRD dev |
+|  | fedavg 4 | central 3 | +0.72 | 110 | 99 | 0.49 |  |  | Table 3, BIRD dev |
+|  | fedavg 2 | fedavg 3 | +0.98 | 45 | 30 | 0.11 | +1.11 | 0.057 | text |
+|  | fedavg 4 | fedprox 4 | +0.19 | 61 | 58 | 0.85 |  |  | Table 3, BIRD dev |
+|  | fedavg 2 | feddpo 3 | +2.28 | 165 | 130 | 0.048 | +2.81 | 0.011 | text |
+|  | k2 3 | feddpo 3 | -1.24 | 75 | 94 | 0.17 | -0.13 | 0.94 | Table 4, BIRD dev |
+|  | fedavg 4 | feddpo 4 | +2.93 | 157 | 112 | 0.0072 | +0.91 | 0.42 | Table 3, BIRD dev |
+|  | feddpo 3 | feddpo 4 | +0.52 | 64 | 56 | 0.52 | -1.31 | 0.08 | text |
+|  | k2 4 | feddpo 4 | -3.26 | 59 | 109 | 1.4e-4 | -3.98 | 6.8e-6 | Table 4, BIRD dev; Table S5, BIRD dev |
+|  | fedavg 2 | k2 3 | +3.52 | 135 | 81 | 2.9e-4 | +2.94 | 0.0017 | text |
+|  | fedavg 3 | k2 3 | +2.54 | 125 | 86 | 0.0087 | +1.83 | 0.05 | Table 4, BIRD dev |
+|  | central 3 | k2 4 | +5.47 | 167 | 83 | 1.2e-7 |  |  | Table S5, BIRD dev |
+|  | fedavg 1 | k2 4 | +9.91 | 228 | 76 | 8.4e-19 | +8.60 | 3.0e-16 | Table S4, BIRD dev |
+|  | fedavg 2 | k2 4 | +6.06 | 157 | 64 | 3.4e-10 | +5.48 | 4.5e-9 | Table S4, BIRD dev |
+|  | fedavg 3 | k2 4 | +5.08 | 141 | 63 | 4.9e-8 | +4.37 | 1.2e-6 | Table S4, BIRD dev |
+|  | fedavg 4 | k2 4 | +6.19 | 153 | 58 | 4.6e-11 | +4.89 | 4.2e-8 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
+|  | fedprox 4 | k2 4 | +6.00 | 155 | 63 | 3.9e-10 |  |  | Table S5, BIRD dev |
+|  | k2 3 | k2 4 | +2.54 | 73 | 34 | 2.1e-4 | +2.54 | 2.4e-4 | Table S4, BIRD dev |
+|  | k0 4 | k2 4 | +3.06 | 136 | 89 | 0.0021 | +3.72 | 1.5e-4 | text |
+|  | fedavg 4 | k0 4 | +3.13 | 163 | 115 | 0.0047 | +1.17 | 0.29 | text |
+|  | k2 4 | k0 4 | -3.06 | 89 | 136 | 0.0021 | -3.72 | 1.5e-4 | Table 4, BIRD dev |
+|  | feddpo 4 | fixed 4 | +0.65 | 83 | 73 | 0.47 | +1.44 | 0.10 | text |
+|  | k2 4 | fixed 4 | -2.61 | 45 | 85 | 5.7e-4 | -2.54 | 6.2e-4 | Table 4, BIRD dev |
+|  | k2 3 | rft 3 | -1.83 | 87 | 115 | 0.057 | -1.70 | 0.062 | Table 4, BIRD dev |
+|  | fedavg 4 | rft 4 | +2.67 | 94 | 53 | 9.1e-4 | +1.50 | 0.069 | text |
+|  | k2 4 | rft 4 | -3.52 | 60 | 114 | 5.2e-5 | -3.39 | 9.0e-5 | Table 4, BIRD dev |
+|  | fedavg 3 | fedavgp 3 | -0.52 | 38 | 46 | 0.45 | -0.26 | 0.74 | text |
+|  | k2 3 | fedavgp 3 | -3.06 | 81 | 128 | 0.0014 | -2.09 | 0.023 | Table 4, BIRD dev |
+|  | fedavg 4 | fedavgp 4 | +0.52 | 57 | 49 | 0.50 | +0.13 | 0.92 | text |
+|  | k2 4 | fedavgp 4 | -5.67 | 62 | 149 | 1.9e-9 | -4.76 | 2.5e-7 | Table 4, BIRD dev |
+|  | fedavg_iid 4 | k2_iid 4 | +5.87 | 160 | 70 | 2.8e-9 |  |  | Table 6 |
 
 ### Spider test
 
-| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-|  | fedavg 4 | base 0 | -6.66 | 92 | 235 | 1.4e-15 | -8.34 | 2.4e-22 |
-|  | central 2 | central 3 | -0.70 | 85 | 100 | 0.30 |  |  |
-|  | fedavg 4 | central 3 | +0.32 | 113 | 106 | 0.69 | +1.02 | 0.17 |
-|  | base 0 | fedavg 1 | +4.38 | 165 | 71 | 8.5e-10 | +5.40 | 2.1e-14 |
-|  | central 2 | fedavg 2 | -1.63 | 106 | 141 | 0.03 |  |  |
-|  | fedavg 1 | fedavg 2 | +1.67 | 85 | 49 | 0.0024 | +2.05 | 2.3e-4 |
-|  | fedavg 2 | fedavg 3 | +0.61 | 61 | 48 | 0.25 | +0.94 | 0.082 |
-|  | k2 3 | fedavg 3 | -2.75 | 75 | 134 | 5.4e-5 | -1.16 | 0.085 |
-|  | fedavg 3 | fedavg 4 | +0.00 | 44 | 44 | 1.00 | -0.05 | 1.00 |
-|  | k2 4 | fedavg 4 | -3.49 | 75 | 150 | 6.4e-7 | -2.05 | 0.0022 |
-|  | fedavg 4 | fedavg 5 | -0.79 | 34 | 51 | 0.082 | -0.65 | 0.16 |
-|  | fedavg 2 | feddpo 3 | -0.51 | 157 | 168 | 0.58 | -2.00 | 0.02 |
-|  | fedavg 3 | feddpo 3 | -1.12 | 146 | 170 | 0.20 | -2.94 | 5.2e-4 |
-|  | k2 3 | feddpo 3 | -3.87 | 62 | 145 | 7.6e-9 | -4.10 | 2.3e-9 |
-|  | fedavg 4 | feddpo 4 | -1.40 | 146 | 176 | 0.11 | -3.54 | 3.6e-5 |
-|  | k2 4 | feddpo 4 | -4.89 | 61 | 166 | 2.1e-12 | -5.59 | 1.7e-15 |
-|  | fedavg 2 | k2 3 | +3.36 | 146 | 74 | 1.4e-6 | +2.10 | 0.0025 |
-|  | fedavg 3 | k2 3 | +2.75 | 134 | 75 | 5.4e-5 | +1.16 | 0.085 |
-|  | k0 3 | k2 3 | -0.23 | 119 | 124 | 0.80 | +1.58 | 0.047 |
-|  | central 3 | k2 4 | +3.17 | 161 | 93 | 2.4e-5 | +1.03 | 0.20 |
-|  | fedavg 1 | k2 4 | +5.77 | 196 | 72 | 1.9e-14 | +4.99 | 1.9e-11 |
-|  | fedavg 2 | k2 4 | +4.10 | 152 | 64 | 1.9e-9 | +2.94 | 7.6e-6 |
-|  | fedavg 3 | k2 4 | +3.49 | 142 | 67 | 2.3e-7 | +2.00 | 0.0019 |
-|  | fedavg 4 | k2 4 | +3.49 | 150 | 75 | 6.4e-7 | +2.05 | 0.0022 |
-|  | fedavg 5 | k2 4 | +4.28 | 165 | 73 | 2.3e-9 | +2.70 | 1.2e-4 |
-|  | feddpo 4 | k2 4 | +4.89 | 166 | 61 | 2.1e-12 | +5.59 | 1.7e-15 |
-|  | k2 3 | k2 4 | +0.74 | 48 | 32 | 0.093 | +0.84 | 0.079 |
-|  | k0 4 | k2 4 | +0.18 | 120 | 116 | 0.85 | +1.54 | 0.052 |
-|  | k3 4 | k2 4 | +0.23 | 73 | 68 | 0.74 | -0.23 | 0.74 |
-|  | fixed 4 | k2 4 | +0.18 | 58 | 54 | 0.78 | +0.98 | 0.064 |
-|  | fedavg 1 | k0 1 | +3.44 | 168 | 94 | 5.7e-6 | +0.28 | 0.75 |
-|  | central 2 | k0 2 | +1.45 | 173 | 142 | 0.091 |  |  |
-|  | fedavg 2 | k0 2 | +3.08 | 166 | 100 | 6.2e-5 | -0.56 | 0.51 |
-|  | central 3 | k0 3 | +2.66 | 184 | 127 | 0.0015 | -1.39 | 0.12 |
-|  | fedavg 3 | k0 3 | +2.98 | 170 | 106 | 1.4e-4 | -0.42 | 0.64 |
-|  | k2 3 | k0 3 | +0.23 | 124 | 119 | 0.80 | -1.58 | 0.047 |
-|  | fedavg 4 | k0 4 | +3.31 | 178 | 107 | 3.1e-5 | +0.51 | 0.56 |
-|  | k2 4 | k0 4 | -0.18 | 116 | 120 | 0.85 | -1.54 | 0.052 |
-|  | fedavg 4 | k3 4 | +3.26 | 146 | 76 | 3.0e-6 | +2.28 | 0.0011 |
-|  | k2 4 | k3 4 | -0.23 | 68 | 73 | 0.74 | +0.23 | 0.74 |
-|  | k0 4 | k3 4 | -0.05 | 133 | 134 | 1.00 | +1.77 | 0.029 |
-|  | fedavg 3 | fixed 3 | +2.93 | 138 | 75 | 1.9e-5 |  |  |
-|  | k2 3 | fixed 3 | +0.18 | 14 | 10 | 0.54 |  |  |
-|  | fedavg 4 | fixed 4 | +3.31 | 159 | 88 | 7.4e-6 | +1.07 | 0.15 |
-|  | feddpo 4 | fixed 4 | +4.71 | 154 | 53 | 1.3e-12 | +4.61 | 4.8e-12 |
-|  | k2 4 | fixed 4 | -0.18 | 54 | 58 | 0.78 | -0.98 | 0.064 |
-|  | fedavg 3 | rft 3 | +1.16 | 78 | 53 | 0.036 |  |  |
-|  | k2 3 | rft 3 | -1.59 | 76 | 110 | 0.015 |  |  |
-|  | fedavg 3 | fedavgp 3 | +0.74 | 51 | 35 | 0.11 |  |  |
-|  | k2 3 | fedavgp 3 | -2.01 | 83 | 126 | 0.0036 |  |  |
-|  | fedavg 4 | fedavgp 4 | +0.37 | 66 | 58 | 0.53 |  |  |
-|  | k2 4 | fedavgp 4 | -3.12 | 74 | 141 | 5.7e-6 |  |  |
-|  | fedavg 3 | pooled 3 | +2.37 | 159 | 108 | 0.0022 |  |  |
-|  | k2 3 | pooled 3 | -0.38 | 103 | 111 | 0.63 |  |  |
-|  | fedavg 4 | pooled 4 | +4.24 | 166 | 75 | 4.5e-9 | +2.42 | 0.0013 |
-|  | k2 4 | pooled 4 | +0.75 | 97 | 81 | 0.26 | +0.37 | 0.62 |
-|  | fedavg 3 | reaggq 3 | +3.07 | 141 | 75 | 8.4e-6 |  |  |
-|  | k2 3 | reaggq 3 | +0.32 | 18 | 11 | 0.26 |  |  |
-|  | fedavg 3 | reagge 3 | +2.23 | 132 | 84 | 0.0013 |  |  |
-|  | k2 3 | reagge 3 | -0.52 | 12 | 23 | 0.09 |  |  |
-|  | fedavg 1 | fedavg_iid 1 | -0.28 | 39 | 45 | 0.59 |  |  |
-|  | fedavg 2 | fedavg_iid 2 | +0.70 | 67 | 52 | 0.20 |  |  |
-|  | fedavg 3 | fedavg_iid 3 | +1.49 | 87 | 55 | 0.009 |  |  |
-|  | fedavg 1 | k0gold 1 | +4.24 | 172 | 81 | 1.1e-8 |  |  |
-|  | k0 1 | k0gold 1 | +0.80 | 90 | 73 | 0.21 |  |  |
-|  | fedavg 2 | k0gold 2 | +1.63 | 120 | 85 | 0.017 |  |  |
-|  | k0 2 | k0gold 2 | -1.45 | 84 | 115 | 0.033 |  |  |
-|  | fedavg 3 | nearest 3 | +2.37 | 125 | 74 | 3.7e-4 |  |  |
-|  | k2 3 | nearest 3 | -0.38 | 34 | 42 | 0.42 |  |  |
-|  | fedavg 3 | goldchosen 3 | +2.70 | 134 | 76 | 7.6e-5 |  |  |
-|  | k2 3 | goldchosen 3 | -0.05 | 38 | 39 | 1.00 |  |  |
-|  | fedavg 3 | wrfirst 3 | +2.56 | 131 | 76 | 1.6e-4 |  |  |
-|  | k2 3 | wrfirst 3 | -0.19 | 38 | 42 | 0.74 |  |  |
-|  | fedavg 4 | wrfirst 4 | +2.98 | 139 | 75 | 1.4e-5 |  |  |
-|  | k2 4 | wrfirst 4 | -0.51 | 17 | 28 | 0.14 |  |  |
-|  | fedavg 3 | strict 3 | +2.56 | 140 | 85 | 3.0e-4 |  |  |
-|  | k2 3 | strict 3 | -0.19 | 46 | 50 | 0.76 |  |  |
-|  | fedavg 3 | strictd 3 | +1.35 | 120 | 91 | 0.054 |  |  |
-|  | k2 3 | strictd 3 | -1.40 | 38 | 68 | 0.0046 |  |  |
-| DeepSeek-Coder-1.3B | base 0 | fedavg 1 | +8.15 | 393 | 218 | 1.4e-12 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 1 | fedavg 2 | +5.82 | 195 | 70 | 8.1e-15 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 2 | fedavg 3 | +0.98 | 80 | 59 | 0.089 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 3 | fedavg 4 | +0.00 | 58 | 58 | 1.00 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 2 | k2 3 | +5.26 | 192 | 79 | 5.0e-12 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 3 | k2 3 | +4.28 | 164 | 72 | 2.0e-9 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 4 | k2 4 | +5.40 | 184 | 68 | 1.6e-13 |  |  |
-| DeepSeek-Coder-1.3B | k2 3 | k2 4 | +1.12 | 79 | 55 | 0.047 |  |  |
-| Qwen2.5-Coder-0.5B | base 0 | fedavg 1 | +3.73 | 196 | 116 | 6.9e-6 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 1 | fedavg 2 | +2.47 | 112 | 59 | 6.2e-5 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 2 | fedavg 3 | +2.09 | 83 | 38 | 5.3e-5 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 3 | fedavg 4 | +1.40 | 71 | 41 | 0.0059 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 4 | fedavg 5 | +0.09 | 49 | 47 | 0.92 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 6 | fedavg 7 | -0.24 | 49 | 54 | 0.69 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 2 | k2 3 | +5.26 | 187 | 74 | 1.9e-12 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 3 | k2 3 | +3.17 | 154 | 86 | 1.3e-5 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 4 | k2 4 | +2.10 | 149 | 104 | 0.0056 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 5 | k2 4 | +2.01 | 140 | 97 | 0.0062 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 6 | k2 4 | +1.63 | 142 | 107 | 0.031 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 7 | k2 4 | +1.87 | 151 | 111 | 0.016 |  |  |
-| Qwen2.5-Coder-0.5B | k2 3 | k2 4 | +0.33 | 77 | 70 | 0.62 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 4 | k4 5 | +1.40 | 132 | 102 | 0.058 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 5 | k4 5 | +1.31 | 129 | 101 | 0.075 |  |  |
-| Qwen2.5-Coder-0.5B | k2 3 | k4 5 | -0.37 | 98 | 106 | 0.62 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 6 | k6 7 | +0.88 | 97 | 78 | 0.17 |  |  |
-| Qwen2.5-Coder-0.5B | fedavg 7 | k6 7 | +1.12 | 108 | 84 | 0.097 |  |  |
-| Qwen2.5-Coder-0.5B | k2 4 | k6 7 | -0.75 | 120 | 136 | 0.35 |  |  |
+| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS | Dùng ở |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+|  | fedavg 4 | base 0 | -6.66 | 92 | 235 | 1.4e-15 | -8.34 | 2.4e-22 | Table 3, Spider test |
+|  | fedavg 4 | central 3 | +0.32 | 113 | 106 | 0.69 | +1.02 | 0.17 | Table 3, Spider test |
+|  | fedavg 2 | fedavg 3 | +0.61 | 61 | 48 | 0.25 | +0.94 | 0.082 | text |
+|  | k2 3 | feddpo 3 | -3.87 | 62 | 145 | 7.6e-9 | -4.10 | 2.3e-9 | Table 4, Spider test |
+|  | fedavg 4 | feddpo 4 | -1.40 | 146 | 176 | 0.11 | -3.54 | 3.6e-5 | Table 3, Spider test |
+|  | k2 4 | feddpo 4 | -4.89 | 61 | 166 | 2.1e-12 | -5.59 | 1.7e-15 | Table 4, Spider test; Table S5, Spider test |
+|  | fedavg 2 | k2 3 | +3.36 | 146 | 74 | 1.4e-6 | +2.10 | 0.0025 | text |
+|  | fedavg 3 | k2 3 | +2.75 | 134 | 75 | 5.4e-5 | +1.16 | 0.085 | Table 4, Spider test |
+|  | k0 3 | k2 3 | -0.23 | 119 | 124 | 0.80 | +1.58 | 0.047 | text |
+|  | central 3 | k2 4 | +3.17 | 161 | 93 | 2.4e-5 | +1.03 | 0.20 | Table S5, Spider test |
+|  | fedavg 1 | k2 4 | +5.77 | 196 | 72 | 1.9e-14 | +4.99 | 1.9e-11 | Table S4, Spider test |
+|  | fedavg 2 | k2 4 | +4.10 | 152 | 64 | 1.9e-9 | +2.94 | 7.6e-6 | Table S4, Spider test |
+|  | fedavg 3 | k2 4 | +3.49 | 142 | 67 | 2.3e-7 | +2.00 | 0.0019 | Table S4, Spider test |
+|  | fedavg 4 | k2 4 | +3.49 | 150 | 75 | 6.4e-7 | +2.05 | 0.0022 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+|  | fedavg 5 | k2 4 | +4.28 | 165 | 73 | 2.3e-9 | +2.70 | 1.2e-4 | Table S4, Spider test |
+|  | k2 3 | k2 4 | +0.74 | 48 | 32 | 0.093 | +0.84 | 0.079 | Table S4, Spider test |
+|  | fedavg 4 | k0 4 | +3.31 | 178 | 107 | 3.1e-5 | +0.51 | 0.56 | text |
+|  | k2 4 | k0 4 | -0.18 | 116 | 120 | 0.85 | -1.54 | 0.052 | Table 4, Spider test |
+|  | fedavg 4 | k3 4 | +3.26 | 146 | 76 | 3.0e-6 | +2.28 | 0.0011 | text |
+|  | feddpo 4 | fixed 4 | +4.71 | 154 | 53 | 1.3e-12 | +4.61 | 4.8e-12 | text |
+|  | k2 4 | fixed 4 | -0.18 | 54 | 58 | 0.78 | -0.98 | 0.064 | Table 4, Spider test |
+|  | k2 3 | rft 3 | -1.59 | 76 | 110 | 0.015 |  |  | Table 4, Spider test |
+|  | fedavg 3 | fedavgp 3 | +0.74 | 51 | 35 | 0.11 |  |  | text |
+|  | k2 3 | fedavgp 3 | -2.01 | 83 | 126 | 0.0036 |  |  | Table 4, Spider test |
+|  | fedavg 4 | fedavgp 4 | +0.37 | 66 | 58 | 0.53 |  |  | text |
+|  | k2 4 | fedavgp 4 | -3.12 | 74 | 141 | 5.7e-6 |  |  | Table 4, Spider test |
+|  | k2 4 | pooled 4 | +0.75 | 97 | 81 | 0.26 | +0.37 | 0.62 | Table 4, Spider test |
+| DeepSeek-Coder-1.3B | fedavg 4 | k2 4 | +5.40 | 184 | 68 | 1.6e-13 |  |  | Table 5; Table S5, Spider test |
+| Qwen2.5-Coder-0.5B | fedavg 4 | k2 4 | +2.10 | 149 | 104 | 0.0056 |  |  | Table 5; Table S5, Spider test |
 
 ### Spider dev
 
-| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-|  | base 0 | fedavg 4 | +6.19 | 114 | 50 | 6.3e-7 | +9.67 | 4.7e-13 |
-|  | fedavg 4 | fedavg 5 | -0.97 | 25 | 35 | 0.25 | -0.78 | 0.37 |
-|  | fedavg 2 | feddpo 3 | -0.20 | 93 | 95 | 0.94 | -1.64 | 0.26 |
-|  | fedavg 3 | feddpo 3 | -0.68 | 82 | 89 | 0.65 | -2.03 | 0.14 |
-|  | fedavg 4 | feddpo 4 | -3.10 | 76 | 108 | 0.022 |  |  |
-|  | fedavg 3 | k2 3 | +1.84 | 68 | 49 | 0.096 | +2.32 | 0.034 |
-|  | feddpo 3 | k2 3 | +2.52 | 70 | 44 | 0.019 | +4.35 | 7.0e-5 |
-|  | rft 3 | k2 3 | +0.39 | 57 | 53 | 0.78 | +0.77 | 0.49 |
-|  | central 2 | k2 4 | +4.64 | 98 | 50 | 9.8e-5 | +3.97 | 0.0011 |
-|  | fedavg 4 | k2 4 | +2.51 | 72 | 46 | 0.021 | +2.42 | 0.027 |
-|  | fedavg 5 | k2 4 | +3.48 | 77 | 41 | 0.0012 | +3.20 | 0.0032 |
-|  | feddpo 4 | k2 4 | +5.61 | 94 | 36 | 3.7e-7 |  |  |
-|  | k2 3 | k2 4 | +2.61 | 42 | 15 | 4.6e-4 | +1.94 | 0.0078 |
-|  | k0 4 | k2 4 | +0.39 | 69 | 65 | 0.80 | +3.20 | 0.01 |
-|  | k3 4 | k2 4 | +1.16 | 47 | 35 | 0.22 | +0.49 | 0.65 |
-|  | fixed 4 | k2 4 | +1.45 | 38 | 23 | 0.072 | +0.97 | 0.25 |
-|  | fedavg 1 | k0 1 | +6.67 | 103 | 34 | 2.9e-9 | +2.23 | 0.058 |
-|  | fedavg 2 | k0 2 | +5.03 | 96 | 44 | 1.3e-5 | +1.07 | 0.40 |
-|  | fedavg 3 | k0 3 | +6.87 | 112 | 41 | 8.3e-9 | +3.10 | 0.016 |
-|  | central 2 | k0 4 | +4.25 | 98 | 54 | 4.5e-4 | +0.77 | 0.59 |
-|  | fedavg 4 | k0 4 | +2.12 | 84 | 62 | 0.082 | -0.78 | 0.58 |
-|  | fedavg 4 | k3 4 | +1.35 | 71 | 57 | 0.25 | +1.93 | 0.093 |
-|  | fedavg 4 | fixed 4 | +1.06 | 70 | 59 | 0.38 | +1.45 | 0.21 |
-|  | fedavg 2 | rft 3 | +1.93 | 34 | 14 | 0.0055 | +1.94 | 0.0037 |
-|  | fedavg 3 | rft 3 | +1.45 | 38 | 23 | 0.072 | +1.55 | 0.06 |
-|  | fedavg 3 | pooled 3 | +3.77 | 99 | 60 | 0.0025 |  |  |
-|  | fedavg 4 | pooled 4 | +3.19 | 88 | 55 | 0.0072 |  |  |
-|  | fedavg 3 | reaggq 3 | +1.55 | 69 | 53 | 0.17 |  |  |
-|  | k2 3 | reaggq 3 | -0.29 | 6 | 9 | 0.61 |  |  |
-|  | fedavg 3 | reagge 3 | +2.23 | 66 | 43 | 0.035 |  |  |
-|  | k2 3 | reagge 3 | +0.39 | 14 | 10 | 0.54 |  |  |
-|  | fedavg 3 | strict 3 | +1.74 | 72 | 54 | 0.13 | +2.81 | 0.016 |
-|  | k2 3 | strict 3 | -0.10 | 35 | 36 | 1.00 | +0.49 | 0.64 |
-|  | fedavg 3 | strictd 3 | +1.64 | 78 | 61 | 0.17 | +2.90 | 0.015 |
-|  | k2 3 | strictd 3 | -0.20 | 33 | 35 | 0.90 | +0.58 | 0.57 |
-| DeepSeek-Coder-1.3B | base 0 | fedavg 4 | +11.60 | 195 | 75 | 1.8e-13 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 3 | k2 3 | +3.67 | 85 | 47 | 0.0012 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 4 | k2 4 | +5.32 | 96 | 41 | 3.0e-6 |  |  |
-| DeepSeek-Coder-1.3B | k2 3 | k2 4 | +2.03 | 49 | 28 | 0.022 |  |  |
-| Qwen2.5-Coder-0.5B | base 0 | fedavg 4 | +4.55 | 123 | 76 | 0.0011 | +5.41 | 6.5e-5 |
-| Qwen2.5-Coder-0.5B | fedavg 4 | fedavg 5 | -0.29 | 24 | 27 | 0.78 | -0.29 | 0.77 |
-| Qwen2.5-Coder-0.5B | fedavg 3 | k2 3 | +4.36 | 80 | 35 | 3.3e-5 | +3.48 | 9.6e-4 |
-| Qwen2.5-Coder-0.5B | fedavg 4 | k2 4 | +5.32 | 91 | 36 | 1.1e-6 | +3.68 | 4.8e-4 |
-| Qwen2.5-Coder-0.5B | fedavg 5 | k2 4 | +5.61 | 100 | 42 | 1.2e-6 | +3.97 | 3.9e-4 |
-| Qwen2.5-Coder-0.5B | k2 3 | k2 4 | +1.74 | 46 | 28 | 0.047 | +0.78 | 0.37 |
-| Qwen2.5-Coder-0.5B | fedavg 4 | k4 5 | +3.38 | 83 | 48 | 0.0028 | +2.90 | 0.0095 |
-| Qwen2.5-Coder-0.5B | fedavg 5 | k4 5 | +3.67 | 88 | 50 | 0.0015 | +3.19 | 0.0061 |
-| Qwen2.5-Coder-0.5B | fedavg 6 | k6 7 | +3.29 | 68 | 34 | 9.9e-4 | +2.81 | 0.0042 |
-| Qwen2.5-Coder-0.5B | fedavg 7 | k6 7 | +4.54 | 83 | 36 | 2.0e-5 | +3.87 | 1.7e-4 |
+| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS | Dùng ở |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+|  | fedavg 4 | k2 4 | +2.51 | 72 | 46 | 0.021 | +2.42 | 0.027 | Table 7, Spider dev |
+|  | k0 4 | k2 4 | +0.39 | 69 | 65 | 0.80 | +3.20 | 0.01 | Table 7, Spider dev |
 
 ### Spider-Syn
 
-| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-|  | base 0 | fedavg 4 | +2.32 | 106 | 82 | 0.093 | +5.61 | 4.5e-5 |
-|  | central 2 | k2 4 | +2.13 | 91 | 69 | 0.097 | +2.42 | 0.057 |
-|  | fedavg 4 | k2 4 | +3.87 | 86 | 46 | 6.3e-4 | +3.67 | 4.2e-4 |
-|  | k0 4 | k2 4 | +0.87 | 90 | 81 | 0.54 | +4.16 | 0.0014 |
-|  | fixed 4 | k2 4 | +2.22 | 48 | 25 | 0.0095 | +1.45 | 0.082 |
-|  | central 2 | k0 4 | +1.26 | 107 | 94 | 0.40 | -1.74 | 0.22 |
-|  | fedavg 4 | k0 4 | +3.00 | 104 | 73 | 0.024 | -0.49 | 0.76 |
-|  | fedavg 4 | fixed 4 | +1.65 | 84 | 67 | 0.19 | +2.22 | 0.049 |
-| DeepSeek-Coder-1.3B | base 0 | fedavg 4 | +11.22 | 206 | 90 | 1.3e-11 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 3 | k2 3 | +3.87 | 103 | 63 | 0.0024 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 4 | k2 4 | +4.26 | 110 | 66 | 0.0011 |  |  |
+| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS | Dùng ở |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+|  | fedavg 4 | k2 4 | +3.87 | 86 | 46 | 6.3e-4 | +3.67 | 4.2e-4 | Table 7, Spider-Syn |
+|  | k0 4 | k2 4 | +0.87 | 90 | 81 | 0.54 | +4.16 | 0.0014 | Table 7, Spider-Syn |
 
 ### Spider-Realistic
 
-| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-|  | base 0 | fedavg 4 | +2.56 | 49 | 36 | 0.19 | +7.68 | 9.3e-5 |
-|  | central 2 | k2 4 | +3.34 | 47 | 30 | 0.068 | +3.34 | 0.068 |
-|  | fedavg 4 | k2 4 | +2.75 | 39 | 25 | 0.10 | +3.34 | 0.036 |
-|  | k0 4 | k2 4 | -0.79 | 32 | 36 | 0.72 | +5.11 | 0.0067 |
-|  | fixed 4 | k2 4 | -0.20 | 15 | 16 | 1.00 | +0.98 | 0.47 |
-|  | central 2 | k0 4 | +4.13 | 53 | 32 | 0.029 | -1.77 | 0.44 |
-|  | fedavg 4 | k0 4 | +3.54 | 51 | 33 | 0.063 | -1.77 | 0.40 |
-|  | fedavg 4 | fixed 4 | +2.95 | 46 | 31 | 0.11 | +2.36 | 0.21 |
-| DeepSeek-Coder-1.3B | base 0 | fedavg 4 | +12.80 | 105 | 40 | 6.5e-8 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 3 | k2 3 | +5.31 | 50 | 23 | 0.0021 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 4 | k2 4 | +5.31 | 52 | 25 | 0.0028 |  |  |
+| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS | Dùng ở |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+|  | fedavg 4 | k2 4 | +2.75 | 39 | 25 | 0.10 | +3.34 | 0.036 | Table 7, Spider-Realistic |
+|  | k0 4 | k2 4 | -0.79 | 32 | 36 | 0.72 | +5.11 | 0.0067 | Table 7, Spider-Realistic |
 
 ### Spider-DK
 
-| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-|  | base 0 | fedavg 4 | -0.56 | 44 | 47 | 0.83 |  |  |
-|  | central 2 | k2 4 | +2.99 | 50 | 34 | 0.10 |  |  |
-|  | fedavg 4 | k2 4 | +3.92 | 46 | 25 | 0.017 |  |  |
-|  | k0 4 | k2 4 | -3.55 | 26 | 45 | 0.032 |  |  |
-|  | fixed 4 | k2 4 | +0.93 | 16 | 11 | 0.44 |  |  |
-|  | central 2 | k0 4 | +6.54 | 66 | 31 | 4.9e-4 |  |  |
-|  | fedavg 4 | k0 4 | +7.47 | 64 | 24 | 2.4e-5 |  |  |
-|  | fedavg 4 | fixed 4 | +2.99 | 39 | 23 | 0.056 |  |  |
-| DeepSeek-Coder-1.3B | base 0 | fedavg 4 | +3.74 | 65 | 45 | 0.07 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 3 | k2 3 | +6.92 | 48 | 11 | 1.2e-6 |  |  |
-| DeepSeek-Coder-1.3B | fedavg 4 | k2 4 | +6.91 | 55 | 18 | 1.7e-5 |  |  |
+| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS | Dùng ở |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+|  | fedavg 4 | k2 4 | +3.92 | 46 | 25 | 0.017 |  |  | Table 7, Spider-DK |
+|  | k0 4 | k2 4 | -3.55 | 26 | 45 | 0.032 |  |  | Table 7, Spider-DK |

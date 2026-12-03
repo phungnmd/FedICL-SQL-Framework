@@ -3,7 +3,7 @@
 #                   waits for its result prints as ?? (STRICT=1, used by submit, stops on it)
 #                   and a guess written with \expect{value} prints as value?? and counts the same
 #   make numbers    macros, tables and settings from the committed results and configs, and
-#                   generated/results.md, every committed result in one file
+#                   generated/results.md, the results the paper uses in one file
 #   make figures    the result charts and copies of the diagrams
 #                   (drawn in paper/figures, rendered there with render.py)
 #   make floats     every table and figure on its own, for reading the cells
