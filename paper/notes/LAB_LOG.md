@@ -15,11 +15,21 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   installed: written for 8-page conference papers, about 1,800 lines of
   rules with word lists, and a workflow that drafts the whole paper
   first.
-- Choices in the outline: four contributions (`CLAIMS.md`, section 2,
-  still lists three); the test-suite table belongs to RQ1 and becomes
-  Table 3, the ablation Table 5 (`CLAIMS.md` renumbered); the outline
-  is written in Vietnamese so that no line of it can pass into the
-  English text.
+- Choices in the outline, after it was read against the advisor's own
+  outline and problem formulation the same day: three contributions as
+  in `CLAIMS.md`, section 2 (the advisor's outline has four; two
+  bullets of evaluation or three of one pipeline would pad the list);
+  the Introduction follows the advisor's order (motivation, challenges,
+  gap, objective and idea, contributions, roadmap), with the framework
+  and the results said in the contributions only; the objective is
+  written per round, since the loss and the weights of a preference
+  round depend on the round's global model and no single optimum
+  exists for the whole run; the test-suite table belongs to RQ2
+  (partitions, models, evaluation sets) and is Table 4, the ablation
+  Table 5 (`CLAIMS.md` renumbered, D4 moved to block D); the scope
+  paragraph says that a label compares results on one database. The
+  outline is written in Vietnamese so that no line of it can pass into
+  the English text.
 - Order of writing: the Introduction first, read by the owner, then the
   other sections (`WRITING_PLAN.md`, section 1).
 - The writing page (owner, the same day): the paper by four content

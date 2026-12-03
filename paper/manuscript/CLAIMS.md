@@ -60,7 +60,7 @@ result.
 
 ## 3. Claims
 
-### A. Effectiveness (RQ1; Section 6.1, Tables 2 and 3, Figs. 3 and 4)
+### A. Effectiveness (RQ1; Section 6.1, Table 2, Figs. 3 and 4)
 
 | # | Claim | Evidence | Limit |
 |---|---|---|---|
@@ -76,9 +76,8 @@ result.
 | C5 | Where the removed errors go | Of the execution errors of FedAvg SFT: BIRD 75 correct, 107 incorrect result, 86 stay; Spider 67, 51, 55 | Counts; no causal claim |
 | C6 | The labels improve at every client | From the samples of the first to those of the second preference round, the share of correct samples rises at each client by 18.0 to 22.9 points on BIRD and 10.5 to 13.8 on Spider; execution errors fall by 23.5 to 29.4 and 7.5 to 12.3 (Table S6). Without the preference term (BIRD): correct +8.8 to +9.9 | Every client. A measure of the labeling step, not of EX |
 | C7 | What execution can label differs by client | Spider client 4: 1,648 of 3,479 training questions on databases without rows; 1,178 of its questions yield pairs. Client 3: 111 such questions; the others none; BIRD none | Counts and what they mean: a client contributes pairs where execution informs, and its pair count weights it |
-| D4 | The gain holds on Spider dev and its variants, under EX and TS | EX gain at 4 rounds: dev +2.51, Syn +3.87, Realistic +2.75, DK +3.92. TS gain: dev +2.42, Syn +3.67, Realistic +3.34 (Table 3) | All four sets, both metrics. Not a robustness claim: both models lose about 15 points from Spider dev to Spider-Syn |
 
-### B. Components (RQ3; Section 6.3, Tables 5 and 3)
+### B. Components (RQ3; Section 6.3, Tables 5 and 4)
 
 | # | Claim | Evidence | Limit |
 |---|---|---|---|
@@ -86,7 +85,7 @@ result.
 | B2 | The second preference round adds | BIRD +2.54; Spider +0.74 (Table S4) | BIRD only |
 | B3 | Without the NLL term the preference round lowers accuracy on Spider | Spider at 3 rounds 73.59, 3.87 below the method and below its start (74.10); with the pairs and reference of the first round at 4 rounds the term adds 4.71 on Spider and 0.65 on BIRD. BIRD at 3 rounds 1.24 below, and above its start by 2.28 | Spider only. On BIRD the effect of the term is not separated |
 | B4 | The preference term removes execution errors that training on the correct samples alone leaves | BIRD at 4 rounds without it 45.24, 3.52 below; that row is itself 2.67 above FedAvg SFT; execution errors 228 against 128; incorrect results 612 against 658, more with the method. At 3 rounds: BIRD 248 against 102 errors, Spider 153 against 99 | The error counts carry the claim; on BIRD after 4 rounds EX is 3.52 lower without the term. The incorrect results are reported beside the error counts |
-| B5 | Without the warm-up rounds the method is lower after 4 rounds | BIRD dev EX 45.70, 3.06 below. TS on Spider dev, Syn, Realistic 3.20, 4.16, 5.11 below (Table 3), where EX is level (Spider test 78.02, 78.20, 77.97 with 0, 2, 3 warm-up rounds). Spider-DK EX is higher without them (67.10 against 63.55). Notes only: BIRD at 3 rounds 0.91 below | After 4 rounds: 3.06 EX on BIRD dev, 3.20 TS on Spider dev. No EX claim on Spider. Only between rows of equal total rounds, and not for every round |
+| B5 | Without the warm-up rounds the method is lower after 4 rounds | BIRD dev EX 45.70, 3.06 below. TS on Spider dev, Syn, Realistic 3.20, 4.16, 5.11 below (Table 4), where EX is level (Spider test 78.02, 78.20, 77.97 with 0, 2, 3 warm-up rounds). Spider-DK EX is higher without them (67.10 against 63.55). Notes only: BIRD at 3 rounds 0.91 below | After 4 rounds: 3.06 EX on BIRD dev, 3.20 TS on Spider dev. No EX claim on Spider. Only between rows of equal total rounds, and not for every round |
 | B6 | The weights of the server average do not matter | Weights by questions or equal instead of by pairs move EX after one preference round by at most 0.20 on BIRD and 0.52 on Spider | One sentence, in points |
 | B7 | Aggregation loses little against the preference rounds at one site | Spider test 78.95 at one site against 78.20 federated (97 questions against 81) | Spider test only. Close to the one-site run, not equal to it |
 | B9 | The training settings of the preference rounds do not account for the gain | FedAvg SFT at those settings: BIRD 43.16 and 43.09 at 3 and 4 rounds, the method 3.06 and 5.67 above; Spider 75.45 and 75.08, the method 2.01 and 3.12 above | With Table 5 |
@@ -98,13 +97,14 @@ the method 41.59 TS against FedAvg SFT 36.70 (4.89), and without warm-up
 rounds 37.87 (3.72 below the method). Correct predictions on other
 tables or columns than the gold SQL: BIRD 191 against 136 under EX.
 
-### D. Partitions and models (RQ2; Section 6.2, Table 4)
+### D. Partitions, models and evaluation sets (RQ2; Section 6.2, Tables 3 and 4)
 
 | # | Claim | Evidence | Limit |
 |---|---|---|---|
 | D1 | A smaller model | Qwen2.5-Coder-0.5B on Spider test: 66.19 against 64.09, +2.10 | No claim on how the gain scales with model size |
 | D2 | A model of another family | DeepSeek-Coder-1.3B on Spider test: 76.20 against 70.80, +5.40 | One model of another family |
 | D3 | Other partitions of BIRD train | IID over databases: 48.37 against 42.50, +5.87 on BIRD dev. Alpha 0.5 with 5 and with 10 clients: waits | Each partition with a committed row |
+| D4 | The gain holds on Spider dev and its variants, under EX and TS | EX gain at 4 rounds: dev +2.51, Syn +3.87, Realistic +2.75, DK +3.92. TS gain: dev +2.42, Syn +3.67, Realistic +3.34 (Table 4) | All four sets, both metrics. Not a robustness claim: both models lose about 15 points from Spider dev to Spider-Syn |
 
 ### E. Cost (RQ4; Section 6.4, Table 6)
 

@@ -1687,10 +1687,14 @@ def build_page(sections_dir: Path, out_dir: Path) -> tuple[str, dict]:
     contrib = None
     for p in papers:
         for para in p.paras:
-            if para.pid == "1.7":
+            # The contributions are the Introduction line that opens with the word and holds a
+            # nested list; its id moves when the outline of the Introduction changes.
+            if (contrib is None and para.pid.startswith("1.") and para.children
+                    and (para.lead or para.body or "").lstrip().lower().startswith("contributions")):
                 contrib = para
-    if contrib is None or not contrib.children:
-        raise OutlineError("Không tìm thấy danh sách contributions (mục 1.7 với list con) trong dàn ý.")
+    if contrib is None:
+        raise OutlineError("Không tìm thấy danh sách contributions (một dòng của Introduction mở bằng "
+                           "'Contributions' và có list con) trong dàn ý.")
 
     # Open
     open_lists = [b for b in known["open"].blocks if b.kind == "list"]
@@ -1734,7 +1738,7 @@ def build_page(sections_dir: Path, out_dir: Path) -> tuple[str, dict]:
                     "".join(f'<p class="story">{inline(b.text)}</p>' if b.kind == "para" else render_blocks([b])
                             for b in story_blocks)))
     p1.append(panel("f-contrib", "Contributions",
-                    f'<p class="muted small">Theo dòng 1.7 của dàn ý: {inline(contrib.lead or "")}{esc(contrib.lead_punct)} {inline(contrib.body)}</p>'
+                    f'<p class="muted small">Theo dòng {esc(contrib.pid)} của dàn ý: {inline(contrib.lead or "")}{esc(contrib.lead_punct)} {inline(contrib.body)}</p>'
                     + f'<div class="prose-block contrib-wrap">{render_items(contrib.children, contrib.children_ordered)}</div>'))
     p1.append(panel("f-rq", inline(re.sub(r"^\d+\.\s*", "", known["rq"].title)), render_blocks(known["rq"].blocks)))
     p1.append(panel("f-pf", inline(re.sub(r"^\d+\.\s*", "", known["pf"].title)),
