@@ -94,3 +94,21 @@ mô tả method khác với method thật:
    thành đo chi phí thêm.
 3. Method có warm-up rounds trước preference rounds, và warm-up là một
    kết quả chính, nên hình minh họa cần có bước này.
+
+## Cho email report tới thầy
+
+Trạng thái (2026-12-04): chưa gửi. Gửi cùng email report tới, trước khi
+viết v2. Ba điểm ở mục trên, cộng những chỗ outline v2 khác outline của
+thầy và lý do:
+
+| Outline của thầy | Outline v2 | Lý do, một câu cho email |
+|---|---|---|
+| 4 contributions | 3: nguồn supervision (execution ở client), framework FedExec-SQL, bằng chứng thực nghiệm | Contribution 2 và 3 của thầy (pair construction, local DPO cộng aggregation) là các bước của một framework; communication không đổi so với FedAvg SFT nên không thành contribution |
+| θ* = argmin Σ p_k L_k | θ* = argmax EX trên database chưa dùng để train; training objective F^t viết theo round | p_k và L_k đổi giữa warm-up và preference round, và phụ thuộc global model của round; label của một sample chính là EX của nó trên database train |
+| y là gold SQL "if available"; một database mỗi client | Gold SQL bắt buộc; mỗi client giữ nhiều database | Không có gold SQL thì không label được |
+| Problem formulation trong Methodology | Section Preliminaries riêng: formulation, FedAvg với LoRA, DPO | Theo văn phong bài mẫu số 4; Method chỉ còn các bước của framework |
+| RQ3 cost "giảm bao nhiêu", RQ4 components | RQ3 components, RQ4 chi phí thêm | GPU time ở client tăng 27% (BIRD) và 12% (Spider); communication bằng FedAvg SFT |
+| RQ2 heterogeneity | RQ2 gồm partition (IID, alpha 0.1, alpha 0.5 với 5 và 10 client), khác biệt giữa client về phần execution label được, đổi trọng số average; thêm model và tập Spider khác | Method không có cơ chế riêng cho heterogeneity; bài cho thấy gain giữ dưới non-IID và FedAvg theo số pair là đủ |
+| Gap "naive aggregation" | Bỏ khỏi gap; thành future work | Method không giải vấn đề này |
+| Hình minh họa của thầy | Giữ Fig. 1 và Fig. 2 của v1 | Hình của thầy thiếu warm-up, ghi "DPO + SFT", và đánh dấu tick cho kết quả sai |
+| 5 limitations, 6 extensions | Một đoạn phạm vi và future work trong Discussion | Chỉ giữ những mục liên quan đến bài |
