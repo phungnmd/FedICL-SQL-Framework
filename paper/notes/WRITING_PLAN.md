@@ -102,8 +102,12 @@ line, so that the page can pair text and outline. After a section is
 written, built and committed, or after the outline changes, a subagent
 on Opus runs the generator and publishes to the same Artifact; the
 statuses it shows are those of `OUTLINE.md`, sections 0 and 1, which
-the main session keeps current. Artifact: (address added at the first
-publish).
+the main session keeps current. Artifact:
+<https://claude.ai/artifact/G4h3EArkJkuh9gp3gDvB5R> (private; first
+published 2026-12-03). An update reads the Artifact, then publishes
+`paper/notes/writing_page/index.html` with that address as `url`, the
+folder as `root` and every file under `figures/` and `pages/` in
+`files`.
 
 Numbers: `make numbers` writes one macro per cell and one `tab_*.tex`
 per table from the committed evaluations (`tools/paper_numbers.py`; a
