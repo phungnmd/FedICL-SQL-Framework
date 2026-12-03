@@ -158,6 +158,14 @@ deviate.
   only when the owner asks, from committed results, through
   `paper/notes/tools/overview_results.py`; each update sets its
   `Cập nhật` stamp and adds a line to its update log.
+- The writing page shows the manuscript by phase (frame, paragraph
+  outline, written paragraphs, laid-out paper). It is generated, never
+  edited by hand, by `paper/notes/tools/writing_page.py` from
+  `paper/manuscript/OUTLINE.md`, the sections and the build, and it is
+  published as the owner's private Artifact. While the paper is being
+  written, a subagent on Opus runs the generator and publishes to that
+  same Artifact after each section or change of the outline
+  (`paper/notes/WRITING_PLAN.md`, section 4).
 
 ## Writing
 

@@ -91,6 +91,20 @@ the owner to `REVIEW_NOTES.md`, a reviewer question to
 `REBUTTAL_NOTES.md`; how the text reads is fixed in the text. A report
 in `cold_reviews/` is deleted once its findings are placed.
 
+The writing page (owner, 2026-12-03): the owner follows the paper on a
+private Artifact with four phases: the frame, the paragraph outline,
+the written paragraphs beside their outline lines, and the laid-out
+pages. `python3 paper/notes/tools/writing_page.py` writes it to
+`paper/notes/writing_page/` (generated, not committed) from
+`OUTLINE.md`, `sections/*.tex` and `build/`. A paragraph of version 2
+carries the comment `%% P <id>` before it, with the id of its outline
+line, so that the page can pair text and outline. After a section is
+written, built and committed, or after the outline changes, a subagent
+on Opus runs the generator and publishes to the same Artifact; the
+statuses it shows are those of `OUTLINE.md`, sections 0 and 1, which
+the main session keeps current. Artifact: (address added at the first
+publish).
+
 Numbers: `make numbers` writes one macro per cell and one `tab_*.tex`
 per table from the committed evaluations (`tools/paper_numbers.py`; a
 row enters by one line in `ARMS` of

@@ -5,26 +5,51 @@ của mentor cho v1 (`paper/notes/MENTOR_FEEDBACK_V1.md`); v1 ở commit
 `a314656`. Claim id (A1 đến E2) là của `CLAIMS.md`. Dàn ý nói mỗi đoạn
 làm gì và dùng gì; nó không phải câu chữ của bài.
 
-Trạng thái: chờ owner duyệt (lập 2026-12-03). Chưa viết đoạn nào của v2.
+## 0. Các phase
+
+Bài đi qua bốn phase; mỗi phase làm nội dung rõ thêm một mức. Trạng
+thái là một trong: xong, chờ duyệt, đang làm, chưa bắt đầu.
+
+| # | Phase | Nội dung của phase | Trạng thái |
+|---|---|---|---|
+| 1 | Khung bài | Bài nói gì: câu chuyện, contributions, bốn research question, problem formulation, cấu trúc section và ngân sách trang | chờ duyệt |
+| 2 | Dàn ý từng đoạn | Mỗi đoạn của bài một dòng: ý của đoạn và thứ nó dùng (float, claim, citation) | chờ duyệt |
+| 3 | Viết từng đoạn | Văn của từng đoạn, đặt cạnh dòng dàn ý của nó; Introduction viết trước | chưa bắt đầu |
+| 4 | Trình bày bài | Bài đã dàn trang: hình, bảng, phương trình, số trang so với trần 22, format của CMC | chưa bắt đầu |
+
+Ở phase 3, mỗi đoạn trong `sections/*.tex` mang một dòng comment
+`%% P <id>` ngay trước nó, với id của dòng dàn ý (ví dụ `%% P 1.3`,
+`%% P A` cho abstract), để trang viết bài (Artifact, sinh bởi
+`paper/notes/tools/writing_page.py`) ghép văn với dàn ý.
+
+## Câu chuyện
+
+Trong federated Text-to-SQL, client giữ các database mà federated
+fine-tuning chưa từng chạy một query nào trên đó. Chạy chính các query
+của model trên những database này cho ra ví dụ correct và incorrect mà
+chỉ client label được. Train trên các ví dụ đó, sau các warm-up round
+có giám sát, nâng model chung, còn client không upload gì thêm so với
+trước.
 
 ## 1. Cấu trúc và ngân sách trang
 
 Trần 22 trang (owner, 2026-12-03; phí gồm 15 trang, 100 USD mỗi trang
 thêm). Cột v1 đo từ `build/main.pdf` (19 trang); cột v2 là ước lượng.
+Trạng thái của một section: dàn ý, đang viết, đã viết, đã check.
 
-| # | Section | Subsections | Floats | v1 | v2 |
-|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | 0.9 | 0.9 |
-| 1 | Introduction | không chia | Fig. 1 | 2.0 | 2.0 |
-| 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.5 |
-| 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (trong Method) | 1.0 |
-| 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.5 |
-| 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 |
-| 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Table 2 đến 6, Fig. 3, Fig. 4 | 5.3 | 5.5 |
-| 7 | Discussion | không chia | | 0.6 | 0.7 |
-| 8 | Conclusion | không chia | | 0.3 | 0.3 |
-|   | Statements, references | | | 3.5 | 3.8 |
-|   | Tổng | | | 18.8 | 22.0 |
+| # | Section | Subsections | Floats | v1 | v2 | Trạng thái |
+|---|---|---|---|---|---|---|
+|   | Title, abstract, keywords | | | 0.9 | 0.9 | dàn ý |
+| 1 | Introduction | không chia | Fig. 1 | 2.0 | 2.0 | dàn ý |
+| 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.5 | dàn ý |
+| 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (trong Method) | 1.0 | dàn ý |
+| 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.5 | dàn ý |
+| 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | dàn ý |
+| 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Table 2 đến 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | dàn ý |
+| 7 | Discussion | không chia | | 0.6 | 0.7 | dàn ý |
+| 8 | Conclusion | không chia | | 0.3 | 0.3 | dàn ý |
+|   | Statements, references | | | 3.5 | 3.8 | v1 |
+|   | Tổng | | | 18.8 | 22.0 |  |
 
 Ước lượng chạm trần, không dư. Phần tăng: Related work (+0.5), Method
 với Algorithm 1 và ví dụ đi qua từng bước (+1.9 so với phần method của
