@@ -4,6 +4,25 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-03: paragraph outline of version 2, before any text
+
+- Owner: version 1 had too many errors and read badly; version 2 is
+  planned first. `paper/manuscript/OUTLINE.md` now holds a page budget
+  (version 1 measured at 18.8 pages; version 2 estimated at 22.0, the
+  cap) and one line for each paragraph of the paper. It waits for the
+  owner's approval; no text of version 2 is written.
+- The skill `ml-paper-writing` (Orchestra-Research) was read and not
+  installed: written for 8-page conference papers, about 1,800 lines of
+  rules with word lists, and a workflow that drafts the whole paper
+  first.
+- Choices in the outline: four contributions (`CLAIMS.md`, section 2,
+  still lists three); the test-suite table belongs to RQ1 and becomes
+  Table 3, the ablation Table 5 (`CLAIMS.md` renumbered); the outline
+  is written in Vietnamese so that no line of it can pass into the
+  English text.
+- Order of writing: the Introduction first, read by the owner, then the
+  other sections (`WRITING_PLAN.md`, section 1).
+
 ## 2026-12-03: why version 1 read badly; the notes no longer supply wording
 
 - Measured on version 1 (`a314656`): runs of 6 words shared with

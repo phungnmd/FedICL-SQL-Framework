@@ -11,14 +11,23 @@ rewrites a section. Agents only read: an isolated `cold-session` on Opus
 reads the PDF of a finished section or of a full draft, and a helper on
 Opus may run the cited-work audit.
 
-A section goes: read its sources, write it, `make` and `make lint`,
-check its claims against `CLAIMS.md`, cold read of the PDF, fix what
-matters, commit. The paper is complete before it is trimmed.
+The plan comes before the text. `OUTLINE.md` holds the page budget and
+one line for each paragraph of the paper (its point and what it uses);
+the owner approves it, and a paragraph that changes its point changes
+there first. The Introduction is written first and read by the owner
+before the other sections; then Preliminaries and Method, Setup,
+Results, Related work, Discussion, Conclusion, Abstract.
+
+A section goes: read its sources, write it from its lines of the
+outline, `make` and `make lint`, check its claims against `CLAIMS.md`,
+cold read of the PDF, fix what matters, commit. The paper is complete
+before it is trimmed.
 
 ## 2. Sources of a section
 
-- `OUTLINE.md` (the section, its floats, its research question) and
-  `TERMS.md`.
+- `OUTLINE.md` (the paragraphs of the section, its floats, its research
+  question) and `TERMS.md`. The outline is in Vietnamese: it says what
+  a paragraph does and gives no sentence of the paper.
 - The sections already written, and the numbers and tables of
   `generated/` (`numbers.md`, `settings.md`, `tab_*.tex`).
 - For the method and the setup, the code
@@ -42,11 +51,6 @@ response to reviewers, not for writing.
   examples that only the client can label; training on them after a
   supervised warm-up improves the shared model, and the client uploads
   nothing more than before.
-- Introduction: the task and why it is trained across organizations;
-  what federated fine-tuning learns from and what it leaves unused (the
-  challenges and the gap, as prose); the idea, with Fig. 1; the
-  framework in brief; the headline result; the contributions, each
-  pointing to its section; the roadmap.
 - A section or subsection opens with what it does and why the reader
   needs it; a section has a short preamble before its first subsection.
 - A step of the method: what the client or the server does, why, how
