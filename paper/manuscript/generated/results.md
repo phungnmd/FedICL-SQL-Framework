@@ -8,7 +8,52 @@ Mặc định, trừ khi bảng ghi khác: model Qwen2.5-Coder-1.5B-Instruct, tr
 
 Cột: EX và các mức độ khó (%); TS là test-suite accuracy (suite chính thức trên Spider dev, Spider-Syn, Spider-Realistic; suite sinh riêng, chỉ để trong notes, trên BIRD dev và Spider test); Err là execution error (gồm output bị cắt); Wrong là incorrect result; Δ là chênh lệch EX theo điểm; Chỉ b, Chỉ a là số câu chỉ một trong hai dòng đúng; p là exact McNemar hai phía, chưa hiệu chỉnh Holm (bài chỉ in p ở bảng test của Supplementary). `--` là row bài cần nhưng chưa commit.
 
-Mục lục: 1 Các line; 2 Setup; 3 Kết quả chính; 4 Theo round; 5 Component; 6 Partition; 7 Model; 8 Spider dev và biến thể; 9 Training seed; 10 Label và pair theo client; 11 Số đếm và chi phí; 12 Mọi row bài dùng; 13 Mọi so sánh bài dùng.
+Mục lục: 0 Tóm tắt; 1 Các line; 2 Setup; 3 Kết quả chính; 4 Theo round; 5 Component; 6 Partition; 7 Model; 8 Spider dev và biến thể; 9 Training seed; 10 Label và pair theo client; 11 Số đếm và chi phí; 12 Mọi row bài dùng; 13 Mọi so sánh bài dùng.
+
+## 0. Tóm tắt
+
+### Method
+
+- Warm-up round (2): FedAvg SFT, mỗi client train NLL trên gold SQL, server average adapter theo số câu hỏi.
+- Preference round (2): mỗi client sample 10 query cho mỗi câu hỏi từ global model của round (temperature 1), execute sample và gold SQL trên database của mình. Sample cùng kết quả với gold SQL là correct; còn lại là incorrect (execution error hoặc incorrect result).
+- Câu hỏi có cả sample correct và incorrect cho 2 pair. Loss local: DPO term (beta 0.1, reference là global model của round) cộng NLL term trên sample correct (lambda 1).
+- Server average adapter theo số pair. Client chỉ upload adapter và số pair, như FedAvg SFT; sample, label và pair ở lại client.
+- Setup mặc định: Qwen2.5-Coder-1.5B-Instruct, LoRA rank 16, 5 client non-IID (alpha 0.1), 4 round. So sánh luôn ở cùng tổng số round.
+
+### Phát hiện chính
+
+Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn của claim), mục có số chi tiết. Δ tính theo điểm EX.
+
+- Method cao hơn FedAvg SFT sau cùng 4 round: BIRD dev 48.76 so với 42.57 (+6.19), Spider test 78.20 so với 74.71 (+3.49) (A1; mục 3).
+- Method cũng cao hơn centralized SFT trên dữ liệu gộp (+5.47 BIRD, +3.17 Spider), FedDPO (+3.26, +4.89) và FedProx SFT trên BIRD (+6.00). Không client nào tự train (local SFT) đạt FedAvg SFT: cao nhất 39.50 so với 42.57 (A5, A6, A7; mục 3).
+- Gain theo mức độ khó: BIRD dev ở mọi mức (Simple +4.65, Moderate +9.70, Challenging +4.82; lớn nhất ở Moderate); Spider test ở mọi mức (Easy +1.27, Medium +3.73, Hard +4.32, Extra +4.76; lớn nhất ở Extra) (A3; mục 3).
+- Thêm round SFT không bắt kịp. BIRD dev: FedAvg SFT cao nhất 43.68 ở round 3 và không tăng ở các round sau (tới round 4); một preference round từ FedAvg SFT round 2 thêm +3.52, một SFT round nữa thêm +0.98. Spider test: FedAvg SFT cao nhất 74.71 ở round 3 và không tăng ở các round sau (tới round 5); một preference round từ FedAvg SFT round 2 thêm +3.36, một SFT round nữa thêm +0.61 (A2, A4; mục 4).
+- Execution error sau 4 round, FedAvg SFT so với method: BIRD 268 so với 128, Spider 173 so với 84. Incorrect result: BIRD 613 so với 658, Spider 370 so với 384. Trong các execution error của FedAvg SFT trên BIRD, method trả correct 75, incorrect result 107, còn lỗi 86 (C1, C2, C5; mục 3, mục 11 `moved`).
+- Label ở client tốt lên giữa hai preference round, ở mọi client: tỷ lệ sample correct tăng 18.0 đến 22.9 điểm (BIRD), 10.5 đến 13.8 (Spider); tỷ lệ execution error giảm 23.5 đến 29.4 và 7.5 đến 12.3 (C6; mục 10).
+- Training setting của preference round không giải thích gain: so với FedAvg SFT train với setting đó, method vẫn +5.67 (BIRD) và +3.12 (Spider) sau 4 round (B9; mục 5).
+- Warm-up round: sample từ pretrained model để 4,035 câu hỏi BIRD không có sample correct nào (không ghép được pair), sau 2 warm-up round còn 2,698. Bỏ warm-up round: BIRD dev -3.06; Spider test EX 78.02 so với 78.20, TS trên Spider dev -3.20 (B5; mục 5, mục 8).
+- Hai term của loss. Bỏ preference term (chỉ NLL trên sample correct): BIRD -3.52, execution error 228 so với 128. Bỏ NLL term, sau một preference round: Spider 73.59 so với 77.46, dưới điểm xuất phát FedAvg SFT round 2 (74.10); BIRD -1.24. Bản không NLL term sau 4 round: BIRD --, Spider -- (B3, B4; mục 5).
+- Làm mới pair và reference mỗi round: giữ pair và reference của preference round đầu thì BIRD -2.61, Spider -0.18. Preference round thứ hai thêm +2.54 (BIRD) và +0.74 (Spider) (B1, B2; mục 4, mục 5).
+- Aggregation: đổi trọng số average sang theo số câu hỏi hoặc bằng nhau dịch EX tối đa 0.20 (BIRD) và 0.52 (Spider). Preference round ở một site (không aggregation) trên Spider: 78.95 so với 78.20 federated (B6, B7, C7; mục 5, mục 10).
+- Gain so với FedAvg SFT trên partition khác của BIRD: IID +5.87, alpha 0.5, 5 client --, alpha 0.5, 10 client -- (D3; mục 6).
+- Gain trên model khác (Spider test): Qwen2.5-Coder-0.5B +2.10, DeepSeek-Coder-1.3B +5.40 (D1, D2; mục 7).
+- Gain trên Spider dev và ba biến thể: EX +2.51 đến +3.92 trên cả bốn set, TS +2.42 đến +3.67 trên ba set có suite (D4; mục 8).
+- Chi phí: communication không đổi, cùng một adapter 73.9 MB mỗi client mỗi round ở cả hai loại round. GPU time của 4 round: 879 so với 692 phút trên BIRD (+27%), 555 so với 496 trên Spider (+12%); thời gian label trên CPU báo riêng (E1, E2; mục 11 `cost`).
+
+### Còn chờ
+
+- `nonll` sau 4 round: BIRD dev, Spider test
+- `rft` sau 4 round: Spider test
+- `fedavg_a05` sau 4 round: BIRD dev
+- `k2_a05` sau 4 round: BIRD dev
+- `fedavg_a05k10` sau 4 round: BIRD dev
+- `k2_a05k10` sau 4 round: BIRD dev
+- `fedavg` sau 4 round, seed 1: BIRD dev
+- `k2` sau 4 round, seed 1: BIRD dev
+- `fedavg` sau 4 round, seed 2: BIRD dev
+- `k2` sau 4 round, seed 2: BIRD dev
+
+Khi một row về: `make numbers` (file này và tab Kết quả tự cập nhật), rồi đọc lại claim của nó trong `CLAIMS.md`.
 
 ## 1. Các line
 

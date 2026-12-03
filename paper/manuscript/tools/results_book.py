@@ -137,6 +137,173 @@ class Book:
     def p(self, text: str) -> None:
         self.md += [text, ""]
 
+
+    # ---------------------------------------------------------------- summary
+    def summary(self, facts: dict, settings: Path) -> None:
+        """Section 0: the method in a few lines and the main findings, each sentence a template
+        whose values come from the data, with its claim ids (CLAIMS.md) and the section of this
+        file that holds the detail. A finding whose row is not committed prints --."""
+        runs = self.d.runs
+        st = {}
+        if settings.exists():
+            for ln in settings.read_text(encoding="utf-8").splitlines()[4:]:
+                c = [x.strip() for x in ln.strip("|").split("|")]
+                if len(c) >= 4:
+                    st[c[1]] = c[3]
+
+        def x(ds, line, r, m=None, field="ex"):
+            v = runs.get(self.k(ds, line, r, m))
+            return None if v is None else v.get(field)
+
+        def v2(ds, line, r, m=None, field="ex"):
+            return f2(x(ds, line, r, m, field))
+
+        def dd(ds, la, ra, lb, rb, m=None, field="ex"):
+            a, b = x(ds, la, ra, m, field), x(ds, lb, rb, m, field)
+            return "--" if a is None or b is None else f"{b - a:+.2f}"
+
+        def fa(name):
+            v = facts.get(name)
+            return "--" if v is None else f"{v[0]:,}" if isinstance(v[0], int) else plain(v[0])
+
+        def rng(vals):
+            vals = [v for v in vals if v is not None]
+            return "--" if not vals else f"{min(vals):+.2f} đến {max(vals):+.2f}"
+        out = []
+
+        def say(text, refs):
+            out.append(f"- {text} ({refs}).")
+
+        # method
+        self.h("0. Tóm tắt")
+        self.h("Method", 3)
+        self.md += [
+            f"- Warm-up round ({st.get('Warm-up rounds', '--')}): FedAvg SFT, mỗi client train NLL trên gold SQL, server "
+            "average adapter theo số câu hỏi.",
+            f"- Preference round ({st.get('Preference rounds', '--')}): mỗi client sample {st.get('Samples per question', '--')} "
+            f"query cho mỗi câu hỏi từ global model của round (temperature {st.get('Temperature', '--')}), execute sample và "
+            "gold SQL trên database của mình. Sample cùng kết quả với gold SQL là correct; còn lại là incorrect "
+            "(execution error hoặc incorrect result).",
+            f"- Câu hỏi có cả sample correct và incorrect cho {st.get('Pairs per question', '--')} pair. Loss local: DPO term "
+            f"(beta {st.get('beta of the preference term', '--')}, reference là global model của round) cộng NLL term trên "
+            f"sample correct (lambda {st.get('Weight lambda of the NLL term', '--')}).",
+            "- Server average adapter theo số pair. Client chỉ upload adapter và số pair, như FedAvg SFT; sample, label và "
+            "pair ở lại client.",
+            f"- Setup mặc định: {st.get('Model', '--')}, LoRA rank {st.get('Rank', '--')}, 5 client non-IID (alpha 0.1), "
+            f"{st.get('Total rounds', '--')} round. So sánh luôn ở cùng tổng số round.",
+            ""]
+
+        # findings
+        self.h("Phát hiện chính", 3)
+        self.p("Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn của claim), mục có số chi tiết. Δ tính "
+               "theo điểm EX.")
+        say(f"Method cao hơn FedAvg SFT sau cùng 4 round: BIRD dev {v2('bird', 'k2', 4)} so với {v2('bird', 'fedavg', 4)} "
+            f"({dd('bird', 'fedavg', 4, 'k2', 4)}), Spider test {v2('spider', 'k2', 4)} so với {v2('spider', 'fedavg', 4)} "
+            f"({dd('spider', 'fedavg', 4, 'k2', 4)})", "A1; mục 3")
+        local = [x("bird", f"local{c}", 3) for c in range(1, 6)]
+        local_max = f2(max(v for v in local if v is not None)) if any(v is not None for v in local) else "--"
+        say(f"Method cũng cao hơn centralized SFT trên dữ liệu gộp ({dd('bird', 'central', 3, 'k2', 4)} BIRD, "
+            f"{dd('spider', 'central', 3, 'k2', 4)} Spider), FedDPO ({dd('bird', 'feddpo', 4, 'k2', 4)}, "
+            f"{dd('spider', 'feddpo', 4, 'k2', 4)}) và FedProx SFT trên BIRD ({dd('bird', 'fedprox', 4, 'k2', 4)}). Không "
+            f"client nào tự train (local SFT) đạt FedAvg SFT: cao nhất {local_max} so với {v2('bird', 'fedavg', 4)}",
+            "A5, A6, A7; mục 3")
+        lv_txt = []
+        for ds in ("bird", "spider"):
+            gains = [(name, x(ds, "k2", 4, field=k_), x(ds, "fedavg", 4, field=k_)) for name, k_ in self.levels(ds)]
+            gains = [(name, b - a) for name, b, a in gains if a is not None and b is not None]
+            if gains:
+                allp = all(g > 0 for _, g in gains)
+                top = max(gains, key=lambda g: g[1])
+                lv_txt.append(f"{SET_NAME[ds]} {'ở mọi mức' if allp else 'không ở mọi mức'} "
+                              f"({', '.join(f'{n} {g:+.2f}' for n, g in gains)}; lớn nhất ở {top[0]})")
+        say("Gain theo mức độ khó: " + "; ".join(lv_txt), "A3; mục 3")
+        rnd = []
+        for ds in ("bird", "spider"):
+            fr = sorted((r, v["ex"]) for (d_, m, s, line, r), v in runs.items()
+                        if (d_, m, s, line) == (ds, self.main, 0, "fedavg"))
+            if fr:
+                best_r, best = max(fr, key=lambda t: (t[1], -t[0]))
+                later = [v for r, v in fr if r > best_r]
+                flat = all(v <= best for v in later)
+                rnd.append(f"{SET_NAME[ds]}: FedAvg SFT cao nhất {best:.2f} ở round {best_r}"
+                           + (f" và không tăng ở các round sau (tới round {fr[-1][0]})" if later and flat else "")
+                           + f"; một preference round từ FedAvg SFT round 2 thêm {dd(ds, 'fedavg', 2, 'k2', 3)}, một SFT "
+                           f"round nữa thêm {dd(ds, 'fedavg', 2, 'fedavg', 3)}")
+        say("Thêm round SFT không bắt kịp. " + ". ".join(rnd), "A2, A4; mục 4")
+        say(f"Execution error sau 4 round, FedAvg SFT so với method: BIRD {v2('bird', 'fedavg', 4, field='err')[:-3]} so với "
+            f"{v2('bird', 'k2', 4, field='err')[:-3]}, Spider {v2('spider', 'fedavg', 4, field='err')[:-3]} so với "
+            f"{v2('spider', 'k2', 4, field='err')[:-3]}. Incorrect result: BIRD {v2('bird', 'fedavg', 4, field='wr')[:-3]} "
+            f"so với {v2('bird', 'k2', 4, field='wr')[:-3]}, Spider {v2('spider', 'fedavg', 4, field='wr')[:-3]} so với "
+            f"{v2('spider', 'k2', 4, field='wr')[:-3]}. Trong các execution error của FedAvg SFT trên BIRD, method trả "
+            f"correct {fa('moved.bird.error.correct')}, incorrect result {fa('moved.bird.error.wrong')}, còn lỗi "
+            f"{fa('moved.bird.error.error')}", "C1, C2, C5; mục 3, mục 11 `moved`")
+        say(f"Label ở client tốt lên giữa hai preference round, ở mọi client: tỷ lệ sample correct tăng "
+            f"{fa('clients.bird.correct_gain_min')} đến {fa('clients.bird.correct_gain_max')} điểm (BIRD), "
+            f"{fa('clients.spider.correct_gain_min')} đến {fa('clients.spider.correct_gain_max')} (Spider); tỷ lệ execution "
+            f"error giảm {fa('clients.bird.error_fall_min')} đến {fa('clients.bird.error_fall_max')} và "
+            f"{fa('clients.spider.error_fall_min')} đến {fa('clients.spider.error_fall_max')}", "C6; mục 10")
+        say(f"Training setting của preference round không giải thích gain: so với FedAvg SFT train với setting đó, method "
+            f"vẫn {dd('bird', 'fedavgp', 4, 'k2', 4)} (BIRD) và {dd('spider', 'fedavgp', 4, 'k2', 4)} (Spider) sau 4 round",
+            "B9; mục 5")
+        say(f"Warm-up round: sample từ pretrained model để {fa('warmup.bird.k0.no_correct')} câu hỏi BIRD không có sample "
+            f"correct nào (không ghép được pair), sau 2 warm-up round còn {fa('warmup.bird.k2.no_correct')}. Bỏ warm-up "
+            f"round: BIRD dev {dd('bird', 'k2', 4, 'k0', 4)}; Spider test EX {v2('spider', 'k0', 4)} so với "
+            f"{v2('spider', 'k2', 4)}, TS trên Spider dev {dd('spiderdev', 'k2', 4, 'k0', 4, field='ts')}",
+            "B5; mục 5, mục 8")
+        start_below = (x("spider", "feddpo", 3) is not None and x("spider", "fedavg", 2) is not None
+                       and x("spider", "feddpo", 3) < x("spider", "fedavg", 2))
+        say(f"Hai term của loss. Bỏ preference term (chỉ NLL trên sample correct): BIRD {dd('bird', 'k2', 4, 'rft', 4)}, "
+            f"execution error {v2('bird', 'rft', 4, field='err')[:-3]} so với {v2('bird', 'k2', 4, field='err')[:-3]}. Bỏ "
+            f"NLL term, sau một preference round: Spider {v2('spider', 'feddpo', 3)} so với {v2('spider', 'k2', 3)}"
+            + (f", dưới điểm xuất phát FedAvg SFT round 2 ({v2('spider', 'fedavg', 2)})" if start_below else "")
+            + f"; BIRD {dd('bird', 'k2', 3, 'feddpo', 3)}. Bản không NLL term sau 4 round: BIRD "
+            f"{v2('bird', 'nonll', 4)}, Spider {v2('spider', 'nonll', 4)}", "B3, B4; mục 5")
+        say(f"Làm mới pair và reference mỗi round: giữ pair và reference của preference round đầu thì BIRD "
+            f"{dd('bird', 'k2', 4, 'fixed', 4)}, Spider {dd('spider', 'k2', 4, 'fixed', 4)}. Preference round thứ hai thêm "
+            f"{dd('bird', 'k2', 3, 'k2', 4)} (BIRD) và {dd('spider', 'k2', 3, 'k2', 4)} (Spider)", "B1, B2; mục 4, mục 5")
+        say(f"Aggregation: đổi trọng số average sang theo số câu hỏi hoặc bằng nhau dịch EX tối đa "
+            f"{fa('weights.bird.ex_max')} (BIRD) và {fa('weights.spider.ex_max')} (Spider). Preference round ở một site "
+            f"(không aggregation) trên Spider: {v2('spider', 'pooled', 4)} so với {v2('spider', 'k2', 4)} federated",
+            "B6, B7, C7; mục 5, mục 10")
+        parts = []
+        for suf, name in (("_iid", "IID"), ("_a05", "alpha 0.5, 5 client"), ("_a05k10", "alpha 0.5, 10 client")):
+            parts.append(f"{name} {dd('bird', 'fedavg' + suf, 4, 'k2' + suf, 4)}")
+        say("Gain so với FedAvg SFT trên partition khác của BIRD: " + ", ".join(parts), "D3; mục 6")
+        say(f"Gain trên model khác (Spider test): Qwen2.5-Coder-0.5B {dd('spider', 'fedavg', 4, 'k2', 4, m='qwen05')}, "
+            f"DeepSeek-Coder-1.3B {dd('spider', 'fedavg', 4, 'k2', 4, m='dsc13')}", "D1, D2; mục 7")
+        exg = [None if x(ds, "k2", 4) is None or x(ds, "fedavg", 4) is None else x(ds, "k2", 4) - x(ds, "fedavg", 4)
+               for ds in ("spiderdev", "syn", "realistic", "dk")]
+        tsg = [None if x(ds, "k2", 4, field="ts") is None or x(ds, "fedavg", 4, field="ts") is None
+               else x(ds, "k2", 4, field="ts") - x(ds, "fedavg", 4, field="ts") for ds in ("spiderdev", "syn", "realistic")]
+        say(f"Gain trên Spider dev và ba biến thể: EX {rng(exg)} trên cả bốn set, TS {rng(tsg)} trên ba set có suite",
+            "D4; mục 8")
+        say(f"Chi phí: communication không đổi, cùng một adapter {fa('cost.bird.adapter_mb')} MB mỗi client mỗi round ở cả "
+            f"hai loại round. GPU time của 4 round: {fa('cost.bird.k2.gpu_total')} so với {fa('cost.bird.fedavg4.gpu_total')} "
+            f"phút trên BIRD (+{fa('cost.bird.k2.gpu_extra_pct')}%), {fa('cost.spider.k2.gpu_total')} so với "
+            f"{fa('cost.spider.fedavg4.gpu_total')} trên Spider (+{fa('cost.spider.k2.gpu_extra_pct')}%); thời gian label "
+            "trên CPU báo riêng", "E1, E2; mục 11 `cost`")
+        self.md += out + [""]
+
+        # waiting rows
+        self.h("Còn chờ", 3)
+        wait: dict = {}
+        for k_ in self.where:
+            if k_ not in runs:
+                ds, m, s, line, r = k_
+                wait.setdefault((line, r, m, s), []).append(SET_NAME[ds])
+        for s_ in (1, 2):
+            for line in ("fedavg", "k2"):
+                if self.k("bird", line, 4, seed=s_) not in runs:
+                    wait.setdefault((line, 4, self.main, s_), []).append("BIRD dev")
+        if wait:
+            self.md += [f"- `{line}` sau {r} round" + ("" if m == self.main else f", {MODEL_NAME.get(m, m)}")
+                        + ("" if s == 0 else f", seed {s}") + f": {', '.join(sorted(set(v)))}"
+                        for (line, r, m, s), v in sorted(wait.items(), key=lambda t: (t[0][3], ORDER.get(t[0][0], 999), t[0][1]))]
+            self.md += ["", "Khi một row về: `make numbers` (file này và tab Kết quả tự cập nhật), rồi đọc lại claim của nó "
+                        "trong `CLAIMS.md`.", ""]
+        else:
+            self.p("Không có row nào chờ.")
+
     # ---------------------------------------------------------------- sections
     def head(self) -> None:
         self.md += [
@@ -155,7 +322,7 @@ class Book:
             "Err là execution error (gồm output bị cắt); Wrong là incorrect result; Δ là chênh lệch EX theo điểm; "
             "Chỉ b, Chỉ a là số câu chỉ một trong hai dòng đúng; p là exact McNemar hai phía, chưa hiệu chỉnh Holm "
             "(bài chỉ in p ở bảng test của Supplementary). `--` là row bài cần nhưng chưa commit.", "",
-            "Mục lục: 1 Các line; 2 Setup; 3 Kết quả chính; 4 Theo round; 5 Component; 6 Partition; 7 Model; "
+            "Mục lục: 0 Tóm tắt; 1 Các line; 2 Setup; 3 Kết quả chính; 4 Theo round; 5 Component; 6 Partition; 7 Model; "
             "8 Spider dev và biến thể; 9 Training seed; 10 Label và pair theo client; 11 Số đếm và chi phí; "
             "12 Mọi row bài dùng; 13 Mọi so sánh bài dùng.", "",
         ]
@@ -394,6 +561,7 @@ class Book:
 def write(d, facts: dict, client_stats: dict, out: Path, settings: Path) -> None:
     b = Book(d)
     b.head()
+    b.summary(facts, settings)
     b.lines()
     b.setup(facts, settings)
     b.main_rows()
