@@ -29,8 +29,10 @@ before it is trimmed.
 
 - `OUTLINE.md` (the goal and steps of the section, what must be kept,
   its floats, its research question) and `TERMS.md`. The outline is in
-  Vietnamese: it says what each step does and gives no sentence of the
-  paper.
+  Vietnamese, with a full English version in `OUTLINE_EN.md`; the
+  Vietnamese file is the source (the writing page reads it), and the
+  two change in the same commit. It says what each step does and gives
+  no sentence of the paper.
 - The sections already written, and the numbers and tables of
   `generated/` (`numbers.md`, `settings.md`, `tab_*.tex`).
 - For the method and the setup, the code
