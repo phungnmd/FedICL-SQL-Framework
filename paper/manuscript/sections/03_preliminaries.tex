@@ -10,8 +10,7 @@ blocks of \method{}: FedAvg with LoRA and DPO.
 We consider $K$ clients ($k = 1, \dots, K$). Client $k$ holds a training set
 $\mathcal{D}_k$ of $n_k$ triples $(q, d, y^\star)$: a question $q$, one of its
 local databases $d$ (a client may hold several), and the required gold SQL
-query $y^\star$. All data in $\mathcal{D}_k$ and anything computed from it stay
-at the client.
+query $y^\star$. All data in $\mathcal{D}_k$ stay at client~$k$.
 Each example defines a prompt $x$ containing $q$, a textual representation of
 $d$, and any benchmark-supplied evidence (as in BIRD); training, sampling, and
 evaluation use the same prompt format. The model $\pi_\theta$ pairs a frozen

@@ -57,9 +57,10 @@ schedules.
 In step~1 (\textit{Sample}, Fig.~\ref{fig:overview}), client~$k$ generates $N$
 samples per question $(q, d, y^\star) \in \mathcal{D}_k$ from
 $\pi_{\theta^{t-1}}(\cdot \mid x)$ at temperature~\setting{pref.t} up to
-\setting{pref.tokens} new tokens, surfacing current errors of
-$\pi_{\theta^{t-1}}$ rather than stale failures. On Fig.~\ref{fig:idea}, $\pi_{\theta^{t-1}}$ generates
-\setting{pref.samples}~samples (including SQL~1, SQL~2, and SQL~3):
+\setting{pref.tokens} new tokens, surfacing errors of $\pi_{\theta^{t-1}}$
+rather than errors of an earlier model. On Fig.~\ref{fig:idea},
+$\pi_{\theta^{t-1}}$ generates \setting{pref.samples}~samples (SQL~1, SQL~2,
+SQL~3). Formally,
 \begin{equation}
   Y(x) = \{y_1, \dots, y_N\}, \qquad y_i \sim \pi_{\theta^{t-1}}(\cdot \mid x).
   \label{eq:sample}
@@ -69,22 +70,22 @@ $\pi_{\theta^{t-1}}$ rather than stale failures. On Fig.~\ref{fig:idea}, $\pi_{\
 
 %% P 4.4.1
 In step~2 (\textit{Execute}, Fig.~\ref{fig:overview}), client~$k$ extracts the
-SQL query from each finished sample and runs extracted queries against
-$y^\star$ on read-only database~$d$, comparing results with
-$\mathrm{exec}(y^\star, d)$ via the benchmark's EX rule: row set equality on
-BIRD, and column-order-invariant multiset equality on Spider (preserving row
-order when $y^\star$ specifies ordering). Matching samples are labeled
-\textit{correct}; non-matching ones are \textit{incorrect}, split into
-\textit{execution errors} (runtime failures, timeouts, or no extractable SQL)
-and \textit{incorrect results} (executable queries returning a different
-result). Unlabeled cases, such as truncated samples or questions whose gold
-query fails or times out, are skipped rather than marked incorrect
+SQL query from each finished sample and runs it against $y^\star$ on read-only
+database~$d$, comparing with $\mathrm{exec}(y^\star, d)$ via the benchmark's EX
+rule: row set equality on BIRD, and column-order-invariant multiset equality on
+Spider (preserving row order when $y^\star$ specifies ordering). Matching
+samples are labeled \textit{correct}; non-matching ones are \textit{incorrect},
+split into \textit{execution errors} (runtime failures, timeouts, or no
+extractable SQL) and \textit{incorrect results} (executable queries returning a
+different result). Truncated samples and questions whose gold query fails or
+times out stay unlabeled rather than marked incorrect
 (Section~\ref{sup:labeling} of the Supplementary Materials details extraction,
 execution reuse, timeouts, and exclusions). In Fig.~\ref{fig:idea}, labeling
 the \setting{pref.samples}~samples yields eight correct (seven sharing SQL~1),
-one incorrect result (SQL~2), and one execution error (SQL~3). For each labeled
-sample $y \in Y(x)$, client~$k$ sets $c(y)$ via Section~\ref{sec:formulation},
-omitting unlabeled samples:
+one incorrect result (SQL~2), and one execution error (SQL~3). Formally, each
+labeled sample $y \in Y(x)$ receives $c(y)$, the EX of its extracted SQL query
+against $y^\star$ on~$d$ (Section~\ref{sec:formulation}); unlabeled samples
+belong to neither set:
 \begin{align}
   c(y) &= \mathrm{EX}(y, y^\star; d) \in \{0, 1\}, \label{eq:label} \\
   Y^{+}(x) &= \{y \in Y(x) : c(y) = 1\}, \qquad
@@ -100,9 +101,9 @@ excluded from pairing (Section~\ref{sup:labeling}).
 
 %% P 4.5.1
 In step~3 (\textit{Pair}, Fig.~\ref{fig:overview}), client~$k$ selects
-qualifying questions $\mathcal{Q}_k^{t}$: those on databases with rows whose
-$Y^{+}(x)$ and $Y^{-}(x)$ are both non-empty, keeping repeated samples separate
-during pairing. For each question in $\mathcal{Q}_k^{t}$, the client draws $M$
+qualifying questions $\mathcal{Q}_k^{t}$: questions whose database has rows and
+whose $Y^{+}(x)$ and $Y^{-}(x)$ are both non-empty. For each question in
+$\mathcal{Q}_k^{t}$, keeping repeated samples separate, the client draws $M$
 samples independently and uniformly from $Y^{+}(x)$ and $M$ from $Y^{-}(x)$
 (without replacement when at least $M$ exist, with replacement otherwise) and
 pairs them in draw order. Fixing $M$ weights qualifying questions equally in a
@@ -111,13 +112,14 @@ round~$t$. On BIRD train, \fact{cost.bird.pref1.paired_pct}\% of questions
 (\fact{cost.bird.pref1.paired} of \fact{cost.bird.pref1.questions}) yield pairs
 in the first preference round. In Fig.~\ref{fig:idea}, this gives
 $M = {}$\setting{pref.pairs} pairs: SQL~1 against SQL~2, and SQL~1 against
-SQL~3. Formally,
+SQL~3. Formally, $\mathcal{P}_k^{t}$ is the multiset of $M$ drawn pairs per
+question:
 \begin{align}
   \mathcal{Q}_k^{t} &= \bigl\{(q, d, y^\star) \in \mathcal{D}_k :
     d \text{ has rows},\; Y^{+}(x) \neq \emptyset,\; Y^{-}(x) \neq \emptyset\bigr\},
     \label{eq:qualifying} \\
-  \mathcal{P}_k^{t} &= \bigcup_{(q, d, y^\star) \in \mathcal{Q}_k^{t}}
-    \bigl\{(x, y_j^{+}, y_j^{-})\bigr\}_{j=1}^{M},
+  \mathcal{P}_k^{t} &= \biguplus_{(q, d, y^\star) \in \mathcal{Q}_k^{t}}
+    \bigl\{\!\bigl\{(x, y_j^{+}, y_j^{-})\bigr\}\!\bigr\}_{j=1}^{M},
     \qquad \lvert\mathcal{P}_k^{t}\rvert = M\lvert\mathcal{Q}_k^{t}\rvert.
     \label{eq:pairs}
 \end{align}
@@ -138,11 +140,7 @@ token-normalized NLL term on the correct
 sample~\cite{rafailov2023dpo,pang2024irpo,tao2024codelutra}, with
 $\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$ fixed in round~$t$. DPO scores both
 samples as generated, NLL scores only the correct sample, and execution uses
-the extracted SQL. For $(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}$, with
-$\beta > 0$, NLL weight $\lambda \ge 0$, and length $\lvert y^{+} \rvert$,
-client~$k$ averages $\ell(\theta) = L_{\mathrm{DPO}} + \lambda L_{\mathrm{NLL}}$
-over $\mathcal{P}_k^{t}$ to form $\mathcal{L}_k^{t}(\theta)$ (defaults
-$\beta = {}$\setting{pref.beta}, $\lambda = {}$\setting{pref.nll}):
+the extracted SQL:
 \begin{align}
   m_\theta &= \beta \left[
     \log \frac{\pi_\theta(y^{+} \mid x)}{\pi_{\theta^{t-1}}(y^{+} \mid x)}
@@ -151,21 +149,27 @@ $\beta = {}$\setting{pref.beta}, $\lambda = {}$\setting{pref.nll}):
   \label{eq:logratio} \\
   \ell(\theta) &= -\log \sigma(m_\theta)
     - \frac{\lambda}{\lvert y^{+} \rvert} \log \pi_\theta(y^{+} \mid x),
-  \label{eq:loss}
+  \label{eq:loss} \\
+  \mathcal{L}_k^{t}(\theta) &= \frac{1}{\lvert\mathcal{P}_k^{t}\rvert}
+    \sum_{(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}} \ell(\theta),
+  \label{eq:client-obj}
 \end{align}
-where $L_{\mathrm{DPO}} = -\log \sigma(m_\theta)$ (summed over tokens)
-and $L_{\mathrm{NLL}} = -\lvert y^{+} \rvert^{-1} \log \pi_\theta(y^{+} \mid x)$
-(Eq.~\eqref{eq:sft}).
+where the two terms of $\ell(\theta)$ are $L_{\mathrm{DPO}}$ and
+$\lambda L_{\mathrm{NLL}}$ (Fig.~\ref{fig:overview}), log-probabilities in
+$m_\theta$ are summed over each sample's tokens, $\lvert y^{+} \rvert$ is the
+token length of $y^{+}$, $\beta > 0$ (default~\setting{pref.beta}),
+$\lambda \ge 0$ (default~\setting{pref.nll}), and $\mathcal{L}_k^{t}(\theta)$
+is the client loss of Eq.~\eqref{eq:round-obj} in preference rounds.
 
 %% P 4.6.2
 Only $L_{\mathrm{DPO}}$ uses $y^{-}$, penalizing execution errors and incorrect
 results against $y^{+}$. Because Eq.~\eqref{eq:logratio} depends only on a
-log-ratio difference, $L_{\mathrm{DPO}}$ can decrease even as $y^{+}$'s
-likelihood drops; $L_{\mathrm{NLL}}$ directly preserves it. Setting $\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$ anchors updating clients to
-the round-start model without an extra reference. Unlike
+log-ratio difference, $L_{\mathrm{DPO}}$ can fall as $y^{+}$'s likelihood
+drops; $L_{\mathrm{NLL}}$ preserves it. The reference $\pi_{\theta^{t-1}}$ is
+the round-start global model, shared by all clients and renewed each preference
+round, so no fixed reference is kept across rounds. Unlike
 FedDPO~\cite{ye2024openfedllm} (static pairs, fixed reference, no NLL),
-\method{} renews pairs and reference each preference round and adds
-$L_{\mathrm{NLL}}$ (Section~\ref{sec:results}).
+\method{} renews both and adds $L_{\mathrm{NLL}}$ (Section~\ref{sec:results}).
 
 \subsection{Aggregation and communication}\label{sec:aggregation}
 
