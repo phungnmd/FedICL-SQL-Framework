@@ -38,9 +38,9 @@ ABSTRACT_WORDS, KEYWORDS, MAX_CITE = (200, 400), (3, 10), 5
 ABSTRACT_PLACEHOLDER = "Abstract to be written."
 # the wrapper and the packages it may load beyond what the class of Tech Science Press loads itself;
 # xr-hyper reads the labels of the Supplementary Materials while the paper is drafted, and the flat source of
-# make submit has to carry those numbers as text
+# make submit has to carry those numbers as text; flafter (LaTeX base) keeps a float after the point that declares it
 WRAPPER = "main.tex"
-PACKAGES = {"algorithm", "algorithmicx", "algpseudocode", "listings", "catchfile", "xr-hyper"}
+PACKAGES = {"algorithm", "algorithmicx", "algpseudocode", "listings", "catchfile", "xr-hyper", "flafter"}
 # no macro prints a p: only the table of tests of the Supplementary Materials prints one
 NUMBER_MACROS = ("ex", "lvl", "nerr", "nwr", "ts", "gain", "gap", "nfix", "nbrk", "tsgain", "tsgap", "fact", "setting",
                  "expect")  # \expect{value}: a guess for a number that waits, marked in the PDF (macros.tex)
