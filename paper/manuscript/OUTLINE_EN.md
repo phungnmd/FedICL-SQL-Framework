@@ -365,8 +365,9 @@ another source.
   Uses `hu2022lora`, `mcmahan2017fedavg`.
 - 3.2.2 FedAvg SFT. The local loss is the token-averaged NLL of the
   gold SQL (Eq. SFT), weight n_k. Remark that leads into the method:
-  the database enters the loss only as the schema in the prompt; no
-  query is run.
+  the database enters the loss only through the prompt (the schema, and
+  on Spider three example rows per table); no query, gold or generated,
+  is executed.
 - 3.3.1 DPO. A pair (y+, y-), a reference model, the DPO loss (Eq. DPO)
   and what the loss does. DPO needs pairs and a reference; Section 4
   says where both come from. Uses: `rafailov2023dpo`.
@@ -375,8 +376,9 @@ Must keep:
 
 - Only what the method actually uses. Notation as in v1, table of
   symbols in `TERMS.md`; the objective as in section 2 of this file.
-- The database enters the FedAvg SFT loss only as the schema in the
-  prompt; no query is executed.
+- The database enters the FedAvg SFT loss only through the prompt; do
+  not say "only the schema" (the Spider prompt has three example rows
+  per table, `checks/01_checks.md`, section 1). No query is executed.
 
 ### 4 Method (3.2 pages, with Fig. 2 and Algorithm 1, about 6,300 characters of prose)
 

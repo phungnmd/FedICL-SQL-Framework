@@ -332,7 +332,8 @@ Mục tiêu: người đọc có bài toán, notation, và hai thứ method dùn
   có trọng số (Eq. average). Dùng `hu2022lora`, `mcmahan2017fedavg`.
 - 3.2.2 FedAvg SFT. Loss local là NLL trung bình theo token của gold
   SQL (Eq. SFT), trọng số n_k. Nhận xét dẫn vào method: database chỉ
-  vào loss dưới dạng schema trong prompt; không query nào được chạy.
+  vào loss qua prompt (schema, và trên Spider ba row mẫu mỗi bảng);
+  không query nào, gold hay do model sinh, được execute.
 - 3.3.1 DPO. Một pair (y+, y-), reference model,
   loss DPO (Eq. DPO) và loss làm gì. DPO cần pair và reference; Section 4 nói hai
   thứ này đến từ đâu. Dùng: `rafailov2023dpo`.
@@ -341,8 +342,9 @@ Phải giữ:
 
 - Chỉ phần method thật sự dùng. Notation như v1, bảng ký hiệu ở
   `TERMS.md`; objective theo mục 2 của file này.
-- Database vào loss của FedAvg SFT chỉ dưới dạng schema trong prompt;
-  không query nào được execute.
+- Database vào loss của FedAvg SFT chỉ qua prompt; không nói "chỉ
+  schema" (prompt Spider có ba row mẫu mỗi bảng, `checks/01_checks.md`,
+  mục 1). Không query nào được execute.
 
 ### 4 Method (3.2 trang, có Fig. 2 và Algorithm 1, văn khoảng 6,300 ký tự)
 
