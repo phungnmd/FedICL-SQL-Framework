@@ -54,7 +54,7 @@ Dự toán 21.2 trang, dư 0.8 trang cho vị trí hình và bảng. Giữ Fig. 
 hai panel trong bài chính để trả lời RQ1. Nếu bản build vượt 22 trang,
 rút theo thứ tự sau.
 
-1. Rút phân tích theo client ở 6.2.2. Giữ một câu về C6 dẫn sang
+1. Rút phân tích theo client ở 6.2.2. Giữ ý về C6, trỏ sang
    Table S6 và nêu gọn C7, B6 sau so sánh partition.
 2. Chuyển chi tiết phần mềm và cấu hình triển khai của 5.5 vào Tables
    S2–S3. Giữ decoding và thông tin training seed để đọc Results.
@@ -107,9 +107,15 @@ dạng; bảng ký hiệu ở `TERMS.md`.
 
 Mỗi dòng là một đoạn văn: ý của đoạn, rồi thứ nó dùng (float, claim,
 citation key). Số ghi ở đây để biết đoạn nào mang số nào; trong bài số
-đi qua macro.
+đi qua macro. Dàn ý nói ý của đoạn, không nói đoạn dài bao nhiêu hay
+có bao nhiêu câu.
 
-### Abstract (một đoạn, 200 đến 250 từ, không citation)
+Độ dài chỉ đặt cho cả section, ở heading: khoảng ký tự của văn tiếng
+Anh đã render, tính cả dấu cách, không tính float, caption và phương
+trình hiển thị. Một trang văn của template CMC chứa khoảng 3,200 ký tự
+(đo trên v1). Người viết chia độ dài đó giữa các đoạn theo ý.
+
+### Abstract (một đoạn, 1,400 đến 1,800 ký tự, không citation)
 
 1. Bối cảnh: các tổ chức giữ database và câu hỏi kèm gold SQL không
    chia sẻ được; federated fine-tuning cho họ train chung một small
@@ -126,7 +132,7 @@ citation key). Số ghi ở đây để biết đoạn nào mang số nào; tron
    BIRD dev và 3.49 trên Spider test; cao hơn FedDPO và centralized
    SFT; execution error giảm khoảng một nửa. Không thêm số nào khác.
 
-### 1 Introduction (2.0 trang, có Fig. 1)
+### 1 Introduction (2.0 trang, có Fig. 1, văn khoảng 5,100 ký tự)
 
 Thứ tự: motivation, challenges, gap, objective và ý tưởng,
 contributions, roadmap.
@@ -141,7 +147,7 @@ contributions, roadmap.
   Text-to-SQL" là federated training của model. Dùng:
   `mcmahan2017fedavg`, `hu2022lora`, `ye2024openfedllm`,
   `kuang2024fsllm`, `zhang2023fl4sp`.
-- 1.3 Challenges, một đoạn văn xuôi (không list). Ba khó khăn nối
+- 1.3 Challenges. Văn xuôi, không list. Ba khó khăn nối
   nhau: (a) SFT bắt chước một gold SQL cho mỗi câu hỏi, nên model vẫn
   sinh query không chạy được hoặc trả sai kết quả mà training không hề
   thấy; (b) tín hiệu chỉ ra các lỗi đó là kết quả execution, mà
@@ -149,24 +155,24 @@ contributions, roadmap.
   client; (c) các client khác nhau về database và độ khó câu hỏi
   (non-IID), và không client nào có sẵn preference data. Không nói
   method giải heterogeneity; bài đánh giá dưới partition non-IID.
-- 1.4 Gap, một đoạn. (a) Các method học từ execution (decoding,
+- 1.4 Gap. (a) Các method học từ execution (decoding,
   reinforcement learning, preference optimization) cần database và dữ
   liệu train ở cùng một nơi; (b) federated Text-to-SQL đã có chỉ train
   bằng SFT; (c) federated DPO đã công bố train trên preference dataset
-  cố định với reference cố định. Câu chốt: chưa có method federated
+  cố định với reference cố định. Ý chốt: chưa có method federated
   training nào cho Text-to-SQL dùng execution trên database của client
   làm supervision ("to our knowledge"). Dùng: `ni2023lever`,
   `papicchio2025think2sql`, `yao2026arctic`, `tao2024codelutra`,
   `zhai2025excot`, `zhang2023fl4sp`, `ye2024openfedllm`; limit 5 của
   `CLAIMS.md`, mục 4.
-- 1.5 Objective và ý tưởng, với Fig. 1. Mở bằng một câu mục tiêu: train
+- 1.5 Objective và ý tưởng, với Fig. 1. Mở bằng mục tiêu: train
   chung một model Text-to-SQL học được từ execution trên database của
   client, với cùng lượng dữ liệu upload như FedAvg SFT. Database nằm
   sẵn ở client. Client chạy chính các query do model sinh và so
   với kết quả của gold SQL, nên một gold SQL thành nhiều query có
   label, và chỉ client tính được label này. Đi qua ví dụ của Fig. 1: 10
   sample, 8 correct, 1 incorrect result, 1 execution error, ghép thành
-  2 pair. Kết bằng hai câu gọi tên FedExec-SQL và hai loại round của
+  2 pair. Kết bằng việc gọi tên FedExec-SQL và hai loại round của
   nó (warm-up round, preference round).
 - 1.6 Contributions, 3 bullet như `CLAIMS.md`, mục 2, mỗi bullet trỏ
   section của nó. Framework và kết quả chỉ nói ở đây, không có đoạn
@@ -187,40 +193,40 @@ contributions, roadmap.
      các tập Spider có official suite. Computation tăng và
      communication giữ nguyên (Section 6). Code, client split và
      prediction được công bố. Dùng A1, A5, A6, B4, B5, D1 đến D4, E1, E2.
-- 1.7 Roadmap: một câu cho mỗi section còn lại.
+- 1.7 Roadmap. Các section còn lại theo thứ tự.
 
-### 2 Related work (2.0 trang, có Table 1)
+### 2 Related work (2.0 trang, có Table 1, văn khoảng 5,300 ký tự)
 
 Đoạn dẫn: bốn hướng nghiên cứu bài này nối lại, và 2.5 đặt bài vào
-giữa chúng. Mỗi subsection kết bằng một câu nói hướng đó còn thiếu gì
-so với bài toán của bài.
+giữa chúng. Mỗi subsection kết bằng ý: hướng đó
+còn thiếu gì so với bài toán của bài.
 
-- 2.1.1 Từ parser neural đến LLM. Một câu về parser neural và
-  constrained decoding, rồi chuyển sang prompting với LLM và hai
+- 2.1.1 Từ parser neural đến LLM. Parser neural
+  và constrained decoding nêu gọn, rồi chuyển sang prompting với LLM và hai
   benchmark Spider, BIRD. Dùng `li2023resdsql`, `pourreza2023dinsql`,
   `yu2018spider`, `li2023bird`; RAT-SQL và PICARD (cần thêm).
 - 2.1.2 Small language model đã fine-tune. Model vài tỷ tham số đạt mức
   dùng được khi fine-tune, và là thứ một tổ chức tự train và tự chạy.
-  Câu kết: các method này giả định dữ liệu train ở một nơi. Dùng:
+  Ý kết: các method này giả định dữ liệu train ở một nơi. Dùng:
   `li2024codes`, `li2025omnisql`, `sheng2025slmsql`, `yi2025sktsql`.
-- 2.2.1 Execution lúc inference. Một câu về execution-guided decoding,
-  chọn hoặc rerank candidate theo kết quả chạy và tự sửa query lỗi. Dùng
+- 2.2.1 Execution lúc inference. Execution-guided
+  decoding, chọn hoặc rerank candidate theo kết quả chạy và tự sửa query lỗi. Dùng
   `shi2022mbrexec`, `ni2023lever`, `tritto2026gradesql`,
   `pourreza2023dinsql`; execution-guided decoding của Wang et al. 2018
   (cần thêm).
-- 2.2.2 Execution lúc training. Kết quả chạy làm reward hoặc làm bộ lọc
-  dữ liệu. Câu kết: mọi method đều chạy query ở nơi giữ toàn bộ dữ
+- 2.2.2 Execution lúc training. Kết quả chạy làm
+  reward hoặc làm bộ lọc dữ liệu. Ý kết: mọi method đều chạy query ở nơi giữ toàn bộ dữ
   liệu; preference optimization từ execution để ở 2.4. Dùng:
   `papicchio2025think2sql`, `yao2026arctic`, `pourreza2025reasoningsql`,
   `zhang2025exesql`.
-- 2.3.1 Federated fine-tuning với LoRA. Một đoạn ngắn về FedAvg,
+- 2.3.1 Federated fine-tuning với LoRA. FedAvg,
   FedProx, LoRA và partition non-IID. Giới thiệu OpenFedLLM làm cầu nối
   sang FedDPO ở 2.4.3. Dùng `mcmahan2017fedavg`, `li2020fedprox`,
   `hu2022lora`, `li2022niidbench`, `ye2024openfedllm`.
 - 2.3.2 Federated semantic parsing. Bài federated Text-to-SQL đã có
   train bằng SFT trên gold SQL và không execute gì; một bài khác làm
   federated parsing sang SPARQL. Dùng: `zhang2023fl4sp`, `xu2024kgrfl`.
-- 2.4.1 Từ RLHF đến DPO. Một câu dẫn từ RLHF đến DPO học từ pair. Sau
+- 2.4.1 Từ RLHF đến DPO. Dẫn từ RLHF đến DPO học từ pair. Sau
   đó nêu các cách làm mới pair từ model hiện tại và thêm likelihood term.
   Dùng: `rafailov2023dpo`, `pang2024irpo`, `lanchantin2025bridging`,
   `yuan2023rft`; RLHF của Ouyang et al. 2022 (cần thêm).
@@ -237,11 +243,11 @@ so với bài toán của bài.
   `nayak2026pubswap`, `guo2026fedgrpo`.
 - 2.5.1 Positioning, với Table 1. Table 1 chỉ gồm method federated,
   theo thuộc tính: task, label từ execution, pair từ output của chính
-  model, pair ghép lại mỗi round, loss. Câu chốt đặt bài: federated
+  model, pair ghép lại mỗi round, loss. Ý chốt đặt bài: federated
   training cho Text-to-SQL, label từ execution ở client. Dùng:
   `checks/02_related_table1_rows.md`; limit 5 và 7.
 
-### 3 Preliminaries (1.0 trang)
+### 3 Preliminaries (1.0 trang, văn khoảng 2,700 ký tự)
 
 Đoạn dẫn: bài toán, rồi hai thứ method dùng lại là FedAvg với LoRA và
 DPO. Chỉ gồm phần method thật sự dùng.
@@ -264,11 +270,11 @@ DPO. Chỉ gồm phần method thật sự dùng.
 - 3.2.2 FedAvg SFT. Loss local là NLL trung bình theo token của gold
   SQL (Eq. SFT), trọng số n_k. Nhận xét dẫn vào method: database chỉ
   vào loss dưới dạng schema trong prompt; không query nào được chạy.
-- 3.3.1 DPO. Một pair (y+, y-), reference model, loss DPO (Eq. DPO) và
-  một câu nói loss làm gì. DPO cần pair và reference; Section 4 nói hai
+- 3.3.1 DPO. Một pair (y+, y-), reference model,
+  loss DPO (Eq. DPO) và loss làm gì. DPO cần pair và reference; Section 4 nói hai
   thứ này đến từ đâu. Dùng: `rafailov2023dpo`.
 
-### 4 Method (3.2 trang, có Fig. 2 và Algorithm 1)
+### 4 Method (3.2 trang, có Fig. 2 và Algorithm 1, văn khoảng 6,300 ký tự)
 
 Đoạn dẫn nêu method thêm gì vào FedAvg SFT và thứ tự các subsection.
 Mỗi bước viết theo thứ tự làm gì, vì sao, ví dụ, rồi phương trình.
@@ -314,7 +320,7 @@ phần ví dụ cần cho bước đó.
   nhất dùng sample incorrect, nhưng chỉ ràng buộc hiệu của hai
   log-ratio; NLL term giữ likelihood của sample correct. Reference là
   global model của round: mọi client đo thay đổi từ cùng một điểm và
-  không phải giữ thêm model nào. Một câu đối chiếu với FedDPO
+  không phải giữ thêm model nào. Đối chiếu với FedDPO
   (reference và preference dataset cố định, không có NLL term).
 - 4.7.1 Aggregation. Client upload adapter và số pair; server average
   theo số pair (Eq. average với p_k^t), như FedAvg cân theo số example
@@ -323,14 +329,14 @@ phần ví dụ cần cho bước đó.
   pair ở lại client; communication mỗi round bằng FedAvg SFT. Chi phí
   thêm là computation ở client: sinh và execute N n_k sample, rồi một
   epoch trên các pair; trỏ tới 6.4.
-- 4.8.1 Algorithm 1 và hai đến ba câu đi qua các dòng của nó. Dùng:
+- 4.8.1 Algorithm 1. Văn đi qua các dòng của nó. Dùng:
   `sections/S3_algorithm.tex`, chuyển vào đây.
 
-### 5 Experimental setup (1.8 trang)
+### 5 Experimental setup (1.8 trang, văn khoảng 5,500 ký tự)
 
 Đoạn dẫn: các thí nghiệm trả lời bốn câu hỏi.
 
-- 5.1.1 Bốn RQ thành list, mỗi RQ trỏ subsection trả lời nó.
+- 5.1.1 Research questions. Bốn RQ thành list, mỗi RQ trỏ subsection trả lời nó.
 - 5.2.1 Dataset. BIRD train và BIRD dev; Spider train và Spider test;
   Spider dev cùng Spider-Syn, Spider-Realistic, Spider-DK cho model
   train trên Spider; database của train và evaluation rời nhau. Dùng:
@@ -341,7 +347,7 @@ phần ví dụ cần cho bước đó.
   RQ2: IID, và alpha = 0.5 với 5 và 10 client. Mọi client tham gia mọi
   round. Chi tiết ở Table S1. Dùng: `li2022niidbench`.
 - 5.3.1 Baseline SFT. No training, local SFT, centralized SFT, FedAvg
-  SFT, FedProx SFT, mỗi baseline một câu nói nó trả lời điều gì. Dùng
+  SFT, FedProx SFT, mỗi baseline kèm điều nó trả lời. Dùng
   chung model, adapter, prompt và decoding. Nêu bốn round cho đối chiếu
   federated và ba epoch cho local và centralized SFT. Dùng
   `mcmahan2017fedavg`, `li2020fedprox`, `ye2024openfedllm`.
@@ -362,16 +368,16 @@ phần ví dụ cần cho bước đó.
   seed cố định, một GPU RTX A5000, phần mềm kèm version; danh sách đầy
   đủ ở Table S2 và S3. Dùng: `kwon2023vllm`.
 
-### 6 Results (5.5 trang, Table 2 đến 6, Fig. 3, Fig. 4)
+### 6 Results (5.5 trang, Table 2 đến 6, Fig. 3, Fig. 4, văn khoảng 9,000 ký tự)
 
-Đoạn dẫn: một câu cho mỗi RQ nói câu trả lời. Mỗi đoạn dưới đây mở
-bằng câu trả lời bằng chữ; bảng mang số; chữ chỉ nêu những chênh lệch
+Đoạn dẫn: câu trả lời của từng RQ. Mỗi đoạn dưới
+đây mở bằng câu trả lời bằng chữ; bảng mang số; chữ chỉ nêu những chênh lệch
 đáng kể và ý nghĩa của chúng.
 
 6.1 RQ1, effectiveness
 - 6.1.1 Trả lời, với Table 2. Sau 4 round method cao hơn FedAvg SFT
   6.19 trên BIRD dev và 3.49 trên Spider test, cao hơn FedDPO và
-  FedProx SFT, và cao hơn ở mọi mức độ khó. Một câu trỏ Table S5.
+  FedProx SFT, và cao hơn ở mọi mức độ khó. Trỏ Table S5.
   Dùng: A1, A3, A6.
 - 6.1.2 So với centralized và local SFT. Method cao hơn centralized
   SFT trên dữ liệu gộp của các client (5.47 và 3.17): label từ
@@ -384,7 +390,7 @@ bằng câu trả lời bằng chữ; bảng mang số; chữ chỉ nêu những
   giảm từ 268 xuống 128 trên BIRD dev và từ 173 xuống 84 trên Spider
   test. Incorrect result tăng trên cả hai tập. Trong 268 câu BIRD dev
   có execution error ở FedAvg SFT, method trả đúng 75 câu và trả sai
-  kết quả ở 107 câu. Kết bằng một câu dẫn §6.3.3 về mức giảm execution
+  kết quả ở 107 câu. Kết bằng ý dẫn sang §6.3.3 về mức giảm execution
   error nhờ DPO term so với chỉ học từ sample correct. Dùng C1, C2,
   C5, B4.
 
@@ -449,7 +455,7 @@ bằng câu trả lời bằng chữ; bảng mang số; chữ chỉ nêu những
   trên CPU (327 phút trên BIRD, 6 phút trên Spider). Các thời gian là
   tổng qua các client được xử lý tuần tự. Dùng E2.
 
-### 7 Discussion (0.7 trang, không lặp số của Results)
+### 7 Discussion (0.7 trang, văn khoảng 2,000 ký tự, không lặp số của Results)
 
 - 7.1 Vai trò của preference training. Sau bốn round, FedExec-SQL
   giảm execution error so với FedAvg SFT trên BIRD dev và Spider test.
@@ -457,10 +463,10 @@ bằng câu trả lời bằng chữ; bảng mang số; chữ chỉ nêu những
   query chạy được nhưng trả sai tăng trên cả hai tập. Nối một vế về
   warm-up khởi tạo model cho preference rounds. Dùng C1, C2, B4, B5.
 - 7.2 Đối chiếu với training tại một site. Liên hệ tác động của NLL
-  term trên Spider với báo cáo đã công bố. Trong một câu, báo
+  term trên Spider với báo cáo đã công bố. Báo
   preference rounds tại một site cao hơn 0.75 điểm EX trên Spider
   test. Cite `pang2024irpo`, `tao2024codelutra`. Dùng B3, B7.
-- 7.3 Phạm vi và future work, một đoạn. Cần gold SQL và database chạy
+- 7.3 Phạm vi và future work. Cần gold SQL và database chạy
   được; label, như EX, so kết quả trên một database, nên một query sai
   nghĩa vẫn có thể được label correct; benchmark là SQLite với câu hỏi
   tiếng Anh; tối đa 10 client,
@@ -468,7 +474,7 @@ bằng câu trả lời bằng chữ; bảng mang số; chữ chỉ nêu những
   isolation (differential privacy cho adapter); aggregation theo khác
   biệt preference giữa các client. Dùng: `CLAIMS.md`, mục 5.
 
-### 8 Conclusion (0.3 trang, một đoạn)
+### 8 Conclusion (0.3 trang, một đoạn, 700 đến 1,000 ký tự)
 
 - 8.1 Bài cho thấy gì: database ở client là nguồn supervision mà
   federated SFT bỏ qua, và dùng nó qua execution label nâng model
@@ -535,7 +541,7 @@ sửa dòng claim trong `CLAIMS.md`, rồi xóa dòng khỏi bảng này.
 | No NLL term sau 4 round, BIRD dev | `bird_nonll` | Table 5; đoạn 6.3.3 | B3 | trong queue |
 | No NLL term sau 4 round, Spider test | `nonll/round_2` | Table 5; đoạn 6.3.3 | B3 | trong queue |
 | No preference term sau 4 round, Spider test | `rft/round_2` | Table 5; đoạn 6.3.3 | B4 | trong queue |
-| FedAvg SFT và method sau 4 round với training seed 1 và 2, BIRD dev | `bird_sft_s1`, `bird_k2_s1`, `bird_sft_s2`, `bird_k2_s2` | một câu ở đoạn 6.1.1 (gain của từng seed), một bảng mới ở Supplementary, câu về seed ở đoạn 5.5.2. Chưa có bảng trong `tools/paper_numbers.py`, nên chưa hiện trong `missing.txt` | A1; limit 2 | trong queue |
+| FedAvg SFT và method sau 4 round với training seed 1 và 2, BIRD dev | `bird_sft_s1`, `bird_k2_s1`, `bird_sft_s2`, `bird_k2_s2` | ý ở đoạn 6.1.1 (gain của từng seed), một bảng mới ở Supplementary, câu về seed ở đoạn 5.5.2. Chưa có bảng trong `tools/paper_numbers.py`, nên chưa hiện trong `missing.txt` | A1; limit 2 | trong queue |
 | Kích thước adapter so với full model | không cần chạy: tính từ số tham số | đoạn 6.4.1; Table 6 | E1 | chưa tính |
 
 Khi ba ô của Table 5 về, xét phần nào của block 3 round cần giữ để
