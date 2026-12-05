@@ -201,19 +201,19 @@ contributions, roadmap.
 giữa chúng. Mỗi subsection kết bằng ý: hướng đó
 còn thiếu gì so với bài toán của bài.
 
-- 2.1.1 Từ parser neural đến LLM. Parser neural
-  và constrained decoding nêu gọn, rồi chuyển sang prompting với LLM và hai
-  benchmark Spider, BIRD. Dùng `li2023resdsql`, `pourreza2023dinsql`,
-  `yu2018spider`, `li2023bird`; RAT-SQL và PICARD (cần thêm).
+- 2.1.1 Từ parser neural đến LLM. Parser neural (encode câu hỏi cùng
+  schema, decoding ràng buộc theo grammar và schema) nêu gọn, rồi chuyển
+  sang prompting với LLM và hai benchmark Spider, BIRD. Dùng
+  `wang2020ratsql`, `scholak2021picard`, `li2023resdsql`,
+  `pourreza2023dinsql`, `yu2018spider`, `li2023bird`.
 - 2.1.2 Small language model đã fine-tune. Model vài tỷ tham số đạt mức
   dùng được khi fine-tune, và là thứ một tổ chức tự train và tự chạy.
   Ý kết: các method này giả định dữ liệu train ở một nơi. Dùng:
   `li2024codes`, `li2025omnisql`, `sheng2025slmsql`, `yi2025sktsql`.
-- 2.2.1 Execution lúc inference. Execution-guided
-  decoding, chọn hoặc rerank candidate theo kết quả chạy và tự sửa query lỗi. Dùng
-  `shi2022mbrexec`, `ni2023lever`, `tritto2026gradesql`,
-  `pourreza2023dinsql`; execution-guided decoding của Wang et al. 2018
-  (cần thêm).
+- 2.2.1 Execution lúc inference. Execution-guided decoding (bỏ
+  candidate bị lỗi hoặc trả kết quả rỗng), rồi chọn hoặc rerank
+  candidate theo kết quả chạy. Dùng `wang2018egd`, `shi2022mbrexec`,
+  `ni2023lever`, `tritto2026gradesql`.
 - 2.2.2 Execution lúc training. Kết quả chạy làm
   reward hoặc làm bộ lọc dữ liệu. Ý kết: mọi method đều chạy query ở nơi giữ toàn bộ dữ
   liệu; preference optimization từ execution để ở 2.4. Dùng:
@@ -228,8 +228,8 @@ còn thiếu gì so với bài toán của bài.
   federated parsing sang SPARQL. Dùng: `zhang2023fl4sp`, `xu2024kgrfl`.
 - 2.4.1 Từ RLHF đến DPO. Dẫn từ RLHF đến DPO học từ pair. Sau
   đó nêu các cách làm mới pair từ model hiện tại và thêm likelihood term.
-  Dùng: `rafailov2023dpo`, `pang2024irpo`, `lanchantin2025bridging`,
-  `yuan2023rft`; RLHF của Ouyang et al. 2022 (cần thêm).
+  Dùng: `ouyang2022instructgpt`, `rafailov2023dpo`, `pang2024irpo`,
+  `lanchantin2025bridging`, `yuan2023rft`.
 - 2.4.2 Preference từ execution, ở một nơi. CodeLutra được mô tả ở đây,
   một lần: sample, label bằng execution, train với DPO cộng likelihood
   term trên dữ liệu ở một site. Dùng: `tao2024codelutra`,
@@ -513,14 +513,8 @@ hai panel sau bốn round.
    ba contributions. Xem `paper/notes/MENTOR_FEEDBACK_V1.md`.
 2. Số còn chờ: bảng "Số còn chờ" ở cuối mục này. Mỗi dòng ghi số đó
    đến từ line nào của queue và vào đoạn, bảng, claim nào của bài.
-3. Citation. Cần thêm vào `references.bib`: RAT-SQL, PICARD (2.1.1),
-   execution-guided decoding của Wang et al. 2018 (2.2.1), RLHF của
-   Ouyang et al. 2022 (2.4.1). Đã có trong `references.bib` nhưng chưa
-   có fact row cho câu nói về nó: `li2023resdsql`, `shi2022mbrexec`,
-   `pourreza2025reasoningsql`, `zhang2025codedpo` và `prasad2025scpo`.
-   Mỗi bài được dùng cần fact row trước khi vào
-   Section 2. Hai bài CMC ở R12 của
-   `paper/notes/REBUTTAL_NOTES.md` chưa kiểm.
+3. Citation. Hai bài CMC ở R12 của `paper/notes/REBUTTAL_NOTES.md`
+   chưa kiểm.
 4. Fig. 2 giữ warm-up round và ghi loss như Eq. loss; không dùng hình
    minh họa của mentor (`MENTOR_FEEDBACK_V1.md`). Số bước trên Fig. 2
    phải khớp bốn bước của 4.3 đến 4.6.
