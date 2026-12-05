@@ -36,8 +36,8 @@ from faulty ones requires executing them on the target database, which only the
 client holding that database can do, and neither databases nor execution results
 can leave the client. Moreover, clients operate over disjoint databases with
 varying schemas and difficulty distributions, creating non-independent and
-identically distributed (non-IID) partitions where no client begins with
-pre-collected preference pairs.
+identically distributed (non-IID) partitions, and no client has pre-collected
+preference pairs.
 
 %% P 1.4
 To our knowledge, no federated training method for Text-to-SQL uses execution of
@@ -108,9 +108,7 @@ FedDPO and centralized SFT on pooled client data; the gain over FedAvg SFT holds
 under both IID and non-IID partitions, with other base models, and on the Spider
 evaluation sets. Ablations show that the preference term cuts execution errors
 relative to learning from correct samples alone, and warm-up improves BIRD dev
-EX and test-suite accuracy (TS)~\cite{zhong2020testsuite}, which checks
-execution equivalence across multiple database states, on Spider sets with an
-official suite. Client computation rises while per-round communication stays
+EX and test-suite accuracy (TS) on Spider sets with an official suite. Client computation rises while per-round communication stays
 unchanged (Section~\ref{sec:results}). Code, client splits, and predictions are
 released.
 \end{itemize}
