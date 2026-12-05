@@ -39,22 +39,46 @@ LoRA, EX, TS, non-IID.
 
 ## Notation
 
-Defined in Section 3.1 of the paper and unchanged afterwards.
+One symbol for each quantity, in Sections 3 and 4, the algorithm and the
+figures alike. A section that needs a new symbol adds it here in the same
+commit. Convention: an objective over a client's data or over all clients
+is calligraphic or $F$ ($\mathcal{L}_k^{\mathrm{SFT}}$, $\mathcal{L}_k^{t}$,
+$F^{t}$); the loss of one pair or one example is plain ($L_{\mathrm{DPO}}$,
+$L_{\mathrm{NLL}}$, $\ell$). Sets of examples are calligraphic, sets of
+samples of one prompt are $Y$.
 
-| Symbol | Meaning |
-|---|---|
-| $K$, $k$ | number of clients, a client |
-| $\mathcal{D}_k$ | the training set of client $k$; an element is $(q, d, y^\star)$: question, database, gold SQL query |
-| $n_k$ | number of questions of client $k$ |
-| $x$ | the prompt constructed from $q$ and the schema of $d$; the same prompt in training, sampling and evaluation |
-| $T$, $T_w$ | total number of rounds, number of warm-up rounds; rounds $T_w + 1, \dots, T$ are preference rounds |
-| $\theta^{t}$, $\theta_k^{t}$ | the global adapter after round $t$; the adapter of client $k$ after local training in round $t$ |
-| $\pi_{\theta}$ | the model with adapter $\theta$ |
-| $N$, $M$ | samples per question, preference pairs per question |
-| $\mathrm{exec}(y, d)$ | the execution result of query $y$ on database $d$ |
-| $y^{+}$, $y^{-}$ | the correct and the incorrect sample of a preference pair |
-| $\mathcal{P}_k^{t}$ | the preference pairs of client $k$ in round $t$ |
-| $\beta$, $\lambda$ | the scale of the preference term, the weight of the NLL term |
+| Symbol | Meaning | Defined in |
+|---|---|---|
+| $K$, $k$ | number of clients, a client | 3.1 |
+| $\mathcal{D}_k$ | the training set of client $k$; an element is $(q, d, y^\star)$: question, database, gold SQL query | 3.1 |
+| $n_k$ | number of questions of client $k$ | 3.1 |
+| $x$ | the prompt built from $q$, the text of $d$ and any evidence; the same prompt in training, sampling and evaluation | 3.1 |
+| $\pi_{\theta}$ | the model: frozen pretrained model with adapter $\theta$ | 3.1 |
+| $\mathrm{exec}(y, d)$ | the execution result of query $y$ on database $d$ | 3.1 |
+| $\hat{y}_\theta(x)$ | the SQL query decoded from $\pi_\theta$ for $x$ | 3.1 |
+| $\mathrm{EX}(y, y^\star; d)$ | $1$ when the result of $y$ matches that of $y^\star$ on $d$ under the benchmark rule, else $0$ | 3.1 |
+| $\mathcal{D}_{\mathrm{new}}$ | examples on databases unseen in training (the goal, Eq. goal) | 3.1 |
+| $T$, $T_w$, $t$ | total rounds, warm-up rounds, a round; rounds $T_w + 1, \dots, T$ are preference rounds | 3.1, 4.1 |
+| $\theta^{t}$, $\theta_k^{t}$ | the global adapter after round $t$; the adapter of client $k$ after local training in round $t$ | 3.1, 3.2 |
+| $\pi_{\theta^{t-1}}$ | the round's global model | 4.1 |
+| $\mathcal{L}_k^{t}(\theta)$ | the loss of client $k$ in round $t$: $\mathcal{L}_k^{\mathrm{SFT}}$ in warm-up rounds, the mean of $\ell$ over $\mathcal{P}_k^{t}$ in preference rounds; always written with $\theta$ alone | 3.1, 4.6 |
+| $F^{t}(\theta)$ | the round objective, $\sum_k p_k^{t} \mathcal{L}_k^{t}$ | 3.1 |
+| $p_k^{t}$ | the aggregation weight of client $k$: $n_k$ (warm-up) or $\lvert\mathcal{P}_k^{t}\rvert$ (preference), normalized over clients; $0$ for a client with no pairs | 3.2, 4.7 |
+| $\mathcal{L}_k^{\mathrm{SFT}}(\theta)$ | the token-normalized NLL loss on gold SQL over $\mathcal{D}_k$ | 3.2 |
+| $L_{\mathrm{DPO}}$ | the DPO loss of one pair | 3.3, 4.6 |
+| $\pi_{\mathrm{ref}}$ | the reference model of DPO; in \method{}, $\pi_{\theta^{t-1}}$ | 3.3, 4.6 |
+| $\beta$, $\sigma$ | the scale of the preference term, the logistic sigmoid | 3.3 |
+| $y^{+}$, $y^{-}$ | the correct and the incorrect sample of a preference pair | 3.3 |
+| $N$, $M$ | samples per question, preference pairs per qualifying question | 4.1 |
+| $Y(x)$ | the $N$ samples of prompt $x$ from $\pi_{\theta^{t-1}}$ | 4.3 |
+| $c(y)$ | the execution label of a labeled sample: EX of its extracted SQL query | 4.4 |
+| $Y^{+}(x)$, $Y^{-}(x)$ | the correct and the incorrect labeled samples of $x$ | 4.4 |
+| $\mathcal{Q}_k^{t}$ | the qualifying questions of client $k$ in round $t$ | 4.5 |
+| $\mathcal{P}_k^{t}$ | the preference pairs $(x, y^{+}, y^{-})$ of client $k$ in round $t$, a multiset; $\lvert\mathcal{P}_k^{t}\rvert = M\lvert\mathcal{Q}_k^{t}\rvert$ | 4.5 |
+| $m_\theta$ | the margin of a pair against $\pi_{\theta^{t-1}}$, log-probabilities summed over tokens | 4.6 |
+| $L_{\mathrm{NLL}}$ | the token-normalized NLL of $y^{+}$ | 4.6 |
+| $\lambda$ | the weight of the NLL term | 4.6 |
+| $\ell(\theta)$ | the loss of one pair, $L_{\mathrm{DPO}} + \lambda L_{\mathrm{NLL}}$ | 4.6 |
 
 ## Lab words
 

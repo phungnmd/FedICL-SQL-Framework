@@ -190,11 +190,17 @@ deviate.
   and the outline; no agent drafts or rewrites it. The notes
   (`CLAIMS.md`, this file, the lab log) are lab shorthand: they say what
   is true and how far it goes and are never a source of wording. No
-  count of words, list of words or measure of style steers a sentence.
+  count of words or characters, list of words or measure of style
+  steers a sentence; text is shortened by cutting repetition, never by
+  compressing meaning.
 - Truth binds the text: the hard rules, numbers as generated macros
   (`??` or `\expect{value}` until a row is committed), a fact row for
   every statement about a cited paper, and no claim beyond its evidence
   and limit in `CLAIMS.md`, which is corrected when it is wrong.
+- A review reads a section against `checks/`, `CLAIMS.md`, the code and
+  the sections and figures already written, terms and symbols alike.
+  An instruction, sentence or formula handed to whoever writes the text
+  is checked the same way before it is handed over.
 - The paper argues its case: it leads with what the method does, on the
   measure where the effect shows. A limit decides which claim is made;
   it does not become a hedge inside the sentence. Limitations are one
@@ -202,7 +208,8 @@ deviate.
   Weaknesses are told to the owner, not volunteered in the paper.
 - The text carries nothing of the lab (no note, date, decision, claim
   number, lab word, or account of how a value was chosen) and uses the
-  terms of `TERMS.md`. The method is presented as ours. CodeLutra is
+  terms and the notation table of `TERMS.md`; a new symbol enters the
+  table in the same commit. The method is presented as ours. CodeLutra is
   described once in the related-work subsection on preference
   optimization, cited at the objective, and named once in the
   implementation subsection; Table 1 lists federated methods only.
