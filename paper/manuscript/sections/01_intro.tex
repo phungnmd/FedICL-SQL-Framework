@@ -27,19 +27,17 @@ local execution check into training supervision for the shared model while
 keeping per-round upload volume identical to FedAvg SFT.
 
 %% P 1.3
-Existing approaches leave a gap between execution-based SQL learning and
-federated training. Centralized Text-to-SQL methods use execution results at
-inference time to rerank candidates with a verifier trained on gold-result
+Centralized Text-to-SQL methods use execution results at inference time to
+rerank candidates with a verifier trained on gold-result
 labels~\cite{ni2023lever}, as rewards in reinforcement
 learning~\cite{papicchio2025think2sql,yao2026arctic}, or to build preference
-pairs for preference optimization~\cite{tao2024codelutra,zhai2025excot}; all
-create their labels where questions, gold SQL queries, and databases are held
-together. Prior federated Text-to-SQL trains only with SFT on gold SQL without
-executing model outputs~\cite{zhang2023fl4sp}, and federated direct preference
-optimization (FedDPO) in OpenFedLLM~\cite{ye2024openfedllm} applies direct
-preference optimization (DPO)~\cite{rafailov2023dpo} to static preference
-datasets with a fixed reference model and no NLL term. Neither bridges the gap
-of federated training with execution supervision created at the clients.
+pairs for preference optimization~\cite{tao2024codelutra,zhai2025excot}. Prior
+federated Text-to-SQL trains only with SFT on gold SQL without executing model
+outputs~\cite{zhang2023fl4sp}, and federated direct preference optimization
+(FedDPO) in OpenFedLLM~\cite{ye2024openfedllm} applies direct preference
+optimization (DPO)~\cite{rafailov2023dpo} to static preference datasets with a
+fixed reference model and no NLL term. None of these methods trains a shared
+model on execution supervision created at the clients.
 
 \begin{figure}[!t]
 \centering
@@ -50,9 +48,9 @@ define the NLL loss, and no query is executed. \panel{b}~In the
 first preference round of \method, the client executes
 $N = {}$\setting{pref.samples} samples on the database: eight are
 correct (seven share the same query, SQL~1), one returns an incorrect
-result (SQL~2), and one fails to execute (SQL~3). Each of the
-$M = {}$\setting{pref.pairs} pairs sets a correct sample (both SQL~1)
-against one of the incorrect ones.}
+result (SQL~2), and one fails to execute (SQL~3). The
+$M = {}$\setting{pref.pairs} pairs each set a correct sample against one of the
+incorrect ones; in both pairs the correct sample is SQL~1.}
 \label{fig:idea}
 \end{figure}
 
@@ -83,9 +81,10 @@ is the first federated training method for Text-to-SQL to use this supervision
 (Sections~\ref{sec:related} and~\ref{sec:formulation}). % TODO(v2): update to 2.5 and 3.1 labels when Sections 2 and 3 are rewritten
 \item \textbf{The \method{} framework.} Warm-up uses FedAvg SFT; in each
 preference round, every client samples from the round's global model, labels
-samples by execution, rebuilds preference pairs, and trains with DPO plus NLL on
-correct samples using the round's global model as reference, while the server
-averages LoRA adapters by pair count (Section~\ref{sec:method}).
+samples by execution, rebuilds preference pairs, and optimizes the DPO term on
+the preference pairs using the round's global model as reference plus an NLL
+term on the correct samples, while the server averages LoRA adapters by pair
+count (Section~\ref{sec:method}).
 \item \textbf{Empirical evaluation.} After \setting{rounds.total} rounds,
 \method{} raises execution accuracy (EX) over FedAvg SFT by
 \gain{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
