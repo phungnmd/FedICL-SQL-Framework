@@ -160,7 +160,7 @@ deviate.
   only when the owner asks, from committed results, through
   `paper/notes/tools/overview_results.py`; each update sets its
   `Cập nhật` stamp and adds a line to its update log.
-- The writing page shows the manuscript by phase (frame, paragraph
+- The writing page shows the manuscript by phase (frame, argument
   outline, written paragraphs, laid-out paper). It is generated, never
   edited by hand, by `paper/notes/tools/writing_page.py` from
   `paper/manuscript/OUTLINE.md`, the sections and the build, and it is

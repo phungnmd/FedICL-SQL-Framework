@@ -11,10 +11,12 @@ rewrites a section. Agents only read: an isolated `cold-session` on Opus
 reads the PDF of a finished section or of a full draft, and a helper on
 Opus may run the cited-work audit.
 
-The plan comes before the text. `OUTLINE.md` holds the page budget and
-one line for each paragraph of the paper (its point and what it uses);
-the owner approves it, and a paragraph that changes its point changes
-there first. The Introduction is written first and read by the owner
+The plan comes before the text. `OUTLINE.md` holds the page budget and,
+for each section, its goal, the numbered steps of its argument (what
+each step tells the reader and what it uses) and what must be kept; the
+owner approves it. The writer chooses the paragraphs and transitions;
+a step that changes its point, or a claim that widens, changes there
+first. The Introduction is written first and read by the owner
 before the other sections; then Preliminaries and Method, Setup,
 Results, Related work, Discussion, Conclusion, Abstract.
 
@@ -25,9 +27,10 @@ before it is trimmed.
 
 ## 2. Sources of a section
 
-- `OUTLINE.md` (the paragraphs of the section, its floats, its research
-  question) and `TERMS.md`. The outline is in Vietnamese: it says what
-  a paragraph does and gives no sentence of the paper.
+- `OUTLINE.md` (the goal and steps of the section, what must be kept,
+  its floats, its research question) and `TERMS.md`. The outline is in
+  Vietnamese: it says what each step does and gives no sentence of the
+  paper.
 - The sections already written, and the numbers and tables of
   `generated/` (`numbers.md`, `settings.md`, `tab_*.tex`).
 - For the method and the setup, the code
@@ -92,13 +95,14 @@ the owner to `REVIEW_NOTES.md`, a reviewer question to
 in `cold_reviews/` is deleted once its findings are placed.
 
 The writing page (owner, 2026-12-03): the owner follows the paper on a
-private Artifact with four phases: the frame, the paragraph outline,
-the written paragraphs beside their outline lines, and the laid-out
+private Artifact with four phases: the frame, the argument outline,
+the written paragraphs beside their outline steps, and the laid-out
 pages, then a tab of the results the paper uses (`generated/results.md`). `python3 paper/notes/tools/writing_page.py` writes it to
 `paper/notes/writing_page/` (generated, not committed) from
 `OUTLINE.md`, `sections/*.tex` and `build/`. A paragraph of version 2
-carries the comment `%% P <id>` before it, with the id of its outline
-line, so that the page can pair text and outline. After a section is
+carries the comment `%% P <id>` before it, with the id of the outline
+step it carries (`%% P 1.2 1.3` when it carries two), so that the page
+can pair text and outline. After a section is
 written, built and committed, after the outline changes, or after
 `make numbers` brings a new row, a subagent
 on Opus runs the generator and publishes to the same Artifact; the

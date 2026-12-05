@@ -2,14 +2,15 @@
 """Build paper/notes/writing_page/, the page that follows version 2 of the paper.
 
 The page has four phases, the stages of the paper's content: the frame,
-the paragraph outline, the written paragraphs and the laid-out paper.
+the argument outline (per section: goal, numbered steps, what must be
+kept), the written paragraphs and the laid-out paper.
 Sources:
 
 - paper/manuscript/OUTLINE.md: phases, story, structure and page budget,
   problem formulation, research questions, paragraph outline, floats, open
   items. It is the single source of the page.
 - paper/manuscript/sections/*.tex: written paragraphs, each after a comment
-  line "%% P <id>" that names its outline id.
+  line "%% P <id> [<id> ...]" that names the outline step or steps it carries.
 - paper/manuscript/generated/numbers.md and settings.tex: values of the
   number macros and of \\setting{key} in the written text.
 - paper/manuscript/generated/results.md: the results the paper uses (written by
@@ -284,7 +285,7 @@ SECTION_KEYS = {
     "budget": "Cấu trúc và ngân sách trang",
     "pf": "Problem formulation",
     "rq": "Research questions",
-    "outline": "Dàn ý từng đoạn",
+    "outline": "Mạch lập luận",
     "floats": "Floats",
     "open": "Open",
 }
@@ -294,6 +295,8 @@ CITE_RE = re.compile(r"^[a-z][a-z-]*\d{4}[a-z0-9]*$")
 CLAIM_RE = re.compile(r"\b([A-E]\d{1,2})\b")
 ID_RE = re.compile(r"^(\d+(?:\.\d+)+)\s+(.*)$")
 GROUP_RE = re.compile(r"^(\d+\.\d+)\s+(\S.*)$")
+LEAD_RE = re.compile(r"^(Mục tiêu|Phải giữ|Đoạn dẫn):\s*(.*)$")
+KEEP_RE = re.compile(r"^Phải giữ:")
 ABBREV = {"Fig", "Eq", "al", "vs", "e.g", "i.e", "No", "cf", "Tab", "Sec"}
 
 
@@ -415,6 +418,9 @@ def build_outline(sec: Section, struct_rows: list[dict]) -> tuple[list[Block], l
                 cur.entries.append(("group", g.group(1), b.text))
             else:
                 cur.entries.append(("lead", b))
+        elif b.kind == "list" and cur.entries and cur.entries[-1][0] == "lead" \
+                and KEEP_RE.match(cur.entries[-1][1].text):
+            cur.entries.append(("block", b))
         elif b.kind == "list":
             prefix = cur.num or cur.title[:1].upper()
             for it in b.items:
@@ -429,14 +435,14 @@ def build_outline(sec: Section, struct_rows: list[dict]) -> tuple[list[Block], l
         else:
             cur.entries.append(("block", b))
     if not papers:
-        raise OutlineError("Phần 'Dàn ý từng đoạn' không có heading '###' nào cho các section của bài.")
+        raise OutlineError("Phần 'Mạch lập luận' không có heading '###' nào cho các section của bài.")
     seen: set[str] = set()
     for p in papers:
         for para in p.paras:
             if para.pid is None:
                 continue
             if para.pid in seen:
-                raise OutlineError(f"Id đoạn '{para.pid}' xuất hiện hai lần trong dàn ý.")
+                raise OutlineError(f"Id bước '{para.pid}' xuất hiện hai lần trong dàn ý.")
             seen.add(para.pid)
         # Match the structure table row.
         row = None
@@ -464,14 +470,20 @@ def to_float(cell: str) -> float | None:
 # Written text: markers, LaTeX rendered lightly
 # ---------------------------------------------------------------------------
 
-MARKER_RE = re.compile(r"^\s*%%\s*P\s+(\S+)\s*$")
+MARKER_RE = re.compile(r"^\s*%%\s*P\s+(\S+(?:\s+\S+)*)\s*$")
 SECTIONING_RE = re.compile(r"^\s*\\(section|subsection|subsubsection)\*?\s*[{\[]")
 
 
-def read_written(sections_dir: Path) -> tuple[dict[str, str], dict[str, str]]:
-    """Return {id: tex} and {id: file name} from the '%% P <id>' markers."""
+def read_written(sections_dir: Path) -> tuple[dict[str, str], dict[str, str], dict[str, str]]:
+    """Return {id: tex}, {id: file name} and {other id: first id} from the markers.
+
+    A marker names the step or steps its paragraph carries ('%% P 1.2 1.3'); the
+    text is kept under the first id, and the other ids point to it. Paragraphs
+    with the same first id (a step written as two paragraphs) are joined.
+    """
     texts: dict[str, str] = {}
     where: dict[str, str] = {}
+    covered: dict[str, str] = {}
     if not sections_dir.is_dir():
         raise OutlineError(f"Không có thư mục sections: {sections_dir}")
     for path in sorted(sections_dir.glob("*.tex")):
@@ -483,7 +495,8 @@ def read_written(sections_dir: Path) -> tuple[dict[str, str], dict[str, str]]:
                 return
             text = "\n".join(buf).strip()
             if cur_id in texts:
-                warn(f"id '{cur_id}' có hai marker ({where[cur_id]}, {path.name}); văn được nối lại")
+                if where[cur_id] != path.name:
+                    warn(f"id '{cur_id}' có marker ở hai file ({where[cur_id]}, {path.name}); văn được nối lại")
                 texts[cur_id] += "\n\n" + text
             else:
                 texts[cur_id] = text
@@ -493,14 +506,17 @@ def read_written(sections_dir: Path) -> tuple[dict[str, str], dict[str, str]]:
             m = MARKER_RE.match(line)
             if m:
                 flush()
-                cur_id, buf = m.group(1), []
+                ids = m.group(1).split()
+                cur_id, buf = ids[0], []
+                for other in ids[1:]:
+                    covered.setdefault(other, ids[0])
             elif SECTIONING_RE.match(line):
                 flush()
                 cur_id, buf = None, []
             elif cur_id is not None:
                 buf.append(line)
         flush()
-    return texts, where
+    return texts, where, covered
 
 
 def read_group(s: str, i: int, open_ch: str = "{", close_ch: str = "}") -> tuple[str, int] | None:
@@ -990,8 +1006,8 @@ def render_review_row(p: Para) -> str:
         f'<div class="para" id="{did}" data-rid="{esc(p.pid)}" data-read="1">'
         f'<div class="pid">{badge_id(p.pid)}</div>'
         f'<div class="pbody"><p>{para_text_html(p)}</p>{kids}{uses}'
-        f'<div class="note" hidden><textarea aria-label="Ghi chú cho đoạn {esc(p.pid)}" '
-        f'placeholder="Nhận xét cho đoạn {esc(p.pid)}"></textarea></div></div>'
+        f'<div class="note" hidden><textarea aria-label="Ghi chú cho bước {esc(p.pid)}" '
+        f'placeholder="Nhận xét cho bước {esc(p.pid)}"></textarea></div></div>'
         f'<div class="pact"><label class="rd"><input type="checkbox"> đã đọc</label>'
         f'<button type="button" class="nb" aria-expanded="false">ghi chú</button></div></div>')
 
@@ -1036,7 +1052,7 @@ def render_card_entries(ps: PaperSection, row_fn, lead_fn=None) -> str:
 
 
 def lead_html(b: Block) -> str:
-    m = re.match(r"^(Đoạn dẫn):\s*(.*)$", b.text)
+    m = LEAD_RE.match(b.text)
     if m:
         return f'<div class="leadin"><span class="lk">{m.group(1)}</span> {inline(m.group(2), True)}</div>'
     return f'<div class="leadin">{inline(b.text, True)}</div>'
@@ -1045,7 +1061,7 @@ def lead_html(b: Block) -> str:
 def render_outline_card(ps: PaperSection) -> str:
     n = len([p for p in ps.paras if p.pid])
     status = pill(ps.row["Trạng thái"], SECTION_STATUS) if ps.row else ""
-    meta = section_meta(ps, f'<span>{n} đoạn</span><span class="cread" data-sec="{esc(ps.anchor)}"></span>')
+    meta = section_meta(ps, f'<span>{n} bước</span><span class="cread" data-sec="{esc(ps.anchor)}"></span>')
     body = render_card_entries(ps, render_review_row, lead_html)
     return (f'<section class="card" id="o-{esc(ps.anchor)}" data-sec="{esc(ps.anchor)}">'
             f'<div class="chead"><h3>{inline(ps.label)}</h3>{status}</div>{meta}'
@@ -1060,16 +1076,26 @@ def written_units(ps: PaperSection) -> list[tuple[str, list[Para]]]:
     return [(p.pid, [p]) for p in paras]
 
 
-def render_written_card(ps: PaperSection, written: dict[str, str], tex: TexRenderer) -> tuple[str, int, int]:
+def render_written_card(ps: PaperSection, written: dict[str, str], covered: dict[str, str],
+                        tex: TexRenderer) -> tuple[str, int, int]:
     units = written_units(ps)
-    done = sum(1 for uid, _ in units if uid in written)
+    done = sum(1 for uid, _ in units if uid in written or uid in covered)
+    carries: dict[str, list[str]] = {}
+    for other, first in covered.items():
+        carries.setdefault(first, []).append(other)
 
     def unit_html(uid: str, paras: list[Para]) -> str:
         lines = "".join(
             (f'<div class="olrow"><span class="olid">{esc(p.pid)}</span>{outline_line_html(p)}</div>'
              if len(paras) > 1 else outline_line_html(p)) for p in paras)
         if uid in written:
-            prose = f'<div class="prose">{tex.blocks(written[uid])}</div>'
+            also = carries.get(uid)
+            note = (f'<p class="muted small">Đoạn này làm cả bước {esc(", ".join(sorted(also)))}.</p>'
+                    if also else "")
+            prose = f'{note}<div class="prose">{tex.blocks(written[uid])}</div>'
+            state = '<span class="pill ok">đã viết</span>'
+        elif uid in covered:
+            prose = f'<div class="unwritten">viết chung trong đoạn của bước {esc(covered[uid])}</div>'
             state = '<span class="pill ok">đã viết</span>'
         else:
             prose = '<div class="unwritten">chưa viết</div>'
@@ -1694,7 +1720,7 @@ def build_page(sections_dir: Path, out_dir: Path) -> tuple[str, dict]:
         for para in p.paras:
             # The contributions are the Introduction line that opens with the word and holds a
             # nested list; its id moves when the outline of the Introduction changes.
-            if (contrib is None and para.pid.startswith("1.") and para.children
+            if (contrib is None and para.pid and para.pid.startswith("1.") and para.children
                     and (para.lead or para.body or "").lstrip().lower().startswith("contributions")):
                 contrib = para
     if contrib is None:
@@ -1716,7 +1742,7 @@ def build_page(sections_dir: Path, out_dir: Path) -> tuple[str, dict]:
     # Written text
     numbers = load_numbers(NUMBERS_MD)
     settings = load_settings(SETTINGS_TEX)
-    written, written_where = read_written(sections_dir)
+    written, written_where, covered = read_written(sections_dir)
     tex = TexRenderer(numbers, settings)
 
     build = read_build(out_dir)
@@ -1795,13 +1821,16 @@ def build_page(sections_dir: Path, out_dir: Path) -> tuple[str, dict]:
     per_written: dict[str, tuple[int, int]] = {}
     known_units: set[str] = set()
     for p in papers:
-        h, d, t = render_written_card(p, written, tex)
+        h, d, t = render_written_card(p, written, covered, tex)
         cards3.append(h)
         w_done += d
         w_total += t
         per_written[p.label] = (d, t)
         known_units.update(uid for uid, _ in written_units(p))
     stray = {k: v for k, v in written.items() if k not in known_units}
+    for k, first in covered.items():
+        if k not in known_units:
+            warn(f"marker của bước {first} ({written_where.get(first, '?')}) ghi id '{k}', không khớp id nào của dàn ý")
     for k in stray:
         warn(f"marker '%% P {k}' ({written_where[k]}) không khớp id nào của dàn ý")
     stray_html = ""
@@ -1814,11 +1843,11 @@ def build_page(sections_dir: Path, out_dir: Path) -> tuple[str, dict]:
     if stray:
         links3.append(("w-stray", "Không khớp", "sep"))
     notice = ("" if written else
-              '<p class="notice">Chưa có đoạn nào của v2: các file <code>sections/*.tex</code> chưa có marker <code>%% P &lt;id&gt;</code>, nên mọi đoạn đang là "chưa viết".</p>')
+              '<p class="notice">Chưa có đoạn nào của v2: các file <code>sections/*.tex</code> chưa có marker <code>%% P &lt;id&gt;</code>, nên mọi bước đang là "chưa viết".</p>')
     w_head = (f'<div class="panel"><div class="tool"><span class="prog">đã viết {w_done}/{w_total}</span>'
               f'<span class="pbar"><i style="width:{(100 * w_done / w_total) if w_total else 0:.1f}%"></i></span></div>'
               f'{notice}<div class="intro">{render_blocks(ph_markers)}'
-              f'<p>Abstract là một đoạn (<code>%% P A</code>) gồm các ý A.1 đến A.5. Số trong văn lấy từ <code>generated/numbers.md</code> và <code>generated/settings.tex</code>; công thức để nguyên LaTeX.</p></div></div>')
+              f'<p>Mỗi đoạn mang marker <code>%% P &lt;id&gt;</code> của bước nó làm; đoạn làm hai bước ghi cả hai id. Abstract là một đoạn (<code>%% P A</code>) gồm các ý A.1 đến A.5. Số trong văn lấy từ <code>generated/numbers.md</code> và <code>generated/settings.tex</code>; công thức để nguyên LaTeX.</p></div></div>')
     p3 = (phase_head("3") + '<div class="olayout">' + side_nav(links3, "Mục lục phần đã viết")
           + f'<div class="omain">{w_head}{"".join(cards3)}{stray_html}</div></div>')
 
@@ -2039,8 +2068,8 @@ def main() -> int:
     print(f"sections trong dàn ý: {len(st['sections'])}")
     for label, n in st["sections"]:
         d, t = st["written_per"][label]
-        print(f"  {label}: {n} đoạn, đã viết {d}/{t}")
-    print(f"tổng số đoạn: {st['paragraphs']}")
+        print(f"  {label}: {n} bước, đã viết {d}/{t}")
+    print(f"tổng số bước: {st['paragraphs']}")
     print(f"mục Open: {st['open']}")
     print(f"đã viết: {st['written'][0]}/{st['written'][1]} (marker tìm thấy: {st['markers']})")
     if st["unknown_tex"]:
