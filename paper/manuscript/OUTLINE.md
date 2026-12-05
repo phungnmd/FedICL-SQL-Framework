@@ -181,13 +181,15 @@ client không upload thêm gì.
   client và không rời client. Câu hỏi của bài, viết thành câu khẳng
   định: dùng kết quả chấm ở client làm supervision cho model chung, với
   cùng lượng upload như FedAvg SFT.
-- 1.3 Gap. Method học từ execution (rerank lúc inference, reinforcement
-  learning, preference optimization) cần câu hỏi, gold SQL và database
-  ở một nơi; federated Text-to-SQL đã có chỉ train bằng SFT; federated
-  DPO train trên preference dataset cố định với reference cố định và
-  không có NLL term. Ý chốt: chưa có method federated training nào cho
-  Text-to-SQL dùng execution trên database của client làm supervision
-  ("to our knowledge"). Dùng: `ni2023lever`, `papicchio2025think2sql`,
+- 1.3 Gap. Mỗi hướng nói theo cách nó dùng execution: rerank lúc
+  inference bằng kết quả chạy của candidate và một verifier được train
+  với nhãn từ kết quả của gold SQL; reinforcement learning lấy kết quả
+  chạy làm reward; preference optimization ghép pair theo kết quả chạy.
+  Các method này tạo nhãn ở nơi giữ câu hỏi, gold SQL và database.
+  Federated Text-to-SQL đã có chỉ train bằng SFT; federated DPO train
+  trên preference dataset cố định với reference cố định và không có NLL
+  term. Ý chốt: khoảng trống là federated training với execution
+  supervision tạo tại client; claim "first" để ở contribution 1. Dùng: `ni2023lever`, `papicchio2025think2sql`,
   `yao2026arctic`, `tao2024codelutra`, `zhai2025excot`,
   `zhang2023fl4sp`, `ye2024openfedllm`, `rafailov2023dpo`.
 - 1.4 Ý tưởng và FedExec-SQL, với Fig. 1. Client sample query từ global
@@ -197,11 +199,13 @@ client không upload thêm gì.
   error, 2 pair. Client không có sẵn preference data, nên pair được ghép
   từ chính các sample này. Gọi tên FedExec-SQL và hai loại round; warm-up
   round có để nhiều câu hỏi có sample correct hơn. LoRA nêu ở chỗ nó
-  giải thích vì sao upload không đổi. Dùng: `hu2022lora`,
+  giải thích vì sao upload không đổi: mỗi round client gửi một adapter
+  cùng kích thước và một số đếm, như FedAvg SFT (số câu hỏi ở SFT
+  round, số pair ở preference round). Dùng: `hu2022lora`,
   `ye2024openfedllm`, `kuang2024fsllm`.
 - 1.5 Contributions, 3 bullet như `CLAIMS.md`, mục 2, mỗi bullet trỏ
   section của nó:
-  1. Nguồn supervision: execution ở client biến một gold SQL thành
+  1. Nguồn supervision: execution tại client biến một gold SQL thành
      nhiều query correct và incorrect của chính model, chỉ client
      label được; FedExec-SQL là method federated training đầu tiên cho
      Text-to-SQL dùng nó, "to our knowledge" (Section 2.5, 3.1).
@@ -211,14 +215,14 @@ client không upload thêm gì.
      pair rồi train với DPO + NLL. Global model đầu round làm reference
      và server average adapter theo số pair (Section 4).
   3. Kết quả. Hai số chính là +6.19 điểm EX trên BIRD dev và +3.49
-     trên Spider test so với FedAvg SFT sau bốn round; cao hơn FedDPO
-     và centralized SFT; gain giữ ở partition khác, model khác và các
-     tập Spider. Hai phát hiện ablation bằng lời: DPO term giảm
-     execution error so với chỉ học từ sample correct; warm-up tăng EX
-     trên BIRD dev và TS trên các tập Spider có official suite.
-     Computation tăng và communication giữ nguyên (Section 6). Code,
-     client split và prediction được công bố. Dùng A1, A5, A6, B4, B5,
-     D1 đến D4, E1, E2.
+     trên Spider test so với FedAvg SFT sau cùng bốn round; một vế: cao
+     hơn FedDPO và centralized SFT; một cụm ngắn: gain giữ ở partition
+     khác, model khác và các tập Spider. Một phát hiện, nối với Fig. 1:
+     trên BIRD dev, thêm preference term giảm execution error từ 228
+     xuống 128 so với chỉ học từ sample correct. Computation tăng và
+     communication giữ nguyên (Section 6). Code, client split và
+     prediction được công bố. Warm-up và TS để ở Results. Dùng A1, A5,
+     A6, B4, D1 đến D4, E1, E2.
 - 1.6 Roadmap. Các section còn lại theo thứ tự.
 
 Phải giữ:
@@ -233,7 +237,11 @@ Phải giữ:
   result nào vào loss; không nói "không query database" (sai trên
   Spider, `checks/01_checks.md`, mục 1).
 - "First" chỉ với "to our knowledge", trong phạm vi federated training
-  cho Text-to-SQL (limit 5 của `CLAIMS.md`, mục 4).
+  cho Text-to-SQL (limit 5 của `CLAIMS.md`, mục 4). "To our knowledge"
+  xuất hiện một lần, ở contribution 1.
+- Caption Fig. 1: 8 sample correct, 7 trong đó cùng câu SQL 1; hai
+  sample correct trong hai pair đều là SQL 1 (`checks/01_checks.md`,
+  mục 1).
 - Contribution 3 trong phạm vi các claim nó dùng; partition chưa có số
   thì không nêu.
 - Không so với CodeLutra; chỉ cite nó trong câu về preference

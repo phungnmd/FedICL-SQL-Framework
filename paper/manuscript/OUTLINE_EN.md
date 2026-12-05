@@ -199,13 +199,17 @@ it into federated training with nothing more uploaded by the clients.
   and does not leave it. The paper's question, written as a statement:
   use the clients' checks as supervision for the shared model, with the
   same upload as FedAvg SFT.
-- 1.3 Gap. Methods that learn from execution (inference-time reranking,
-  reinforcement learning, preference optimization) need the questions,
-  gold SQL and databases in one place; existing federated Text-to-SQL
-  trains only with SFT; federated DPO trains on a fixed preference
-  dataset with a fixed reference and no NLL term. Closing point: no
-  federated training method for Text-to-SQL uses execution on the
-  clients' databases as supervision ("to our knowledge"). Uses:
+- 1.3 Gap. Describe each line of work by how it uses execution:
+  inference-time reranking by the candidates' execution results and a
+  verifier trained with labels from the gold result; reinforcement
+  learning with execution results as the reward; preference
+  optimization with pairs built from execution results. These methods
+  create their labels where the questions, gold SQL and databases are
+  held. Existing federated Text-to-SQL trains only with SFT; federated
+  DPO trains on a fixed preference dataset with a fixed reference and no
+  NLL term. Closing point: the gap is federated training with execution
+  supervision created at the clients; the "first" claim stays in
+  contribution 1. Uses:
   `ni2023lever`, `papicchio2025think2sql`, `yao2026arctic`,
   `tao2024codelutra`, `zhai2025excot`, `zhang2023fl4sp`,
   `ye2024openfedllm`, `rafailov2023dpo`.
@@ -217,7 +221,9 @@ it into federated training with nothing more uploaded by the clients.
   Clients have no preference data, so pairs are built from these
   samples. Name FedExec-SQL and its two kinds of round; the warm-up
   rounds are there so that more questions have a correct sample. LoRA
-  appears where it explains why the upload is unchanged. Uses:
+  appears where it explains why the upload is unchanged: each round a
+  client sends one adapter of the same size and one count, as in FedAvg
+  SFT (questions in an SFT round, pairs in a preference round). Uses:
   `hu2022lora`, `ye2024openfedllm`, `kuang2024fsllm`.
 - 1.5 Contributions, 3 bullets as in `CLAIMS.md`, section 2, each
   pointing to its section:
@@ -233,15 +239,15 @@ it into federated training with nothing more uploaded by the clients.
      model at the start of the round is the reference, and the server
      averages adapters by pair count (Section 4).
   3. Results. The two headline numbers are +6.19 EX points on BIRD dev
-     and +3.49 on Spider test over FedAvg SFT after four rounds; above
-     FedDPO and centralized SFT; the gain holds under other partitions,
-     other models and on the Spider sets. Two ablation findings in
-     words: the DPO term reduces execution errors compared with learning
-     from correct samples only; warm-up raises EX on BIRD dev and TS on
-     the Spider sets with an official suite. Computation rises and
+     and +3.49 on Spider test over FedAvg SFT after the same four
+     rounds; one clause: above FedDPO and centralized SFT; one short
+     phrase: the gain holds under other partitions, other models and on
+     the Spider sets. One finding, tied to Fig. 1: on BIRD dev, adding
+     the preference term cuts execution errors from 228 to 128 compared
+     with learning from correct samples only. Computation rises and
      communication stays the same (Section 6). Code, client splits and
-     predictions are released. Uses A1, A5, A6, B4, B5, D1 to D4, E1,
-     E2.
+     predictions are released. Warm-up and TS are left to the Results.
+     Uses A1, A5, A6, B4, D1 to D4, E1, E2.
 - 1.6 Roadmap. The remaining sections in order.
 
 Must keep:
@@ -257,7 +263,11 @@ Must keep:
   enters the loss; do not say "does not query the database" (false on
   Spider, `checks/01_checks.md`, section 1).
 - "First" only with "to our knowledge", within federated training for
-  Text-to-SQL (limit 5 of `CLAIMS.md`, section 4).
+  Text-to-SQL (limit 5 of `CLAIMS.md`, section 4). "To our knowledge"
+  appears once, in contribution 1.
+- Fig. 1 caption: 8 correct samples, 7 of them the same query SQL 1;
+  the two correct samples in the two pairs are both SQL 1
+  (`checks/01_checks.md`, section 1).
 - Contribution 3 stays within the claims it uses; a partition without
   a committed number is not mentioned.
 - No comparison with CodeLutra; cite it only in the sentence on
