@@ -203,9 +203,9 @@ it into federated training with nothing more uploaded by the clients.
   inference-time reranking by the candidates' execution results and a
   verifier trained with labels from the gold result; reinforcement
   learning with execution results as the reward; preference
-  optimization with pairs built from execution results. These methods
-  create their labels where the questions, gold SQL and databases are
-  held. Existing federated Text-to-SQL trains only with SFT; federated
+  optimization with pairs built from execution results. Call them
+  centralized methods; add no general claim on where or how they create
+  their labels. Existing federated Text-to-SQL trains only with SFT; federated
   DPO trains on a fixed preference dataset with a fixed reference and no
   NLL term. Closing point: the gap is federated training with execution
   supervision created at the clients; the "first" claim stays in
@@ -235,7 +235,8 @@ it into federated training with nothing more uploaded by the clients.
   2. The FedExec-SQL framework brings client-side execution supervision
      into federated training. Warm-up uses FedAvg SFT. In each
      preference round, clients sample from the global model, execute,
-     label and rebuild pairs, then train with DPO + NLL. The global
+     label and rebuild pairs, then train with the DPO term on the pairs
+     and the NLL term on the correct samples. The global
      model at the start of the round is the reference, and the server
      averages adapters by pair count (Section 4).
   3. Results. The two headline numbers are +6.19 EX points on BIRD dev

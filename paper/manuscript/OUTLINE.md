@@ -185,7 +185,8 @@ client không upload thêm gì.
   inference bằng kết quả chạy của candidate và một verifier được train
   với nhãn từ kết quả của gold SQL; reinforcement learning lấy kết quả
   chạy làm reward; preference optimization ghép pair theo kết quả chạy.
-  Các method này tạo nhãn ở nơi giữ câu hỏi, gold SQL và database.
+  Gọi chúng là method centralized; không thêm khẳng định chung về nơi
+  hay cách chúng tạo nhãn.
   Federated Text-to-SQL đã có chỉ train bằng SFT; federated DPO train
   trên preference dataset cố định với reference cố định và không có NLL
   term. Ý chốt: khoảng trống là federated training với execution
@@ -212,7 +213,8 @@ client không upload thêm gì.
   2. Framework FedExec-SQL đưa execution supervision tại client vào
      federated training. Warm-up dùng FedAvg SFT. Trong mỗi preference
      round, client sample từ global model, execute, label và ghép lại
-     pair rồi train với DPO + NLL. Global model đầu round làm reference
+     pair rồi train với DPO term trên pair và NLL term trên sample
+     correct. Global model đầu round làm reference
      và server average adapter theo số pair (Section 4).
   3. Kết quả. Hai số chính là +6.19 điểm EX trên BIRD dev và +3.49
      trên Spider test so với FedAvg SFT sau cùng bốn round; một vế: cao
