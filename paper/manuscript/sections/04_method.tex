@@ -2,11 +2,11 @@
 
 %% P 4.0
 \method{} adds client-side execution supervision to federated Text-to-SQL while
-keeping questions, databases, gold SQL, and execution-derived artifacts at the
-client. We overview the rounds (Section~\ref{sec:overview}), warm-up
-(Section~\ref{sec:warmup}), the four preference steps
-(Sections~\ref{sec:sampling}--\ref{sec:objective}), aggregation
-(Section~\ref{sec:aggregation}), and Algorithm~\ref{alg:method}
+keeping questions, databases, gold SQL, model samples, execution results,
+labels, and pairs at the client. We overview the rounds
+(Section~\ref{sec:overview}), warm-up (Section~\ref{sec:warmup}), the four
+preference steps (Sections~\ref{sec:sampling}--\ref{sec:objective}),
+aggregation (Section~\ref{sec:aggregation}), and Algorithm~\ref{alg:method}
 (Section~\ref{sec:algorithm}).
 
 \subsection{Overview}\label{sec:overview}
@@ -14,12 +14,11 @@ client. We overview the rounds (Section~\ref{sec:overview}), warm-up
 \begin{figure}[!t]
 \centering
 \includegraphics{figures/fig_method_overview.pdf}
-\caption{Overview of \method{}. Each round exchanges only LoRA adapters and
-client counts between the server and clients, while questions, gold SQL, and
-databases stay local. Warm-up rounds train on gold SQL with FedAvg SFT, whereas
-preference rounds generate candidate completions locally, execute distinct
-extracted queries against gold SQL to label completions, pair correct and
-incorrect samples, and update the adapter with a DPO-plus-NLL loss.}
+\caption{Overview of \method{}. Warm-up rounds run FedAvg SFT on gold SQL,
+whereas preference rounds sample from the global model, label samples by
+executing extracted queries against gold SQL, build preference pairs, and train
+with a DPO-plus-NLL loss. Only LoRA adapters and client counts cross between
+clients and the server; questions, gold SQL, and databases remain local.}
 \label{fig:overview}
 \end{figure}
 
@@ -46,44 +45,43 @@ Warm-up rounds ($t = 1, \dots, T_w$) run FedAvg SFT
 and $n_k$ for question-weighted averaging (Eq.~\eqref{eq:aggregation}). Warm-up
 improves the availability of correct samples for pairing: on BIRD train
 (\fact{cost.bird.pref1.questions}~questions), questions with labeled samples
-but no correct sample drop from \fact{warmup.bird.k0.no_correct} under
-$\pi_{\theta^{0}}$ to \fact{warmup.bird.k2.no_correct} after
-\setting{rounds.warmup}~warm-up rounds. Setting $T_w = 0$ is valid and starts
-preference rounds directly from $\pi_{\theta^{0}}$; Section~\ref{sec:results}
-compares schedules.
+but no correct sample drop from \fact{warmup.bird.k0.no_correct} under the
+pretrained model to \fact{warmup.bird.k2.no_correct} after
+\setting{rounds.warmup}~warm-up rounds. Setting $T_w = 0$ is valid because the
+initial LoRA adapter contributes a zero update, so $\pi_{\theta^{0}}$ is the
+pretrained model before federated training; Section~\ref{sec:results} compares
+schedules.
 
 \subsection{Sampling from the global model}\label{sec:sampling}
 
 %% P 4.3.1
 In step~1 (\textit{Sample}, Fig.~\ref{fig:overview}), client~$k$ generates $N$
-completions (samples) per question $(q, d, y^\star) \in \mathcal{D}_k$ from
+samples per question $(q, d, y^\star) \in \mathcal{D}_k$ from
 $\pi_{\theta^{t-1}}(\cdot \mid x)$ at temperature~\setting{pref.t} up to
 \setting{pref.tokens} new tokens. Sampling from the current global model
 surfaces the errors $\pi_{\theta^{t-1}}$ actually makes rather than stale
 failures. On the Fig.~\ref{fig:idea} question, $\pi_{\theta^{t-1}}$ generates
-\setting{pref.samples}~completions, including SQL~1, SQL~2, and SQL~3.
+\setting{pref.samples}~samples, including SQL~1, SQL~2, and SQL~3.
 
 \subsection{Execution labeling}\label{sec:labeling}
 
 %% P 4.4.1
-In step~2 (\textit{Execute}, Fig.~\ref{fig:overview}), client~$k$ extracts SQL
-from finished completions and groups them by normalized extracted SQL. On
-read-only database~$d$, the client executes $y^\star$ once and, when it
-succeeds, executes each distinct non-empty candidate query, sharing each
-outcome across matching completions. Candidates are compared against
+In step~2 (\textit{Execute}, Fig.~\ref{fig:overview}), client~$k$ extracts the
+SQL query from each finished sample and executes extracted queries against
+$y^\star$ on read-only database~$d$. Queries are compared against
 $\mathrm{exec}(y^\star, d)$ via the benchmark's EX rule: row set equality on
 BIRD, and column-order-invariant multiset equality on Spider (preserving row
-order when $y^\star$ specifies ordering). Matching completions are labeled
-\textit{correct}; non-matching ones are \textit{incorrect}, comprising
-\textit{execution errors} (runtime failures, timeouts, or no extractable SQL) and
-\textit{incorrect results} (valid queries returning a different result).
-Unlabeled cases, such as truncated completions or questions whose gold query
-fails or times out, are skipped rather than marked incorrect
+order when $y^\star$ specifies ordering). Matching samples are labeled
+\textit{correct}; non-matching samples are \textit{incorrect}, comprising
+\textit{execution errors} (runtime failures, timeouts, or no extractable SQL)
+and \textit{incorrect results} (queries that execute and return a different
+result). Unlabeled cases, such as truncated samples or questions whose gold
+query fails or times out, are skipped rather than marked incorrect
 (Section~\ref{sup:labeling} of the Supplementary Materials details extraction,
-timeouts, and exclusions). In Fig.~\ref{fig:idea}, executing the distinct
-candidates among the \setting{pref.samples}~completions yields eight correct
-samples (seven sharing SQL~1), one incorrect result (SQL~2), and one execution
-error (SQL~3).
+execution reuse across identical queries, timeouts, and exclusions). In
+Fig.~\ref{fig:idea}, execution labeling of the \setting{pref.samples}~samples
+yields eight correct samples (seven sharing SQL~1), one incorrect result
+(SQL~2), and one execution error (SQL~3).
 
 %% P 4.4.2
 In Spider train, several databases contain schemas without rows, so distinct
@@ -96,7 +94,7 @@ databases are excluded from pairing (Section~\ref{sup:labeling}).
 In step~3 (\textit{Pair}, Fig.~\ref{fig:overview}), client~$k$ forms
 $\mathcal{P}_k^{t}$ from qualifying questions: those on non-empty databases
 with at least one correct and one incorrect labeled sample, keeping repeated
-completions as separate samples. For each qualifying question, the client draws
+samples separate during pairing. For each qualifying question, the client draws
 $M$ correct and $M$ incorrect samples independently and uniformly (without
 replacement when at least $M$ exist on that side, with replacement otherwise)
 and pairs them in draw order. Fixing $M$ weights qualifying questions equally
@@ -110,7 +108,7 @@ SQL~3.
 %% P 4.5.2
 In every preference round, client~$k$ resamples every question in
 $\mathcal{D}_k$ from $\pi_{\theta^{t-1}}$, including previously unpaired ones,
-and rebuilds $\mathcal{P}_k^{t}$ from the new outputs. As the global model
+and rebuilds $\mathcal{P}_k^{t}$ from the new samples. As the global model
 updates, previously unpaired questions can enter training and current errors of
 $\pi_{\theta^{t-1}}$ are targeted with no added communication.
 
@@ -137,11 +135,11 @@ round-specific margin $m_\theta$ and loss $\ell(\theta)$ are
 \end{align}
 Here $L_{\mathrm{DPO}} = -\log \sigma(m_\theta)$ instantiates Eq.~\eqref{eq:dpo}
 with summed token log-probabilities, while $L_{\mathrm{NLL}}$ averages per
-token on $y^{+}$ as in Eq.~\eqref{eq:sft}. Execution uses the extracted SQL,
-whereas DPO scores both completions as generated and NLL scores only the
-correct completion $y^{+}$. Client~$k$ averages $\ell(\theta)$ over
-$\mathcal{P}_k^{t}$ to form $\mathcal{L}_k^{t}(\theta; \theta^{t-1})$, with
-defaults $\beta = {}$\setting{pref.beta} and $\lambda = {}$\setting{pref.nll}.
+token on $y^{+}$ as in Eq.~\eqref{eq:sft}. DPO scores both samples as
+generated, NLL scores only the correct sample $y^{+}$, and execution uses the
+extracted SQL. Client~$k$ averages $\ell(\theta)$ over $\mathcal{P}_k^{t}$ to
+form $\mathcal{L}_k^{t}(\theta; \theta^{t-1})$, with defaults
+$\beta = {}$\setting{pref.beta} and $\lambda = {}$\setting{pref.nll}.
 
 %% P 4.6.2
 Only $L_{\mathrm{DPO}}$ uses incorrect samples $y^{-}$, penalizing execution
@@ -159,21 +157,21 @@ $L_{\mathrm{NLL}}$ (Section~\ref{sec:results}).
 
 %% P 4.7.1
 Each client with $\mathcal{P}_k^{t} \neq \emptyset$ uploads $\theta_k^{t}$ and
-$\lvert\mathcal{P}_k^{t}\rvert$; a client with $\mathcal{P}_k^{t} = \emptyset$
-skips local training and sends no update ($p_k^{t} = 0$). Over the set
-$\mathcal{U}^{t}$ of clients whose adapters are received in round~$t$, the
-server normalizes
-$p_k^{t} = \lvert\mathcal{P}_k^{t}\rvert / \sum_{j \in \mathcal{U}^{t}}
-\lvert\mathcal{P}_j^{t}\rvert$ and aggregates via Eq.~\eqref{eq:aggregation},
-matching FedAvg's weighting by local training example count.
+pair count $\lvert\mathcal{P}_k^{t}\rvert$; a client with
+$\mathcal{P}_k^{t} = \emptyset$ skips local training, sends no update, and
+contributes a zero pair count ($p_k^{t} = 0$). The server computes normalized
+weights $p_k^{t}$ from the counts (question counts $n_k$ in warm-up rounds and
+pair counts $\lvert\mathcal{P}_k^{t}\rvert$ in preference rounds) and averages
+the received adapters via Eq.~\eqref{eq:aggregation}, matching FedAvg's
+weighting by local training example count.
 
 %% P 4.7.2
 Questions, databases, gold SQL, samples, execution results, labels, and pairs
 remain local, so each updating client uploads the same payload as FedAvg SFT
 (one adapter and one count). Beyond SFT, a preference round adds local
-generation of $N n_k$ completions and local execution of $y^\star$ and distinct
-extracted candidates per question, followed by \setting{pref.epochs}~epoch of
-training on $\mathcal{P}_k^{t}$ (measured costs in Section~\ref{sec:results}).
+generation of $N n_k$ samples and local SQL execution to label them, followed
+by \setting{pref.epochs}~epoch of training on $\mathcal{P}_k^{t}$ (measured
+costs in Section~\ref{sec:results}).
 
 \subsection{Training algorithm}\label{sec:algorithm}
 
@@ -192,14 +190,14 @@ training on $\mathcal{P}_k^{t}$ (measured costs in Section~\ref{sec:results}).
         $\mathcal{D}_k$ with Eq.~\eqref{eq:sft}
       \State upload $\theta_k^{t}$ and $n_k$ \label{alg:warm-up}
     \Else \Comment{preference round} \label{alg:pref-else}
-      \State sample $N$ completions from $\pi_{\theta^{t-1}}(\cdot \mid x)$
+      \State generate $N$ samples from $\pi_{\theta^{t-1}}(\cdot \mid x)$
         for each $(q, d, y^\star) \in \mathcal{D}_k$
-      \State label completions by executing distinct extracted queries
-        against $y^\star$ on $d$ (Section~\ref{sec:labeling})
+      \State label samples by executing extracted queries against $y^\star$ on
+        $d$ (Section~\ref{sec:labeling})
       \State $\mathcal{P}_k^{t} \gets$ $M$ pairs $(y^{+}, y^{-})$ per
         qualifying question (Section~\ref{sec:pairs})
       \If{$\mathcal{P}_k^{t} \neq \emptyset$}
-        \Comment{otherwise no update, $p_k^{t} = 0$} \label{alg:nonempty}
+        \Comment{otherwise send no update} \label{alg:nonempty}
         \State $\theta_k^{t} \gets$ local training from $\theta^{t-1}$
           on $\mathcal{P}_k^{t}$ with Eq.~\eqref{eq:loss},
           $\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$
@@ -207,11 +205,10 @@ training on $\mathcal{P}_k^{t}$ (measured costs in Section~\ref{sec:results}).
       \EndIf \label{alg:nonempty-end}
     \EndIf \label{alg:pref-end}
   \EndFor
-  \State let $\mathcal{U}^{t}$ be the clients whose adapters were received;
-    aggregate $\theta^{t} \gets \sum_{k \in \mathcal{U}^{t}} p_k^{t} \, \theta_k^{t}$
-    via Eq.~\eqref{eq:aggregation}, with $p_k^{t}$ normalized over
-    $\mathcal{U}^{t}$ ($p_k^{t} \propto n_k$ if $t \le T_w$,
-    $p_k^{t} \propto \lvert\mathcal{P}_k^{t}\rvert$ otherwise) \label{alg:agg}
+  \State compute normalized weights $p_k^{t}$ from the client counts ($n_k$ if
+    $t \le T_w$, $\lvert\mathcal{P}_k^{t}\rvert$ otherwise, with $p_k^{t} = 0$
+    for clients without pairs) and average the received adapters via
+    Eq.~\eqref{eq:aggregation} \label{alg:agg}
 \EndFor \label{alg:endfor}
 \State \Return $\theta^{T}$ \label{alg:ret}
 \end{algorithmic}
@@ -224,5 +221,5 @@ warm-up rounds (lines~\ref{alg:warm-if}--\ref{alg:warm-up}) run FedAvg SFT,
 while preference rounds (lines~\ref{alg:pref-else}--\ref{alg:pref-end}) sample,
 label, and pair, training and uploading only if $\mathcal{P}_k^{t} \neq
 \emptyset$ (lines~\ref{alg:nonempty}--\ref{alg:nonempty-end}) and sending no
-update otherwise. Line~\ref{alg:agg} aggregates the received adapters via
-Eq.~\eqref{eq:aggregation}.
+update otherwise. Line~\ref{alg:agg} computes the weights and averages the
+received adapters via Eq.~\eqref{eq:aggregation}.

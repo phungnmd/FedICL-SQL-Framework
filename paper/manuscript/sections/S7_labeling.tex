@@ -39,7 +39,11 @@ sample has no label when its result is never compared with the gold
 result. A sample cut at the token limit is not executed
 (\fact{train.bird.truncated.pref1} of the
 \fact{train.bird.samples.pref1} samples of the first preference round on
-BIRD). On BIRD, the time of the gold SQL query, measured once, counts
+BIRD). Among the remaining finished samples of a question, the labeler groups
+them by normalized extracted SQL, runs the gold SQL query once per question and
+each distinct non-empty query once when the gold query succeeds, and shares
+each outcome with matching samples; repeated samples remain separate during
+pair construction. On BIRD, the time of the gold SQL query, measured once, counts
 toward the budget of every sample of the question, and a completed
 sample whose budget is thereby exceeded has no label. A gold SQL query
 that takes more than half of the budget exceeds the limit for its
