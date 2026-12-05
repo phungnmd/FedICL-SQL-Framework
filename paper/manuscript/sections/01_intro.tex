@@ -28,15 +28,15 @@ frozen backbone~\cite{ye2024openfedllm,kuang2024fsllm}.
 Federated Text-to-SQL raises three connected challenges. Supervised fine-tuning
 (SFT) with a negative log-likelihood (NLL) loss trains the model to imitate one
 gold SQL query per question: during training, the model generates no queries,
-neither gold nor generated queries are executed, and the loss is never computed
-on the model's own outputs or their execution results, so models still produce
-queries that fail to execute or return incorrect results. Separating accurate
-queries from faulty ones requires executing them on the target database, which
-only the client holding that database can do, and neither databases nor
-execution results can leave the client. Moreover, clients hold disjoint
-databases with varying schemas and difficulty distributions, creating
-non-independent and identically distributed (non-IID) partitions, and no client
-has pre-collected preference pairs.
+the gold SQL query is never executed, and no loss term is computed on the
+model's own outputs or their execution results, so models still produce queries
+that fail to execute or return incorrect results. Separating accurate queries
+from faulty ones requires executing them on the target database, which only the
+client holding that database can do, and neither databases nor execution results
+can leave the client. Moreover, clients hold disjoint databases with varying
+schemas and difficulty distributions, creating non-independent and identically
+distributed (non-IID) partitions, and no client has pre-collected preference
+pairs.
 
 %% P 1.4
 To our knowledge, no federated training method for Text-to-SQL uses execution of
@@ -75,13 +75,12 @@ Because each client holds both the gold SQL query and the executable database
 for every training question, it can sample queries from the global model,
 execute them locally, and compare their outputs with the gold result. One gold
 SQL query thus yields multiple labeled queries of the model's own through
-execution labels computable only at the client. Figure~\ref{fig:idea} contrasts
-this local supervision with FedAvg SFT on a BIRD question: whereas FedAvg SFT
-executes neither gold nor generated queries, client-side execution separates
-sampled queries into correct and incorrect outcomes to form preference pairs.
-Building on this idea, we propose \method{}, a federated learning framework for
-Text-to-SQL structured into \textit{warm-up rounds} and \textit{preference
-rounds}.
+execution labels computable only at the client. Figure~\ref{fig:idea}
+illustrates this contrast on a BIRD training question, showing how client-side
+execution separates sampled queries into correct and incorrect outcomes to form
+preference pairs alongside the gold-SQL supervision of FedAvg SFT. Building on
+this idea, we propose \method{}, a federated learning framework for Text-to-SQL
+structured into \textit{warm-up rounds} and \textit{preference rounds}.
 
 %% P 1.6
 Our main contributions are as follows:
@@ -89,9 +88,9 @@ Our main contributions are as follows:
 \item \textbf{Client-side execution supervision.} We identify client databases
 as a source of execution-derived supervision that turns one gold SQL query into
 multiple correct and incorrect outputs of the model itself, with labels
-computable only at the client; to our knowledge, this is the first federated
-training method for Text-to-SQL to use it (Sections~\ref{sec:related}
-and~\ref{sec:formulation}). % TODO(v2): update to 2.5 and 3.1 labels when Sections 2 and 3 are rewritten
+computable only at the client; to our knowledge, \method{} is the first
+federated training method for Text-to-SQL to use this supervision
+(Sections~\ref{sec:related} and~\ref{sec:formulation}). % TODO(v2): update to 2.5 and 3.1 labels when Sections 2 and 3 are rewritten
 \item \textbf{The \method{} framework.} After FedAvg SFT warm-up rounds, each
 preference round has every client sample from the round's global model, label
 samples by execution, rebuild preference pairs, and train with a DPO preference
@@ -102,12 +101,13 @@ shared reference; the server averages uploaded LoRA adapters by pair count
 \method{} improves execution accuracy (EX) over FedAvg SFT by
 \gain{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
 \gain{spider}{fedavg}{4}{k2}{4} points on Spider test, while also surpassing
-FedDPO and centralized SFT on pooled client data. Ablations show that the
-preference term cuts execution errors relative to learning from correct samples
-alone, and warm-up improves BIRD dev EX and test-suite accuracy (TS) on Spider
-sets with an official suite. Client computation rises while per-round
-communication stays unchanged (Section~\ref{sec:results}). Code, client splits,
-and predictions are released.
+FedDPO and centralized SFT on pooled client data; the gain over FedAvg SFT holds
+under both IID and non-IID partitions, with other base models, and on the Spider
+evaluation sets. Ablations show that the preference term cuts execution errors
+relative to learning from correct samples alone, and warm-up improves BIRD dev
+EX and test-suite accuracy (TS) on Spider sets with an official suite. Client
+computation rises while per-round communication stays unchanged
+(Section~\ref{sec:results}). Code, client splits, and predictions are released.
 \end{itemize}
 
 %% P 1.7
