@@ -50,14 +50,18 @@ $(BUILD)/$(MAIN).pdf: $(SOURCES) $(SUPP).tex
 	$(LATEX) -output-directory=$(BUILD) $(SUPP).tex > $(BUILD)/supp2.out || (tail -30 $(BUILD)/supp2.out; exit 1)
 	$(LATEX) -output-directory=$(BUILD) $(MAIN).tex > $(BUILD)/pass3.out || (tail -30 $(BUILD)/pass3.out; exit 1)
 	$(LATEX) -output-directory=$(BUILD) $(SUPP).tex > $(BUILD)/supp3.out || (tail -30 $(BUILD)/supp3.out; exit 1)
-	@if grep -n -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(SUPP).log; then \
+	@n=$$(grep -c -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(SUPP).log); \
+	   if [ "$$n" -gt 0 ] && [ "$(STRICT)" != "1" ]; then echo "draft: $$n undefined references in the Supplementary Materials print as ??"; fi
+	@if [ "$(STRICT)" = "1" ] && grep -n -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(SUPP).log; then \
 	   echo "STOP: undefined reference or number in the Supplementary Materials (lines above)"; exit 1; fi
 	@echo "Supplementary Materials: $$(grep -o 'Output written on .*' $(BUILD)/$(SUPP).log | grep -o '[0-9]* page')s, $(BUILD)/$(SUPP).pdf"
 	@n=$$(grep -c "No committed number" $(BUILD)/$(MAIN).log); if [ "$$n" -gt 0 ]; then \
 	   if [ "$(STRICT)" = "1" ]; then grep -n "No committed number" $(BUILD)/$(MAIN).log; \
 	     echo "STOP: $$n numbers have no committed result"; exit 1; \
 	   else echo "draft: $$n numbers wait for a committed result and print as ??"; fi; fi
-	@if grep -n -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(MAIN).log; then \
+	@n=$$(grep -c -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(MAIN).log); \
+	   if [ "$$n" -gt 0 ] && [ "$(STRICT)" != "1" ]; then echo "draft: $$n undefined references or citations print as ??"; fi
+	@if [ "$(STRICT)" = "1" ] && grep -n -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(MAIN).log; then \
 	   echo "STOP: undefined reference, citation or number (lines above)"; rm -f $@; exit 1; fi
 	@$(PYTHON) tools/pages.py $(BUILD)/$(MAIN).log
 

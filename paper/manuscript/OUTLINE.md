@@ -430,7 +430,7 @@ phần ví dụ cần cho bước đó.
   warm-up, so với 16/75 khi có warm-up. Lấy ví dụ truy vấn tìm pet ID
   của sinh viên họ Smith ở v1. Scalar subquery và `JOIN` trả cùng kết
   quả khi có một sinh viên họ Smith. Khi database có nhiều sinh viên
-  cùng họ, scalar subquery chỉ chọn một. Dùng `sections/05_results.tex`
+  cùng họ, scalar subquery chỉ chọn một. Dùng v1 (`a314656:paper/manuscript/sections/05_results.tex`)
   và [số đếm trong results.md](generated/results.md#lucky-prediction-correct-dưới-ex-khác-cấu-trúc-với-gold-sql).
 - 6.3.3 Hai term của loss. Trên BIRD dev sau bốn round, chỉ học từ
   sample correct cao hơn FedAvg SFT 2.67 điểm EX. Có thêm DPO term
