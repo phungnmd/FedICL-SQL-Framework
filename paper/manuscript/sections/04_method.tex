@@ -177,16 +177,6 @@ training on $\mathcal{P}_k^{t}$ (measured costs in Section~\ref{sec:results}).
 
 \subsection{Training algorithm}\label{sec:algorithm}
 
-%% P 4.8.1
-Algorithm~\ref{alg:method} summarizes the loop. After broadcasting
-$\theta^{t-1}$ (line~\ref{alg:bcast}), clients take one of two branches:
-warm-up rounds (lines~\ref{alg:warm-if}--\ref{alg:warm-up}) run FedAvg SFT,
-while preference rounds (lines~\ref{alg:pref-else}--\ref{alg:pref-end}) sample,
-label, and pair, training and uploading only if $\mathcal{P}_k^{t} \neq
-\emptyset$ (lines~\ref{alg:nonempty}--\ref{alg:nonempty-end}) and sending no
-update otherwise. Line~\ref{alg:agg} aggregates the received adapters via
-Eq.~\eqref{eq:aggregation}.
-
 \begin{algorithm}[!t]
 \caption{\method}\label{alg:method}
 \begin{algorithmic}[1]
@@ -226,3 +216,13 @@ Eq.~\eqref{eq:aggregation}.
 \State \Return $\theta^{T}$ \label{alg:ret}
 \end{algorithmic}
 \end{algorithm}
+
+%% P 4.8.1
+Algorithm~\ref{alg:method} summarizes the loop. After broadcasting
+$\theta^{t-1}$ (line~\ref{alg:bcast}), clients take one of two branches:
+warm-up rounds (lines~\ref{alg:warm-if}--\ref{alg:warm-up}) run FedAvg SFT,
+while preference rounds (lines~\ref{alg:pref-else}--\ref{alg:pref-end}) sample,
+label, and pair, training and uploading only if $\mathcal{P}_k^{t} \neq
+\emptyset$ (lines~\ref{alg:nonempty}--\ref{alg:nonempty-end}) and sending no
+update otherwise. Line~\ref{alg:agg} aggregates the received adapters via
+Eq.~\eqref{eq:aggregation}.
