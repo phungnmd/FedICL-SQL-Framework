@@ -140,8 +140,8 @@ quả chính.
 1. Bối cảnh: các tổ chức giữ database và câu hỏi kèm gold SQL không
    chia sẻ được; federated fine-tuning cho họ train chung một small
    language model cho Text-to-SQL.
-2. Gap: federated SFT chỉ học từ gold SQL; trong lúc train không query
-   nào được chạy trên database của client.
+2. Gap: federated SFT chỉ học từ gold SQL; trong lúc train, gold SQL
+   không được execute và model không sinh query nào để execute.
 3. Method: FedExec-SQL. Sau các warm-up round, mỗi preference round
    client sample query từ global model, execute trên database của
    mình, label theo kết quả của gold SQL, ghép pair và train với DPO
@@ -235,9 +235,11 @@ Phải giữ:
 - Non-IID không phải một challenge: method không giải heterogeneity.
   Partition nói ở Setup; breadth là một kết quả trong contribution 3
   (`checks/01_checks.md`, mục 4).
-- FedAvg SFT: nói không query nào được execute và không execution
-  result nào vào loss; không nói "không query database" (sai trên
-  Spider, `checks/01_checks.md`, mục 1).
+- FedAvg SFT: nói model không sinh query nào trong training, gold SQL
+  không được execute và không execution result nào vào loss; không nói
+  "không query database" hay "không query nào được execute" (prompt
+  Spider đọc ba row mẫu mỗi bảng bằng SELECT, `checks/01_checks.md`,
+  mục 1).
 - "First" chỉ với "to our knowledge", trong phạm vi federated training
   cho Text-to-SQL (limit 5 của `CLAIMS.md`, mục 4). "To our knowledge"
   xuất hiện một lần, ở contribution 1.
@@ -333,7 +335,7 @@ Mục tiêu: người đọc có bài toán, notation, và hai thứ method dùn
 - 3.2.2 FedAvg SFT. Loss local là NLL trung bình theo token của gold
   SQL (Eq. SFT), trọng số n_k. Nhận xét dẫn vào method: database chỉ
   vào loss qua prompt (schema, và trên Spider ba row mẫu mỗi bảng);
-  không query nào, gold hay do model sinh, được execute.
+  gold SQL là target và không được execute; model không sinh query nào.
 - 3.3.1 DPO. Một pair (y+, y-), reference model,
   loss DPO (Eq. DPO) và loss làm gì. DPO cần pair và reference; Section 4 nói hai
   thứ này đến từ đâu. Dùng: `rafailov2023dpo`.
@@ -344,7 +346,9 @@ Phải giữ:
   `TERMS.md`; objective theo mục 2 của file này.
 - Database vào loss của FedAvg SFT chỉ qua prompt; không nói "chỉ
   schema" (prompt Spider có ba row mẫu mỗi bảng, `checks/01_checks.md`,
-  mục 1). Không query nào được execute.
+  mục 1). Câu phủ định giới hạn ở gold SQL và query của model: gold SQL
+  không được execute, model không sinh query nào; không viết "không
+  query nào được execute".
 
 ### 4 Method (3.2 trang, có Fig. 2 và Algorithm 1, văn khoảng 6,300 ký tự)
 

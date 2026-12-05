@@ -156,8 +156,8 @@ the two main results.
 1. Context: organizations hold databases and questions with gold SQL
    that they cannot share; federated fine-tuning lets them train one
    small language model for Text-to-SQL together.
-2. Gap: federated SFT learns only from the gold SQL; during training no
-   query is run on the clients' databases.
+2. Gap: federated SFT learns only from the gold SQL; during training the
+   gold SQL is not executed and the model generates no query to execute.
 3. Method: FedExec-SQL. After the warm-up rounds, in each preference
    round a client samples queries from the global model, executes them
    on its own databases, labels them against the result of the gold
@@ -260,9 +260,11 @@ Must keep:
 - Non-IID is not a challenge: the method does not address
   heterogeneity. Partitions are described in the Setup; breadth is a
   result in contribution 3 (`checks/01_checks.md`, section 4).
-- FedAvg SFT: say that no query is executed and no execution result
-  enters the loss; do not say "does not query the database" (false on
-  Spider, `checks/01_checks.md`, section 1).
+- FedAvg SFT: say that the model generates no query during training,
+  the gold SQL is not executed, and no execution result enters the
+  loss; do not say "does not query the database" or "no query is
+  executed" (the Spider prompt reads three example rows per table with
+  a SELECT, `checks/01_checks.md`, section 1).
 - "First" only with "to our knowledge", within federated training for
   Text-to-SQL (limit 5 of `CLAIMS.md`, section 4). "To our knowledge"
   appears once, in contribution 1.
@@ -366,8 +368,8 @@ another source.
 - 3.2.2 FedAvg SFT. The local loss is the token-averaged NLL of the
   gold SQL (Eq. SFT), weight n_k. Remark that leads into the method:
   the database enters the loss only through the prompt (the schema, and
-  on Spider three example rows per table); no query, gold or generated,
-  is executed.
+  on Spider three example rows per table); the gold SQL is the target
+  and is not executed; the model generates no query.
 - 3.3.1 DPO. A pair (y+, y-), a reference model, the DPO loss (Eq. DPO)
   and what the loss does. DPO needs pairs and a reference; Section 4
   says where both come from. Uses: `rafailov2023dpo`.
@@ -378,7 +380,9 @@ Must keep:
   symbols in `TERMS.md`; the objective as in section 2 of this file.
 - The database enters the FedAvg SFT loss only through the prompt; do
   not say "only the schema" (the Spider prompt has three example rows
-  per table, `checks/01_checks.md`, section 1). No query is executed.
+  per table, `checks/01_checks.md`, section 1). Limit the negative to
+  the gold SQL and the model's queries: the gold SQL is not executed and
+  the model generates no query; do not write "no query is executed".
 
 ### 4 Method (3.2 pages, with Fig. 2 and Algorithm 1, about 6,300 characters of prose)
 
