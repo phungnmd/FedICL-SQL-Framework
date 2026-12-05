@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Words of a section that stand in runs of five or more words found in other texts.
 
-    python3 tools/overlap.py sections/03_method.tex OTHER [OTHER ...]
+    python3 tools/overlap.py sections/04_method.tex OTHER [OTHER ...]
 
 `make overlap` runs it for every section against the sources of the closest papers and
 the example papers (.sources/, outside Git). A run that is not a stock phrase of the
