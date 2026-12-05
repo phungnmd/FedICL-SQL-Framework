@@ -10,7 +10,8 @@ blocks of \method{}: FedAvg with LoRA and DPO.
 We consider $K$ clients ($k = 1, \dots, K$). Client $k$ holds a training set
 $\mathcal{D}_k$ of $n_k$ triples $(q, d, y^\star)$: a question $q$, one of its
 local databases $d$ (a client may hold several), and the required gold SQL
-query $y^\star$. All data in $\mathcal{D}_k$ and execution records stay local.
+query $y^\star$. All data in $\mathcal{D}_k$ and anything computed from it stay
+at the client.
 Each example defines a prompt $x$ containing $q$, a textual representation of
 $d$, and any benchmark-supplied evidence (as in BIRD); training, sampling, and
 evaluation use the same prompt format. The model $\pi_\theta$ pairs a frozen
@@ -31,9 +32,10 @@ $\mathcal{D}_{\mathrm{new}}$ of $(x, d, y^\star)$ on unseen databases:
     \left[\mathrm{EX}\bigl(\hat{y}_\theta(x), y^\star; d\bigr)\right].
   \label{eq:goal}
 \end{equation}
-For samples that receive a label on local databases, only client $k$ can apply
-the same EX comparison to assign \textit{correct} ($1$) or \textit{incorrect}
-($0$); skipped cases and pair construction appear in Section~\ref{sec:method}.
+Client $k$ labels a sample of its training question \textit{correct} ($1$) or
+\textit{incorrect} ($0$) with this same EX comparison on its own database,
+which only it holds; unlabeled samples and pairs are in
+Section~\ref{sec:method}.
 
 %% P 3.1.3
 Because decoding and EX are discrete, training uses differentiable surrogates
@@ -89,9 +91,9 @@ DPO~\cite{rafailov2023dpo} trains $\pi_\theta$ on preference pairs
 $(y^{+}, y^{-})$ for prompt $x$, pairing preferred output $y^{+}$ with
 rejected output $y^{-}$. Given reference model $\pi_{\mathrm{ref}}$, scale
 $\beta > 0$, and logistic sigmoid $\sigma(\cdot)$, the DPO loss
-$\mathcal{L}_{\mathrm{DPO}}$ is
+$L_{\mathrm{DPO}}$ is
 \begin{equation}
-  \mathcal{L}_{\mathrm{DPO}}(\theta; x, y^{+}, y^{-}, \pi_{\mathrm{ref}}) =
+  L_{\mathrm{DPO}}(\theta; x, y^{+}, y^{-}, \pi_{\mathrm{ref}}) =
     -\log \sigma\left(
       \beta \log \frac{\pi_\theta(y^{+} \mid x)}{\pi_{\mathrm{ref}}(y^{+} \mid x)}
       - \beta \log \frac{\pi_\theta(y^{-} \mid x)}{\pi_{\mathrm{ref}}(y^{-} \mid x)}

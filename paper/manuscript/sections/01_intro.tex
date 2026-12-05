@@ -10,7 +10,9 @@ parameters offer fast inference on an organization's own hardware, though they
 require task-specific training~\cite{sheng2025slmsql}. Because each organization
 holds only its own databases and limited annotated questions, and data isolation
 prevents pooling them, federated learning~\cite{mcmahan2017fedavg} lets multiple
-organizations (clients) train one shared model locally; we refer to federated
+organizations (clients) with differing databases and question distributions
+(non-independent and identically distributed, non-IID) train one shared model
+locally; we refer to federated
 training of a Text-to-SQL model as \textit{federated Text-to-SQL}, a setting
 studied by Zhang et al.~\cite{zhang2023fl4sp}.
 
@@ -20,11 +22,11 @@ fine-tuning (SFT) minimizes a negative log-likelihood (NLL) loss on one gold SQL
 query per question: during training, the model generates no queries, the gold
 SQL query is never executed, and no loss term uses the model's outputs or
 execution results, so models still produce queries that fail to execute or
-return incorrect results. Yet each client already holds executable databases that
-can check the model's own SQL against the gold result locally, without databases
-or execution results leaving the client. This paper addresses how to turn that
-local execution check into training supervision for the shared model while
-keeping per-round upload volume identical to FedAvg SFT.
+return incorrect results. Each client, however, already holds executable
+databases that can check the model's own SQL against the gold result locally,
+without databases or execution results leaving the client. This paper addresses
+how to turn that local execution check into training supervision for the shared
+model.
 
 %% P 1.3
 Centralized Text-to-SQL methods use execution results at inference time to
@@ -62,10 +64,10 @@ own; lacking pre-collected preference data, clients pair these correct and
 incorrect samples directly. Figure~\ref{fig:idea} compares the two supervision
 schemes on one BIRD question: FedAvg SFT learns from the gold SQL alone
 (panel~A), whereas the client executes sampled queries, labels them correct or
-incorrect, and pairs them (panel~B). We embody this idea in \method{}, a
-federated learning framework for Text-to-SQL with \textit{warm-up rounds}, so
-more training questions yield a correct sample, followed by \textit{preference
-rounds}. Following federated fine-tuning with low-rank adaptation
+incorrect, and pairs them (panel~B). We embody this idea in \method{}, a federated learning framework for
+Text-to-SQL: the framework starts with FedAvg SFT \textit{warm-up rounds},
+which give more training questions a correct sample, and continues with
+\textit{preference rounds}. Following federated fine-tuning with low-rank adaptation
 (LoRA)~\cite{hu2022lora,ye2024openfedllm,kuang2024fsllm}, each client updates
 only a compact adapter atop a frozen backbone and, as in FedAvg SFT, uploads one
 adapter of the same size and one count per round, keeping per-round upload
