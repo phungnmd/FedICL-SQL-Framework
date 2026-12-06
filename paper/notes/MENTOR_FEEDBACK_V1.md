@@ -97,18 +97,88 @@ mô tả method khác với method thật:
 
 ## Cho email report tới thầy
 
-Trạng thái (2026-12-04): chưa gửi. Gửi cùng email report tới, trước khi
-viết v2. Ba điểm ở mục trên, cộng những chỗ outline v2 khác outline của
-thầy và lý do:
+Trạng thái (2026-12-06): bản nháp, chưa gửi. Gửi kèm PDF ba phần đã viết,
+trước khi thầy đọc v2. Số chi phí lấy từ `CLAIMS.md` E1, E2.
 
-| Outline của thầy | Outline v2 | Lý do, một câu cho email |
-|---|---|---|
-| 4 contributions | 3: nguồn supervision (execution ở client), framework FedExec-SQL, bằng chứng thực nghiệm | Contribution 2 và 3 của thầy (pair construction, local DPO cộng aggregation) là các bước của một framework; communication không đổi so với FedAvg SFT nên không thành contribution |
-| θ* = argmin Σ p_k L_k | θ* = argmax EX trên database chưa dùng để train; training objective F^t viết theo round | p_k và L_k đổi giữa warm-up và preference round, và phụ thuộc global model của round; label của một sample chính là EX của nó trên database train |
-| y là gold SQL "if available"; một database mỗi client | Gold SQL bắt buộc; mỗi client giữ nhiều database | Không có gold SQL thì không label được |
-| Problem formulation trong Methodology | Section Preliminaries riêng: formulation, FedAvg với LoRA, DPO | Theo văn phong bài mẫu số 4; Method chỉ còn các bước của framework |
-| RQ3 cost "giảm bao nhiêu", RQ4 components | RQ3 components, RQ4 chi phí thêm | GPU time ở client tăng 27% (BIRD) và 12% (Spider); communication bằng FedAvg SFT |
-| RQ2 heterogeneity | RQ2 gồm partition (IID, alpha 0.1, alpha 0.5 với 5 và 10 client), khác biệt giữa client về phần execution label được, đổi trọng số average; thêm model và tập Spider khác | Method không có cơ chế riêng cho heterogeneity; bài cho thấy gain giữ dưới non-IID và FedAvg theo số pair là đủ |
-| Gap "naive aggregation" | Bỏ khỏi gap; thành future work | Method không giải vấn đề này |
-| Hình minh họa của thầy | Giữ Fig. 1 và Fig. 2 của v1 | Hình của thầy thiếu warm-up, ghi "DPO + SFT", và đánh dấu tick cho kết quả sai |
-| 5 limitations, 6 extensions | Một đoạn phạm vi và future work trong Discussion | Chỉ giữ những mục liên quan đến bài |
+Tiêu đề: FedExec-SQL v2: các phần đã viết và những chỗ khác outline của thầy
+
+> Kính gửi thầy,
+>
+> Em gửi thầy bản v2 của bài FedExec-SQL, gồm ba phần đã viết xong:
+> Introduction, Preliminaries và Method (file PDF đính kèm). Các phần còn
+> lại em viết tiếp theo cùng outline.
+>
+> Bản v2 theo outline thầy gửi ở các điểm chính:
+>
+> - Introduction đi theo thứ tự motivation, challenges, gaps, mục tiêu và
+>   contributions, có thêm một hình minh họa ý tưởng và đoạn roadmap ở cuối.
+> - Related work gồm 5 mục như outline: Text-to-SQL, execution-guided
+>   Text-to-SQL, federated fine-tuning, preference optimization, positioning.
+> - Method chia theo từng bước như mục 3.2 đến 3.9 của outline: overview,
+>   warm-up (ứng với initialization), sampling, execution labeling, pair
+>   construction, local objective, aggregation, training algorithm.
+>   Algorithm nằm trong bài chính, mỗi bước có phương trình.
+> - Thêm section Preliminaries (FedAvg với LoRA, DPO) trước Method, theo
+>   văn phong bài mẫu thầy gửi.
+> - Results trình bày theo bốn research question.
+>
+> Có một số chỗ em làm khác outline, vì outline mô tả một phương pháp
+> federated DPO chung, còn phương pháp của bài có vài điểm riêng. Em xin
+> trình bày để thầy cho ý kiến:
+>
+> 1. Về phương pháp. Trước các preference round có các warm-up round chạy
+>    FedAvg SFT; warm-up là một phần của phương pháp và có kết quả riêng
+>    trong phần ablation. Gold SQL là bắt buộc, vì một sample được gán đúng
+>    hay sai bằng cách so kết quả thực thi của nó với kết quả của gold SQL.
+>    NLL term tính trên sample đúng do model tự sinh, không phải trên gold
+>    SQL, nên em không gọi là "DPO + SFT". Reference model của DPO là
+>    global model của round, và pairs được tạo lại mỗi round. Server lấy
+>    trung bình adapter theo số pair của mỗi client.
+> 2. Problem formulation. Em giữ khung của thầy nhưng viết mục tiêu là
+>    θ* = argmax EX trên các database không dùng để train, còn objective
+>    huấn luyện F^t = Σ p_k^t L_k^t viết theo từng round. Lý do: p_k và
+>    L_k thay đổi giữa warm-up round và preference round và phụ thuộc vào
+>    global model của round, nên không viết được thành một objective cố
+>    định. Mỗi client giữ nhiều database chứ không phải một.
+> 3. Contributions. Em gộp thành ba: (1) nguồn supervision mới là kết quả
+>    thực thi tại client, (2) framework FedExec-SQL, (3) đánh giá thực
+>    nghiệm. Contribution 2 và 3 trong outline (pair construction, local DPO
+>    kết hợp aggregation) là các bước của cùng một framework nên em gộp vào
+>    (2). Communication không đổi so với FedAvg SFT nên em không nêu
+>    "communication efficiency" là một đóng góp.
+> 4. Research gap về "naive aggregation" em chuyển sang hướng phát triển,
+>    vì phương pháp dùng FedAvg theo số pair và không giải quyết riêng vấn
+>    đề này; nêu thành gap thì reviewer sẽ hỏi bài giải quyết ở đâu.
+> 5. Chi phí. Phương pháp không giảm overhead mà tăng phần tính toán ở
+>    client: tổng GPU time của 4 round tăng 27% trên BIRD và 12% trên
+>    Spider so với FedAvg SFT, còn communication giữ nguyên (cùng một
+>    adapter 73.9 MB mỗi client mỗi round). Vì vậy em bỏ mục tiêu "reduce
+>    overhead", và research question về chi phí đổi thành đo phần chi phí
+>    tăng thêm. LoRA được dùng cho mọi baseline nên em đặt ở phần setup.
+> 6. Thứ tự research question. RQ1 so sánh với FedAvg SFT và thêm FedDPO;
+>    RQ2 về client heterogeneity (IID, non-IID với α = 0.1 và 0.5, 5 và 10
+>    client, thêm base model khác); RQ3 là ablation các thành phần (warm-up,
+>    hai loss term, việc tạo lại pairs và reference mỗi round); RQ4 là chi
+>    phí.
+> 7. Bố cục phần cuối. Em tách Experimental Setup và Results thành hai
+>    section, thêm một section Discussion ngắn. Limitations và hướng mở
+>    rộng viết thành một đoạn trong Discussion, chỉ giữ các mục liên quan
+>    trực tiếp đến bài (cần gold SQL và database thực thi được, benchmark
+>    trên SQLite, số client, chưa có differential privacy), theo cách các
+>    bài trên CMC thường làm.
+> 8. Hình minh họa. Em giữ hai hình tự vẽ (Fig. 1 là ví dụ trên một câu
+>    hỏi BIRD, Fig. 2 là tổng quan phương pháp) thay cho hình thầy gửi, vì
+>    hình đó chưa có warm-up round, ghi "DPO + SFT", và có một ô đánh dấu
+>    đúng ở một kết quả sai.
+> 9. Độ dài. Abstract em giữ trong khoảng 200 đến 250 từ, vừa với yêu cầu
+>    của thầy vừa với yêu cầu 200 đến 400 từ của CMC. Related work em viết
+>    gọn, khoảng 1.200 từ, vì CMC yêu cầu phần này ngắn gọn, nên không đi
+>    hết các ý chi tiết trong outline.
+>
+> Em mong thầy xem giúp, nhất là cách viết problem formulation và việc gộp
+> contributions còn ba. Nếu thầy muốn giữ đúng outline ở điểm nào, em sẽ
+> sửa theo.
+>
+> Em cảm ơn thầy.
+>
+> [Tên em]
