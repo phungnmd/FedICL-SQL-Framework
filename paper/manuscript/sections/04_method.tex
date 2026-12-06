@@ -190,8 +190,7 @@ generation of $N n_k$ samples and local SQL execution to label them, followed
 by \setting{pref.epochs}~epoch of training on $\mathcal{P}_k^{t}$ (measured
 costs in Section~\ref{sec:results}).
 
-\subsection{Training algorithm}\label{sec:algorithm}
-
+%% Algorithm 1 is declared before the heading of Section 4.8 so that, under flafter, it can float to the top of the next page and stays before Section 5.
 \begin{algorithm}[!t]
 \caption{\method}\label{alg:method}
 \begin{algorithmic}[1]
@@ -230,6 +229,8 @@ costs in Section~\ref{sec:results}).
 \State \Return $\theta^{T}$ \label{alg:ret}
 \end{algorithmic}
 \end{algorithm}
+
+\subsection{Training algorithm}\label{sec:algorithm}
 
 %% P 4.8.1
 Algorithm~\ref{alg:method} summarizes the loop. After broadcasting
