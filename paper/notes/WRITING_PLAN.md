@@ -48,7 +48,10 @@ before it is trimmed.
 - For a cited paper, its fact rows (`checks/`, `bib/report.md`).
 - The advisor's feedback on version 1
   (`paper/notes/MENTOR_FEEDBACK_V1.md`) and files
-  (`mentor-guideline-feedback/`).
+  (`mentor-guideline-feedback/`). The advisor's three writing guides,
+  distilled, with what this paper does where they disagree:
+  `paper/notes/WRITING_GUIDES.md`; the writer reads it before a section
+  and the review checks against it.
 
 `CLAIMS.md` is read after the draft, for the check. `REVIEW_NOTES.md`
 holds what waits for the owner. `paper/notes/REBUTTAL_NOTES.md` is for a
