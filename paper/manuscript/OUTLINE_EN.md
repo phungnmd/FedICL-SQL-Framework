@@ -478,7 +478,9 @@ reproduce it.
   test; Spider dev with Spider-Syn, Spider-Realistic and Spider-DK for
   models trained on Spider; training and evaluation databases are
   disjoint. The three variant sets are described as their abstracts
-  describe them (`checks/04_checks.md`, section 2). Uses: `li2023bird`,
+  describe them (`checks/04_checks.md`, section 2). One sentence: the
+  settings were fixed on Spider and none was chosen on BIRD dev (owner,
+  2026-12-06; never "held-out"). Uses: `li2023bird`,
   `yu2018spider`, `gan2021spidersyn`, `deng2021realistic`,
   `gan2021spiderdk`.
 - 5.2.2 Partitions. Each database, with all its questions, sits
