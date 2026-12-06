@@ -127,7 +127,8 @@ the main session keeps current. Artifact:
 published 2026-12-03). An update reads the Artifact, then publishes
 `paper/notes/writing_page/index.html` with that address as `url`, the
 folder as `root` and every file under `figures/` and `pages/` in
-`files`.
+`files`; a published page image that the build no longer has is mapped
+to `null`.
 
 Numbers: `make numbers` writes one macro per cell and one `tab_*.tex`
 per table from the committed evaluations (`tools/paper_numbers.py`; a
