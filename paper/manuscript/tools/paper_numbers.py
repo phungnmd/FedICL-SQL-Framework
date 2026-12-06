@@ -1082,6 +1082,13 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
         else:
             src = "round records and queue logs" if ".pref" in k_ else f"FedAvg SFT rounds {cost[k_.rsplit('.', 1)[0] + '.rounds']}"
             facts[k_ + "_min"] = (minutes(v), src)
+    # the full model beside the adapter (E1): its parameters and its size in bfloat16, counted on the server
+    size = json.loads((CODE / "audits/protocol_v2/model_size/Qwen2.5-Coder-1.5B-Instruct.json").read_text())
+    src = "audits/protocol_v2/model_size (scripts/model_size.py)"
+    facts["cost.model_mb"] = (f"{size['mb']:,.1f}".replace(",", "{,}"), src)
+    facts["cost.model_params"] = (f"{size['parameters'] / 1e9:.2f} billion", src)
+    adapter_mb = float(facts["cost.bird.adapter_mb"][0])
+    facts["cost.adapter_pct"] = (f"{100 * adapter_mb / size['mb']:.1f}", src + "; round record, communication_bytes")
     for ds in ("bird", "spider"):  # the steps of a preference round, as Table 8 prints them
         for r in range(1, ROUNDS - WARMUP + 1):
             steps = ("sample", "train")  # the two GPU steps add up to the GPU total; the labels are rounded alone

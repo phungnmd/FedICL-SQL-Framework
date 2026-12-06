@@ -100,7 +100,7 @@ tables or columns than the gold SQL: BIRD 191 against 136 under EX.
 |---|---|---|---|
 | D1 | A smaller model | Qwen2.5-Coder-0.5B on Spider test: 66.19 against 64.09, +2.10 | No claim on how the gain scales with model size |
 | D2 | A model of another family | DeepSeek-Coder-1.3B on Spider test: 76.20 against 70.80, +5.40 | One model of another family |
-| D3 | Other partitions of BIRD train | IID over databases: 48.37 against 42.50, +5.87 on BIRD dev. Alpha 0.5 with 5 and with 10 clients: waits | Each partition with a committed row |
+| D3 | Other partitions of BIRD train | IID over databases: 48.37 against 42.50, +5.87 on BIRD dev. Alpha 0.5 with 5 clients: 49.22 against 44.65, +4.57. Alpha 0.5 with 10 clients: FedAvg SFT 41.46; the method waits | Each partition with a committed row |
 | D4 | The gain holds on Spider dev and its variants under EX, and under TS where available | EX gain at 4 rounds: dev +2.51, Syn +3.87, Realistic +2.75, DK +3.92. TS gain: dev +2.42, Syn +3.67, Realistic +3.34 (Table 4) | EX on all four sets and TS on the three with an official suite. Both models lose about 15 EX points from Spider dev to Spider-Syn |
 | C7 | The supply of execution-labeled pairs varies by client | Spider train client 4: 1,648 of 3,479 training questions on databases without rows, and 1,178 questions yield pairs. Client 3 has 111 questions on databases without rows. The other Spider clients and the BIRD clients have none | Counts from training data and the labeling step |
 | C6 | The share of correct samples rises at every client | From the samples of the first to those of the second preference round, the share of correct samples rises at each client by 18.0 to 22.9 points on BIRD and 10.5 to 13.8 on Spider. Execution errors fall by 23.5 to 29.4 and 7.5 to 12.3 points (Table S6). Without the preference term on BIRD, correct samples increase by 8.8 to 9.9 points | Samples on each client's training questions |
@@ -110,7 +110,7 @@ tables or columns than the gold SQL: BIRD 191 against 136 under EX.
 
 | # | Claim | Evidence | Limit |
 |---|---|---|---|
-| E1 | No added communication | the same adapter in both kinds of round, 73.9 MB per client per round; samples, labels and pairs stay at the client. The adapter against the full model: to add as a `\fact` from the parameter counts | Per client and per round, the same as FedAvg SFT |
+| E1 | No added communication | the same adapter in both kinds of round, 73.9 MB per client per round; samples, labels and pairs stay at the client. The full model has 1.54 billion parameters, 3,087.4 MB in bfloat16; the adapter is 2.4% of it (`\fact{cost.model_mb}`, `\fact{cost.adapter_pct}`) | Per client and per round, the same as FedAvg SFT |
 | E2 | The cost is client computation | Five clients of a round on one RTX A5000. GPU time (sampling and training): an SFT round 173 min on BIRD, 124 on Spider; preference rounds 310 and 223 on BIRD (1.8 and 1.3 times), 201 and 106 on Spider (1.6 and 0.9). Over 4 rounds 879 against 692 GPU minutes on BIRD (+27%), 555 against 496 on Spider (+12%). Labeling on 16 CPU threads: 159 and 168 min on BIRD, 3 and 3 on Spider. Pairs: BIRD 11,754 then 7,066; Spider 8,026 then 3,354 | GPU time and label time are reported apart, never added and never called client time. The times are five clients one after another on one card, not the wall-clock time of a federation |
 
 ### One-site comparison (Discussion, Section 7.2)

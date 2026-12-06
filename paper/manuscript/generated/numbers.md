@@ -47,6 +47,18 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{bird}{fedavg}{4}` | 268 | 0603f35a |
 | `\nwr{bird}{fedavg}{4}` | 613 | 0603f35a |
 | `\ts{bird}{fedavg}{4}` | 36.70 | 0603f35a |
+| `\ex{bird}{fedavg_a05}{4}` | 44.65 | 3e2513f1 |
+| `\lvl{bird}{fedavg_a05}{4}{simple}` | 52.00 | 3e2513f1 |
+| `\lvl{bird}{fedavg_a05}{4}{moderate}` | 34.70 | 3e2513f1 |
+| `\lvl{bird}{fedavg_a05}{4}{challenging}` | 29.66 | 3e2513f1 |
+| `\nerr{bird}{fedavg_a05}{4}` | 231 | 3e2513f1 |
+| `\nwr{bird}{fedavg_a05}{4}` | 618 | 3e2513f1 |
+| `\ex{bird}{fedavg_a05k10}{4}` | 41.46 | bfa9d430 |
+| `\lvl{bird}{fedavg_a05k10}{4}{simple}` | 49.95 | bfa9d430 |
+| `\lvl{bird}{fedavg_a05k10}{4}{moderate}` | 28.23 | bfa9d430 |
+| `\lvl{bird}{fedavg_a05k10}{4}{challenging}` | 29.66 | bfa9d430 |
+| `\nerr{bird}{fedavg_a05k10}{4}` | 300 | bfa9d430 |
+| `\nwr{bird}{fedavg_a05k10}{4}` | 598 | bfa9d430 |
 | `\ex{bird}{fedavg_iid}{4}` | 42.50 | 3359f6b0 |
 | `\lvl{bird}{fedavg_iid}{4}{simple}` | 50.05 | 3359f6b0 |
 | `\lvl{bird}{fedavg_iid}{4}{moderate}` | 32.76 | 3359f6b0 |
@@ -136,6 +148,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{bird}{k2}{4}` | 128 | 7fec4eae |
 | `\nwr{bird}{k2}{4}` | 658 | 7fec4eae |
 | `\ts{bird}{k2}{4}` | 41.59 | 7fec4eae |
+| `\ex{bird}{k2_a05}{4}` | 49.22 | d4fa3529 |
+| `\lvl{bird}{k2_a05}{4}{simple}` | 56.32 | d4fa3529 |
+| `\lvl{bird}{k2_a05}{4}{moderate}` | 39.66 | d4fa3529 |
+| `\lvl{bird}{k2_a05}{4}{challenging}` | 34.48 | d4fa3529 |
+| `\nerr{bird}{k2_a05}{4}` | 95 | d4fa3529 |
+| `\nwr{bird}{k2_a05}{4}` | 684 | d4fa3529 |
 | `\ex{bird}{k2_iid}{4}` | 48.37 | 31793cbc |
 | `\lvl{bird}{k2_iid}{4}{simple}` | 55.68 | 31793cbc |
 | `\lvl{bird}{k2_iid}{4}{moderate}` | 39.44 | 31793cbc |
@@ -632,6 +650,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{fedavg}{4}{rft}{4}` | 53 | text |
 | `\tsgain{bird}{fedavg}{4}{rft}{4}` | +1.50 | text |
 | `\tsgap{bird}{fedavg}{4}{rft}{4}` | 1.50 | text |
+| `\gain{bird}{fedavg_a05}{4}{k2_a05}{4}` | +4.57 | Table 6 |
+| `\gap{bird}{fedavg_a05}{4}{k2_a05}{4}` | 4.57 | Table 6 |
+| `\nfix{bird}{fedavg_a05}{4}{k2_a05}{4}` | 141 | Table 6 |
+| `\nbrk{bird}{fedavg_a05}{4}{k2_a05}{4}` | 71 | Table 6 |
 | `\gain{bird}{fedavg_iid}{4}{k2_iid}{4}` | +5.87 | Table 6 |
 | `\gap{bird}{fedavg_iid}{4}{k2_iid}{4}` | 5.87 | Table 6 |
 | `\nfix{bird}{fedavg_iid}{4}{k2_iid}{4}` | 160 | Table 6 |
@@ -952,6 +974,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{fedavg}{4}{k0}{4}` | 163 | 115 | 0.0047 | 140 | 122 | 0.29 |  |
 | `{bird}{fedavg}{4}{k2}{4}` | 153 | 58 | 4.6e-11 | 131 | 56 | 4.2e-8 | 3.2e-10 |
 | `{bird}{fedavg}{4}{rft}{4}` | 94 | 53 | 9.1e-4 | 85 | 62 | 0.069 |  |
+| `{bird}{fedavg_a05}{4}{k2_a05}{4}` | 141 | 71 | 1.7e-6 |  |  |  |  |
 | `{bird}{fedavg_iid}{4}{k2_iid}{4}` | 160 | 70 | 2.8e-9 |  |  |  |  |
 | `{bird}{feddpo}{3}{feddpo}{4}` | 64 | 56 | 0.52 | 49 | 69 | 0.08 |  |
 | `{bird}{feddpo}{4}{fixed}{4}` | 83 | 73 | 0.47 | 95 | 73 | 0.10 |  |
@@ -1086,6 +1109,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{clients.spider.error_fall_min}` | 7.5 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
 | `\fact{clients.spider.n}` | 5 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
 | `\fact{clients.spider.no_rows_none}` | 3 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1 |
+| `\fact{cost.adapter_pct}` | 2.4 | audits/protocol_v2/model_size (scripts/model_size.py); round record, communication_bytes |
 | `\fact{cost.bird.adapter_mb}` | 73.9 | round record, communication_bytes |
 | `\fact{cost.bird.fedavg4.gpu_total}` | 692 | sum of the GPU minutes of Table 8 |
 | `\fact{cost.bird.k2.gpu_extra_pct}` | 27 | the GPU totals of Table 8 |
@@ -1111,6 +1135,8 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{cost.bird.pref2.sample_min}` | 28 | round records and queue logs |
 | `\fact{cost.bird.pref2.train_min}` | 195 | round records and queue logs |
 | `\fact{cost.bird.sft.train_min}` | 173 | FedAvg SFT rounds 1, 2, 4 |
+| `\fact{cost.model_mb}` | 3{,}087.4 | audits/protocol_v2/model_size (scripts/model_size.py) |
+| `\fact{cost.model_params}` | 1.54 billion | audits/protocol_v2/model_size (scripts/model_size.py) |
 | `\fact{cost.spider.adapter_mb}` | 73.9 | round record, communication_bytes |
 | `\fact{cost.spider.fedavg4.gpu_total}` | 496 | sum of the GPU minutes of Table 8 |
 | `\fact{cost.spider.fedavg5.gpu_total}` | 620 | sum of the GPU minutes of Table 8 |

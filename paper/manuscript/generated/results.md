@@ -35,7 +35,7 @@ Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn củ
 - Hai term của loss. Bỏ preference term (chỉ NLL trên sample correct): BIRD -3.52, execution error 228 so với 128. Bỏ NLL term, sau một preference round: Spider 73.59 so với 77.46, dưới điểm xuất phát FedAvg SFT round 2 (74.10); BIRD -1.24. Bản không NLL term sau 4 round: BIRD --, Spider -- (B3, B4; mục 5).
 - Làm mới pair và reference mỗi round: giữ pair và reference của preference round đầu thì BIRD -2.61, Spider -0.18. Preference round thứ hai thêm +2.54 (BIRD) và +0.74 (Spider) (B1, B2; mục 4, mục 5).
 - Aggregation: đổi trọng số average sang theo số câu hỏi hoặc bằng nhau dịch EX tối đa 0.20 (BIRD) và 0.52 (Spider). Preference round ở một site (không aggregation) trên Spider: 78.95 so với 78.20 federated (B6, B7, C7; mục 5, mục 10).
-- Gain so với FedAvg SFT trên partition khác của BIRD: IID +5.87, alpha 0.5, 5 client --, alpha 0.5, 10 client -- (D3; mục 6).
+- Gain so với FedAvg SFT trên partition khác của BIRD: IID +5.87, alpha 0.5, 5 client +4.57, alpha 0.5, 10 client -- (D3; mục 6).
 - Gain trên model khác (Spider test): Qwen2.5-Coder-0.5B +2.10, DeepSeek-Coder-1.3B +5.40 (D1, D2; mục 7).
 - Gain trên Spider dev và ba biến thể: EX +2.51 đến +3.92 trên cả bốn set, TS +2.42 đến +3.67 trên ba set có suite (D4; mục 8).
 - Chi phí: communication không đổi, cùng một adapter 73.9 MB mỗi client mỗi round ở cả hai loại round. GPU time của 4 round: 879 so với 692 phút trên BIRD (+27%), 555 so với 496 trên Spider (+12%); thời gian label trên CPU báo riêng (E1, E2; mục 11 `cost`).
@@ -44,9 +44,6 @@ Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn củ
 
 - `nonll` sau 4 round: BIRD dev, Spider test
 - `rft` sau 4 round: Spider test
-- `fedavg_a05` sau 4 round: BIRD dev
-- `k2_a05` sau 4 round: BIRD dev
-- `fedavg_a05k10` sau 4 round: BIRD dev
 - `k2_a05k10` sau 4 round: BIRD dev
 - `fedavg` sau 4 round, seed 1: BIRD dev
 - `k2` sau 4 round, seed 1: BIRD dev
@@ -229,9 +226,9 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `reagge` |  |  |  | 46.02 |  |
 | `fedavg_iid` |  |  |  |  | 42.50 |
 | `k2_iid` |  |  |  |  | 48.37 |
-| `fedavg_a05` |  |  |  |  | -- |
-| `k2_a05` |  |  |  |  | -- |
-| `fedavg_a05k10` |  |  |  |  | -- |
+| `fedavg_a05` |  |  |  |  | 44.65 |
+| `k2_a05` |  |  |  |  | 49.22 |
+| `fedavg_a05k10` |  |  |  |  | 41.46 |
 | `k2_a05k10` |  |  |  |  | -- |
 | `k0gold` |  | 39.24 |  |  |  |
 
@@ -372,8 +369,8 @@ FedAvg SFT và method sau 4 round trên từng partition của train set; Δ là
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | BIRD dev | alpha 0.1, 5 client | 42.57 | 48.76 | +6.19 | 153 | 58 | 4.6e-11 |
 | BIRD dev | IID, 5 client | 42.50 | 48.37 | +5.87 | 160 | 70 | 2.8e-9 |
-| BIRD dev | alpha 0.5, 5 client | -- | -- | -- | -- | -- | -- |
-| BIRD dev | alpha 0.5, 10 client | -- | -- | -- | -- | -- | -- |
+| BIRD dev | alpha 0.5, 5 client | 44.65 | 49.22 | +4.57 | 141 | 71 | 1.7e-6 |
+| BIRD dev | alpha 0.5, 10 client | 41.46 | -- | -- | -- | -- | -- |
 | Spider test | alpha 0.1, 5 client | 74.71 | 78.20 | +3.49 | 150 | 75 | 6.4e-7 |
 
 ## 7. Model khác
@@ -617,6 +614,7 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 
 | Tên | Giá trị | Nguồn |
 | --- | ---: | --- |
+| `cost.adapter_pct` | 2.4 | audits/protocol_v2/model_size (scripts/model_size.py); round record, communication_bytes |
 | `cost.bird.adapter_mb` | 73.9 | round record, communication_bytes |
 | `cost.bird.fedavg4.gpu_total` | 692 | sum of the GPU minutes of Table 8 |
 | `cost.bird.k2.gpu_extra_pct` | 27 | the GPU totals of Table 8 |
@@ -642,6 +640,8 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `cost.bird.pref2.sample_min` | 28 | round records and queue logs |
 | `cost.bird.pref2.train_min` | 195 | round records and queue logs |
 | `cost.bird.sft.train_min` | 173 | FedAvg SFT rounds 1, 2, 4 |
+| `cost.model_mb` | 3,087.4 | audits/protocol_v2/model_size (scripts/model_size.py) |
+| `cost.model_params` | 1.54 billion | audits/protocol_v2/model_size (scripts/model_size.py) |
 | `cost.spider.adapter_mb` | 73.9 | round record, communication_bytes |
 | `cost.spider.fedavg4.gpu_total` | 496 | sum of the GPU minutes of Table 8 |
 | `cost.spider.fedavg5.gpu_total` | 620 | sum of the GPU minutes of Table 8 |
@@ -1068,9 +1068,9 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `reagge` | 3 | 46.02 | 52.32 | 37.50 | 33.10 | 38.92 | 112 | 7 | 716 | 7196832a | text |
 | `fedavg_iid` | 4 | 42.50 | 50.05 | 32.76 | 25.52 | -- | 264 | 3 | 618 | 3359f6b0 | Table 6 |
 | `k2_iid` | 4 | 48.37 | 55.68 | 39.44 | 30.34 | -- | 158 | 5 | 634 | 31793cbc | Table 6 |
-| `fedavg_a05` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
-| `k2_a05` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
-| `fedavg_a05k10` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
+| `fedavg_a05` | 4 | 44.65 | 52.00 | 34.70 | 29.66 | -- | 231 | 3 | 618 | 3e2513f1 | Table 6 |
+| `k2_a05` | 4 | 49.22 | 56.32 | 39.66 | 34.48 | -- | 95 | 8 | 684 | d4fa3529 | Table 6 |
+| `fedavg_a05k10` | 4 | 41.46 | 49.95 | 28.23 | 29.66 | -- | 300 | 2 | 598 | bfa9d430 | Table 6 |
 | `k2_a05k10` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
 | `k0gold` | 1 | 39.24 | 46.38 | 29.74 | 24.14 | 31.36 | 105 | 29 | 827 | ff917437 | text |
 
@@ -1194,6 +1194,7 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedavg 4 | fedavgp 4 | +0.52 | 57 | 49 | 0.50 | +0.13 | 0.92 | text |
 |  | k2 4 | fedavgp 4 | -5.67 | 62 | 149 | 1.9e-9 | -4.76 | 2.5e-7 | Table 4, BIRD dev |
 |  | fedavg_iid 4 | k2_iid 4 | +5.87 | 160 | 70 | 2.8e-9 |  |  | Table 6 |
+|  | fedavg_a05 4 | k2_a05 4 | +4.57 | 141 | 71 | 1.7e-6 |  |  | Table 6 |
 |  | k0 1 | k0gold 1 | -2.61 | 86 | 126 | 0.0073 | -2.15 | 0.024 | text |
 
 ### Spider test

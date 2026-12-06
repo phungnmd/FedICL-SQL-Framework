@@ -761,13 +761,11 @@ reread the paragraph that uses the number, update the claim row in
 
 | Number | Queue line | Used in | Claim | Status |
 |---|---|---|---|---|
-| FedAvg SFT and the method after 4 rounds, alpha = 0.5, 5 clients, BIRD dev | `bird_a05_sft`, `bird_a05_k2` | Table 3; paragraph 6.2.1 | D3 | running |
-| Same with 10 clients | `bird_a05k10_sft`, `bird_a05k10_k2` | Table 3; paragraph 6.2.1 | D3 | queued |
+| The method after 4 rounds, alpha = 0.5, 10 clients, BIRD dev (FedAvg SFT committed) | `bird_a05k10_k2` | Table 3; paragraph 6.2.1 | D3 | queued |
 | No NLL term after 4 rounds, BIRD dev | `bird_nonll` | Table 5; paragraph 6.3.3 | B3 | queued |
 | No NLL term after 4 rounds, Spider test | `nonll/round_2` | Table 5; paragraph 6.3.3 | B3 | queued |
 | No preference term after 4 rounds, Spider test | `rft/round_2` | Table 5; paragraph 6.3.3 | B4 | queued |
 | FedAvg SFT and the method after 4 rounds with training seeds 1 and 2, BIRD dev | `bird_sft_s1`, `bird_k2_s1`, `bird_sft_s2`, `bird_k2_s2` | point in paragraph 6.1.1 (gain per seed), a new table in the Supplementary, a sentence on seeds in paragraph 5.5.2. No table in `tools/paper_numbers.py` yet, so not shown in `missing.txt` | A1; limit 2 | queued |
-| Adapter size against the full model | no run needed: computed from the parameter count | paragraph 6.4.1; Table 6 | E1 | not computed |
 
 When the three cells of Table 5 come in, decide which part of the
 three-round block to keep for reading the loss ablation in 6.3.3. The
