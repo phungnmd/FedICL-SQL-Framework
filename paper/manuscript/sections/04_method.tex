@@ -54,7 +54,7 @@ update; Section~\ref{sec:results} compares schedules.
 %% P 4.3.1
 In step~1 (\textit{Sample}, Fig.~\ref{fig:overview}), client~$k$ generates $N$
 samples per question $(q, d, y^\star) \in \mathcal{D}_k$ from
-$\pi_{\theta^{t-1}}(\cdot \mid x)$ at temperature~\setting{pref.t} up to
+$\pi_{\theta^{t-1}}(\cdot \mid x)$ at temperature~\setting{pref.t} with at most
 \setting{pref.tokens} new tokens, surfacing errors of $\pi_{\theta^{t-1}}$
 rather than errors of an earlier model. For the question of Fig.~\ref{fig:idea},
 $\pi_{\theta^{t-1}}$ generates \setting{pref.samples}~samples, including SQL~1,

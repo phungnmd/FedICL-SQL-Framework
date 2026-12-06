@@ -68,7 +68,7 @@ averages the adapters:
 %% P 3.2.2
 In FedAvg SFT, client $k$ minimizes the token-normalized NLL
 $\mathcal{L}_k^{\mathrm{SFT}}(\theta)$ on gold targets, dividing each
-$\log \pi_\theta(y^\star \mid x)$ by length $\lvert y^\star \rvert$:
+$\log \pi_\theta(y^\star \mid x)$ by its length $\lvert y^\star \rvert$:
 \begin{equation}
   \mathcal{L}_k^{\mathrm{SFT}}(\theta) = \frac{1}{n_k}
     \sum_{(q, d, y^\star) \in \mathcal{D}_k}
