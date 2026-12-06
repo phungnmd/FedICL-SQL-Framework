@@ -32,7 +32,7 @@ Every cell of Table 1 and every sentence about a cited paper has its row and loc
 | SPFT-SQL | "verified synthesis plus self-play" | execution checks the model's output against the synthesized SQL; the paper does not say the synthesized SQL is executed before use; the self-play loss is of the SPIN kind, not DPO |
 | KGRFL | "an RL-based fusion weights client models" | so the abstract; it does not state that the BART parser is the model trained federatedly |
 
-Table 1 lists federated methods only (owner, 2026-11-28): Zhang et al., FedDPO (published), PubSwap, Fed-GRPO and the method, in Section 2.3. Its "Reference model" column is the reference model of the preference objective: "Fixed for all rounds" for FedDPO (stated outright by OpenFedLLM), "Global model of the round" for the method, "Not applicable" for the rows without a preference objective. Liu et al., ExCoT and CodeLutra are described in the text of Section 2.2 and are not rows; of their reference models, CodeLutra's is renewed each iteration, Liu et al.'s is the SFT model, and ExCoT does not state its own.
+Table 1 lists federated methods only (owner, 2026-11-28): Zhang et al., FedDPO (published), PubSwap, Fed-GRPO and the method, in Section 2.5.1 of version 2 (positioning). Its "Reference model" column is the reference model of the preference objective: "Fixed for all rounds" for FedDPO (stated outright by OpenFedLLM), "Global model of the round" for the method, "Not applicable" for the rows without a preference objective. Liu et al., ExCoT and CodeLutra are described in the text of Section 2.2 and are not rows; of their reference models, CodeLutra's is renewed each iteration, Liu et al.'s is the SFT model, and ExCoT does not state its own.
 
 The NLL term of CodeLutra: its Eq. (3) writes the log-likelihood of the whole response, and the paper does not say whether it is normalized by length; its code was not checked. The NLL term of Pang et al. is length-normalized, as ours is. A sentence on CodeLutra's term keeps to the formula.
 
@@ -44,12 +44,12 @@ SLM-SQL (`sheng2025slmsql`, arXiv 2507.22478v1) uses "small language models (SLM
 
 - "To our knowledge" in Section 2.3: the approved scope is federated training of Text-to-SQL models (`CLAIMS.md`, rule 7). A wider wording, "no earlier method combines federated training with execution labels and renewed pairs of the model's own outputs", which the fact rows support for the works read (FedDPO: pairs from a dataset; Wu et al.: pairs generated once at the server; PubSwap, Fed-GRPO: a reward, no pairs), but our search covered federated fine-tuning of language models, not all federated work on code. Open with the owner (`REVIEW_NOTES.md`, A33).
 - Liu et al.: their result may be reported with their decoding and model sizes, not explained (owner, A20).
-- CodeLutra is described in this section and nowhere else (owner, 2026-11-27); it is also cited, without description, where the Introduction names the shared local step as prior work and at the objective (owner, 2026-12-06). The description is a short paragraph of 2.2 without a step-by-step account (owner, 2026-11-28, third revision): named the closest work and cited; one sentence on what it does (at one site, execution-labeled samples of the current model, a DPO term and a likelihood term over several iterations) with its reported 76.6 against 17.2 on Spider, which the paragraph on the likelihood term needs; one sentence on the method in federated terms: the labels are computed at each client on databases the server never sees, a communication round is one iteration for all clients with the global model as common reference model, the server averages by pair counts, and the preference rounds start from FedAvg SFT warm-up rounds. Its ten samples, its reference model, the renewal at every iteration, our pairs per question and the token mean of our NLL term are not printed there; it is no longer a row of Table 1. What CodeLutra does with questions that yield no pair is not stated in its paper and is not written.
+- CodeLutra is described in this section and nowhere else (owner, 2026-11-27); it is also cited, without description, where the Introduction names the shared local step as prior work and at the objective (owner, 2026-12-06). The description is a short paragraph of 2.4.2 of version 2 (preference from execution, at one site) without a step-by-step account (owner, 2026-11-28, third revision): named the closest work and cited; one sentence on what it does (at one site, execution-labeled samples of the current model, a DPO term and a likelihood term over several iterations) with its reported 76.6 against 17.2 on Spider, which the paragraph on the likelihood term needs; one sentence on the method in federated terms: the labels are computed at each client on databases the server never sees, a communication round is one iteration for all clients with the global model as common reference model, the server averages by pair counts, and the preference rounds start from FedAvg SFT warm-up rounds. Its ten samples, its reference model, the renewal at every iteration, our pairs per question and the token mean of our NLL term are not printed there; it is no longer a row of Table 1. What CodeLutra does with questions that yield no pair is not stated in its paper and is not written.
 
 ## 4. What the section carries for other sections
 
 - Section 2 uses the abbreviations and the terms that Section 1 introduces; it expands none.
-- The four published results on a likelihood term in DPO (end of this file) are for Section 2.2: all four or none; Section 5 quotes no number of another paper.
+- The four published results on a likelihood term in DPO (end of this file) are for Section 2.4.1 of version 2 (the likelihood term beside DPO): all four or none; Section 5 quotes no number of another paper.
 
 ## 5. Labels, floats and formulas
 
@@ -72,7 +72,7 @@ Floats:
 
 ## Published results on a likelihood term beside the DPO term (moved from the checks of Section 5)
 
-Four published results on a likelihood term in DPO (locators in `02_related_rows.md`); two support the term and two do not; Section 2.2 carries all four or none:
+Four published results on a likelihood term in DPO (locators in `02_related_rows.md`); two support the term and two do not; Section 2.4.1 of version 2 carries all four or none:
 
 - CodeLutra, Table 2: Spider 17.2 with the DPO term alone, 76.6 with the full loss.
 - Pang et al., Table 1: GSM8K 61.8 against 73.1, one round.

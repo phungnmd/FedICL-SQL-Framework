@@ -31,11 +31,10 @@ turn that local execution check into training supervision for the shared model.
 In centralized Text-to-SQL, execution results rerank candidates at inference
 time with a verifier trained on gold-result labels~\cite{ni2023lever}, serve as
 rewards in reinforcement learning~\cite{papicchio2025think2sql,yao2026arctic},
-or build preference pairs for preference
-optimization~\cite{tao2024codelutra,zhai2025excot}, which are trained with
-direct preference optimization (DPO)~\cite{rafailov2023dpo} plus a likelihood
-term and rebuilt from the current model at each
-iteration~\cite{tao2024codelutra,pang2024irpo}. Prior
+or build preference pairs for preference optimization, trained with direct
+preference optimization (DPO)~\cite{rafailov2023dpo} plus a likelihood term
+and rebuilt from the current model at each
+iteration~\cite{tao2024codelutra,zhai2025excot,pang2024irpo}. Prior
 work on federated Text-to-SQL trains the model only with SFT on gold SQL without
 executing model outputs~\cite{zhang2023fl4sp}, and federated DPO (FedDPO) in
 OpenFedLLM~\cite{ye2024openfedllm} applies DPO to static preference datasets

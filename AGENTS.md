@@ -218,7 +218,7 @@ deviate.
   the local step, which published centralized work also has, is cited
   as prior work in neutral words ("as in"), so the reader sees what is
   new. CodeLutra is described once in the related-work subsection on
-  preference optimization, cited where the Introduction names the shared
+  preference optimization (2.4.2), cited where the Introduction names the shared
   step and at the objective, and named
   once in the implementation subsection; Table 1 lists federated methods
   only.
