@@ -77,10 +77,11 @@ client updates only a compact adapter atop a frozen backbone.
 %% P 1.5
 Our main contributions are as follows:
 \begin{itemize}
-\item \textbf{Client-side execution supervision.} Each client's databases label
-the model's own queries against the gold result, producing labels computable
-only at the client to train the shared model; to our knowledge, \method{} is
-the first federated training method for Text-to-SQL to use this supervision
+\item \textbf{Client-side execution supervision.} Each client executes the
+model's own queries on its databases and compares each result with the gold
+result, creating labels computable only at the client and using them to train
+the shared model; to our knowledge, \method{} is the first federated training
+method for Text-to-SQL to use this supervision
 (Sections~\ref{sec:related} and~\ref{sec:labeling}). % TODO(v2): update to 2.5 label when Section 2 is rewritten
 \item \textbf{The \method{} framework.} The federated design places FedAvg SFT
 warm-up rounds before preference rounds so more questions have a correct
