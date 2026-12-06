@@ -14,4 +14,6 @@ Phases:
    2. Judged as a paper for this journal: the findings that matter most, at most ten, most important first. For each: where it is, what happened to you as a reader, and whether it is a major point, a minor point, or beyond this journal's bar.
    3. Where the guides disagree with one another or with the journal's practice, and which you would follow here, with the reason.
 
+Also list sentences that concede, qualify or defend more than the evidence needs, or repeat a credit; such a sentence weakens the paper as much as a missing one.
+
 Report your reading; do not rewrite the text. Be exact and candid, and leave out praise.

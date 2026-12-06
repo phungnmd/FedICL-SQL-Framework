@@ -12,4 +12,6 @@ Read the part once from start to end, as you would for a review, and note where 
 4. Where the text, the tables, the figures and the earlier parts disagree with one another.
 5. Passages you had to read twice, and anything said more than once or at greater length than it needs.
 
+Also list sentences that concede, qualify or defend more than the evidence needs, or repeat a credit; such a sentence weakens the paper as much as a missing one.
+
 Report your reading; do not rewrite the text. Be exact and candid, and leave out praise.

@@ -86,7 +86,10 @@ response to reviewers, not for writing.
 - The discussion says why the findings hold, where they apply, and ends
   with the scope paragraph. The conclusion says what the work shows and
   what is left. Neither repeats the numbers of the results.
-- A point is made once, in the place that owns it.
+- A point is made once, in the place that owns it: prior work is cited
+  once where the reader meets it; a claim the results support carries no
+  qualifier; no sentence answers an objection the text has not raised (a
+  reviewer's question goes to `REBUTTAL_NOTES.md`, not into the text).
 - Sentences are those of the field: read the same section of an example
   paper first for how it leads its reader (the advisor's example paper;
   LESFT, CMC 87(1), and LoRA in `.sources/examples/`). They supply
@@ -117,15 +120,17 @@ finding gets one line: the quoted passage, what it was checked against
 - **fix**: a sentence is false, or a reader misreads the passage, and
   the line says how;
 - **no fix**: neither can be shown, including taste in wording, a
-  repetition that costs the reader nothing, and an objection the text
-  already answers;
+  repetition that costs the reader nothing, an objection the text
+  already answers, and a reading that is true and favors the paper;
 - **elsewhere**: the point belongs to another section or to the
   Supplementary Materials, and is fixed there if it is missing;
 - **beyond the bar**: to `REBUTTAL_NOTES.md`, not to the text.
 
 A point of a cold read raised by one of the two sessions only is
 **no fix** unless it can be checked at once (a number, an equation, a
-reference, a quotation) and holds. Only **fix** lines go into the
+reference, a quotation) and holds. A fix changes or removes the
+sentence at fault; it adds a sentence only when information is missing,
+and its line names what is missing. Only **fix** lines go into the
 writer's prompt, each with its quotation and the reason. The gate table
 of a cold read is saved as `triage.md` beside its reports and deleted
 with them. Why: `LAB_LOG.md`, 2026-12-06.

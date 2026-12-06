@@ -13,4 +13,6 @@ Write the referee report you would submit to the editor:
 7. Would strengthen the paper, not needed at this journal.
 8. Recommendation (accept, minor revision, major revision, reject) with the reasons that decide it.
 
+Also list sentences that concede, qualify or defend more than the evidence needs, or repeat a credit; such a sentence weakens the paper as much as a missing one.
+
 Judge the paper as it stands. Give the recommendation you would actually send to this journal.
