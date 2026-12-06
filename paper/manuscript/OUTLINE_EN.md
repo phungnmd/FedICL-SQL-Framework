@@ -525,8 +525,8 @@ reproduce it.
   of 3.1: the `CREATE TABLE` text of the database; on BIRD the
   question's evidence; on Spider three example rows per table; after
   the evaluation prompt of Qwen2.5-Coder, which follows Chang and
-  Fosler-Lussier; one user message through the chat template; printed
-  in Section S1. That one prompt serves training, sampling and
+  Fosler-Lussier; printed in Section S1
+  (which gives the chat template and system message; not repeated). That one prompt serves training, sampling and
   evaluation is in 3.1.1 and is not repeated. Uses:
   `hui2024qwen25coder`, `guo2024deepseekcoder`, `chang2023prompt`.
 - 5.5.2 Training. LoRA configuration, one shared initialization, the

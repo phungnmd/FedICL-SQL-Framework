@@ -479,8 +479,8 @@ tái hiện.
   cho RQ2; không nhắc lại khoảng kích thước (đã ở 1.1). Prompt x của
   3.1: text `CREATE TABLE` của database; trên BIRD thêm evidence của
   câu hỏi; trên Spider thêm ba row mẫu mỗi bảng; theo prompt evaluation
-  của Qwen2.5-Coder, vốn theo Chang và Fosler-Lussier; một user message
-  qua chat template; in ở Section S1. Việc cùng một prompt cho
+  của Qwen2.5-Coder, vốn theo Chang và Fosler-Lussier; in ở Section S1
+  (chat template và system message nói ở đó, không lặp lại). Việc cùng một prompt cho
   training, sampling và evaluation đã ở 3.1.1, không nhắc lại. Dùng:
   `hui2024qwen25coder`, `guo2024deepseekcoder`, `chang2023prompt`.
 - 5.5.2 Training. Cấu hình LoRA, khởi tạo chung, server average từng
