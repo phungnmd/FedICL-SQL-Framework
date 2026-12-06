@@ -3,8 +3,9 @@
 
   fig_rounds   Fig. 3: EX by round, FedAvg SFT, FedDPO and the method, with centralized SFT as a
                horizontal line, BIRD dev and Spider test
-  fig_errors   Fig. 4: incorrect predictions by round, split into execution errors (at the bottom of a bar, so
-               that the two lines share the baseline) and incorrect results, each with its count
+  fig_errors   Fig. 4: incorrect predictions after the last round of both lines (FedAvg SFT and the method),
+               split into execution errors (at the bottom of a bar) and incorrect results, each with its count
+  fig_errors_rounds  Fig. S2: the same split by round (the Supplementary Materials)
 
 The points come from `curves()` of paper_numbers.py. The figure rules of CMC
 (paper/figures/STYLE.md) are built in: 165.1 mm wide (the text width, printed at 1:1), at
@@ -127,6 +128,33 @@ def fig_rounds(data: dict):
 
 
 def fig_errors(data: dict):
+    """Two bars per set, FedAvg SFT and the method, after the rounds of the main rows."""
+    h = 58  # mm
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH * MM, h * MM))
+    width = 0.55
+    for ax, (ds, name), ch in zip(axes, SETS, LETTERS):
+        for x, line in enumerate(("fedavg", "k2")):
+            s = SERIES[line]
+            p = next(q for q in data[ds][line] if q["r"] == pn.ROUNDS)
+            for low, high, fill in ((0, p["err"], s["deep"]), (p["err"], p["wr"], s["fill"])):
+                ax.bar_label(ax.bar([x], [high], width, bottom=[low], color=fill, edgecolor="white", linewidth=0.8),
+                             label_type="center", padding=DIGITS)
+        ax.set_xticks([0, 1], [SERIES["fedavg"]["label"], SERIES["k2"]["label"]])
+        ax.set_xlim(-0.6, 1.6)
+        frame(ax)
+        ax.set_xlabel(f"After {pn.ROUNDS} rounds")
+        letter(ax, ch, name)
+    axes[0].set_ylabel("Incorrect predictions")
+    from matplotlib.patches import Patch
+    handles = [Patch(facecolor=s[shade], edgecolor="none", label=f"{s['label']}, {part}")
+               for s in (SERIES["fedavg"], SERIES["k2"])
+               for shade, part in (("deep", "execution error"), ("fill", "incorrect result"))]
+    fig.legend(handles=handles, loc="lower center", ncol=2, handlelength=1.6, columnspacing=1.6, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(pad=0.3, w_pad=1.2, rect=(0, 11.5 / h, 1, 1))
+    return fig
+
+
+def fig_errors_rounds(data: dict):
     # panel widths in proportion to the rounds, so that a bar is as wide in both and its count fits inside it
     n = [len(data[ds]["fedavg"]) for ds, _ in SETS]
     h = 66  # mm; tall enough that the shortest segment holds its count
@@ -181,7 +209,7 @@ def main() -> None:
     style()
     data = pn.curves()
     FIG.mkdir(exist_ok=True)
-    for name, draw in (("fig_rounds", fig_rounds), ("fig_errors", fig_errors)):
+    for name, draw in (("fig_rounds", fig_rounds), ("fig_errors", fig_errors), ("fig_errors_rounds", fig_errors_rounds)):
         fig = draw(data)
         out = FIG / f"{name}.pdf"
         fig.savefig(out, metadata={"CreationDate": None, "ModDate": None})
