@@ -438,8 +438,9 @@ tái hiện.
   Spider dev cùng Spider-Syn, Spider-Realistic, Spider-DK cho model
   train trên Spider; database của train và evaluation rời nhau. Mô tả
   ba tập biến thể theo abstract của chúng (`checks/04_checks.md`, mục
-  2). Một câu: setting được cố định trên Spider, không setting nào chọn
-  trên BIRD dev (owner, 2026-12-06; không viết "held-out"). Dùng:
+  2). Không câu nào về nơi chọn setting: T và T_w là budget cố định
+  ở 4.1, mọi hàng báo global model sau round cuối, Table S4 in EX từng
+  round (owner, 2026-12-07; thay quyết định 2026-12-06; R13). Dùng:
   `li2023bird`, `yu2018spider`, `gan2021spidersyn`,
   `deng2021realistic`, `gan2021spiderdk`.
 - 5.2.2 Partition. Mỗi database cùng mọi câu hỏi của nó nằm trọn ở một

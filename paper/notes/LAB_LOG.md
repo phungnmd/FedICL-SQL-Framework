@@ -4,6 +4,17 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-07: Section 5.2.1 drops the sentence on where settings were fixed
+
+- Decision (owner): "We fixed all settings on Spider and chose none on
+  BIRD dev" is removed. It named no Spider split, so both cold readers
+  and the Codex read asked whether Spider test was tuned on. The paper
+  now states T and T_w as a fixed budget (Section 4.1), reports every
+  row after the last round and prints EX per round (Table S4), as
+  OpenFedLLM, ExCoT and OmniSQL do (`LITERATURE.md` 1.19). The account
+  (T_w on Spider dev, rounds read on Spider test, nothing on BIRD dev)
+  stays in `REBUTTAL_NOTES.md`, R13. Replaces the decision of 2026-12-06.
+
 ## 2026-12-06: seeded-error test of the cold reviewer (Section 4)
 
 - Setup: 12 errors planted in a copy of Section 4 (cross-references,
