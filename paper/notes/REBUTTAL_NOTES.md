@@ -55,9 +55,10 @@ tên bài do reviewer giả lập đọc được ghi "chưa kiểm" khi notes c
 | R5 | Gold SQL trả tập rỗng trên database có dữ liệu: mọi sample trả rỗng đều thành correct. Có bao nhiêu câu train như vậy? | Chưa đếm; đếm được từ file labels |
 | R6 | Baseline federated ít: FedProx chỉ trên BIRD, không có server optimizer thích nghi (Zhang et al. thấy FedOPT hơn FedAvg nhiều; số 62.55 của họ có Lorar) | Không chạy thêm; centralized SFT chặn trên mức các biến thể SFT đạt được trên Spider |
 | R7 | Method còn tăng ở round 4, vì sao dừng ở T = 4? FedAvg SFT có round 5 trên Spider, method thì không | Không có round 5 của method |
-| R8 | Federation trong bài không gây hại: IID bằng alpha 0.1, một site 78.95 so với 78.20. Bài không thử heterogeneity làm FedAvg SFT giảm | Hai hàng alpha 0.5 đang chạy; không có partition theo domain |
+| R8 | Federation trong bài không gây hại: IID bằng alpha 0.1, một site 78.95 so với 78.20. Bài không thử heterogeneity làm FedAvg SFT giảm | FedAvg SFT trên BIRD dev: 42.57 (alpha 0.1), 42.50 (IID), 44.65 (alpha 0.5, 5 client); hàng 10 client của method đang chờ; không có partition theo domain |
 | R9 | Biến thể không warm-up có bốn preference round so với hai: số preference round lẫn với điểm xuất phát | Chỉ so ở cùng tổng số round (`CLAIMS.md`, B5) |
 | R10 | Các hàng ablation không có McNemar trong Table S5 | `generated/numbers.md` giữ p của mọi cặp |
 | R11 | Client hoặc cả round có 0 pair thì server làm gì? DPO tính log-probability trên completion thô hay SQL sau khi extract? | Trả lời từ code (`pref_rounds.py`, `dpo.py`) khi viết Section 4 |
 | R12 | Bài chưa cite: Jin et al. về lỗi annotation của BIRD (arXiv 2601.08778); FedEx-LoRA (arXiv 2410.09432); hai bài CMC 88(2), 2026 (Borovčak et al. về Text-to-SQL, Jiang et al. survey federated LLM) | Chưa kiểm cả bốn. Hai bài CMC đáng xem khi viết Related work |
-
+| R13 | "We fixed all settings on Spider" (5.2): split nào? Nếu là Spider test thì kết quả chính trên Spider đã tune trên test (cả hai cold reader, 2026-12-06) | T_w chọn trên Spider dev, rounds và settings đọc trên Spider test (`checks/04_checks.md`); bài không gọi số nào là held-out; BIRD dev không dùng để chọn gì. Câu giữ theo quyết định của owner, 2026-12-06 |
+| R14 | Weight theo số pair không đổi EX (tối đa 0.20 trên BIRD dev, 0.52 trên Spider test, sau preference round 1); warm-up và làm mới pair cùng reference đổi EX Spider test 0.18 | Số ở Section 6.2.2 và Table 4; weight theo số ví dụ là cách của FedAvg |
