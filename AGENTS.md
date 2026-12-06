@@ -186,8 +186,11 @@ deviate.
   method step by step, what the experiments show, in the vocabulary and
   sentence patterns of the published papers of the field. How:
   `paper/notes/WRITING_PLAN.md`.
-- The main session writes the text itself, from the method, the tables
-  and the outline; no agent drafts or rewrites it. The notes
+- A writer agent in its own session drafts and revises the text, from
+  the outline, the method, the tables and the prompts of the main
+  session. The main session keeps the outline, the build and the notes,
+  reviews each draft and hands its fixes to the writer as a prompt; it
+  writes no sentence of the paper. The notes
   (`CLAIMS.md`, this file, the lab log) are lab shorthand: they say what
   is true and how far it goes and are never a source of wording. No
   count of words or characters, list of words or measure of style

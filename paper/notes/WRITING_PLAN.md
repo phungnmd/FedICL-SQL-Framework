@@ -6,10 +6,14 @@ with a folder of the workspace.
 
 ## 1. Who writes
 
-The main session writes and revises the text itself. No agent drafts or
-rewrites a section. Agents only read: an isolated `cold-session` on Opus
-reads the PDF of a finished section or of a full draft, and a helper on
-Opus may run the cited-work audit.
+A writer agent in its own session (Antigravity, which loads
+`AGENTS.md` of the workspace) drafts and revises each section, from its
+lines of the outline and a prompt of the main session. The main session
+writes no sentence of the paper: it keeps the outline, the build, the
+tools and the notes, reviews each draft (`AGENTS.md`, Writing) and
+sends the writer its fixes as a prompt. An isolated `cold-session` on
+Opus reads the PDF of a finished section or of a full draft, and a
+helper on Opus may run the cited-work audit.
 
 The plan comes before the text. `OUTLINE.md` holds the page budget and,
 for each section, its goal, the numbered steps of its argument (what
@@ -20,9 +24,11 @@ first. The Introduction is written first and read by the owner
 before the other sections; then Preliminaries and Method, Setup,
 Results, Related work, Discussion, Conclusion, Abstract.
 
-A section goes: read its sources, write it from its lines of the
-outline, `make` and `make lint`, check its claims against `CLAIMS.md`,
-cold read of the PDF, fix what matters, commit. The paper is complete
+A section goes: the writer reads its sources, writes it from its lines
+of the outline, runs `make` and `make lint` and commits; the main
+session reviews it against the checks of section 4 and the sections
+already written and sends a prompt with the fixes, until it approves
+the section; cold read of the PDF; `OUTLINE.md` marks it written. The paper is complete
 before it is trimmed.
 
 ## 2. Sources of a section
