@@ -174,24 +174,7 @@ FedDPO~\cite{ye2024openfedllm} (static pairs, fixed reference, no NLL),
 
 \subsection{Aggregation and communication}\label{sec:aggregation}
 
-%% P 4.7.1
-Each client with $\mathcal{P}_k^{t} \neq \emptyset$ uploads $\theta_k^{t}$ and
-pair count $\lvert\mathcal{P}_k^{t}\rvert$; a client with
-$\mathcal{P}_k^{t} = \emptyset$ skips local training, sends no update, and
-contributes a zero pair count ($p_k^{t} = 0$). The server computes normalized
-weights $p_k^{t}$ from the counts ($n_k$ in warm-up,
-$\lvert\mathcal{P}_k^{t}\rvert$ in preference rounds) and averages the received
-adapters via Eq.~\eqref{eq:aggregation}, matching FedAvg's count weighting.
-
-%% P 4.7.2
-Questions, databases, gold SQL, samples, execution results, labels, and pairs
-remain local, so each updating client uploads the same payload as FedAvg SFT
-(one adapter and one count). Beyond SFT, a preference round adds local
-generation of $N n_k$ samples and local SQL execution to label them, followed
-by \setting{pref.epochs}~epoch of training on $\mathcal{P}_k^{t}$ (measured
-costs in Section~\ref{sec:results}).
-
-%% Algorithm 1 is declared before the heading of Section 4.8 so that, under flafter, it can float to the top of the next page and stays before Section 5.
+%% Algorithm 1 is declared at the head of Section 4.7: under flafter a float cannot sit above the point of its declaration on the same page, and declared later it was pushed past Section 5 while Sections 5 to 8 are empty.
 \begin{algorithm}[!t]
 \caption{\method}\label{alg:method}
 \begin{algorithmic}[1]
@@ -230,6 +213,23 @@ costs in Section~\ref{sec:results}).
 \State \Return $\theta^{T}$ \label{alg:ret}
 \end{algorithmic}
 \end{algorithm}
+
+%% P 4.7.1
+Each client with $\mathcal{P}_k^{t} \neq \emptyset$ uploads $\theta_k^{t}$ and
+pair count $\lvert\mathcal{P}_k^{t}\rvert$; a client with
+$\mathcal{P}_k^{t} = \emptyset$ skips local training, sends no update, and
+contributes a zero pair count ($p_k^{t} = 0$). The server computes normalized
+weights $p_k^{t}$ from the counts ($n_k$ in warm-up,
+$\lvert\mathcal{P}_k^{t}\rvert$ in preference rounds) and averages the received
+adapters via Eq.~\eqref{eq:aggregation}, matching FedAvg's count weighting.
+
+%% P 4.7.2
+Questions, databases, gold SQL, samples, execution results, labels, and pairs
+remain local, so each updating client uploads the same payload as FedAvg SFT
+(one adapter and one count). Beyond SFT, a preference round adds local
+generation of $N n_k$ samples and local SQL execution to label them, followed
+by \setting{pref.epochs}~epoch of training on $\mathcal{P}_k^{t}$ (measured
+costs in Section~\ref{sec:results}).
 
 \subsection{Training algorithm}\label{sec:algorithm}
 
