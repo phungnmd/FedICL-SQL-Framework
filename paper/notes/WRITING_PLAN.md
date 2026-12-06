@@ -33,7 +33,8 @@ findings pass the gate (section 4), and it sends the writer one prompt
 with the fixes the gate keeps, and reads again after each revision.
 Before `OUTLINE.md` marks the section written, a cold read of its pages
 against the advisor's guides runs (`cold-session` with
-`prompts/guides.md`, two sessions) and its findings pass the same gate
+`-t guides`, two sessions; prompts and guide digests in
+`paper/notes/cold_read/`) and its findings pass the same gate
 and are placed. It runs once per section; it runs again only after a
 fix that changes the argument (a major point), not after each revision.
 The paper is complete before it is trimmed.
@@ -104,7 +105,7 @@ response to reviewers, not for writing.
 | Overlap | `make overlap` | five or more words in a row shared with CodeLutra, OpenFedLLM or an example paper, other than a stock phrase or a name |
 | Claims | each claim of the section beside its row of `CLAIMS.md` | a false sentence; a claim beyond its evidence or limit |
 | Cited work | each sentence about a cited paper and each cell of Table 1 beside its fact row | a statement without a fact row |
-| Cold read | `cold-session` skill on the PDF, two independent sessions (`-n 2`): a section when it is finished (`prompts/guides.md`, against the advisor's guides), the full draft before sending | nothing; each point passes the gate below, and is weighed against `JOURNAL_BAR.md`, since the simulated reviewers are stricter than CMC |
+| Cold read | `cold-session` skill on the PDF, two independent sessions (`-n 2`): a section when it is finished (`-t guides`, against the advisor's guides), the full draft before sending | nothing; each point passes the gate below, and is weighed against `JOURNAL_BAR.md`, since the simulated reviewers are stricter than CMC |
 | Submission | `make submit` | a placeholder or a guess |
 
 The gate. A finding reaches the writer only through it, whether it

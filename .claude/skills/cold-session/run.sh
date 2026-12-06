@@ -7,7 +7,9 @@
 #                  [-m MODEL] [-e EFFORT] [-l LABEL] [-o OUTDIR] [-w] [-N] [-k] [FILE...]
 # continue: run.sh -r HANDLE (-q TEXT | -f FILE) [-d DIR] [-c] [FILE...]
 # close:    run.sh -r HANDLE -c
-#   -t  prompt template in prompts/ (default: review)
+#   -t  prompt template: a NAME in the templates directory (paper/notes/cold_read/
+#       prompts, or $COLD_SESSION_TEMPLATES) or a path to a .md file (default: review);
+#       {{JOURNAL}} in it is replaced
 #   -q  prompt or message text, used verbatim
 #   -f  prompt or message read from a file, used verbatim
 #   -j  journal name put into the template (default: Computers, Materials &
@@ -34,6 +36,8 @@ set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$(cd "$here/../../.." && pwd)"
+# the prompts and material passed to sessions belong to the paper, not to this skill
+templates="${COLD_SESSION_TEMPLATES:-$repo/paper/notes/cold_read/prompts}"
 state="$HOME/.cache/cold-session"         # kept sessions; outside any session's reach
 scratch="/private/tmp/claude-$(id -u)"    # where the CLI puts per-session scratchpads
 
@@ -148,11 +152,11 @@ if [ -n "$msg" ]; then
   prompt=$msg; source_desc=$src
   if [ -n "$text" ]; then label=${label:-question}; else b=$(basename "$pfile"); label=${label:-${b%.*}}; fi
 else
-  tfile="$here/prompts/$template.md"
+  case $template in */*|*.md) tfile=$template ;; *) tfile="$templates/$template.md" ;; esac
   [ -f "$tfile" ] || die "no template $tfile"
   journal_sed=$(printf '%s' "$journal" | sed 's/[&|\\]/\\&/g')  # & | \ are special in a sed replacement
   prompt="$(sed "s|{{JOURNAL}}|$journal_sed|g" "$tfile")"
-  source_desc="template prompts/$template.md (journal: $journal)"; label=${label:-$template}
+  source_desc="template ${tfile#$repo/} (journal: $journal)"; t=$(basename "$template"); label=${label:-${t%.md}}
 fi
 if [ $# -ge 1 ]; then
   names=""; for f in "$@"; do names="$names $(basename "$f")"; done

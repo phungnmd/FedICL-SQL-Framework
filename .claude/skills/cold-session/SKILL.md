@@ -22,9 +22,12 @@ in its scratchpad.
    any source under `paper/manuscript/` is newer than the PDF). Never pass
    notes, `LAB_LOG.md`, checks files, `REVIEW_NOTES.md`, claims or term sheets unless
    the owner names them.
-2. **Pick the prompt.** Default: the referee template `prompts/review.md`
+2. **Pick the prompt.** The skill holds the mechanism only (`run.sh`); the
+   prompts and the material given to sessions belong to the paper and live in
+   `paper/notes/cold_read/` (`prompts/`, `guides/`; owner, 2026-12-06). `-t NAME`
+   reads `paper/notes/cold_read/prompts/NAME.md`. Default: the referee template `review`
    (`-j` sets the journal). For one section read before the rest of the paper
-   is written: `-t section` (`prompts/section.md`, approved by the owner on
+   is written: `-t section` (approved by the owner on
    2026-11-27); the pages under review go in a file whose name starts with
    `review_`, the pages before them in a second file. For anything else use
    `-q` with the owner's words copied verbatim. The four templates carry one
@@ -44,9 +47,9 @@ in its scratchpad.
    nothing of the project: no context from the notes, no summary of the
    paper, no weakness you expect, no decision to defend. That is the framing
    this skill exists to remove.
-   For a read against the advisor's writing guides (`prompts/guides.md`),
-   the pack is the pages under review as `review_*.pdf` plus the digests
-   in `guides/` of this skill, copied as `guides/`, and the run uses `-N`:
+   For a read against the advisor's writing guides (`-t guides`), the pack
+   is the pages under review as `review_*.pdf` plus
+   `paper/notes/cold_read/guides/`, copied as `guides/`, and the run uses `-N`:
    the digests were written from the original guides alone (owner,
    2026-12-06), so the session no longer reads the 207 pages of the
    guides, most of them scanned, on every run.
@@ -90,8 +93,8 @@ Two reviewer sessions are kept through the writing (`paper/notes/WRITING_PLAN.md
 section 1). Start them on the first part with `-t section -n 2 -k` and note both
 handles. Every later turn goes to each handle:
 `-r HANDLE -f MESSAGE review_X.pdf before_X.pdf`, where
-MESSAGE is `prompts/reread.md` (the same part after a revision) or
-`prompts/next.md` (the next part), with `{{REVIEW}}` and `{{BEFORE}}` replaced
+MESSAGE is `paper/notes/cold_read/prompts/reread.md` (the same part after a
+revision) or `paper/notes/cold_read/prompts/next.md` (the next part), with `{{REVIEW}}` and `{{BEFORE}}` replaced
 by the two file names and nothing else added. A full draft is read by a fresh
 session as well, with the `review` template: the kept reviewer knows the
 earlier versions.
