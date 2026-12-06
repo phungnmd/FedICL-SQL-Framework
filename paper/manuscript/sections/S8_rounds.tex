@@ -1,8 +1,9 @@
-\section{EX by round}\label{sup:rounds}
+\section{EX and incorrect predictions by round}\label{sup:rounds}
 
 Table~\ref{tab:rounds} gives the EX of FedAvg SFT and of \method{} after
 each round, the values of these two lines in Fig.~\ref{fig:rounds} of
-the main paper.
+the main paper, and Fig.~\ref{fig:errors-rounds} shows the breakdown of
+incorrect predictions by round.
 
 \begin{table}[!ht]
 \centering
@@ -14,3 +15,14 @@ points.}\label{tab:rounds}
 \footnotesize
 \input{generated/tab_rounds}
 \end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics{figures/fig_errors_rounds.pdf}
+\caption{Incorrect predictions by round on \panel{a} BIRD dev and
+\panel{b} Spider test, split into execution errors (lower segment of each
+bar) and incorrect results (upper segment), with the count printed on
+each segment. Round~0 is the pretrained model, \method{} continues from
+FedAvg SFT after round~\setting{rounds.warmup}, and FedAvg SFT has a
+fifth round on Spider test only.}\label{fig:errors-rounds}
+\end{figure}
