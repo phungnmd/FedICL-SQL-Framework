@@ -747,6 +747,11 @@ Supplementary when Fig. 4 is reduced to two panels after four rounds.
    in the supplement; author block, DOI placeholder and template footer;
    the four statements that read "To be completed" (left empty, owner);
    where the released code is hosted.
+6. Credit of the local loop to CodeLutra: both sessions of the cold
+   read of Section 5 (2026-12-06) rated as major that the reader sees
+   the sample, label, DPO + NLL loop as [12]'s without seeing what the
+   federated design adds. Owner: handled when 2.4.2 and 2.5.1 are
+   written, within the places for CodeLutra in `AGENTS.md`.
 
 Pending numbers. The machine list is `generated/missing.txt` (`make
 numbers` rewrites it on each run); a cell without a number prints `??`

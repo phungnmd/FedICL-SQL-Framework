@@ -686,6 +686,11 @@ hai panel sau bốn round.
    supplement; khối tác giả, DOI placeholder và footer của template;
    bốn statement đang ghi "To be completed" (để trống, owner); nơi đặt
    code công bố.
+6. Ghi công vòng local cho CodeLutra: cả hai session cold read của
+   Section 5 (2026-12-06) xếp major việc người đọc thấy vòng sample,
+   label, DPO + NLL là của [12] mà không thấy federated thêm gì. Owner:
+   xử lý khi viết 2.4.2 và 2.5.1, trong giới hạn chỗ nhắc CodeLutra của
+   `AGENTS.md`.
 
 Số còn chờ. Danh sách máy ghi là `generated/missing.txt` (`make
 numbers` viết lại mỗi lần chạy); ô chưa có số in `??` trong bảng của
