@@ -395,8 +395,8 @@ Algorithm 1.
   communication.
 - 4.6.1 Loss. Margin với reference là global model của round (Eq.
   margin); loss là DPO term cộng lambda lần NLL term trên sample
-  correct (Eq. loss); beta = 0.1, lambda = 1. Cite ở objective:
-  `rafailov2023dpo`, `pang2024irpo`, `tao2024codelutra`.
+  correct (Eq. loss); beta = 0.1, lambda = 1. Cite ở NLL term:
+  `pang2024irpo`, `tao2024codelutra` (DPO đã cite ở 3.3).
 - 4.6.2 Vì sao hai term và vì sao reference này. DPO term là term duy
   nhất dùng sample incorrect, nhưng chỉ ràng buộc hiệu của hai
   log-ratio; NLL term giữ likelihood của sample correct. Reference là

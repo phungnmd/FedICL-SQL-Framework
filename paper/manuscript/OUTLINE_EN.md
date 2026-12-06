@@ -437,8 +437,8 @@ with Algorithm 1.
 - 4.6.1 Loss. The margin against the reference, the round's global
   model (Eq. margin); the loss is the DPO term plus lambda times the
   NLL term on correct samples (Eq. loss); beta = 0.1, lambda = 1. Cite
-  at the objective: `rafailov2023dpo`, `pang2024irpo`,
-  `tao2024codelutra`.
+  at the NLL term: `pang2024irpo`, `tao2024codelutra` (DPO is cited in
+  3.3).
 - 4.6.2 Why two terms and why this reference. The DPO term is the only
   term that uses incorrect samples, but it constrains only the
   difference of two log-ratios; the NLL term keeps the likelihood of
