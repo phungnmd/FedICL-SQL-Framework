@@ -11,7 +11,7 @@ Section numbers in this file are those of version 1 (1 Introduction, 2 Related w
 - Questions that yield no pair. Two classes yield none in any round: questions on databases without rows, and questions whose gold SQL query fails or exceeds the time limit (Section 4.2 prints the two BIRD counts of gold SQL queries over the time limit, 87 and 92). Questions whose samples are all correct or all incorrect yield none in that round only; the two classes are not all the questions without pairs.
 - Spider train, 8,659 questions: 1,759 on databases without rows, 3 with a failing gold SQL query; of the 6,900 on databases with rows, after 2 warm-up rounds 4,013 yield pairs, 2,327 have correct samples only and 557 have no correct sample.
 - The Spider test-suite parser: the share of queries it cannot read was measured on BIRD dev (85%). BIRD train was not measured (its databases are not on the Mac); a count of queries with syntax outside the Spider grammar gives 2,319 of 9,428, a lower bound. "Most queries of BIRD train" is not supported; "many queries of BIRD" is. (open, A39)
-- The generated suite of BIRD dev is described in Section S6 of the Supplementary Materials, and Section 4.1 points there in one sentence (owner, 2026-11-28). The suite and its agreement with the official suite on Spider dev are macros (`\fact{suite.*}`, from the two committed summaries): 100 variants of 11 databases; 1,452 of 1,534 questions with a variant that counts; on Spider dev 99.54% agreement over 29,986 predictions (29 files), 96.65% of the 2,267 official rejections rejected, 62 predictions rejected by ours only.
+- The generated suite of BIRD dev stays in the notes (`AGENTS.md`, The project); the paper prints TS under the official suite alone. The facts below are kept for a reviewer. The suite and its agreement with the official suite on Spider dev are macros (`\fact{suite.*}`, from the two committed summaries): 100 variants of 11 databases; 1,452 of 1,534 questions with a variant that counts; on Spider dev 99.54% agreement over 29,986 predictions (29 files), 96.65% of the 2,267 official rejections rejected, 62 predictions rejected by ours only.
 - SQL extraction, the same for evaluation and for the labels (`fedls_sql/prompts/builder.py`, `extract_sql`): cut at the first semicolon, body of a fenced block when there is one, text before the first SELECT dropped, a WITH clause kept; an output without SELECT is executed as it is.
 - The server averages the two LoRA factors separately (`aggregate_round`, factor-wise FedAvg), not their product. Section 4.4 states the setup value only; the remark that this does not average their product is not printed (owner, 2026-11-28).
 - Training details a reader needs to repeat the runs, for Section 4.5 or Appendix B: weights in bfloat16 on the GPU (`fedls_sql/models/student.py`); an update is the mean of 16 examples (SFT) or 16 pairs (preference rounds) through gradient accumulation, and the token mean of the NLL is taken per sequence (`lora_trainer.py`, `dpo.py`); the log-likelihoods of the reference model are computed by the training code on the same model class, not by the sampling engine, and LoRA dropout is 0 in a preference round, so $m_\theta = 0$ holds at the first update.
@@ -20,17 +20,17 @@ Section numbers in this file are those of version 1 (1 Introduction, 2 Related w
 - Databases are opened read-only (`mode=ro` and `PRAGMA query_only`, `sql_exec._connect`).
 - The seven databases without rows are training databases of Spider (academic, geo, imdb, music_2, restaurants, scholar, yelp); no database of an evaluation set is without rows (all 206 databases of the Spider release and the 11 of BIRD dev counted on 2026-11-28).
 - Agreement of the generated suite with the official one on Spider dev is stated among the predictions correct under EX (99.34% of 20,977), not over all predictions (99.54% of 29,986, which counts the predictions both suites reject because EX rejects them).
-- IID setup: 146 databases over 5 clients, 29 to 30 each (Table 2): "an equal share", not "the same number".
+- IID setup: the 69 databases of BIRD train over 5 clients, 13 to 14 each (Table S1): "an equal share", not "the same number".
 - The seed determines the order of the training examples, the sampling, the initialization of the adapter and the pairing; Appendix B lists the four.
 - Second revision (owner, 2026-11-28): a sentence of Section 4 that only apologises for a choice is not printed; the values a reader needs to repeat the work stay. Section 4.5 no longer says that the test covers the variation over evaluation questions and not between training runs (a note for a reviewer, `CLAIMS.md`, section 5); Section 4.4 keeps the seed as a setting.
-- Every federated row has T = 4. FedAvg SFT has a fifth round on Spider only, used in the comparison at more GPU time for the baseline; Section 4.4 says so, not Section 5.1.
+- Every federated row has T = 4. FedAvg SFT has a fifth round on Spider only, used in the comparison at more GPU time for the baseline (Fig. 3, Table S4); Section 5.3 of version 2 says so.
 - Settings that follow CodeLutra, named once, in the implementation subsection: number of samples, temperature, beta, learning rate, pairs per update, epochs, weight decay. Lambda is not in the list: the NLL term here is averaged over tokens. (owner, 2026-11-27)
-- Four training settings of the preference rounds differ from those of the SFT rounds (learning rate, weight decay, learning-rate warm-up, LoRA dropout). The control row "FedAvg SFT, preference-round settings" (`fedavgp`) of Table 4 trains FedAvg SFT rounds 3 and 4 from round 2 at them; Section 4.4 names it (owner, 2026-11-28). Its 3-round rows are committed; 4 rounds waits.
+- Four training settings of the preference rounds differ from those of the SFT rounds (learning rate, weight decay, learning-rate warm-up, LoRA dropout). The control row "FedAvg SFT, preference-round settings" (`fedavgp`) trains FedAvg SFT rounds 3 and 4 from round 2 at them; in version 2 it is described in Section 6.3.1 with Table 5, not in Section 5. Its rows at 3 and 4 rounds are committed (B9).
 - The times of Table 8 are totals of the clients run one after another on one card: GPU minutes (sampling, training, their total) and, apart, the minutes of the label step (elapsed time of SQL execution on 16 CPU threads, not CPU time).
 - Appendix A prints the shortened prompt; Appendix B goes to the supplementary file first if the pages run over (owner, A8).
 - Two difficulty scales. BIRD dev carries the benchmark's label per question (simple 925, moderate 464, challenging 145; field `difficulty` of `dev.json`), and the results on BIRD dev are reported by it. BIRD train has no such field (`train.json`: question, evidence, SQL, db_id; counted 2026-11-30), so the partition uses the criteria of the Spider evaluation script on the sqlglot parse (`fedls_sql/data/hardness.py`). Spider's four levels come from its evaluation script for train and test alike.
 - Local SFT trains 3 epochs with the recipe of centralized SFT (queue `bird_local`); the generator has one constant for both (`EPOCHS`), and the text uses `\setting{central.epochs}` for both.
-- Scope of model size: every experiment uses a model of 0.5B to 1.5B parameters (the main model `\setting{model.size}`; the others `\setting{models.other}`), with LoRA. No larger model is evaluated. The section states the range once.
+- Scope of model size: every experiment uses a model of 0.5B to 1.5B parameters (the main model `\setting{model.size}`; the others `\setting{models.other}`), with LoRA. No larger model is evaluated. In version 2 the Introduction (1.1) states the range; Section 5 names the models.
 
 ## 2. Facts about cited papers
 
@@ -43,15 +43,14 @@ Section numbers in this file are those of version 1 (1 Introduction, 2 Related w
 
 ## 3. Claims: strength, scope, what waits
 
-- No FedProx SFT and no second training seed (owner, 2026-11-28); local SFT is a baseline on BIRD only. Sections 4.3 and 4.4 are read again when the rows of local SFT, centralized SFT on BIRD and FedDPO on Spider are committed (A9).
-- Waiting for GPU rows in Appendix B: the settings of FedDPO.
+- FedProx SFT runs on BIRD only (committed, A6); training seeds 1 and 2 on BIRD wait in the queue (`OUTLINE.md`, section 6), so the text states one training run with seed 0 until they are committed. Local SFT is a baseline on BIRD only.
 
 ## 4. What the section carries for other sections
 
-- No research questions (`OUTLINE.md`); the section opens on its subject.
+- Version 2 states four research questions in Section 5.1 (`OUTLINE.md`, section 3).
 - Section 3.5 points to Section 4.1 for how the time limit of each benchmark applies to a sample and the gold SQL query, and Section 3.6 to Section 4.2 for the questions on databases without rows.
 - "IID" and "non-IID" in full at first use, in Section 5.2 of version 2 (datasets and federated partitions).
-- The statistical protocol (exact McNemar test, Holm correction within each table, a test printed in two tables counting in the first, what "significant" means) is defined here once; Sections 5 and 6 rely on it. There is no family of the text: a comparison that no table prints has no p and no significance word (owner, 2026-11-28).
+- The statistical protocol (exact McNemar test, Holm correction over the rows of Table S5, what "significant" means) is defined in Section S6 of the Supplementary Materials; Section 5.4 of version 2 is the one place of the main paper that points to it and cites McNemar and Holm. There is no family of the text: a comparison that no table prints has no p and no significance word (owner, 2026-11-28).
 
 ## 5. Labels, floats and formulas
 
@@ -60,16 +59,16 @@ citation keys by section.
 
 ### `sections/04_setup.tex`
 
-- FedProx SFT (Section 4.3; owner, 2026-11-30): FedAvg SFT on the BIRD clients with the proximal term `mu / 2 * ||w - w_global||^2` over the trainable LoRA parameters, `\setting{fedprox.mu}` 0.01. "The default of OpenFedLLM" is the default of its code: `prox_mu: Optional[float] = field(default=0.01, ...)` in https://raw.githubusercontent.com/rui-ye/OpenFedLLM/main/config.py, and its client adds `self.mu / 2 * torch.norm(param - self.global_state[name]) ** 2` for every trainable parameter (https://raw.githubusercontent.com/rui-ye/OpenFedLLM/main/federated_learning/fed_local_sft.py), both read 2026-11-30. Table 10 of the paper (arXiv 2402.06954, Appendix A.1), which lists the chosen coefficients, was not read verbatim. The row runs on BIRD only; the sentence of Section 5.1 on it carries a marked guess until the row is committed, and the paragraph on the tests names FedProx SFT only then.
+- FedProx SFT (Section 4.3; owner, 2026-11-30): FedAvg SFT on the BIRD clients with the proximal term `mu / 2 * ||w - w_global||^2` over the trainable LoRA parameters, `\setting{fedprox.mu}` 0.01. "The default of OpenFedLLM" is the default of its code: `prox_mu: Optional[float] = field(default=0.01, ...)` in https://raw.githubusercontent.com/rui-ye/OpenFedLLM/main/config.py, and its client adds `self.mu / 2 * torch.norm(param - self.global_state[name]) ** 2` for every trainable parameter (https://raw.githubusercontent.com/rui-ye/OpenFedLLM/main/federated_learning/fed_local_sft.py), both read 2026-11-30. Table 10 of the paper (arXiv 2402.06954, Appendix A.1), which lists the chosen coefficients, was not read verbatim. The row runs on BIRD only and is committed (A6).
 
-Headings and labels:
+Headings and labels (version 2, `sections/05_setup.tex`; the Supplementary Materials refer to `sec:fed-setups`):
 
 - `\section{Experimental setup}` `sec:setup`
-- `\subsection{Datasets and metrics}` `sec:datasets`
-- `\subsection{Federated setups}` `sec:fed-setups`
-- `\subsection{Models and baselines}` `sec:models`, `sec:baselines`
+- `\subsection{Research questions}` `sec:rqs`
+- `\subsection{Datasets and federated partitions}` `sec:datasets`, `sec:fed-setups`
+- `\subsection{Baselines}` `sec:baselines`
+- `\subsection{Metrics}` `sec:metrics`
 - `\subsection{Implementation}` `sec:implementation`
+- Section 6 subsections the setup and the Supplementary Materials refer to: `sec:main` (6.1), `sec:breadth` (6.2), `sec:ablation` (6.3), `sec:cost` (6.4)
 
-Floats:
-
-- table `tab:setups`, from `generated/tab_setups`
+Floats: none in Section 5; Table S1 is `tab:setups`, from `generated/tab_setups`.

@@ -46,7 +46,7 @@ Trạng thái của một section: dàn ý, đang viết, đã viết, đã chec
 | 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | dàn ý |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (trong Method) | 1.0 | đã check |
 | 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | đã check |
-| 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | dàn ý |
+| 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | đang viết |
 | 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Table 2 đến 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | dàn ý |
 | 7 | Discussion | không chia | | 0.6 | 0.7 | dàn ý |
 | 8 | Conclusion | không chia | | 0.3 | 0.3 | dàn ý |
@@ -103,7 +103,7 @@ dạng; bảng ký hiệu ở `TERMS.md`.
 |---|---|---|---|
 | RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Figs. 3–4 | A1 đến A7, C1, C2, C5 |
 | RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 và Table S6 | D1 đến D4, C6, C7, B6 |
-| RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect performance? | 6.3, Tables 5 và 4 | B1, B3, B4, B5, B9 |
+| RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? | 6.3, Tables 5 và 4 | B1, B3, B4, B5, B9 |
 | RQ4 | How do the computation and communication costs of FedExec-SQL compare with those of FedAvg SFT? | 6.4, Table 6 | E1, E2 |
 
 ## 4. Mạch lập luận
@@ -432,36 +432,67 @@ Mục tiêu: người đọc biết mỗi RQ được kiểm thế nào, và đ�
 tái hiện.
 
 - 5.0 Đoạn dẫn. Các thí nghiệm trả lời bốn câu hỏi.
-- 5.1.1 Research questions. Bốn RQ thành list, mỗi RQ trỏ subsection trả lời nó.
+- 5.1.1 Research questions. Bốn RQ thành list, mỗi RQ trỏ subsection
+  của Section 6 trả lời nó.
 - 5.2.1 Dataset. BIRD train và BIRD dev; Spider train và Spider test;
   Spider dev cùng Spider-Syn, Spider-Realistic, Spider-DK cho model
-  train trên Spider; database của train và evaluation rời nhau. Dùng:
-  `li2023bird`, `yu2018spider`, `gan2021spidersyn`,
+  train trên Spider; database của train và evaluation rời nhau. Mô tả
+  ba tập biến thể theo abstract của chúng (`checks/04_checks.md`, mục
+  2). Dùng: `li2023bird`, `yu2018spider`, `gan2021spidersyn`,
   `deng2021realistic`, `gan2021spiderdk`.
-- 5.2.2 Partition. Mỗi database nằm trọn ở một client. Hai setup
-  chính: 5 client, non-IID theo độ khó (Dirichlet, alpha = 0.1). Cho
-  RQ2: IID, và alpha = 0.5 với 5 và 10 client. Mọi client tham gia mọi
-  round. Chi tiết ở Table S1. Dùng: `li2022niidbench`.
-- 5.3.1 Baseline SFT. No training, local SFT, centralized SFT, FedAvg
-  SFT, FedProx SFT, mỗi baseline kèm điều nó trả lời. Dùng
-  chung model, adapter, prompt và decoding. Nêu bốn round cho đối chiếu
-  federated và ba epoch cho local và centralized SFT. Dùng
-  `mcmahan2017fedavg`, `li2020fedprox`, `ye2024openfedllm`.
+- 5.2.2 Partition. Mỗi database cùng mọi câu hỏi của nó nằm trọn ở một
+  client. IID và non-IID viết đầy đủ ở đây. Setup chính của mỗi
+  benchmark: 5 client, non-IID theo độ khó (database chia bốn nhóm theo
+  tỷ lệ câu hard và extra hard, tỷ lệ của client trong mỗi nhóm rút từ
+  Dirichlet với alpha = 0.1, theo label-distribution skew của
+  NIID-Bench). Cho RQ2 trên BIRD train: IID là chia database ngẫu nhiên
+  thành các phần bằng nhau ("an equal share"), và alpha = 0.5 với 5 và
+  10 client. Mọi client tham gia mọi round. Chi tiết ở Section S2 và
+  Table S1. Dùng: `li2022niidbench`.
+- 5.3.1 Baseline SFT. No training, local SFT (chỉ BIRD), centralized
+  SFT, FedAvg SFT, FedProx SFT (chỉ BIRD, mu = 0.01, default của code
+  OpenFedLLM), mỗi baseline kèm điều nó trả lời. FedAvg SFT là cách
+  train của federated Text-to-SQL đã có (Zhang et al. fine-tune với
+  FedAvg, không có preference stage); hai round đầu của nó là warm-up
+  round của method; trên Spider có thêm round thứ năm (Fig. 3, Table
+  S4). Dùng chung model, adapter, prompt và decoding. Ba epoch cho local
+  và centralized SFT. Control với setting của preference round để ở
+  6.3.1. Dùng `zhang2023fl4sp`, `mcmahan2017fedavg`, `li2020fedprox`,
+  `ye2024openfedllm`.
 - 5.3.2 FedDPO. Preference dataset và reference cố định, chỉ DPO loss.
   Client không có preference data, nên FedDPO nhận các pair đã label
-  bằng execution của preference round đầu của method; nói rõ ở đây.
-  Dùng: `ye2024openfedllm`; limit của A6.
-- 5.4.1 Metric. Định nghĩa EX, hai loại prediction incorrect và TS.
-  Official suite dùng cho Spider dev, Spider-Syn và Spider-Realistic.
-  Spider-DK chỉ báo EX. Kết quả báo bằng chênh lệch điểm, test của các
-  so sánh chính ở Table S5. Dùng `zhong2020testsuite`.
-- 5.5.1 Model và training. Qwen2.5-Coder-1.5B-Instruct, thêm hai model
-  cho RQ2; cấu hình LoRA; setting của SFT round và của preference
-  round. CodeLutra được nêu tên một lần ở đây: các setting của
-  preference round theo bài đó, với M = 2. Dùng: `hui2024qwen25coder`,
-  `guo2024deepseekcoder`, `loshchilov2019adamw`, `tao2024codelutra`.
-- 5.5.2 Evaluation và phần mềm. Greedy decoding, một training run với
-  seed cố định, một GPU RTX A5000, phần mềm kèm version; danh sách đầy
+  bằng execution của preference round đầu của method (cùng warm-up
+  model, sample, label và M); setting khác là của preference round, nên
+  round đầu của nó là preference round đầu của method không có NLL
+  term. Dùng: `ye2024openfedllm`; limit của A6.
+- 5.4.1 Metric. EX của 3.1.2 tính trên prediction greedy, với time
+  limit evaluation của từng benchmark; hai loại incorrect của 4.4 áp
+  cho prediction, và prediction bị cắt ở token limit là execution
+  error. Mức độ khó: nhãn của BIRD dev, script của Spider. Định nghĩa
+  TS; official suite dùng cho Spider dev, Spider-Syn và
+  Spider-Realistic; BIRD dev, Spider test và Spider-DK chỉ có EX. Không
+  định nghĩa lại EX hay hai loại incorrect. Dùng `zhong2020testsuite`.
+- 5.4.2 Cách báo kết quả. Chênh lệch điểm EX; exact McNemar test với
+  Holm correction cho các so sánh chính ở Table S5. Đây là chỗ duy nhất
+  của bài chính trỏ tới test. Dùng `mcnemar1947note`, `holm1979simple`.
+- 5.5.1 Model và prompt. Qwen2.5-Coder-1.5B-Instruct, thêm hai model
+  cho RQ2; không nhắc lại khoảng kích thước (đã ở 1.1). Prompt x của
+  3.1: text `CREATE TABLE` của database; trên BIRD thêm evidence của
+  câu hỏi; trên Spider thêm ba row mẫu mỗi bảng; theo prompt evaluation
+  của Qwen2.5-Coder, vốn theo Chang và Fosler-Lussier; một user message
+  qua chat template; in ở Section S1. Việc cùng một prompt cho
+  training, sampling và evaluation đã ở 3.1.1, không nhắc lại. Dùng:
+  `hui2024qwen25coder`, `guo2024deepseekcoder`, `chang2023prompt`.
+- 5.5.2 Training. Cấu hình LoRA, khởi tạo chung, server average từng
+  factor; setting của SFT round và của preference round. CodeLutra được
+  nêu tên một lần ở đây: N, temperature, beta, learning rate, số pair
+  mỗi update, số epoch và weight decay theo bài đó; M = 2 đặt cạnh 10
+  pair của CodeLutra, với lý do (M đặt số pair, nên đặt độ dài local
+  training). Lambda = 1 không lấy từ CodeLutra (NLL ở đây lấy trung bình
+  theo token). Dùng: `loshchilov2019adamw`, `tao2024codelutra`.
+- 5.5.3 Evaluation và phần mềm. Greedy decoding, tối đa 256 token; một
+  training run với seed 0; một GPU RTX A5000, các client của một round
+  chạy lần lượt; phần mềm kèm version và nhà phát triển; danh sách đầy
   đủ ở Table S2 và S3. Dùng: `kwon2023vllm`.
 
 Phải giữ:
@@ -469,7 +500,10 @@ Phải giữ:
 - Non-IID định nghĩa ở đây (5.2.2), lần đầu bài dùng nó.
 - FedDPO nhận các pair của preference round đầu của method; nói ở
   5.3.2 (limit của A6).
-- CodeLutra được nêu tên một lần, ở 5.5.1.
+- CodeLutra được nêu tên một lần, ở 5.5.2.
+- Section 5 không có float. Giá trị đã nêu ở Section 4 (T, T_w, N, M,
+  beta, lambda, temperature và token limit của sampling) không lặp lại;
+  5.5.2 chỉ nêu nguồn của chúng.
 
 ### 6 Results (5.5 trang, Table 2 đến 6, Fig. 3, Fig. 4, văn khoảng 9,000 ký tự)
 
@@ -481,7 +515,7 @@ bảng; bảng mang số.
 6.1 RQ1, effectiveness
 - 6.1.1 Trả lời, với Table 2. Sau 4 round method cao hơn FedAvg SFT
   6.19 trên BIRD dev và 3.49 trên Spider test, cao hơn FedDPO và
-  FedProx SFT, và cao hơn ở mọi mức độ khó. Trỏ Table S5.
+  FedProx SFT, và cao hơn ở mọi mức độ khó.
   Dùng: A1, A3, A6.
 - 6.1.2 So với centralized và local SFT. Method cao hơn centralized
   SFT trên dữ liệu gộp của các client (5.47 và 3.17): label từ

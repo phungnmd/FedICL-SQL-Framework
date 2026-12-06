@@ -117,7 +117,7 @@ keep their form; the table of symbols is in `TERMS.md`.
 |---|---|---|---|
 | RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Figs. 3–4 | A1 to A7, C1, C2, C5 |
 | RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 and Table S6 | D1 to D4, C6, C7, B6 |
-| RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect performance? | 6.3, Tables 5 and 4 | B1, B3, B4, B5, B9 |
+| RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? | 6.3, Tables 5 and 4 | B1, B3, B4, B5, B9 |
 | RQ4 | How do the computation and communication costs of FedExec-SQL compare with those of FedAvg SFT? | 6.4, Table 6 | E1, E2 |
 
 ## 4. Line of argument
@@ -473,46 +473,84 @@ reproduce it.
 
 - 5.0 Lead-in. The experiments answer four questions.
 - 5.1.1 Research questions. The four RQs as a list, each pointing to
-  the subsection that answers it.
+  the subsection of Section 6 that answers it.
 - 5.2.1 Datasets. BIRD train and BIRD dev; Spider train and Spider
   test; Spider dev with Spider-Syn, Spider-Realistic and Spider-DK for
   models trained on Spider; training and evaluation databases are
-  disjoint. Uses: `li2023bird`, `yu2018spider`, `gan2021spidersyn`,
-  `deng2021realistic`, `gan2021spiderdk`.
-- 5.2.2 Partitions. Each database sits entirely at one client. Two main
-  setups: 5 clients, non-IID by difficulty (Dirichlet, alpha = 0.1).
-  For RQ2: IID, and alpha = 0.5 with 5 and 10 clients. All clients take
-  part in every round. Details in Table S1. Uses: `li2022niidbench`.
-- 5.3.1 SFT baselines. No training, local SFT, centralized SFT, FedAvg
-  SFT, FedProx SFT, each with what it answers. They share model,
-  adapter, prompt and decoding. State four rounds for the federated
-  comparison and three epochs for local and centralized SFT. Uses
+  disjoint. The three variant sets are described as their abstracts
+  describe them (`checks/04_checks.md`, section 2). Uses: `li2023bird`,
+  `yu2018spider`, `gan2021spidersyn`, `deng2021realistic`,
+  `gan2021spiderdk`.
+- 5.2.2 Partitions. Each database, with all its questions, sits
+  entirely at one client. IID and non-IID are written in full here.
+  Main setup of each benchmark: 5 clients, non-IID by difficulty
+  (databases grouped into four tiers by their share of hard and
+  extra-hard questions, the clients' shares in each tier drawn from a
+  Dirichlet with alpha = 0.1, the label-distribution skew of
+  NIID-Bench). For RQ2 on BIRD train: IID, the databases assigned at
+  random in equal shares ("an equal share"), and alpha = 0.5 with 5 and
+  10 clients. All clients take part in every round. Details in Section
+  S2 and Table S1. Uses: `li2022niidbench`.
+- 5.3.1 SFT baselines. No training, local SFT (BIRD only), centralized
+  SFT, FedAvg SFT, FedProx SFT (BIRD only, mu = 0.01, the default of
+  the OpenFedLLM code), each with what it answers. FedAvg SFT is how
+  existing federated Text-to-SQL work trains (Zhang et al. fine-tune
+  with FedAvg, no preference stage); its first two rounds are the
+  method's warm-up rounds; on Spider it has a fifth round (Fig. 3,
+  Table S4). They share model, adapter, prompt and decoding. Three
+  epochs for local and centralized SFT. The control at the
+  preference-round settings belongs to 6.3.1. Uses `zhang2023fl4sp`,
   `mcmahan2017fedavg`, `li2020fedprox`, `ye2024openfedllm`.
 - 5.3.2 FedDPO. Fixed preference dataset and reference, DPO loss only.
   Clients have no preference data, so FedDPO receives the
-  execution-labeled pairs of the method's first preference round; say
-  so here. Uses: `ye2024openfedllm`; limit of A6.
-- 5.4.1 Metrics. Define EX, the two kinds of incorrect prediction, and
-  TS. The official suite is used for Spider dev, Spider-Syn and
-  Spider-Realistic. Spider-DK reports EX only. Results are reported as
-  point differences; the tests of the main comparisons are in Table S5.
+  execution-labeled pairs of the method's first preference round (same
+  warm-up model, samples, labels and M); its other settings are those
+  of the preference rounds, so its first round is the method's first
+  preference round without the NLL term. Uses: `ye2024openfedllm`;
+  limit of A6.
+- 5.4.1 Metrics. EX of 3.1.2, computed on greedy predictions under each
+  benchmark's evaluation time limit; the two kinds of incorrect output
+  of 4.4 apply to predictions, and a prediction cut at the token limit
+  is an execution error. Difficulty levels: BIRD dev's labels, Spider's
+  script. Define TS; the official suite serves Spider dev, Spider-Syn
+  and Spider-Realistic; BIRD dev, Spider test and Spider-DK have EX
+  only. EX and the two kinds of incorrect output are not defined again.
   Uses `zhong2020testsuite`.
-- 5.5.1 Model and training. Qwen2.5-Coder-1.5B-Instruct, plus two
-  models for RQ2; LoRA configuration; settings of the SFT rounds and of
-  the preference rounds. CodeLutra is named once here: the settings of
-  the preference rounds follow that paper, with M = 2. Uses:
-  `hui2024qwen25coder`, `guo2024deepseekcoder`, `loshchilov2019adamw`,
-  `tao2024codelutra`.
-- 5.5.2 Evaluation and software. Greedy decoding, one training run with
-  a fixed seed, one RTX A5000 GPU, software with versions; the full list
-  is in Tables S2 and S3. Uses: `kwon2023vllm`.
+- 5.4.2 Reporting. Differences in EX points; exact McNemar tests with
+  the Holm correction for the main comparisons, in Table S5. The only
+  place in the main paper that points to the tests. Uses
+  `mcnemar1947note`, `holm1979simple`.
+- 5.5.1 Model and prompt. Qwen2.5-Coder-1.5B-Instruct, plus two models
+  for RQ2; the size range is not repeated (it is in 1.1). The prompt x
+  of 3.1: the `CREATE TABLE` text of the database; on BIRD the
+  question's evidence; on Spider three example rows per table; after
+  the evaluation prompt of Qwen2.5-Coder, which follows Chang and
+  Fosler-Lussier; one user message through the chat template; printed
+  in Section S1. That one prompt serves training, sampling and
+  evaluation is in 3.1.1 and is not repeated. Uses:
+  `hui2024qwen25coder`, `guo2024deepseekcoder`, `chang2023prompt`.
+- 5.5.2 Training. LoRA configuration, one shared initialization, the
+  server averages each factor; settings of the SFT rounds and of the
+  preference rounds. CodeLutra is named once here: N, temperature,
+  beta, learning rate, pairs per update, epochs and weight decay follow
+  it; M = 2 beside CodeLutra's 10 pairs, with the reason (M sets the
+  number of pairs, hence the length of local training). Lambda = 1 is
+  not taken from CodeLutra (the NLL term here is a token mean). Uses:
+  `loshchilov2019adamw`, `tao2024codelutra`.
+- 5.5.3 Evaluation and software. Greedy decoding, at most 256 tokens;
+  one training run with seed 0; one RTX A5000 GPU, the clients of a
+  round run one after another; software with versions and makers; the
+  full list is in Tables S2 and S3. Uses: `kwon2023vllm`.
 
 Must keep:
 
 - Non-IID is defined here (5.2.2), the first place the paper uses it.
 - FedDPO receives the pairs of the method's first preference round;
   said in 5.3.2 (limit of A6).
-- CodeLutra is named once, in 5.5.1.
+- CodeLutra is named once, in 5.5.2.
+- Section 5 has no float. Values already given in Section 4 (T, T_w, N,
+  M, beta, lambda, the sampling temperature and token limit) are not
+  repeated; 5.5.2 gives only their source.
 
 ### 6 Results (5.5 pages, Tables 2 to 6, Fig. 3, Fig. 4, about 9,000 characters of prose)
 
@@ -524,7 +562,7 @@ tables; the tables carry the numbers.
 6.1 RQ1, effectiveness
 - 6.1.1 Answer, with Table 2. After 4 rounds the method is 6.19 above
   FedAvg SFT on BIRD dev and 3.49 on Spider test, above FedDPO and
-  FedProx SFT, and above at every difficulty level. Point to Table S5.
+  FedProx SFT, and above at every difficulty level.
   Uses: A1, A3, A6.
 - 6.1.2 Against centralized and local SFT. The method is above
   centralized SFT on the pooled data of the clients (5.47 and 3.17):

@@ -17,7 +17,7 @@ and no significance word in a result table or in the text; the exact
 McNemar tests of the headline comparisons (the method after 4 rounds
 against FedAvg SFT, FedDPO, centralized SFT and FedProx SFT, and the two
 other models against FedAvg SFT), Holm-corrected over their one table,
-are Table S5, and one sentence of Section 6.1 points to it. "Notes only"
+are Table S5, and one sentence of Section 5.4 points to it. "Notes only"
 marks a value that bounds a claim but is not printed.
 
 Lines: `fedavg` FedAvg SFT; `k2` the method; `feddpo` FedDPO (no NLL
