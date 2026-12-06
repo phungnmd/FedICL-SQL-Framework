@@ -1072,6 +1072,10 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
         # what the method adds to the GPU time of FedAvg SFT over the same rounds, in percent
         extra = 100 * ((WARMUP * sft + pref) / (ROUNDS * sft) - 1)
         facts[f"cost.{ds}.k2.gpu_extra_pct"] = (f"{extra:.0f}", "the GPU totals of Table 8")
+        # labeling minutes over the preference rounds, the sum Table 8 prints; never added to GPU minutes
+        facts[f"cost.{ds}.k2.label_total"] = (
+            sum(int(minutes(cost[f"cost.{ds}.pref{r}.label"])) for r in range(1, ROUNDS - WARMUP + 1)),
+            "sum of the labeling minutes of Table 8")
     for k_, v in cost.items():
         if k_.endswith(".rounds"):
             continue

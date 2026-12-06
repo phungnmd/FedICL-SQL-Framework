@@ -674,8 +674,11 @@ against training at one site, and its scope.
   preference rounds. Uses C1, C2, B4, B5.
 - 7.2 Against training at one site. Relate the effect of the NLL term
   on Spider to published reports. Report that preference rounds at one
-  site are 0.75 EX points higher on Spider test. Cite `pang2024irpo`,
-  `tao2024codelutra`. Uses B3, B7.
+  site are 0.75 EX points higher on Spider test. Give the reading of
+  A5 here, with the comparison it rests on: pooling the gold SQL of
+  all clients (centralized SFT) adds only 0.72 and 0.32 points over
+  FedAvg SFT, while execution labels at the clients add more.
+  Cite `pang2024irpo`, `tao2024codelutra`. Uses A5, B3, B7.
 - 7.3 Scope and future work. Gold SQL and executable databases are
   required; labels, like EX, compare results on one database, so a
   query with the wrong meaning can still be labeled correct; the

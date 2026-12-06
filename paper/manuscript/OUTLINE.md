@@ -619,7 +619,10 @@ với training tại một site, và phạm vi của nó.
 - 7.2 Đối chiếu với training tại một site. Liên hệ tác động của NLL
   term trên Spider với báo cáo đã công bố. Báo
   preference rounds tại một site cao hơn 0.75 điểm EX trên Spider
-  test. Cite `pang2024irpo`, `tao2024codelutra`. Dùng B3, B7.
+  test. Đọc A5 tại đây, cùng phép so sánh nó dựa vào: gộp gold SQL
+  của mọi client (centralized SFT) chỉ thêm 0.72 và 0.32 điểm so với
+  FedAvg SFT, còn execution label tại client thêm nhiều hơn.
+  Cite `pang2024irpo`, `tao2024codelutra`. Dùng A5, B3, B7.
 - 7.3 Phạm vi và future work. Cần gold SQL và database chạy
   được; label, như EX, so kết quả trên một database, nên một query sai
   nghĩa vẫn có thể được label correct; benchmark là SQLite với câu hỏi

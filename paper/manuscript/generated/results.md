@@ -619,6 +619,7 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `cost.bird.fedavg4.gpu_total` | 692 | sum of the GPU minutes of Table 8 |
 | `cost.bird.k2.gpu_extra_pct` | 27 | the GPU totals of Table 8 |
 | `cost.bird.k2.gpu_total` | 879 | sum of the GPU minutes of Table 8 |
+| `cost.bird.k2.label_total` | 327 | sum of the labeling minutes of Table 8 |
 | `cost.bird.pref1.all_correct` | 416 | round record, pair_stats |
 | `cost.bird.pref1.gpu_min` | 310 | round records and queue logs |
 | `cost.bird.pref1.gpu_ratio` | 1.8 | round records and queue logs |
@@ -647,6 +648,7 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `cost.spider.fedavg5.gpu_total` | 620 | sum of the GPU minutes of Table 8 |
 | `cost.spider.k2.gpu_extra_pct` | 12 | the GPU totals of Table 8 |
 | `cost.spider.k2.gpu_total` | 555 | sum of the GPU minutes of Table 8 |
+| `cost.spider.k2.label_total` | 6 | sum of the labeling minutes of Table 8 |
 | `cost.spider.pref1.all_correct` | 2327 | round record, pair_stats |
 | `cost.spider.pref1.gpu_min` | 201 | round records and queue logs |
 | `cost.spider.pref1.gpu_ratio` | 1.6 | round records and queue logs |

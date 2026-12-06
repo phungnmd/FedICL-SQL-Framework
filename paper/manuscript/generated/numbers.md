@@ -1114,6 +1114,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{cost.bird.fedavg4.gpu_total}` | 692 | sum of the GPU minutes of Table 8 |
 | `\fact{cost.bird.k2.gpu_extra_pct}` | 27 | the GPU totals of Table 8 |
 | `\fact{cost.bird.k2.gpu_total}` | 879 | sum of the GPU minutes of Table 8 |
+| `\fact{cost.bird.k2.label_total}` | 327 | sum of the labeling minutes of Table 8 |
 | `\fact{cost.bird.pref1.all_correct}` | 416 | round record, pair_stats |
 | `\fact{cost.bird.pref1.gpu_min}` | 310 | round records and queue logs |
 | `\fact{cost.bird.pref1.gpu_ratio}` | 1.8 | round records and queue logs |
@@ -1142,6 +1143,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{cost.spider.fedavg5.gpu_total}` | 620 | sum of the GPU minutes of Table 8 |
 | `\fact{cost.spider.k2.gpu_extra_pct}` | 12 | the GPU totals of Table 8 |
 | `\fact{cost.spider.k2.gpu_total}` | 555 | sum of the GPU minutes of Table 8 |
+| `\fact{cost.spider.k2.label_total}` | 6 | sum of the labeling minutes of Table 8 |
 | `\fact{cost.spider.pref1.all_correct}` | 2327 | round record, pair_stats |
 | `\fact{cost.spider.pref1.gpu_min}` | 201 | round records and queue logs |
 | `\fact{cost.spider.pref1.gpu_ratio}` | 1.6 | round records and queue logs |
