@@ -82,11 +82,8 @@ times out stay unlabeled rather than marked incorrect
 (Section~\ref{sup:labeling} of the Supplementary Materials details extraction,
 execution reuse, timeouts, and exclusions). In Fig.~\ref{fig:idea}, labeling
 the \setting{pref.samples}~samples yields eight correct (seven sharing SQL~1),
-one incorrect result (SQL~2), and one execution error (SQL~3). Formally, each
-labeled sample $y \in Y(x)$ receives $c(y)$, the EX of its extracted SQL query
-against $y^\star$ on~$d$ (Section~\ref{sec:formulation}), partitioning the
-labeled samples into sub-multisets $Y^{+}(x)$ and $Y^{-}(x)$ (unlabeled samples
-belong to neither):
+one incorrect result (SQL~2), and one execution error (SQL~3). Formally, each labeled sample $y \in Y(x)$ receives the label $c(y)$; unlabeled
+samples enter neither multiset:
 \begin{align}
   c(y) &= \mathrm{EX}(y, y^\star; d) \in \{0, 1\}, \label{eq:label} \\
   Y^{+}(x) &= \{\!\{y \in Y(x) : c(y) = 1\}\!\}, \qquad
@@ -104,16 +101,14 @@ excluded from pairing (Section~\ref{sup:labeling}).
 In step~3 (\textit{Pair}, Fig.~\ref{fig:overview}), client~$k$ selects
 qualifying questions $\mathcal{Q}_k^{t}$: questions whose database has rows and
 whose $Y^{+}(x)$ and $Y^{-}(x)$ are both non-empty. For each question in
-$\mathcal{Q}_k^{t}$, keeping repeated samples separate, the client draws $M$
-samples uniformly at random from $Y^{+}(x)$ and $M$ from $Y^{-}(x)$ (without
-replacement when at least $M$ exist, with replacement otherwise) and pairs them
-in draw order. Fixing $M$ weights qualifying questions equally in a local epoch,
-while unpaired questions contribute to neither loss term in round~$t$. A
-question whose samples are all correct gives no incorrect sample to train
-against, a question with no correct sample has no preferred sample, and, under
-the default schedule, every question was trained on its gold SQL in the warm-up
-rounds. With \setting{model}
-on the BIRD training questions of all five clients,
+$\mathcal{Q}_k^{t}$, the client draws $M$ samples uniformly at random from
+$Y^{+}(x)$ and $M$ from $Y^{-}(x)$ (without replacement when at least $M$
+exist, with replacement otherwise) and pairs them in draw order. Fixing $M$
+weights qualifying questions equally in a local epoch, while unpaired questions
+contribute to neither loss term in round~$t$. Both sides of a pair are samples
+of the current global model, as in iterative preference
+optimization~\cite{tao2024codelutra,pang2024irpo}, and the gold SQL is the
+target of the warm-up rounds. On the same BIRD training questions,
 \fact{cost.bird.pref1.paired_pct}\% of questions (\fact{cost.bird.pref1.paired}
 of \fact{cost.bird.pref1.questions}) yield pairs in the first preference round. In Fig.~\ref{fig:idea}, this gives
 $M = {}$\setting{pref.pairs} pairs: SQL~1 against SQL~2, and SQL~1 against
@@ -183,10 +178,9 @@ In step~4 (\textit{Train}, Fig.~\ref{fig:overview}), client~$k$ trains from
 $\theta^{t-1}$ on $\mathcal{P}_k^{t}$ using Eq.~\eqref{eq:dpo} plus a
 token-normalized NLL term on the correct
 sample~\cite{tao2024codelutra,pang2024irpo}, with
-$\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$ fixed in round~$t$. The DPO term
-scores both samples as generated, while the NLL term scores only the correct
-sample. Execution labeling (Section~\ref{sec:labeling}) instead uses the
-extracted SQL query. For a pair $(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}$, the
+$\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$ fixed in round~$t$. The DPO term scores both full generated outputs, whereas the NLL term scores
+only the correct one. Execution labeling (Section~\ref{sec:labeling}) uses only
+the SQL query extracted from an output. For a pair $(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}$, the
 margin, the pair loss and the client loss are
 \begin{align}
   m_\theta &= \beta \left[
@@ -216,11 +210,11 @@ loss of Eq.~\eqref{eq:round-obj} in preference rounds.
 Only $L_{\mathrm{DPO}}$ uses $y^{-}$, penalizing execution errors and incorrect
 results against $y^{+}$. Because Eq.~\eqref{eq:logratio} depends only on a
 log-ratio difference, $L_{\mathrm{DPO}}$ can fall as $y^{+}$'s likelihood
-drops; the NLL term raises the likelihood of the correct sample. The reference $\pi_{\theta^{t-1}}$ is
-the round-start global model, shared by all clients and renewed each preference
-round, so no fixed reference is kept across rounds. Unlike
-FedDPO~\cite{ye2024openfedllm} (static pairs, fixed reference, no NLL),
-\method{} renews both and adds $L_{\mathrm{NLL}}$ (Section~\ref{sec:results}).
+drops; the NLL term raises the likelihood of the correct sample. The reference $\pi_{\theta^{t-1}}$ is the round's global model, shared by all
+clients. As in iterative preference
+optimization~\cite{tao2024codelutra,pang2024irpo}, pairs and the reference are
+renewed each round, whereas FedDPO~\cite{ye2024openfedllm} keeps static pairs
+and a fixed reference without an NLL term (Section~\ref{sec:results}).
 
 \subsection{Aggregation and communication}\label{sec:aggregation}
 

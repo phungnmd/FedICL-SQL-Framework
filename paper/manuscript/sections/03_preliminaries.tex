@@ -33,17 +33,17 @@ triples $(q, d, y^\star)$ on unseen databases, with prompt $x$:
     \left[\mathrm{EX}\bigl(\hat{y}_\theta(x), y^\star; d\bigr)\right].
   \label{eq:goal}
 \end{equation}
-Client $k$ labels a sample of its training question \textit{correct} ($1$) or
-\textit{incorrect} ($0$) with this same EX comparison on its own database,
-which only it holds; unlabeled samples and pairs are in
-Section~\ref{sec:method}.
+Client~$k$ labels the samples of its training questions \textit{correct} ($1$)
+or \textit{incorrect} ($0$) with this comparison on its own database
+(Section~\ref{sec:labeling}).
 
 %% P 3.1.3
 Because decoding and EX are discrete, training uses differentiable surrogates
 rather than optimizing Eq.~\eqref{eq:goal} directly. For each round
 $t = 1, \dots, T$, client losses $\mathcal{L}_k^{t}(\theta)$ and normalized
-weights $p_k^{t}$ (defined in Section~\ref{sec:fedavg-lora}) define the
-weighted objective $F^{t}(\theta)$:
+weights $p_k^{t}$ (for FedAvg SFT in Section~\ref{sec:fedavg-lora}, for
+\method{} in Section~\ref{sec:aggregation}) define the weighted objective
+$F^{t}(\theta)$:
 \begin{equation}
   F^{t}(\theta) = \sum_{k=1}^{K} p_k^{t} \, \mathcal{L}_k^{t}(\theta).
   \label{eq:round-obj}
@@ -77,9 +77,8 @@ $\log \pi_\theta(y^\star \mid x)$ by length $\lvert y^\star \rvert$:
     -\frac{1}{\lvert y^\star \rvert} \log \pi_\theta(y^\star \mid x).
   \label{eq:sft}
 \end{equation}
-Database information enters only through prompt $x$, including up to three
-example rows per table on Spider; SFT uses $y^\star$ as its target without
-executing it, and Eq.~\eqref{eq:sft} uses no execution-derived supervision.
+Database information enters Eq.~\eqref{eq:sft} only through prompt $x$,
+including up to three example rows per table on Spider.
 
 \subsection{Direct preference optimization}\label{sec:dpo}
 
