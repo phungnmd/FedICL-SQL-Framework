@@ -50,8 +50,9 @@ in its scratchpad.
    .claude/skills/cold-session/run.sh -t section -l section2 review_section2.pdf before_section2.pdf
    .claude/skills/cold-session/run.sh -q "<owner's words>" paper/figures/x.png
    ```
-   `-n 2` or more gives independent reviewers; agreement between them is the
-   signal. Model defaults to Opus (project rule for delegated work); another
+   A read of the manuscript (a section, a full draft, the guides) always runs
+   `-n 2` (owner, 2026-12-06): two independent reviewers, and agreement
+   between them is the signal. Model defaults to Opus (project rule for delegated work); another
    model or effort when the owner asks, for example
    `-m claude-fable-5-2 -e high`. Outputs go to
    `paper/manuscript/cold_reviews/` with the prompt, file hashes and paper SHA
@@ -68,16 +69,21 @@ in its scratchpad.
 4. **Report in two separate parts.** First what the reviewer(s) said, faithful
    and unsoftened, with the output path. Then, labelled as this session's view,
    where it agrees or conflicts with the notes and the current direction, with
-   the evidence. Changing direction is the owner's decision.
+   the evidence. Changing direction is the owner's decision. For the
+   manuscript, the second part is the gate table of
+   `paper/notes/WRITING_PLAN.md`, section 4 (one line per finding, saved as
+   `triage.md` beside the reports): a point only one session raised is
+   **no fix** unless it can be checked at once and holds.
 
 The PDF itself names the method and carries its framing; that is the content
 under review, not a leak.
 
 ### The kept reviewer of the manuscript
 
-One reviewer session is kept through the writing (`paper/notes/WRITING_PLAN.md`,
-section 1). Start it on the first part with `-t section -k` and note the handle.
-Every later turn is `-r HANDLE -f MESSAGE review_X.pdf before_X.pdf`, where
+Two reviewer sessions are kept through the writing (`paper/notes/WRITING_PLAN.md`,
+section 1). Start them on the first part with `-t section -n 2 -k` and note both
+handles. Every later turn goes to each handle:
+`-r HANDLE -f MESSAGE review_X.pdf before_X.pdf`, where
 MESSAGE is `prompts/reread.md` (the same part after a revision) or
 `prompts/next.md` (the next part), with `{{REVIEW}}` and `{{BEFORE}}` replaced
 by the two file names and nothing else added. A full draft is read by a fresh

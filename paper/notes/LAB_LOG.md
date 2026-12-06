@@ -26,6 +26,12 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   does not miss. Not tested: errors that need sources (text against
   code, a cited paper or `CLAIMS.md`), and recall under the heavy
   `guides` prompt.
+- Agreement sorts the findings outside the key: raised by both
+  sessions, 6 of 8 were worth fixing; by one only, 1 of 6.
+- Decision (owner): every finding passes a gate before it reaches the
+  writer (`WRITING_PLAN.md`, section 4), and a cold read of the
+  manuscript runs two sessions; a point one session raised is "no fix"
+  unless it can be checked at once and holds.
 
 ## 2026-12-04: outline revised after review
 

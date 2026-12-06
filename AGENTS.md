@@ -203,7 +203,9 @@ deviate.
 - A review reads a section against `checks/`, `CLAIMS.md`, the code and
   the sections and figures already written, terms and symbols alike.
   An instruction, sentence or formula handed to whoever writes the text
-  is checked the same way before it is handed over.
+  is checked the same way before it is handed over. A finding reaches
+  the writer only through the gate of `paper/notes/WRITING_PLAN.md`,
+  section 4; a cold read runs two independent sessions.
 - The paper argues its case: it leads with what the method does, on the
   measure where the effect shows. A limit decides which claim is made;
   it does not become a hedge inside the sentence. Limitations are one

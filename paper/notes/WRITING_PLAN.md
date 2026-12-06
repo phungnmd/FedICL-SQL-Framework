@@ -28,12 +28,13 @@ A section goes: the writer reads its sources, writes it from its lines
 of the outline, runs `make` and `make lint` and commits. The main
 session reads the section in the PDF from start to end, as a reader,
 against section 3 of this file and `WRITING_GUIDES.md`, and checks it
-against section 4, `TERMS.md` and the sections already written; it
-sends the writer one prompt with the fixes, and reads again after each
-revision. Before `OUTLINE.md` marks the section written, a cold read of
-its pages against the advisor's guides runs (`cold-session` with
-`prompts/guides.md`) and its findings are placed. The paper is complete
-before it is trimmed.
+against section 4, `TERMS.md` and the sections already written; its
+findings pass the gate (section 4), and it sends the writer one prompt
+with the fixes the gate keeps, and reads again after each revision.
+Before `OUTLINE.md` marks the section written, a cold read of its pages
+against the advisor's guides runs (`cold-session` with
+`prompts/guides.md`, two sessions) and its findings pass the same gate
+and are placed. The paper is complete before it is trimmed.
 
 ## 2. Sources of a section
 
@@ -101,8 +102,30 @@ response to reviewers, not for writing.
 | Overlap | `make overlap` | five or more words in a row shared with CodeLutra, OpenFedLLM or an example paper, other than a stock phrase or a name |
 | Claims | each claim of the section beside its row of `CLAIMS.md` | a false sentence; a claim beyond its evidence or limit |
 | Cited work | each sentence about a cited paper and each cell of Table 1 beside its fact row | a statement without a fact row |
-| Cold read | `cold-session` skill on the PDF: a section when it is finished (`prompts/guides.md`, against the advisor's guides), the full draft before sending | nothing; each point is weighed against `JOURNAL_BAR.md`, since the simulated reviewers are stricter than CMC |
+| Cold read | `cold-session` skill on the PDF, two independent sessions (`-n 2`): a section when it is finished (`prompts/guides.md`, against the advisor's guides), the full draft before sending | nothing; each point passes the gate below, and is weighed against `JOURNAL_BAR.md`, since the simulated reviewers are stricter than CMC |
 | Submission | `make submit` | a placeholder or a guess |
+
+The gate. A finding reaches the writer only through it, whether it
+comes from a cold read or from the main session's own reading. Each
+finding gets one line: the quoted passage, what it was checked against
+(the PDF itself, a macro, the code, a fact row, `CLAIMS.md`,
+`JOURNAL_BAR.md`), and one verdict:
+
+- **fix**: a sentence is false, or a reader misreads the passage, and
+  the line says how;
+- **no fix**: neither can be shown, including taste in wording, a
+  repetition that costs the reader nothing, and an objection the text
+  already answers;
+- **elsewhere**: the point belongs to another section or to the
+  Supplementary Materials, and is fixed there if it is missing;
+- **beyond the bar**: to `REBUTTAL_NOTES.md`, not to the text.
+
+A point of a cold read raised by one of the two sessions only is
+**no fix** unless it can be checked at once (a number, an equation, a
+reference, a quotation) and holds. Only **fix** lines go into the
+writer's prompt, each with its quotation and the reason. The gate table
+of a cold read is saved as `triage.md` beside its reports and deleted
+with them. Why: `LAB_LOG.md`, 2026-12-06.
 
 A fact found by a check goes to `checks/NN_checks.md`, a decision for
 the owner to `REVIEW_NOTES.md`, a reviewer question to
