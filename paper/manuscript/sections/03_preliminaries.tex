@@ -1,8 +1,8 @@
 \section{Preliminaries}\label{sec:preliminaries}
 
 %% P 3.0
-This section formulates federated Text-to-SQL and reviews the two building
-blocks of \method{}: FedAvg with LoRA and DPO.
+We formulate federated Text-to-SQL and review the two building blocks of
+\method{}: FedAvg with LoRA and DPO.
 
 \subsection{Problem formulation}\label{sec:formulation}
 
@@ -19,11 +19,12 @@ trained and communicated.
 
 %% P 3.1.2
 Let $\mathrm{exec}(y, d)$ be the execution result of query $y$ on $d$, and
-$\hat{y}_\theta(x)$ the output decoded from $\pi_\theta$ for $x$. For a model
-output $y$, execution accuracy $\mathrm{EX}(y, y^\star; d)$ compares the
+$\hat{y}_\theta(x)$ the output decoded from $\pi_\theta$ for $x$. For one model
+output $y$, the execution match $\mathrm{EX}(y, y^\star; d)$ compares the
 execution result on $d$ of the SQL query extracted from $y$ with
 $\mathrm{exec}(y^\star, d)$ under the benchmark's comparison rule, taking value
-$1$ on a match and $0$ otherwise. The goal is an adapter $\theta^\star$
+$1$ on a match and $0$ otherwise; execution accuracy (EX) on a dataset is the
+mean of this indicator over its questions. The goal is an adapter $\theta^\star$
 maximizing expected EX over a distribution $\mathcal{D}_{\mathrm{new}}$ of
 triples $(q, d, y^\star)$ on unseen databases, with prompt $x$:
 \begin{equation}
@@ -41,17 +42,16 @@ Section~\ref{sec:method}.
 Because decoding and EX are discrete, training uses differentiable surrogates
 rather than optimizing Eq.~\eqref{eq:goal} directly. For each round
 $t = 1, \dots, T$, client losses $\mathcal{L}_k^{t}(\theta)$ and normalized
-weights $p_k^{t}$ define the weighted objective $F^{t}(\theta)$:
+weights $p_k^{t}$ (defined in Section~\ref{sec:fedavg-lora}) define the
+weighted objective $F^{t}(\theta)$:
 \begin{equation}
   F^{t}(\theta) = \sum_{k=1}^{K} p_k^{t} \, \mathcal{L}_k^{t}(\theta).
   \label{eq:round-obj}
 \end{equation}
 Clients start from the global adapter $\theta^{t-1}$ and train locally to
-$\theta_k^{t}$, which the server averages into $\theta^{t}$. Warm-up rounds
-($1, \dots, T_w$) use the NLL loss on gold SQL
-(Section~\ref{sec:fedavg-lora}); preference rounds ($T_w + 1, \dots, T$) use a DPO-plus-NLL loss on
-execution-labeled pairs $\mathcal{P}_k^{t}$ with $\pi_{\theta^{t-1}}$ as
-reference (Section~\ref{sec:method}).
+$\theta_k^{t}$, which the server averages into $\theta^{t}$.
+Section~\ref{sec:method} specifies $\mathcal{L}_k^{t}$ and $p_k^{t}$ for each
+round of \method{}.
 
 \subsection{Federated averaging with LoRA}\label{sec:fedavg-lora}
 
@@ -59,12 +59,9 @@ reference (Section~\ref{sec:method}).
 LoRA~\cite{hu2022lora} adds trainable low-rank matrices to selected linear
 layers of the frozen pretrained model. In each FedAvg~\cite{mcmahan2017fedavg}
 round $t$, the server broadcasts $\theta^{t-1}$; client $k$ trains locally to
-$\theta_k^{t}$ and uploads it with a count: its number of questions $n_k$ in an
-SFT round, or its number of preference pairs $\lvert\mathcal{P}_k^{t}\rvert$ in
-a preference round. The server normalizes these counts to obtain $p_k^{t}$
-($n_k / \sum_{j=1}^{K} n_j$ or
-$\lvert\mathcal{P}_k^{t}\rvert / \sum_{j=1}^{K} \lvert\mathcal{P}_j^{t}\rvert$)
-and averages the adapters:
+$\theta_k^{t}$ and uploads it with its number of training examples $n_k$. The
+server normalizes these counts to $p_k^{t} = n_k / \sum_{j=1}^{K} n_j$ and
+averages the adapters:
 \begin{equation}
   \theta^{t} = \sum_{k=1}^{K} p_k^{t} \, \theta_k^{t}.
   \label{eq:aggregation}
