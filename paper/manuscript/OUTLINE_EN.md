@@ -613,7 +613,11 @@ tables; the tables carry the numbers.
   70.47) and Spider-DK (67.10 against 63.55). TS is lower by 3.20 points
   on dev, 4.16 on Syn and 5.11 on Realistic. Realistic has the largest
   TS drop even though its EX is higher without warm-up. DK has EX only.
-  Uses B5.
+  Link: questions without a correct sample yield no pair (4.5); pairing
+  the gold SQL with an incorrect sample for them, instead of warm-up,
+  lowers EX by 2.61 points on BIRD dev (no warm-up, one preference
+  round: 39.24 against 41.85). In the text only, no new table row.
+  Uses B5, B8.
 - 6.3.2.1 An SQL example and TS. Among predictions correct under EX but
   rejected by the suite on Spider dev, 43/104 write a `JOIN` as a
   subquery without warm-up, against 16/75 with warm-up. Take the v1

@@ -94,6 +94,13 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{bird}{fixed}{4}` | 91 | 7f68fe95 |
 | `\nwr{bird}{fixed}{4}` | 735 | 7f68fe95 |
 | `\ts{bird}{fixed}{4}` | 39.05 | 7f68fe95 |
+| `\ex{bird}{k0}{1}` | 41.85 | 2dceb56f |
+| `\lvl{bird}{k0}{1}{simple}` | 50.16 | 2dceb56f |
+| `\lvl{bird}{k0}{1}{moderate}` | 31.25 | 2dceb56f |
+| `\lvl{bird}{k0}{1}{challenging}` | 22.76 | 2dceb56f |
+| `\nerr{bird}{k0}{1}` | 219 | 2dceb56f |
+| `\nwr{bird}{k0}{1}` | 673 | 2dceb56f |
+| `\ts{bird}{k0}{1}` | 33.51 | 2dceb56f |
 | `\ex{bird}{k0}{3}` | 45.31 | 6e216115 |
 | `\lvl{bird}{k0}{3}{simple}` | 52.97 | 6e216115 |
 | `\lvl{bird}{k0}{3}{moderate}` | 36.21 | 6e216115 |
@@ -108,6 +115,13 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{bird}{k0}{4}` | 160 | f95ac4f1 |
 | `\nwr{bird}{k0}{4}` | 673 | f95ac4f1 |
 | `\ts{bird}{k0}{4}` | 37.87 | f95ac4f1 |
+| `\ex{bird}{k0gold}{1}` | 39.24 | ff917437 |
+| `\lvl{bird}{k0gold}{1}{simple}` | 46.38 | ff917437 |
+| `\lvl{bird}{k0gold}{1}{moderate}` | 29.74 | ff917437 |
+| `\lvl{bird}{k0gold}{1}{challenging}` | 24.14 | ff917437 |
+| `\nerr{bird}{k0gold}{1}` | 105 | ff917437 |
+| `\nwr{bird}{k0gold}{1}` | 827 | ff917437 |
+| `\ts{bird}{k0gold}{1}` | 31.36 | ff917437 |
 | `\ex{bird}{k2}{3}` | 46.22 | 7e36808c |
 | `\lvl{bird}{k2}{3}{simple}` | 53.08 | 7e36808c |
 | `\lvl{bird}{k2}{3}{moderate}` | 36.85 | 7e36808c |
@@ -638,6 +652,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{bird}{fedprox}{4}{k2}{4}` | 6.00 | Table S5, BIRD dev |
 | `\nfix{bird}{fedprox}{4}{k2}{4}` | 155 | Table S5, BIRD dev |
 | `\nbrk{bird}{fedprox}{4}{k2}{4}` | 63 | Table S5, BIRD dev |
+| `\gain{bird}{k0}{1}{k0gold}{1}` | -2.61 | text |
+| `\gap{bird}{k0}{1}{k0gold}{1}` | 2.61 | text |
+| `\nfix{bird}{k0}{1}{k0gold}{1}` | 86 | text |
+| `\nbrk{bird}{k0}{1}{k0gold}{1}` | 126 | text |
+| `\tsgain{bird}{k0}{1}{k0gold}{1}` | -2.15 | text |
+| `\tsgap{bird}{k0}{1}{k0gold}{1}` | 2.15 | text |
 | `\gain{bird}{k0}{4}{k2}{4}` | +3.06 | text |
 | `\gap{bird}{k0}{4}{k2}{4}` | 3.06 | text |
 | `\nfix{bird}{k0}{4}{k2}{4}` | 136 | text |
@@ -936,6 +956,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{feddpo}{3}{feddpo}{4}` | 64 | 56 | 0.52 | 49 | 69 | 0.08 |  |
 | `{bird}{feddpo}{4}{fixed}{4}` | 83 | 73 | 0.47 | 95 | 73 | 0.10 |  |
 | `{bird}{fedprox}{4}{k2}{4}` | 155 | 63 | 3.9e-10 |  |  |  | 2.4e-9 |
+| `{bird}{k0}{1}{k0gold}{1}` | 86 | 126 | 0.0073 | 84 | 117 | 0.024 |  |
 | `{bird}{k0}{4}{k2}{4}` | 136 | 89 | 0.0021 | 139 | 82 | 1.5e-4 |  |
 | `{bird}{k2}{3}{fedavgp}{3}` | 81 | 128 | 0.0014 | 77 | 109 | 0.023 |  |
 | `{bird}{k2}{3}{feddpo}{3}` | 75 | 94 | 0.17 | 86 | 88 | 0.94 |  |

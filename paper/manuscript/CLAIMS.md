@@ -86,11 +86,10 @@ result.
 | B3 | Without the NLL term the preference round lowers accuracy on Spider | Spider at 3 rounds 73.59, 3.87 below the method and below its start (74.10); with the pairs and reference of the first round at 4 rounds the term adds 4.71 on Spider and 0.65 on BIRD. BIRD at 3 rounds 1.24 below, and above its start by 2.28 | Spider only. On BIRD the effect of the term is not separated |
 | B4 | The preference term removes execution errors that training on the correct samples alone leaves | BIRD at 4 rounds without it 45.24, 3.52 below; that row is itself 2.67 above FedAvg SFT; execution errors 228 against 128; incorrect results 612 against 658, more with the method. At 3 rounds: BIRD 248 against 102 errors, Spider 153 against 99 | The error counts carry the claim; on BIRD after 4 rounds EX is 3.52 lower without the term. The incorrect results are reported beside the error counts |
 | B5 | Warm-up increases BIRD dev EX and Spider TS at 4 rounds | Without warm-up, BIRD dev EX falls by 3.06 and TS falls by 3.20, 4.16 and 5.11 on Spider dev, Syn and Realistic. EX is higher without warm-up on Realistic (71.26 against 70.47) and DK (67.10 against 63.55). Spider test EX is 78.02, 78.20 and 77.97 with 0, 2 and 3 warm-up rounds. Notes only: BIRD at 3 rounds is 0.91 below | Equal total rounds. Realistic shows the largest TS difference alongside higher EX without warm-up. DK has EX only |
+| B8 | Gold SQL as the correct side for questions without a correct sample lowers EX | BIRD, no warm-up, one preference round on the same samples and labels, 2 pairs of the gold SQL with an incorrect sample for each of the 4,035 questions without a correct sample: 39.24 against 41.85, `\gap{bird}{k0}{1}{k0gold}{1}` 2.61 lower; execution errors 219 to 105, incorrect results 673 to 827 | BIRD, one round from the pretrained model. Read with B5: warm-up rounds are how the method gives these questions a correct sample. No claim on gold pairs after warm-up |
 | B9 | The training settings of the preference rounds do not account for the gain | FedAvg SFT at those settings: BIRD 43.16 and 43.09 at 3 and 4 rounds, the method 3.06 and 5.67 above; Spider 75.45 and 75.08, the method 2.01 and 3.12 above | With Table 5 |
 
-Notes only: pairs of the gold SQL with an incorrect sample for
-questions without a correct sample lower EX (BIRD, from the pretrained
-model, one round: 39.24 against 41.85). The generated suite of BIRD dev:
+Notes only: the generated suite of BIRD dev:
 the method 41.59 TS against FedAvg SFT 36.70 (4.89), and without warm-up
 rounds 37.87 (3.72 below the method). Correct predictions on other
 tables or columns than the gold SQL: BIRD 191 against 136 under EX.

@@ -85,6 +85,7 @@ Khi một row về: `make numbers` (file này và tab Kết quả tự cập nh�
 | `k2_a05` | Partition | Method, alpha 0.5, 5 client | BIRD dev |
 | `fedavg_a05k10` | Partition | FedAvg SFT, alpha 0.5, 10 client | BIRD dev |
 | `k2_a05k10` | Partition | Method, alpha 0.5, 10 client | BIRD dev |
+| `k0gold` | Khác |  | BIRD dev |
 
 ## 2. Setup
 
@@ -219,7 +220,7 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `fedprox` |  |  |  |  | 42.76 |
 | `feddpo` |  |  |  | 44.98 | 45.50 |
 | `k2` |  |  |  | 46.22 | 48.76 |
-| `k0` |  |  |  | 45.31 | 45.70 |
+| `k0` |  | 41.85 |  | 45.31 | 45.70 |
 | `fixed` |  |  |  |  | 46.15 |
 | `nonll` |  |  |  |  | -- |
 | `rft` |  |  |  | 44.39 | 45.24 |
@@ -232,6 +233,7 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `k2_a05` |  |  |  |  | -- |
 | `fedavg_a05k10` |  |  |  |  | -- |
 | `k2_a05k10` |  |  |  |  | -- |
+| `k0gold` |  | 39.24 |  |  |  |
 
 ### Spider test
 
@@ -1053,6 +1055,7 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `feddpo` | 4 | 45.50 | 52.54 | 35.99 | 31.03 | 37.61 | 139 | 30 | 697 | 15f9df7d | Fig. 3 and Fig. 4, BIRD dev; Table 3, BIRD dev; Table 4, BIRD dev; Table S5, BIRD dev; text |
 | `k2` | 3 | 46.22 | 53.08 | 36.85 | 32.41 | 39.05 | 102 | 11 | 723 | 7e36808c | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
 | `k2` | 4 | 48.76 | 56.00 | 39.66 | 31.72 | 41.59 | 128 | 12 | 658 | 7fec4eae | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; text |
+| `k0` | 1 | 41.85 | 50.16 | 31.25 | 22.76 | 33.51 | 219 | 8 | 673 | 2dceb56f | text |
 | `k0` | 3 | 45.31 | 52.97 | 36.21 | 25.52 | 36.83 | 157 | 11 | 682 | 6e216115 | Section 5.2, form of the answers |
 | `k0` | 4 | 45.70 | 52.86 | 38.15 | 24.14 | 37.87 | 160 | 7 | 673 | f95ac4f1 | Section 5.2, form of the answers; Table 4, BIRD dev; text |
 | `fixed` | 4 | 46.15 | 53.51 | 36.64 | 29.66 | 39.05 | 91 | 12 | 735 | 7f68fe95 | Table 4, BIRD dev; text |
@@ -1069,6 +1072,7 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `k2_a05` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
 | `fedavg_a05k10` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
 | `k2_a05k10` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
+| `k0gold` | 1 | 39.24 | 46.38 | 29.74 | 24.14 | 31.36 | 105 | 29 | 827 | ff917437 | text |
 
 ### Spider test
 
@@ -1190,6 +1194,7 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedavg 4 | fedavgp 4 | +0.52 | 57 | 49 | 0.50 | +0.13 | 0.92 | text |
 |  | k2 4 | fedavgp 4 | -5.67 | 62 | 149 | 1.9e-9 | -4.76 | 2.5e-7 | Table 4, BIRD dev |
 |  | fedavg_iid 4 | k2_iid 4 | +5.87 | 160 | 70 | 2.8e-9 |  |  | Table 6 |
+|  | k0 1 | k0gold 1 | -2.61 | 86 | 126 | 0.0073 | -2.15 | 0.024 | text |
 
 ### Spider test
 

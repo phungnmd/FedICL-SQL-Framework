@@ -78,6 +78,7 @@ TEXT_DIFFS = [
     ("spider", MAIN, "fedavg", ROUNDS, "fedavgp", ROUNDS),
     ("spider", MAIN, "fedavg", ROUNDS, "k0", ROUNDS),   # the method with 0 and 3 warm-up rounds against
     ("spider", MAIN, "fedavg", ROUNDS, "k3", ROUNDS),   # FedAvg SFT on Spider test (B5, Section 5.3)
+    ("bird", MAIN, "k0", 1, "k0gold", 1),  # gold SQL as the correct side for questions without a correct sample (B8)
     ("bird", MAIN, "fedavg", ROUNDS, "k0", ROUNDS),     # the method without warm-up rounds against FedAvg
                                                         # SFT on BIRD dev (B5, Section 5.3)
     ("bird", MAIN, "k0", ROUNDS, "k2", ROUNDS),         # with and without warm-up rounds on BIRD dev (B5)

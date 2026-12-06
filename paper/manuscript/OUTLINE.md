@@ -562,7 +562,11 @@ bảng; bảng mang số.
   hơn trên Spider-Realistic (71.26 so với 70.47) và Spider-DK (67.10
   so với 63.55). TS thấp hơn 3.20 điểm trên dev, 4.16 trên Syn và
   5.11 trên Realistic. Realistic có mức giảm TS lớn nhất dù EX cao hơn
-  khi bỏ warm-up. DK chỉ có EX. Dùng B5.
+  khi bỏ warm-up. DK chỉ có EX. Nối ý: câu hỏi không có sample correct
+  thì không cho pair (4.5); ghép gold SQL với sample incorrect cho các
+  câu này thay vì warm-up làm EX giảm 2.61 điểm trên BIRD dev (không
+  warm-up, một preference round: 39.24 so với 41.85). Chỉ nêu trong
+  text, không thêm hàng vào bảng. Dùng B5, B8.
 - 6.3.2.1 Ví dụ SQL và TS. Trong các prediction đạt EX nhưng bị suite
   loại trên Spider dev, 43/104 viết `JOIN` thành subquery khi bỏ
   warm-up, so với 16/75 khi có warm-up. Lấy ví dụ truy vấn tìm pet ID
