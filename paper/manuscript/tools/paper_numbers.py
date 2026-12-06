@@ -71,6 +71,7 @@ TEXT_DIFFS = [
     ("bird", MAIN, "feddpo", ROUNDS, "fixed", ROUNDS),  # the NLL term on the pairs of the first round (B3)
     ("spider", MAIN, "feddpo", ROUNDS, "fixed", ROUNDS),
     ("bird", MAIN, "fedavg", ROUNDS, "rft", ROUNDS),    # training on correct samples alone against FedAvg SFT (B4)
+    ("bird", MAIN, "rft", ROUNDS, "k2", ROUNDS),        # the preference term on top of the NLL term alone (B4)
     ("bird", MAIN, "fedavg", 3, "fedavgp", 3),  # FedAvg SFT at the settings of the preference rounds against
     ("spider", MAIN, "fedavg", 3, "fedavgp", 3),  # FedAvg SFT at its own (the control, B9)
     ("bird", MAIN, "fedavg", ROUNDS, "fedavgp", ROUNDS),

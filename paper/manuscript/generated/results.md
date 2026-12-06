@@ -1177,6 +1177,7 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedprox 4 | k2 4 | +6.00 | 155 | 63 | 3.9e-10 |  |  | Table S5, BIRD dev |
 |  | k2 3 | k2 4 | +2.54 | 73 | 34 | 2.1e-4 | +2.54 | 2.4e-4 | Table S4, BIRD dev |
 |  | k0 4 | k2 4 | +3.06 | 136 | 89 | 0.0021 | +3.72 | 1.5e-4 | text |
+|  | rft 4 | k2 4 | +3.52 | 114 | 60 | 5.2e-5 | +3.39 | 9.0e-5 | text |
 |  | fedavg 4 | k0 4 | +3.13 | 163 | 115 | 0.0047 | +1.17 | 0.29 | text |
 |  | k2 4 | k0 4 | -3.06 | 89 | 136 | 0.0021 | -3.72 | 1.5e-4 | Table 4, BIRD dev |
 |  | feddpo 4 | fixed 4 | +0.65 | 83 | 73 | 0.47 | +1.44 | 0.10 | text |

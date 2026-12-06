@@ -698,6 +698,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{k2}{4}{rft}{4}` | 114 | Table 4, BIRD dev |
 | `\tsgain{bird}{k2}{4}{rft}{4}` | -3.39 | Table 4, BIRD dev |
 | `\tsgap{bird}{k2}{4}{rft}{4}` | 3.39 | Table 4, BIRD dev |
+| `\gain{bird}{rft}{4}{k2}{4}` | +3.52 | text |
+| `\gap{bird}{rft}{4}{k2}{4}` | 3.52 | text |
+| `\nfix{bird}{rft}{4}{k2}{4}` | 114 | text |
+| `\nbrk{bird}{rft}{4}{k2}{4}` | 60 | text |
+| `\tsgain{bird}{rft}{4}{k2}{4}` | +3.39 | text |
+| `\tsgap{bird}{rft}{4}{k2}{4}` | 3.39 | text |
 | `\gain{dk}{fedavg}{4}{k2}{4}` | +3.92 | Table 7, Spider-DK |
 | `\gap{dk}{fedavg}{4}{k2}{4}` | 3.92 | Table 7, Spider-DK |
 | `\nfix{dk}{fedavg}{4}{k2}{4}` | 46 | Table 7, Spider-DK |
@@ -940,6 +946,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{k2}{4}{fixed}{4}` | 45 | 85 | 5.7e-4 | 43 | 82 | 6.2e-4 |  |
 | `{bird}{k2}{4}{k0}{4}` | 89 | 136 | 0.0021 | 82 | 139 | 1.5e-4 |  |
 | `{bird}{k2}{4}{rft}{4}` | 60 | 114 | 5.2e-5 | 60 | 112 | 9.0e-5 |  |
+| `{bird}{rft}{4}{k2}{4}` | 114 | 60 | 5.2e-5 | 112 | 60 | 9.0e-5 |  |
 | `{dk}{fedavg}{4}{k2}{4}` | 46 | 25 | 0.017 |  |  |  |  |
 | `{dk}{k0}{4}{k2}{4}` | 26 | 45 | 0.032 |  |  |  |  |
 | `{realistic}{fedavg}{4}{k2}{4}` | 39 | 25 | 0.10 | 38 | 21 | 0.036 |  |
