@@ -4,6 +4,29 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-06: seeded-error test of the cold reviewer (Section 4)
+
+- Setup: 12 errors planted in a copy of Section 4 (cross-references,
+  round index, a reversed sentence, the example count, a percentage, N/M
+  swaps, the NLL sign, the reference model, the uploaded count), each
+  visible from the PDF alone. Two independent cold sessions, `section`
+  template, Opus, no web. Files: `paper/manuscript/cold_reviews/2026-12-06_seeded_s4/`
+  (not committed; answer key and planting script there).
+- Result: each reviewer found 12 of 12. Of the 15 merged findings
+  outside the key, 7 point at real, cheap fixes in the current draft
+  (meaning of "number of questions" in the weighting comparison, the
+  pairing count before warm-up (4,857) not given, a citation for
+  "L_DPO can fall as y+'s likelihood drops", "current errors are
+  targeted" holds only for questions with a correct sample, what a
+  sample contains, Section 4.8 repeating Algorithm 1, "d has rows"),
+  7 are not needed (settings that belong to Section 5, the T_w = 0
+  objection that misses "under the default schedule", the truncation
+  rule already in S7, wording and style), 1 is beyond the bar and labeled so.
+- Reading: on internal inconsistencies in one section, the cold reviewer
+  does not miss. Not tested: errors that need sources (text against
+  code, a cited paper or `CLAIMS.md`), and recall under the heavy
+  `guides` prompt.
+
 ## 2026-12-04: outline revised after review
 
 Applied `OUTLINE_REVISION_PROPOSAL.md` (commit `451d50b`). The formulation
