@@ -44,6 +44,12 @@ in its scratchpad.
    nothing of the project: no context from the notes, no summary of the
    paper, no weakness you expect, no decision to defend. That is the framing
    this skill exists to remove.
+   For a read against the advisor's writing guides (`prompts/guides.md`),
+   the pack is the pages under review as `review_*.pdf` plus the digests
+   in `guides/` of this skill, copied as `guides/`, and the run uses `-N`:
+   the digests were written from the original guides alone (owner,
+   2026-12-06), so the session no longer reads the 207 pages of the
+   guides, most of them scanned, on every run.
 3. **Run** (in the background; a full review takes several minutes):
    ```bash
    .claude/skills/cold-session/run.sh -n 2 paper/manuscript/build/main.pdf

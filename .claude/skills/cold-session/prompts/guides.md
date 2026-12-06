@@ -4,12 +4,10 @@ Apply the standard of the papers CMC accepts, not that of a top machine-learning
 
 Files:
 - The file whose name starts with `review_`: the manuscript. The sections with text are written; sections that are not written yet appear as bare headings, and a pointer to one of them leads nowhere. A value printed as "??" belongs to an experiment that has not finished. Do not report either. The abstract is not written yet; do not report it.
-- `guides/guide1_cau_truc_bai_bao_khoa_hoc.pdf` (Vietnamese, 136 pages): the structure of a scientific paper.
-- `guides/guide2_how_to_write_a_great_research_paper.pdf` (46 pages).
-- `guides/guide3_common_errors_in_technical_writing.pdf` (25 pages).
+- `guides/guide1.md`, `guides/guide2.md`, `guides/guide3.md`: digests of three guides on how to write a research paper, each item with the page of the original guide. Guide 1 is a Vietnamese book on the structure of a scientific paper, written for health research (its section "Does not transfer" lists what to ignore); guide 2 is Simon Peyton Jones, "How to write a great research paper"; guide 3 is Zhu and Owens, "Common Errors in Technical Writing", a sentence-level checklist to apply in full.
 
 Phases:
-1. Read the three guides. Read guide 3 in full. For guides 1 and 2, read enough to know their advice on the structure and content of each part of a paper (title, introduction, contributions, background or preliminaries, method, figures, equations, notation, writing style). Write the advice that applies to the written sections, with the guide and page of each item, to `guide_notes.md`.
+1. Read the three digests.
 2. Read the manuscript once from start to end, as a reviewer would.
 3. Write `report.md`:
    1. For each guide, where the written sections follow its advice and where they do not. Quote the manuscript (section and a short quotation) and cite the guide (guide number and page). Leave out advice that the sections clearly follow, unless it is one of the guide's main points.

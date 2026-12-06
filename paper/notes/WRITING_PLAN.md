@@ -34,7 +34,9 @@ with the fixes the gate keeps, and reads again after each revision.
 Before `OUTLINE.md` marks the section written, a cold read of its pages
 against the advisor's guides runs (`cold-session` with
 `prompts/guides.md`, two sessions) and its findings pass the same gate
-and are placed. The paper is complete before it is trimmed.
+and are placed. It runs once per section; it runs again only after a
+fix that changes the argument (a major point), not after each revision.
+The paper is complete before it is trimmed.
 
 ## 2. Sources of a section
 
