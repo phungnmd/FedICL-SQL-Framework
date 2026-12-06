@@ -135,6 +135,46 @@ $\pi_{\theta^{t-1}}$ are targeted without extra communication.
 
 \subsection{Local objective}\label{sec:objective}
 
+%% Algorithm 1 is declared at the head of Section 4.6 while Sections 5 to 8 are empty: under flafter a float never sits above its declaration on the same page, and declared later it falls past Section 5. Its final place is set in the layout phase.
+\begin{algorithm}[!t]
+\caption{\method}\label{alg:method}
+\begin{algorithmic}[1]
+\Require training sets $\{\mathcal{D}_k\}_{k=1}^{K}$, pretrained model,
+  $T$, $T_w$, $N$, $M$, $\beta$, $\lambda$
+\Ensure global adapter $\theta^{T}$
+\State initialize the shared adapter $\theta^{0}$ \label{alg:init}
+\For{$t = 1, \dots, T$} \label{alg:for}
+  \State the server broadcasts $\theta^{t-1}$ to all $K$ clients \label{alg:bcast}
+  \ForAll{clients $k = 1, \dots, K$ in parallel}
+    \If{$t \le T_w$} \Comment{warm-up round} \label{alg:warm-if}
+      \State $\theta_k^{t} \gets$ local training from $\theta^{t-1}$ on
+        $\mathcal{D}_k$ with Eq.~\eqref{eq:sft}
+      \State upload $\theta_k^{t}$ and $n_k$ \label{alg:warm-up}
+    \Else \Comment{preference round} \label{alg:pref-else}
+      \State generate $N$ samples from $\pi_{\theta^{t-1}}(\cdot \mid x)$
+        for each $(q, d, y^\star) \in \mathcal{D}_k$
+      \State label samples by executing extracted queries against $y^\star$ on
+        $d$ (Section~\ref{sec:labeling})
+      \State $\mathcal{P}_k^{t} \gets$ $M$ pairs $(x, y^{+}, y^{-})$ per
+        question in $\mathcal{Q}_k^{t}$ (Section~\ref{sec:pairs})
+      \If{$\mathcal{P}_k^{t} \neq \emptyset$}
+        \Comment{otherwise send no update} \label{alg:nonempty}
+        \State $\theta_k^{t} \gets$ local training from $\theta^{t-1}$
+          on $\mathcal{P}_k^{t}$ with Eq.~\eqref{eq:client-obj},
+          $\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$
+        \State upload $\theta_k^{t}$ and $\lvert\mathcal{P}_k^{t}\rvert$
+      \EndIf \label{alg:nonempty-end}
+    \EndIf \label{alg:pref-end}
+  \EndFor
+  \State compute normalized weights $p_k^{t}$ from the uploaded counts ($n_k$ if
+    $t \le T_w$, $\lvert\mathcal{P}_k^{t}\rvert$ otherwise, with $p_k^{t} = 0$
+    for clients without pairs) and average the received adapters via
+    Eq.~\eqref{eq:aggregation} \label{alg:agg}
+\EndFor \label{alg:endfor}
+\State \Return $\theta^{T}$ \label{alg:ret}
+\end{algorithmic}
+\end{algorithm}
+
 %% P 4.6.1
 In step~4 (\textit{Train}, Fig.~\ref{fig:overview}), client~$k$ trains from
 $\theta^{t-1}$ on $\mathcal{P}_k^{t}$ using Eq.~\eqref{eq:dpo} plus a
@@ -176,46 +216,6 @@ FedDPO~\cite{ye2024openfedllm} (static pairs, fixed reference, no NLL),
 \method{} renews both and adds $L_{\mathrm{NLL}}$ (Section~\ref{sec:results}).
 
 \subsection{Aggregation and communication}\label{sec:aggregation}
-
-%% Algorithm 1 is declared at the head of Section 4.7: under flafter a float cannot sit above the point of its declaration on the same page, and declared later it was pushed past Section 5 while Sections 5 to 8 are empty.
-\begin{algorithm}[!t]
-\caption{\method}\label{alg:method}
-\begin{algorithmic}[1]
-\Require training sets $\{\mathcal{D}_k\}_{k=1}^{K}$, pretrained model,
-  $T$, $T_w$, $N$, $M$, $\beta$, $\lambda$
-\Ensure global adapter $\theta^{T}$
-\State initialize the shared adapter $\theta^{0}$ \label{alg:init}
-\For{$t = 1, \dots, T$} \label{alg:for}
-  \State the server broadcasts $\theta^{t-1}$ to all $K$ clients \label{alg:bcast}
-  \ForAll{clients $k = 1, \dots, K$ in parallel}
-    \If{$t \le T_w$} \Comment{warm-up round} \label{alg:warm-if}
-      \State $\theta_k^{t} \gets$ local training from $\theta^{t-1}$ on
-        $\mathcal{D}_k$ with Eq.~\eqref{eq:sft}
-      \State upload $\theta_k^{t}$ and $n_k$ \label{alg:warm-up}
-    \Else \Comment{preference round} \label{alg:pref-else}
-      \State generate $N$ samples from $\pi_{\theta^{t-1}}(\cdot \mid x)$
-        for each $(q, d, y^\star) \in \mathcal{D}_k$
-      \State label samples by executing extracted queries against $y^\star$ on
-        $d$ (Section~\ref{sec:labeling})
-      \State $\mathcal{P}_k^{t} \gets$ $M$ pairs $(x, y^{+}, y^{-})$ per
-        question in $\mathcal{Q}_k^{t}$ (Section~\ref{sec:pairs})
-      \If{$\mathcal{P}_k^{t} \neq \emptyset$}
-        \Comment{otherwise send no update} \label{alg:nonempty}
-        \State $\theta_k^{t} \gets$ local training from $\theta^{t-1}$
-          on $\mathcal{P}_k^{t}$ with Eq.~\eqref{eq:client-obj},
-          $\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$
-        \State upload $\theta_k^{t}$ and $\lvert\mathcal{P}_k^{t}\rvert$
-      \EndIf \label{alg:nonempty-end}
-    \EndIf \label{alg:pref-end}
-  \EndFor
-  \State compute normalized weights $p_k^{t}$ from the uploaded counts ($n_k$ if
-    $t \le T_w$, $\lvert\mathcal{P}_k^{t}\rvert$ otherwise, with $p_k^{t} = 0$
-    for clients without pairs) and average the received adapters via
-    Eq.~\eqref{eq:aggregation} \label{alg:agg}
-\EndFor \label{alg:endfor}
-\State \Return $\theta^{T}$ \label{alg:ret}
-\end{algorithmic}
-\end{algorithm}
 
 %% P 4.7.1
 Each client with $\mathcal{P}_k^{t} \neq \emptyset$ uploads $\theta_k^{t}$ and
