@@ -24,7 +24,8 @@ in its scratchpad.
    the owner names them.
 2. **Pick the prompt.** The skill holds the mechanism only (`run.sh`); the
    prompts and the material given to sessions belong to the paper and live in
-   `paper/notes/cold_read/` (`prompts/`, `guides/`; owner, 2026-12-06). `-t NAME`
+   `paper/notes/cold_read/prompts/` (owner, 2026-12-06); the digests of the
+   advisor's guides sit beside the guides, in `mentor-guideline-feedback/thamkhao/`. `-t NAME`
    reads `paper/notes/cold_read/prompts/NAME.md`. Default: the referee template `review`
    (`-j` sets the journal). For one section read before the rest of the paper
    is written: `-t section` (approved by the owner on
@@ -48,8 +49,9 @@ in its scratchpad.
    paper, no weakness you expect, no decision to defend. That is the framing
    this skill exists to remove.
    For a read against the advisor's writing guides (`-t guides`), the pack
-   is the pages under review as `review_*.pdf` plus
-   `paper/notes/cold_read/guides/`, copied as `guides/`, and the run uses `-N`:
+   is the pages under review as `review_*.pdf` plus the three digests
+   `mentor-guideline-feedback/thamkhao/*.md` (beside the advisor's PDFs),
+   copied into `guides/`, and the run uses `-N`:
    the digests were written from the original guides alone (owner,
    2026-12-06), so the session no longer reads the 207 pages of the
    guides, most of them scanned, on every run.

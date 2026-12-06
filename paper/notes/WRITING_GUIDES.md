@@ -1,7 +1,8 @@
 # FedExec-SQL: the advisor's writing guides, distilled
 
 What the three writing guides from the advisor
-(`mentor-guideline-feedback/thamkhao/`) ask of a paper, in one place, for
+(`mentor-guideline-feedback/thamkhao/`, one page-cited digest of each
+beside its PDF) ask of a paper, in one place, for
 whoever writes or reviews a section. The writer reads it before drafting a
 section; the reviewer checks the draft against it. Where a guide conflicts
 with the journal (CMC) or with a decision of this paper, section 3 says

@@ -33,8 +33,8 @@ findings pass the gate (section 4), and it sends the writer one prompt
 with the fixes the gate keeps, and reads again after each revision.
 Before `OUTLINE.md` marks the section written, a cold read of its pages
 against the advisor's guides runs (`cold-session` with
-`-t guides`, two sessions; prompts and guide digests in
-`paper/notes/cold_read/`) and its findings pass the same gate
+`-t guides`, two sessions; prompts in `paper/notes/cold_read/prompts/`,
+the guide digests beside the guides in `mentor-guideline-feedback/thamkhao/`) and its findings pass the same gate
 and are placed. It runs once per section; it runs again only after a
 fix that changes the argument (a major point), not after each revision.
 The paper is complete before it is trimmed.

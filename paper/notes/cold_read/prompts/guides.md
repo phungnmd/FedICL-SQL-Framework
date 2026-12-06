@@ -4,7 +4,7 @@ Apply the standard of the papers CMC accepts, not that of a top machine-learning
 
 Files:
 - The file whose name starts with `review_`: the manuscript. The sections with text are written; sections that are not written yet appear as bare headings, and a pointer to one of them leads nowhere. A value printed as "??" belongs to an experiment that has not finished. Do not report either. The abstract is not written yet; do not report it.
-- `guides/guide1.md`, `guides/guide2.md`, `guides/guide3.md`: digests of three guides on how to write a research paper, each item with the page of the original guide. Guide 1 is a Vietnamese book on the structure of a scientific paper, written for health research (its section "Does not transfer" lists what to ignore); guide 2 is Simon Peyton Jones, "How to write a great research paper"; guide 3 is Zhu and Owens, "Common Errors in Technical Writing", a sentence-level checklist to apply in full.
+- The three files in `guides/`: digests of three guides on how to write a research paper, each item with the page of the original guide. `[1]-Cau-truc-Bai-bao-khoa-hoc.md` (guide 1) digests a Vietnamese book on the structure of a scientific paper, written for health research (its section "Does not transfer" lists what to ignore); `[2]-How to write a great research paper.md` (guide 2) digests Simon Peyton Jones's slides; `[3]-Common Errors in Technical Writing.md` (guide 3) digests Zhu and Owens's slides, a sentence-level checklist to apply in full.
 
 Phases:
 1. Read the three digests.
