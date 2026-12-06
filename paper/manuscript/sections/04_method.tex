@@ -58,7 +58,7 @@ In step~1 (\textit{Sample}, Fig.~\ref{fig:overview}), client~$k$ generates $N$
 samples per question $(q, d, y^\star) \in \mathcal{D}_k$ from
 $\pi_{\theta^{t-1}}(\cdot \mid x)$ at temperature~\setting{pref.t} up to
 \setting{pref.tokens} new tokens, surfacing errors of $\pi_{\theta^{t-1}}$
-rather than errors of an earlier model. On Fig.~\ref{fig:idea},
+rather than errors of an earlier model. For the question of Fig.~\ref{fig:idea},
 $\pi_{\theta^{t-1}}$ generates \setting{pref.samples}~samples (SQL~1, SQL~2,
 SQL~3). Formally,
 \begin{equation}
@@ -70,8 +70,8 @@ SQL~3). Formally,
 
 %% P 4.4.1
 In step~2 (\textit{Execute}, Fig.~\ref{fig:overview}), client~$k$ extracts the
-SQL query from each finished sample and runs it against $y^\star$ on read-only
-database~$d$, comparing with $\mathrm{exec}(y^\star, d)$ via the benchmark's EX
+SQL query from each finished sample and runs it on read-only database~$d$ and
+compares its result with $\mathrm{exec}(y^\star, d)$ via the benchmark's EX
 rule: row set equality on BIRD, and column-order-invariant multiset equality on
 Spider (preserving row order when $y^\star$ specifies ordering). Matching
 samples are labeled \textit{correct}; non-matching ones are \textit{incorrect},
@@ -140,7 +140,8 @@ token-normalized NLL term on the correct
 sample~\cite{rafailov2023dpo,pang2024irpo,tao2024codelutra}, with
 $\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$ fixed in round~$t$. DPO scores both
 samples as generated, NLL scores only the correct sample, and execution uses
-the extracted SQL:
+the extracted SQL. For a pair $(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}$, the
+margin, the pair loss and the client loss are
 \begin{align}
   m_\theta &= \beta \left[
     \log \frac{\pi_\theta(y^{+} \mid x)}{\pi_{\theta^{t-1}}(y^{+} \mid x)}
@@ -155,7 +156,7 @@ the extracted SQL:
   \label{eq:client-obj}
 \end{align}
 where the two terms of $\ell(\theta)$ are $L_{\mathrm{DPO}}$ and
-$\lambda L_{\mathrm{NLL}}$ (Fig.~\ref{fig:overview}), log-probabilities in
+$\lambda L_{\mathrm{NLL}}$, log-probabilities in
 $m_\theta$ are summed over each sample's tokens, $\lvert y^{+} \rvert$ is the
 token length of $y^{+}$, $\beta > 0$ (default~\setting{pref.beta}),
 $\lambda \ge 0$ (default~\setting{pref.nll}), and $\mathcal{L}_k^{t}(\theta)$
@@ -215,7 +216,7 @@ costs in Section~\ref{sec:results}).
       \If{$\mathcal{P}_k^{t} \neq \emptyset$}
         \Comment{otherwise send no update} \label{alg:nonempty}
         \State $\theta_k^{t} \gets$ local training from $\theta^{t-1}$
-          on $\mathcal{P}_k^{t}$ with Eq.~\eqref{eq:loss},
+          on $\mathcal{P}_k^{t}$ with Eq.~\eqref{eq:client-obj},
           $\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$
         \State upload $\theta_k^{t}$ and $\lvert\mathcal{P}_k^{t}\rvert$
       \EndIf \label{alg:nonempty-end}
