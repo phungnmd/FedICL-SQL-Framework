@@ -48,8 +48,8 @@ weights $p_k^{t}$ define the weighted objective $F^{t}(\theta)$:
 \end{equation}
 Clients start from the global adapter $\theta^{t-1}$ and train locally to
 $\theta_k^{t}$, which the server averages into $\theta^{t}$. Warm-up rounds
-($1, \dots, T_w$) use gold-SQL NLL (Section~\ref{sec:fedavg-lora});
-preference rounds ($T_w + 1, \dots, T$) use a DPO-plus-NLL loss on
+($1, \dots, T_w$) use the NLL loss on gold SQL
+(Section~\ref{sec:fedavg-lora}); preference rounds ($T_w + 1, \dots, T$) use a DPO-plus-NLL loss on
 execution-labeled pairs $\mathcal{P}_k^{t}$ with $\pi_{\theta^{t-1}}$ as
 reference (Section~\ref{sec:method}).
 

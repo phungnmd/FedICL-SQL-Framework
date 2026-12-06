@@ -59,9 +59,9 @@ $\pi_{\theta^{t-1}}(\cdot \mid x)$ at temperature~\setting{pref.t} up to
 \setting{pref.tokens} new tokens, surfacing errors of $\pi_{\theta^{t-1}}$
 rather than errors of an earlier model. For the question of Fig.~\ref{fig:idea},
 $\pi_{\theta^{t-1}}$ generates \setting{pref.samples}~samples, including SQL~1,
-SQL~2, and SQL~3. Formally,
+SQL~2, and SQL~3. Formally, the samples form a multiset:
 \begin{equation}
-  Y(x) = \{y_1, \dots, y_N\}, \qquad y_i \sim \pi_{\theta^{t-1}}(\cdot \mid x).
+  Y(x) = \{\!\{y_1, \dots, y_N\}\!\}, \qquad y_i \sim \pi_{\theta^{t-1}}(\cdot \mid x).
   \label{eq:sample}
 \end{equation}
 
@@ -69,7 +69,7 @@ SQL~2, and SQL~3. Formally,
 
 %% P 4.4.1
 In step~2 (\textit{Execute}, Fig.~\ref{fig:overview}), client~$k$ extracts the
-SQL query from each finished sample and runs it on read-only database~$d$ and
+SQL query from each finished sample, runs it on the read-only database~$d$, and
 compares its result with $\mathrm{exec}(y^\star, d)$ via the benchmark's EX
 rule: row set equality on BIRD, and column-order-invariant multiset equality on
 Spider (preserving row order when $y^\star$ specifies ordering). Matching
@@ -83,12 +83,13 @@ execution reuse, timeouts, and exclusions). In Fig.~\ref{fig:idea}, labeling
 the \setting{pref.samples}~samples yields eight correct (seven sharing SQL~1),
 one incorrect result (SQL~2), and one execution error (SQL~3). Formally, each
 labeled sample $y \in Y(x)$ receives $c(y)$, the EX of its extracted SQL query
-against $y^\star$ on~$d$ (Section~\ref{sec:formulation}); unlabeled samples
-belong to neither set:
+against $y^\star$ on~$d$ (Section~\ref{sec:formulation}), partitioning the
+labeled samples into sub-multisets $Y^{+}(x)$ and $Y^{-}(x)$ (unlabeled samples
+belong to neither):
 \begin{align}
   c(y) &= \mathrm{EX}(y, y^\star; d) \in \{0, 1\}, \label{eq:label} \\
-  Y^{+}(x) &= \{y \in Y(x) : c(y) = 1\}, \qquad
-  Y^{-}(x) = \{y \in Y(x) : c(y) = 0\}. \label{eq:label-sets}
+  Y^{+}(x) &= \{\!\{y \in Y(x) : c(y) = 1\}\!\}, \qquad
+  Y^{-}(x) = \{\!\{y \in Y(x) : c(y) = 0\}\!\}. \label{eq:label-sets}
 \end{align}
 
 %% P 4.4.2
@@ -209,7 +210,7 @@ is the client loss of Eq.~\eqref{eq:round-obj} in preference rounds.
 Only $L_{\mathrm{DPO}}$ uses $y^{-}$, penalizing execution errors and incorrect
 results against $y^{+}$. Because Eq.~\eqref{eq:logratio} depends only on a
 log-ratio difference, $L_{\mathrm{DPO}}$ can fall as $y^{+}$'s likelihood
-drops; $L_{\mathrm{NLL}}$ preserves it. The reference $\pi_{\theta^{t-1}}$ is
+drops; the NLL term raises the likelihood of the correct sample. The reference $\pi_{\theta^{t-1}}$ is
 the round-start global model, shared by all clients and renewed each preference
 round, so no fixed reference is kept across rounds. Unlike
 FedDPO~\cite{ye2024openfedllm} (static pairs, fixed reference, no NLL),

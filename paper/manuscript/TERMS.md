@@ -44,8 +44,8 @@ figures alike. A section that needs a new symbol adds it here in the same
 commit. Convention: an objective over a client's data or over all clients
 is calligraphic or $F$ ($\mathcal{L}_k^{\mathrm{SFT}}$, $\mathcal{L}_k^{t}$,
 $F^{t}$); the loss of one pair or one example is plain ($L_{\mathrm{DPO}}$,
-$L_{\mathrm{NLL}}$, $\ell$). Sets of examples are calligraphic, sets of
-samples of one prompt are $Y$.
+$L_{\mathrm{NLL}}$, $\ell$). Sets and multisets of examples are calligraphic;
+multisets of samples of one prompt are $Y$.
 
 | Symbol | Meaning | Defined in |
 |---|---|---|
@@ -70,9 +70,9 @@ samples of one prompt are $Y$.
 | $\beta$, $\sigma$ | the scale of the preference term, the logistic sigmoid | 3.3 |
 | $y^{+}$, $y^{-}$ | the correct and the incorrect sample of a preference pair | 3.3 |
 | $N$, $M$ | samples per question, preference pairs per qualifying question | 4.1 |
-| $Y(x)$ | the $N$ samples of prompt $x$ from $\pi_{\theta^{t-1}}$ | 4.3 |
+| $Y(x)$ | the multiset of $N$ samples of prompt $x$ from $\pi_{\theta^{t-1}}$ | 4.3 |
 | $c(y)$ | the execution label of a labeled sample: EX of its extracted SQL query | 4.4 |
-| $Y^{+}(x)$, $Y^{-}(x)$ | the correct and the incorrect labeled samples of $x$ | 4.4 |
+| $Y^{+}(x)$, $Y^{-}(x)$ | the sub-multisets of correct and incorrect labeled samples in $Y(x)$ | 4.4 |
 | $\mathcal{Q}_k^{t}$ | the qualifying questions of client $k$ in round $t$ | 4.5 |
 | $\mathcal{P}_k^{t}$ | the preference pairs $(x, y^{+}, y^{-})$ of client $k$ in round $t$, a multiset; $\lvert\mathcal{P}_k^{t}\rvert = M\lvert\mathcal{Q}_k^{t}\rvert$ | 4.5 |
 | $m_\theta$ | the margin of a pair against $\pi_{\theta^{t-1}}$, log-probabilities summed over tokens | 4.6 |
