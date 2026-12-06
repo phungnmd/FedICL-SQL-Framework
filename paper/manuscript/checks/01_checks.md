@@ -4,6 +4,8 @@ What stays true whatever the draft says: facts and the bounds of claims.
 It is read before the section is written and when it is checked; remarks
 on the wording of a draft are not kept here.
 
+Section numbers in this file are those of version 1 (1 Introduction, 2 Related work, 3 Method, 4 Experimental setup, 5 Results, 6 Discussion, 7 Conclusion). In version 2 the Method of version 1 is Sections 3 (Preliminaries) and 4 (Method), and Sections 4 to 7 of version 1 are Sections 5 to 8; the subsections of version 2 are in `OUTLINE.md`, section 1. A number already written for version 2 says so.
+
 ## 1. Facts about our work
 
 - Cost, as GPU time and label time apart (owner, 2026-11-27; `CLAIMS.md`, E2). A single preference round does not always take more GPU time than an SFT round: the ratios are 1.8 and 1.3 on BIRD, 1.6 and 0.9 on Spider (`\fact{cost.spider.pref2.gpu_ratio}` prints 0.9). The label step is SQL executed on the CPU: 159 and 168 min on BIRD, 3 on Spider. No figure adds the two. True: no communication beyond that of FedAvg SFT; over the four rounds the method takes more GPU time on both datasets (BIRD 879 against 692 min, Spider 555 against 496).
@@ -42,10 +44,10 @@ on the wording of a draft are not kept here.
 
 ## 4. What the section carries for other sections
 
-- SFT, FedAvg, DPO, NLL, LoRA and EX in full at first use; Spider and BIRD cited at first mention; "execution label", "global model", "warm-up round", "preference round", "NLL term", "reference model" each understandable where first used. (v1 E)
+- SFT, FedAvg, DPO, NLL, LoRA and EX in full at first use; Spider and BIRD named as the benchmarks and cited at first mention; "execution label", "global model", "warm-up round", "preference round", "NLL term", "reference model" each understandable where first used. (v1 E)
 - Why several organizations train one model together.
 - "Federated Text-to-SQL" means federated training of the model, said once.
-- "non-IID" is not introduced here; its expansion belongs to Section 4.2.
+- "IID" and "non-IID" are not introduced here; their expansion belongs to Section 5.2 of version 2 (datasets and federated partitions); before it, the text says in plain words how client data are split.
 
 ## 5. Labels, floats and formulas
 

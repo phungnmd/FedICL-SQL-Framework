@@ -4,6 +4,8 @@ What stays true whatever the draft says: facts and the bounds of claims.
 It is read before the section is written and when it is checked; remarks
 on the wording of a draft are not kept here.
 
+Section numbers in this file are those of version 1 (1 Introduction, 2 Related work, 3 Method, 4 Experimental setup, 5 Results, 6 Discussion, 7 Conclusion). In version 2 the Method of version 1 is Sections 3 (Preliminaries) and 4 (Method), and Sections 4 to 7 of version 1 are Sections 5 to 8; the subsections of version 2 are in `OUTLINE.md`, section 1. A number already written for version 2 says so.
+
 ## 1. Facts about our work
 
 - Questions that yield no pair. Two classes yield none in any round: questions on databases without rows, and questions whose gold SQL query fails or exceeds the time limit (Section 4.2 prints the two BIRD counts of gold SQL queries over the time limit, 87 and 92). Questions whose samples are all correct or all incorrect yield none in that round only; the two classes are not all the questions without pairs.
@@ -48,7 +50,7 @@ on the wording of a draft are not kept here.
 
 - No research questions (`OUTLINE.md`); the section opens on its subject.
 - Section 3.5 points to Section 4.1 for how the time limit of each benchmark applies to a sample and the gold SQL query, and Section 3.6 to Section 4.2 for the questions on databases without rows.
-- "IID" and "non-IID" in full at first use, in Section 4.2.
+- "IID" and "non-IID" in full at first use, in Section 5.2 of version 2 (datasets and federated partitions).
 - The statistical protocol (exact McNemar test, Holm correction within each table, a test printed in two tables counting in the first, what "significant" means) is defined here once; Sections 5 and 6 rely on it. There is no family of the text: a comparison that no table prints has no p and no significance word (owner, 2026-11-28).
 
 ## 5. Labels, floats and formulas

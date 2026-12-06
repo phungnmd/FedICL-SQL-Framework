@@ -25,10 +25,14 @@ before the other sections; then Preliminaries and Method, Setup,
 Results, Related work, Discussion, Conclusion, Abstract.
 
 A section goes: the writer reads its sources, writes it from its lines
-of the outline, runs `make` and `make lint` and commits; the main
-session reviews it against the checks of section 4 and the sections
-already written and sends a prompt with the fixes, until it approves
-the section; cold read of the PDF; `OUTLINE.md` marks it written. The paper is complete
+of the outline, runs `make` and `make lint` and commits. The main
+session reads the section in the PDF from start to end, as a reader,
+against section 3 of this file and `WRITING_GUIDES.md`, and checks it
+against section 4, `TERMS.md` and the sections already written; it
+sends the writer one prompt with the fixes, and reads again after each
+revision. Before `OUTLINE.md` marks the section written, a cold read of
+its pages against the advisor's guides runs (`cold-session` with
+`prompts/guides.md`) and its findings are placed. The paper is complete
 before it is trimmed.
 
 ## 2. Sources of a section
@@ -97,7 +101,7 @@ response to reviewers, not for writing.
 | Overlap | `make overlap` | five or more words in a row shared with CodeLutra, OpenFedLLM or an example paper, other than a stock phrase or a name |
 | Claims | each claim of the section beside its row of `CLAIMS.md` | a false sentence; a claim beyond its evidence or limit |
 | Cited work | each sentence about a cited paper and each cell of Table 1 beside its fact row | a statement without a fact row |
-| Cold read | `cold-session` skill on the PDF: a section when it is finished, the full draft before sending | nothing; each point is weighed against `JOURNAL_BAR.md`, since the simulated reviewers are stricter than CMC |
+| Cold read | `cold-session` skill on the PDF: a section when it is finished (`prompts/guides.md`, against the advisor's guides), the full draft before sending | nothing; each point is weighed against `JOURNAL_BAR.md`, since the simulated reviewers are stricter than CMC |
 | Submission | `make submit` | a placeholder or a guess |
 
 A fact found by a check goes to `checks/NN_checks.md`, a decision for
