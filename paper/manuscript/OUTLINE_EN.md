@@ -219,7 +219,13 @@ it into federated training with nothing more uploaded by the clients.
   many labeled queries of the model's own. The example of Fig. 1: 10
   samples, 8 correct, 1 incorrect result, 1 execution error, 2 pairs.
   Clients have no preference data, so pairs are built from these
-  samples. Name FedExec-SQL and its two kinds of round; the warm-up
+  samples. One sentence of credit: the local step (pairs labeled by
+  execution, a DPO term plus an NLL term) follows centralized methods
+  that build pairs from execution, citing `tao2024codelutra` and
+  `zhai2025excot`, without comparison; what is new is the federated
+  design: every client samples from the same global model of the round,
+  which is also the common reference, labels are made only at the
+  client, and warm-up rounds come before preference rounds. Name FedExec-SQL and its two kinds of round; the warm-up
   rounds are there so that more questions have a correct sample. LoRA
   appears where it explains why the upload is unchanged: each round a
   client sends one adapter of the same size and one count, as in FedAvg

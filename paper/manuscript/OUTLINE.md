@@ -198,7 +198,12 @@ client không upload thêm gì.
   nên một gold SQL thành nhiều query có label của chính model. Ví dụ
   của Fig. 1: 10 sample, 8 correct, 1 incorrect result, 1 execution
   error, 2 pair. Client không có sẵn preference data, nên pair được ghép
-  từ chính các sample này. Gọi tên FedExec-SQL và hai loại round; warm-up
+  từ chính các sample này. Một câu ghi công: bước local (pair label
+  bằng execution, DPO cộng NLL) theo các method centralized dùng
+  execution để tạo pair, cite `tao2024codelutra`, `zhai2025excot`, không
+  so sánh; phần mới là thiết kế federated: mọi client sample từ cùng
+  global model của round, model đó là reference chung, label chỉ tạo tại
+  client, warm-up trước preference round. Gọi tên FedExec-SQL và hai loại round; warm-up
   round có để nhiều câu hỏi có sample correct hơn. LoRA nêu ở chỗ nó
   giải thích vì sao upload không đổi: mỗi round client gửi một adapter
   cùng kích thước và một số đếm, như FedAvg SFT (số câu hỏi ở SFT
