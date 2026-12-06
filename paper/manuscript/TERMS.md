@@ -55,9 +55,9 @@ samples of one prompt are $Y$.
 | $x$ | the prompt built from $q$, the text of $d$ and any evidence; the same prompt in training, sampling and evaluation | 3.1 |
 | $\pi_{\theta}$ | the model: frozen pretrained model with adapter $\theta$ | 3.1 |
 | $\mathrm{exec}(y, d)$ | the execution result of query $y$ on database $d$ | 3.1 |
-| $\hat{y}_\theta(x)$ | the SQL query decoded from $\pi_\theta$ for $x$ | 3.1 |
-| $\mathrm{EX}(y, y^\star; d)$ | $1$ when the result of $y$ matches that of $y^\star$ on $d$ under the benchmark rule, else $0$ | 3.1 |
-| $\mathcal{D}_{\mathrm{new}}$ | examples on databases unseen in training (the goal, Eq. goal) | 3.1 |
+| $\hat{y}_\theta(x)$ | the output decoded from $\pi_\theta$ for $x$ | 3.1 |
+| $\mathrm{EX}(y, y^\star; d)$ | for a model output $y$: $1$ when the result of the SQL query extracted from $y$ matches that of $y^\star$ on $d$ under the benchmark rule, else $0$ | 3.1 |
+| $\mathcal{D}_{\mathrm{new}}$ | triples $(q, d, y^\star)$ on databases unseen in training (the goal, Eq. goal) | 3.1 |
 | $T$, $T_w$, $t$ | total rounds, warm-up rounds, a round; rounds $T_w + 1, \dots, T$ are preference rounds | 3.1, 4.1 |
 | $\theta^{t}$, $\theta_k^{t}$ | the global adapter after round $t$; the adapter of client $k$ after local training in round $t$ | 3.1, 3.2 |
 | $\pi_{\theta^{t-1}}$ | the round's global model | 4.1 |
