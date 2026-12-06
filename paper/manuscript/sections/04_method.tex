@@ -16,8 +16,7 @@ communication (Section~\ref{sec:aggregation}), and Algorithm~\ref{alg:method}
 \caption{Overview of \method{}. Warm-up rounds run FedAvg SFT on gold SQL,
 whereas preference rounds sample from the global model, label samples by
 executing extracted queries against gold SQL, build preference pairs, and train
-with a DPO-plus-NLL loss. Only LoRA adapters and uploaded counts cross between
-clients and the server.}
+with a DPO-plus-NLL loss.}
 \label{fig:overview}
 \end{figure}
 
@@ -46,10 +45,9 @@ on the \fact{cost.bird.pref1.questions} BIRD training questions of all five
 clients (setup in Section~\ref{sec:setup}), questions with labeled samples
 but no correct sample drop from \fact{warmup.bird.k0.no_correct} under the
 pretrained model to \fact{warmup.bird.k2.no_correct} after
-\setting{rounds.warmup}~warm-up rounds. Setting $T_w = 0$ is valid because the
-initial LoRA adapter contributes a zero update, so $\pi_{\theta^{0}}$ is the
-pretrained model before federated training; Section~\ref{sec:results} compares
-schedules.
+\setting{rounds.warmup}~warm-up rounds. With $T_w = 0$, the preference rounds
+start from the pretrained model, because the LoRA adapter starts as a zero
+update; Section~\ref{sec:results} compares schedules.
 
 \subsection{Sampling from the global model}\label{sec:sampling}
 
@@ -105,8 +103,10 @@ $\mathcal{Q}_k^{t}$, the client draws $M$ samples uniformly at random from
 $Y^{+}(x)$ and $M$ from $Y^{-}(x)$ (without replacement when at least $M$
 exist, with replacement otherwise) and pairs them in draw order. Fixing $M$
 weights qualifying questions equally in a local epoch, while unpaired questions
-contribute to neither loss term in round~$t$. On the same BIRD training
-questions,
+contribute to neither loss term in round~$t$. The gold SQL does not enter a
+pair: both sides are samples of the current global model, so the DPO term
+compares outputs the model actually produces, and the gold SQL remains the
+target of the warm-up rounds. On the same BIRD training questions,
 \fact{cost.bird.pref1.paired_pct}\% of questions (\fact{cost.bird.pref1.paired}
 of \fact{cost.bird.pref1.questions}) yield pairs in the first preference round. In Fig.~\ref{fig:idea}, this gives
 $M = {}$\setting{pref.pairs} pairs: SQL~1 against SQL~2, and SQL~1 against
@@ -126,8 +126,7 @@ question:
 In every preference round, client~$k$ resamples every question in
 $\mathcal{D}_k$ from $\pi_{\theta^{t-1}}$, including unpaired ones,
 and rebuilds $\mathcal{P}_k^{t}$ from the new samples. As the global model
-updates, newly paired questions enter training and the pairs reflect the
-errors of the current global model, without extra communication.
+updates, newly paired questions enter training without extra communication.
 
 \subsection{Local objective}\label{sec:objective}
 
@@ -176,7 +175,8 @@ In step~4 (\textit{Train}, Fig.~\ref{fig:overview}), client~$k$ trains from
 $\theta^{t-1}$ on $\mathcal{P}_k^{t}$ using Eq.~\eqref{eq:dpo} plus a
 token-normalized NLL term on the correct
 sample~\cite{tao2024codelutra,pang2024irpo}, with
-$\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$ fixed in round~$t$. The DPO term scores both full generated outputs, whereas the NLL term scores
+$\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$, the round's global model shared by all
+clients and fixed in round~$t$. The DPO term scores both full generated outputs, whereas the NLL term scores
 only the correct one. Execution labeling (Section~\ref{sec:labeling}) uses only
 the SQL query extracted from an output. For a pair $(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}$, the
 margin, the pair loss and the client loss are
@@ -208,11 +208,7 @@ loss of Eq.~\eqref{eq:round-obj} in preference rounds.
 Only $L_{\mathrm{DPO}}$ uses $y^{-}$, penalizing execution errors and incorrect
 results against $y^{+}$. Because Eq.~\eqref{eq:logratio} depends only on a
 log-ratio difference, $L_{\mathrm{DPO}}$ can fall as $y^{+}$'s likelihood
-drops; the NLL term raises the likelihood of the correct sample. The reference $\pi_{\theta^{t-1}}$ is the round's global model, shared by all
-clients. As in iterative preference
-optimization~\cite{tao2024codelutra,pang2024irpo}, pairs and the reference are
-renewed each round, whereas FedDPO~\cite{ye2024openfedllm} keeps static pairs
-and a fixed reference without an NLL term (Section~\ref{sec:results}).
+drops; the NLL term raises the likelihood of the correct sample.
 
 \subsection{Aggregation and communication}\label{sec:aggregation}
 
@@ -240,10 +236,4 @@ costs in Section~\ref{sec:results}).
 \subsection{Training algorithm}\label{sec:algorithm}
 
 %% P 4.8.1
-Algorithm~\ref{alg:method} combines the warm-up branch
-(lines~\ref{alg:warm-if}--\ref{alg:warm-up}) and the preference branch
-(lines~\ref{alg:pref-else}--\ref{alg:pref-end}) inside one loop over rounds.
-In the preference branch, a client trains and uploads only when
-$\mathcal{P}_k^{t} \neq \emptyset$
-(lines~\ref{alg:nonempty}--\ref{alg:nonempty-end}) and sends no update
-otherwise.
+Algorithm~\ref{alg:method} gives the full procedure of \method{}.

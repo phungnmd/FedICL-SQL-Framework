@@ -372,10 +372,9 @@ another source.
   train locally, the server takes a weighted average (Eq. average).
   Uses `hu2022lora`, `mcmahan2017fedavg`.
 - 3.2.2 FedAvg SFT. The local loss is the token-averaged NLL of the
-  gold SQL (Eq. SFT), weight n_k. Remark that leads into the method:
-  the database enters the loss only through the prompt (the schema, and
-  on Spider three example rows per table); the gold SQL is the target
-  and is not executed; the model generates no query.
+  gold SQL (Eq. SFT), weight n_k. The remark of 1.2 (the gold SQL is
+  not executed) is not repeated; the prompt, including three example
+  rows per table on Spider, is described in Section 5.
 - 3.3.1 DPO. A pair (y+, y-), a reference model, the DPO loss (Eq. DPO)
   and what the loss does. DPO needs pairs and a reference; Section 4
   says where both come from. Uses: `rafailov2023dpo`.
@@ -384,7 +383,8 @@ Must keep:
 
 - Only what the method actually uses. Notation as in v1, table of
   symbols in `TERMS.md`; the objective as in section 2 of this file.
-- The database enters the FedAvg SFT loss only through the prompt; do
+- The database enters the FedAvg SFT loss only through the prompt (said
+  in 1.2 and Fig. 1, not repeated in Section 3); do
   not say "only the schema" (the Spider prompt has three example rows
   per table, `checks/01_checks.md`, section 1). Limit the negative to
   the gold SQL and the model's queries: the gold SQL is not executed and
@@ -442,9 +442,9 @@ with Algorithm 1.
   term that uses incorrect samples, but it constrains only the
   difference of two log-ratios; the NLL term keeps the likelihood of
   correct samples. The reference is the round's global model: every
-  client measures change from the same point and keeps no extra model.
-  Contrast with FedDPO (fixed reference and preference dataset, no NLL
-  term).
+  client measures change from the same point, stated in 4.6.1. No
+  second contrast with FedDPO and no second credit for renewing the
+  pairs: both are in 1.3 (cold read r5).
 - 4.7.1 Aggregation. Clients upload the adapter and the pair count; the
   server averages by pair count (Eq. average with p_k^t), as FedAvg
   weights by the number of local examples.
@@ -452,7 +452,8 @@ with Algorithm 1.
   pairs stay at the client; per-round communication equals FedAvg SFT.
   The extra cost is client computation: generating and executing
   N n_k samples, then one epoch on the pairs; point to 6.4.
-- 4.8.1 Algorithm 1. The text walks through its lines. Uses:
+- 4.8.1 Algorithm 1. One sentence pointing to Algorithm 1; its lines
+  are not retold. Uses:
   `sections/S3_algorithm.tex`, moved here.
 
 Must keep:

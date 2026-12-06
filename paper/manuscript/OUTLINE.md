@@ -339,9 +339,9 @@ Mục tiêu: người đọc có bài toán, notation, và hai thứ method dùn
   train và gửi. Server gửi adapter, client train local, server average
   có trọng số (Eq. average). Dùng `hu2022lora`, `mcmahan2017fedavg`.
 - 3.2.2 FedAvg SFT. Loss local là NLL trung bình theo token của gold
-  SQL (Eq. SFT), trọng số n_k. Nhận xét dẫn vào method: database chỉ
-  vào loss qua prompt (schema, và trên Spider ba row mẫu mỗi bảng);
-  gold SQL là target và không được execute; model không sinh query nào.
+  SQL (Eq. SFT), trọng số n_k. Không nhắc lại nhận xét của 1.2 (gold
+  SQL không được execute); prompt, kể cả ba row mẫu mỗi bảng trên
+  Spider, được mô tả ở Section 5.
 - 3.3.1 DPO. Một pair (y+, y-), reference model,
   loss DPO (Eq. DPO) và loss làm gì. DPO cần pair và reference; Section 4 nói hai
   thứ này đến từ đâu. Dùng: `rafailov2023dpo`.
@@ -350,7 +350,8 @@ Phải giữ:
 
 - Chỉ phần method thật sự dùng. Notation như v1, bảng ký hiệu ở
   `TERMS.md`; objective theo mục 2 của file này.
-- Database vào loss của FedAvg SFT chỉ qua prompt; không nói "chỉ
+- Database vào loss của FedAvg SFT chỉ qua prompt (câu này ở 1.2 và
+  Fig. 1, Section 3 không nhắc lại); không nói "chỉ
   schema" (prompt Spider có ba row mẫu mỗi bảng, `checks/01_checks.md`,
   mục 1). Câu phủ định giới hạn ở gold SQL và query của model: gold SQL
   không được execute, model không sinh query nào; không viết "không
@@ -401,9 +402,9 @@ Algorithm 1.
 - 4.6.2 Vì sao hai term và vì sao reference này. DPO term là term duy
   nhất dùng sample incorrect, nhưng chỉ ràng buộc hiệu của hai
   log-ratio; NLL term giữ likelihood của sample correct. Reference là
-  global model của round: mọi client đo thay đổi từ cùng một điểm và
-  không phải giữ thêm model nào. Đối chiếu với FedDPO
-  (reference và preference dataset cố định, không có NLL term).
+  global model của round, nêu ở 4.6.1 (mọi client dùng chung). Không
+  đối chiếu lại với FedDPO và không ghi công lại việc làm mới pair: cả
+  hai đã ở 1.3 (cold read r5).
 - 4.7.1 Aggregation. Client upload adapter và số pair; server average
   theo số pair (Eq. average với p_k^t), như FedAvg cân theo số example
   local.
@@ -411,7 +412,8 @@ Algorithm 1.
   pair ở lại client; communication mỗi round bằng FedAvg SFT. Chi phí
   thêm là computation ở client: sinh và execute N n_k sample, rồi một
   epoch trên các pair; trỏ tới 6.4.
-- 4.8.1 Algorithm 1. Văn đi qua các dòng của nó. Dùng:
+- 4.8.1 Algorithm 1. Một câu trỏ tới Algorithm 1; không kể lại các
+  dòng của nó. Dùng:
   `sections/S3_algorithm.tex`, chuyển vào đây.
 
 Phải giữ:

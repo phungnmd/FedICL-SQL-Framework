@@ -50,8 +50,6 @@ $F^{t}(\theta)$:
 \end{equation}
 Clients start from the global adapter $\theta^{t-1}$ and train locally to
 $\theta_k^{t}$, which the server averages into $\theta^{t}$.
-Section~\ref{sec:method} specifies $\mathcal{L}_k^{t}$ and $p_k^{t}$ for each
-round of \method{}.
 
 \subsection{Federated averaging with LoRA}\label{sec:fedavg-lora}
 
@@ -77,8 +75,6 @@ $\log \pi_\theta(y^\star \mid x)$ by length $\lvert y^\star \rvert$:
     -\frac{1}{\lvert y^\star \rvert} \log \pi_\theta(y^\star \mid x).
   \label{eq:sft}
 \end{equation}
-Database information enters Eq.~\eqref{eq:sft} only through prompt $x$,
-including up to three example rows per table on Spider.
 
 \subsection{Direct preference optimization}\label{sec:dpo}
 
