@@ -4,7 +4,7 @@
 Text-to-SQL translates natural-language questions into SQL queries over
 relational databases. Spider~\cite{yu2018spider} and BIRD~\cite{li2023bird} are
 the standard benchmarks for this task. Fine-tuned open
-models~\cite{li2024codes,li2025omnisql} keep schemas and questions on premises
+models~\cite{li2025omnisql} keep schemas and questions on premises
 without recurring inference charges~\cite{li2024codes}; in particular, small
 language models of \setting{models.size.min} to \setting{model.size}
 parameters offer fast inference on an organization's own hardware, though they
@@ -87,7 +87,9 @@ warm-up rounds before preference rounds so more questions have a correct
 sample. Each preference communication round is one cycle of sampling, labeling,
 and local training at the clients, with the round's global model as the common
 source of samples and reference so clients train against the same model. Only
-the LoRA adapter and its count leave a client (Section~\ref{sec:method}).
+the LoRA adapter and the number of examples that weights it in the average
+(questions in a warm-up round, pairs in a preference round) leave a client
+(Section~\ref{sec:method}).
 Section~\ref{sec:results} measures the effect of these choices: on BIRD dev,
 removing the warm-up rounds or keeping the pairs and reference of the first
 preference round lowers EX.
@@ -95,15 +97,15 @@ preference round lowers EX.
 after \setting{rounds.total} rounds (\setting{rounds.warmup} warm-up and
 \setting{rounds.pref} preference rounds), \method{} achieves execution accuracy
 (EX) gains of
-\gain{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
-\gain{spider}{fedavg}{4}{k2}{4} points on Spider test over FedAvg SFT,
+\gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
+\gap{spider}{fedavg}{4}{k2}{4} points on Spider test over FedAvg SFT,
 surpassing FedDPO and centralized SFT on the pooled client data. These gains also hold on BIRD when databases
 are spread evenly at random across clients as well as under the skewed main
 partition, with two other base models on Spider test, and on Spider dev,
 Spider-Syn~\cite{gan2021spidersyn}, Spider-Realistic~\cite{deng2021realistic},
 and Spider-DK~\cite{gan2021spiderdk}. On BIRD dev, compared with training on
 the correct samples with the NLL term alone, adding the preference term raises
-EX by \gain{bird}{rft}{4}{k2}{4} points and cuts execution errors from
+EX by \gap{bird}{rft}{4}{k2}{4} points and cuts execution errors from
 \nerr{bird}{rft}{4} to \nerr{bird}{k2}{4}. Over FedAvg SFT, total GPU time over
 \setting{rounds.total} rounds rises by \fact{cost.bird.k2.gpu_extra_pct}\% on
 BIRD and \fact{cost.spider.k2.gpu_extra_pct}\% on Spider, while per-round
