@@ -67,10 +67,9 @@ databases, and compares each result with the gold result, turning one gold SQL
 query into multiple labeled queries of the model's own. Lacking pre-collected
 preference data, each client pairs these correct and incorrect samples directly
 and trains locally with a DPO term and an NLL term, using that global model as
-every client's reference model. Figure~\ref{fig:idea} compares the two
-supervision schemes on one BIRD question: FedAvg SFT learns from the gold SQL
-alone (panel~A), whereas the client executes sampled queries, labels them
-correct or incorrect, and pairs them (panel~B). Following federated fine-tuning
+every client's reference model. Figure~\ref{fig:idea} contrasts FedAvg SFT
+(panel~A) with this supervision on one BIRD question (panel~B). Following
+federated fine-tuning
 with low-rank adaptation
 (LoRA)~\cite{hu2022lora,ye2024openfedllm,kuang2024fsllm}, each client updates
 only a compact adapter atop a frozen backbone and, as in FedAvg SFT, uploads one
@@ -86,10 +85,10 @@ outputs with labels computable only at the client; to our knowledge, \method{}
 is the first federated training method for Text-to-SQL to use this supervision
 (Sections~\ref{sec:related} and~\ref{sec:formulation}). % TODO(v2): update to 2.5 and 3.1 labels when Sections 2 and 3 are rewritten
 \item \textbf{The \method{} framework.} The federated design places FedAvg SFT
-warm-up rounds before preference rounds, runs one communication round per
-sampling, labeling, and training step, and uses the round's global model as the
-common reference across clients, while only the LoRA adapter and its count
-leave a client (Section~\ref{sec:method}; component effects in
+warm-up rounds before preference rounds; each preference communication round
+runs one cycle of sampling, labeling, and training at every client, with the
+round's global model as their common reference, while only the LoRA adapter and
+its count leave a client (Section~\ref{sec:method}; component effects in
 Section~\ref{sec:results}).
 \item \textbf{Empirical evaluation.} After \setting{rounds.total} rounds,
 \method{} raises execution accuracy (EX) over FedAvg SFT by
