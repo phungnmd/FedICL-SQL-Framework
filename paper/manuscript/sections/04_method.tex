@@ -105,10 +105,8 @@ $\mathcal{Q}_k^{t}$, the client draws $M$ samples uniformly at random from
 $Y^{+}(x)$ and $M$ from $Y^{-}(x)$ (without replacement when at least $M$
 exist, with replacement otherwise) and pairs them in draw order. Fixing $M$
 weights qualifying questions equally in a local epoch, while unpaired questions
-contribute to neither loss term in round~$t$. Both sides of a pair are samples
-of the current global model, as in iterative preference
-optimization~\cite{tao2024codelutra,pang2024irpo}, and the gold SQL is the
-target of the warm-up rounds. On the same BIRD training questions,
+contribute to neither loss term in round~$t$. On the same BIRD training
+questions,
 \fact{cost.bird.pref1.paired_pct}\% of questions (\fact{cost.bird.pref1.paired}
 of \fact{cost.bird.pref1.questions}) yield pairs in the first preference round. In Fig.~\ref{fig:idea}, this gives
 $M = {}$\setting{pref.pairs} pairs: SQL~1 against SQL~2, and SQL~1 against
@@ -128,8 +126,8 @@ question:
 In every preference round, client~$k$ resamples every question in
 $\mathcal{D}_k$ from $\pi_{\theta^{t-1}}$, including unpaired ones,
 and rebuilds $\mathcal{P}_k^{t}$ from the new samples. As the global model
-updates, newly paired questions enter training and current errors of
-$\pi_{\theta^{t-1}}$ are targeted without extra communication.
+updates, newly paired questions enter training and the pairs reflect the
+errors of the current global model, without extra communication.
 
 \subsection{Local objective}\label{sec:objective}
 
