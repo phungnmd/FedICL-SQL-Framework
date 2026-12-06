@@ -1,12 +1,11 @@
 \section{Method}\label{sec:method}
 
 %% P 4.0
-\method{} adds client-side execution supervision to federated Text-to-SQL while
-keeping questions, databases, gold SQL, model samples, execution results,
-labels, and pairs at the client. We overview the rounds
-(Section~\ref{sec:overview}), warm-up (Section~\ref{sec:warmup}), the four
-preference steps (Sections~\ref{sec:sampling}--\ref{sec:objective}),
-aggregation (Section~\ref{sec:aggregation}), and Algorithm~\ref{alg:method}
+\method{} adds client-side execution supervision to federated Text-to-SQL. We
+overview the rounds (Section~\ref{sec:overview}), warm-up
+(Section~\ref{sec:warmup}), the four preference steps
+(Sections~\ref{sec:sampling}--\ref{sec:objective}), aggregation and
+communication (Section~\ref{sec:aggregation}), and Algorithm~\ref{alg:method}
 (Section~\ref{sec:algorithm}).
 
 \subsection{Overview}\label{sec:overview}
@@ -17,8 +16,8 @@ aggregation (Section~\ref{sec:aggregation}), and Algorithm~\ref{alg:method}
 \caption{Overview of \method{}. Warm-up rounds run FedAvg SFT on gold SQL,
 whereas preference rounds sample from the global model, label samples by
 executing extracted queries against gold SQL, build preference pairs, and train
-with a DPO-plus-NLL loss. Only LoRA adapters and client counts cross between
-clients and the server; questions, gold SQL, and databases remain local.}
+with a DPO-plus-NLL loss. Only LoRA adapters and uploaded counts cross between
+clients and the server.}
 \label{fig:overview}
 \end{figure}
 
@@ -40,10 +39,10 @@ $M = {}$\setting{pref.pairs}, and \setting{sft.epochs}~local epoch per round.
 
 %% P 4.2.1
 Warm-up rounds ($t = 1, \dots, T_w$) run FedAvg SFT
-(Eq.~\eqref{eq:sft}, Section~\ref{sec:fedavg-lora}), uploading $\theta_k^{t}$
-and $n_k$ for question-weighted averaging (Eq.~\eqref{eq:aggregation}). Warm-up
-improves the availability of correct samples for pairing: on BIRD train
-(\fact{cost.bird.pref1.questions}~questions), questions with labeled samples
+(Eq.~\eqref{eq:sft}, Section~\ref{sec:fedavg-lora}). Warm-up
+improves the availability of correct samples for pairing: with \setting{model}
+on the \fact{cost.bird.pref1.questions} BIRD training questions of all five
+clients, questions with labeled samples
 but no correct sample drop from \fact{warmup.bird.k0.no_correct} under the
 pretrained model to \fact{warmup.bird.k2.no_correct} after
 \setting{rounds.warmup}~warm-up rounds. Setting $T_w = 0$ is valid because the
@@ -59,8 +58,8 @@ samples per question $(q, d, y^\star) \in \mathcal{D}_k$ from
 $\pi_{\theta^{t-1}}(\cdot \mid x)$ at temperature~\setting{pref.t} up to
 \setting{pref.tokens} new tokens, surfacing errors of $\pi_{\theta^{t-1}}$
 rather than errors of an earlier model. For the question of Fig.~\ref{fig:idea},
-$\pi_{\theta^{t-1}}$ generates \setting{pref.samples}~samples (SQL~1, SQL~2,
-SQL~3). Formally,
+$\pi_{\theta^{t-1}}$ generates \setting{pref.samples}~samples, including SQL~1,
+SQL~2, and SQL~3. Formally,
 \begin{equation}
   Y(x) = \{y_1, \dots, y_N\}, \qquad y_i \sim \pi_{\theta^{t-1}}(\cdot \mid x).
   \label{eq:sample}
@@ -104,13 +103,16 @@ In step~3 (\textit{Pair}, Fig.~\ref{fig:overview}), client~$k$ selects
 qualifying questions $\mathcal{Q}_k^{t}$: questions whose database has rows and
 whose $Y^{+}(x)$ and $Y^{-}(x)$ are both non-empty. For each question in
 $\mathcal{Q}_k^{t}$, keeping repeated samples separate, the client draws $M$
-samples independently and uniformly from $Y^{+}(x)$ and $M$ from $Y^{-}(x)$
-(without replacement when at least $M$ exist, with replacement otherwise) and
-pairs them in draw order. Fixing $M$ weights qualifying questions equally in a
-local epoch, while unpaired questions contribute to neither loss term in
-round~$t$. On BIRD train, \fact{cost.bird.pref1.paired_pct}\% of questions
-(\fact{cost.bird.pref1.paired} of \fact{cost.bird.pref1.questions}) yield pairs
-in the first preference round. In Fig.~\ref{fig:idea}, this gives
+samples uniformly at random from $Y^{+}(x)$ and $M$ from $Y^{-}(x)$ (without
+replacement when at least $M$ exist, with replacement otherwise) and pairs them
+in draw order. Fixing $M$ weights qualifying questions equally in a local epoch,
+while unpaired questions contribute to neither loss term in round~$t$. A
+question whose samples are all correct gives no incorrect sample to train
+against, a question with no correct sample has no preferred sample, and every
+question was trained on its gold SQL in the warm-up rounds. With \setting{model}
+on the BIRD training questions of all five clients,
+\fact{cost.bird.pref1.paired_pct}\% of questions (\fact{cost.bird.pref1.paired}
+of \fact{cost.bird.pref1.questions}) yield pairs in the first preference round. In Fig.~\ref{fig:idea}, this gives
 $M = {}$\setting{pref.pairs} pairs: SQL~1 against SQL~2, and SQL~1 against
 SQL~3. Formally, $\mathcal{P}_k^{t}$ is the multiset of $M$ drawn pairs per
 question:
@@ -148,14 +150,15 @@ margin, the pair loss and the client loss are
     - \log \frac{\pi_\theta(y^{-} \mid x)}{\pi_{\theta^{t-1}}(y^{-} \mid x)}
   \right],
   \label{eq:logratio} \\
-  \ell(\theta) &= -\log \sigma(m_\theta)
+  \ell(\theta; x, y^{+}, y^{-}) &= -\log \sigma(m_\theta)
     - \frac{\lambda}{\lvert y^{+} \rvert} \log \pi_\theta(y^{+} \mid x),
   \label{eq:loss} \\
   \mathcal{L}_k^{t}(\theta) &= \frac{1}{\lvert\mathcal{P}_k^{t}\rvert}
-    \sum_{(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}} \ell(\theta),
+    \sum_{(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}}
+    \ell(\theta; x, y^{+}, y^{-}),
   \label{eq:client-obj}
 \end{align}
-where the two terms of $\ell(\theta)$ are $L_{\mathrm{DPO}}$ and
+where the two terms of $\ell$ are $L_{\mathrm{DPO}}$ and
 $\lambda L_{\mathrm{NLL}}$, log-probabilities in
 $m_\theta$ are summed over each sample's tokens, $\lvert y^{+} \rvert$ is the
 token length of $y^{+}$, $\beta > 0$ (default~\setting{pref.beta}),
@@ -205,7 +208,7 @@ FedDPO~\cite{ye2024openfedllm} (static pairs, fixed reference, no NLL),
       \EndIf \label{alg:nonempty-end}
     \EndIf \label{alg:pref-end}
   \EndFor
-  \State compute normalized weights $p_k^{t}$ from the client counts ($n_k$ if
+  \State compute normalized weights $p_k^{t}$ from the uploaded counts ($n_k$ if
     $t \le T_w$, $\lvert\mathcal{P}_k^{t}\rvert$ otherwise, with $p_k^{t} = 0$
     for clients without pairs) and average the received adapters via
     Eq.~\eqref{eq:aggregation} \label{alg:agg}
@@ -216,12 +219,15 @@ FedDPO~\cite{ye2024openfedllm} (static pairs, fixed reference, no NLL),
 
 %% P 4.7.1
 Each client with $\mathcal{P}_k^{t} \neq \emptyset$ uploads $\theta_k^{t}$ and
-pair count $\lvert\mathcal{P}_k^{t}\rvert$; a client with
+its number of preference pairs $\lvert\mathcal{P}_k^{t}\rvert$; a client with
 $\mathcal{P}_k^{t} = \emptyset$ skips local training, sends no update, and
-contributes a zero pair count ($p_k^{t} = 0$). The server computes normalized
-weights $p_k^{t}$ from the counts ($n_k$ in warm-up,
-$\lvert\mathcal{P}_k^{t}\rvert$ in preference rounds) and averages the received
-adapters via Eq.~\eqref{eq:aggregation}, matching FedAvg's count weighting.
+receives weight $p_k^{t} = 0$. The server normalizes the uploaded counts ($n_k$
+in warm-up, $\lvert\mathcal{P}_k^{t}\rvert$ in preference rounds) to obtain
+$p_k^{t}$ and averages the received adapters via Eq.~\eqref{eq:aggregation}.
+Weighting preference rounds by the number of pairs weights each client by its
+number of local training examples, as FedAvg does; Section~\ref{sec:results}
+compares this weighting against weighting by the number of questions and equal
+weights.
 
 %% P 4.7.2
 Questions, databases, gold SQL, samples, execution results, labels, and pairs
@@ -234,11 +240,10 @@ costs in Section~\ref{sec:results}).
 \subsection{Training algorithm}\label{sec:algorithm}
 
 %% P 4.8.1
-Algorithm~\ref{alg:method} summarizes the loop. After broadcasting
-$\theta^{t-1}$ (line~\ref{alg:bcast}), clients take one of two branches:
-warm-up rounds (lines~\ref{alg:warm-if}--\ref{alg:warm-up}) run FedAvg SFT,
-while preference rounds (lines~\ref{alg:pref-else}--\ref{alg:pref-end}) sample,
-label, and pair, training and uploading only if $\mathcal{P}_k^{t} \neq
-\emptyset$ (lines~\ref{alg:nonempty}--\ref{alg:nonempty-end}) and sending no
-update otherwise. Line~\ref{alg:agg} computes the weights and averages the
-received adapters via Eq.~\eqref{eq:aggregation}.
+Algorithm~\ref{alg:method} combines the warm-up branch
+(lines~\ref{alg:warm-if}--\ref{alg:warm-up}) and the preference branch
+(lines~\ref{alg:pref-else}--\ref{alg:pref-end}) inside one loop over rounds.
+In the preference branch, a client trains and uploads only when
+$\mathcal{P}_k^{t} \neq \emptyset$
+(lines~\ref{alg:nonempty}--\ref{alg:nonempty-end}) and sends no update
+otherwise.

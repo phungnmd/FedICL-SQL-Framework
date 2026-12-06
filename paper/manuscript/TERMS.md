@@ -78,7 +78,7 @@ samples of one prompt are $Y$.
 | $m_\theta$ | the margin of a pair against $\pi_{\theta^{t-1}}$, log-probabilities summed over tokens | 4.6 |
 | $L_{\mathrm{NLL}}$ | the token-normalized NLL of $y^{+}$ | 4.6 |
 | $\lambda$ | the weight of the NLL term | 4.6 |
-| $\ell(\theta)$ | the loss of one pair, $L_{\mathrm{DPO}} + \lambda L_{\mathrm{NLL}}$ | 4.6 |
+| $\ell(\theta; x, y^{+}, y^{-})$ | the loss of one pair, $L_{\mathrm{DPO}} + \lambda L_{\mathrm{NLL}}$ | 4.6 |
 
 ## Lab words
 

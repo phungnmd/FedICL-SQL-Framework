@@ -19,15 +19,16 @@ trained and communicated.
 
 %% P 3.1.2
 Let $\mathrm{exec}(y, d)$ be the execution result of query $y$ on $d$, and
-$\hat{y}_\theta(x)$ the SQL decoded from $\pi_\theta$ for $x$. Execution
-accuracy sets $\mathrm{EX}(\hat{y}_\theta(x), y^\star; d) = 1$ when
-$\mathrm{exec}(\hat{y}_\theta(x), d)$ matches $\mathrm{exec}(y^\star, d)$
-under the benchmark's comparison rule, and $0$ otherwise. The goal is an
-adapter $\theta^\star$ maximizing expected EX over a distribution
-$\mathcal{D}_{\mathrm{new}}$ of $(x, d, y^\star)$ on unseen databases:
+$\hat{y}_\theta(x)$ the output decoded from $\pi_\theta$ for $x$. For a model
+output $y$, execution accuracy $\mathrm{EX}(y, y^\star; d)$ compares the
+execution result on $d$ of the SQL query extracted from $y$ with
+$\mathrm{exec}(y^\star, d)$ under the benchmark's comparison rule, taking value
+$1$ on a match and $0$ otherwise. The goal is an adapter $\theta^\star$
+maximizing expected EX over a distribution $\mathcal{D}_{\mathrm{new}}$ of
+triples $(q, d, y^\star)$ on unseen databases, with prompt $x$:
 \begin{equation}
   \theta^\star = \operatorname*{arg\,max}_{\theta}
-    \mathbb{E}_{(x, d, y^\star) \sim \mathcal{D}_{\mathrm{new}}}
+    \mathbb{E}_{(q, d, y^\star) \sim \mathcal{D}_{\mathrm{new}}}
     \left[\mathrm{EX}\bigl(\hat{y}_\theta(x), y^\star; d\bigr)\right].
   \label{eq:goal}
 \end{equation}
@@ -58,9 +59,9 @@ reference (Section~\ref{sec:method}).
 LoRA~\cite{hu2022lora} adds trainable low-rank matrices to selected linear
 layers of the frozen pretrained model. In each FedAvg~\cite{mcmahan2017fedavg}
 round $t$, the server broadcasts $\theta^{t-1}$; client $k$ trains locally to
-$\theta_k^{t}$ and uploads it with a count: its question count $n_k$ in an SFT
-round, or its preference pair count $\lvert\mathcal{P}_k^{t}\rvert$ in a
-preference round. The server normalizes these counts to obtain $p_k^{t}$
+$\theta_k^{t}$ and uploads it with a count: its number of questions $n_k$ in an
+SFT round, or its number of preference pairs $\lvert\mathcal{P}_k^{t}\rvert$ in
+a preference round. The server normalizes these counts to obtain $p_k^{t}$
 ($n_k / \sum_{j=1}^{K} n_j$ or
 $\lvert\mathcal{P}_k^{t}\rvert / \sum_{j=1}^{K} \lvert\mathcal{P}_j^{t}\rvert$)
 and averages the adapters:

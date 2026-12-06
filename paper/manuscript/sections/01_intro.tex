@@ -2,7 +2,8 @@
 
 %% P 1.1
 Text-to-SQL translates natural-language questions into SQL queries over
-relational databases~\cite{yu2018spider,li2023bird}. Fine-tuned open
+relational databases, as evaluated on benchmarks such as
+Spider~\cite{yu2018spider} and BIRD~\cite{li2023bird}. Fine-tuned open
 models~\cite{li2024codes,li2025omnisql} keep schemas and questions on premises
 without recurring inference charges~\cite{li2024codes}; in particular, small
 language models (SLMs) of \setting{models.size.min} to \setting{model.size}
@@ -33,8 +34,9 @@ rerank candidates with a verifier trained on gold-result
 labels~\cite{ni2023lever}, as rewards in reinforcement
 learning~\cite{papicchio2025think2sql,yao2026arctic}, or to build preference
 pairs for preference optimization~\cite{tao2024codelutra,zhai2025excot}. Prior
-federated Text-to-SQL trains only with SFT on gold SQL without executing model
-outputs~\cite{zhang2023fl4sp}, and federated direct preference optimization
+work on federated Text-to-SQL trains the model only with SFT on gold SQL without
+executing model outputs~\cite{zhang2023fl4sp}, and federated direct preference
+optimization
 (FedDPO) in OpenFedLLM~\cite{ye2024openfedllm} applies direct preference
 optimization (DPO)~\cite{rafailov2023dpo} to static preference datasets with a
 fixed reference model and no NLL term. None of these methods trains a shared
@@ -80,19 +82,22 @@ at each client turns one gold SQL query into multiple correct and incorrect
 outputs with labels computable only at the client; to our knowledge, \method{}
 is the first federated training method for Text-to-SQL to use this supervision
 (Sections~\ref{sec:related} and~\ref{sec:formulation}). % TODO(v2): update to 2.5 and 3.1 labels when Sections 2 and 3 are rewritten
-\item \textbf{The \method{} framework.} Warm-up uses FedAvg SFT. In each
-preference round, every client samples queries from the global model, labels
-them by execution, and rebuilds preference pairs. Each client trains with a DPO
-term on the preference pairs and an NLL term on the correct samples. The
-round's global model serves as the DPO reference. The server averages LoRA
-adapters by pair count (Section~\ref{sec:method}).
+\item \textbf{The \method{} framework.} Preference rounds start from FedAvg SFT
+warm-up rounds, which give more questions a correct sample. Each preference
+round is one communication round of sampling, execution labeling, pairing, and
+local training with a DPO term and an NLL term for all clients, using the
+round's global model as their common reference model. Only the LoRA adapter and
+its count leave a client, and the server averages adapters weighted by the
+number of questions in warm-up and by the number of preference pairs in
+preference rounds (Section~\ref{sec:method}; component effects in
+Section~\ref{sec:results}).
 \item \textbf{Empirical evaluation.} After \setting{rounds.total} rounds,
 \method{} raises execution accuracy (EX) over FedAvg SFT by
 \gain{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
 \gain{spider}{fedavg}{4}{k2}{4} points on Spider test, surpassing FedDPO and
-centralized SFT on pooled client data, with gains holding under an IID partition
-as well as the main heterogeneous partition, other base models, and Spider
-evaluation sets. On BIRD dev, adding the preference term cuts execution errors
+centralized SFT on pooled client data, with gains holding when client data are
+split evenly or unevenly across clients, with other base models, and on Spider
+dev and its Syn, Realistic, and DK variants. On BIRD dev, adding the preference term cuts execution errors
 from \nerr{bird}{rft}{4} to \nerr{bird}{k2}{4} compared with learning from
 correct samples alone. Client computation rises while per-round communication
 stays unchanged (Section~\ref{sec:results}). Code, client splits, and
