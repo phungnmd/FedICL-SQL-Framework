@@ -386,9 +386,10 @@ Where the paper mentions CodeLutra, and nowhere else:
 
 | Place | What |
 |---|---|
+| Introduction, paragraph 1.3 | a citation among the centralized uses of execution, which names the shared local step (pairs from execution, DPO plus a likelihood term, pairs rebuilt each iteration) as prior work; no comparison (owner, 2026-12-06) |
 | Section 2.2, in the text | what it does and where this method differs, at full size and once. Table 1 lists the federated methods only (owner, 2026-11-28) |
-| Section 3.7, at the objective | a citation, no sentence of comparison |
-| Section 4.5 | one sentence: the settings of the preference rounds that follow it, and two pairs per question beside its ten |
+| Section 4.6 (local objective) | citations at the NLL term and at the renewal of pairs and reference each round; no sentence of comparison |
+| Section 5 (implementation) | one sentence: the settings of the preference rounds that follow it, and two pairs per question beside its ten |
 
 OpenFedLLM (arXiv
 2402.06954) runs DPO inside FedAvg with fixed pairs and a reference fixed

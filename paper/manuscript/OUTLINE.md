@@ -184,7 +184,10 @@ client không upload thêm gì.
 - 1.3 Gap. Mỗi hướng nói theo cách nó dùng execution: rerank lúc
   inference bằng kết quả chạy của candidate và một verifier được train
   với nhãn từ kết quả của gold SQL; reinforcement learning lấy kết quả
-  chạy làm reward; preference optimization ghép pair theo kết quả chạy.
+  chạy làm reward; preference optimization ghép pair theo kết quả chạy,
+  train bằng DPO cộng likelihood term và ghép lại pair từ model hiện
+  tại mỗi vòng (`tao2024codelutra`, `zhai2025excot`, `pang2024irpo`).
+  Đây là chỗ duy nhất của Intro nêu prior work này; 1.4 không nhắc lại.
   Gọi chúng là method centralized; không thêm khẳng định chung về nơi
   hay cách chúng tạo nhãn.
   Federated Text-to-SQL đã có chỉ train bằng SFT; federated DPO train
@@ -198,10 +201,8 @@ client không upload thêm gì.
   nên một gold SQL thành nhiều query có label của chính model. Ví dụ
   của Fig. 1: 10 sample, 8 correct, 1 incorrect result, 1 execution
   error, 2 pair. Client không có sẵn preference data, nên pair được ghép
-  từ chính các sample này. Một câu nêu prior work: bước local (pair
-  label bằng execution, DPO cộng NLL) cũng có ở các method centralized
-  dùng execution để tạo pair, viết trung tính ("as in"), cite `tao2024codelutra`, `zhai2025excot`, không
-  so sánh; phần mới là thiết kế federated: mọi client sample từ cùng
+  từ chính các sample này. Bước local đã được nêu là prior work ở 1.3, không nhắc
+  lại; phần mới là thiết kế federated: mọi client sample từ cùng
   global model của round, model đó là reference chung, label chỉ tạo tại
   client, warm-up trước preference round. Gọi tên FedExec-SQL và hai loại round; warm-up
   round có để nhiều câu hỏi có sample correct hơn. LoRA nêu ở chỗ nó

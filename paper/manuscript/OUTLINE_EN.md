@@ -203,7 +203,10 @@ it into federated training with nothing more uploaded by the clients.
   inference-time reranking by the candidates' execution results and a
   verifier trained with labels from the gold result; reinforcement
   learning with execution results as the reward; preference
-  optimization with pairs built from execution results. Call them
+  optimization with pairs built from execution results, trained with DPO
+  plus a likelihood term and rebuilt from the current model at each
+  iteration (`tao2024codelutra`, `zhai2025excot`, `pang2024irpo`), the one
+  place in the Introduction for that prior work. Call them
   centralized methods; add no general claim on where or how they create
   their labels. Existing federated Text-to-SQL trains only with SFT; federated
   DPO trains on a fixed preference dataset with a fixed reference and no
@@ -219,12 +222,8 @@ it into federated training with nothing more uploaded by the clients.
   many labeled queries of the model's own. The example of Fig. 1: 10
   samples, 8 correct, 1 incorrect result, 1 execution error, 2 pairs.
   Clients have no preference data, so pairs are built from these
-  samples. One sentence on prior work: the local step (pairs labeled by
-  execution, a DPO term plus an NLL term) also appears in centralized
-  methods that build pairs from execution, in neutral words ("as in"),
-  citing `tao2024codelutra` and
-  `zhai2025excot`, without comparison; what is new is the federated
-  design: every client samples from the same global model of the round,
+  samples. The local step is named as prior work in 1.3 and not repeated;
+  what is new is the federated design: every client samples from the same global model of the round,
   which is also the common reference, labels are made only at the
   client, and warm-up rounds come before preference rounds. Name FedExec-SQL and its two kinds of round; the warm-up
   rounds are there so that more questions have a correct sample. LoRA
