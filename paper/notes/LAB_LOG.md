@@ -18,6 +18,10 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   3 and 4 rounds; on BIRD at 4 rounds its effect is 0.65 (p 0.41), so
   B3 stays Spider only. The three-round block of Table 4 stays (same
   samples and pairs for the loss variants).
+- Owner, same day: the text reads the ablation table as observed
+  differences, as published ablations do; removing the NLL term lowers
+  EX on both benchmarks (BIRD 0.65, Spider 1.35). B3 updated; no test
+  is printed for ablation rows.
 - `make numbers`: no row missing. Seeds 1 and 2 still run (FedAvg SFT
   seed 1 at round 2).
 - Added to `paper_numbers.py`: the 95% interval of the gain that
