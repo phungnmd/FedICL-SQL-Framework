@@ -4,6 +4,27 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-07: last cells of Tables 2 and 4 (`fedicl-sql` `da09c487`)
+
+| Row, 4 rounds | EX | Against the method | Errors / incorrect results |
+|---|---|---|---|
+| Method, alpha 0.5, 10 clients, BIRD dev | 46.74 | +5.28 over FedAvg SFT 41.46 (159/78, p 1.6e-7) | 144 / 673 |
+| No NLL term, BIRD dev | 48.11 | -0.65 (55/65, p 0.41) | 141 / 655 |
+| No NLL term, Spider test | 76.85 | -1.35 (51/80, p 0.014) | 116 / 381 |
+| No preference term, Spider test | 76.94 | -1.26 (67/94, p 0.04) | 126 / 369 |
+
+- The preference term lowers execution errors on both benchmarks at 4
+  rounds too (Spider 126 against 84). The NLL term matters on Spider at
+  3 and 4 rounds; on BIRD at 4 rounds its effect is 0.65 (p 0.41), so
+  B3 stays Spider only. The three-round block of Table 4 stays (same
+  samples and pairs for the loss variants).
+- `make numbers`: no row missing. Seeds 1 and 2 still run (FedAvg SFT
+  seed 1 at round 2).
+- Added to `paper_numbers.py`: the 95% interval of the gain that
+  resamples databases (10,000 draws, seed 0; BIRD dev [4.06, 8.83],
+  Spider test [1.78, 5.26]) and Table S7, the samples and training
+  questions of each preference round by label and kind.
+
 ## 2026-12-07: Section 5.2.1 drops the sentence on where settings were fixed
 
 - Decision (owner): "We fixed all settings on Spider and chose none on

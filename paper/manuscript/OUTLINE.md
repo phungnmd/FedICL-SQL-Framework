@@ -703,12 +703,9 @@ sửa dòng claim trong `CLAIMS.md`, rồi xóa dòng khỏi bảng này.
 
 | Số | Line trong queue | Dùng ở | Claim | Trạng thái |
 |---|---|---|---|---|
-| Method sau 4 round, alpha = 0.5, 10 client, BIRD dev (FedAvg SFT đã có) | `bird_a05k10_k2` | Table 3; đoạn 6.2.1 | D3 | trong queue |
-| No NLL term sau 4 round, BIRD dev | `bird_nonll` | Table 5; đoạn 6.3.3 | B3 | trong queue |
-| No NLL term sau 4 round, Spider test | `nonll/round_2` | Table 5; đoạn 6.3.3 | B3 | trong queue |
-| No preference term sau 4 round, Spider test | `rft/round_2` | Table 5; đoạn 6.3.3 | B4 | trong queue |
 | FedAvg SFT và method sau 4 round với training seed 1 và 2, BIRD dev | `bird_sft_s1`, `bird_k2_s1`, `bird_sft_s2`, `bird_k2_s2` | ý ở đoạn 6.1.1 (gain của từng seed), một bảng mới ở Supplementary, câu về seed ở đoạn 5.5.2. Chưa có bảng trong `tools/paper_numbers.py`, nên chưa hiện trong `missing.txt` | A1; limit 2 | trong queue |
 
-Khi ba ô của Table 5 về, xét phần nào của block 3 round cần giữ để
-đọc ablation loss ở 6.3.3. Đối chiếu preference rounds tại một site
-thuộc 7.2.
+Ba ô của Table 5 đã về (2026-12-07). Block 3 round được giữ: ở 3 round
+hai biến thể loss train trên cùng sample và pair, nên đoạn 6.3.3 đọc
+loss ở đó trước, rồi đến số sau 4 round. Đối chiếu preference rounds
+tại một site thuộc 7.2.

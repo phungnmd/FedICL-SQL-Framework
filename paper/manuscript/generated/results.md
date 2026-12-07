@@ -32,19 +32,16 @@ Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn củ
 - Label ở client tốt lên giữa hai preference round, ở mọi client: tỷ lệ sample correct tăng 18.0 đến 22.9 điểm (BIRD), 10.5 đến 13.8 (Spider); tỷ lệ execution error giảm 23.5 đến 29.4 và 7.5 đến 12.3 (C6; mục 10).
 - Training setting của preference round không giải thích gain: so với FedAvg SFT train với setting đó, method vẫn +5.67 (BIRD) và +3.12 (Spider) sau 4 round (B9; mục 5).
 - Warm-up round: sample từ pretrained model để 4,035 câu hỏi BIRD không có sample correct nào (không ghép được pair), sau 2 warm-up round còn 2,698. Bỏ warm-up round: BIRD dev -3.06; Spider test EX 78.02 so với 78.20, TS trên Spider dev -3.20 (B5; mục 5, mục 8).
-- Hai term của loss. Bỏ preference term (chỉ NLL trên sample correct): BIRD -3.52, execution error 228 so với 128. Bỏ NLL term, sau một preference round: Spider 73.59 so với 77.46, dưới điểm xuất phát FedAvg SFT round 2 (74.10); BIRD -1.24. Bản không NLL term sau 4 round: BIRD --, Spider -- (B3, B4; mục 5).
+- Hai term của loss. Bỏ preference term (chỉ NLL trên sample correct): BIRD -3.52, execution error 228 so với 128. Bỏ NLL term, sau một preference round: Spider 73.59 so với 77.46, dưới điểm xuất phát FedAvg SFT round 2 (74.10); BIRD -1.24. Bản không NLL term sau 4 round: BIRD 48.11, Spider 76.85 (B3, B4; mục 5).
 - Làm mới pair và reference mỗi round: giữ pair và reference của preference round đầu thì BIRD -2.61, Spider -0.18. Preference round thứ hai thêm +2.54 (BIRD) và +0.74 (Spider) (B1, B2; mục 4, mục 5).
 - Aggregation: đổi trọng số average sang theo số câu hỏi hoặc bằng nhau dịch EX tối đa 0.20 (BIRD) và 0.52 (Spider). Preference round ở một site (không aggregation) trên Spider: 78.95 so với 78.20 federated (B6, B7, C7; mục 5, mục 10).
-- Gain so với FedAvg SFT trên partition khác của BIRD: IID +5.87, alpha 0.5, 5 client +4.57, alpha 0.5, 10 client -- (D3; mục 6).
+- Gain so với FedAvg SFT trên partition khác của BIRD: IID +5.87, alpha 0.5, 5 client +4.57, alpha 0.5, 10 client +5.28 (D3; mục 6).
 - Gain trên model khác (Spider test): Qwen2.5-Coder-0.5B +2.10, DeepSeek-Coder-1.3B +5.40 (D1, D2; mục 7).
 - Gain trên Spider dev và ba biến thể: EX +2.51 đến +3.92 trên cả bốn set, TS +2.42 đến +3.67 trên ba set có suite (D4; mục 8).
 - Chi phí: communication không đổi, cùng một adapter 73.9 MB mỗi client mỗi round ở cả hai loại round. GPU time của 4 round: 879 so với 692 phút trên BIRD (+27%), 555 so với 496 trên Spider (+12%); thời gian label trên CPU báo riêng (E1, E2; mục 11 `cost`).
 
 ### Còn chờ
 
-- `nonll` sau 4 round: BIRD dev, Spider test
-- `rft` sau 4 round: Spider test
-- `k2_a05k10` sau 4 round: BIRD dev
 - `fedavg` sau 4 round, seed 1: BIRD dev
 - `k2` sau 4 round, seed 1: BIRD dev
 - `fedavg` sau 4 round, seed 2: BIRD dev
@@ -219,7 +216,7 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `k2` |  |  |  | 46.22 | 48.76 |
 | `k0` |  | 41.85 |  | 45.31 | 45.70 |
 | `fixed` |  |  |  |  | 46.15 |
-| `nonll` |  |  |  |  | -- |
+| `nonll` |  |  |  |  | 48.11 |
 | `rft` |  |  |  | 44.39 | 45.24 |
 | `fedavgp` |  |  |  | 43.16 | 43.09 |
 | `reaggq` |  |  |  | 46.22 |  |
@@ -229,7 +226,7 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `fedavg_a05` |  |  |  |  | 44.65 |
 | `k2_a05` |  |  |  |  | 49.22 |
 | `fedavg_a05k10` |  |  |  |  | 41.46 |
-| `k2_a05k10` |  |  |  |  | -- |
+| `k2_a05k10` |  |  |  |  | 46.74 |
 | `k0gold` |  | 39.24 |  |  |  |
 
 ### Spider test
@@ -244,8 +241,8 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `k0` |  |  |  | 77.69 | 78.02 |  |
 | `k3` |  |  |  |  | 77.97 |  |
 | `fixed` |  |  |  |  | 78.02 |  |
-| `nonll` |  |  |  |  | -- |  |
-| `rft` |  |  |  | 75.87 | -- |  |
+| `nonll` |  |  |  |  | 76.85 |  |
+| `rft` |  |  |  | 75.87 | 76.94 |  |
 | `fedavgp` |  |  |  | 75.45 | 75.08 |  |
 | `pooled` |  |  |  |  | 78.95 |  |
 | `reaggq` |  |  |  | 77.78 |  |  |
@@ -316,7 +313,7 @@ Mỗi dòng bỏ hoặc thay một phần của method, so ở cùng tổng số
 | `fedavgp` | 43.09 | 36.83 | 228 | 645 | -5.67 | 62 | 149 | 1.9e-9 |
 | `feddpo` | 45.50 | 37.61 | 139 | 697 | -3.26 | 59 | 109 | 1.4e-4 |
 | `fixed` | 46.15 | 39.05 | 91 | 735 | -2.61 | 45 | 85 | 5.7e-4 |
-| `nonll` | -- | -- | -- | -- | -- | -- | -- | -- |
+| `nonll` | 48.11 | -- | 141 | 655 | -0.65 | 55 | 65 | 0.41 |
 | `rft` | 45.24 | 38.20 | 228 | 612 | -3.52 | 60 | 114 | 5.2e-5 |
 | `k0` | 45.70 | 37.87 | 160 | 673 | -3.06 | 89 | 136 | 0.0021 |
 
@@ -342,8 +339,8 @@ Mỗi dòng bỏ hoặc thay một phần của method, so ở cùng tổng số
 | `fedavgp` | 75.08 | -- | 175 | 360 | -3.12 | 74 | 141 | 5.7e-6 |
 | `feddpo` | 73.31 | 64.51 | 163 | 410 | -4.89 | 61 | 166 | 2.1e-12 |
 | `fixed` | 78.02 | 69.12 | 97 | 375 | -0.18 | 54 | 58 | 0.78 |
-| `nonll` | -- | -- | -- | -- | -- | -- | -- | -- |
-| `rft` | -- | -- | -- | -- | -- | -- | -- | -- |
+| `nonll` | 76.85 | -- | 116 | 381 | -1.35 | 51 | 80 | 0.014 |
+| `rft` | 76.94 | -- | 126 | 369 | -1.26 | 67 | 94 | 0.04 |
 | `pooled` | 78.95 | 70.47 | 79 | 373 | +0.75 | 97 | 81 | 0.26 |
 | `k0` | 78.02 | 68.56 | 69 | 403 | -0.18 | 116 | 120 | 0.85 |
 | `k3` | 77.97 | 70.33 | 112 | 361 | -0.23 | 68 | 73 | 0.74 |
@@ -370,7 +367,7 @@ FedAvg SFT và method sau 4 round trên từng partition của train set; Δ là
 | BIRD dev | alpha 0.1, 5 client | 42.57 | 48.76 | +6.19 | 153 | 58 | 4.6e-11 |
 | BIRD dev | IID, 5 client | 42.50 | 48.37 | +5.87 | 160 | 70 | 2.8e-9 |
 | BIRD dev | alpha 0.5, 5 client | 44.65 | 49.22 | +4.57 | 141 | 71 | 1.7e-6 |
-| BIRD dev | alpha 0.5, 10 client | 41.46 | -- | -- | -- | -- | -- |
+| BIRD dev | alpha 0.5, 10 client | 41.46 | 46.74 | +5.28 | 159 | 78 | 1.6e-7 |
 | Spider test | alpha 0.1, 5 client | 74.71 | 78.20 | +3.49 | 150 | 75 | 6.4e-7 |
 
 ## 7. Model khác
@@ -423,11 +420,11 @@ Sample của labeling step: từ model lúc bắt đầu preference round (Start
 
 | Client | Questions | Không có row | Yield pairs 1 | Pairs 1 | Yield pairs 2 | Pairs 2 | Correct % Start | After | No pref. | Err % Start | After | No pref. |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 1 | 895 | 0 | 457 | 914 | 167 | 334 | 74.5 | 85.0 |  | 12.7 | 4.3 |  |
-| 2 | 1,542 | 0 | 821 | 1,642 | 327 | 654 | 75.2 | 85.9 |  | 11.0 | 3.5 |  |
-| 3 | 2,009 | 111 | 1,124 | 2,248 | 467 | 934 | 67.9 | 81.7 |  | 14.1 | 4.3 |  |
-| 4 | 3,479 | 1,648 | 1,178 | 2,356 | 548 | 1,096 | 71.0 | 84.4 |  | 18.9 | 6.6 |  |
-| 5 | 734 | 0 | 433 | 866 | 168 | 336 | 71.5 | 84.4 |  | 13.7 | 5.6 |  |
+| 1 | 895 | 0 | 457 | 914 | 167 | 334 | 74.5 | 85.0 | 78.7 | 12.7 | 4.3 | 9.2 |
+| 2 | 1,542 | 0 | 821 | 1,642 | 327 | 654 | 75.2 | 85.9 | 79.8 | 11.0 | 3.5 | 8.1 |
+| 3 | 2,009 | 111 | 1,124 | 2,248 | 467 | 934 | 67.9 | 81.7 | 73.8 | 14.1 | 4.3 | 10.0 |
+| 4 | 3,479 | 1,648 | 1,178 | 2,356 | 548 | 1,096 | 71.0 | 84.4 | 76.7 | 18.9 | 6.6 | 13.7 |
+| 5 | 734 | 0 | 433 | 866 | 168 | 336 | 71.5 | 84.4 | 76.6 | 13.7 | 5.6 | 9.9 |
 
 ## 11. Số đếm và chi phí
 
@@ -598,6 +595,10 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `clients.spider.error_fall_min` | 7.5 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
 | `clients.spider.n` | 5 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
 | `clients.spider.no_rows_none` | 3 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1 |
+| `clients.spider.rft.correct_gain_max` | 5.9 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
+| `clients.spider.rft.correct_gain_min` | 4.2 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
+| `clients.spider.rft.error_fall_max` | 5.2 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
+| `clients.spider.rft.error_fall_min` | 2.9 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
 
 ### weights: Trọng số của server average: EX dịch tối đa bao nhiêu
 
@@ -707,11 +708,16 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 
 | Tên | Giá trị | Nguồn |
 | --- | ---: | --- |
+| `bydb.bird.ci_high` | 8.83 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
+| `bydb.bird.ci_low` | 4.06 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `bydb.bird.databases` | 11 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `bydb.bird.gain` | 10 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `bydb.bird.loo_max` | 6.65 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `bydb.bird.loo_min` | 5.20 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `bydb.bird.loss` | none | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `bydb.bootstrap` | 10,000 | number of bootstrap draws over databases |
+| `bydb.spider.ci_high` | 5.26 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
+| `bydb.spider.ci_low` | 1.78 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `bydb.spider.databases` | 40 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `bydb.spider.gain` | 25 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `bydb.spider.loo_max` | 3.73 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
@@ -1061,7 +1067,7 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `k0` | 3 | 45.31 | 52.97 | 36.21 | 25.52 | 36.83 | 157 | 11 | 682 | 6e216115 | Section 5.2, form of the answers |
 | `k0` | 4 | 45.70 | 52.86 | 38.15 | 24.14 | 37.87 | 160 | 7 | 673 | f95ac4f1 | Section 5.2, form of the answers; Table 4, BIRD dev; text |
 | `fixed` | 4 | 46.15 | 53.51 | 36.64 | 29.66 | 39.05 | 91 | 12 | 735 | 7f68fe95 | Table 4, BIRD dev; text |
-| `nonll` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4, BIRD dev |
+| `nonll` | 4 | 48.11 | 56.00 | 37.28 | 32.41 | -- | 141 | 4 | 655 | ca6a569b | Table 4, BIRD dev |
 | `rft` | 3 | 44.39 | 51.78 | 34.70 | 28.28 | 37.35 | 248 | 1 | 605 | 62b41303 | Table 4, BIRD dev |
 | `rft` | 4 | 45.24 | 52.11 | 36.64 | 28.97 | 38.20 | 228 | 3 | 612 | 7dc8e9c3 | Table 4, BIRD dev; text |
 | `fedavgp` | 3 | 43.16 | 50.92 | 31.68 | 30.34 | 36.96 | 252 | 1 | 620 | 2ec3679e | Table 4, BIRD dev; text |
@@ -1073,7 +1079,7 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `fedavg_a05` | 4 | 44.65 | 52.00 | 34.70 | 29.66 | -- | 231 | 3 | 618 | 3e2513f1 | Table 6 |
 | `k2_a05` | 4 | 49.22 | 56.32 | 39.66 | 34.48 | -- | 95 | 8 | 684 | d4fa3529 | Table 6 |
 | `fedavg_a05k10` | 4 | 41.46 | 49.95 | 28.23 | 29.66 | -- | 300 | 2 | 598 | bfa9d430 | Table 6 |
-| `k2_a05k10` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 6 |
+| `k2_a05k10` | 4 | 46.74 | 53.19 | 38.36 | 32.41 | -- | 144 | 9 | 673 | e8a2489a | Table 6 |
 | `k0gold` | 1 | 39.24 | 46.38 | 29.74 | 24.14 | 31.36 | 105 | 29 | 827 | ff917437 | text |
 
 ### Spider test
@@ -1095,9 +1101,9 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `k0` | 4 | 78.02 | 88.94 | 81.10 | 72.57 | 63.31 | 68.56 | 69 | 0 | 403 | 4215a7e1 | Section 5.2, form of the answers; Table 4, Spider test; text |
 | `k3` | 4 | 77.97 | 91.28 | 80.86 | 72.35 | 60.78 | 70.33 | 112 | 1 | 361 | b3075597 | text |
 | `fixed` | 4 | 78.02 | 91.70 | 81.56 | 70.41 | 61.34 | 69.12 | 97 | 0 | 375 | aaae06ad | Table 4, Spider test; text |
-| `nonll` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4, Spider test |
+| `nonll` | 4 | 76.85 | 91.28 | 79.81 | 70.41 | 59.10 | -- | 116 | 0 | 381 | 9723105e | Table 4, Spider test |
 | `rft` | 3 | 75.87 | 90.43 | 79.35 | 67.60 | 59.10 | -- | 153 | 0 | 365 | 424cd93e | Table 4, Spider test |
-| `rft` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4, Spider test |
+| `rft` | 4 | 76.94 | 91.49 | 80.05 | 70.41 | 58.82 | -- | 126 | 1 | 369 | 43c1afe5 | Table 4, Spider test |
 | `fedavgp` | 3 | 75.45 | 90.43 | 79.46 | 68.03 | 55.74 | -- | 177 | 0 | 350 | 1d85aa58 | Table 4, Spider test; text |
 | `fedavgp` | 4 | 75.08 | 90.43 | 78.76 | 66.52 | 57.14 | -- | 175 | 0 | 360 | 3a4a9a32 | Table 4, Spider test; text |
 | `pooled` | 4 | 78.95 | 92.98 | 82.03 | 71.27 | 63.03 | 70.47 | 79 | 1 | 373 | 06b493cb | Table 4, Spider test |
@@ -1188,6 +1194,7 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | k2 4 | k0 4 | -3.06 | 89 | 136 | 0.0021 | -3.72 | 1.5e-4 | Table 4, BIRD dev |
 |  | feddpo 4 | fixed 4 | +0.65 | 83 | 73 | 0.47 | +1.44 | 0.10 | text |
 |  | k2 4 | fixed 4 | -2.61 | 45 | 85 | 5.7e-4 | -2.54 | 6.2e-4 | Table 4, BIRD dev |
+|  | k2 4 | nonll 4 | -0.65 | 55 | 65 | 0.41 |  |  | Table 4, BIRD dev |
 |  | k2 3 | rft 3 | -1.83 | 87 | 115 | 0.057 | -1.70 | 0.062 | Table 4, BIRD dev |
 |  | fedavg 4 | rft 4 | +2.67 | 94 | 53 | 9.1e-4 | +1.50 | 0.069 | text |
 |  | k2 4 | rft 4 | -3.52 | 60 | 114 | 5.2e-5 | -3.39 | 9.0e-5 | Table 4, BIRD dev |
@@ -1197,6 +1204,7 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | k2 4 | fedavgp 4 | -5.67 | 62 | 149 | 1.9e-9 | -4.76 | 2.5e-7 | Table 4, BIRD dev |
 |  | fedavg_iid 4 | k2_iid 4 | +5.87 | 160 | 70 | 2.8e-9 |  |  | Table 6 |
 |  | fedavg_a05 4 | k2_a05 4 | +4.57 | 141 | 71 | 1.7e-6 |  |  | Table 6 |
+|  | fedavg_a05k10 4 | k2_a05k10 4 | +5.28 | 159 | 78 | 1.6e-7 |  |  | Table 6 |
 |  | k0 1 | k0gold 1 | -2.61 | 86 | 126 | 0.0073 | -2.15 | 0.024 | text |
 
 ### Spider test
@@ -1224,7 +1232,9 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedavg 4 | k3 4 | +3.26 | 146 | 76 | 3.0e-6 | +2.28 | 0.0011 | text |
 |  | feddpo 4 | fixed 4 | +4.71 | 154 | 53 | 1.3e-12 | +4.61 | 4.8e-12 | text |
 |  | k2 4 | fixed 4 | -0.18 | 54 | 58 | 0.78 | -0.98 | 0.064 | Table 4, Spider test |
+|  | k2 4 | nonll 4 | -1.35 | 51 | 80 | 0.014 |  |  | Table 4, Spider test |
 |  | k2 3 | rft 3 | -1.59 | 76 | 110 | 0.015 |  |  | Table 4, Spider test |
+|  | k2 4 | rft 4 | -1.26 | 67 | 94 | 0.04 |  |  | Table 4, Spider test |
 |  | fedavg 3 | fedavgp 3 | +0.74 | 51 | 35 | 0.11 |  |  | text |
 |  | k2 3 | fedavgp 3 | -2.01 | 83 | 126 | 0.0036 |  |  | Table 4, Spider test |
 |  | fedavg 4 | fedavgp 4 | +0.37 | 66 | 58 | 0.53 |  |  | text |

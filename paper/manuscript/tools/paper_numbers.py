@@ -23,6 +23,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import random
 import re
 import sys
 from pathlib import Path
@@ -610,6 +611,38 @@ def cost_facts() -> dict:
 
 
 NO_ROWS_AUDIT = "audits/protocol_v2/db_fuzz_probe/empty_vs_suite_gold/summary.json"
+
+
+def table_labels() -> str:
+    """Table S7 of the Supplementary Materials: the samples of each preference round of the main
+    rows by label (correct, incorrect result, execution error, no label), the samples without a
+    label cut at the token limit, and the training questions by what their samples allow: pairs,
+    only correct samples, no correct sample, a database without rows, a gold SQL query that fails
+    or exceeds the time limit. The run stops when the parts do not add up."""
+    lines = ["\\toprule",
+             row(["", "", "\\multicolumn{5}{c}{Samples}", "\\multicolumn{5}{c}{Questions}"]),
+             "\\cmidrule(lr){3-7}\\cmidrule(lr){8-12}",
+             row(["Benchmark", "Preference round", "Correct", "Incorrect result", "Execution error", "No label", "Truncated",
+                  "Yield pairs", "Only correct", "No correct", "No rows", "Gold fails"]),
+             "\\midrule"]
+    for ds in ("bird", "spider"):
+        for r in range(1, ROUNDS - WARMUP + 1):
+            rec = json.loads((CODE / "audits/protocol_v2" / PREF_AUDIT[ds] / "dpo" / f"round_{r}" / "round.json").read_text())
+            st = [c["pair_stats"] for c in rec["clients"].values()]
+            tot = lambda k: sum(x.get(k, 0) for x in st)  # noqa: E731
+            nr = lambda k: sum(x.get("questions_empty_database_by_kind", {}).get(k, 0) for x in st)  # noqa: E731
+            labeled = tot("samples_correct") + tot("samples_wrong_result") + tot("samples_exec_error") + tot("samples_empty")
+            q = {"paired": tot("questions_mixed") - nr("mixed"), "all_correct": tot("questions_all_correct") - nr("all_correct"),
+                 "no_correct": tot("questions_all_wrong") - nr("all_wrong"), "no_rows": tot("questions_empty_database"),
+                 "gold": tot("questions_gold_error") - nr("gold_error")}
+            if sum(q.values()) != tot("questions") or labeled > tot("samples"):
+                raise SystemExit(f"{ds} preference round {r}: the labels or the kinds of question do not add up")
+            lines.append(row([TRAIN_NAME[ds] if r == 1 else "", str(r),
+                              count(tot("samples_correct")), count(tot("samples_wrong_result")),
+                              count(tot("samples_exec_error") + tot("samples_empty")), count(tot("samples") - labeled),
+                              count(tot("samples_truncated")), count(q["paired"]), count(q["all_correct"]),
+                              count(q["no_correct"]), count(q["no_rows"]), count(q["gold"])]))
+    return "\n".join(lines + ["\\bottomrule"]) + "\n"
 
 
 def train_facts() -> dict:
@@ -1292,6 +1325,9 @@ def moved_facts(d: Data) -> dict:
     return facts
 
 
+BOOTSTRAP = 10_000  # draws of the interval over databases
+
+
 def database_facts(d: Data) -> dict:
     """The difference in EX between the method and FedAvg SFT, both after the last round, by
     database of the evaluation set: `bydb.<set>.databases`, the databases on which the method
@@ -1320,6 +1356,16 @@ def database_facts(d: Data) -> dict:
         facts[f"bydb.{ds}.loss"] = (loss or "none", src)
         facts[f"bydb.{ds}.loo_min"] = (f2(min(loo)), src)
         facts[f"bydb.{ds}.loo_max"] = (f2(max(loo)), src)
+        # 95% interval of the difference in EX that resamples whole databases (10,000 draws,
+        # seed 0), so that the questions of one database move together
+        rng, dbs, draws = random.Random(0), list(per.values()), []
+        for _ in range(BOOTSTRAP):
+            pick = [dbs[rng.randrange(len(dbs))] for _ in dbs]
+            draws.append(100 * sum(x[2] - x[1] for x in pick) / sum(x[0] for x in pick))
+        draws.sort()
+        facts[f"bydb.{ds}.ci_low"] = (f2(draws[int(0.025 * BOOTSTRAP)]), src + ", bootstrap over databases")
+        facts[f"bydb.{ds}.ci_high"] = (f2(draws[int(0.975 * BOOTSTRAP) - 1]), src + ", bootstrap over databases")
+    facts["bydb.bootstrap"] = (count(BOOTSTRAP), "number of bootstrap draws over databases")
     return facts
 
 
@@ -1424,6 +1470,7 @@ def main() -> None:
     form = form_facts(d)
     per_client = client_stats()
     tables["tab_clients"] = table_clients(per_client)
+    tables["tab_labels"] = table_labels()
     GEN.mkdir(exist_ok=True)
     for name, text in tables.items():
         (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")

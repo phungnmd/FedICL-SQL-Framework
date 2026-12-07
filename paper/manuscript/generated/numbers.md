@@ -154,6 +154,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{bird}{k2_a05}{4}{challenging}` | 34.48 | d4fa3529 |
 | `\nerr{bird}{k2_a05}{4}` | 95 | d4fa3529 |
 | `\nwr{bird}{k2_a05}{4}` | 684 | d4fa3529 |
+| `\ex{bird}{k2_a05k10}{4}` | 46.74 | e8a2489a |
+| `\lvl{bird}{k2_a05k10}{4}{simple}` | 53.19 | e8a2489a |
+| `\lvl{bird}{k2_a05k10}{4}{moderate}` | 38.36 | e8a2489a |
+| `\lvl{bird}{k2_a05k10}{4}{challenging}` | 32.41 | e8a2489a |
+| `\nerr{bird}{k2_a05k10}{4}` | 144 | e8a2489a |
+| `\nwr{bird}{k2_a05k10}{4}` | 673 | e8a2489a |
 | `\ex{bird}{k2_iid}{4}` | 48.37 | 31793cbc |
 | `\lvl{bird}{k2_iid}{4}{simple}` | 55.68 | 31793cbc |
 | `\lvl{bird}{k2_iid}{4}{moderate}` | 39.44 | 31793cbc |
@@ -190,6 +196,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{bird}{local5}{3}{challenging}` | 24.14 | b90847de |
 | `\nerr{bird}{local5}{3}` | 328 | b90847de |
 | `\nwr{bird}{local5}{3}` | 600 | b90847de |
+| `\ex{bird}{nonll}{4}` | 48.11 | ca6a569b |
+| `\lvl{bird}{nonll}{4}{simple}` | 56.00 | ca6a569b |
+| `\lvl{bird}{nonll}{4}{moderate}` | 37.28 | ca6a569b |
+| `\lvl{bird}{nonll}{4}{challenging}` | 32.41 | ca6a569b |
+| `\nerr{bird}{nonll}{4}` | 141 | ca6a569b |
+| `\nwr{bird}{nonll}{4}` | 655 | ca6a569b |
 | `\ex{bird}{reagge}{3}` | 46.02 | 7196832a |
 | `\lvl{bird}{reagge}{3}{simple}` | 52.32 | 7196832a |
 | `\lvl{bird}{reagge}{3}{moderate}` | 37.50 | 7196832a |
@@ -454,6 +466,13 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{spider}{k3}{4}` | 112 | b3075597 |
 | `\nwr{spider}{k3}{4}` | 361 | b3075597 |
 | `\ts{spider}{k3}{4}` | 70.33 | b3075597 |
+| `\ex{spider}{nonll}{4}` | 76.85 | 9723105e |
+| `\lvl{spider}{nonll}{4}{easy}` | 91.28 | 9723105e |
+| `\lvl{spider}{nonll}{4}{medium}` | 79.81 | 9723105e |
+| `\lvl{spider}{nonll}{4}{hard}` | 70.41 | 9723105e |
+| `\lvl{spider}{nonll}{4}{extra}` | 59.10 | 9723105e |
+| `\nerr{spider}{nonll}{4}` | 116 | 9723105e |
+| `\nwr{spider}{nonll}{4}` | 381 | 9723105e |
 | `\ex{spider}{pooled}{4}` | 78.95 | 06b493cb |
 | `\lvl{spider}{pooled}{4}{easy}` | 92.98 | 06b493cb |
 | `\lvl{spider}{pooled}{4}{medium}` | 82.03 | 06b493cb |
@@ -483,6 +502,13 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{rft}{3}{extra}` | 59.10 | 424cd93e |
 | `\nerr{spider}{rft}{3}` | 153 | 424cd93e |
 | `\nwr{spider}{rft}{3}` | 365 | 424cd93e |
+| `\ex{spider}{rft}{4}` | 76.94 | 43c1afe5 |
+| `\lvl{spider}{rft}{4}{easy}` | 91.49 | 43c1afe5 |
+| `\lvl{spider}{rft}{4}{medium}` | 80.05 | 43c1afe5 |
+| `\lvl{spider}{rft}{4}{hard}` | 70.41 | 43c1afe5 |
+| `\lvl{spider}{rft}{4}{extra}` | 58.82 | 43c1afe5 |
+| `\nerr{spider}{rft}{4}` | 126 | 43c1afe5 |
+| `\nwr{spider}{rft}{4}` | 369 | 43c1afe5 |
 | `\ex{spiderdev}{base}{0}` | 68.96 | 5a8b7c8f |
 | `\lvl{spiderdev}{base}{0}{easy}` | 89.11 | 5a8b7c8f |
 | `\lvl{spiderdev}{base}{0}{medium}` | 72.20 | 5a8b7c8f |
@@ -654,6 +680,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{bird}{fedavg_a05}{4}{k2_a05}{4}` | 4.57 | Table 6 |
 | `\nfix{bird}{fedavg_a05}{4}{k2_a05}{4}` | 141 | Table 6 |
 | `\nbrk{bird}{fedavg_a05}{4}{k2_a05}{4}` | 71 | Table 6 |
+| `\gain{bird}{fedavg_a05k10}{4}{k2_a05k10}{4}` | +5.28 | Table 6 |
+| `\gap{bird}{fedavg_a05k10}{4}{k2_a05k10}{4}` | 5.28 | Table 6 |
+| `\nfix{bird}{fedavg_a05k10}{4}{k2_a05k10}{4}` | 159 | Table 6 |
+| `\nbrk{bird}{fedavg_a05k10}{4}{k2_a05k10}{4}` | 78 | Table 6 |
 | `\gain{bird}{fedavg_iid}{4}{k2_iid}{4}` | +5.87 | Table 6 |
 | `\gap{bird}{fedavg_iid}{4}{k2_iid}{4}` | 5.87 | Table 6 |
 | `\nfix{bird}{fedavg_iid}{4}{k2_iid}{4}` | 160 | Table 6 |
@@ -734,6 +764,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{k2}{4}{k0}{4}` | 136 | Table 4, BIRD dev |
 | `\tsgain{bird}{k2}{4}{k0}{4}` | -3.72 | Table 4, BIRD dev |
 | `\tsgap{bird}{k2}{4}{k0}{4}` | 3.72 | Table 4, BIRD dev |
+| `\gain{bird}{k2}{4}{nonll}{4}` | -0.65 | Table 4, BIRD dev |
+| `\gap{bird}{k2}{4}{nonll}{4}` | 0.65 | Table 4, BIRD dev |
+| `\nfix{bird}{k2}{4}{nonll}{4}` | 55 | Table 4, BIRD dev |
+| `\nbrk{bird}{k2}{4}{nonll}{4}` | 65 | Table 4, BIRD dev |
 | `\gain{bird}{k2}{4}{rft}{4}` | -3.52 | Table 4, BIRD dev |
 | `\gap{bird}{k2}{4}{rft}{4}` | 3.52 | Table 4, BIRD dev |
 | `\nfix{bird}{k2}{4}{rft}{4}` | 60 | Table 4, BIRD dev |
@@ -920,12 +954,20 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{k2}{4}{k0}{4}` | 120 | Table 4, Spider test |
 | `\tsgain{spider}{k2}{4}{k0}{4}` | -1.54 | Table 4, Spider test |
 | `\tsgap{spider}{k2}{4}{k0}{4}` | 1.54 | Table 4, Spider test |
+| `\gain{spider}{k2}{4}{nonll}{4}` | -1.35 | Table 4, Spider test |
+| `\gap{spider}{k2}{4}{nonll}{4}` | 1.35 | Table 4, Spider test |
+| `\nfix{spider}{k2}{4}{nonll}{4}` | 51 | Table 4, Spider test |
+| `\nbrk{spider}{k2}{4}{nonll}{4}` | 80 | Table 4, Spider test |
 | `\gain{spider}{k2}{4}{pooled}{4}` | +0.75 | Table 4, Spider test |
 | `\gap{spider}{k2}{4}{pooled}{4}` | 0.75 | Table 4, Spider test |
 | `\nfix{spider}{k2}{4}{pooled}{4}` | 97 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{4}{pooled}{4}` | 81 | Table 4, Spider test |
 | `\tsgain{spider}{k2}{4}{pooled}{4}` | +0.37 | Table 4, Spider test |
 | `\tsgap{spider}{k2}{4}{pooled}{4}` | 0.37 | Table 4, Spider test |
+| `\gain{spider}{k2}{4}{rft}{4}` | -1.26 | Table 4, Spider test |
+| `\gap{spider}{k2}{4}{rft}{4}` | 1.26 | Table 4, Spider test |
+| `\nfix{spider}{k2}{4}{rft}{4}` | 67 | Table 4, Spider test |
+| `\nbrk{spider}{k2}{4}{rft}{4}` | 94 | Table 4, Spider test |
 | `\gain{spiderdev}{fedavg}{4}{k2}{4}` | +2.51 | Table 7, Spider dev |
 | `\gap{spiderdev}{fedavg}{4}{k2}{4}` | 2.51 | Table 7, Spider dev |
 | `\nfix{spiderdev}{fedavg}{4}{k2}{4}` | 72 | Table 7, Spider dev |
@@ -975,6 +1017,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{fedavg}{4}{k2}{4}` | 153 | 58 | 4.6e-11 | 131 | 56 | 4.2e-8 | 3.2e-10 |
 | `{bird}{fedavg}{4}{rft}{4}` | 94 | 53 | 9.1e-4 | 85 | 62 | 0.069 |  |
 | `{bird}{fedavg_a05}{4}{k2_a05}{4}` | 141 | 71 | 1.7e-6 |  |  |  |  |
+| `{bird}{fedavg_a05k10}{4}{k2_a05k10}{4}` | 159 | 78 | 1.6e-7 |  |  |  |  |
 | `{bird}{fedavg_iid}{4}{k2_iid}{4}` | 160 | 70 | 2.8e-9 |  |  |  |  |
 | `{bird}{feddpo}{3}{feddpo}{4}` | 64 | 56 | 0.52 | 49 | 69 | 0.08 |  |
 | `{bird}{feddpo}{4}{fixed}{4}` | 83 | 73 | 0.47 | 95 | 73 | 0.10 |  |
@@ -989,6 +1032,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{k2}{4}{feddpo}{4}` | 59 | 109 | 1.4e-4 | 60 | 121 | 6.8e-6 | 2.8e-4 |
 | `{bird}{k2}{4}{fixed}{4}` | 45 | 85 | 5.7e-4 | 43 | 82 | 6.2e-4 |  |
 | `{bird}{k2}{4}{k0}{4}` | 89 | 136 | 0.0021 | 82 | 139 | 1.5e-4 |  |
+| `{bird}{k2}{4}{nonll}{4}` | 55 | 65 | 0.41 |  |  |  |  |
 | `{bird}{k2}{4}{rft}{4}` | 60 | 114 | 5.2e-5 | 60 | 112 | 9.0e-5 |  |
 | `{bird}{rft}{4}{k2}{4}` | 114 | 60 | 5.2e-5 | 112 | 60 | 9.0e-5 |  |
 | `{dk}{fedavg}{4}{k2}{4}` | 46 | 25 | 0.017 |  |  |  |  |
@@ -1023,7 +1067,9 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{spider}{k2}{4}{feddpo}{4}` | 61 | 166 | 2.1e-12 | 57 | 177 | 1.7e-15 | 1.6e-11 |
 | `{spider}{k2}{4}{fixed}{4}` | 54 | 58 | 0.78 | 48 | 69 | 0.064 |  |
 | `{spider}{k2}{4}{k0}{4}` | 116 | 120 | 0.85 | 119 | 152 | 0.052 |  |
+| `{spider}{k2}{4}{nonll}{4}` | 51 | 80 | 0.014 |  |  |  |  |
 | `{spider}{k2}{4}{pooled}{4}` | 97 | 81 | 0.26 | 102 | 94 | 0.62 |  |
+| `{spider}{k2}{4}{rft}{4}` | 67 | 94 | 0.04 |  |  |  |  |
 | `{spiderdev}{fedavg}{4}{k2}{4}` | 72 | 46 | 0.021 | 72 | 47 | 0.027 |  |
 | `{spiderdev}{k0}{4}{k2}{4}` | 69 | 65 | 0.80 | 95 | 62 | 0.01 |  |
 | `{syn}{fedavg}{4}{k2}{4}` | 86 | 46 | 6.3e-4 | 75 | 37 | 4.2e-4 |  |
@@ -1033,11 +1079,16 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 
 | Macro | Value | Source |
 |---|---|---|
+| `\fact{bydb.bird.ci_high}` | 8.83 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
+| `\fact{bydb.bird.ci_low}` | 4.06 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `\fact{bydb.bird.databases}` | 11 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.bird.gain}` | 10 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.bird.loo_max}` | 6.65 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.bird.loo_min}` | 5.20 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.bird.loss}` | none | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{bydb.bootstrap}` | 10{,}000 | number of bootstrap draws over databases |
+| `\fact{bydb.spider.ci_high}` | 5.26 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
+| `\fact{bydb.spider.ci_low}` | 1.78 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `\fact{bydb.spider.databases}` | 40 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.spider.gain}` | 25 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.spider.loo_max}` | 3.73 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
@@ -1109,6 +1160,10 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{clients.spider.error_fall_min}` | 7.5 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
 | `\fact{clients.spider.n}` | 5 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
 | `\fact{clients.spider.no_rows_none}` | 3 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1 |
+| `\fact{clients.spider.rft.correct_gain_max}` | 5.9 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
+| `\fact{clients.spider.rft.correct_gain_min}` | 4.2 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
+| `\fact{clients.spider.rft.error_fall_max}` | 5.2 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
+| `\fact{clients.spider.rft.error_fall_min}` | 2.9 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
 | `\fact{cost.adapter_pct}` | 2.4 | audits/protocol_v2/model_size (scripts/model_size.py); round record, communication_bytes |
 | `\fact{cost.bird.adapter_mb}` | 73.9 | round record, communication_bytes |
 | `\fact{cost.bird.fedavg4.gpu_total}` | 692 | sum of the GPU minutes of Table 8 |
