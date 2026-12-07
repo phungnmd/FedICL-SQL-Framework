@@ -689,7 +689,8 @@ hai panel sau bốn round.
 5. Trước khi nộp: thứ tự cite bảng lần đầu; không line number trong
    supplement; khối tác giả, DOI placeholder và footer của template;
    bốn statement đang ghi "To be completed" (để trống, owner); nơi đặt
-   code công bố.
+   code công bố; khai báo công cụ AI ở Acknowledgment ghi đủ mọi công cụ
+   đã viết text, kèm version.
 6. Ghi công vòng local cho CodeLutra: cả hai session cold read của
    Section 5 (2026-12-06) xếp major việc người đọc thấy vòng sample,
    label, DPO + NLL là của [12] mà không thấy federated thêm gì. Owner:

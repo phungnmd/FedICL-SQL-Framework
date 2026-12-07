@@ -751,7 +751,8 @@ Supplementary when Fig. 4 is reduced to two panels after four rounds.
 5. Before submission: order of first table citations; no line numbers
    in the supplement; author block, DOI placeholder and template footer;
    the four statements that read "To be completed" (left empty, owner);
-   where the released code is hosted.
+   where the released code is hosted; the AI tool statement in the
+   Acknowledgment names every tool that drafted text, with its version.
 6. Credit of the local loop to CodeLutra: both sessions of the cold
    read of Section 5 (2026-12-06) rated as major that the reader sees
    the sample, label, DPO + NLL loop as [12]'s without seeing what the
