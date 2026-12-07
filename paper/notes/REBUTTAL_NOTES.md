@@ -50,7 +50,7 @@ tên bài do reviewer giả lập đọc được ghi "chưa kiểm" khi notes c
 |---|---|---|
 | R1 | SFT của bài thấp hơn SFT đã công bố cho cùng model (SPFT-SQL, Table 1: 78.0 Spider test, 44.3 BIRD dev; pretrained 72.3 và 40.6, của ta 68.05 và 29.47): prompt hay decoding? | `paper/notes/sft_level_scan_2026-12-01.md` |
 | R2 | Trên BIRD, 55 trong 95 câu tăng thêm là prediction đúng theo EX nhưng đọc bảng hoặc cột khác gold SQL (136 lên 191) | Số ở `CLAIMS.md`, phần notes only; suite sinh cho BIRD dev cũng ở notes. Reviewer đòi kiểm tay khoảng 100 câu: chưa làm |
-| R3 | Câu hỏi cùng database không độc lập: gain có do vài database không? Đòi chênh lệch EX theo database, khoảng tin cậy theo cụm | Chưa làm; tính được từ predictions đã commit |
+| R3 | Câu hỏi cùng database không độc lập: gain có do vài database không? Đòi chênh lệch EX theo database, khoảng tin cậy theo cụm | S11 in số database thắng/thua và leave-one-database-out. Bootstrap theo database (`tools/by_database.py`, 10,000 lần, seed 0): BIRD dev [+4.06, +8.83], Spider test [+1.78, +5.26]; sign test 10/10 (p 0.002), 25/29 (p 0.0001) |
 | R4 | Evaluator của Spider: phiên bản, `plug_value`, `keep_distinct`; EX của Spider test là trên một database | Chưa ghi trong notes; kiểm config khi viết Section 5.4 |
 | R5 | Gold SQL trả tập rỗng trên database có dữ liệu: mọi sample trả rỗng đều thành correct. Có bao nhiêu câu train như vậy? | Chưa đếm; đếm được từ file labels |
 | R6 | Baseline federated ít: FedProx chỉ trên BIRD, không có server optimizer thích nghi (Zhang et al. thấy FedOPT hơn FedAvg nhiều; số 62.55 của họ có Lorar) | Không chạy thêm; centralized SFT chặn trên mức các biến thể SFT đạt được trên Spider |
