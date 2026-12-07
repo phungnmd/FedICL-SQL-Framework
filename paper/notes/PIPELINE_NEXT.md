@@ -2,6 +2,13 @@
 
 ## Status
 
+Read 2026-12-07 (`fedicl-sql` `da09c487`; `LAB_LOG.md`, same day):
+every cell of the paper's tables is committed (`missing.txt`: none).
+`bird_a05k10_k2`, `bird_nonll`, `nonll/round_2` and `rft/round_2` are
+finished. The worker runs the seed blocks: `bird_sft_s1` has published
+round 2; then `bird_k2_s1`, `bird_sft_s2`, `bird_k2_s2` (about 50 h
+left, estimate). Nothing to run by hand.
+
 Queued 2026-12-03 (owner; `fedicl-sql` `9172a28f`, pushed): the three
 empty cells of the ablation table at 4 rounds. `bird_nonll/*` (BIRD,
 the method without the NLL term, about 8 h, estimate), `nonll/round_2`
