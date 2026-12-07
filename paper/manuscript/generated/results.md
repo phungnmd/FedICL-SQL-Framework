@@ -716,6 +716,7 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `bydb.bird.loo_min` | 5.20 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `bydb.bird.loss` | none | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `bydb.bootstrap` | 10,000 | number of bootstrap draws over databases |
+| `bydb.ci_level` | 95 | level of the interval: the 2.5th and 97.5th percentiles of the draws |
 | `bydb.spider.ci_high` | 5.26 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `bydb.spider.ci_low` | 1.78 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `bydb.spider.databases` | 40 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |

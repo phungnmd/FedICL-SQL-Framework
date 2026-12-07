@@ -33,39 +33,68 @@ on BIRD dev, and none on Spider test.
 
 Execution labeling
 (Section~\ref{sec:labeling}) applies the same limits and the same rule
-to the samples of the training questions. A sample that exhausts its
-limit while it runs is an execution error and is labeled incorrect. A
-sample has no label when its result is never compared with the gold
-result. A sample cut at the token limit is not executed
+to the samples of the training questions. Among labeled samples, those
+without an extractable query or whose query fails to execute or reaches
+the time limit are labeled incorrect and counted as execution errors.
+A sample cut at the token limit is not executed and has no label
 (\fact{train.bird.truncated.pref1} of the
 \fact{train.bird.samples.pref1} samples of the first preference round on
 BIRD). Among the remaining finished samples of a question, the labeler groups
 them by normalized extracted SQL, runs the gold SQL query once per question and
 each distinct non-empty query once when the gold query succeeds, and shares
-each outcome with matching samples; repeated samples remain separate during
-pair construction. On BIRD, the time of the gold SQL query, measured once, counts
-toward the budget of every sample of the question, and a completed
-sample whose budget is thereby exceeded has no label. A gold SQL query
+each outcome with matching samples. Repeated samples remain separate during
+pair construction. If the gold SQL query fails to execute or exceeds the time
+limit, the samples of that question have no label. On BIRD, the time of the
+gold SQL query, measured once, counts toward the budget of every sample
+of the question, and a completed sample whose budget is thereby exceeded
+has no label. A gold SQL query
 that takes more than half of the budget exceeds the limit for its
 question. Its time is elapsed time, which depends on the load of the
 machine, so the number of questions that the limit leaves without labels
 differs between runs of the labeling step. On Spider, each query has its
-own limit, and a completed sample is always compared with the gold
-result.
+own limit.
 
 \subsection{Questions that yield no pair}
 
-A question whose gold SQL query
-fails to execute or exceeds the time limit has no labeled sample. The
-gold SQL query fails to execute for \fact{train.bird.gold_error}
+The gold SQL query fails to execute for \fact{train.bird.gold_error}
 questions of BIRD train and \fact{train.spider.gold_error} of Spider
 train. On BIRD, it exceeds the time limit for
 \fact{train.bird.gold_timeout.pref1} questions in the first preference
 round of \method{} and \fact{train.bird.gold_timeout.pref2} in the
 second, and on Spider for none. Spider train has
 \fact{train.spider.no_rows.databases} databases without rows, which hold
-\fact{train.spider.no_rows} questions, and BIRD train has none. On a
-database without rows, queries of different meaning return the same
-result, so its questions yield no pair. No evaluation set contains such
-a database. All of these questions remain training targets in the
-warm-up rounds.
+\fact{train.spider.no_rows} questions, and BIRD train has none. We
+exclude questions on databases without rows from pairing because
+queries with different meanings can return the same empty result.
+This rule excludes even questions with both correct and incorrect
+samples, including \fact{clients.spider.4.mixed_no_rows} at client~4
+in the first preference round on Spider train. No evaluation set
+contains such a database. All of these questions remain training
+targets in the warm-up rounds.
+
+Counts of samples by label and questions by pairing outcome are given
+for each preference round in Table~\ref{tab:labels}.
+
+\begin{table}[!ht]
+\centering
+\caption{Sample and question counts per preference round of the main
+rows on BIRD train and Spider train. Samples are counted as
+\textit{Correct} when their result matches the gold result,
+\textit{Incorrect result} when it differs, and \textit{Execution error}
+when they contain no extractable query or their query fails to execute or
+reaches the time limit. \textit{No label} counts samples cut at the token
+limit, samples whose gold SQL query fails to execute or exceeds the time
+limit, and BIRD samples whose budget is exceeded by the time of the gold
+SQL query. \textit{Truncated} is the part of \textit{No label} cut at the
+token limit. In the question counts, \textit{Yield pairs} requires both
+correct and incorrect samples on a database with rows. \textit{Only
+correct} and \textit{No correct} count questions with labeled samples
+on databases with rows for which all labels are correct or none are
+correct, respectively. \textit{No rows} counts questions on databases
+without rows regardless of their samples. Those samples follow the same
+labeling rules and are included in the sample counts. \textit{Gold fails}
+counts questions on databases with rows whose gold SQL query fails to
+execute or exceeds the time limit.}\label{tab:labels}
+\footnotesize
+\input{generated/tab_labels}
+\end{table}

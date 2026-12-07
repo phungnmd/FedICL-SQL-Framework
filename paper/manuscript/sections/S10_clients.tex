@@ -8,11 +8,11 @@ labeled correct, and the execution errors, the samples that fail to
 execute or reach the time limit. The samples of the first preference
 round come from the FedAvg SFT model after round~\setting{rounds.warmup},
 those of the second from the global model after one preference round,
-and on BIRD train a further set from the global model after one round
+and a further set from the global model after one round
 without the preference term (Section~\ref{sec:ablation} of the main
-paper). At every client, one preference round raises the share of
-correct samples and lowers that of execution errors, and on BIRD train
-it does both by more than a round without the preference term.
+paper). At every client of both setups, one preference round raises
+the share of correct samples and lowers that of execution errors by
+more than a round without the preference term.
 
 \begin{table}[!ht]
 \centering
@@ -21,16 +21,16 @@ yield pairs and the pairs of each preference round, and the shares (\%)
 of correct samples and of execution errors among the samples of the
 labeling step, drawn from the FedAvg SFT model after
 round~\setting{rounds.warmup} (Start), from the global model after one
-preference round (After) and, on BIRD train, from the global model after
+preference round (After) and from the global model after
 one round without the preference term (No pref.).}\label{tab:clients}
 \footnotesize
 \input{generated/tab_clients}
 \end{table}
 
 The number of pairs that a client contributes, and with it its weight in
-the server average, depends on its databases. On a database without
-rows, queries of different meaning return the same result, so its
-questions yield no pair. At client~4 of Spider train,
+the server average, depends on its databases. We exclude questions on
+databases without rows from pairing because queries with different
+meanings can return the same empty result. At client~4 of Spider train,
 \fact{clients.spider.4.no_rows} of its \fact{clients.spider.4.questions}
 training questions are on databases without rows. Of its
 \fact{clients.spider.4.mixed} questions with correct and incorrect

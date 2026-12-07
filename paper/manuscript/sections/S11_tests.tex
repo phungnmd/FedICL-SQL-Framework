@@ -1,12 +1,12 @@
 \section{Statistical tests and the gain by database}\label{sup:tests}
 
 Table~\ref{tab:tests} gives a statistical test for the differences in
-EX of \method{} after \setting{rounds.total} rounds against FedAvg SFT
-and FedDPO on BIRD dev and Spider test, and on Spider test against
-centralized SFT and against FedAvg SFT with the two other models of
-Table~\ref{tab:models} of the main paper. The test is the exact McNemar
-test on the paired per-question outcomes of the two models, a two-sided
-binomial test on the questions that exactly one of them answers
+EX of \method{} after \setting{rounds.total} rounds against FedAvg SFT,
+FedDPO, and centralized SFT on BIRD dev and Spider test, against FedProx
+SFT on BIRD dev, and against FedAvg SFT on Spider test with the two
+other models of Table~\ref{tab:models} of the main paper. The test is
+the exact McNemar test on the paired per-question outcomes of the two
+models, a two-sided binomial test on the questions that exactly one of them answers
 correctly, and its $p$-values are adjusted by the Holm correction over
 the rows of the table; Section~\ref{sec:metrics} of the main paper cites
 both. A difference is significant when its adjusted $p$ is below
@@ -22,6 +22,12 @@ on \fact{bydb.spider.loss}. With any one database left out, its
 difference in EX to FedAvg SFT lies between \fact{bydb.bird.loo_min}
 and \fact{bydb.bird.loo_max} points on BIRD dev and between
 \fact{bydb.spider.loo_min} and \fact{bydb.spider.loo_max} points on
+Spider test. A bootstrap that resamples whole databases, keeping their
+questions together (\fact{bydb.bootstrap} draws), gives a
+\fact{bydb.ci_level}\% confidence interval for the EX difference
+(\method{} minus FedAvg SFT after \setting{rounds.total} rounds) of
+\fact{bydb.bird.ci_low} to \fact{bydb.bird.ci_high} points on BIRD dev
+and \fact{bydb.spider.ci_low} to \fact{bydb.spider.ci_high} points on
 Spider test.
 
 \begin{table}[!ht]

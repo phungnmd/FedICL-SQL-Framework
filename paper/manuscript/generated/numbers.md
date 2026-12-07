@@ -1087,6 +1087,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{bydb.bird.loo_min}` | 5.20 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.bird.loss}` | none | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.bootstrap}` | 10{,}000 | number of bootstrap draws over databases |
+| `\fact{bydb.ci_level}` | 95 | level of the interval: the 2.5th and 97.5th percentiles of the draws |
 | `\fact{bydb.spider.ci_high}` | 5.26 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `\fact{bydb.spider.ci_low}` | 1.78 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `\fact{bydb.spider.databases}` | 40 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |

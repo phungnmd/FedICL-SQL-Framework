@@ -619,7 +619,9 @@ def table_labels() -> str:
     label cut at the token limit, and the training questions by what their samples allow: pairs,
     only correct samples, no correct sample, a database without rows, a gold SQL query that fails
     or exceeds the time limit. The run stops when the parts do not add up."""
-    lines = ["\\toprule",
+    spec = ("@{}l>{\\centering\\arraybackslash}p{4.6em}r*{2}{>{\\raggedleft\\arraybackslash}p{4.4em}}rr"
+            "*{3}{>{\\raggedleft\\arraybackslash}p{3em}}r>{\\raggedleft\\arraybackslash}p{3em}@{}")
+    lines = ["\\setlength{\\tabcolsep}{2pt}%", f"\\begin{{tabular}}{{{spec}}}", "\\toprule",
              row(["", "", "\\multicolumn{5}{c}{Samples}", "\\multicolumn{5}{c}{Questions}"]),
              "\\cmidrule(lr){3-7}\\cmidrule(lr){8-12}",
              row(["Benchmark", "Preference round", "Correct", "Incorrect result", "Execution error", "No label", "Truncated",
@@ -642,7 +644,7 @@ def table_labels() -> str:
                               count(tot("samples_exec_error") + tot("samples_empty")), count(tot("samples") - labeled),
                               count(tot("samples_truncated")), count(q["paired"]), count(q["all_correct"]),
                               count(q["no_correct"]), count(q["no_rows"]), count(q["gold"])]))
-    return "\n".join(lines + ["\\bottomrule"]) + "\n"
+    return "\n".join(lines + ["\\bottomrule", "\\end{tabular}"]) + "\n"
 
 
 def train_facts() -> dict:
@@ -1366,6 +1368,7 @@ def database_facts(d: Data) -> dict:
         facts[f"bydb.{ds}.ci_low"] = (f2(draws[int(0.025 * BOOTSTRAP)]), src + ", bootstrap over databases")
         facts[f"bydb.{ds}.ci_high"] = (f2(draws[int(0.975 * BOOTSTRAP) - 1]), src + ", bootstrap over databases")
     facts["bydb.bootstrap"] = (count(BOOTSTRAP), "number of bootstrap draws over databases")
+    facts["bydb.ci_level"] = (95, "level of the interval: the 2.5th and 97.5th percentiles of the draws")
     return facts
 
 
