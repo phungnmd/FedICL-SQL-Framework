@@ -16,14 +16,15 @@ favor correct samples over paired incorrect ones through direct
 preference optimization (DPO), with an extra loss term to increase the
 likelihood of correct samples. Each client sends no more than in
 FedAvg SFT, uploading one low-rank adapter and its number of training
-examples per round. \method{} improves execution accuracy over FedAvg
-SFT by \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
-\gap{spider}{fedavg}{4}{k2}{4} points on Spider test after
-\setting{rounds.total} rounds with \setting{model} for both methods.
-It cuts execution errors by about half on both benchmarks. It also
-achieves higher execution accuracy than federated DPO trained on the
-execution-labeled pairs from the initial \method{} preference round.
-\method{} surpasses centralized SFT on the pooled gold SQL from all
-clients, so training on local execution labels yields a larger gain than
-pooling alone. Client databases thus provide a source of training
-supervision that federated SFT leaves unused.
+examples per round. After \setting{rounds.total} rounds using
+\setting{model} for both methods, \method{} exceeds FedAvg SFT in
+execution accuracy by \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev
+and \gap{spider}{fedavg}{4}{k2}{4} points on Spider test, with about
+half as many execution errors on each benchmark. \method{} also
+achieves higher execution accuracy on both benchmarks than federated
+DPO trained on execution-labeled pairs from the first preference round.
+\method{} outperforms centralized SFT on all clients' pooled gold SQL,
+showing that training on local execution labels improves execution
+accuracy more than pooling alone. Client databases thus
+provide a source of training supervision that federated SFT leaves
+unused.

@@ -75,23 +75,21 @@ incorrect ones; in both pairs the correct sample is SQL~1.}
 \end{figure}
 
 %% P 1.4
-We hypothesize that if clients execute queries from the global model on their
-own databases, use the results to train locally, and share only model updates,
-the shared model will answer more questions correctly than with
-FedAvg SFT\@. To test this hypothesis, we propose \method{}, a federated
-learning framework for Text-to-SQL. As in the centralized preference methods
-above, each client samples queries from the global model, executes them on
-its databases, and uses the gold result to label them as correct or incorrect.
-The client pairs correct and incorrect samples and trains with a DPO term
-that lowers the probability of the incorrect sample relative to the correct
-one. The loss also includes an NLL term on the correct sample.
-In the BIRD training example (Fig.~\ref{fig:idea}), a question asks how many
-Catalan-language Wikipedia pages there are, and the gold query reads the stored
-total of over one million. Of the \setting{pref.samples} samples the client
-draws from the global model, eight return the gold result and one fails because
-it names a nonexistent column. The remaining sample counts the matching rows
-with \texttt{COUNT(*)} and returns the value~1 without error, so the client
-detects the mismatch by comparing it with the gold result.
+We hypothesize that supervision from running the shared model's queries on
+client databases improves its accuracy over FedAvg SFT, even when clients
+share only model updates\@. We propose \method{}, a federated Text-to-SQL
+framework that uses these local execution results to train the shared model.
+As in centralized preference training, a client samples queries from the
+global model, runs them on its databases, and labels each query by checking
+its output against the gold result. It pairs correct samples with incorrect
+ones and combines a DPO term on each pair with an NLL term on the correct
+sample. For the question about the number of Catalan-language Wikipedia pages
+in Fig.~\ref{fig:idea}, the gold query retrieves a stored total of more than
+one million. The client draws \setting{pref.samples} samples from the global
+model. Eight return the gold result, one fails because it refers to a missing
+column, and one uses \texttt{COUNT(*)} to count the matching rows and returns~1
+without error. Even among queries that execute successfully, the client can
+identify the correct samples only by checking the answers on its own database.
 
 %% P 1.4
 To give more training questions a correct sample, \method{} begins with FedAvg
@@ -116,18 +114,17 @@ rebuild the preference pairs and the reference model from the round's global
 model (Section~\ref{sec:method}). Removing the warm-up rounds or keeping the
 pairs and reference model of the first preference round lowers execution
 accuracy (EX) on BIRD dev (Section~\ref{sec:ablation}).
-\item \textbf{Empirical evaluation.} After \setting{rounds.total} rounds for
-both methods, \method{} improves EX over FedAvg SFT by
-\gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
-\gap{spider}{fedavg}{4}{k2}{4} points on Spider test (Section~\ref{sec:main}).
-It also cuts the number of execution errors by about half on both benchmarks
-relative to FedAvg SFT\@. It achieves higher EX on both benchmarks than FedDPO
-trained on the execution-labeled pairs from the first preference round and
-centralized SFT trained on the pooled gold SQL queries
-(Section~\ref{sec:main}). The EX gain over FedAvg SFT holds across client
-partitions, base models, and Spider evaluation sets (Section~\ref{sec:breadth}).
-\method{} uses the same per-round communication volume as FedAvg SFT and
-requires more client computation (Section~\ref{sec:cost}).
+\item \textbf{Empirical evaluation.} After the same \setting{rounds.total}
+rounds, \method{} exceeds FedAvg SFT in EX by \gap{bird}{fedavg}{4}{k2}{4}
+points on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on Spider test,
+with about half as many execution errors on both benchmarks
+(Section~\ref{sec:main})\@. On both benchmarks, its EX also exceeds that of
+FedDPO trained on the first preference round's execution-labeled pairs and
+centralized SFT trained on the pooled gold SQL (Section~\ref{sec:main}).
+The gain over FedAvg SFT holds across client partitions, base models, and
+Spider evaluation sets (Section~\ref{sec:breadth}). \method{} matches the
+per-round communication volume of FedAvg SFT and requires more computation
+at the clients (Section~\ref{sec:cost}).
 \end{itemize}
 
 %% P 1.6

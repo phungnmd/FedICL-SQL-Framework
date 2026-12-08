@@ -49,6 +49,18 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   STOP, no `??`, overlap at most one run of five words in a section.
   The abstract has about 256 words (the advisor asked for 150 to 250,
   the journal for 200 to 400).
+- After the round the main session read the paper again beside the CMC
+  papers and beside the Introductions of FedAvg, FedProx and OpenFedLLM
+  (arXiv sources). Its reading: above the CMC papers in precision,
+  argument and figures; below the three large papers in how easily it
+  reads (no plain sentence of the idea, uneven rhythm between sections,
+  many pointers in Section 6). Owner asked for the three small repairs:
+  the first paragraph of 1.4 (the hypothesis as one idea, the method
+  introduced by what it does, the example ending on its point: a query
+  that runs can still be incorrect), the rhythm of contribution 3 and
+  of the results in the abstract, and "zero, 2, and three" in 6.3.2.
+  Left as they are: the denser Sections 2, 4 and 5 and the pointers of
+  Section 6. Build 23 pages, lint 0 STOP.
 
 ## 2026-12-08: label budget probe on the BIRD clients, 30 s and 5 s
 
