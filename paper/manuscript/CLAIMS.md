@@ -58,7 +58,8 @@ result.
    the three Spider sets with an official suite. The method adds
    computation and preserves communication volume (Section 6).
    The code, the client splits and the predictions of every row are
-   released.
+   released (said in the availability statement, not in the list of
+   contributions).
 
 ## 3. Claims
 

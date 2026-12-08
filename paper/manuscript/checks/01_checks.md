@@ -6,6 +6,8 @@ on the wording of a draft are not kept here.
 
 Section numbers in this file are those of version 1 (1 Introduction, 2 Related work, 3 Method, 4 Experimental setup, 5 Results, 6 Discussion, 7 Conclusion). In version 2 the Method of version 1 is Sections 3 (Preliminaries) and 4 (Method), and Sections 4 to 7 of version 1 are Sections 5 to 8; the subsections of version 2 are in `OUTLINE.md`, section 1. A number already written for version 2 says so.
 
+The frame of the Introduction and the abstract changed on 2026-12-08 (`OUTLINE.md`, section 4): three short contributions, the numbers of the Introduction are the 268 of 1,534 execution errors of FedAvg SFT on BIRD dev and the two EX gains, the abstract has the two gains and one closing sentence. Lines below that ask for other numbers or for four contributions in these two parts (the gain over the best FedAvg SFT round, the margins over centralized SFT and FedDPO, the cost figures, the release as a contribution) describe the earlier frame; the facts they state still hold and bound what Sections 5 to 7 say.
+
 ## 1. Facts about our work
 
 - Cost, as GPU time and label time apart (owner, 2026-11-27; `CLAIMS.md`, E2). A single preference round does not always take more GPU time than an SFT round: the ratios are 1.8 and 1.3 on BIRD, 1.6 and 0.9 on Spider (`\fact{cost.spider.pref2.gpu_ratio}` prints 0.9). The label step is SQL executed on the CPU: 159 and 168 min on BIRD, 3 on Spider. No figure adds the two. True: no communication beyond that of FedAvg SFT; over the four rounds the method takes more GPU time on both datasets (BIRD 879 against 692 min, Spider 555 against 496).

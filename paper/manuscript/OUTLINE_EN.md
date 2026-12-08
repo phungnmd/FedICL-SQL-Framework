@@ -50,8 +50,8 @@ being written, written, checked.
 
 | # | Section | Subsections | Floats | v1 | v2 | Status |
 |---|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | 0.9 | 0.9 | being written |
-| 1 | Introduction | none | Fig. 1 | 2.0 | 2.0 | being written |
+|   | Title, abstract, keywords | | | 0.9 | 0.9 | written |
+| 1 | Introduction | none | Fig. 1 | 2.0 | 2.0 | written |
 | 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | checked |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (in Method) | 1.0 | checked |
 | 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | checked |
@@ -583,7 +583,7 @@ reproduce it.
 
 Must keep:
 
-- Non-IID is defined here (5.2.2), the first place the paper uses it.
+- IID is defined here (5.2.2); non-IID is defined in 2.3.1.
 - FedDPO receives the pairs of the method's first preference round;
   said in 5.3.2 (limit of A6).
 - CodeLutra is named once, in 5.5.2.
