@@ -31,7 +31,7 @@ correct samples early in training, warm-up rounds run first
 (Section~\ref{sec:warmup}); and because fixed pairs and a fixed reference model
 age as the global model changes, each preference round rebuilds the pairs and
 sets the reference model from the round's global model
-(Section~\ref{sec:objective}). Each round~$t$ starts with the server
+(Sections~\ref{sec:pairs} and~\ref{sec:objective}). Each round~$t$ starts with the server
 broadcasting adapter $\theta^{t-1}$, giving the round's global model
 $\pi_{\theta^{t-1}}$. During warm-up ($t = 1, \dots, T_w$), $y^\star$ is the
 SFT target of the NLL loss (Section~\ref{sec:fedavg-lora}). During preference
