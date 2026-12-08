@@ -182,8 +182,10 @@ From the author instructions
 2026-12-03); `tools/lint.py` and `tools/charts.py` check what can be
 checked.
 
-- Abstract: one paragraph of 200 to 400 words, no citation, ending with
-  the main numbers; 3 to 10 keywords. An abbreviation is defined at
+- Abstract: one paragraph of 200 to 400 words, no citation; 3 to 10
+  keywords. CMC papers give the main numbers near the end, and may close
+  with one sentence on what they mean (LESFT does); neither is a rule of
+  the journal. An abbreviation is defined at
   first use in the abstract, in the text and at the first figure or
   table.
 - Structure: Introduction, Methods, Results, Discussion, Conclusions is

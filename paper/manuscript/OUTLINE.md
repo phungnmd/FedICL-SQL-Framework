@@ -41,8 +41,8 @@ Trạng thái của một section: dàn ý, đang viết, đã viết, đã chec
 
 | # | Section | Subsections | Floats | v1 | v2 | Trạng thái |
 |---|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | 0.9 | 0.9 | đã check |
-| 1 | Introduction | không chia | Fig. 1 | 2.0 | 2.0 | đã check |
+|   | Title, abstract, keywords | | | 0.9 | 0.9 | đang viết |
+| 1 | Introduction | không chia | Fig. 1 | 2.0 | 2.0 | đang viết |
 | 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | đã check |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (trong Method) | 1.0 | đã check |
 | 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | đã check |
@@ -137,131 +137,147 @@ Quyền biên tập của người viết, chung cho mọi section:
 hiển thị. Một trang văn của template CMC chứa khoảng 3,200 ký tự (đo
 trên v1).
 
-### Abstract (một đoạn, 1,400 đến 1,800 ký tự, không citation)
+### Abstract (một đoạn, 200 đến 250 từ, không citation)
 
-Mục tiêu: trong một đoạn, người đọc biết bài toán, cách làm và hai kết
-quả chính.
+Mục tiêu: trong một đoạn, người đọc biết bài toán, cách làm, hai kết
+quả chính và ý nghĩa của chúng.
 
-1. Bối cảnh: các tổ chức giữ database và câu hỏi kèm gold SQL không
-   chia sẻ được; federated fine-tuning cho họ train chung một small
-   language model cho Text-to-SQL.
-2. Gap: federated SFT chỉ học từ gold SQL; trong lúc train, gold SQL
-   không được execute và model không sinh query nào để execute.
-3. Method: FedExec-SQL. Sau các warm-up round, mỗi preference round
-   client sample query từ global model, execute trên database của
-   mình, label theo kết quả của gold SQL, ghép pair và train với DPO
-   term cộng NLL term; server average các adapter.
-4. Client upload LoRA adapter cùng kích thước và một số đếm, như
-   FedAvg SFT.
-5. Kết quả, đặt cuối: sau cùng 4 round, cao hơn FedAvg SFT 6.19 EX trên
+1. Setting, một câu: các tổ chức giữ database và câu hỏi kèm gold SQL
+   không chia sẻ được; federated fine-tuning cho họ train chung một
+   small language model cho Text-to-SQL.
+2. Gap, một câu: federated SFT chỉ học từ gold SQL; trong lúc train
+   không có gì được execute trên database của client, nên query của
+   chính model không bao giờ vào loss.
+3. Method, hai câu: FedExec-SQL trong một câu (sau các warm-up round,
+   mỗi preference round client sample query từ global model, execute
+   trên database của mình, label theo kết quả của gold SQL và train
+   trên pair gồm một sample correct và một sample incorrect với DPO
+   term cộng NLL term); rồi phần upload: mỗi round một LoRA adapter và
+   một số nguyên, như FedAvg SFT.
+4. Kết quả, hai câu: sau cùng 4 round, cao hơn FedAvg SFT 6.19 EX trên
    BIRD dev và 3.49 trên Spider test; cao hơn FedDPO train trên cùng
-   các pair có execution label, và cao hơn centralized SFT trên gold SQL
-   gộp của mọi client (nói rõ mỗi bên train trên gì); execution error
-   giảm khoảng một nửa.
+   các pair có execution label và cao hơn centralized SFT trên gold SQL
+   gộp của mọi client (nói rõ mỗi bên train trên gì, không kèm số);
+   execution error giảm khoảng một nửa.
+5. Ý nghĩa, một câu: database ở client là nguồn supervision mà
+   federated SFT bỏ qua, và dùng được mà data không rời client.
 
 Phải giữ:
 
-- Kết quả đặt cuối; không thêm số nào ngoài các số ở bước 5.
-- CMC: 200 đến 400 từ, không citation.
-- Viết sau cùng, từ các section đã xong.
+- Hai số (bước 4) và "khoảng một nửa" bằng chữ; không số nào khác
+  (thầy, mục 7 của feedback; owner, 2026-12-08).
+- CMC: 200 đến 400 từ, một đoạn, không citation. Câu kết về ý nghĩa
+  theo guide của thầy (G1 tr. 17, G2 tr. 13) và các bài CMC như LESFT.
+- Mỗi abbreviation viết đầy đủ ở lần dùng đầu trong abstract; cái chỉ
+  dùng một lần thì viết đầy đủ.
 
 ### 1 Introduction (2.0 trang, có Fig. 1, văn khoảng 4,700 ký tự)
 
 Mục tiêu: sau section này người đọc hiểu rằng database ở mỗi client
-chấm được SQL do model sinh, rằng federated SFT bỏ qua nguồn
-supervision này, và FedExec-SQL đưa nó vào federated training mà
-client không upload thêm gì.
+kiểm được SQL do model sinh, rằng federated SFT bỏ qua nguồn
+supervision này, và rằng FedExec-SQL đưa nó vào federated training mà
+client không upload thêm gì. Khung do owner duyệt ngày 2026-12-08
+(outline của thầy: motivation, challenges, gaps, objective,
+contributions; guide 1: gap trước aim, có hypothesis; guide 2: ví dụ cụ
+thể, contributions ngắn và kiểm chứng được).
 
-- 1.1 Bối cảnh. Các tổ chức giữ database cùng câu hỏi kèm gold SQL và
-  cần một model Text-to-SQL; small language model đã fine-tune đủ dùng
-  và tự chạy được trên phần cứng của tổ chức. Dữ liệu không gộp được,
-  nên federated learning train chung một model mà dữ liệu ở lại client.
-  Nói một lần rằng "federated Text-to-SQL" là federated training của
-  model. Dùng: `yu2018spider`, `li2023bird`, `li2024codes`,
+- 1.1 Motivation. Text-to-SQL trong một câu. Các tổ chức như bệnh viện
+  và ngân hàng giữ database cùng một số ít câu hỏi có annotation và
+  không gộp được; small language model đã fine-tune chạy trên phần
+  cứng của chính tổ chức; federated learning cho họ train chung một
+  model trong khi data ở lại client. Nói một lần rằng "federated
+  Text-to-SQL" là federated training của model. Ví dụ chỉ nêu loại tổ
+  chức: không câu nào gợi ý thí nghiệm dùng data bệnh viện hay ngân
+  hàng. Chưa giới thiệu Spider và BIRD ở đây. Dùng: `li2024codes`,
   `li2025omnisql`, `sheng2025slmsql`, `mcmahan2017fedavg`,
   `zhang2023fl4sp`.
-- 1.2 Challenge và câu hỏi chính. FedAvg SFT bắt chước gold SQL: model
-  không sinh query nào trong training, gold SQL không được execute, nên
-  query không chạy được hoặc trả sai kết quả không bao giờ vào loss.
-  Trong khi đó mỗi client giữ database chạy được, đủ để chấm query của
-  chính model so với kết quả của gold SQL; kết quả chấm chỉ tính được ở
-  client và không rời client. Câu hỏi của bài, viết thành câu khẳng
-  định: dùng kết quả chấm ở client làm supervision cho model chung, với
-  cùng lượng upload như FedAvg SFT.
-- 1.3 Gap. Mỗi hướng nói theo cách nó dùng execution: rerank lúc
-  inference bằng kết quả chạy của candidate và một verifier được train
-  với nhãn từ kết quả của gold SQL; reinforcement learning lấy kết quả
-  chạy làm reward; preference optimization ghép pair theo kết quả chạy,
-  train bằng DPO cộng likelihood term và ghép lại pair từ model hiện
-  tại mỗi vòng (`tao2024codelutra`, `zhai2025excot`, `pang2024irpo`).
-  Đây là chỗ duy nhất của Intro nêu prior work này; 1.4 không nhắc lại.
-  Gọi chúng là method centralized; không thêm khẳng định chung về nơi
-  hay cách chúng tạo nhãn.
-  Federated Text-to-SQL đã có chỉ train bằng SFT; federated DPO train
-  trên preference dataset cố định với reference cố định và không có NLL
-  term. Ý chốt: khoảng trống là federated training với execution
-  supervision tạo tại client; claim "first" để ở contribution 1. Dùng: `ni2023lever`, `papicchio2025think2sql`,
-  `yao2026arctic`, `tao2024codelutra`, `zhai2025excot`,
-  `zhang2023fl4sp`, `ye2024openfedllm`, `rafailov2023dpo`.
-- 1.4 Ý tưởng và FedExec-SQL, với Fig. 1. Client sample query từ global
-  model, execute trên database của mình và so với kết quả của gold SQL,
-  nên một gold SQL thành nhiều query có label của chính model. Ví dụ
-  của Fig. 1: 10 sample, 8 correct, 1 incorrect result, 1 execution
-  error, 2 pair. Client không có sẵn preference data, nên pair được ghép
-  từ chính các sample này. Bước local đã được nêu là prior work ở 1.3, không nhắc
-  lại; phần mới là thiết kế federated: mọi client sample từ cùng
-  global model của round, model đó là reference chung, label chỉ tạo tại
-  client, warm-up trước preference round. Gọi tên FedExec-SQL và hai loại round; warm-up
-  round có để nhiều câu hỏi có sample correct hơn. LoRA nêu ở chỗ nó
-  giải thích vì sao upload không đổi: mỗi round client gửi một adapter
-  cùng kích thước và một số đếm, như FedAvg SFT (số câu hỏi ở SFT
-  round, số pair ở preference round). Dùng: `hu2022lora`,
+- 1.2 Vấn đề, kèm một con số. FedAvg SFT train trên một gold SQL cho
+  mỗi câu hỏi: trong lúc train model không sinh query nào, gold SQL
+  không được execute và không kết quả execution nào vào loss. Con số
+  cho thấy điều đó để lại gì: sau 4 round FedAvg SFT, 268 trên 1,534
+  prediction của BIRD dev kết thúc bằng execution error (trỏ 6.1; BIRD
+  được gọi là benchmark và cite ở đây, lần nhắc đầu). Trong khi đó mỗi
+  client giữ database chạy được, đủ để kiểm query của chính model với
+  gold result, và kết quả kiểm đó không rời client. Chưa nêu aim: aim
+  đứng sau gap. Dùng: `li2023bird`; C1.
+- 1.3 Cái đã biết, gap, challenges. Các bài centralized dùng execution
+  ở inference (reranking), làm reward, và để label preference pair cho
+  DPO, viết thành vài câu ngắn, mỗi citation chỉ mang đúng điều bài đó
+  làm (chỗ duy nhất của Introduction cho bước local dùng chung:
+  `tao2024codelutra`, `zhai2025excot`, `pang2024irpo`); tất cả chạy ở
+  nơi data nằm một chỗ. Federated Text-to-SQL chỉ train bằng SFT;
+  FedDPO train trên preference dataset mà mỗi client đã có sẵn, với
+  reference cố định và không có NLL term. Gap: chưa có method federated
+  nào train model chung bằng execution supervision tạo ra ở client. Rồi
+  điều làm việc này khó trong federation, ba challenge mà method trả
+  lời và Section 6 đo: label chỉ tính được ở client, vì database và kết
+  quả execution không rời client; đầu quá trình train nhiều câu hỏi
+  chưa có sample correct để ghép pair; pair và reference dựng một lần
+  thì cũ đi khi global model đổi. Dùng: `ni2023lever`,
+  `papicchio2025think2sql`, `yao2026arctic`, `rafailov2023dpo`,
+  `ye2024openfedllm`.
+- 1.4 Hypothesis, aim và FedExec-SQL, với Fig. 1. Hypothesis trong một
+  câu: execution label tính ở client cho model chung thứ supervision mà
+  riêng gold SQL không có, là query của chính nó được đánh dấu correct
+  hay incorrect trên database của client. Aim: "We propose
+  FedExec-SQL ...". Thiết kế viết như lời giải cho ba challenge: mỗi
+  client sample từ global model, execute, label theo gold result và
+  train trên pair với DPO term cộng NLL term trên sample correct (bước
+  local, như các bài centralized ở 1.3, không trình bày là của mình);
+  các warm-up round FedAvg SFT đi trước để nhiều câu hỏi có sample
+  correct hơn; mỗi preference round dựng lại pair và reference từ
+  global model của round, nguồn sample và reference chung của mọi
+  client. Fig. 1: một câu hỏi BIRD, 10 sample, 8 correct, 1 incorrect
+  result, 1 execution error, 2 pair. Upload không đổi: mỗi round một
+  LoRA adapter và một số nguyên. Dùng: `hu2022lora`,
   `ye2024openfedllm`, `kuang2024fsllm`.
-- 1.5 Contributions, 3 bullet như `CLAIMS.md`, mục 2, mỗi bullet trỏ
-  section của nó:
-  1. Nguồn supervision: execution tại client biến một gold SQL thành
-     nhiều query correct và incorrect của chính model, chỉ client
-     label được; FedExec-SQL là method federated training đầu tiên cho
-     Text-to-SQL dùng nó, "to our knowledge" (Section 2.5, 3.1).
-  2. Framework FedExec-SQL đưa execution supervision tại client vào
-     federated training. Warm-up dùng FedAvg SFT. Trong mỗi preference
-     round, client sample từ global model, execute, label và ghép lại
-     pair rồi train với DPO term trên pair và NLL term trên sample
-     correct. Global model đầu round làm reference
-     và server average adapter theo số pair (Section 4).
-  3. Kết quả. Hai số chính là +6.19 điểm EX trên BIRD dev và +3.49
-     trên Spider test so với FedAvg SFT sau cùng bốn round; một vế: cao
-     hơn FedDPO và centralized SFT; một cụm ngắn: gain giữ ở partition
-     khác, model khác và các tập Spider. Một phát hiện, nối với Fig. 1:
-     trên BIRD dev, thêm preference term giảm execution error từ 228
-     xuống 128 so với chỉ học từ sample correct. Computation tăng và
-     communication giữ nguyên (Section 6). Code, client split và
-     prediction được công bố. Warm-up và TS để ở Results. Dùng A1, A5,
-     A6, B4, D1 đến D4, E1, E2.
-- 1.6 Roadmap. Các section còn lại theo thứ tự.
+- 1.5 Contributions, 3 bullet có nhãn đậm, mỗi bullet một đến hai câu,
+  trỏ section của nó:
+  1. Client-side execution supervision: label chỉ client tính được;
+     theo hiểu biết của chúng tôi là method federated training đầu tiên
+     cho Text-to-SQL dùng chúng (Sections 2.5, 4.4). Nêu cái mới, không
+     kể lại cơ chế.
+  2. Framework FedExec-SQL (Section 4), kèm phần kiểm chứng được: trên
+     BIRD dev, bỏ warm-up hoặc giữ pair và reference của preference
+     round đầu làm EX thấp hơn (Section 6.3).
+  3. Evaluation: sau cùng 4 round, +6.19 EX trên BIRD dev và +3.49 trên
+     Spider test so với FedAvg SFT (Spider cite ở đây, lần nhắc đầu);
+     cao hơn FedDPO train trên cùng các pair có execution label và
+     centralized SFT trên gold SQL gộp; gain so với FedAvg SFT giữ qua
+     các client partition, base model và các tập Spider (một cụm,
+     không liệt kê); execution error giảm khoảng một nửa; cùng
+     communication, thêm computation ở client, không kèm số
+     (Section 6). Dùng A1, A5, A6, C1, D1 đến D4, E1, E2.
+- 1.6 Roadmap. Các section còn lại theo thứ tự, ngắn.
 
 Phải giữ:
 
-- Đủ motivation, challenge, gap, objective, contributions
-  (`paper/notes/MENTOR_FEEDBACK_V1.md`, mục 1), không thành các list
-  lặp ý nhau. Challenge chính đến sớm, trước gap.
-- Non-IID không phải một challenge: method không giải heterogeneity.
-  Partition nói ở Setup; breadth là một kết quả trong contribution 3
+- Có đủ motivation, vấn đề, gap, challenges, hypothesis cùng aim, và
+  contributions (`paper/notes/MENTOR_FEEDBACK_V1.md`, mục 1), viết
+  thành văn, không thành các list lặp ý nhau. Gap đứng trước aim
+  (guide 1, tr. 30).
+- Trực giác thuộc về setting, không thuộc về bước local: học từ query
+  sai của chính model là ý của các bài centralized; cái của mình là
+  trong federation chỉ database của client mới label được chúng. Không
+  câu nào hứa method "sửa" lỗi của model nói chung: execution error
+  giảm, incorrect result thì không.
+- Non-IID không phải challenge: method không giải heterogeneity.
+  Partition mô tả ở Setup; breadth là kết quả ở contribution 3
   (`checks/01_checks.md`, mục 4).
-- FedAvg SFT: nói model không sinh query nào trong training, gold SQL
-  không được execute và không execution result nào vào loss; không nói
-  "không query database" hay "không query nào được execute" (prompt
-  Spider đọc ba row mẫu mỗi bảng bằng SELECT, `checks/01_checks.md`,
-  mục 1).
-- "First" chỉ với "to our knowledge", trong phạm vi federated training
-  cho Text-to-SQL (limit 5 của `CLAIMS.md`, mục 4). "To our knowledge"
-  xuất hiện một lần, ở contribution 1.
-- Caption Fig. 1: 8 sample correct, 7 trong đó cùng câu SQL 1; hai
+- FedAvg SFT: nói rằng trong lúc train model không sinh query nào, gold
+  SQL không được execute và không kết quả execution nào vào loss; không
+  viết "does not query the database" hay "no query is executed" (prompt
+  của Spider đọc ba row mẫu mỗi bảng bằng SELECT, `checks/01_checks.md`,
+  mục 1), và không viết rằng không gì phạt query incorrect.
+- "First" chỉ đi với "to our knowledge", trong phạm vi federated
+  training cho Text-to-SQL (limit 5 của `CLAIMS.md`, mục 4). "To our
+  knowledge" xuất hiện một lần, ở contribution 1.
+- Caption Fig. 1: 8 sample correct, 7 trong đó cùng là query SQL 1; hai
   sample correct trong hai pair đều là SQL 1 (`checks/01_checks.md`,
   mục 1).
-- Contribution 3 trong phạm vi các claim nó dùng; partition chưa có số
-  thì không nêu.
-- Không so với CodeLutra; chỉ cite nó trong câu về preference
+- Số của section: 268 trên 1,534 ở 1.2 và hai gain ở contribution 3;
+  "khoảng một nửa" bằng chữ. Không số cost, không số ablation.
+- Không so sánh với CodeLutra; chỉ cite nó trong câu về preference
   optimization từ execution.
 
 ### 2 Related work (2.0 trang, có Table 1, văn khoảng 5,300 ký tự)
