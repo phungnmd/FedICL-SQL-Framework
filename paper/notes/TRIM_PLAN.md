@@ -20,6 +20,26 @@ duplicated row of Table 3), B4 (the neural parsers stay cited), B6 and
 B7 (the list of research questions and the roadmap stay). A further cut
 needs the owner's choice of cap.
 
+## Added by the second full read (2026-12-08, owner: at trimming time)
+
+Report: `paper/manuscript/cold_reviews/2026-12-08_full_read_2_report.md`,
+part E and findings F12, F18, F33.
+
+- Introduction, step 1.3 (the sentences on centralized uses of
+  execution): they repeat 2.2 and 2.4. The Introduction has about 1,200
+  words against 720 to 840 in three CMC papers (LESFT, LEAF, FedCCM).
+  Keep the gap sentence and the federated sentences; shorten the
+  centralized ones.
+- Subsection 4.8 has one sentence (the same item as A16 below).
+- References: sentence-case titles, abbreviated venues and no arXiv id
+  where a DOI exists, as in the CMC papers; about half a page. A matter
+  of the build and `references.bib`, done when the submission copy is
+  prepared.
+- Other candidates the report names: the three-round block of Table 5
+  to Table S5, the per-round rows of Table 6, the subquery paragraph
+  6.3.2.1 to Section S5. The report advises against cutting Table 1,
+  Table 4, Figs. 1 to 4 and Algorithm 1.
+
 ## Open before it runs
 
 - The cap. 22 pages (`OUTLINE.md`, section 1) needs Tier C with at

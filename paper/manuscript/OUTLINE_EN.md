@@ -166,17 +166,19 @@ more than once.
 | The round's global model is the common source of samples and the reference | 4.6 | one clause in 1.4 and in 4.1 |
 | Warm-up gives more questions a correct sample | 4.2, with its numbers | one clause in 1.4 |
 | What FedDPO is | 2.4.3 (as published), 5.3 (as run here) | one qualifier in the abstract and in contribution 3 |
-| Execution errors halve; incorrect results do not fall | 6.1.4 with Fig. 4 | "about half" in the abstract and contribution 3; 7.1 explains; 8 as the lesson |
-| Questions on databases without rows yield no pair | 4.4 (one sentence), Section S4 | client counts in Section S7 only |
+| Execution errors halve; incorrect results do not fall | 6.1.4 with Fig. 4 | "about half" in the abstract and contribution 3; 7.1 explains; one clause in 8 |
+| Questions on databases without rows yield no pair | 4.4 (one sentence), Section S4 | client 4 of Spider train in 6.2.2; the other clients' counts in Section S7 |
 | What TS checks | 5.4 | pointers |
 | Warm-up on the Spider sets: TS higher, EX mixed | 6.3.2 with Table 4 | 7.2 interprets without listing the sets again |
 | Centralized SFT is close to FedAvg SFT; the method is above it | 6.1.2 | abstract and contribution 3; 7.3 gives the reading in one clause |
 | Without the NLL term the first preference round on Spider test falls below its start | 6.3.3 | one clause in 7.3 |
 | Optimizer, schedules, software versions, how the partitions are drawn | Tables S1 to S3, Section S2 | one sentence each in 5.2 and 5.5 |
 | Times are sums over clients run one after another | caption of Table 6 | not repeated in 6.4 |
-| The tests of the main comparisons | 5.4 | a short pointer in 6.1.1 |
+| The tests of the main comparisons | 5.4 (the test), 6.1.1 (the outcome, in words) | one clause in 6.1.2 and in 6.2.3; p-values in Table S7 only |
+| Supervision per client (labels, number of pairs) | 6.2.2 | one clause in 7.1; the tables are in Sections S4 and S7 |
+| Preference rounds at one site | 6.3.5 (the number) | 7.3 interprets, without the number |
 | The fifth FedAvg SFT round on Spider | 6.1.3 (EX), 6.4.2 (GPU time) | a clause in 5.3 |
-| Next steps | 7.4 | 8 names two |
+| Next steps | 7.4 | not in 8 |
 
 ### Abstract (one paragraph, 200 to 250 words, no citations)
 
@@ -660,13 +662,16 @@ earlier steps listed numbers, and the text read as tables read aloud.
   EX points above FedAvg SFT on BIRD dev and 3.49 on Spider test, at
   every difficulty level (in words, no value per level). It is above
   FedDPO on both (3.26, 4.89) and above FedProx SFT on BIRD, which stays
-  level with FedAvg SFT (in words). A short pointer to the tests of
-  Table S7. Uses A1, A3, A6.
+  level with FedAvg SFT (in words). The outcome of the tests, one
+  sentence: these differences are significant at the 0.05 level under
+  the exact McNemar test after the Holm correction (Table S7); no
+  p-value is printed in the text. Uses A1, A3, A6.
 - 6.1.2 Centralized and local SFT. The method is above centralized SFT
   on the pooled gold SQL (5.47, 3.17), which itself stays within a point
   of FedAvg SFT; no client training alone reaches FedAvg SFT (in words;
-  the range is in Table 2). The reading of this comparison is 7.3's.
-  Uses A5, A7.
+  the range is in Table 2). The difference to centralized SFT is
+  significant as well (one clause, Table S7). The reading of this
+  comparison is 7.3's. Uses A5, A7.
 - 6.1.3 By round, with Fig. 3. FedAvg SFT gains nothing after its third
   round; from the same model, one preference round adds more than one
   more SFT round (BIRD +3.52 against +0.98; the Spider values are in
@@ -681,17 +686,24 @@ earlier steps listed numbers, and the text read as tables read aloud.
 - 6.2.1 Partitions, with the top of Table 3. The gain over FedAvg SFT
   holds on all four partitions of BIRD train, from 4.57 to 6.19 points.
   Uses D3.
-- 6.2.2 Supervision per client. From the first to the second preference
-  round the share of correct samples rises at every client (by 18.0 to
-  22.9 points on BIRD train, 10.5 to 13.8 on Spider train; Table S8).
-  The number of pairs a client contributes depends on its databases
-  (one sentence, pointing to Section S7; no count of one client).
+- 6.2.2 Supervision per client: the answer to the second half of RQ2.
+  The finding: the amount of supervision differs among the clients, it
+  changes in the same direction at every client, and EX depends little
+  on how the server weights them. What was measured: in the first
+  preference round execution errors are the larger part of the
+  incorrect samples on both training sets (in words, Table S4); in the
+  second, the share of correct samples is higher and the share of
+  execution errors lower at every client (in words, Table S8). The
+  number of pairs a client contributes depends on its databases:
+  client 4 of Spider train holds the most questions, but 1,648 of its
+  3,479 questions are on databases without rows and so yield no pair.
   Averaging by the number of questions or with equal weights moves EX
   by at most 0.20 (BIRD dev) and 0.52 (Spider test) (Table S9). Uses
   C6, C7, B6.
 - 6.2.3 Base models, with the bottom of Table 3. On Spider test the gain
   holds for a smaller model (+2.10) and a model of another family
-  (+5.40). Uses D1, D2.
+  (+5.40); both differences are significant (one clause, Table S7).
+  Uses D1, D2.
 - 6.2.4 Evaluation sets, with Table 4. Against FedAvg SFT, EX is higher
   on Spider dev and the three variant sets (by 2.51 to 3.92 points) and
   TS is higher on the three sets with an official suite (by 2.42 to
@@ -726,6 +738,11 @@ earlier steps listed numbers, and the text read as tables read aloud.
 - 6.3.4 Renewing pairs and reference. Keeping those of the first
   preference round lowers EX by 2.61 points on BIRD dev; on Spider test
   the two are level (78.20 against 78.02). Uses B1.
+- 6.3.5 Preference rounds at one site, with Table 5. Running the
+  preference rounds on the pooled Spider data, without aggregation,
+  gives an EX on Spider test 0.75 points above the method. What was
+  measured only; its reading is 7.3's. The caption of Table 5 no
+  longer says "discussed in Section 7". Uses B7.
 
 6.4 RQ4, cost
 - 6.4.1 Communication, with Table 6. One sentence: each updating client
@@ -745,7 +762,9 @@ Must keep:
 - Interpretation belongs to Section 7: Section 6 states what was
   measured.
 - Every claim stays within its limit in `CLAIMS.md`; differences are in
-  points; no p-value and no significance word in the text.
+  points. The outcome of the tests of the main comparisons is said in
+  words in 6.1.1, 6.1.2 and 6.2.3; p-values are in Table S7 only. The
+  ablation (6.3) is read as observed differences, without a test.
 - Captions say what a reader needs to read the float, once; a caption
   does not repeat the text.
 
@@ -757,35 +776,39 @@ Section 6 (owner, 2026-12-08): the first version was patched over three
 rounds and repeated the Results.
 
 - 7.1 Why execution errors fall and incorrect results do not. One
-  clause recalls the finding (6.1.4). What was measured: in the first
-  preference round execution errors are the larger part of the
-  incorrect samples (Table S4), the preference term is the only term
-  that uses incorrect samples, and without it more execution errors
-  remain (6.3.3); a query that no longer fails returns the gold result
-  or another one. Then our interpretation, marked once: a pair shows
-  directly an error such as a table or column the schema does not have,
-  not a different reading of the question. Uses C1, C2, C5, B4.
+  clause recalls the finding (6.1.4). Its support, a clause each with a
+  pointer and no number retold: execution errors are the larger part of
+  the incorrect samples and fall at every client after one preference
+  round (6.2.2); the preference term is the only term that uses
+  incorrect samples, and without it more execution errors remain
+  (6.3.3). Why the number of incorrect results does not fall: part of
+  the queries that failed to execute now execute and return an
+  incorrect result, so they enter this group (107 of 268 on BIRD dev,
+  51 of 173 on Spider test, printed in 6.1.4); this inflow is larger
+  than the rise of the group. No sentence says which kind of error a
+  pair can or cannot teach: pairs do contain incorrect results (4.4,
+  Fig. 1). Uses C1, C2, C5, B4.
 - 7.2 Warm-up. What warm-up changes differs by benchmark (EX on BIRD
   dev; TS on the Spider sets, 6.3.2), said in one sentence without
   listing the sets. Our interpretation, marked once: a correct sample is
   the model's own query that matched the gold result on one database;
   warm-up trains on the gold SQL first, and fewer predictions that pass
-  EX then fail the suite (6.3.2.1). What follows for the claim, plainly:
-  5.4 says what TS adds to EX; on the Spider sets the paper's support
-  for warm-up is the TS result.
-  Uses B5.
+  EX then fail the suite (6.3.2.1). The paragraph ends on its point: on
+  the Spider sets the paper's support for warm-up is the TS result, the
+  measure that separates a query matching on one database only (5.4 in
+  parentheses). Uses B5.
 - 7.3 Against training at one site and published reports. The
-  preference rounds on the pooled Spider data, without aggregation, are
-  0.75 EX points higher on Spider test: the federated rounds keep most
-  of the gain over FedAvg SFT while data stay at the clients (the gain
-  is named). The reading of centralized SFT in one clause: pooling the
-  gold SQL adds little, execution labels at the clients add more
-  (6.1.2). The NLL term in two clauses: on Spider test the first round
-  without it falls below its start, as with the large gap reported for
-  the DPO term alone (`pang2024irpo`, `tao2024codelutra`, by bracket
-  only); on BIRD dev the difference is smaller, closer to the reports
-  of a limited gain or none (`liu2025cotdpo`, `lanchantin2025bridging`).
-  Uses A5, B3, B7.
+  preference rounds at one site are less than one EX point above the
+  method on Spider test (6.3.5, the number not repeated): the federated
+  rounds keep most of the gain over FedAvg SFT while data stay at the
+  clients (the gain is named). The reading of centralized SFT in one
+  clause: pooling the gold SQL adds little, execution labels at the
+  clients add more (6.1.2). The NLL term: the direction agrees with the
+  reports that a likelihood term helps (it helps on both benchmarks);
+  the size here is about one point, small beside the gaps of
+  `pang2024irpo` and `tao2024codelutra` and close to the limited gain
+  of `liu2025cotdpo`. Only CodeLutra reports a model trained with the
+  DPO term alone that ends below its start. Uses A5, B3, B7.
 - 7.4 Scope and next steps, one short paragraph: gold SQL and
   executable databases are required; a label, like EX, compares results
   on one database; SQLite and English; at most 10 clients, all taking
@@ -797,30 +820,42 @@ rounds and repeated the Results.
 
 Must keep:
 
-- A result is recalled in a clause with its pointer, never retold; the
-  one number of the section is the one-site difference of 7.3, and the
-  number of clients in 7.4.
-- Each interpretation is marked as ours once ("we attribute") and is
-  not hedged again; no sentence states a cause as established
-  (`CLAIMS.md`, C5).
+- A result is recalled in a clause with its pointer, never retold.
+  Section 7 brings no new result: each of its numbers is printed in
+  Section 6 (the two inflows in 7.1, the two NLL differences in 7.3),
+  plus the number of clients in 7.4.
+- Each interpretation is marked as ours once and is not hedged again;
+  no sentence states a cause as established (`CLAIMS.md`, C5), and no
+  interpretation contradicts an example or a definition of the paper
+  itself.
 - Limits are gathered in 7.4. No sentence concedes or defends: the
   limit decides the claim.
 
-### 8 Conclusion (0.3 pages, one paragraph, 700 to 1,000 characters)
+### 8 Conclusion (0.3 pages, one paragraph)
 
-Goal: the reader takes away what the paper shows and what remains open.
+Goal: a reader of the Conclusion alone knows what the paper proposes,
+what it reaches and what it teaches. Rewritten on 2026-12-08 (owner,
+after the full read): the earlier version had 104 words and no number,
+repeated the last sentence of the abstract and the future work of 7.4,
+and was thinner than the conclusions of the CMC papers and than the
+advisor's outline asks.
 
-- 8.1 What the paper shows: the clients' databases are a source of
-  supervision that federated SFT leaves unused; using it improves the
-  shared model at the cost of client computation and no added
-  communication (one clause, no recap of the method). The lesson of 7.1
-  in one sentence: queries that fail to execute drop by about half,
-  queries that execute and return another result do not. What remains:
-  the two next steps of 7.4 that concern the federation.
+- 8.1 What the paper proposes, in one or two sentences: FedExec-SQL,
+  and how it creates supervision (a client samples queries from the
+  global model, executes them on its own databases, labels them against
+  the gold result and pairs them; warm-up rounds, then preference
+  rounds). What it reaches: after the same number of rounds, EX is 6.19
+  points above FedAvg SFT on BIRD dev and 3.49 on Spider test;
+  execution errors fall by about half; the cost is added client
+  computation, with the upload unchanged. The lesson, as the closing
+  sentence: the clients' databases are a source of supervision that
+  federated SFT leaves unused.
 
 Must keep:
 
-- Do not repeat the abstract; at most one number.
+- The two EX numbers and no other. No next step (they are in 7.4). No
+  claim beyond its limit in `CLAIMS.md`: nothing says that incorrect
+  results fall.
 
 ## 5. Floats
 

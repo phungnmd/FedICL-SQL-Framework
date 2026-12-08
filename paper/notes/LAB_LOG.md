@@ -4,6 +4,40 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: second full read of the complete draft; two false sentences of the Discussion repaired
+
+- Owner asked for one Opus agent to read the whole paper (25 pages and
+  the supplement, commit `cee6e25`) against the advisor's feedback and
+  guides and the eight CMC papers in `cmc-papers/`. Report:
+  `paper/manuscript/cold_reviews/2026-12-08_full_read_2_report.md` (2
+  findings of rank 1, 10 of rank 2, 34 small). Its verdict: at the
+  level of those CMC papers; every number of the text agrees with the
+  tables; the advisor's points of version 1 are met.
+- Gate (main session, each finding checked in the paper). Fix: F1
+  (7.1 said a pair "does not expose a different reading of the
+  question", against Fig. 1 and 4.4, where pairs contain incorrect
+  results; the sentence came from the main session's own outline step,
+  which was never checked against the figure), F2 (7.3 "matching the
+  large gap": the cited gaps are 11.3 and 59.4 points, ours about one;
+  and only CodeLutra falls below its start), F29 (6.3.2 did not say
+  what the gold SQL pairs were compared with), F14, F20, F25, F27, F30,
+  F35. Fix after the owner's yes, as changes of the outline: F3 (6.1.1
+  says in words that the nine comparisons of Table S7 are significant),
+  F5 and F6 (6.2.2 answers the client half of RQ2 in the main text; the
+  one-site row is reported in a new 6.3.5 and only read in 7.3), F11
+  (Conclusion with the framework, the two gains and the lesson; next
+  steps in 7.4 only). At trimming time: F12, F18, F33 (`TRIM_PLAN.md`).
+  No fix: F7 (both the GPU and the labeling minutes are printed; told
+  to the owner that serial wall-clock on BIRD is about +74%), F8 (owner
+  decision on settings; 6.1.3 carries the plateau), F9 (the topic
+  sentences already name the measure per benchmark), F10 (the paper
+  shows the gain in one setup, not a level), F13 (the agent counted 255
+  words in the abstract; the PDF has 240).
+- What 7.1 now says, from the committed predictions: of the execution
+  errors of FedAvg SFT, 107 of 268 (BIRD dev) and 51 of 173 (Spider
+  test) return an incorrect result under the method, an inflow larger
+  than the rise of that group (45 and 14).
+
 ## 2026-12-08: the abstract, the Introduction and Sections 2, 4, 5, 6 written again; the writing process changed
 
 - Cause found for the weak parts of the complete draft (owner asked

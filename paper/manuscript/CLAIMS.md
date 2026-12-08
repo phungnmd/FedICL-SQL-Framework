@@ -13,11 +13,14 @@ earlier version (commit `a314656`), which also holds the history of each
 row.
 
 Shared rules: the paper states differences in points and prints no p
-and no significance word in a result table or in the text; the exact
-McNemar tests of the headline comparisons (the method after 4 rounds
-against FedAvg SFT, FedDPO, centralized SFT and FedProx SFT, and the two
-other models against FedAvg SFT), Holm-corrected over their one table,
-are Table S7; Section 5.4 points to it, and Section 6.1.1 carries a short pointer. "Notes only"
+in a result table or in the text; the exact McNemar tests of the
+headline comparisons (the method after 4 rounds against FedAvg SFT,
+FedDPO, centralized SFT and FedProx SFT, and the two other models
+against FedAvg SFT), Holm-corrected over their one table, are Table S7
+(all nine adjusted p at or below 0.0056). Section 5.4 names the test;
+Sections 6.1.1, 6.1.2 and 6.2.3 say in words that these differences are
+significant at the 0.05 level (owner, 2026-12-08). No other difference
+is called significant: the ablation rows carry no test. "Notes only"
 marks a value that bounds a claim but is not printed.
 
 Lines: `fedavg` FedAvg SFT; `k2` the method; `feddpo` FedDPO (no NLL
@@ -75,7 +78,7 @@ result.
 | A6 | Above FedDPO and FedProx SFT | FedDPO at 4 rounds: BIRD 45.50, 3.26 below the method; Spider 73.31, 4.89 below. FedDPO against FedAvg SFT: BIRD +2.93 EX (TS +0.91, notes only), Spider -1.40. FedProx SFT (mu 0.01) on BIRD: 42.76, 6.00 below the method, level with FedAvg SFT | Both benchmarks for FedDPO; BIRD for FedProx SFT. FedDPO here trains on the first execution-labeled pairs of the method, which is said in the abstract, in contribution 3 and where FedDPO is defined (Section 5.3); Section 6.1 points to 5.3. FedDPO is below FedAvg SFT on Spider, so there is no general claim of FedDPO against FedAvg SFT |
 | A7 | No client reaches FedAvg SFT alone | Local SFT on BIRD dev, 3 epochs at each client: 34.81, 37.68, 38.98, 34.16, 39.50, against FedAvg SFT 42.57 | BIRD only (Table 2) |
 | C1 | Execution errors fall by about half | At 4 rounds, FedAvg SFT against the method: BIRD 268 against 128; Spider 173 against 84 | About half, in counts, on both benchmarks |
-| C2 | Incorrect results do not fall | BIRD 613 against 658; Spider 370 against 384 | Section 6.1 only, with Fig. 4. There is no claim of fewer incorrect results |
+| C2 | Incorrect results do not fall | BIRD 613 against 658; Spider 370 against 384. Of the execution errors of FedAvg SFT, 107 of 268 (BIRD) and 51 of 173 (Spider) return an incorrect result under the method: an inflow larger than the rise (45 and 14), which Section 7.1 gives as the reason the number does not fall | Section 6.1 only, with Fig. 4. There is no claim of fewer incorrect results |
 | C5 | Where the removed errors go | Of the execution errors of FedAvg SFT: BIRD 75 correct, 107 incorrect result, 86 stay; Spider 67, 51, 55 | Counts; no causal claim |
 
 ### B. Components (RQ3; Section 6.3, Tables 5 and 4)
@@ -114,7 +117,7 @@ tables or columns than the gold SQL: BIRD 191 against 136 under EX.
 | E1 | No added communication | the same adapter in both kinds of round, 73.9 MB per client per round; samples, labels and pairs stay at the client. The full model has 1.54 billion parameters, 3,087.4 MB in bfloat16; the adapter is 2.4% of it (`\fact{cost.model_mb}`, `\fact{cost.adapter_pct}`) | Per client and per round, the same as FedAvg SFT |
 | E2 | The cost is client computation | Five clients of a round on one RTX A5000. GPU time (sampling and training): an SFT round 173 min on BIRD, 124 on Spider; preference rounds 310 and 223 on BIRD (1.8 and 1.3 times), 201 and 106 on Spider (1.6 and 0.9). Over 4 rounds 879 against 692 GPU minutes on BIRD (+27%), 555 against 496 on Spider (+12%). Labeling on 16 CPU threads: 159 and 168 min on BIRD, 3 and 3 on Spider. Pairs: BIRD 11,754 then 7,066; Spider 8,026 then 3,354 | GPU time and label time are reported apart, never added and never called client time. The times are five clients one after another on one card, not the wall-clock time of a federation |
 
-### One-site comparison (Discussion, Section 7.3)
+### One-site comparison (reported in Section 6.3.5, read in Section 7.3)
 
 | # | Claim | Evidence | Limit |
 |---|---|---|---|
@@ -142,9 +145,9 @@ tables or columns than the gold SQL: BIRD 191 against 136 under EX.
    same model, prompt, decoding and rounds.
 8. "Federated Text-to-SQL" means federated training of the model, said
    once in the introduction.
-9. The method builds two pairs per question because the number of pairs
-   sets the length of local training (Section 5.5). No claim on other
-   numbers of pairs. Section 4.5 gives the share of BIRD questions that
+9. The method builds two pairs per question; Section 5.5 gives the
+   value as the one preference-round setting that does not follow
+   CodeLutra, with no reason stated. No claim on other numbers of pairs. Section 4.5 gives the share of BIRD questions that
    yield pairs in the first preference round (62.3%).
 
 ## 5. Scope and future work (Discussion, one paragraph)
