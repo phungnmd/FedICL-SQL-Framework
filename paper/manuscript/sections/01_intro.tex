@@ -73,10 +73,10 @@ incorrect ones; in both pairs the correct sample is SQL~1.}
 \end{figure}
 
 %% P 1.4
-Our hypothesis is that because the model's own queries never enter the loss
-under SFT, execution labels computed at each client mark them as correct or
-incorrect, allowing a DPO term to lower the probability of the model's
-incorrect queries relative to its correct ones. We propose
+Under SFT, the model's own queries never enter the loss. Our hypothesis is that
+once execution labels computed at each client mark those queries as correct or
+incorrect, a DPO term can lower the probability of the model's own incorrect
+queries relative to its correct ones, which SFT on gold SQL cannot do. We propose
 \method{}, a federated learning framework for Text-to-SQL that brings this
 client-side execution supervision into federated training. To keep all
 execution local, each client runs a local preference step on its own databases,

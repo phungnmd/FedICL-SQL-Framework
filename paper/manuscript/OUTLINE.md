@@ -41,14 +41,14 @@ Trạng thái của một section: dàn ý, đang viết, đã viết, đã chec
 
 | # | Section | Subsections | Floats | v1 | v2 | Trạng thái |
 |---|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | 0.9 | 0.9 | đã viết |
-| 1 | Introduction | không chia | Fig. 1 | 2.0 | 2.0 | đã viết |
-| 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | đang viết |
+|   | Title, abstract, keywords | | | 0.9 | 0.9 | đã check |
+| 1 | Introduction | không chia | Fig. 1 | 2.0 | 2.0 | đã check |
+| 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | đã check |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (trong Method) | 1.0 | đã check |
-| 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | đang viết |
-| 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | đang viết |
-| 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Table 2 đến 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | đang viết |
-| 7 | Discussion | không chia | | 0.6 | 0.7 | đang viết |
+| 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | đã check |
+| 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | đã check |
+| 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Table 2 đến 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | đã check |
+| 7 | Discussion | không chia | | 0.6 | 0.7 | đã check |
 | 8 | Conclusion | không chia | | 0.3 | 0.3 | đã check |
 |   | Statements, references | | | 3.5 | 3.8 | v1 |
 |   | Tổng | | | 18.8 | 21.2 |  |
@@ -146,19 +146,19 @@ khi lượt đọc toàn bài thấy 26 ý bị nói nhiều lần.
 | Federated SFT không execute gì; database của client không được dùng | 1.2 và Fig. 1 | abstract; 8 như bài học; 2.3 kết bằng ý này một lần |
 | Client upload một LoRA adapter và một số nguyên, như FedAvg SFT | 4.7 (thiết kế), 6.4 (kích thước đo được) | abstract; một vế ở 1.4; không ở 3.1, không ở caption |
 | Global model của round là nguồn sample chung và là reference | 4.6 | một vế ở 1.4 và ở 4.1 |
-| Warm-up cho nhiều câu hỏi có sample correct hơn | 4.2, kèm số | một vế ở 1.4; 7.1 trỏ tới |
+| Warm-up cho nhiều câu hỏi có sample correct hơn | 4.2, kèm số | một vế ở 1.4 |
 | FedDPO là gì | 2.4.3 (như đã công bố), 5.3 (như chạy ở đây) | một vế ở abstract và contribution 3 |
 | Execution error giảm nửa; incorrect result không giảm | 6.1.4 với Fig. 4 | "about half" ở abstract và contribution 3; 7.1 giải thích; 8 như bài học |
 | Câu hỏi trên database không có row thì không cho pair | 4.4 (một câu), Section S4 | số theo client chỉ ở Section S7 |
 | TS kiểm tra gì | 5.4 | trỏ |
-| Warm-up trên các tập Spider: TS cao hơn, EX không nhất quán | 6.3.2 với Table 4 | 7.1 diễn giải, không liệt kê lại các tập |
-| Centralized SFT sát FedAvg SFT; method cao hơn nó | 6.1.2 | abstract và contribution 3; 7.2 nêu cách đọc trong một vế |
-| Bỏ NLL term thì preference round đầu trên Spider test rơi dưới điểm xuất phát | 6.3.3 | một vế ở 7.2 |
+| Warm-up trên các tập Spider: TS cao hơn, EX không nhất quán | 6.3.2 với Table 4 | 7.2 diễn giải, không liệt kê lại các tập |
+| Centralized SFT sát FedAvg SFT; method cao hơn nó | 6.1.2 | abstract và contribution 3; 7.3 nêu cách đọc trong một vế |
+| Bỏ NLL term thì preference round đầu trên Spider test rơi dưới điểm xuất phát | 6.3.3 | một vế ở 7.3 |
 | Optimizer, schedule, version phần mềm, cách chia partition | Table S1 đến S3, Section S2 | mỗi thứ một câu ở 5.2 và 5.5 |
 | Thời gian là tổng qua các client chạy lần lượt | caption của Table 6 | không lặp ở 6.4 |
 | Test của các so sánh chính | 5.4 | một pointer ngắn ở 6.1.1 |
 | Round thứ năm của FedAvg SFT trên Spider | 6.1.3 (EX), 6.4.2 (GPU time) | một vế ở 5.3 |
-| Next steps | 7.3 | 8 nêu hai |
+| Next steps | 7.4 | 8 nêu hai |
 
 ### Abstract (một đoạn, 200 đến 250 từ, không citation)
 
@@ -610,7 +610,7 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
 - 6.1.2 Centralized và local SFT. Method cao hơn centralized SFT trên
   gold SQL gộp (5.47, 3.17), còn centralized SFT chỉ cách FedAvg SFT
   dưới một điểm; không client nào train riêng mà đạt FedAvg SFT (bằng
-  lời; khoảng giá trị ở Table 2). Cách đọc phép so này thuộc về 7.2.
+  lời; khoảng giá trị ở Table 2). Cách đọc phép so này thuộc về 7.3.
   Dùng A5, A7.
 - 6.1.3 Theo round, với Fig. 3. FedAvg SFT không tăng nữa sau round thứ
   ba; từ cùng model, một preference round thêm nhiều hơn một SFT round
@@ -687,7 +687,7 @@ Phải giữ:
 - Caption nói điều người đọc cần để đọc float, một lần; caption không
   lặp lại text.
 
-### 7 Discussion (0.8 trang, văn khoảng 2,500 ký tự, một con số)
+### 7 Discussion (0.8 trang, văn khoảng 2,500 ký tự)
 
 Mục tiêu: người đọc hiểu vì sao các phát hiện đứng được, method đứng
 đâu so với training tại một site, và phạm vi của nó. Viết nguyên khối
@@ -708,8 +708,8 @@ Results.
   các tập. Diễn giải của bài, đánh dấu một lần: sample correct là query
   của chính model khớp gold result trên một database; warm-up train
   trên gold SQL trước, và ít prediction đạt EX mà rớt suite hơn
-  (6.3.2.1). Hệ quả cho claim, nói thẳng: trên các tập Spider warm-up
-  được đỡ bởi TS (5.4), không bởi EX. Dùng B5.
+  (6.3.2.1). Hệ quả cho claim, nói thẳng: 5.4 nêu TS thêm gì so với
+  EX; trên các tập Spider, chỗ dựa của bài cho warm-up là kết quả TS. Dùng B5.
 - 7.3 So với training tại một site và các báo cáo đã công bố.
   Preference round trên data Spider gộp, không aggregation, cao hơn
   0.75 điểm EX trên Spider test: các round federated giữ phần lớn gain

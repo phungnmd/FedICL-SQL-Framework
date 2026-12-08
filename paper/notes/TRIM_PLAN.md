@@ -8,6 +8,18 @@ line numbers are those of the build before the correction commit
 find a passage by its quotation, not by its line. This file is deleted
 when the plan has been carried out.
 
+## State on 2026-12-08, after the rewrite of the day
+
+The abstract, the Introduction and Sections 2, 4, 5, 6 and 7 were
+written again to a new outline, which carried out most of Tiers A and B
+below (contributions, Section 5 detail to the supplement, Results as
+findings, the SQL example to Section S5, the Discussion whole, one place
+for each shared point). The main paper went from 27 to 25 pages. Not
+done: every item of Tier C (Algorithm 1, Fig. 4, Table 1 cells, the
+duplicated row of Table 3), B4 (the neural parsers stay cited), B6 and
+B7 (the list of research questions and the roadmap stay). A further cut
+needs the owner's choice of cap.
+
 ## Open before it runs
 
 - The cap. 22 pages (`OUTLINE.md`, section 1) needs Tier C with at

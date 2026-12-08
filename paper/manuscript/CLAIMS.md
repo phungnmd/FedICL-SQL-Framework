@@ -114,7 +114,7 @@ tables or columns than the gold SQL: BIRD 191 against 136 under EX.
 | E1 | No added communication | the same adapter in both kinds of round, 73.9 MB per client per round; samples, labels and pairs stay at the client. The full model has 1.54 billion parameters, 3,087.4 MB in bfloat16; the adapter is 2.4% of it (`\fact{cost.model_mb}`, `\fact{cost.adapter_pct}`) | Per client and per round, the same as FedAvg SFT |
 | E2 | The cost is client computation | Five clients of a round on one RTX A5000. GPU time (sampling and training): an SFT round 173 min on BIRD, 124 on Spider; preference rounds 310 and 223 on BIRD (1.8 and 1.3 times), 201 and 106 on Spider (1.6 and 0.9). Over 4 rounds 879 against 692 GPU minutes on BIRD (+27%), 555 against 496 on Spider (+12%). Labeling on 16 CPU threads: 159 and 168 min on BIRD, 3 and 3 on Spider. Pairs: BIRD 11,754 then 7,066; Spider 8,026 then 3,354 | GPU time and label time are reported apart, never added and never called client time. The times are five clients one after another on one card, not the wall-clock time of a federation |
 
-### One-site comparison (Discussion, Section 7.2)
+### One-site comparison (Discussion, Section 7.3)
 
 | # | Claim | Evidence | Limit |
 |---|---|---|---|
@@ -157,6 +157,10 @@ tables or columns than the gold SQL: BIRD 191 against 136 under EX.
    part in every round; partial participation is future work.
 4. Privacy is data isolation; differential privacy for the uploaded
    adapters is future work.
+5. Two further next steps are named in 7.4 (since 2026-12-08):
+   aggregation that accounts for differences among the clients' pairs,
+   and a comparison of preference pairs with an execution reward under
+   federated GRPO. Neither is run.
 
 Notes only, ready for a reviewer: one training run per model and one
 draw of each partition; McNemar covers the evaluation questions, not

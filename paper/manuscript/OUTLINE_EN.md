@@ -50,14 +50,14 @@ being written, written, checked.
 
 | # | Section | Subsections | Floats | v1 | v2 | Status |
 |---|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | 0.9 | 0.9 | written |
-| 1 | Introduction | none | Fig. 1 | 2.0 | 2.0 | written |
-| 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | being written |
+|   | Title, abstract, keywords | | | 0.9 | 0.9 | checked |
+| 1 | Introduction | none | Fig. 1 | 2.0 | 2.0 | checked |
+| 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | checked |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (in Method) | 1.0 | checked |
-| 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | being written |
-| 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | being written |
-| 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Tables 2 to 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | being written |
-| 7 | Discussion | none | | 0.6 | 0.7 | being written |
+| 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | checked |
+| 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | checked |
+| 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Tables 2 to 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | checked |
+| 7 | Discussion | none | | 0.6 | 0.7 | checked |
 | 8 | Conclusion | none | | 0.3 | 0.3 | checked |
 |   | Statements, references | | | 3.5 | 3.8 | v1 |
 |   | Total | | | 18.8 | 21.2 |  |
@@ -164,19 +164,19 @@ more than once.
 | Federated SFT executes nothing; the clients' databases are unused | 1.2 and Fig. 1 | abstract; 8 as the lesson; 2.3 closes on it once |
 | A client uploads one LoRA adapter and one integer, as in FedAvg SFT | 4.7 (design), 6.4 (measured size) | abstract; one clause in 1.4; not in 3.1, not in a caption |
 | The round's global model is the common source of samples and the reference | 4.6 | one clause in 1.4 and in 4.1 |
-| Warm-up gives more questions a correct sample | 4.2, with its numbers | one clause in 1.4; 7.1 points to it |
+| Warm-up gives more questions a correct sample | 4.2, with its numbers | one clause in 1.4 |
 | What FedDPO is | 2.4.3 (as published), 5.3 (as run here) | one qualifier in the abstract and in contribution 3 |
 | Execution errors halve; incorrect results do not fall | 6.1.4 with Fig. 4 | "about half" in the abstract and contribution 3; 7.1 explains; 8 as the lesson |
 | Questions on databases without rows yield no pair | 4.4 (one sentence), Section S4 | client counts in Section S7 only |
 | What TS checks | 5.4 | pointers |
-| Warm-up on the Spider sets: TS higher, EX mixed | 6.3.2 with Table 4 | 7.1 interprets without listing the sets again |
-| Centralized SFT is close to FedAvg SFT; the method is above it | 6.1.2 | abstract and contribution 3; 7.2 gives the reading in one clause |
-| Without the NLL term the first preference round on Spider test falls below its start | 6.3.3 | one clause in 7.2 |
+| Warm-up on the Spider sets: TS higher, EX mixed | 6.3.2 with Table 4 | 7.2 interprets without listing the sets again |
+| Centralized SFT is close to FedAvg SFT; the method is above it | 6.1.2 | abstract and contribution 3; 7.3 gives the reading in one clause |
+| Without the NLL term the first preference round on Spider test falls below its start | 6.3.3 | one clause in 7.3 |
 | Optimizer, schedules, software versions, how the partitions are drawn | Tables S1 to S3, Section S2 | one sentence each in 5.2 and 5.5 |
 | Times are sums over clients run one after another | caption of Table 6 | not repeated in 6.4 |
 | The tests of the main comparisons | 5.4 | a short pointer in 6.1.1 |
 | The fifth FedAvg SFT round on Spider | 6.1.3 (EX), 6.4.2 (GPU time) | a clause in 5.3 |
-| Next steps | 7.3 | 8 names two |
+| Next steps | 7.4 | 8 names two |
 
 ### Abstract (one paragraph, 200 to 250 words, no citations)
 
@@ -665,7 +665,7 @@ earlier steps listed numbers, and the text read as tables read aloud.
 - 6.1.2 Centralized and local SFT. The method is above centralized SFT
   on the pooled gold SQL (5.47, 3.17), which itself stays within a point
   of FedAvg SFT; no client training alone reaches FedAvg SFT (in words;
-  the range is in Table 2). The reading of this comparison is 7.2's.
+  the range is in Table 2). The reading of this comparison is 7.3's.
   Uses A5, A7.
 - 6.1.3 By round, with Fig. 3. FedAvg SFT gains nothing after its third
   round; from the same model, one preference round adds more than one
@@ -749,7 +749,7 @@ Must keep:
 - Captions say what a reader needs to read the float, once; a caption
   does not repeat the text.
 
-### 7 Discussion (0.8 pages, about 2,500 characters of prose, one number)
+### 7 Discussion (0.8 pages, about 2,500 characters of prose)
 
 Goal: the reader understands why the findings hold, where the method
 stands against training at one site, and its scope. Written whole after
@@ -771,7 +771,8 @@ rounds and repeated the Results.
   the model's own query that matched the gold result on one database;
   warm-up trains on the gold SQL first, and fewer predictions that pass
   EX then fail the suite (6.3.2.1). What follows for the claim, plainly:
-  on the Spider sets the support for warm-up is under TS (5.4), not EX.
+  5.4 says what TS adds to EX; on the Spider sets the paper's support
+  for warm-up is the TS result.
   Uses B5.
 - 7.3 Against training at one site and published reports. The
   preference rounds on the pooled Spider data, without aggregation, are
