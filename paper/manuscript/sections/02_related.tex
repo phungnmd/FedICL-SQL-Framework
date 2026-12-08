@@ -2,12 +2,9 @@
 \section{Related work}\label{sec:related}
 
 %% P 2.0
-\method{} connects four lines of research: Text-to-SQL modeling
-(Section~\ref{sec:rel-t2s}), execution-guided Text-to-SQL
-(Section~\ref{sec:rel-exec}), federated fine-tuning of language models
-(Section~\ref{sec:rel-fed}), and preference optimization
-(Section~\ref{sec:rel-pref}). Section~\ref{sec:positioning} compares the
-closest federated methods and positions \method{} among them.
+This section reviews Text-to-SQL modeling, execution-guided Text-to-SQL,
+federated fine-tuning of language models, and preference optimization, and
+positions \method{} among the closest federated methods.
 
 \subsection{Text-to-SQL}\label{sec:rel-t2s}
 
@@ -68,7 +65,7 @@ proximal penalty that regularizes local updates toward the global model under
 non-independent and identically distributed (non-IID) partitions such as
 Dirichlet label-distribution skew~\cite{li2022niidbench}. To keep communication compact for language models, federated fine-tuning
 applies LoRA~\cite{hu2022lora}, freezing the pretrained weights so clients train
-and exchange only adapters~\cite{ye2024openfedllm,kuang2024fsllm}.
+and exchange only adapters~\cite{ye2024openfedllm}.
 OpenFedLLM~\cite{ye2024openfedllm} runs federated LoRA fine-tuning and
 introduces federated value alignment via FedDPO (Section~\ref{sec:rel-pref}).
 
@@ -77,12 +74,8 @@ In federated semantic parsing, Zhang et al.~\cite{zhang2023fl4sp} formulate
 federated Text-to-SQL across eight single-domain clients, fine-tuning T5-base
 with FedAvg, FedOPT, and FedProx (and a loss-reduction re-weighting scheme) on
 each client's gold SQL queries and evaluating predictions by exact string match
-without executing any query. For SPARQL-based semantic parsing, Xu et
-al.~\cite{xu2024kgrfl} pair a multitask BART parser that converts questions
-into SPARQL queries with a reinforcement-learning-based model fusion strategy
-for federated aggregation. Existing federated semantic parsing therefore leaves client databases
-unused as a source of training supervision: in federated Text-to-SQL, training
-relies solely on each client's gold SQL queries, and nothing is executed.
+without executing any query. Existing federated Text-to-SQL therefore leaves
+client databases unused as a source of training supervision.
 
 \subsection{Preference optimization}\label{sec:rel-pref}
 
@@ -99,33 +92,18 @@ outperforms offline DPO~\cite{lanchantin2025bridging}. Iterative reasoning
 preference optimization~\cite{pang2024irpo} renews pairs each iteration from
 solutions sampled by the current model, labels them by final-answer
 correctness, updates the reference model to the previous iteration's model, and
-adds a length-normalized NLL term on the winning response to the DPO loss. By
-contrast, rejection sampling fine-tuning~\cite{yuan2023rft} uses supervised
-models to collect correct reasoning paths for further fine-tuning, without a
-preference term on incorrect outputs.
+adds a length-normalized NLL term on the winning response to the DPO loss.
 
 %% P 2.4.2
-In centralized code, Text-to-SQL, and reasoning tasks, preference optimization
-builds pairs from execution or self-consistency at one site. The closest centralized
-work to the local training step of our method is
-CodeLutra~\cite{tao2024codelutra}, which trains at one site over several
-iterations on execution-labeled samples of the current model with a DPO term
-and a likelihood term on the model's correct outputs. In Text-to-SQL,
-ExCoT~\cite{zhai2025excot} follows an off-policy DPO round on GPT-4o outputs
-with on-policy execution-verified rounds on the trained model's
+In centralized code and Text-to-SQL tasks, preference optimization builds pairs
+from execution at one site. The closest centralized work to the local training
+step of our method is CodeLutra~\cite{tao2024codelutra}, which trains at one
+site over several iterations on execution-labeled samples of the current model
+with a DPO term and a likelihood term on the model's correct outputs. In
+Text-to-SQL, ExCoT~\cite{zhai2025excot} follows an off-policy DPO round on
+GPT-4o outputs with on-policy execution-verified rounds on the trained model's
 chain-of-thought outputs, whereas Liu et al.~\cite{liu2025cotdpo} build
-execution-labeled pairs once from an SFT model and train with plain DPO. For
-general code, CodeDPO~\cite{zhang2025codedpo} builds execution-scored pairs
-from code and tests generated once by another model and trains with DPO plus a
-weighted SFT term; self-consistency preference
-optimization~\cite{prasad2025scpo} builds pairs from votes over sampled answers
-instead of execution. Published results on adding a likelihood term to the DPO
-loss are mixed: iterative reasoning preference optimization raises one-round
-GSM8K accuracy from 61.8\% to 73.1\%~\cite{pang2024irpo}, and CodeLutra raises
-Spider EX from 17.2\% to 76.6\%~\cite{tao2024codelutra}, whereas Liu et
-al.~\cite{liu2025cotdpo} report a limited gain on SQL-only outputs (59.0\% to
-60.0\% greedy EX), and Lanchantin et al.~\cite{lanchantin2025bridging} observe
-no benefit on their verifiable math task.
+execution-labeled pairs once from an SFT model and train with plain DPO.
 
 %% P 2.4.3
 In federated value alignment, OpenFedLLM~\cite{ye2024openfedllm} introduces
@@ -146,34 +124,29 @@ rebuilds execution-labeled preference pairs from the round's global model.
 \subsection{Positioning}\label{sec:positioning}
 
 %% P 2.5.1
-Table~\ref{tab:related} compares \method{} with the closest federated methods
-by task, client supervision, preference pairs, objective, and reference model.
-In \method{}, the local step of a preference round (sampling queries, computing
-execution labels, and training with the DPO term and the NLL term)
-follows the centralized work reviewed in Section~\ref{sec:rel-pref}. \method{}
-carries this local step into federated training: each client computes execution
-labels on databases that the server never sees, preference rounds begin after
-FedAvg SFT warm-up rounds, and in each preference round every client samples
-from, and uses as its reference model, the round's global model.
-Section~\ref{sec:method} presents the full framework.
+Table~\ref{tab:related} compares \method{} (Section~\ref{sec:method}) with the
+closest federated methods by task, client supervision, preference pairs,
+objective, and reference model. In \method{}, the local step of a preference
+round (sampling queries, computing execution labels, and training with the DPO
+term and the NLL term) follows the centralized work reviewed in
+Section~\ref{sec:rel-pref}.
 
 \begin{table}[!ht]
 \centering
 \caption{Comparison of \method{} with the closest federated methods by task,
 client supervision, preference pairs, objective, and preference reference
-model. ``Reference model'' is the reference policy of a preference objective
-(direct preference optimization, DPO). An en dash (--) marks a property that
-does not apply. Abbreviations: GRPO, group relative policy optimization; NLL,
-negative log-likelihood; SFT, supervised fine-tuning.}\label{tab:related}
+model. An en dash (--) marks a property that does not apply. Abbreviations:
+DPO, direct preference optimization; GRPO, group relative policy optimization;
+NLL, negative log-likelihood; SFT, supervised fine-tuning.}\label{tab:related}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
 \begin{tabular}{@{}%
+  >{\RaggedRight\arraybackslash}p{25.0mm}%
   >{\RaggedRight\arraybackslash}p{22.0mm}%
-  >{\RaggedRight\arraybackslash}p{17.5mm}%
-  >{\RaggedRight\arraybackslash}p{25.5mm}%
-  >{\RaggedRight\arraybackslash}p{20.0mm}%
-  >{\RaggedRight\arraybackslash}p{18.5mm}%
-  >{\RaggedRight\arraybackslash}p{18.5mm}@{}}
+  >{\RaggedRight\arraybackslash}p{30.5mm}%
+  >{\RaggedRight\arraybackslash}p{26.5mm}%
+  >{\RaggedRight\arraybackslash}p{25.0mm}%
+  >{\RaggedRight\arraybackslash}p{27.0mm}@{}}
 \toprule
 Method &
 Task &
@@ -196,13 +169,13 @@ DPO &
 Fixed for all rounds \\[2pt]
 PubSwap~\cite{nayak2026pubswap} &
 Math, medical &
-Response correctness reward &
+Correctness reward &
 -- &
 GRPO &
 -- \\[2pt]
 Fed-GRPO~\cite{guo2026fedgrpo} &
 Math, code &
-Response correctness reward &
+Correctness reward &
 -- &
 GRPO &
 -- \\

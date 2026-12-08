@@ -28,17 +28,11 @@ rounds of FedAvg SFT with \setting{model}, \nerr{bird}{fedavg}{4} of the
 databases that can check the model's own queries against the gold result.
 
 %% P 1.3
-Centralized Text-to-SQL methods already exploit execution results in several
-ways. At inference time, execution results rerank candidate queries through a
-verifier trained on gold-result labels~\cite{ni2023lever}. During training,
-execution results serve as rewards in reinforcement
-learning~\cite{papicchio2025think2sql,yao2026arctic}. Other centralized Text-to-SQL methods use execution results to label
-model-generated queries as preference pairs for direct preference optimization
-(DPO)~\cite{rafailov2023dpo}, rebuilding the pairs from the current model in
-on-policy rounds~\cite{zhai2025excot}. Iterative methods further combine the
-DPO term with a likelihood term on correct outputs~\cite{tao2024codelutra}, a
-DPO-plus-likelihood objective also used in centralized
-reasoning~\cite{pang2024irpo}. All of these methods train where the data are
+Centralized Text-to-SQL methods use execution results at inference
+time~\cite{ni2023lever} and in
+training~\cite{papicchio2025think2sql,yao2026arctic}, including as labels for
+preference pairs~\cite{zhai2025excot,tao2024codelutra} in direct preference
+optimization (DPO)~\cite{rafailov2023dpo}; all of them train where the data are
 held in one place.
 In the federated setting, prior work on Text-to-SQL trains only with SFT on
 gold SQL without executing model outputs~\cite{zhang2023fl4sp}, and federated
@@ -82,22 +76,16 @@ client-side execution supervision into federated training. To keep all
 execution local, each client runs a local preference step on its own databases,
 as in the centralized preference methods above: it samples queries from the
 global model, executes them on its databases to label each sample against the
-gold result, pairs correct with incorrect samples, and trains on the pairs with
-a DPO term plus an NLL term on the correct sample. To increase the number of
-questions with a correct sample before pairing begins, \method{} runs FedAvg
-SFT \textit{warm-up rounds} first. To keep the pairs and reference model
-aligned with the updated global model, each subsequent \textit{preference
-round} rebuilds the pairs and sets the reference model from the round's global
-model, giving all clients a common source of samples and a shared reference.
-Figure~\ref{fig:idea} compares FedAvg SFT (panel~A) with the execution-labeled
-pairs built from the model's samples in the first preference round of \method{}
-(panel~B) on one BIRD training question. Following federated
-fine-tuning with low-rank adaptation
-(LoRA)~\cite{hu2022lora,ye2024openfedllm,kuang2024fsllm}, each client updates
-only an adapter on the frozen pretrained model and uploads one LoRA adapter and
-one integer per round, its number of local training examples (questions in a
-warm-up round, preference pairs in a preference round) used to weight the
-average, as in FedAvg SFT\@.
+gold result, pairs correct with incorrect samples (Fig.~\ref{fig:idea}), and
+trains on the pairs with a DPO term plus an NLL term on the correct sample. To
+increase the number of questions with a correct sample before pairing begins,
+\method{} runs FedAvg SFT \textit{warm-up rounds} first. To keep the pairs and
+reference model aligned with the updated global model, each subsequent
+\textit{preference round} rebuilds the pairs and sets the reference model from
+the round's global model, giving all clients a common source of samples and a
+shared reference. Per round, each client uploads one low-rank adaptation
+(LoRA)~\cite{hu2022lora} adapter and its number of training examples, as in
+FedAvg SFT\@.
 
 %% P 1.5
 Our main contributions are as follows:

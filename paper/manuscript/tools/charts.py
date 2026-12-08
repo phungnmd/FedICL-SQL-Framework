@@ -91,7 +91,7 @@ def frame(ax) -> None:
 
 
 def fig_rounds(data: dict):
-    h = 66  # mm; panels tall enough that the lines stand apart at rounds 3 and 4
+    h = 58  # mm; panels tall enough that the lines stand apart at rounds 3 and 4
     fig, axes = plt.subplots(1, 2, figsize=(WIDTH * MM, h * MM))
     handles: dict = {}
     for ax, (ds, name), ch in zip(axes, SETS, LETTERS):
@@ -129,7 +129,7 @@ def fig_rounds(data: dict):
 
 def fig_errors(data: dict):
     """Two bars per set, FedAvg SFT and the method, after the rounds of the main rows."""
-    h = 58  # mm
+    h = 54  # mm
     fig, axes = plt.subplots(1, 2, figsize=(WIDTH * MM, h * MM))
     width = 0.55
     for ax, (ds, name), ch in zip(axes, SETS, LETTERS):

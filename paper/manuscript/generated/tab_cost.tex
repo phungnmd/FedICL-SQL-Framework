@@ -1,24 +1,13 @@
 %% Written by tools/paper_numbers.py. Do not edit.
-\setlength{\tabcolsep}{2.5pt}%
-\small
-\begin{tabular}{@{}llrrrrrr@{}}
+\setlength{\tabcolsep}{3.5pt}%
+\begin{tabular}{@{}llrr@{}}
 \toprule
- &  & \multicolumn{2}{c}{Trained on} & \multicolumn{3}{c}{GPU minutes} & Labeling \\
-\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-8}
-Client data & Round & Questions & Pairs & Sampling & Training & Total & Minutes \\
+Client data & Method & GPU minutes & Labeling minutes \\
 \midrule
-BIRD train & FedAvg SFT round & 9{,}428 &  &  & 173 & 173 &  \\
- & Preference round 1 & 5{,}877 & 11{,}754 & 28 & 282 & 310 & 159 \\
- & Preference round 2 & 3{,}533 & 7{,}066 & 28 & 195 & 223 & 168 \\
-\addlinespace
- & 4 rounds, FedAvg SFT &  &  &  &  & 692 &  \\
- & 4 rounds, \method &  &  &  &  & 879 & 327 \\
+BIRD train & FedAvg SFT & 692 &  \\
+ & \method & 879 & 327 \\
 \midrule
-Spider train & FedAvg SFT round & 8{,}659 &  &  & 124 & 124 &  \\
- & Preference round 1 & 4{,}013 & 8{,}026 & 18 & 183 & 201 & 3 \\
- & Preference round 2 & 1{,}677 & 3{,}354 & 18 & 88 & 106 & 3 \\
-\addlinespace
- & 4 rounds, FedAvg SFT &  &  &  &  & 496 &  \\
- & 4 rounds, \method &  &  &  &  & 555 & 6 \\
+Spider train & FedAvg SFT & 496 &  \\
+ & \method & 555 & 6 \\
 \bottomrule
 \end{tabular}

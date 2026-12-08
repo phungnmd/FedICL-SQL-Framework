@@ -1,13 +1,12 @@
 %% Written by tools/paper_numbers.py. Do not edit.
 \setlength{\tabcolsep}{3.5pt}%
-\begin{tabular}{@{}llrlrrr@{}}
+\begin{tabular}[t]{@{}lrrrr@{}}
 \toprule
-Client data & Partition & Clients & Evaluated on & FedAvg SFT & \method & $\Delta$ \\
+Partition & Clients & FedAvg SFT & \method & $\Delta$ \\
 \midrule
-BIRD train & $\alpha=0.1$ & 5 & BIRD dev & 42.57 & 48.76 & +6.19 \\
-BIRD train & $\alpha=0.5$ & 5 & BIRD dev & 44.65 & 49.22 & +4.57 \\
-BIRD train & IID & 5 & BIRD dev & 42.50 & 48.37 & +5.87 \\
-BIRD train & $\alpha=0.5$ & 10 & BIRD dev & 41.46 & 46.74 & +5.28 \\
-Spider train & $\alpha=0.1$ & 5 & Spider test & 74.71 & 78.20 & +3.49 \\
+$\alpha=0.1$ & 5 & 42.57 & 48.76 & +6.19 \\
+$\alpha=0.5$ & 5 & 44.65 & 49.22 & +4.57 \\
+IID & 5 & 42.50 & 48.37 & +5.87 \\
+$\alpha=0.5$ & 10 & 41.46 & 46.74 & +5.28 \\
 \bottomrule
-\end{tabular}
+\end{tabular}%

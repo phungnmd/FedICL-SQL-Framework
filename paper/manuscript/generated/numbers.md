@@ -230,13 +230,6 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{bird}{rft}{4}` | 228 | 7dc8e9c3 |
 | `\nwr{bird}{rft}{4}` | 612 | 7dc8e9c3 |
 | `\ts{bird}{rft}{4}` | 38.20 | 7dc8e9c3 |
-| `\ex{dk}{base}{0}` | 60.19 | d246d243 |
-| `\lvl{dk}{base}{0}{easy}` | 80.00 | d246d243 |
-| `\lvl{dk}{base}{0}{medium}` | 62.60 | d246d243 |
-| `\lvl{dk}{base}{0}{hard}` | 47.30 | d246d243 |
-| `\lvl{dk}{base}{0}{extra}` | 42.86 | d246d243 |
-| `\nerr{dk}{base}{0}` | 86 | d246d243 |
-| `\nwr{dk}{base}{0}` | 127 | d246d243 |
 | `\ex{dk}{fedavg}{4}` | 59.63 | d246d243 |
 | `\lvl{dk}{fedavg}{4}{easy}` | 72.73 | d246d243 |
 | `\lvl{dk}{fedavg}{4}{medium}` | 63.01 | d246d243 |
@@ -258,14 +251,6 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{dk}{k2}{4}{extra}` | 56.19 | ca8c3a18 |
 | `\nerr{dk}{k2}{4}` | 36 | ca8c3a18 |
 | `\nwr{dk}{k2}{4}` | 159 | ca8c3a18 |
-| `\ex{realistic}{base}{0}` | 65.16 | d246d243 |
-| `\lvl{realistic}{base}{0}{easy}` | 88.99 | d246d243 |
-| `\lvl{realistic}{base}{0}{medium}` | 70.44 | d246d243 |
-| `\lvl{realistic}{base}{0}{hard}` | 53.54 | d246d243 |
-| `\lvl{realistic}{base}{0}{extra}` | 39.18 | d246d243 |
-| `\nerr{realistic}{base}{0}` | 72 | d246d243 |
-| `\nwr{realistic}{base}{0}` | 105 | d246d243 |
-| `\ts{realistic}{base}{0}` | 51.18 | d246d243 |
 | `\ex{realistic}{fedavg}{4}` | 67.72 | d246d243 |
 | `\lvl{realistic}{fedavg}{4}{easy}` | 88.07 | d246d243 |
 | `\lvl{realistic}{fedavg}{4}{medium}` | 75.86 | d246d243 |
@@ -290,13 +275,6 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{realistic}{k2}{4}` | 37 | ca8c3a18 |
 | `\nwr{realistic}{k2}{4}` | 113 | ca8c3a18 |
 | `\ts{realistic}{k2}{4}` | 62.20 | ca8c3a18 |
-| `\ex[dsc13]{spider}{base}{0}` | 55.85 | 12c4ccd3 |
-| `\lvl[dsc13]{spider}{base}{0}{easy}` | 73.40 | 12c4ccd3 |
-| `\lvl[dsc13]{spider}{base}{0}{medium}` | 61.84 | 12c4ccd3 |
-| `\lvl[dsc13]{spider}{base}{0}{hard}` | 42.76 | 12c4ccd3 |
-| `\lvl[dsc13]{spider}{base}{0}{extra}` | 35.29 | 12c4ccd3 |
-| `\nerr[dsc13]{spider}{base}{0}` | 152 | 12c4ccd3 |
-| `\nwr[dsc13]{spider}{base}{0}` | 796 | 12c4ccd3 |
 | `\ex[dsc13]{spider}{fedavg}{4}` | 70.80 | 04a21ef1 |
 | `\lvl[dsc13]{spider}{fedavg}{4}{easy}` | 85.96 | 04a21ef1 |
 | `\lvl[dsc13]{spider}{fedavg}{4}{medium}` | 74.80 | 04a21ef1 |
@@ -311,13 +289,6 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl[dsc13]{spider}{k2}{4}{extra}` | 58.26 | 64187e79 |
 | `\nerr[dsc13]{spider}{k2}{4}` | 91 | 64187e79 |
 | `\nwr[dsc13]{spider}{k2}{4}` | 420 | 64187e79 |
-| `\ex[qwen05]{spider}{base}{0}` | 54.40 | db26468f |
-| `\lvl[qwen05]{spider}{base}{0}{easy}` | 80.43 | db26468f |
-| `\lvl[qwen05]{spider}{base}{0}{medium}` | 60.09 | db26468f |
-| `\lvl[qwen05]{spider}{base}{0}{hard}` | 40.60 | db26468f |
-| `\lvl[qwen05]{spider}{base}{0}{extra}` | 24.37 | db26468f |
-| `\nerr[qwen05]{spider}{base}{0}` | 470 | db26468f |
-| `\nwr[qwen05]{spider}{base}{0}` | 509 | db26468f |
 | `\ex[qwen05]{spider}{fedavg}{4}` | 64.09 | 7f9a6d77 |
 | `\lvl[qwen05]{spider}{fedavg}{4}{easy}` | 84.47 | 7f9a6d77 |
 | `\lvl[qwen05]{spider}{fedavg}{4}{medium}` | 69.08 | 7f9a6d77 |
@@ -509,14 +480,6 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{spider}{rft}{4}{extra}` | 58.82 | 43c1afe5 |
 | `\nerr{spider}{rft}{4}` | 126 | 43c1afe5 |
 | `\nwr{spider}{rft}{4}` | 369 | 43c1afe5 |
-| `\ex{spiderdev}{base}{0}` | 68.96 | 5a8b7c8f |
-| `\lvl{spiderdev}{base}{0}{easy}` | 89.11 | 5a8b7c8f |
-| `\lvl{spiderdev}{base}{0}{medium}` | 72.20 | 5a8b7c8f |
-| `\lvl{spiderdev}{base}{0}{hard}` | 59.20 | 5a8b7c8f |
-| `\lvl{spiderdev}{base}{0}{extra}` | 40.36 | 5a8b7c8f |
-| `\nerr{spiderdev}{base}{0}` | 154 | 5a8b7c8f |
-| `\nwr{spiderdev}{base}{0}` | 167 | 5a8b7c8f |
-| `\ts{spiderdev}{base}{0}` | 58.32 | 5a8b7c8f |
 | `\ex{spiderdev}{fedavg}{4}` | 75.15 | 5a8b7c8f |
 | `\lvl{spiderdev}{fedavg}{4}{easy}` | 88.71 | 5a8b7c8f |
 | `\lvl{spiderdev}{fedavg}{4}{medium}` | 80.72 | 5a8b7c8f |
@@ -541,14 +504,6 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{spiderdev}{k2}{4}` | 52 | 5a8b7c8f |
 | `\nwr{spiderdev}{k2}{4}` | 179 | 5a8b7c8f |
 | `\ts{spiderdev}{k2}{4}` | 70.41 | 5a8b7c8f |
-| `\ex{syn}{base}{0}` | 56.77 | d246d243 |
-| `\lvl{syn}{base}{0}{easy}` | 72.98 | d246d243 |
-| `\lvl{syn}{base}{0}{medium}` | 59.32 | d246d243 |
-| `\lvl{syn}{base}{0}{hard}` | 50.28 | d246d243 |
-| `\lvl{syn}{base}{0}{extra}` | 33.14 | d246d243 |
-| `\nerr{syn}{base}{0}` | 218 | d246d243 |
-| `\nwr{syn}{base}{0}` | 229 | d246d243 |
-| `\ts{syn}{base}{0}` | 46.23 | d246d243 |
 | `\ex{syn}{fedavg}{4}` | 59.09 | d246d243 |
 | `\lvl{syn}{fedavg}{4}{easy}` | 72.18 | d246d243 |
 | `\lvl{syn}{fedavg}{4}{medium}` | 60.68 | d246d243 |
@@ -894,12 +849,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{fedavg}{4}{k0}{4}` | 107 | text |
 | `\tsgain{spider}{fedavg}{4}{k0}{4}` | +0.51 | text |
 | `\tsgap{spider}{fedavg}{4}{k0}{4}` | 0.51 | text |
-| `\gain{spider}{fedavg}{4}{k2}{4}` | +3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
-| `\gap{spider}{fedavg}{4}{k2}{4}` | 3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
-| `\nfix{spider}{fedavg}{4}{k2}{4}` | 150 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
-| `\nbrk{spider}{fedavg}{4}{k2}{4}` | 75 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
-| `\tsgain{spider}{fedavg}{4}{k2}{4}` | +2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
-| `\tsgap{spider}{fedavg}{4}{k2}{4}` | 2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+| `\gain{spider}{fedavg}{4}{k2}{4}` | +3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
+| `\gap{spider}{fedavg}{4}{k2}{4}` | 3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
+| `\nfix{spider}{fedavg}{4}{k2}{4}` | 150 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
+| `\nbrk{spider}{fedavg}{4}{k2}{4}` | 75 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
+| `\tsgain{spider}{fedavg}{4}{k2}{4}` | +2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
+| `\tsgap{spider}{fedavg}{4}{k2}{4}` | 2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
 | `\gain{spider}{fedavg}{4}{k3}{4}` | +3.26 | text |
 | `\gap{spider}{fedavg}{4}{k3}{4}` | 3.26 | text |
 | `\nfix{spider}{fedavg}{4}{k3}{4}` | 146 | text |

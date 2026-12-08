@@ -173,8 +173,11 @@ def key(ds: str, line: str, r: int, model: str = MAIN, seed: int = 0) -> tuple:
 
 
 # ---------------------------------------------------------------- tables
-def tabular(spec: str, lines: list[str], sep: str = TABCOLSEP, size: str = "") -> str:
-    return ("\\setlength{\\tabcolsep}{" + sep + "}%\n" + (size + "\n" if size else "") + "\\begin{tabular}{" + spec + "}\n"
+def tabular(spec: str, lines: list[str], sep: str = TABCOLSEP, size: str = "", pos: str = "") -> str:
+    """`pos` is the vertical position of the tabular on its line ("t" for two tables side by side)."""
+    return ("\\setlength{\\tabcolsep}{" + sep + "}%\n" + (size + "\n" if size else "") + "\\begin{tabular}"
+            + (f"[{pos}]" if pos else "") + "{" + spec + "}\n" + "\n".join(lines) + "\n\\end{tabular}%\n" if pos else
+            "\\setlength{\\tabcolsep}{" + sep + "}%\n" + (size + "\n" if size else "") + "\\begin{tabular}{" + spec + "}\n"
             + "\n".join(lines) + "\n\\end{tabular}\n")
 
 
@@ -270,14 +273,15 @@ def table_models(d: Data) -> str:
     row would repeat Table 3. The difference is the method less FedAvg SFT; no test (table_tests
     has those of the two other models)."""
     ds, where = "spider", "Table 5"
-    lines = ["\\toprule", row(["Model", "No training", "FedAvg SFT", "\\method", "$\\Delta$"]), "\\midrule"]
+    # no column of the pretrained model: the two blocks of Table 3 stand side by side (2026-12-08)
+    lines = ["\\toprule", row(["Model", "FedAvg SFT", "\\method", "$\\Delta$"]), "\\midrule"]
     for m in ("qwen15", "qwen05", "dsc13"):
         a, b = key(ds, "fedavg", ROUNDS, model=m), key(ds, "k2", ROUNDS, model=m)
-        got = [d.run(key(ds, "base", 0, model=m), where), d.run(a, where), d.run(b, where)]
+        got = [d.run(a, where), d.run(b, where)]
         cells = [f2(x["ex"]) if x else MISSING for x in got]
         lines.append(row([MODEL_NAME[m]] + cells + [diff_cell(d, a, b, where)]))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrr@{}", lines)
+    return tabular("@{}lrrr@{}", lines, pos="t")
 
 
 SETUPS = [
@@ -332,16 +336,18 @@ def table_federated(d: Data) -> str:
     """Table 6: FedAvg SFT against the method in the five setups at ROUNDS rounds, with the
     difference of the method; no test."""
     where = "Table 6"
-    lines = ["\\toprule", row(["Client data", "Partition", "Clients", "Evaluated on", "FedAvg SFT", "\\method", "$\\Delta$"]),
+    lines = ["\\toprule", row(["Partition", "Clients", "FedAvg SFT", "\\method", "$\\Delta$"]),
              "\\midrule"]
     for ds, split, label, la, lb in SETUPS:
+        if ds != "bird":  # the Spider setup is a row of the table of models and of the main table
+            continue
         f = split_facts(split)
         a, b = key(ds, la, ROUNDS), key(ds, lb, ROUNDS)
         got = [d.run(a, where), d.run(b, where)]
         cells = [f2(x["ex"]) if x else MISSING for x in got]
-        lines.append(row([TRAIN_NAME[ds] + " train", label, str(f["clients"]), SET_NAME[ds]] + cells + [diff_cell(d, a, b, where)]))
+        lines.append(row([label, str(f["clients"])] + cells + [diff_cell(d, a, b, where)]))
     lines.append("\\bottomrule")
-    return tabular("@{}llrlrrr@{}", lines)
+    return tabular("@{}lrrrr@{}", lines, pos="t")
 
 
 def table_robust(d: Data) -> str:
@@ -357,7 +363,7 @@ def table_robust(d: Data) -> str:
              "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-8}",
              row([""] + ["EX" if m == "ex" else "TS" for _, m in cols]),
              "\\midrule"]
-    rows = [("No training", "base", 0), ("FedAvg SFT", "fedavg", ROUNDS), ("\\method, no warm-up rounds", "k0", ROUNDS),
+    rows = [("FedAvg SFT", "fedavg", ROUNDS), ("\\method, no warm-up rounds", "k0", ROUNDS),
             ("\\method", "k2", ROUNDS)]
     for name, line, r in rows:
         cells = []
@@ -427,7 +433,7 @@ def run_value(d: Data, k_: tuple, m: str, where: str, label: str) -> str:
     return MISSING if x is None or x.get(m) is None else f2(x[m])
 
 
-def table_ablation(d: Data) -> str:
+def table_ablation(d: Data, blocks: list | None = None) -> str:
     """Table 4: the parts of a preference round, EX with BIRD dev and Spider test side by side, and
     the difference of each row from the method at the same rounds; no test. The rows are those of
     ABLATION run on either benchmark, and a row not run on one is blank there."""
@@ -442,7 +448,7 @@ def table_ablation(d: Data) -> str:
         where = f"Table 4, {SET_NAME[ds]}"
         cells += [run_value(d, key(ds, "fedavg", WARMUP), "ex", where, where), ""]
     lines.append(row(cells))
-    for label, r, rows in ABLATION:
+    for label, r, rows in (ABLATION[:1] if blocks is None else blocks):
         lines += ["\\addlinespace", row([f"\\multicolumn{{{1 + 2 * len(sets)}}}{{@{{}}l}}{{\\textit{{{label}}}}}"])]
         for name, line, only in rows:
             cells = [name]
@@ -1034,6 +1040,24 @@ def table_cost(c: dict) -> str:
     return tabular("@{}llrrrrrr@{}", lines, sep="2.5pt", size="\\small")
 
 
+def table_cost_totals(c: dict) -> str:
+    """Table 6 of the main paper: the GPU minutes of the whole training (sampling and training,
+    summed over the clients of every round) for FedAvg SFT and for the method, and the minutes of
+    the labeling step, which runs on the CPU and stands apart. The rows by round, with what the
+    clients train on, are `table_cost` in the Supplementary Materials (owner, 2026-12-08)."""
+    lines = ["\\toprule", row(["Client data", "Method", "GPU minutes", "Labeling minutes"]), "\\midrule"]
+    for i, ds in enumerate(("bird", "spider")):
+        sft = int(minutes(c[f"cost.{ds}.sft.train"]))
+        gpu = [int(minutes(c[f"cost.{ds}.pref{r}.sample"] + c[f"cost.{ds}.pref{r}.train"])) for r in range(1, ROUNDS - WARMUP + 1)]
+        label = [int(minutes(c[f"cost.{ds}.pref{r}.label"])) for r in range(1, ROUNDS - WARMUP + 1)]
+        lines += [row([TRAIN_NAME[ds] + " train", "FedAvg SFT", str(ROUNDS * sft), ""]),
+                  row(["", "\\method", str(WARMUP * sft + sum(gpu)), str(sum(label))])]
+        if i == 0:
+            lines.append("\\midrule")
+    lines.append("\\bottomrule")
+    return tabular("@{}llrr@{}", lines)
+
+
 # ---------------------------------------------------------------- macros
 ACCESSORS = r"""%% Written by tools/paper_numbers.py from the committed evaluations. Do not edit.
 \makeatletter
@@ -1522,8 +1546,10 @@ def main() -> None:
         "tab_models": table_models(d),
         "tab_federated": table_federated(d),
         "tab_robust": table_robust(d),
-        "tab_cost": table_cost(cost),
+        "tab_cost": table_cost_totals(cost),
+        "tab_cost_rounds": table_cost(cost),
         "tab_ablation": table_ablation(d),
+        "tab_ablation_earlier": table_ablation(d, ABLATION[1:]),
         "tab_rounds": table_rounds(d),
         "tab_schedules": table_schedules(d),
         "tab_weights": table_weights(d),

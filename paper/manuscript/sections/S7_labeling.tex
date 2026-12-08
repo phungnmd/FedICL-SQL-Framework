@@ -98,3 +98,21 @@ execute or exceeds the time limit.}\label{tab:labels}
 \footnotesize
 \input{generated/tab_labels}
 \end{table}
+
+Table~\ref{tab:cost-rounds} gives the per-round computation cost and training
+counts behind the totals reported in Section~\ref{sec:cost} of the main paper.
+
+\begin{table}[!ht]
+\centering
+\caption{Computation cost per round and over \setting{rounds.total} rounds in
+the main setups, summed over the \fact{split.bird.a0.1.k5.clients} clients run
+sequentially on one GPU\@. ``Trained on'' gives the number of training
+questions in a FedAvg SFT round and the numbers of qualifying questions and
+preference pairs in a preference round. GPU minutes cover sampling and local
+training; labeling minutes report the elapsed time of executing the samples on
+\setting{pref.label_threads} central processing unit (CPU) threads and are not
+added to GPU minutes. Blank cells mark steps absent from that round or summary
+row.}\label{tab:cost-rounds}
+\footnotesize
+\input{generated/tab_cost_rounds}
+\end{table}

@@ -1540,15 +1540,19 @@ FUNCTION {output.url}
 
 FUNCTION {output.web.refs}
 {
-  new.block
-  output.url
-  addeprints eprint empty$ not and
-    { format.eprint output.nonnull }
-    'skip$
-  if$
-  adddoiresolver doi empty$ not and
-    { format.doi output.nonnull }
-    'skip$
+  % As the journal prints its references: a DOI alone when there is one; nothing more for a
+  % published item without a DOI; for an item without a venue, its arXiv id, or else its URL.
+  doi empty$
+    { journal empty$ booktitle empty$ and
+        { eprint empty$
+            { output.url }
+            { new.block format.eprint output.nonnull }
+          if$
+        }
+        'skip$
+      if$
+    }
+    { new.block format.doi output.nonnull }
   if$
 %  addeprints
 %    { eprint empty$
@@ -1814,7 +1818,7 @@ FUNCTION {inproceedings}
   if$
   format.date "year" output.check
   date.block
-  add.blank
+  pages empty$ 'skip$ { add.blank } if$  % no blank, and so no stray period, without pages
   format.pages "pages" output.check
   new.block
   format.note output

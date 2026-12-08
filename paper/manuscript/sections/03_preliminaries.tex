@@ -48,18 +48,17 @@ $F^{t}(\theta)$:
   F^{t}(\theta) = \sum_{k=1}^{K} p_k^{t} \, \mathcal{L}_k^{t}(\theta).
   \label{eq:round-obj}
 \end{equation}
-Clients start from the global adapter $\theta^{t-1}$ and train locally to
-$\theta_k^{t}$, which the server averages into $\theta^{t}$.
 
 \subsection{Federated averaging with LoRA}\label{sec:fedavg-lora}
 
 %% P 3.2.1
 LoRA~\cite{hu2022lora} adds trainable low-rank matrices to selected linear
 layers of the frozen pretrained model. In each FedAvg~\cite{mcmahan2017fedavg}
-round $t$, the server broadcasts $\theta^{t-1}$; client $k$ trains locally to
-$\theta_k^{t}$ and uploads it with its number of training examples $n_k$. The
-server normalizes these counts to $p_k^{t} = n_k / \sum_{j=1}^{K} n_j$ and
-averages the adapters:
+round $t$, the server broadcasts the global adapter $\theta^{t-1}$; client $k$
+trains locally to $\theta_k^{t}$ and uploads it with its number of training
+examples $n_k$. The server normalizes these counts to
+$p_k^{t} = n_k / \sum_{j=1}^{K} n_j$ and averages the adapters into the global
+adapter $\theta^{t}$:
 \begin{equation}
   \theta^{t} = \sum_{k=1}^{K} p_k^{t} \, \theta_k^{t}.
   \label{eq:aggregation}
@@ -93,5 +92,4 @@ $L_{\mathrm{DPO}}$ is
   \label{eq:dpo}
 \end{equation}
 Minimizing Eq.~\eqref{eq:dpo} increases the relative likelihood of $y^{+}$ over
-$y^{-}$, measured against $\pi_{\mathrm{ref}}$. Section~\ref{sec:method}
-explains how \method{} obtains its pairs and reference and adds the NLL term.
+$y^{-}$, measured against $\pi_{\mathrm{ref}}$.

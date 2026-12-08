@@ -54,7 +54,7 @@ being written, written, checked.
 | 1 | Introduction | none | Fig. 1 | 2.0 | 2.0 | checked |
 | 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | checked |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (in Method) | 1.0 | checked |
-| 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | checked |
+| 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication | Fig. 2, Algorithm 1 | 2.6 | 3.2 | checked |
 | 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | checked |
 | 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Tables 2 to 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | checked |
 | 7 | Discussion | none | | 0.6 | 0.7 | checked |
@@ -67,17 +67,18 @@ figures and tables. Fig. 4 keeps its two panels in the main paper to
 answer RQ1. If the build exceeds 22 pages, cut in this order.
 
 1. Cut the per-client analysis in 6.2.2. Keep the point on C6, point to
-   Table S8, and state C7 and B6 briefly after the partition comparison.
+   Table S10, and state C7 and B6 briefly after the partition comparison.
 2. Move the software and deployment details of 5.5 into Tables S2–S3.
    Keep decoding and the training seed, which the Results need.
 3. Cut further overlapping citations in 2.3.1. Keep neural parsers,
    execution-guided decoding and RLHF.
 
-The build of 2026-12-08 has 27 pages. The detailed shortening plan
-(repetition, content the argument does not use, floats) is in
-`paper/notes/TRIM_PLAN.md`, not yet carried out (owner, 2026-12-08:
-after the content is read again); the cap, 22 or about 23.5 pages,
-waits for the owner.
+The build of 2026-12-08 after the trimming round has 22 pages (27,
+then 26, before it), with a supplement of 10 pages. The round followed
+the measured plan of `cold_reviews/2026-12-08_trim_to_22_report.md`
+and the reserve items the owner approved; details in `LAB_LOG.md`. The
+last page has about 8 free lines of references: the statements still
+to be completed and the author block may push the paper onto page 23.
 
 Every section opens with a short lead-in paragraph before its first
 subsection.
@@ -122,7 +123,7 @@ keep their form; the table of symbols is in `TERMS.md`.
 | RQ | Question | Answered in | Claims |
 |---|---|---|---|
 | RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Figs. 3–4 | A1 to A7, C1, C2, C5 |
-| RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 and Table S8 | D1 to D4, C6, C7, B6 |
+| RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 and Table S10 | D1 to D4, C6, C7, B6 |
 | RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? | 6.3, Tables 5 and 4 | B1, B3, B4, B5, B9 |
 | RQ4 | How do the computation and communication costs of FedExec-SQL compare with those of FedAvg SFT? | 6.4, Table 6 | E1, E2 |
 
@@ -175,98 +176,11 @@ more than once.
 | Without the NLL term the first preference round on Spider test falls below its start | 6.3.3 | not in Section 7 |
 | Optimizer, schedules, software versions, how the partitions are drawn | Tables S1 to S3, Section S2 | one sentence each in 5.2 and 5.5 |
 | Times are sums over clients run one after another | caption of Table 6 | not repeated in 6.4 |
-| The tests of the main comparisons | 5.4 (the test), 6.1.1 (the outcome, in words) | one clause in 6.1.2 and in 6.2.3; p-values in Table S7 only |
+| The tests of the main comparisons | 5.4 (the test), 6.1.1 (the outcome, in words) | one clause in 6.1.2 and in 6.2.3; p-values in Table S9 only |
 | Supervision per client (labels, number of pairs) | 6.2.2 | one clause in 7.1, not retold; the tables are in Sections S4 and S7 |
 | The method against preference rounds at one site | 6.3.5 (the number, told from the method's side) | 7.3 interprets, without the number |
 | The fifth FedAvg SFT round on Spider | 6.1.3 (EX), 6.4.2 (GPU time) | a clause in 5.3 |
 | Next steps | 7.4 | not in 8 |
-
-### Trimming round to 22 pages, and no defensive voice (awaiting the owner's approval, 2026-12-08)
-
-Sources: the measured cut plan of the agent that read the whole paper
-(`cold_reviews/2026-12-08_trim_to_22_report.md`, codes a1 to b9) and the
-owner's remark that the Discussion and the ablation state the paper's
-own weaknesses. The present build has 26 pages (25.14 measured). The
-estimate after this round is about 21.9, that is 22 pages with a nearly
-full last page; the real count is known after the build. This block is
-deleted when the round is done.
-
-Rules of the round (every section):
-
-- A topic sentence states the effect. A null or unfavourable result is
-  one clause, said once, at the place of that result; the table carries
-  the rest.
-- No scope disclaimer outside 7.4. No sentence set up to answer a
-  question in advance.
-- The limits of the claims hold: no sentence says that incorrect
-  results fall, none says that warm-up raises EX on Spider.
-- A cut removes a repetition or moves detail to the Supplementary
-  Materials; it never compresses a sentence until its meaning changes;
-  a definition that a later passage needs stays.
-
-By section (W: the writer; M: the main session, for generated tables,
-figures and `references.bib`):
-
-- Introduction. W: 1.3, the sentences on centralized uses of execution
-  become one sentence with its citations (they repeat 2.2 and 2.4); the
-  gap sentence, the two federated sentences and the definition of DPO at
-  its first use stay (a2). 1.4, the sentence describing Fig. 1 and the
-  upload sentence become one pointer to Fig. 1 and one clause on the
-  upload; the definition of LoRA stays (a3). Contribution 3 stays.
-- Related work. W: the lead-in of the section is one sentence (a4); the
-  closing sentence of 2.3 is one clause (a5); 2.5 drops the list that
-  repeats the Introduction and Table 1 and keeps the sentence crediting
-  the local step (a6); four papers the argument does not use go with
-  their sentences: Xu et al. (SPARQL), CodeDPO, self-consistency
-  preference optimization, FederatedScope-LLM (b2; RFT stays); the
-  sentence "Published results ... are mixed" with its six numbers goes,
-  with the reference Lanchantin et al.; the caption of Table 1 drops
-  the sentence explaining "Reference model", long cells are shortened,
-  the table takes the full text width (a21, b8).
-- Preliminaries. W: the sentence of 3.1 that repeats 3.2 goes (a7), and
-  the closing pointer of 3.3 (a4).
-- Method. W: 4.1 drops the sentence that assigns the three challenges
-  (it repeats 1.4) and keeps the sentence on a round and the list of
-  the four steps (b9); 4.6 drops the rationale "preference pairs rather
-  than an online execution reward" (b7; 7.4 still names GRPO as a next
-  step); 4.8 merges into 4.7, where the sentence introducing Algorithm
-  1 goes (a8); Algorithm 1 loses three lines (a9). The three sentences
-  of the running example of Fig. 1 in 4.3 to 4.5 stay.
-- Experimental setup. W: 5.3.2, the sentence on FedDPO is tightened and
-  keeps the clause that round T_w + 1 of FedDPO coincides with the
-  first preference round without the NLL term (b5); 5.4.1 says on which
-  three sets TS is reported and does not list the sets without a suite
-  (the caption of Table 4 keeps its note on Spider-DK); 5.5 drops the
-  optimizer and software details already in Tables S2 and S3 and keeps
-  the two learning rates, the pointers, the vLLM citation, GPU, seed
-  and decoding (a11). The four RQs stay as bullets; the descriptions of
-  the three Spider variant sets stay.
-- Results. W: the lead-in 6.0 is one sentence (a12); 6.1.3 drops the
-  clause pointing to Table S5 (a13); 6.2.4 drops the sentence that
-  reads the delta row again (a14); 6.4.2 drops its last sentence (a16);
-  the captions of Tables 2 and 5 drop the "Empty cells" sentences
-  (a21); steps 6.1.4 and 6.3.2 to 6.3.5 as in the block "6 Results"
-  below. M: the "3 rounds" block of Table 5 moves to Table S5 (a19);
-  Table 3 keeps only the partitions of BIRD train and its block of
-  three models (a20); Table 6 keeps only the total rows, the per-round
-  rows move to the Supplementary Materials (b3); Table 4 drops the row
-  "No training" (b8).
-- Discussion. W: rewritten whole, as in the block "7 Discussion" below.
-- Supplementary Materials. W: Section S5 receives the subquery
-  paragraph (a15) and the sentence counting where the execution errors
-  of FedAvg SFT go (from 6.1.4). M: the tables that receive moved rows.
-- References. M: no arXiv id where a DOI or a venue exists, no
-  redundant URL (a1), as the CMC papers print them.
-
-Reserve if the build still spills onto page 23, in this order: the
-block of three models of Table 3 to the Supplementary Materials (b1);
-the four RQs as one paragraph (a10); the three example sentences of
-Fig. 1 in 4.3 to 4.5 (b6); the reference RFT with its sentence; Figs. 1
-to 4 redrawn lower (b4).
-
-Not done: moving Algorithm 1, Fig. 4 or the whole of Table 6 to the
-Supplementary Materials; dropping the roadmap; dropping the FedDPO and
-centralized SFT clause from contribution 3.
 
 ### Abstract (one paragraph, 200 to 250 words, no citations)
 
@@ -554,8 +468,8 @@ Goal: the reader can follow one preference round from sampling to
 aggregation, knows what each step does and why, and can reproduce it
 with Algorithm 1.
 
-- 4.0 Lead-in. What the method adds to FedAvg SFT, and the order of the
-  subsections.
+- 4.0 Lead-in. One sentence: what the method adds to federated
+  Text-to-SQL.
 - 4.1.1 Overview, with Fig. 2. The two kinds of round differ in the
   role of the gold SQL: in a warm-up round it is the target, in a
   preference round it is executed to label samples. The four steps of
@@ -614,10 +528,9 @@ with Algorithm 1.
 - 4.7.2 Communication and cost. Samples, execution results, labels and
   pairs stay at the client; per-round communication equals FedAvg SFT.
   The extra cost is client computation: generating and executing
-  N n_k samples, then one epoch on the pairs; point to 6.4.
-- 4.8.1 Algorithm 1. One sentence pointing to Algorithm 1; its lines
-  are not retold. Uses:
-  `sections/S3_algorithm.tex`, moved here.
+  N n_k samples, then one epoch on the pairs; point to 6.4. The last
+  sentence points to Algorithm 1 and does not retell its lines (the
+  former subsection 4.8 is merged here, 2026-12-08).
 
 Must keep:
 
@@ -641,16 +554,18 @@ Must keep:
 Goal: the reader knows how each RQ is tested, with enough detail to
 reproduce it.
 
-- 5.0 Lead-in. The experiments answer four questions.
-- 5.1.1 Research questions. The four RQs as a list, each pointing to
-  the subsection of Section 6 that answers it.
+- 5.0 Lead-in. One sentence: what the section sets out, without a list
+  of pointers.
+- 5.1.1 Research questions. The four RQs in one paragraph, each with a
+  bold label and a pointer to the subsection of Section 6 that answers
+  it (since 2026-12-08, to reach 22 pages; a list before).
 - 5.2.1 Datasets. BIRD train and BIRD dev; Spider train and Spider
   test; Spider dev with Spider-Syn, Spider-Realistic and Spider-DK for
   models trained on Spider; training and evaluation databases are
   disjoint. The three variant sets are described as their abstracts
   describe them (`checks/04_checks.md`, section 2). No sentence on
   where settings were chosen: T and T_w are a fixed budget in 4.1,
-  every row reports the global model after the last round, Table S5
+  every row reports the global model after the last round, Table S6
   prints EX per round (owner, 2026-12-07; replaces the 2026-12-06
   decision; R13). Uses: `li2023bird`,
   `yu2018spider`, `gan2021spidersyn`, `deng2021realistic`,
@@ -672,7 +587,7 @@ reproduce it.
   existing federated Text-to-SQL work trains (Zhang et al. fine-tune
   with FedAvg, no preference stage); its first two rounds are the
   method's warm-up rounds; on Spider it has a fifth round (Fig. 3,
-  Table S5). They share model, adapter, prompt and decoding. Three
+  Table S6). They share model, adapter, prompt and decoding. Three
   epochs for local and centralized SFT. The control at the
   preference-round settings belongs to 6.3.1. Uses `zhang2023fl4sp`,
   `mcmahan2017fedavg`, `li2020fedprox`, `ye2024openfedllm`.
@@ -692,7 +607,7 @@ reproduce it.
   only. EX and the two kinds of incorrect output are not defined again.
   Uses `zhong2020testsuite`.
 - 5.4.2 Reporting. Differences in EX points; exact McNemar tests with
-  the Holm correction for the main comparisons, in Table S7. Section
+  the Holm correction for the main comparisons, in Table S9. Section
   6.1.1 carries a short pointer to the same table. Uses
   `mcnemar1947note`, `holm1979simple`.
 - 5.5.1 Model and prompt. Qwen2.5-Coder-1.5B-Instruct, plus two models
@@ -752,18 +667,18 @@ earlier steps listed numbers, and the text read as tables read aloud.
   FedDPO on both (3.26, 4.89) and above FedProx SFT on BIRD, which stays
   level with FedAvg SFT (in words). The outcome of the tests, one
   sentence: these differences are significant at the 0.05 level under
-  the exact McNemar test after the Holm correction (Table S7); no
+  the exact McNemar test after the Holm correction (Table S9); no
   p-value is printed in the text. Uses A1, A3, A6.
 - 6.1.2 Centralized and local SFT. The method is above centralized SFT
   on the pooled gold SQL (5.47, 3.17), which itself stays within a point
   of FedAvg SFT; no client training alone reaches FedAvg SFT (in words;
   the range is in Table 2). The difference to centralized SFT is
-  significant as well (one clause, Table S7). The reading of this
+  significant as well (one clause, Table S9). The reading of this
   comparison is 7.3's. Uses A5, A7.
 - 6.1.3 By round, with Fig. 3. FedAvg SFT gains nothing after its third
   round; from the same model, one preference round adds more than one
   more SFT round (BIRD +3.52 against +0.98; the Spider values are in
-  Table S5). Uses A2, A4.
+  Table S6). Uses A2, A4.
 - 6.1.4 Which errors change, with Fig. 4. Execution errors fall by about
   half (268 to 128 on BIRD dev, 173 to 84 on Spider test). Incorrect
   results do not fall: one clause, counts in Fig. 4; this is the only
@@ -772,7 +687,7 @@ earlier steps listed numbers, and the text read as tables read aloud.
   S5. Uses C1, C2.
 
 6.2 RQ2, client heterogeneity and extent of gains
-- 6.2.1 Partitions, with the top of Table 3. The gain over FedAvg SFT
+- 6.2.1 Partitions, with the left block of Table 3. The gain over FedAvg SFT
   holds on all four partitions of BIRD train, from 4.57 to 6.19 points.
   Uses D3.
 - 6.2.2 Supervision per client: the answer to the second half of RQ2.
@@ -782,16 +697,16 @@ earlier steps listed numbers, and the text read as tables read aloud.
   preference round execution errors are the larger part of the
   incorrect samples on both training sets (in words, Table S4); in the
   second, the share of correct samples is higher and the share of
-  execution errors lower at every client (in words, Table S8). The
+  execution errors lower at every client (in words, Table S10). The
   number of pairs a client contributes depends on its databases:
   client 4 of Spider train holds the most questions, but 1,648 of its
   3,479 questions are on databases without rows and so yield no pair.
   Averaging by the number of questions or with equal weights moves EX
-  by at most 0.20 (BIRD dev) and 0.52 (Spider test) (Table S9). Uses
+  by at most 0.20 (BIRD dev) and 0.52 (Spider test) (Table S11). Uses
   C6, C7, B6.
-- 6.2.3 Base models, with the bottom of Table 3. On Spider test the gain
+- 6.2.3 Base models, with the right block of Table 3 (no column for the pretrained model). On Spider test the gain
   holds for a smaller model (+2.10) and a model of another family
-  (+5.40); both differences are significant (one clause, Table S7).
+  (+5.40); both differences are significant (one clause, Table S9).
   Uses D1, D2.
 - 6.2.4 Evaluation sets, with Table 4. Against FedAvg SFT, EX is higher
   on Spider dev and the three variant sets (by 2.51 to 3.92 points) and
@@ -807,11 +722,11 @@ earlier steps listed numbers, and the text read as tables read aloud.
   warm-up, EX on BIRD dev is 3.06 points lower, and TS is lower on all
   three Spider sets with a suite (by 3.20 to 5.11 points). EX on Spider
   test is level across 0, 2 and 3 warm-up rounds: one clause, pointing
-  to Table S6; no set is named on which EX is higher without warm-up
+  to Table S8; no set is named on which EX is higher without warm-up
   (Table 4 prints those cells). Pairing the gold SQL with an incorrect
   sample for questions without a correct sample, in place of warm-up,
   gives a lower EX than pairs from samples alone (39.24 against 41.85
-  after one preference round from the pretrained model, Table S6). The
+  after one preference round from the pretrained model, Table S8). The
   paragraph on the structure of the queries the test suite rejects (the
   former step 6.3.2.1) moves to Section S5. Uses B5, B8.
 - 6.3.3 The two loss terms, after 4 rounds. Without the preference term
@@ -853,7 +768,7 @@ Must keep:
   another paragraph.
 - Every claim stays within its limit in `CLAIMS.md`; differences are in
   points. The outcome of the tests of the main comparisons is said in
-  words in 6.1.1, 6.1.2 and 6.2.3; p-values are in Table S7 only. The
+  words in 6.1.1, 6.1.2 and 6.2.3; p-values are in Table S9 only. The
   ablation (6.3) is read as observed differences, without a test.
 - Captions say what a reader needs to read the float, once; a caption
   does not repeat the text.
@@ -954,7 +869,7 @@ Numbered in order of first mention.
 | Fig. 1 | one question, two ways of training | `fig_idea` |
 | Table 1 | closest federated methods, by property | written with Section 2 |
 | Fig. 2 | overview: warm-up round and preference round | `fig_method_overview` |
-| Algorithm 1 | training procedure | `sections/S3_algorithm.tex`, moved to 4.8 |
+| Algorithm 1 | training procedure | `sections/S3_algorithm.tex`, in 4.7 |
 | Table 2 | main rows, BIRD dev and Spider test | `tab_main` |
 | Fig. 3 | EX by round | `fig_rounds` |
 | Fig. 4 | execution errors and incorrect results after four rounds, two panels BIRD dev and Spider test | `fig_errors` |
@@ -966,9 +881,9 @@ Numbered in order of first mention.
 Supplementary Materials (`supplement.tex`): S1 prompt (Fig. S1); S2
 federated setups (Table S1); S3 settings and software (Tables S2, S3);
 S4 execution labeling and time limits (Table S4); S5 EX by round
-(Table S5) and by warm-up schedule, with gold SQL pairs (Table S6); S6
-tests of the main comparisons (Table S7); S7 labels at each client
-(Table S8) and EX under three aggregation weights (Table S9). Move the change of error types by round into the
+(Table S6) and by warm-up schedule, with gold SQL pairs (Table S8); S6
+tests of the main comparisons (Table S9); S7 labels at each client
+(Table S10) and EX under three aggregation weights (Table S11). Move the change of error types by round into the
 Supplementary when Fig. 4 is reduced to two panels after four rounds.
 
 ## 6. Open

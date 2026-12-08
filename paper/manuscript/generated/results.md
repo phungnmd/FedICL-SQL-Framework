@@ -51,7 +51,7 @@ Khi một row về: `make numbers` (file này và tab Kết quả tự cập nh�
 
 | Line | Nhóm | Là gì | Bài dùng trên |
 | --- | --- | --- | --- |
-| `base` | Baseline | Pretrained model, không train | BIRD dev; Spider dev; Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-DK; Spider-Realistic; Spider-Syn |
+| `base` | Baseline | Pretrained model, không train | BIRD dev; Spider test |
 | `local1` | Baseline | Local SFT ở client 1, không federated (epoch) | BIRD dev |
 | `local2` | Baseline | Local SFT ở client 2, không federated (epoch) | BIRD dev |
 | `local3` | Baseline | Local SFT ở client 3, không federated (epoch) | BIRD dev |
@@ -248,55 +248,49 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 
 ### Spider dev
 
-| Line | 0 | 4 |
-| --- | ---: | ---: |
-| `base` | 68.96 |  |
-| `fedavg` |  | 75.15 |
-| `k2` |  | 77.66 |
-| `k0` |  | 77.27 |
+| Line | 4 |
+| --- | ---: |
+| `fedavg` | 75.15 |
+| `k2` | 77.66 |
+| `k0` | 77.27 |
 
 ### Spider-Syn
 
-| Line | 0 | 4 |
-| --- | ---: | ---: |
-| `base` | 56.77 |  |
-| `fedavg` |  | 59.09 |
-| `k2` |  | 62.96 |
-| `k0` |  | 62.09 |
+| Line | 4 |
+| --- | ---: |
+| `fedavg` | 59.09 |
+| `k2` | 62.96 |
+| `k0` | 62.09 |
 
 ### Spider-Realistic
 
-| Line | 0 | 4 |
-| --- | ---: | ---: |
-| `base` | 65.16 |  |
-| `fedavg` |  | 67.72 |
-| `k2` |  | 70.47 |
-| `k0` |  | 71.26 |
+| Line | 4 |
+| --- | ---: |
+| `fedavg` | 67.72 |
+| `k2` | 70.47 |
+| `k0` | 71.26 |
 
 ### Spider-DK
 
-| Line | 0 | 4 |
-| --- | ---: | ---: |
-| `base` | 60.19 |  |
-| `fedavg` |  | 59.63 |
-| `k2` |  | 63.55 |
-| `k0` |  | 67.10 |
+| Line | 4 |
+| --- | ---: |
+| `fedavg` | 59.63 |
+| `k2` | 63.55 |
+| `k0` | 67.10 |
 
 ### Spider test, DeepSeek-Coder-1.3B
 
-| Line | 0 | 4 |
-| --- | ---: | ---: |
-| `base` | 55.85 |  |
-| `fedavg` |  | 70.80 |
-| `k2` |  | 76.20 |
+| Line | 4 |
+| --- | ---: |
+| `fedavg` | 70.80 |
+| `k2` | 76.20 |
 
 ### Spider test, Qwen2.5-Coder-0.5B
 
-| Line | 0 | 4 |
-| --- | ---: | ---: |
-| `base` | 54.40 |  |
-| `fedavg` |  | 64.09 |
-| `k2` |  | 66.19 |
+| Line | 4 |
+| --- | ---: |
+| `fedavg` | 64.09 |
+| `k2` | 66.19 |
 
 ## 5. Component (ablation)
 
@@ -375,8 +369,8 @@ Spider test, sau 4 round; Δ là method trừ FedAvg SFT.
 | Model | No training | FedAvg SFT | Method | Δ | Chỉ b | Chỉ a | p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Qwen2.5-Coder-1.5B | 68.05 | 74.71 | 78.20 | +3.49 | 150 | 75 | 6.4e-7 |
-| Qwen2.5-Coder-0.5B | 54.40 | 64.09 | 66.19 | +2.10 | 149 | 104 | 0.0056 |
-| DeepSeek-Coder-1.3B | 55.85 | 70.80 | 76.20 | +5.40 | 184 | 68 | 1.6e-13 |
+| Qwen2.5-Coder-0.5B | -- | 64.09 | 66.19 | +2.10 | 149 | 104 | 0.0056 |
+| DeepSeek-Coder-1.3B | -- | 70.80 | 76.20 | +5.40 | 184 | 68 | 1.6e-13 |
 
 ## 8. Spider dev và biến thể, EX và TS
 
@@ -1085,17 +1079,17 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 
 | Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `base` | 0 | 68.05 | 87.45 | 71.41 | 59.18 | 45.94 | 59.71 | 287 | 0 | 399 | 12456b56 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 5 |
+| `base` | 0 | 68.05 | 87.45 | 71.41 | 59.18 | 45.94 | 59.71 | 287 | 0 | 399 | 12456b56 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test |
 | `central` | 3 | 75.03 | 91.06 | 78.30 | 67.17 | 56.30 | 69.07 | 159 | 1 | 377 | 16f82c69 | Fig. 3, Spider test; Table 3, Spider test; Table S5, Spider test |
 | `fedavg` | 1 | 72.43 | 89.15 | 75.26 | 63.71 | 54.90 | 65.11 | 215 | 0 | 377 | d6bfc763 | Fig. 3 and Fig. 4, Spider test; Table S4, Spider test |
 | `fedavg` | 2 | 74.10 | 89.36 | 78.65 | 65.23 | 54.62 | 67.16 | 183 | 0 | 373 | 0699ac6d | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test; Table S4, Spider test; text |
 | `fedavg` | 3 | 74.71 | 90.21 | 78.88 | 67.17 | 54.06 | 68.10 | 164 | 0 | 379 | 6558ebfe | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test; Table S4, Spider test; text |
-| `fedavg` | 4 | 74.71 | 90.64 | 78.18 | 66.74 | 55.74 | 68.05 | 173 | 0 | 370 | da0871d4 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test; text |
+| `fedavg` | 4 | 74.71 | 90.64 | 78.18 | 66.74 | 55.74 | 68.05 | 173 | 0 | 370 | da0871d4 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; text |
 | `fedavg` | 5 | 73.92 | 90.64 | 79.11 | 64.36 | 51.82 | 67.40 | 188 | 1 | 372 | 1e6c9737 | Fig. 3 and Fig. 4, Spider test; Table S4, Spider test |
 | `feddpo` | 3 | 73.59 | 88.94 | 75.50 | 68.03 | 56.02 | 65.16 | 167 | 0 | 400 | f8485b4b | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test |
 | `feddpo` | 4 | 73.31 | 88.72 | 75.61 | 66.31 | 56.58 | 64.51 | 163 | 2 | 410 | 9f9aeb37 | Fig. 3 and Fig. 4, Spider test; Table 3, Spider test; Table 4, Spider test; Table S5, Spider test; text |
 | `k2` | 3 | 77.46 | 91.49 | 80.63 | 71.06 | 59.66 | 69.26 | 99 | 0 | 385 | be787676 | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test; Table S4, Spider test; Table of server weights (Supplementary), Spider test; text |
-| `k2` | 4 | 78.20 | 91.91 | 81.91 | 71.06 | 60.50 | 70.10 | 84 | 0 | 384 | 5c33e622 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test; Table of warm-up schedules (Supplementary), Spider test |
+| `k2` | 4 | 78.20 | 91.91 | 81.91 | 71.06 | 60.50 | 70.10 | 84 | 0 | 384 | 5c33e622 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; Table of warm-up schedules (Supplementary), Spider test |
 | `k0` | 3 | 77.69 | 90.43 | 80.98 | 70.41 | 62.46 | 67.68 | 82 | 0 | 397 | 947ca9d8 | text |
 | `k0` | 4 | 78.02 | 88.94 | 81.10 | 72.57 | 63.31 | 68.56 | 69 | 0 | 403 | 4215a7e1 | Section 5.2, form of the answers; Table 4, Spider test; Table of warm-up schedules (Supplementary), Spider test; text |
 | `k3` | 4 | 77.97 | 91.28 | 80.86 | 72.35 | 60.78 | 70.33 | 112 | 1 | 361 | b3075597 | Table of warm-up schedules (Supplementary), Spider test; text |
@@ -1113,7 +1107,6 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 
 | Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `base` | 0 | 68.96 | 89.11 | 72.20 | 59.20 | 40.36 | 58.32 | 154 | 0 | 167 | 5a8b7c8f | Table 7, Spider dev |
 | `fedavg` | 4 | 75.15 | 88.71 | 80.72 | 63.22 | 52.41 | 67.99 | 80 | 0 | 177 | 5a8b7c8f | Table 7, Spider dev |
 | `k2` | 4 | 77.66 | 90.32 | 79.82 | 68.39 | 62.65 | 70.41 | 52 | 0 | 179 | 5a8b7c8f | Table 7, Spider dev |
 | `k0` | 4 | 77.27 | 88.71 | 79.37 | 72.41 | 59.64 | 67.21 | 50 | 0 | 185 | 5a8b7c8f | Table 7, Spider dev |
@@ -1122,7 +1115,6 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 
 | Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `base` | 0 | 56.77 | 72.98 | 59.32 | 50.28 | 33.14 | 46.23 | 218 | 0 | 229 | d246d243 | Table 7, Spider-Syn |
 | `fedavg` | 4 | 59.09 | 72.18 | 60.68 | 55.37 | 39.64 | 51.84 | 178 | 1 | 245 | d246d243 | Table 7, Spider-Syn |
 | `k2` | 4 | 62.96 | 74.19 | 62.95 | 61.02 | 48.52 | 55.51 | 132 | 0 | 251 | ca8c3a18 | Table 7, Spider-Syn |
 | `k0` | 4 | 62.09 | 72.98 | 62.27 | 64.41 | 43.20 | 51.35 | 103 | 0 | 289 | ca8c3a18 | Table 7, Spider-Syn |
@@ -1131,7 +1123,6 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 
 | Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `base` | 0 | 65.16 | 88.99 | 70.44 | 53.54 | 39.18 | 51.18 | 72 | 0 | 105 | d246d243 | Table 7, Spider-Realistic |
 | `fedavg` | 4 | 67.72 | 88.07 | 75.86 | 53.54 | 42.27 | 58.86 | 54 | 0 | 110 | d246d243 | Table 7, Spider-Realistic |
 | `k2` | 4 | 70.47 | 84.40 | 77.83 | 61.62 | 48.45 | 62.20 | 37 | 0 | 113 | ca8c3a18 | Table 7, Spider-Realistic |
 | `k0` | 4 | 71.26 | 82.57 | 77.83 | 65.66 | 50.52 | 57.09 | 32 | 0 | 114 | ca8c3a18 | Table 7, Spider-Realistic |
@@ -1140,7 +1131,6 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 
 | Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `base` | 0 | 60.19 | 80.00 | 62.60 | 47.30 | 42.86 | -- | 86 | 2 | 127 | d246d243 | Table 7, Spider-DK |
 | `fedavg` | 4 | 59.63 | 72.73 | 63.01 | 44.59 | 48.57 | -- | 65 | 0 | 151 | d246d243 | Table 7, Spider-DK |
 | `k2` | 4 | 63.55 | 78.18 | 64.63 | 48.65 | 56.19 | -- | 36 | 0 | 159 | ca8c3a18 | Table 7, Spider-DK |
 | `k0` | 4 | 67.10 | 79.09 | 67.48 | 58.11 | 60.00 | -- | 33 | 0 | 143 | ca8c3a18 | Table 7, Spider-DK |
@@ -1149,7 +1139,6 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 
 | Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `base` | 0 | 55.85 | 73.40 | 61.84 | 42.76 | 35.29 | -- | 152 | 2 | 796 | 12c4ccd3 | Table 5 |
 | `fedavg` | 4 | 70.80 | 85.96 | 74.80 | 60.04 | 55.18 | -- | 244 | 0 | 383 | 04a21ef1 | Table 5; Table S5, Spider test |
 | `k2` | 4 | 76.20 | 88.94 | 81.45 | 67.39 | 58.26 | -- | 91 | 0 | 420 | 64187e79 | Table 5; Table S5, Spider test |
 
@@ -1157,7 +1146,6 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 
 | Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `base` | 0 | 54.40 | 80.43 | 60.09 | 40.60 | 24.37 | -- | 470 | 2 | 509 | db26468f | Table 5 |
 | `fedavg` | 4 | 64.09 | 84.47 | 69.08 | 50.11 | 43.42 | -- | 365 | 0 | 406 | 7f9a6d77 | Table 5; Table S5, Spider test |
 | `k2` | 4 | 66.19 | 84.04 | 70.95 | 55.08 | 45.66 | -- | 268 | 5 | 458 | ef7ad11a | Table 5; Table S5, Spider test |
 
@@ -1225,7 +1213,7 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedavg 1 | k2 4 | +5.77 | 196 | 72 | 1.9e-14 | +4.99 | 1.9e-11 | Table S4, Spider test |
 |  | fedavg 2 | k2 4 | +4.10 | 152 | 64 | 1.9e-9 | +2.94 | 7.6e-6 | Table S4, Spider test |
 |  | fedavg 3 | k2 4 | +3.49 | 142 | 67 | 2.3e-7 | +2.00 | 0.0019 | Table S4, Spider test |
-|  | fedavg 4 | k2 4 | +3.49 | 150 | 75 | 6.4e-7 | +2.05 | 0.0022 | Table 3, Spider test; Table 4, Spider test; Table 5; Table 6; Table S4, Spider test; Table S5, Spider test |
+|  | fedavg 4 | k2 4 | +3.49 | 150 | 75 | 6.4e-7 | +2.05 | 0.0022 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
 |  | fedavg 5 | k2 4 | +4.28 | 165 | 73 | 2.3e-9 | +2.70 | 1.2e-4 | Table S4, Spider test |
 |  | k2 3 | k2 4 | +0.74 | 48 | 32 | 0.093 | +0.84 | 0.079 | Table S4, Spider test |
 |  | fedavg 4 | k0 4 | +3.31 | 178 | 107 | 3.1e-5 | +0.51 | 0.56 | text |

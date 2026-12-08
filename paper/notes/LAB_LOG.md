@@ -4,6 +4,50 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: trimmed from 26 to 22 pages; the Discussion and the ablation text no longer state weaknesses
+
+- Owner, after reading the Discussion: "có 1 vài chỗ tôi đọc thấy giống
+  tự viết điểm yếu của mình nhiều". Checked by the main session: three
+  of the four Discussion paragraphs were built around a limit, and
+  "incorrect results do not fall" stood in four places. Cause, the main
+  session's: outline steps named after limits of `CLAIMS.md`, and two
+  repairs of the same day that explained a weakness instead of cutting
+  the sentence. Rule now in the outline of Sections 6 and 7: a topic
+  sentence states the effect; a null or unfavourable result is one
+  clause, once, at its own place; no scope disclaimer outside 7.4.
+- Owner asked for about 22 pages. The agent that had read the whole
+  paper measured a cut plan on a copy of the build
+  (`paper/manuscript/cold_reviews/2026-12-08_trim_to_22_report.md`).
+  Owner approved the merged outline (commit `4b92eea`).
+- Done. Section 7 rewritten whole (why execution supervision helps
+  where SFT stops; what warm-up and renewal contribute; what federation
+  gives and costs; scope unchanged), with no number but the number of
+  clients and no comparison of the NLL effect with other papers.
+  Section 6: the incorrect results are one clause of 6.1.4; 6.3.2 to
+  6.3.5 open with the effect. Sections 1 to 5: repetitions cut, 4.8
+  merged into 4.7, the sentence assigning the challenges in 4.1 and the
+  rationale against an online reward in 4.6 removed, six references and
+  their sentences removed (Xu et al., CodeDPO, self-consistency
+  preference optimization, FederatedScope-LLM, Lanchantin et al., RFT).
+  To the supplement (now 10 pages): the ablation after 3 rounds (new
+  Table S7), the cost by round (new Table S5), the subquery counts and
+  the counts of where the execution errors of FedAvg SFT go. Tables:
+  Table 3 has its two blocks side by side, BIRD partitions only on the
+  left and no column of the pretrained model on the right; Table 4 has
+  no row "No training"; Table 6 has the four totals. References print
+  a DOI alone when there is one and an arXiv id only without a venue
+  (`Definitions/vancouver.bst`). Figs. 3 and 4 are 58 and 54 mm high.
+  The four research questions are one paragraph.
+- Result: 22 pages, about 8 free lines on the last one; 0 STOP in
+  lint, no `??`. The main session's first estimate (21.9 pages after
+  the approved plan) was too low: the plan alone gave 23 pages with 26
+  lines over, because gaps at page ends absorb small cuts; the reserve
+  items the owner had approved brought it to 22. The statements still
+  to be completed and the author block can push it onto page 23.
+- Supplementary tables are renumbered: S5 cost by round, S6 EX by
+  round, S7 ablation after 3 rounds, S8 schedules, S9 tests, S10 labels
+  per client, S11 aggregation weights. `TRIM_PLAN.md` is deleted.
+
 ## 2026-12-08: second full read of the complete draft; two false sentences of the Discussion repaired
 
 - Owner asked for one Opus agent to read the whole paper (25 pages and
