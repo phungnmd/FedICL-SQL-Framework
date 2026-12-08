@@ -64,6 +64,11 @@ rút theo thứ tự sau.
 3. Rút thêm các dẫn chứng trùng ý ở 2.3.1. Giữ parser neural,
    execution-guided decoding và RLHF.
 
+Bản build ngày 2026-12-08 là 27 trang. Kế hoạch cắt chi tiết (lặp,
+nội dung lập luận không dùng, float) ở `paper/notes/TRIM_PLAN.md`,
+chưa thực hiện (owner, 2026-12-08: làm sau khi đọc lại nội dung); trần
+22 hay khoảng 23.5 trang chờ owner chọn.
+
 Mọi section mở bằng một đoạn dẫn ngắn trước subsection đầu tiên.
 
 ## 2. Problem formulation (3.1)

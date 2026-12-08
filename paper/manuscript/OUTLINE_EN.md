@@ -73,6 +73,12 @@ answer RQ1. If the build exceeds 22 pages, cut in this order.
 3. Cut further overlapping citations in 2.3.1. Keep neural parsers,
    execution-guided decoding and RLHF.
 
+The build of 2026-12-08 has 27 pages. The detailed shortening plan
+(repetition, content the argument does not use, floats) is in
+`paper/notes/TRIM_PLAN.md`, not yet carried out (owner, 2026-12-08:
+after the content is read again); the cap, 22 or about 23.5 pages,
+waits for the owner.
+
 Every section opens with a short lead-in paragraph before its first
 subsection.
 
