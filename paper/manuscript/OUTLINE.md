@@ -689,11 +689,8 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
   4 round tăng 27% trên BIRD và 12% trên Spider. Execution labeling mất
   65.6 và 1.1 phút mỗi client qua hai preference round, báo riêng.
   Trên BIRD một số query chạy tới time limit của evaluation, và chúng
-  quyết định thời gian labeling: label lại các sample của preference
-  round đầu với cùng time limit, hai trong năm client chiếm 70% thời
-  gian; với time limit 5 s mất
-  29% thời gian (9.5 so với 32.7 phút mỗi client) và 94% số câu hỏi có
-  pair vẫn có pair. Round thứ năm của FedAvg SFT trên Spider tốn GPU
+  quyết định thời gian labeling; ở preference round đầu, hai trong năm
+  client chiếm 70% thời gian. Round thứ năm của FedAvg SFT trên Spider tốn GPU
   time hơn method mà vẫn thấp hơn 4.28 điểm. Số từng round ở Table S5.
   Dùng E2.
 

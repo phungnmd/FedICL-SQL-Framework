@@ -34,8 +34,10 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   the lever: 5 s cuts it to 29% and keeps 94% of the questions with a
   pair. No model was trained on the 5 s labels.
 - Paper: facts `probe.bird.*` in `paper_numbers.py`; 6.4.2 gets the
-  three client steps and the two sentences on BIRD (outline and E2
-  updated); R21 in `REBUTTAL_NOTES.md` holds the breakdown and the
+  three client steps and one sentence on BIRD (queries at the time
+  limit set the labeling time; two clients hold 70%). The 5 s numbers
+  stay in the notes (owner, 2026-12-08: surplus in the paper); outline
+  and E2 updated; R21 in `REBUTTAL_NOTES.md` holds the breakdown and the
   wall-clock upper bound (+74% BIRD, +13% Spider).
 
 ## 2026-12-08: where the label time of the BIRD rounds went (from the task logs)

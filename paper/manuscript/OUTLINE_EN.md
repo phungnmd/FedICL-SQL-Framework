@@ -757,12 +757,9 @@ earlier steps listed numbers, and the text read as tables read aloud.
   CPU. GPU time over 4 rounds rises by 27% on BIRD and 12% on Spider.
   Execution labeling takes 65.6 and 1.1 minutes per client over the two
   preference rounds and is reported apart. On BIRD some queries run up
-  to the time limit of the evaluation, and they set the labeling time:
-  labeling the samples of the first preference round again under the
-  same time limit, two of the five clients account for 70% of the time;
-  under a 5 s time limit it takes 29% of the
-  time (9.5 against 32.7 minutes per client) and 94% of the questions
-  that yield a pair still yield one. A fifth FedAvg SFT round on Spider
+  to the time limit of the evaluation, and they set the labeling time; in
+  the first preference round two of the five clients account for 70% of
+  it. A fifth FedAvg SFT round on Spider
   costs more GPU time than the method and stays 4.28 points below it.
   Per-round values are in Table S5. Uses E2.
 
