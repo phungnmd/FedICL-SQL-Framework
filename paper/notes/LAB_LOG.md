@@ -16,9 +16,9 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 - Section 2 (writer: Gemini Neon through `agy`, three rounds). Round 1
   was a catalogue of papers (about 1,900 words, pages 3 to 7); the fix
   named the content the argument does not use, with no length target.
-  Cold read with the `guides` prompt, two sessions; gate table in the
-  commit message of this entry's commit is not kept: findings placed as
-  follows. Fixed in Section 2: each lack said once (one closing per
+  Cold read with the `guides` prompt, two sessions; the reports and the
+  gate table are deleted, their findings placed as follows. Fixed in
+  Section 2: each lack said once (one closing per
   subsection); 2.5.1 states the federated design once, without "is
   ours", without the aggregation weights and without the claim of being
   first (the Introduction holds it); Table 1 has descriptive cells

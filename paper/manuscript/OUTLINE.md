@@ -41,15 +41,15 @@ Trạng thái của một section: dàn ý, đang viết, đã viết, đã chec
 
 | # | Section | Subsections | Floats | v1 | v2 | Trạng thái |
 |---|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | 0.9 | 0.9 | dàn ý |
+|   | Title, abstract, keywords | | | 0.9 | 0.9 | đã viết |
 | 1 | Introduction | không chia | Fig. 1 | 2.0 | 2.0 | đã check |
 | 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | đã check |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (trong Method) | 1.0 | đã check |
 | 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | đã check |
 | 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | đã check |
 | 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Table 2 đến 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | đã check |
-| 7 | Discussion | không chia | | 0.6 | 0.7 | dàn ý |
-| 8 | Conclusion | không chia | | 0.3 | 0.3 | dàn ý |
+| 7 | Discussion | không chia | | 0.6 | 0.7 | đã viết |
+| 8 | Conclusion | không chia | | 0.3 | 0.3 | đã viết |
 |   | Statements, references | | | 3.5 | 3.8 | v1 |
 |   | Tổng | | | 18.8 | 21.2 |  |
 
@@ -619,18 +619,31 @@ Phải giữ:
 Mục tiêu: người đọc hiểu vì sao method có tác dụng, nó đứng đâu so
 với training tại một site, và phạm vi của nó.
 
-- 7.1 Vai trò của preference training. Sau bốn round, FedExec-SQL
-  giảm execution error so với FedAvg SFT trên BIRD dev và Spider test.
-  Dùng ablation để giải thích phần đóng góp của sample incorrect. Số
-  query chạy được nhưng trả sai tăng trên cả hai tập. Nối một vế về
-  warm-up khởi tạo model cho preference rounds. Dùng C1, C2, B4, B5.
-- 7.2 Đối chiếu với training tại một site. Liên hệ tác động của NLL
-  term trên Spider với báo cáo đã công bố. Báo
-  preference rounds tại một site cao hơn 0.75 điểm EX trên Spider
-  test. Đọc A5 tại đây, cùng phép so sánh nó dựa vào: gộp gold SQL
-  của mọi client (centralized SFT) chỉ thêm 0.72 và 0.32 điểm so với
-  FedAvg SFT, còn execution label tại client thêm nhiều hơn.
-  Cite `pang2024irpo`, `tao2024codelutra`. Dùng A5, B3, B7.
+- 7.1 Vai trò của preference training. Nhắc một vế: FedExec-SQL giảm
+  execution error so với FedAvg SFT, còn incorrect result không giảm
+  (6.1). Hai cách giải thích, tách riêng: phần đo được (execution error
+  chiếm phần lớn sample incorrect của preference round đầu, Table S4;
+  chỉ preference term dùng sample incorrect; chỉ có NLL term thì còn
+  nhiều execution error hơn, 6.3; query hết lỗi thì trả đúng hoặc trả
+  kết quả khác) và phần diễn giải của bài, đánh dấu một lần (pair cho
+  thấy trực tiếp lỗi kiểu tên bảng, cột; lỗi hiểu câu hỏi thì không).
+  Warm-up, một đoạn: cho nhiều câu hỏi có sample correct hơn (4.2);
+  trên BIRD dev EX cao hơn khi có warm-up; trên các tập Spider EX không
+  tăng nhất quán, TS cao hơn ở cả ba tập có suite; diễn giải: correct
+  sample là query của chính model khớp gold trên một database, warm-up
+  train trên gold SQL trước nên ít prediction đạt EX mà rớt suite hơn
+  (6.3.2.1); vì vậy trên Spider đọc warm-up theo TS, DK chỉ có EX.
+  Dùng C1, C2, C5, B4, B5.
+- 7.2 Đối chiếu với training tại một site. Đọc A5: gộp gold SQL của
+  mọi client (centralized SFT) thêm ít so với FedAvg SFT, còn execution
+  label tại client thêm nhiều hơn (trỏ về 6.1, không lặp số). Preference
+  rounds tại một site cao hơn 0.75 điểm EX trên Spider test, con số duy
+  nhất của section. NLL term: bỏ đi thì EX thấp hơn trên cả hai
+  benchmark; trên Spider test round đầu rơi dưới model xuất phát, như
+  các báo cáo giảm mạnh (`pang2024irpo`, `tao2024codelutra`, chỉ cite
+  bằng ngoặc); trên BIRD dev chênh lệch nhỏ hơn, gần các báo cáo gain
+  ít hoặc không (`liu2025cotdpo`, `lanchantin2025bridging`). Dùng A5,
+  B3, B7.
 - 7.3 Phạm vi và future work. Cần gold SQL và database chạy
   được; label, như EX, so kết quả trên một database, nên một query sai
   nghĩa vẫn có thể được label correct; benchmark là SQLite với câu hỏi

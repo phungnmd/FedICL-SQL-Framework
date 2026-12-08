@@ -50,15 +50,15 @@ being written, written, checked.
 
 | # | Section | Subsections | Floats | v1 | v2 | Status |
 |---|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | 0.9 | 0.9 | outline |
+|   | Title, abstract, keywords | | | 0.9 | 0.9 | written |
 | 1 | Introduction | none | Fig. 1 | 2.0 | 2.0 | checked |
 | 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | checked |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (in Method) | 1.0 | checked |
 | 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | checked |
 | 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | checked |
 | 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Tables 2 to 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | checked |
-| 7 | Discussion | none | | 0.6 | 0.7 | outline |
-| 8 | Conclusion | none | | 0.3 | 0.3 | outline |
+| 7 | Discussion | none | | 0.6 | 0.7 | written |
+| 8 | Conclusion | none | | 0.3 | 0.3 | written |
 |   | Statements, references | | | 3.5 | 3.8 | v1 |
 |   | Total | | | 18.8 | 21.2 |  |
 
@@ -675,19 +675,34 @@ Must keep:
 Goal: the reader understands why the method works, where it stands
 against training at one site, and its scope.
 
-- 7.1 The role of preference training. After four rounds, FedExec-SQL
-  reduces execution errors against FedAvg SFT on BIRD dev and Spider
-  test. Use the ablation to explain what the incorrect samples
-  contribute. Queries that run but return wrong results increase on
-  both sets. Add a clause on warm-up preparing the model for the
-  preference rounds. Uses C1, C2, B4, B5.
-- 7.2 Against training at one site. Relate the effect of the NLL term
-  on Spider to published reports. Report that preference rounds at one
-  site are 0.75 EX points higher on Spider test. Give the reading of
-  A5 here, with the comparison it rests on: pooling the gold SQL of
-  all clients (centralized SFT) adds only 0.72 and 0.32 points over
-  FedAvg SFT, while execution labels at the clients add more.
-  Cite `pang2024irpo`, `tao2024codelutra`. Uses A5, B3, B7.
+- 7.1 The role of preference training. Recall in one clause that
+  FedExec-SQL lowers execution errors against FedAvg SFT while incorrect
+  results do not fall (6.1). Two accounts, kept apart: the measured one
+  (execution errors are the larger part of the incorrect samples of the
+  first preference round, Table S4; only the preference term uses
+  incorrect samples; with the NLL term alone more execution errors
+  remain, 6.3; a query that no longer fails returns the gold result or
+  another one) and the paper's interpretation, marked once (a pair shows
+  directly an error such as a table or column name, not a different
+  reading of the question). Warm-up, one paragraph: more questions have
+  a correct sample (4.2); on BIRD dev EX is higher with warm-up; on the
+  Spider sets EX shows no consistent gain and TS is higher on all three
+  sets with a suite; interpretation: the correct sample is the model's
+  own query that matched the gold result on one database, and warm-up
+  trains on the gold SQL first, so fewer predictions that pass EX fail
+  the suite (6.3.2.1); hence on Spider the effect of warm-up is read
+  under TS, and DK has EX alone. Uses C1, C2, C5, B4, B5.
+- 7.2 Against training at one site. The reading of A5: pooling the gold
+  SQL of all clients (centralized SFT) adds little over FedAvg SFT,
+  while execution labels at the clients add more (pointer to 6.1, no
+  number repeated). Preference rounds at one site are 0.75 EX points
+  higher on Spider test, the one number of the section. The NLL term:
+  without it EX is lower on both benchmarks; on Spider test the first
+  round falls below its starting model, as in the reports of a large
+  drop (`pang2024irpo`, `tao2024codelutra`, cited by bracket only); on
+  BIRD dev the difference is smaller, closer to the reports of a limited
+  gain or none (`liu2025cotdpo`, `lanchantin2025bridging`). Uses A5, B3,
+  B7.
 - 7.3 Scope and future work. Gold SQL and executable databases are
   required; labels, like EX, compare results on one database, so a
   query with the wrong meaning can still be labeled correct; the
