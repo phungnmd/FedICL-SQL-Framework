@@ -142,7 +142,7 @@
   <rect class="method" x="9" y="145" width="450" height="132" rx="4"/>
   <text class="h" x="17" y="159">Preference rounds</text>
   <text x="104" y="159"><tspan class="i">t</tspan> = <tspan class="i">T</tspan><tspan class="sub" dy="2">w</tspan><tspan dy="-2"> + 1, …, </tspan><tspan class="i">T</tspan></text>
-  <text class="i end" x="451" y="159">gold SQL is the reference for the labels, not a target</text>
+  <text class="i end" x="451" y="159">the gold result gives the labels; gold SQL is not a target</text>
   <path class="flow" d="M118 209 H127"/>
   <path class="flow" d="M229 209 H238"/>
   <path class="flow" d="M340 209 H349"/>
