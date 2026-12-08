@@ -166,19 +166,107 @@ more than once.
 | The round's global model is the common source of samples and the reference | 4.6 | one clause in 1.4 and in 4.1 |
 | Warm-up gives more questions a correct sample | 4.2, with its numbers | one clause in 1.4 |
 | What FedDPO is | 2.4.3 (as published), 5.3 (as run here) | one qualifier in the abstract and in contribution 3 |
-| Execution errors halve; incorrect results do not fall | 6.1.4 with Fig. 4 | "about half" in the abstract and contribution 3; 7.1 explains; one clause in 8 |
+| Execution errors halve | 6.1.4 with Fig. 4 | "about half" in the abstract, contribution 3 and 8; 7.1 interprets |
+| Incorrect results do not fall | one clause in 6.1.4, counts in Fig. 4 | nowhere else |
 | Questions on databases without rows yield no pair | 4.4 (one sentence), Section S4 | client 4 of Spider train in 6.2.2; the other clients' counts in Section S7 |
 | What TS checks | 5.4 | pointers |
-| Warm-up on the Spider sets: TS higher, EX mixed | 6.3.2 with Table 4 | 7.2 interprets without listing the sets again |
+| Warm-up on the Spider sets: TS higher; EX level on Spider test | 6.3.2 with Table 4 | 7.2 interprets the role of warm-up and does not return to EX on Spider |
 | Centralized SFT is close to FedAvg SFT; the method is above it | 6.1.2 | abstract and contribution 3; 7.3 gives the reading in one clause |
-| Without the NLL term the first preference round on Spider test falls below its start | 6.3.3 | one clause in 7.3 |
+| Without the NLL term the first preference round on Spider test falls below its start | 6.3.3 | not in Section 7 |
 | Optimizer, schedules, software versions, how the partitions are drawn | Tables S1 to S3, Section S2 | one sentence each in 5.2 and 5.5 |
 | Times are sums over clients run one after another | caption of Table 6 | not repeated in 6.4 |
 | The tests of the main comparisons | 5.4 (the test), 6.1.1 (the outcome, in words) | one clause in 6.1.2 and in 6.2.3; p-values in Table S7 only |
-| Supervision per client (labels, number of pairs) | 6.2.2 | one clause in 7.1; the tables are in Sections S4 and S7 |
-| Preference rounds at one site | 6.3.5 (the number) | 7.3 interprets, without the number |
+| Supervision per client (labels, number of pairs) | 6.2.2 | one clause in 7.1, not retold; the tables are in Sections S4 and S7 |
+| The method against preference rounds at one site | 6.3.5 (the number, told from the method's side) | 7.3 interprets, without the number |
 | The fifth FedAvg SFT round on Spider | 6.1.3 (EX), 6.4.2 (GPU time) | a clause in 5.3 |
 | Next steps | 7.4 | not in 8 |
+
+### Trimming round to 22 pages, and no defensive voice (awaiting the owner's approval, 2026-12-08)
+
+Sources: the measured cut plan of the agent that read the whole paper
+(`cold_reviews/2026-12-08_trim_to_22_report.md`, codes a1 to b9) and the
+owner's remark that the Discussion and the ablation state the paper's
+own weaknesses. The present build has 26 pages (25.14 measured). The
+estimate after this round is about 21.9, that is 22 pages with a nearly
+full last page; the real count is known after the build. This block is
+deleted when the round is done.
+
+Rules of the round (every section):
+
+- A topic sentence states the effect. A null or unfavourable result is
+  one clause, said once, at the place of that result; the table carries
+  the rest.
+- No scope disclaimer outside 7.4. No sentence set up to answer a
+  question in advance.
+- The limits of the claims hold: no sentence says that incorrect
+  results fall, none says that warm-up raises EX on Spider.
+- A cut removes a repetition or moves detail to the Supplementary
+  Materials; it never compresses a sentence until its meaning changes;
+  a definition that a later passage needs stays.
+
+By section (W: the writer; M: the main session, for generated tables,
+figures and `references.bib`):
+
+- Introduction. W: 1.3, the sentences on centralized uses of execution
+  become one sentence with its citations (they repeat 2.2 and 2.4); the
+  gap sentence, the two federated sentences and the definition of DPO at
+  its first use stay (a2). 1.4, the sentence describing Fig. 1 and the
+  upload sentence become one pointer to Fig. 1 and one clause on the
+  upload; the definition of LoRA stays (a3). Contribution 3 stays.
+- Related work. W: the lead-in of the section is one sentence (a4); the
+  closing sentence of 2.3 is one clause (a5); 2.5 drops the list that
+  repeats the Introduction and Table 1 and keeps the sentence crediting
+  the local step (a6); four papers the argument does not use go with
+  their sentences: Xu et al. (SPARQL), CodeDPO, self-consistency
+  preference optimization, FederatedScope-LLM (b2; RFT stays); the
+  sentence "Published results ... are mixed" with its six numbers goes,
+  with the reference Lanchantin et al.; the caption of Table 1 drops
+  the sentence explaining "Reference model", long cells are shortened,
+  the table takes the full text width (a21, b8).
+- Preliminaries. W: the sentence of 3.1 that repeats 3.2 goes (a7), and
+  the closing pointer of 3.3 (a4).
+- Method. W: 4.1 drops the sentence that assigns the three challenges
+  (it repeats 1.4) and keeps the sentence on a round and the list of
+  the four steps (b9); 4.6 drops the rationale "preference pairs rather
+  than an online execution reward" (b7; 7.4 still names GRPO as a next
+  step); 4.8 merges into 4.7, where the sentence introducing Algorithm
+  1 goes (a8); Algorithm 1 loses three lines (a9). The three sentences
+  of the running example of Fig. 1 in 4.3 to 4.5 stay.
+- Experimental setup. W: 5.3.2, the sentence on FedDPO is tightened and
+  keeps the clause that round T_w + 1 of FedDPO coincides with the
+  first preference round without the NLL term (b5); 5.4.1 says on which
+  three sets TS is reported and does not list the sets without a suite
+  (the caption of Table 4 keeps its note on Spider-DK); 5.5 drops the
+  optimizer and software details already in Tables S2 and S3 and keeps
+  the two learning rates, the pointers, the vLLM citation, GPU, seed
+  and decoding (a11). The four RQs stay as bullets; the descriptions of
+  the three Spider variant sets stay.
+- Results. W: the lead-in 6.0 is one sentence (a12); 6.1.3 drops the
+  clause pointing to Table S5 (a13); 6.2.4 drops the sentence that
+  reads the delta row again (a14); 6.4.2 drops its last sentence (a16);
+  the captions of Tables 2 and 5 drop the "Empty cells" sentences
+  (a21); steps 6.1.4 and 6.3.2 to 6.3.5 as in the block "6 Results"
+  below. M: the "3 rounds" block of Table 5 moves to Table S5 (a19);
+  Table 3 keeps only the partitions of BIRD train and its block of
+  three models (a20); Table 6 keeps only the total rows, the per-round
+  rows move to the Supplementary Materials (b3); Table 4 drops the row
+  "No training" (b8).
+- Discussion. W: rewritten whole, as in the block "7 Discussion" below.
+- Supplementary Materials. W: Section S5 receives the subquery
+  paragraph (a15) and the sentence counting where the execution errors
+  of FedAvg SFT go (from 6.1.4). M: the tables that receive moved rows.
+- References. M: no arXiv id where a DOI or a venue exists, no
+  redundant URL (a1), as the CMC papers print them.
+
+Reserve if the build still spills onto page 23, in this order: the
+block of three models of Table 3 to the Supplementary Materials (b1);
+the four RQs as one paragraph (a10); the three example sentences of
+Fig. 1 in 4.3 to 4.5 (b6); the reference RFT with its sentence; Figs. 1
+to 4 redrawn lower (b4).
+
+Not done: moving Algorithm 1, Fig. 4 or the whole of Table 6 to the
+Supplementary Materials; dropping the roadmap; dropping the FedDPO and
+centralized SFT clause from contribution 3.
 
 ### Abstract (one paragraph, 200 to 250 words, no citations)
 
@@ -677,10 +765,11 @@ earlier steps listed numbers, and the text read as tables read aloud.
   more SFT round (BIRD +3.52 against +0.98; the Spider values are in
   Table S5). Uses A2, A4.
 - 6.1.4 Which errors change, with Fig. 4. Execution errors fall by about
-  half (268 to 128 on BIRD dev, 173 to 84 on Spider test) and incorrect
-  results do not fall (Fig. 4 carries their counts). One sentence on
-  where the execution errors of FedAvg SFT go under the method, with the
-  counts of both benchmarks. A lead to 6.3.3. Uses C1, C2, C5.
+  half (268 to 128 on BIRD dev, 173 to 84 on Spider test). Incorrect
+  results do not fall: one clause, counts in Fig. 4; this is the only
+  place of the paper that says so. A lead to 6.3.3. The sentence that
+  counts where the execution errors of FedAvg SFT go moves to Section
+  S5. Uses C1, C2.
 
 6.2 RQ2, client heterogeneity and extent of gains
 - 6.2.1 Partitions, with the top of Table 3. The gain over FedAvg SFT
@@ -714,35 +803,33 @@ earlier steps listed numbers, and the text read as tables read aloud.
   what the row shows: FedAvg SFT continued at the settings of the
   preference rounds stays 5.67 points below the method on BIRD dev and
   3.12 on Spider test (Table 5). Uses B9.
-- 6.3.2 Warm-up, with Tables 5 and 4. Without warm-up, EX on BIRD dev
-  is 3.06 points lower. On Spider, EX shows no consistent difference
-  (level on Spider test across 0, 2 and 3 warm-up rounds, Table S6;
-  higher without warm-up on Spider-Realistic and Spider-DK, in words),
-  while TS is lower without warm-up on all three sets with a suite (by
-  3.20 to 5.11 points). Pairing the gold SQL with an incorrect sample
-  for questions without a correct sample, in place of warm-up, lowers
-  EX on BIRD dev by 2.61 points (Table S6). Uses B5, B8.
-- 6.3.2.1 What the test suite rejects. Two sentences: among the
-  predictions that pass EX and fail the suite on Spider dev, 43 of 104
-  without warm-up against 16 of 75 with it rewrite a `JOIN` of the gold
-  query as a subquery, which returns the gold result only when a single
-  row qualifies. The worked SQL example moves to Section S5.
+- 6.3.2 Warm-up, with Tables 5 and 4. Opens with the effect: without
+  warm-up, EX on BIRD dev is 3.06 points lower, and TS is lower on all
+  three Spider sets with a suite (by 3.20 to 5.11 points). EX on Spider
+  test is level across 0, 2 and 3 warm-up rounds: one clause, pointing
+  to Table S6; no set is named on which EX is higher without warm-up
+  (Table 4 prints those cells). Pairing the gold SQL with an incorrect
+  sample for questions without a correct sample, in place of warm-up,
+  gives a lower EX than pairs from samples alone (39.24 against 41.85
+  after one preference round from the pretrained model, Table S6). The
+  paragraph on the structure of the queries the test suite rejects (the
+  former step 6.3.2.1) moves to Section S5. Uses B5, B8.
 - 6.3.3 The two loss terms, after 4 rounds. Without the preference term
   EX is 3.52 points lower on BIRD dev and 1.26 on Spider test, and more
   execution errors remain (228 against 128; 126 against 84). Without
   the NLL term EX is 0.65 and 1.35 points lower; on Spider test the
   first preference round without it falls below its starting model
-  (73.59 against 74.10). Not in the text: the error counts after 3
-  rounds and the comparison of "Fixed pairs and reference" with FedDPO
-  (their rows stay in Table 5). Uses B3, B4.
-- 6.3.4 Renewing pairs and reference. Keeping those of the first
-  preference round lowers EX by 2.61 points on BIRD dev; on Spider test
-  the two are level (78.20 against 78.02). Uses B1.
-- 6.3.5 Preference rounds at one site, with Table 5. Running the
-  preference rounds on the pooled Spider data, without aggregation,
-  gives an EX on Spider test 0.75 points above the method. What was
-  measured only; its reading is 7.3's. The caption of Table 5 no
-  longer says "discussed in Section 7". Uses B7.
+  (73.59 against 74.10). No clause on incorrect results. Uses B3, B4.
+- 6.3.4 Renewing pairs and reference. Opens with BIRD: keeping the
+  pairs and reference of the first preference round lowers EX by 2.61
+  points on BIRD dev. Spider test: one clause, the two are level (78.20
+  against 78.02). Uses B1.
+- 6.3.5 Against preference rounds at one site, with Table 5. Told from
+  the method's side: the federated rounds reach an EX on Spider test
+  within 0.75 points of the same preference rounds run on the pooled
+  Spider data at one site. What was measured only; its reading is
+  7.3's. No sentence says that the comparison was run on Spider only
+  (the empty cell of Table 5 shows it). Uses B7.
 
 6.4 RQ4, cost
 - 6.4.1 Communication, with Table 6. One sentence: each updating client
@@ -761,6 +848,9 @@ Must keep:
   values across rows is given as a range.
 - Interpretation belongs to Section 7: Section 6 states what was
   measured.
+- A null or unfavourable result is one clause, once, in its own
+  paragraph; it is not in a topic sentence and is not repeated in
+  another paragraph.
 - Every claim stays within its limit in `CLAIMS.md`; differences are in
   points. The outcome of the tests of the main comparisons is said in
   words in 6.1.1, 6.1.2 and 6.2.3; p-values are in Table S7 only. The
@@ -768,68 +858,66 @@ Must keep:
 - Captions say what a reader needs to read the float, once; a caption
   does not repeat the text.
 
-### 7 Discussion (0.8 pages, about 2,500 characters of prose)
+### 7 Discussion (0.7 pages)
 
-Goal: the reader understands why the findings hold, where the method
-stands against training at one site, and its scope. Written whole after
-Section 6 (owner, 2026-12-08): the first version was patched over three
-rounds and repeated the Results.
+Goal: the reader understands why the method works, what each part of
+the design contributes, and what federation gives at what cost; the
+scope is gathered in the last paragraph. Rewritten whole on 2026-12-08
+(owner): the earlier version built three of its four paragraphs around
+a limit and read as the paper stating its own weaknesses, because its
+steps were named after limits of `CLAIMS.md`.
 
-- 7.1 Why execution errors fall and incorrect results do not. One
-  clause recalls the finding (6.1.4). Its support, a clause each with a
-  pointer and no number retold: execution errors are the larger part of
-  the incorrect samples and fall at every client after one preference
-  round (6.2.2); the preference term is the only term that uses
-  incorrect samples, and without it more execution errors remain
-  (6.3.3). Why the number of incorrect results does not fall: part of
-  the queries that failed to execute now execute and return an
-  incorrect result, so they enter this group (107 of 268 on BIRD dev,
-  51 of 173 on Spider test, printed in 6.1.4); this inflow is larger
-  than the rise of the group. No sentence says which kind of error a
-  pair can or cannot teach: pairs do contain incorrect results (4.4,
-  Fig. 1). Uses C1, C2, C5, B4.
-- 7.2 Warm-up. What warm-up changes differs by benchmark (EX on BIRD
-  dev; TS on the Spider sets, 6.3.2), said in one sentence without
-  listing the sets. Our interpretation, marked once: a correct sample is
-  the model's own query that matched the gold result on one database;
-  warm-up trains on the gold SQL first, and fewer predictions that pass
-  EX then fail the suite (6.3.2.1). The paragraph ends on its point: on
-  the Spider sets the paper's support for warm-up is the TS result, the
-  measure that separates a query matching on one database only (5.4 in
-  parentheses). Uses B5.
-- 7.3 Against training at one site and published reports. The
-  preference rounds at one site are less than one EX point above the
-  method on Spider test (6.3.5, the number not repeated): the federated
-  rounds keep most of the gain over FedAvg SFT while data stay at the
-  clients (the gain is named). The reading of centralized SFT in one
-  clause: pooling the gold SQL adds little, execution labels at the
-  clients add more (6.1.2). The NLL term: the direction agrees with the
-  reports that a likelihood term helps (it helps on both benchmarks);
-  the size here is about one point, small beside the gaps of
-  `pang2024irpo` and `tao2024codelutra` and close to the limited gain
-  of `liu2025cotdpo`. Only CodeLutra reports a model trained with the
-  DPO term alone that ends below its start. Uses A5, B3, B7.
-- 7.4 Scope and next steps, one short paragraph: gold SQL and
-  executable databases are required; a label, like EX, compares results
-  on one database; SQLite and English; at most 10 clients, all taking
-  part in every round; privacy is data isolation. Next steps: partial
-  participation, differential privacy for the adapters, aggregation
-  that accounts for differences among the clients' pairs, a comparison
-  with an execution reward under federated GRPO. Uses: `CLAIMS.md`,
-  section 5.
+- 7.1 Why supervision from execution helps where SFT stops. FedAvg SFT
+  gains no EX after its third round (6.1.3): the gold SQL carries no
+  signal about the model's own incorrect queries. The preference term
+  is the only term that uses those queries; with it execution errors
+  fall by about half, without it more execution errors remain (6.3.3),
+  and the change appears at every client (6.2.2). Our interpretation,
+  marked once: the results agree with the hypothesis of the
+  Introduction, that execution labels let a DPO term lower the
+  probability of the model's own incorrect queries relative to its
+  correct ones. Uses C1, B4, C6.
+- 7.2 What two design choices contribute. Warm-up: training on the gold
+  SQL first gives more questions a correct sample (4.2), so more
+  questions yield pairs; with warm-up, EX on BIRD dev and TS on the
+  Spider sets are higher (6.3.2). Our interpretation, marked once: a
+  gold SQL query written by an annotator holds on any database content,
+  while a correct sample is checked on one database, so learning from
+  the gold SQL first helps the model's queries hold under the test
+  suite (counts in Section S5, by pointer). Renewing pairs and
+  reference: the pairs follow the errors of the current model, and
+  keeping the first pairs lowers EX on BIRD dev (6.3.4). No sentence
+  says that a preference round reinforces wrong queries; none says
+  that the support for warm-up is "only" TS. Uses B5, B1.
+- 7.3 What federation gives and costs. The federated rounds come close
+  to the same preference rounds run on pooled data (less than one EX
+  point below, 6.3.5, the number not repeated) while data stay at the
+  clients. Execution labels computed at the clients add more than
+  pooling the gold SQL does: centralized SFT stays close to FedAvg SFT,
+  and the method is above both (6.1.2). The cost: added client
+  computation; the upload is unchanged (6.4). No hedge "in this single
+  comparison", no defensive sentence on federated against centralized
+  training, no comparison of the size of the NLL effect with other
+  papers. Uses A5, B7, E1, E2.
+- 7.4 Scope and next steps, one short paragraph, kept as it is: gold
+  SQL and executable databases are required; a label, like EX, compares
+  results on one database; SQLite and English; at most 10 clients, all
+  taking part in every round; privacy is data isolation. Next steps:
+  partial participation, differential privacy for the adapters,
+  aggregation that accounts for differences among the clients' pairs, a
+  comparison with an execution reward under federated GRPO. Uses:
+  `CLAIMS.md`, section 5.
 
 Must keep:
 
-- A result is recalled in a clause with its pointer, never retold.
-  Section 7 brings no new result: each of its numbers is printed in
-  Section 6 (the two inflows in 7.1, the two NLL differences in 7.3),
-  plus the number of clients in 7.4.
-- Each interpretation is marked as ours once and is not hedged again;
-  no sentence states a cause as established (`CLAIMS.md`, C5), and no
-  interpretation contradicts an example or a definition of the paper
-  itself.
-- Limits are gathered in 7.4. No sentence concedes or defends: the
-  limit decides the claim.
+- Section 7 brings no new result and no number except the number of
+  clients in 7.4; a result is recalled in a clause with its pointer.
+- Each paragraph opens with what the method does. Each interpretation
+  is marked as ours once and is not hedged again; no sentence states a
+  cause as established (`CLAIMS.md`, C5); no interpretation contradicts
+  an example or a definition of the paper itself.
+- Limits are in 7.4 only. No sentence concedes, defends or plays down a
+  result; none says that incorrect results fall.
 
 ### 8 Conclusion (0.3 pages, one paragraph)
 

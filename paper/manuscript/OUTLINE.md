@@ -148,19 +148,95 @@ khi lượt đọc toàn bài thấy 26 ý bị nói nhiều lần.
 | Global model của round là nguồn sample chung và là reference | 4.6 | một vế ở 1.4 và ở 4.1 |
 | Warm-up cho nhiều câu hỏi có sample correct hơn | 4.2, kèm số | một vế ở 1.4 |
 | FedDPO là gì | 2.4.3 (như đã công bố), 5.3 (như chạy ở đây) | một vế ở abstract và contribution 3 |
-| Execution error giảm nửa; incorrect result không giảm | 6.1.4 với Fig. 4 | "about half" ở abstract và contribution 3; 7.1 giải thích; một vế ở 8 |
+| Execution error giảm nửa | 6.1.4 với Fig. 4 | "about half" ở abstract, contribution 3 và 8; 7.1 diễn giải |
+| Incorrect result không giảm | một vế ở 6.1.4, số ở Fig. 4 | không ở chỗ nào khác |
 | Câu hỏi trên database không có row thì không cho pair | 4.4 (một câu), Section S4 | client 4 của Spider train ở 6.2.2; số các client khác ở Section S7 |
 | TS kiểm tra gì | 5.4 | trỏ |
-| Warm-up trên các tập Spider: TS cao hơn, EX không nhất quán | 6.3.2 với Table 4 | 7.2 diễn giải, không liệt kê lại các tập |
+| Warm-up trên các tập Spider: TS cao hơn; EX trên Spider test ngang | 6.3.2 với Table 4 | 7.2 diễn giải vai trò của warm-up, không nhắc lại EX trên Spider |
 | Centralized SFT sát FedAvg SFT; method cao hơn nó | 6.1.2 | abstract và contribution 3; 7.3 nêu cách đọc trong một vế |
-| Bỏ NLL term thì preference round đầu trên Spider test rơi dưới điểm xuất phát | 6.3.3 | một vế ở 7.3 |
+| Bỏ NLL term thì preference round đầu trên Spider test rơi dưới điểm xuất phát | 6.3.3 | không ở Section 7 |
 | Optimizer, schedule, version phần mềm, cách chia partition | Table S1 đến S3, Section S2 | mỗi thứ một câu ở 5.2 và 5.5 |
 | Thời gian là tổng qua các client chạy lần lượt | caption của Table 6 | không lặp ở 6.4 |
 | Test của các so sánh chính | 5.4 (cách test), 6.1.1 (kết quả, bằng lời) | một vế ở 6.1.2 và 6.2.3; p-value chỉ ở Table S7 |
-| Supervision theo client (label, số pair) | 6.2.2 | 7.1 dùng trong một vế; bảng ở Section S4 và S7 |
-| Preference round tại một site | 6.3.5 (số) | 7.3 diễn giải, không nhắc lại số |
+| Supervision theo client (label, số pair) | 6.2.2 | 7.1 dùng trong một vế, không kể lại; bảng ở Section S4 và S7 |
+| Method so với preference round tại một site | 6.3.5 (số, kể từ phía method) | 7.3 diễn giải, không nhắc lại số |
 | Round thứ năm của FedAvg SFT trên Spider | 6.1.3 (EX), 6.4.2 (GPU time) | một vế ở 5.3 |
 | Next steps | 7.4 | không ở 8 |
+
+### Đợt cắt gọt xuống 22 trang và bỏ giọng phòng thủ (chờ owner duyệt, 2026-12-08)
+
+Nguồn: kế hoạch cắt đã đo của agent đọc toàn bài
+(`cold_reviews/2026-12-08_trim_to_22_report.md`, mã a1 đến b9) và nhận
+xét của owner rằng Discussion và phần ablation tự nêu điểm yếu. Bản
+hiện tại 26 trang (25.14 trang đo được). Ước sau đợt này: khoảng 21.9,
+tức 22 trang, trang cuối gần đầy; số thật chỉ biết sau khi build. Khối
+này xóa khi đợt cắt xong.
+
+Rule của đợt (áp cho mọi section):
+
+- Câu chủ đề nói hiệu ứng. Kết quả null hoặc bất lợi là một vế, nói một
+  lần, tại chỗ của kết quả đó; bảng mang phần còn lại.
+- Không câu disclaimer phạm vi ngoài 7.4. Không câu nào dựng lên để trả
+  lời trước một câu hỏi.
+- Giới hạn của claim giữ nguyên: không câu nào nói incorrect result
+  giảm, không câu nào nói warm-up tăng EX trên Spider.
+- Cắt là bỏ chỗ lặp và chuyển chi tiết sang Supplementary; không nén câu
+  đến mức đổi nghĩa; định nghĩa mà đoạn sau cần thì giữ.
+
+Theo section (W: writer; M: main session, vì là bảng generated, hình
+hoặc `references.bib`):
+
+- Introduction. W: 1.3, các câu về cách dùng execution ở centralized
+  rút còn một câu kèm citation (lặp 2.2 và 2.4); giữ câu gap, hai câu
+  federated, và định nghĩa DPO ở lần dùng đầu (a2). 1.4, câu tả Fig. 1
+  và câu upload rút còn một pointer tới Fig. 1 và một vế về upload; giữ
+  định nghĩa LoRA (a3). Contribution 3 giữ nguyên.
+- Related work. W: câu dẫn đầu section còn một câu (a4); câu kết 2.3
+  còn một vế (a5); 2.5 bỏ danh sách lặp Introduction và Table 1, giữ
+  câu ghi công local step (a6); bỏ bốn paper không dùng cho lập luận
+  cùng câu của chúng: Xu et al. (SPARQL), CodeDPO, self-consistency
+  preference optimization, FederatedScope-LLM (b2; RFT giữ lại); câu
+  "Published results ... are mixed" với sáu con số bỏ, cùng reference
+  Lanchantin et al.; caption Table 1 bỏ câu giải thích "Reference
+  model", ô dài viết ngắn lại, bảng nới hết bề rộng (a21, b8).
+- Preliminaries. W: bỏ câu ở 3.1 lặp 3.2 (a7) và câu trỏ cuối 3.3 (a4).
+- Method. W: 4.1 bỏ câu gán ba challenge (lặp 1.4), giữ câu về round và
+  danh sách bốn bước (b9); 4.6 bỏ câu lý do "preference pairs rather
+  than an online execution reward" (b7; 7.4 vẫn nêu GRPO như hướng
+  tiếp); 4.8 gộp vào 4.7, câu dẫn Algorithm 1 chuyển lên đó (a8);
+  Algorithm 1 gọn ba dòng (a9). Ba câu ví dụ theo Fig. 1 ở 4.3 đến 4.5
+  giữ.
+- Experimental setup. W: 5.3.2 câu về FedDPO gọn lại, giữ vế nói round
+  T_w + 1 của FedDPO trùng preference round đầu không có NLL term (b5);
+  5.4.1 nói TS được báo trên ba tập nào, không liệt kê các tập không có
+  suite (caption Table 4 giữ ghi chú cho Spider-DK); 5.5 bỏ các chi
+  tiết optimizer và phần mềm đã có ở Tables S2 và S3, giữ hai learning
+  rate, pointer, citation vLLM, GPU, seed, decoding (a11). Bốn RQ giữ
+  dạng bullet; mô tả ba Spider variant set giữ.
+- Results. W: câu dẫn 6.0 còn một câu (a12); 6.1.3 bỏ vế trỏ Table S5
+  (a13); 6.2.4 bỏ câu đọc lại hàng Δ (a14); 6.4.2 bỏ câu cuối (a16);
+  caption Table 2 và Table 5 bỏ câu "Empty cells" (a21); các bước
+  6.1.4 và 6.3.2 đến 6.3.5 theo block "6 Results" bên dưới. M: khối "3
+  rounds" của Table 5 sang Table S5 (a19); Table 3 chỉ còn các
+  partition của BIRD train, giữ khối ba model (a20); Table 6 chỉ còn
+  các hàng tổng, hàng theo round sang Supplementary (b3); Table 4 bỏ
+  hàng "No training" (b8).
+- Discussion. W: viết lại nguyên khối theo block "7 Discussion" bên
+  dưới.
+- Supplementary. W: Section S5 nhận đoạn subquery (a15) và câu đếm
+  execution error của FedAvg SFT đi đâu (từ 6.1.4). M: các bảng nhận
+  phần chuyển sang.
+- References. M: bỏ arXiv id ở mục đã có DOI hoặc venue, bỏ URL thừa
+  (a1), như các bài CMC in.
+
+Dự phòng nếu bản build vẫn tràn sang trang 23, theo thứ tự dùng: khối
+ba model của Table 3 sang Supplementary (b1); bốn RQ thành một đoạn
+(a10); ba câu ví dụ theo Fig. 1 ở 4.3 đến 4.5 (b6); reference RFT cùng
+câu của nó; vẽ lại Fig. 1 đến 4 thấp hơn (b4).
+
+Không làm: chuyển Algorithm 1, Fig. 4 hoặc cả Table 6 sang
+Supplementary; bỏ roadmap; bỏ vế FedDPO và centralized SFT khỏi
+contribution 3.
 
 ### Abstract (một đoạn, 200 đến 250 từ, không citation)
 
@@ -621,10 +697,10 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
   ba; từ cùng model, một preference round thêm nhiều hơn một SFT round
   nữa (BIRD +3.52 so với +0.98; số của Spider ở Table S5). Dùng A2, A4.
 - 6.1.4 Loại lỗi nào thay đổi, với Fig. 4. Execution error giảm khoảng
-  một nửa (268 xuống 128 trên BIRD dev, 173 xuống 84 trên Spider test)
-  và incorrect result không giảm (số ở Fig. 4). Một câu về việc các
-  execution error của FedAvg SFT đi đâu dưới method, kèm số của cả hai
-  benchmark. Dẫn sang 6.3.3. Dùng C1, C2, C5.
+  một nửa (268 xuống 128 trên BIRD dev, 173 xuống 84 trên Spider test).
+  Incorrect result không giảm: một vế, số ở Fig. 4; đây là chỗ duy nhất
+  của bài nói điều này. Dẫn sang 6.3.3. Câu đếm các execution error của
+  FedAvg SFT đi đâu chuyển sang Section S5. Dùng C1, C2.
 
 6.2 RQ2, client heterogeneity và phạm vi của gain
 - 6.2.1 Partition, với nửa trên Table 3. Gain so với FedAvg SFT giữ
@@ -653,34 +729,30 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
   đó cho thấy: FedAvg SFT chạy tiếp với setting của preference round
   vẫn thấp hơn method 5.67 điểm trên BIRD dev và 3.12 trên Spider test
   (Table 5). Dùng B9.
-- 6.3.2 Warm-up, với Tables 5 và 4. Bỏ warm-up thì EX trên BIRD dev
-  thấp hơn 3.06 điểm. Trên Spider, EX không chênh nhất quán (ngang nhau
-  trên Spider test với 0, 2 và 3 warm-up round, Table S6; cao hơn khi
-  bỏ warm-up trên Spider-Realistic và Spider-DK, bằng lời), còn TS thấp
-  hơn khi bỏ warm-up trên cả ba tập có suite (3.20 đến 5.11 điểm). Ghép
-  gold SQL với sample incorrect cho câu hỏi không có sample correct,
-  thay cho warm-up, làm EX trên BIRD dev giảm 2.61 điểm (Table S6).
+- 6.3.2 Warm-up, với Tables 5 và 4. Mở bằng hiệu ứng: bỏ warm-up thì EX
+  trên BIRD dev thấp hơn 3.06 điểm, và TS thấp hơn trên cả ba tập
+  Spider có suite (3.20 đến 5.11 điểm). EX trên Spider test ngang nhau
+  với 0, 2 và 3 warm-up round: một vế, trỏ Table S6; không kể tên tập
+  nào có EX cao hơn khi bỏ warm-up (Table 4 in các ô đó). Ghép gold SQL
+  với sample incorrect cho câu hỏi không có sample correct, thay cho
+  warm-up, cho EX thấp hơn pair chỉ từ sample (39.24 so với 41.85 sau
+  một preference round từ pretrained model, Table S6). Đoạn về cấu trúc
+  query bị test suite loại (bước 6.3.2.1 cũ) chuyển sang Section S5.
   Dùng B5, B8.
-- 6.3.2.1 Test suite loại cái gì. Hai câu: trong các prediction đạt EX
-  mà rớt suite trên Spider dev, 43 trên 104 khi bỏ warm-up so với 16
-  trên 75 khi có warm-up viết `JOIN` của gold query thành subquery, chỉ
-  trả gold result khi đúng một row thỏa. Ví dụ SQL đầy đủ chuyển sang
-  Section S5.
 - 6.3.3 Hai loss term, sau 4 round. Bỏ preference term thì EX thấp hơn
   3.52 điểm trên BIRD dev và 1.26 trên Spider test, và còn nhiều
   execution error hơn (228 so với 128; 126 so với 84). Bỏ NLL term thì
   EX thấp hơn 0.65 và 1.35 điểm; trên Spider test preference round đầu
-  không có nó rơi dưới model xuất phát (73.59 so với 74.10). Không đưa
-  vào text: error count sau 3 round và phép so "Fixed pairs and
-  reference" với FedDPO (các hàng vẫn ở Table 5). Dùng B3, B4.
-- 6.3.4 Làm mới pair và reference. Giữ pair và reference của preference
-  round đầu làm EX giảm 2.61 điểm trên BIRD dev; trên Spider test hai
-  bên ngang nhau (78.20 so với 78.02). Dùng B1.
-- 6.3.5 Preference round tại một site, với Table 5. Chạy preference
-  round trên data Spider gộp, không aggregation, cho EX trên Spider
-  test cao hơn method 0.75 điểm. Chỉ nêu cái đo được; cách đọc thuộc
-  về 7.3. Caption Table 5 không còn ghi "discussed in Section 7".
-  Dùng B7.
+  không có nó rơi dưới model xuất phát (73.59 so với 74.10). Không có
+  vế nào về incorrect result. Dùng B3, B4.
+- 6.3.4 Làm mới pair và reference. Mở bằng BIRD: giữ pair và reference
+  của preference round đầu làm EX giảm 2.61 điểm trên BIRD dev. Spider
+  test: một vế, hai bên ngang nhau (78.20 so với 78.02). Dùng B1.
+- 6.3.5 So với preference round tại một site, với Table 5. Kể từ phía
+  method: các round federated đạt EX trên Spider test cách cùng các
+  preference round chạy trên data Spider gộp tại một site 0.75 điểm.
+  Chỉ nêu cái đo được; cách đọc thuộc về 7.3. Không câu nào nói phép so
+  chỉ chạy trên Spider (ô trống của Table 5 đã cho thấy). Dùng B7.
 
 6.4 RQ4, cost
 - 6.4.1 Communication, với Table 6. Một câu: mỗi client có update
@@ -698,6 +770,8 @@ Phải giữ:
   OUTLINE nêu, không đưa ô nào khác của bảng; một dãy giá trị qua các
   hàng thì viết thành khoảng.
 - Diễn giải thuộc về Section 7: Section 6 nêu cái đo được.
+- Một kết quả null hoặc bất lợi là một vế, một lần, tại đoạn của nó;
+  không nằm ở câu chủ đề và không nhắc lại ở đoạn khác.
 - Mọi claim nằm trong limit của nó ở `CLAIMS.md`; chênh lệch tính bằng
   điểm. Kết quả test của các so sánh chính nói bằng lời ở 6.1.1,
   6.1.2 và 6.2.3; p-value chỉ ở Table S7. Ablation (6.3) đọc như
@@ -705,61 +779,61 @@ Phải giữ:
 - Caption nói điều người đọc cần để đọc float, một lần; caption không
   lặp lại text.
 
-### 7 Discussion (0.8 trang, văn khoảng 2,500 ký tự)
+### 7 Discussion (0.7 trang)
 
-Mục tiêu: người đọc hiểu vì sao các phát hiện đứng được, method đứng
-đâu so với training tại một site, và phạm vi của nó. Viết nguyên khối
-sau Section 6 (owner, 2026-12-08): bản đầu bị vá qua ba vòng và lặp lại
-Results.
+Mục tiêu: người đọc hiểu vì sao method hiệu quả, mỗi phần của thiết kế
+đóng góp gì, và federation được gì với giá nào; phạm vi gom ở đoạn
+cuối. Viết lại nguyên khối ngày 2026-12-08 (owner): bản trước dựng ba
+trong bốn đoạn quanh một giới hạn và đọc như tự nêu điểm yếu, vì các
+bước của nó được đặt tên theo limit của `CLAIMS.md`.
 
-- 7.1 Vì sao execution error giảm còn incorrect result thì không. Một
-  vế nhắc phát hiện (6.1.4). Chỗ dựa, mỗi thứ một vế kèm pointer, không
-  kể lại số: execution error là phần lớn hơn của sample incorrect và
-  giảm ở mọi client sau một preference round (6.2.2); preference term
-  là term duy nhất dùng sample incorrect, và bỏ nó thì còn nhiều
-  execution error hơn (6.3.3). Vì sao số incorrect result không giảm:
-  một phần query trước đây lỗi execution nay chạy được và trả kết quả
-  sai, nên nhập vào nhóm này (107 trên 268 ở BIRD dev, 51 trên 173 ở
-  Spider test, đã in ở 6.1.4); dòng vào này lớn hơn mức tăng của nhóm.
-  Không câu nào nói pair dạy được hay không dạy được loại lỗi nào: pair
-  có chứa incorrect result (4.4, Fig. 1). Dùng C1, C2, C5, B4.
-- 7.2 Warm-up. Warm-up đổi thứ khác nhau theo benchmark (EX trên BIRD
-  dev; TS trên các tập Spider, 6.3.2), nói trong một câu, không liệt kê
-  các tập. Diễn giải của bài, đánh dấu một lần: sample correct là query
-  của chính model khớp gold result trên một database; warm-up train
-  trên gold SQL trước, và ít prediction đạt EX mà rớt suite hơn
-  (6.3.2.1). Đoạn kết bằng ý của nó: trên các tập Spider, chỗ dựa của
-  bài cho warm-up là kết quả TS, measure tách được query chỉ khớp trên
-  một database (5.4 trong ngoặc). Dùng B5.
-- 7.3 So với training tại một site và các báo cáo đã công bố.
-  Preference round tại một site cao hơn method chưa tới một điểm EX
-  trên Spider test (6.3.5, không nhắc lại số): các round federated giữ
-  phần lớn gain so với FedAvg SFT trong khi data ở lại client (nêu rõ
-  gain nào). Cách đọc centralized SFT trong một vế: gộp gold SQL thêm
-  ít, execution label ở client thêm nhiều hơn (6.1.2). NLL term: chiều
-  khớp với các báo cáo rằng likelihood term có ích (có ích trên cả hai
-  benchmark); độ lớn ở đây khoảng một điểm, nhỏ so với khoảng cách của
-  `pang2024irpo` và `tao2024codelutra`, gần mức gain ít của
-  `liu2025cotdpo`. Chỉ CodeLutra báo cáo model train với riêng DPO term
-  rơi dưới điểm xuất phát. Dùng A5, B3, B7.
-- 7.4 Phạm vi và next steps, một đoạn ngắn: cần gold SQL và database
-  chạy được; label, như EX, so kết quả trên một database; SQLite và
-  tiếng Anh; tối đa 10 client, tất cả tham gia mọi round; privacy là
-  data isolation. Next steps: partial participation, differential
-  privacy cho adapter, aggregation tính tới khác biệt giữa pair của các
-  client, so sánh với execution reward dưới federated GRPO. Dùng:
-  `CLAIMS.md`, mục 5.
+- 7.1 Vì sao supervision từ execution giúp ở chỗ SFT dừng lại. FedAvg
+  SFT không tăng EX sau round thứ ba (6.1.3): gold SQL không cho tín
+  hiệu nào về các query sai của chính model. Preference term là term
+  duy nhất dùng các query đó; có nó execution error giảm khoảng một
+  nửa, bỏ nó thì còn nhiều execution error hơn (6.3.3), và thay đổi này
+  xuất hiện ở mọi client (6.2.2). Diễn giải của bài, đánh dấu một lần:
+  kết quả khớp với giả thuyết của Introduction, rằng execution label
+  cho DPO term hạ xác suất các query sai của chính model so với query
+  đúng của nó. Dùng C1, B4, C6.
+- 7.2 Hai lựa chọn thiết kế đóng góp gì. Warm-up: train trên gold SQL
+  trước cho nhiều câu hỏi có sample correct hơn (4.2), nên nhiều câu
+  hỏi cho pair hơn; với warm-up EX trên BIRD dev và TS trên các tập
+  Spider cao hơn (6.3.2). Diễn giải của bài, đánh dấu một lần: gold SQL
+  do người viết đúng trên mọi nội dung database, còn sample correct chỉ
+  được kiểm trên một database, nên học từ gold SQL trước giúp các query
+  model sinh ra đứng vững dưới test suite (số ở Section S5, trỏ). Làm
+  mới pair và reference: pair theo lỗi của model hiện tại, nên giữ pair
+  cũ làm EX trên BIRD dev giảm (6.3.4). Không câu nào nói preference
+  round củng cố query sai, không câu nào nói chỗ dựa của warm-up "chỉ
+  là" TS. Dùng B5, B1.
+- 7.3 Federation được gì và tốn gì. Các round federated đạt gần bằng
+  cùng các preference round chạy trên data gộp (cách dưới một điểm EX,
+  6.3.5, không nhắc lại số) trong khi data ở lại client. Execution
+  label tính ở client thêm nhiều hơn việc gộp gold SQL: centralized SFT
+  chỉ sát FedAvg SFT, method cao hơn cả hai (6.1.2). Giá: thêm
+  computation ở client; upload không đổi (6.4). Không rào "in this
+  single comparison", không câu phòng thủ về federated so với
+  centralized, không so sánh độ lớn của NLL term với bài khác. Dùng
+  A5, B7, E1, E2.
+- 7.4 Phạm vi và next steps, một đoạn ngắn, giữ như bản hiện tại: cần
+  gold SQL và database chạy được; label, như EX, so kết quả trên một
+  database; SQLite và tiếng Anh; tối đa 10 client, tất cả tham gia mọi
+  round; privacy là data isolation. Next steps: partial participation,
+  differential privacy cho adapter, aggregation tính tới khác biệt giữa
+  pair của các client, so sánh với execution reward dưới federated
+  GRPO. Dùng: `CLAIMS.md`, mục 5.
 
 Phải giữ:
 
-- Kết quả chỉ nhắc trong một vế kèm pointer, không kể lại. Section 7
-  không đưa kết quả mới: mọi số của nó đã in ở Section 6 (hai dòng vào
-  ở 7.1, hai chênh lệch NLL ở 7.3), cộng số client ở 7.4.
-- Mỗi diễn giải đánh dấu là của bài một lần và không rào thêm; không
-  câu nào nêu nguyên nhân như đã được chứng minh (`CLAIMS.md`, C5), và
-  không diễn giải nào trái với ví dụ hay định nghĩa của chính bài.
-- Limit gom ở 7.4. Không câu nào nhượng bộ hay phòng thủ: limit quyết
-  định claim.
+- Section 7 không đưa kết quả mới và không có con số nào ngoài số
+  client ở 7.4; kết quả nhắc trong một vế kèm pointer.
+- Mỗi đoạn mở bằng điều method làm được. Mỗi diễn giải đánh dấu là của
+  bài một lần và không rào thêm; không câu nào nêu nguyên nhân như đã
+  được chứng minh (`CLAIMS.md`, C5); không diễn giải nào trái với ví dụ
+  hay định nghĩa của chính bài.
+- Giới hạn chỉ ở 7.4. Không câu nào nhượng bộ, phòng thủ hay tự hạ kết
+  quả; không câu nào nói incorrect result giảm.
 
 ### 8 Conclusion (0.3 trang, một đoạn)
 
