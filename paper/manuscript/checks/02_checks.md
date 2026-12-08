@@ -32,7 +32,7 @@ Every cell of Table 1 and every sentence about a cited paper has its row and loc
 | SPFT-SQL | "verified synthesis plus self-play" | execution checks the model's output against the synthesized SQL; the paper does not say the synthesized SQL is executed before use; the self-play loss is of the SPIN kind, not DPO |
 | KGRFL | "an RL-based fusion weights client models" | so the abstract; it does not state that the BART parser is the model trained federatedly |
 
-Table 1 lists federated methods only (owner, 2026-11-28): Zhang et al., FedDPO (published), PubSwap, Fed-GRPO and the method, in Section 2.5.1 of version 2 (positioning). Its "Reference model" column is the reference model of the preference objective: "Fixed for all rounds" for FedDPO (stated outright by OpenFedLLM), "Global model of the round" for the method, "Not applicable" for the rows without a preference objective. Liu et al., ExCoT and CodeLutra are described in the text of Section 2.2 and are not rows; of their reference models, CodeLutra's is renewed each iteration, Liu et al.'s is the SFT model, and ExCoT does not state its own.
+Table 1 lists federated methods only (owner, 2026-11-28): Zhang et al., FedDPO as in OpenFedLLM, PubSwap, Fed-GRPO and the method, in Section 2.5.1 of version 2 (positioning). Its cells describe what each method does and are not yes or no answers to properties of our method (both sessions of the cold read of 2026-12-08 read a table of such columns as built so that only our row says yes): task; the supervision a client trains on; where its preference pairs come from; the objective; the reference model of the preference objective ("Fixed for all rounds" for FedDPO, stated outright by OpenFedLLM; the global model of the round for the method). A cell that does not apply is a dash. For FedDPO the pairs cell says what the paper states (each client holds a preference dataset); no cell or note argues what a paper leaves out. For PubSwap and Fed-GRPO the rows record a reward on the correctness of a response and not how it is computed. Liu et al., ExCoT and CodeLutra are described in the text of Section 2.4 and are not rows; of their reference models, CodeLutra's is renewed each iteration, Liu et al.'s is the SFT model, and ExCoT does not state its own.
 
 The NLL term of CodeLutra: its Eq. (3) writes the log-likelihood of the whole response, and the paper does not say whether it is normalized by length; its code was not checked. The NLL term of Pang et al. is length-normalized, as ours is. A sentence on CodeLutra's term keeps to the formula.
 
@@ -44,7 +44,8 @@ SLM-SQL (`sheng2025slmsql`, arXiv 2507.22478v1) uses "small language models (SLM
 
 - "To our knowledge" in Section 2.3: the approved scope is federated training of Text-to-SQL models (`CLAIMS.md`, rule 7). A wider wording, "no earlier method combines federated training with execution labels and renewed pairs of the model's own outputs", which the fact rows support for the works read (FedDPO: pairs from a dataset; Wu et al.: pairs generated once at the server; PubSwap, Fed-GRPO: a reward, no pairs), but our search covered federated fine-tuning of language models, not all federated work on code. Open with the owner (`REVIEW_NOTES.md`, A33).
 - Liu et al.: their result may be reported with their decoding and model sizes, not explained (owner, A20).
-- CodeLutra is described in this section and nowhere else (owner, 2026-11-27); it is also cited, without description, where the Introduction names the shared local step as prior work and at the objective (owner, 2026-12-06). The description is a short paragraph of 2.4.2 of version 2 (preference from execution, at one site) without a step-by-step account (owner, 2026-11-28, third revision): named the closest work and cited; one sentence on what it does (at one site, execution-labeled samples of the current model, a DPO term and a likelihood term over several iterations) with its reported 76.6 against 17.2 on Spider, which the paragraph on the likelihood term needs; one sentence on the method in federated terms: the labels are computed at each client on databases the server never sees, a communication round is one iteration for all clients with the global model as common reference model, the server averages by pair counts, and the preference rounds start from FedAvg SFT warm-up rounds. Its ten samples, its reference model, the renewal at every iteration, our pairs per question and the token mean of our NLL term are not printed there; it is no longer a row of Table 1. What CodeLutra does with questions that yield no pair is not stated in its paper and is not written.
+- CodeLutra is described in this section and nowhere else, once, in 2.4.2 of version 2 (preference from execution, at one site), in neutral words; it is also cited, without description, where the Introduction names the shared local step as prior work, at the objective (Section 4.6) and in the implementation subsection (owner, 2026-12-06 and 2026-12-08). The description is short, without a step-by-step account: named the closest centralized work to the local training step and cited; what it does (at one site, execution-labeled samples of the current model, a DPO term and a likelihood term over several iterations). Its ten samples, its reference model, our pairs per question and the token mean of our NLL term are not printed there; it is not a row of Table 1. What CodeLutra does with questions that yield no pair is not stated in its paper and is not written. 2.4.2 ends with what the line of work lacks for the problem (every method runs where all the data and databases are held); it holds no sentence on \method.
+- 2.5.1 positions the paper from its own federated design, with Table 1, and lists no difference from CodeLutra (owner, 2026-12-08). It says once, briefly, what the method does to carry the local step into federated training: the labels are computed at each client on databases the server never sees; the preference rounds start from FedAvg SFT warm-up rounds; in a preference round every client samples from, and takes as reference, the round's global model. The full design is Section 4, and the paragraph points to it. Not there: the aggregation weights (no gain is claimed for them, `CLAIMS.md`, limit 4), an ownership phrase ("the federated design is ours") and the claim of being first, which the Introduction makes once with a pointer to this subsection (both sessions of the cold read of 2026-12-08: the repeated claim and the ownership phrase read as defence). This is where the reader sees what the federated design adds to the local step (cold read of Section 5, 2026-12-06, `OUTLINE.md`, Open 6).
 
 ## 4. What the section carries for other sections
 
@@ -58,13 +59,14 @@ citation keys by section.
 
 ### `sections/02_related.tex`
 
-Headings and labels:
+Headings and labels (version 2):
 
 - `\section{Related work}` `sec:related`
-- `\subsection{Fine-tuned open models for Text-to-SQL}` `sec:rel-slm`
-- `\subsection{Preference optimization and execution feedback}` `sec:rel-pref`
+- `\subsection{Text-to-SQL}` `sec:rel-t2s`
+- `\subsection{Execution-guided Text-to-SQL}` `sec:rel-exec`
 - `\subsection{Federated fine-tuning of language models}` `sec:rel-fed`
-- `\subsection{Federated semantic parsing and Text-to-SQL}` `sec:rel-fedsql`
+- `\subsection{Preference optimization}` `sec:rel-pref`
+- `\subsection{Positioning}` `sec:positioning`
 
 Floats:
 

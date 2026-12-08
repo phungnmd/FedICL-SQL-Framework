@@ -52,7 +52,7 @@ being written, written, checked.
 |---|---|---|---|---|---|---|
 |   | Title, abstract, keywords | | | 0.9 | 0.9 | outline |
 | 1 | Introduction | none | Fig. 1 | 2.0 | 2.0 | checked |
-| 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | outline |
+| 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | checked |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (in Method) | 1.0 | checked |
 | 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | checked |
 | 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | checked |
@@ -332,16 +332,23 @@ lacks for the problem, and where the paper sits among them.
   uses execution of SQL at the clients. Uses: `ye2024openfedllm`,
   `wu2025fedbiscuit`, `zhu2026fedpdpo`, `jiang2026pfeddpo`,
   `nayak2026pubswap`, `guo2026fedgrpo`.
-- 2.5.1 Positioning, with Table 1. Table 1 holds federated methods only,
-  by property: task, labels from execution, pairs from the model's own
-  outputs, pairs rebuilt each round, loss. Closing point that places the
-  paper: federated training for Text-to-SQL, labels from execution at
-  the clients. Uses: `checks/02_related_table1_rows.md`; limits 5 and 7.
+- 2.5.1 Positioning, with Table 1. Table 1 holds federated methods only;
+  each cell describes what the method does: task, supervision at the
+  client, where the preference pairs come from, objective, reference
+  model. The paper is placed from its federated design, said once and
+  briefly: the local step of a preference round follows the centralized
+  work of 2.4; in federated training, execution labels are computed at
+  each client on databases the server never sees, the preference rounds
+  start after warm-up, and every client samples from the round's global
+  model and takes it as reference. The claim of being first is not
+  repeated (the Introduction holds it and points to 2.5), and the
+  aggregation weights are not named. Uses:
+  `checks/02_related_table1_rows.md`; limits 5 and 7.
 
 Must keep:
 
-- Each subsection ends with what that line of work still lacks for the
-  problem.
+- Each subsection 2.1 to 2.4 ends once with what that line of work still
+  lacks for the problem; each lack is said once.
 - CodeLutra is described once, in 2.4.2. Table 1 holds federated
   methods only.
 - Every sentence about a paper has a fact row
@@ -486,7 +493,7 @@ reproduce it.
   `yu2018spider`, `gan2021spidersyn`, `deng2021realistic`,
   `gan2021spiderdk`.
 - 5.2.2 Partitions. Each database, with all its questions, sits
-  entirely at one client. IID and non-IID are written in full here.
+  entirely at one client. IID is written in full here (non-IID is written in full in 2.3.1).
   Main setup of each benchmark: 5 clients, non-IID by difficulty
   (databases grouped into four tiers by their share of hard and
   extra-hard questions, the clients' shares in each tier drawn from a
@@ -754,11 +761,6 @@ Supplementary when Fig. 4 is reduced to two panels after four rounds.
    the four statements that read "To be completed" (left empty, owner);
    where the released code is hosted; the AI tool statement in the
    Acknowledgment names every tool that drafted text, with its version.
-6. Credit of the local loop to CodeLutra: both sessions of the cold
-   read of Section 5 (2026-12-06) rated as major that the reader sees
-   the sample, label, DPO + NLL loop as [12]'s without seeing what the
-   federated design adds. Owner: handled when 2.4.2 and 2.5.1 are
-   written, within the places for CodeLutra in `AGENTS.md`.
 
 Pending numbers. The machine list is `generated/missing.txt` (`make
 numbers` rewrites it on each run); a cell without a number prints `??`

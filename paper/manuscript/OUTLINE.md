@@ -43,7 +43,7 @@ Trạng thái của một section: dàn ý, đang viết, đã viết, đã chec
 |---|---|---|---|---|---|---|
 |   | Title, abstract, keywords | | | 0.9 | 0.9 | dàn ý |
 | 1 | Introduction | không chia | Fig. 1 | 2.0 | 2.0 | đã check |
-| 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | dàn ý |
+| 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | đã check |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (trong Method) | 1.0 | đã check |
 | 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | đã check |
 | 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | đã check |
@@ -304,15 +304,21 @@ với bài toán, và chỗ của bài giữa chúng.
   bài nào dùng execution của SQL ở client. Dùng: `ye2024openfedllm`,
   `wu2025fedbiscuit`, `zhu2026fedpdpo`, `jiang2026pfeddpo`,
   `nayak2026pubswap`, `guo2026fedgrpo`.
-- 2.5.1 Positioning, với Table 1. Table 1 chỉ gồm method federated,
-  theo thuộc tính: task, label từ execution, pair từ output của chính
-  model, pair ghép lại mỗi round, loss. Ý chốt đặt bài: federated
-  training cho Text-to-SQL, label từ execution ở client. Dùng:
+- 2.5.1 Positioning, với Table 1. Table 1 chỉ gồm method federated;
+  mỗi ô mô tả method làm gì: task, supervision ở client, preference
+  pair lấy từ đâu, objective, reference model. Đặt bài từ thiết kế
+  federated của nó, nói một lần và ngắn: bước local của preference
+  round theo các bài centralized ở 2.4; trong federated training, label
+  từ execution tính ở từng client trên database server không thấy,
+  preference round bắt đầu sau warm-up, và mọi client sample từ global
+  model của round, lấy nó làm reference. Không nhắc lại claim "first"
+  (Introduction giữ, trỏ về 2.5), không nêu aggregation weight. Dùng:
   `checks/02_related_table1_rows.md`; limit 5 và 7.
 
 Phải giữ:
 
-- Mỗi subsection kết bằng việc hướng đó còn thiếu gì so với bài toán.
+- Mỗi subsection 2.1 đến 2.4 kết một lần bằng việc hướng đó còn thiếu
+  gì so với bài toán; mỗi điểm thiếu chỉ nói một lần.
 - CodeLutra mô tả một lần, ở 2.4.2. Table 1 chỉ gồm method federated.
 - Mỗi câu nói về một bài có fact row (`checks/02_related_rows.md`,
   `checks/02_related_table1_rows.md`).
@@ -444,7 +450,7 @@ tái hiện.
   `li2023bird`, `yu2018spider`, `gan2021spidersyn`,
   `deng2021realistic`, `gan2021spiderdk`.
 - 5.2.2 Partition. Mỗi database cùng mọi câu hỏi của nó nằm trọn ở một
-  client. IID và non-IID viết đầy đủ ở đây. Setup chính của mỗi
+  client. IID viết đầy đủ ở đây (non-IID đã viết đầy đủ ở 2.3.1). Setup chính của mỗi
   benchmark: 5 client, non-IID theo độ khó (database chia bốn nhóm theo
   tỷ lệ câu hard và extra hard, tỷ lệ của client trong mỗi nhóm rút từ
   Dirichlet với alpha = 0.1, theo label-distribution skew của
@@ -694,11 +700,6 @@ hai panel sau bốn round.
    bốn statement đang ghi "To be completed" (để trống, owner); nơi đặt
    code công bố; khai báo công cụ AI ở Acknowledgment ghi đủ mọi công cụ
    đã viết text, kèm version.
-6. Ghi công vòng local cho CodeLutra: cả hai session cold read của
-   Section 5 (2026-12-06) xếp major việc người đọc thấy vòng sample,
-   label, DPO + NLL là của [12] mà không thấy federated thêm gì. Owner:
-   xử lý khi viết 2.4.2 và 2.5.1, trong giới hạn chỗ nhắc CodeLutra của
-   `AGENTS.md`.
 
 Số còn chờ. Danh sách máy ghi là `generated/missing.txt` (`make
 numbers` viết lại mỗi lần chạy); ô chưa có số in `??` trong bảng của

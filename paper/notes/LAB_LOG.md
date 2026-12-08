@@ -4,6 +4,41 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: Section 2 written; three numbers of Section 6 get tables
+
+- Tables: `tab_schedules` (Table S6: EX by warm-up schedule after 4
+  rounds, and one preference round from the pretrained model with and
+  without gold SQL pairs, BIRD dev) and `tab_weights` (Table S9: EX
+  after the first preference round under three aggregation weights).
+  6.2.2 and 6.3.2 point to them. The supplementary table numbers in the
+  notes were one behind the build and are renumbered. Header "Clients'
+  data" is "Client data" (G3, plural possessive).
+- Section 2 (writer: Gemini Neon through `agy`, three rounds). Round 1
+  was a catalogue of papers (about 1,900 words, pages 3 to 7); the fix
+  named the content the argument does not use, with no length target.
+  Cold read with the `guides` prompt, two sessions; gate table in the
+  commit message of this entry's commit is not kept: findings placed as
+  follows. Fixed in Section 2: each lack said once (one closing per
+  subsection); 2.5.1 states the federated design once, without "is
+  ours", without the aggregation weights and without the claim of being
+  first (the Introduction holds it); Table 1 has descriptive cells
+  (task, client supervision, preference pairs, objective, reference
+  model) in place of yes or no columns. Fixed in Section 6: 6.3.3 names
+  both benchmarks for the NLL term on fixed pairs (4.71 Spider test,
+  0.65 BIRD dev); 6.1.1 points to Table S7.
+- Decisions of the main session: Table 1's columns and the content of
+  2.5.1 changed from the outline (both cold readers read the yes or no
+  table as built for our row, and the ownership phrase as defence);
+  `OUTLINE.md` and `checks/02_checks.md` follow. Open 6 of the outline
+  (credit of the local loop) is closed by 2.4.2 and 2.5.1.
+- Open with the owner (`REVIEW_NOTES.md`): A34, Lorar of Zhang et al.
+  is named in 2.3 and is not a baseline (both readers; `REBUTTAL_NOTES.md`
+  R16); A35, Results text that reads the tables aloud, for the trimming
+  pass.
+- Not fixed, by the owner's decisions of 2026-12-07 and 2026-12-08: how
+  T and T_w were set, one seed, tests on ablation rows, size of the
+  novelty.
+
 ## 2026-12-07: last cells of Tables 2 and 4 (`fedicl-sql` `da09c487`)
 
 | Row, 4 rounds | EX | Against the method | Errors / incorrect results |
