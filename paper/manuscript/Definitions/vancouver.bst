@@ -902,9 +902,10 @@ FUNCTION {format.note}
 
 FUNCTION {format.title}
 { title
-%%duplicate$ empty$ 'skip$
-%%  { "t" change.case$ }
-%%if$
+  % sentence case, as the journal prints titles; braces in the .bib protect names
+  duplicate$ empty$ 'skip$
+    { "t" change.case$ }
+  if$
   "title" bibinfo.check
 }
 
@@ -932,7 +933,7 @@ FUNCTION {hyphenate}
   ""
     { t empty$ not }
     { t #1 #1 substring$ "-" =
-        { "-" *
+        { "--" *  % an en dash in page ranges, as the journal prints them
             { t #1 #1 substring$ "-" = }
             { t #2 global.max$ substring$ 't := }
           while$
@@ -1549,7 +1550,11 @@ FUNCTION {output.web.refs}
             { new.block format.eprint output.nonnull }
           if$
         }
-        { output.url }  % a published item without a DOI keeps its URL, as the journal prints them
+        { url empty$  % a published item without a DOI keeps its URL, or else its arXiv id
+            { eprint empty$ 'skip$ { new.block format.eprint output.nonnull } if$ }
+            { output.url }
+          if$
+        }
       if$
     }
     { new.block format.doi output.nonnull }
@@ -1819,7 +1824,7 @@ FUNCTION {inproceedings}
   format.date "year" output.check
   date.block
   % a blank after the date unless nothing follows it (no pages, URL or DOI): no stray period
-  pages empty$ url empty$ and doi empty$ and 'skip$ { add.blank } if$
+  pages empty$ url empty$ and doi empty$ and eprint empty$ and 'skip$ { add.blank } if$
   format.pages "pages" output.check
   new.block
   format.note output
