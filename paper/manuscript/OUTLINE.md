@@ -64,12 +64,13 @@ rút theo thứ tự sau.
 3. Rút thêm các dẫn chứng trùng ý ở 2.3.1. Giữ parser neural,
    execution-guided decoding và RLHF.
 
-Bản build ngày 2026-12-08 sau đợt cắt gọt là 22 trang (trước đó 27,
-rồi 26), Supplementary 10 trang. Đợt cắt theo kế hoạch đã đo ở
-`cold_reviews/2026-12-08_trim_to_22_report.md` và các mục dự phòng
-owner duyệt; chi tiết ở `LAB_LOG.md`. Trang cuối còn trống khoảng 8
-dòng references: các statement còn để trống và author block khi điền
-vào có thể đẩy bài sang trang 23.
+Bản build ngày 2026-12-08 sau đợt cắt gọt là 23 trang, trang cuối chỉ
+có vài dòng references (trước đó 27, rồi 26), Supplementary 10 trang.
+Owner, 2026-12-08: 22 trang không phải trần cứng nếu nó làm giảm chất
+lượng; list RQ và URL của reference không có DOI được giữ. Đợt cắt
+theo kế hoạch đã đo ở `cold_reviews/2026-12-08_trim_to_22_report.md`
+và các mục dự phòng owner duyệt; chi tiết ở `LAB_LOG.md`. Các
+statement còn để trống và author block khi điền vào sẽ thêm vài dòng.
 
 Mọi section mở bằng một đoạn dẫn ngắn trước subsection đầu tiên.
 
@@ -150,8 +151,8 @@ khi lượt đọc toàn bài thấy 26 ý bị nói nhiều lần.
 | Global model của round là nguồn sample chung và là reference | 4.6 | một vế ở 1.4 và ở 4.1 |
 | Warm-up cho nhiều câu hỏi có sample correct hơn | 4.2, kèm số | một vế ở 1.4 |
 | FedDPO là gì | 2.4.3 (như đã công bố), 5.3 (như chạy ở đây) | một vế ở abstract và contribution 3 |
-| Execution error giảm nửa | 6.1.4 với Fig. 4 | "about half" ở abstract, contribution 3 và 8; 7.1 diễn giải |
-| Incorrect result không giảm | một vế ở 6.1.4, số ở Fig. 4 | không ở chỗ nào khác |
+| Execution error giảm nửa | 6.1.4 với Fig. 4 (chỉ execution error: FedAvg SFT, No preference term, method) | "about half" ở abstract, contribution 3 và 8; 7.1 diễn giải |
+| Incorrect result không giảm | một vế ở 6.1.4, số ở Fig. S2 | không ở chỗ nào khác |
 | Câu hỏi trên database không có row thì không cho pair | 4.4 (một câu), Section S4 | client 4 của Spider train ở 6.2.2; số các client khác ở Section S7 |
 | TS kiểm tra gì | 5.4 | trỏ |
 | Warm-up trên các tập Spider: TS cao hơn; EX trên Spider test ngang | 6.3.2 với Table 4 | 7.2 diễn giải vai trò của warm-up, không nhắc lại EX trên Spider |
@@ -163,7 +164,7 @@ khi lượt đọc toàn bài thấy 26 ý bị nói nhiều lần.
 | Supervision theo client (label, số pair) | 6.2.2 | 7.1 dùng trong một vế, không kể lại; bảng ở Section S4 và S7 |
 | Method so với preference round tại một site | 6.3.5 (số, kể từ phía method) | 7.3 diễn giải, không nhắc lại số |
 | Round thứ năm của FedAvg SFT trên Spider | 6.1.3 (EX), 6.4.2 (GPU time) | một vế ở 5.3 |
-| Next steps | 7.4 | không ở 8 |
+| Next steps | 7.4 (bốn hướng về federation và objective) | 8 kết bằng một hướng khác, rút từ kết quả của bài: label trên nhiều nội dung database |
 
 ### Abstract (một đoạn, 200 đến 250 từ, không citation)
 
@@ -510,9 +511,8 @@ Mục tiêu: người đọc biết mỗi RQ được kiểm thế nào, và đ�
 tái hiện.
 
 - 5.0 Đoạn dẫn. Một câu: section nêu những gì, không liệt kê pointer.
-- 5.1.1 Research questions. Bốn RQ trong một đoạn, mỗi RQ có nhãn đậm
-  và trỏ subsection của Section 6 trả lời nó (từ 2026-12-08, để về 22
-  trang; trước đó là list).
+- 5.1.1 Research questions. Bốn RQ thành list, mỗi RQ trỏ subsection
+  của Section 6 trả lời nó.
 - 5.2.1 Dataset. BIRD train và BIRD dev; Spider train và Spider test;
   Spider dev cùng Spider-Syn, Spider-Realistic, Spider-DK cho model
   train trên Spider; database của train và evaluation rời nhau. Mô tả
@@ -779,9 +779,11 @@ hơn Conclusion của các bài CMC và hơn outline của thầy.
 
 Phải giữ:
 
-- Hai số EX, không số nào khác. Không next step (đã ở 7.4). Không
-  claim nào ngoài limit của `CLAIMS.md`: không nói incorrect result
-  giảm.
+- Hai số EX, không số nào khác. Câu kết là một hướng future work rút
+  từ kết quả của bài và khác danh sách ở 7.4 (owner, 2026-12-08): label
+  mỗi sample trên nhiều nội dung của database ở client, như test suite
+  làm lúc evaluation. Không claim nào ngoài limit của `CLAIMS.md`:
+  không nói incorrect result giảm.
 
 ## 5. Floats
 

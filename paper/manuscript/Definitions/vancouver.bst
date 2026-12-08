@@ -1549,7 +1549,7 @@ FUNCTION {output.web.refs}
             { new.block format.eprint output.nonnull }
           if$
         }
-        'skip$
+        { output.url }  % a published item without a DOI keeps its URL, as the journal prints them
       if$
     }
     { new.block format.doi output.nonnull }
@@ -1818,7 +1818,8 @@ FUNCTION {inproceedings}
   if$
   format.date "year" output.check
   date.block
-  pages empty$ 'skip$ { add.blank } if$  % no blank, and so no stray period, without pages
+  % a blank after the date unless nothing follows it (no pages, URL or DOI): no stray period
+  pages empty$ url empty$ and doi empty$ and 'skip$ { add.blank } if$
   format.pages "pages" output.check
   new.block
   format.note output

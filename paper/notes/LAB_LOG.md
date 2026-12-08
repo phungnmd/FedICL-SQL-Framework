@@ -4,6 +4,38 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: third full read (the 22-page version); Fig. 4 redrawn; 23 pages
+
+- Owner asked for one Opus agent to read the trimmed paper. A new
+  agent, not the one that wrote the cut plan, read commit `b14c80a`:
+  `paper/manuscript/cold_reviews/2026-12-08_full_read_3_report.md`.
+  Verdict: sound and close to ready; every recomputed number agrees
+  across abstract, text, tables, figures and supplement; every pointer
+  reaches its target. Fixed: G1 (7.2 opened with a general claim that
+  warm-up and renewal "contribute to the accuracy", against the level
+  EX on Spider test; it now names BIRD dev EX and Spider TS), G2 (the
+  Local SFT row of Table 2 had no difference; it prints -5.54), G3 (7.1
+  read as if the fall of execution errors at every client were due to
+  the preference term; 6.2.2 and 7.1 now say that it is larger with the
+  term than without, Table S10), G4 (2.5 says again what is new), G5
+  (one sentence of 7.3 sets the result beside centralized work), G7
+  (supplement headings). Not fixed: format of references to the
+  journal's style, left for the copy edit.
+- Fig. 4 (owner asked whether the figures show the strengths; the main
+  session's answer: Figs. 1 to 3 do, Fig. 4 gave most of its area to
+  the incorrect results). It now shows execution errors only, three
+  bars a benchmark: FedAvg SFT, no preference term, the method (268,
+  228, 128 on BIRD dev; 173, 126, 84 on Spider test), 42 mm high. The
+  incorrect results stay in one clause of 6.1.4 and in Fig. S2.
+- Owner: 22 pages is not a hard cap where it lowers quality. Restored:
+  the research questions as a list; the URL of a published reference
+  without a DOI. Owner also allowed one idea of future work in the
+  Conclusion if it serves the paper: the closing sentence names
+  execution labels on several contents of a client's database, as a
+  test suite does at evaluation (a direction the scope paragraph of 7.4
+  does not list). Build: 23 pages with 14 lines on the last, supplement
+  10 pages, lint 0 STOP.
+
 ## 2026-12-08: trimmed from 26 to 22 pages; the Discussion and the ablation text no longer state weaknesses
 
 - Owner, after reading the Discussion: "có 1 vài chỗ tôi đọc thấy giống

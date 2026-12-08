@@ -73,12 +73,15 @@ answer RQ1. If the build exceeds 22 pages, cut in this order.
 3. Cut further overlapping citations in 2.3.1. Keep neural parsers,
    execution-guided decoding and RLHF.
 
-The build of 2026-12-08 after the trimming round has 22 pages (27,
-then 26, before it), with a supplement of 10 pages. The round followed
+The build of 2026-12-08 after the trimming round has 23 pages, the
+last holding a few lines of references (27, then 26, before it), with
+a supplement of 10 pages. Owner, 2026-12-08: 22 pages is not a hard cap
+where it lowers quality; the list of RQs and the URLs of references
+without a DOI are kept. The round followed
 the measured plan of `cold_reviews/2026-12-08_trim_to_22_report.md`
 and the reserve items the owner approved; details in `LAB_LOG.md`. The
-last page has about 8 free lines of references: the statements still
-to be completed and the author block may push the paper onto page 23.
+statements still to be completed and the author block will add a few
+lines.
 
 Every section opens with a short lead-in paragraph before its first
 subsection.
@@ -167,8 +170,8 @@ more than once.
 | The round's global model is the common source of samples and the reference | 4.6 | one clause in 1.4 and in 4.1 |
 | Warm-up gives more questions a correct sample | 4.2, with its numbers | one clause in 1.4 |
 | What FedDPO is | 2.4.3 (as published), 5.3 (as run here) | one qualifier in the abstract and in contribution 3 |
-| Execution errors halve | 6.1.4 with Fig. 4 | "about half" in the abstract, contribution 3 and 8; 7.1 interprets |
-| Incorrect results do not fall | one clause in 6.1.4, counts in Fig. 4 | nowhere else |
+| Execution errors halve | 6.1.4 with Fig. 4 (execution errors only: FedAvg SFT, No preference term, the method) | "about half" in the abstract, contribution 3 and 8; 7.1 interprets |
+| Incorrect results do not fall | one clause in 6.1.4, counts in Fig. S2 | nowhere else |
 | Questions on databases without rows yield no pair | 4.4 (one sentence), Section S4 | client 4 of Spider train in 6.2.2; the other clients' counts in Section S7 |
 | What TS checks | 5.4 | pointers |
 | Warm-up on the Spider sets: TS higher; EX level on Spider test | 6.3.2 with Table 4 | 7.2 interprets the role of warm-up and does not return to EX on Spider |
@@ -180,7 +183,7 @@ more than once.
 | Supervision per client (labels, number of pairs) | 6.2.2 | one clause in 7.1, not retold; the tables are in Sections S4 and S7 |
 | The method against preference rounds at one site | 6.3.5 (the number, told from the method's side) | 7.3 interprets, without the number |
 | The fifth FedAvg SFT round on Spider | 6.1.3 (EX), 6.4.2 (GPU time) | a clause in 5.3 |
-| Next steps | 7.4 | not in 8 |
+| Next steps | 7.4 (four directions on the federation and the objective) | 8 closes on one other direction, drawn from the paper's findings: labels on several database contents |
 
 ### Abstract (one paragraph, 200 to 250 words, no citations)
 
@@ -556,9 +559,8 @@ reproduce it.
 
 - 5.0 Lead-in. One sentence: what the section sets out, without a list
   of pointers.
-- 5.1.1 Research questions. The four RQs in one paragraph, each with a
-  bold label and a pointer to the subsection of Section 6 that answers
-  it (since 2026-12-08, to reach 22 pages; a list before).
+- 5.1.1 Research questions. The four RQs as a list, each pointing to
+  the subsection of Section 6 that answers it.
 - 5.2.1 Datasets. BIRD train and BIRD dev; Spider train and Spider
   test; Spider dev with Spider-Syn, Spider-Realistic and Spider-DK for
   models trained on Spider; training and evaluation databases are
@@ -856,9 +858,12 @@ advisor's outline asks.
 
 Must keep:
 
-- The two EX numbers and no other. No next step (they are in 7.4). No
-  claim beyond its limit in `CLAIMS.md`: nothing says that incorrect
-  results fall.
+- The two EX numbers and no other. The closing sentence is one
+  direction of future work drawn from the paper's findings and
+  different from the list of 7.4 (owner, 2026-12-08): labeling each
+  sample on several contents of the client's database, as a test suite
+  does at evaluation. No claim beyond its limit in `CLAIMS.md`: nothing
+  says that incorrect results fall.
 
 ## 5. Floats
 

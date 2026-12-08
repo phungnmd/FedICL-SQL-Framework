@@ -129,7 +129,9 @@ closest federated methods by task, client supervision, preference pairs,
 objective, and reference model. In \method{}, the local step of a preference
 round (sampling queries, computing execution labels, and training with the DPO
 term and the NLL term) follows the centralized work reviewed in
-Section~\ref{sec:rel-pref}.
+Section~\ref{sec:rel-pref}. Among the federated methods compared, only \method{}
+trains on execution labels computed at the clients and rebuilds its preference
+pairs each round from the round's global model.
 
 \begin{table}[!ht]
 \centering

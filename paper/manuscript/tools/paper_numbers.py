@@ -257,7 +257,10 @@ def table_main(d: Data) -> str:
             if r_.get("local"):
                 lc = local_cells(d, ds, where)
                 c = lc if lc else c
-                tail = "" if lc else MISSING
+                # the mean over the clients, as printed, less FedAvg SFT: a difference of two printed
+                # values, with no test (the clients are separate models)
+                base = d.run(fed, where)
+                tail = signed(round(float(lc[0].split()[0]) - base["ex"], 2)) if lc and base else MISSING
             elif r_.get("base"):
                 tail = ""
             else:

@@ -7,8 +7,13 @@ This section sets out the research questions, datasets, client partitions, basel
 \subsection{Research questions}\label{sec:rqs}
 
 %% P 5.1.1
-Our experiments answer four research questions.
-\textbf{RQ1.} How does \method{} compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? (Section~\ref{sec:main}) \textbf{RQ2.} How do the gains of \method{} over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? (Section~\ref{sec:breadth}) \textbf{RQ3.} How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? (Section~\ref{sec:ablation}) \textbf{RQ4.} How do the computation and communication costs of \method{} compare with those of FedAvg SFT? (Section~\ref{sec:cost})
+Our experiments answer four research questions:
+\begin{itemize}
+\item \textbf{RQ1.} How does \method{} compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? (Section~\ref{sec:main})
+\item \textbf{RQ2.} How do the gains of \method{} over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? (Section~\ref{sec:breadth})
+\item \textbf{RQ3.} How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? (Section~\ref{sec:ablation})
+\item \textbf{RQ4.} How do the computation and communication costs of \method{} compare with those of FedAvg SFT? (Section~\ref{sec:cost})
+\end{itemize}
 
 \subsection{Datasets and federated partitions}\label{sec:datasets}\label{sec:fed-setups}
 
