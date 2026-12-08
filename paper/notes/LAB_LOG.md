@@ -4,6 +4,40 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: Sections 7 and 8 and the abstract written
+
+- Section 7 (writer: Gemini Neon, three rounds). Cold read with the
+  `guides` prompt, two sessions (reports and gate table deleted, findings
+  placed). Fixed: the first paragraph no longer retells 6.1; the shift
+  from execution errors to incorrect results has two accounts kept
+  apart, the measured one (execution errors are the larger part of the
+  incorrect samples of the first preference round, Table S4; the
+  preference term is the only term that uses them) and the paper's
+  interpretation; the warm-up paragraph says which measure warm-up
+  changes on each benchmark (EX on BIRD dev; on the Spider sets TS, with
+  EX slightly higher on dev and Syn, level on test, lower on Realistic
+  and DK) and why TS is the measure read there; 7.2 relates the NLL term
+  to all four published reports (large drop on Spider test, smaller
+  difference on BIRD dev) where the first draft cited the two that
+  agree. One sentence of the main session's own prompt ("a DPO term
+  alone can degrade a model", cited to two papers) went beyond fact row
+  K.2 and was corrected in the first revision.
+- Decision of the main session: 7.2 cites `tao2024codelutra` by bracket
+  only, as `OUTLINE.md` asks, although `AGENTS.md` does not list 7.2
+  among the places of CodeLutra; no name and no description there.
+- Section 8: one paragraph, no number. Abstract: 237 words, two numbers
+  (the EX gains over FedAvg SFT on BIRD dev and Spider test).
+- New reviewer questions in `REBUTTAL_NOTES.md`: R17 (no one-site run on
+  BIRD), R18 (labels on one database; the EX minus TS gap is 7.16 for
+  FedAvg SFT and 7.25 for the method on Spider dev), R19 (preference
+  pairs against an execution reward). Open with the owner: A36
+  (`REVIEW_NOTES.md`).
+- Template `paper/notes/cold_read/prompts/guides_full.md` (ours): the
+  `guides` template with the two sentences on unwritten sections
+  replaced, for a read of the complete draft.
+- Main paper 27 pages, Supplementary Materials 9. The trimming pass has
+  not run.
+
 ## 2026-12-08: Section 2 written; three numbers of Section 6 get tables
 
 - Tables: `tab_schedules` (Table S6: EX by warm-up schedule after 4
