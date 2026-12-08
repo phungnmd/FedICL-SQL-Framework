@@ -4,6 +4,28 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: references in the journal's form; Lorar stays out; exact match read from the committed predictions
+
+- References (commit `4b69578`): sentence-case titles with the word
+  after a colon in lower case, en dash in page ranges, a DOI alone
+  where there is one, the URL of a published item without a DOI, the
+  arXiv id where there is neither (Reasoning-SQL, COLM 2025: no
+  OpenReview page found), Holm 1979 with its issue (6(2):65-70,
+  checked on the web).
+- A34 closed (owner: "đồng ý để nguyên"): no Lorar baseline and no
+  sentence about it. The argument is in `REBUTTAL_NOTES.md`, R16: in
+  Zhang et al. the gain of Lorar repairs a FedAvg that is 22.75 points
+  below per-client training in a setup of eight single-domain clients
+  of very different sizes; here FedAvg SFT is within 0.72 (BIRD dev)
+  and 0.32 (Spider test) EX points of centralized SFT.
+- Exact match (owner asked whether the paper needs it): not added. It
+  was already in the committed predictions (column `em`, the exact set
+  match of the Spider script). After 4 rounds on Spider test: FedAvg
+  SFT 64.46, the method 64.42, no warm-up 54.73, FedDPO 54.77,
+  pretrained 53.33; the method is above FedAvg SFT on Spider dev, Syn,
+  Realistic and DK (by 0.97 to 3.74). On BIRD dev the Spider parser
+  gives 5 to 7% for every row. Full numbers: `REBUTTAL_NOTES.md`, R20.
+
 ## 2026-12-08: third full read (the 22-page version); Fig. 4 redrawn; 23 pages
 
 - Owner asked for one Opus agent to read the trimmed paper. A new

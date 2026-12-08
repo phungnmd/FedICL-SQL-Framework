@@ -9,5 +9,4 @@ tác giả) ghi ở `OUTLINE.md`, mục Open.
 
 | # | Việc | Nguồn | Lựa chọn |
 |---|---|---|---|
-| A34 | Lorar của Zhang et al. được nêu ở 2.3 nhưng không có trong baseline và 5.3 không nói gì | Cả hai session của cold read 2026-12-08 (một bên xếp major); `REBUTTAL_NOTES.md`, R16 | (1) để nguyên; (2) thêm một câu ở 5.3; (3) chạy FedAvg SFT + Lorar trên BIRD, khoảng 11.5 h GPU (ước tính) sau các seed đang chạy |
-| A35 | Results đọc lại bảng (6.2, 6.3) và contribution 3 ở Introduction chứa khoảng 15 số cùng chi tiết cost | Cả hai session của cold read 2026-12-08 (G1 tr. 54) | Xử lý trong lượt cắt gọt sau khi bài viết đủ |
+| A37 | AI-use statement của bài chỉ nêu Claude; writer của bản 2 là Gemini Neon. Các statement còn lại (funding, author contributions, data availability, conflicts) và khối tác giả còn để trống; khi điền vào bài thêm vài dòng (hiện 23 trang) | `sections/90_statements_cmc.tex`; `OUTLINE.md`, mục Open | Owner cung cấp nội dung; writer viết câu |
