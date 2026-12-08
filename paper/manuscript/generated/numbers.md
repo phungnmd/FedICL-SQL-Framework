@@ -1200,6 +1200,9 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{cost.spider.pref2.sample_min}` | 18 | round records and queue logs |
 | `\fact{cost.spider.pref2.train_min}` | 88 | round records and queue logs |
 | `\fact{cost.spider.sft.train_min}` | 124 | FedAvg SFT rounds 1, 2 |
+| `\fact{em.spider.fedavg}` | 64.46 | committed predictions on Spider test after the last round, column em |
+| `\fact{em.spider.k0}` | 54.73 | committed predictions on Spider test after the last round, column em |
+| `\fact{em.spider.k2}` | 64.42 | committed predictions on Spider test after the last round, column em |
 | `\fact{form.bird.base.0.gold}` | 459 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.bird.base.0.gold_right}` | 333 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.bird.base.0.gold_right_ts}` | 296 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |

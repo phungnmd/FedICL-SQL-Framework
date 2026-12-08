@@ -32,6 +32,7 @@ numbers are those of `OUTLINE.md`.
 | the preference term, the NLL term | the two terms of the loss of a preference round (Section 4.6); the preference term is the DPO loss. Before Section 4.6 (abstract, Sections 1 and 2) the text says "DPO term"; Section 4.6 names it the preference term once, and the later sections use that name. "DPO term" stays for the term of another paper |
 | client, server, global model, local training, round, aggregation, adapter | as usual in federated learning |
 | EX, TS | execution accuracy, test-suite accuracy |
+| exact set match | the exact set match of the Spider evaluation script (query components compared with the gold SQL query); written in full, used once, in Section S5 of the Supplementary Materials; no abbreviation |
 | BIRD dev, Spider test, Spider dev, Spider-Syn, Spider-Realistic, Spider-DK | the evaluation sets |
 
 Abbreviations given in full at first use: SLM, SFT, FedAvg, DPO, NLL,

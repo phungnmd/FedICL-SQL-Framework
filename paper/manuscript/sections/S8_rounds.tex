@@ -83,4 +83,11 @@ last name is Smith, the gold SQL query joins \texttt{student} and
 The scalar subquery and the \texttt{JOIN} return the same result when one
 student is named Smith, so both pass EX on that database; when a test-suite
 variant contains several students with that last name, the scalar subquery
-keeps only one.
+keeps only one. On Spider test, the exact set match of the Spider evaluation
+script (Spider is cited in Section~\ref{sec:datasets} of the main paper), which
+compares the components of a prediction with those of the gold SQL query, is
+\fact{em.spider.k2}\% for \method{} and \fact{em.spider.fedavg}\% for FedAvg
+SFT after \setting{rounds.total} rounds, against \fact{em.spider.k0}\% without
+warm-up rounds. With warm-up, the predictions of \method{} keep the form of the
+gold SQL as often as those of FedAvg SFT, whereas without warm-up they agree
+with it less often at equal EX (Section~\ref{sec:ablation} of the main paper).

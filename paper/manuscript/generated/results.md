@@ -1032,6 +1032,14 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `form.spider.k2.4.other_ts_fail_pct` | 50.5 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `form.spider.k2.4.unparsed` | 2 | committed predictions; tables and columns read by gold_tables_columns |
 
+### em
+
+| Tên | Giá trị | Nguồn |
+| --- | ---: | --- |
+| `em.spider.fedavg` | 64.46 | committed predictions on Spider test after the last round, column em |
+| `em.spider.k0` | 54.73 | committed predictions on Spider test after the last round, column em |
+| `em.spider.k2` | 64.42 | committed predictions on Spider test after the last round, column em |
+
 ## 12. Mọi row bài dùng
 
 Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/paper_numbers.py`).

@@ -1416,6 +1416,20 @@ def moved_facts(d: Data) -> dict:
     return facts
 
 
+def em_facts(d: Data) -> dict:
+    """Exact set match of the Spider evaluation script (column `em` of the committed predictions)
+    on Spider test after the last round, for the rows the Supplementary Materials name:
+    `em.spider.<line>`. Not computed for BIRD dev, whose queries the Spider parser does not read."""
+    facts = {}
+    for line in ("fedavg", "k2", "k0"):
+        rows = d.rows_of.get(key("spider", line, ROUNDS))
+        if not rows:
+            continue
+        v = 100 * sum(int(r["em"]) for r in rows.values()) / len(rows)
+        facts[f"em.spider.{line}"] = (f"{v:.2f}", "committed predictions on Spider test after the last round, column em")
+    return facts
+
+
 BOOTSTRAP = 10_000  # draws of the interval over databases
 
 
@@ -1570,7 +1584,7 @@ def main() -> None:
     GEN.mkdir(exist_ok=True)
     for name, text in tables.items():
         (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")
-    facts = {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client)}
+    facts = {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **em_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client)}
     tex, md = macros(d, facts)
     (GEN / "numbers.tex").write_text(tex, encoding="utf-8")
     (GEN / "numbers.md").write_text(md, encoding="utf-8")
