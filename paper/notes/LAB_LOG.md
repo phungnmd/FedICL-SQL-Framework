@@ -4,6 +4,32 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: where the label time of the BIRD rounds went (from the task logs)
+
+- Read from `fedicl-sql` `019a39b0`
+  (`audits/protocol_v2/label_budget_probe/bird_round_sql_budget_lines.txt`,
+  the `SQL budget, this call` lines of the BIRD task logs; the probe at
+  30 s and 5 s is not published yet).
+- Preference round 1 of `bird_k2` (label step 159.4 minutes elapsed,
+  16 workers, 9,428 question jobs): SQL time of the first runs 44,942 s,
+  of which 11,683 s the gold SQL; 646 SQL met the 30 s budget, 364 jobs
+  short of CPU ran again after the others (13,243 s, at most 4 at a
+  time) and 80 alone (2,759 s, every other worker stopped); 275 SQL
+  timed out in the end. Lower bounds of the elapsed time of the three
+  parts: 47 minutes (first runs on 16 workers), 55 (second runs on 4)
+  and 46 (runs alone), 148 of the 159.4 measured. Round 2 (168.3
+  minutes): 707 met the budget, 324 timed out, 45,154 s, 14,642 s and
+  2,777 s; seed 1 round 1 is the same picture (668; 297).
+- Reading: about two thirds of the label time on BIRD is the second
+  run that the pool gives a query that met the budget without getting
+  the processor (training runs beside the labels), a safeguard that
+  keeps a label from depending on the load of the machine: 371 of the
+  646 were not timeouts after it. The time sits at clients 2 and 5
+  (about 56 minutes each in round 1; clients 3 and 4 take 5 and 2).
+  It is a cost of the BIRD databases and of this safeguard on one
+  shared machine, not of the method: fewer than 700 queries a round
+  carry it.
+
 ## 2026-12-08: cost tables per client; label budget probe for the server
 
 - Cost tables (owner: "đổi đơn vị bảng ngay"): Table 6 and Table S5
