@@ -577,7 +577,8 @@ reproduce it.
   S2 and Table S1. Uses: `li2022niidbench`.
 - 5.3.1 SFT baselines. No training, local SFT (BIRD only), centralized
   SFT, FedAvg SFT, FedProx SFT (BIRD only, mu = 0.01, the default of
-  the OpenFedLLM code), each with what it answers. FedAvg SFT is how
+  the OpenFedLLM code), each stated by what it is; what a comparison
+  shows is said in Section 6. FedAvg SFT is how
   existing federated Text-to-SQL work trains (Zhang et al. fine-tune
   with FedAvg, no preference stage); its first two rounds are the
   method's warm-up rounds; on Spider it has a fifth round (Fig. 3,
@@ -601,8 +602,8 @@ reproduce it.
   only. EX and the two kinds of incorrect output are not defined again.
   Uses `zhong2020testsuite`.
 - 5.4.2 Reporting. Differences in EX points; exact McNemar tests with
-  the Holm correction for the main comparisons, in Table S7. The only
-  place in the main paper that points to the tests. Uses
+  the Holm correction for the main comparisons, in Table S7. Section
+  6.1.1 carries a short pointer to the same table. Uses
   `mcnemar1947note`, `holm1979simple`.
 - 5.5.1 Model and prompt. Qwen2.5-Coder-1.5B-Instruct, plus two models
   for RQ2; the size range is not repeated (it is in 1.1). The prompt x
@@ -814,7 +815,7 @@ Goal: the reader takes away what the paper shows and what remains open.
   communication (one clause, no recap of the method). The lesson of 7.1
   in one sentence: queries that fail to execute drop by about half,
   queries that execute and return another result do not. What remains:
-  the two directions of 7.3 that concern the federation.
+  the two next steps of 7.4 that concern the federation.
 
 Must keep:
 
@@ -877,7 +878,8 @@ reread the paragraph that uses the number, update the claim row in
 | FedAvg SFT and the method after 4 rounds with training seeds 1 and 2, BIRD dev | `bird_sft_s1`, `bird_k2_s1`, `bird_sft_s2`, `bird_k2_s2` | point in paragraph 6.1.1 (gain per seed), a new table in the Supplementary, a sentence on seeds in paragraph 5.5.2. No table in `tools/paper_numbers.py` yet, so not shown in `missing.txt` | A1; limit 2 | queued |
 
 The three cells of Table 5 are in (2026-12-07). The three-round block
-stays: at 3 rounds the two loss variants train on the same samples and
-pairs, so paragraph 6.3.3 reads the loss there first, then the values
-after 4 rounds. The comparison with preference rounds at one site
-belongs to 7.2.
+stays in the table (at 3 rounds the two loss variants train on the same
+samples and pairs); since 2026-12-08 paragraph 6.3.3 reads the values
+after 4 rounds and, for the NLL term, the first preference round on
+Spider test. The comparison with preference rounds at one site belongs
+to 7.3.

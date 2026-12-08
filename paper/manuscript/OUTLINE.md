@@ -529,7 +529,8 @@ tái hiện.
   Table S1. Dùng: `li2022niidbench`.
 - 5.3.1 Baseline SFT. No training, local SFT (chỉ BIRD), centralized
   SFT, FedAvg SFT, FedProx SFT (chỉ BIRD, mu = 0.01, default của code
-  OpenFedLLM), mỗi baseline kèm điều nó trả lời. FedAvg SFT là cách
+  OpenFedLLM), mỗi baseline nêu nó là gì; phép so cho thấy gì thì nói ở Section 6.
+  FedAvg SFT là cách
   train của federated Text-to-SQL đã có (Zhang et al. fine-tune với
   FedAvg, không có preference stage); hai round đầu của nó là warm-up
   round của method; trên Spider có thêm round thứ năm (Fig. 3, Table
@@ -551,8 +552,8 @@ tái hiện.
   Spider-Realistic; BIRD dev, Spider test và Spider-DK chỉ có EX. Không
   định nghĩa lại EX hay hai loại incorrect. Dùng `zhong2020testsuite`.
 - 5.4.2 Cách báo kết quả. Chênh lệch điểm EX; exact McNemar test với
-  Holm correction cho các so sánh chính ở Table S7. Đây là chỗ duy nhất
-  của bài chính trỏ tới test. Dùng `mcnemar1947note`, `holm1979simple`.
+  Holm correction cho các so sánh chính ở Table S7. Đoạn 6.1.1 có một
+  pointer ngắn tới cùng bảng. Dùng `mcnemar1947note`, `holm1979simple`.
 - 5.5.1 Model và prompt. Qwen2.5-Coder-1.5B-Instruct, thêm hai model
   cho RQ2; không nhắc lại khoảng kích thước (đã ở 1.1). Prompt x của
   3.1: text `CREATE TABLE` của database; trên BIRD thêm evidence của
@@ -747,7 +748,7 @@ Mục tiêu: người đọc mang về điều bài cho thấy và điều còn 
   computation ở client, không thêm communication (một vế, không kể lại
   method). Bài học của 7.1 trong một câu: query lỗi execution giảm
   khoảng một nửa, query chạy được mà trả kết quả khác thì không giảm.
-  Còn lại gì: hai hướng về federation của 7.3.
+  Còn lại gì: hai next step về federation của 7.4.
 
 Phải giữ:
 
@@ -807,7 +808,8 @@ sửa dòng claim trong `CLAIMS.md`, rồi xóa dòng khỏi bảng này.
 |---|---|---|---|---|
 | FedAvg SFT và method sau 4 round với training seed 1 và 2, BIRD dev | `bird_sft_s1`, `bird_k2_s1`, `bird_sft_s2`, `bird_k2_s2` | ý ở đoạn 6.1.1 (gain của từng seed), một bảng mới ở Supplementary, câu về seed ở đoạn 5.5.2. Chưa có bảng trong `tools/paper_numbers.py`, nên chưa hiện trong `missing.txt` | A1; limit 2 | trong queue |
 
-Ba ô của Table 5 đã về (2026-12-07). Block 3 round được giữ: ở 3 round
-hai biến thể loss train trên cùng sample và pair, nên đoạn 6.3.3 đọc
-loss ở đó trước, rồi đến số sau 4 round. Đối chiếu preference rounds
-tại một site thuộc 7.2.
+Ba ô của Table 5 đã về (2026-12-07). Block 3 round được giữ trong bảng
+(ở 3 round hai biến thể loss train trên cùng sample và pair); từ
+2026-12-08 đoạn 6.3.3 đọc số sau 4 round và, với NLL term, preference
+round đầu trên Spider test. Đối chiếu preference rounds tại một site
+thuộc 7.3.

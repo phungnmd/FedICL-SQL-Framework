@@ -43,3 +43,5 @@ benchmark.}\label{tab:schedules}
 \footnotesize
 \input{generated/tab_schedules}
 \end{table}
+
+As an example of the subquery rewrites rejected by the Spider dev test suite in Section~\ref{sec:ablation} of the main paper, on a question asking for the pet IDs of students whose last name is Smith, the gold SQL query joins \texttt{student} and \texttt{has\_pet}, whereas \method{} without warm-up predicts \texttt{SELECT PetID FROM Has\_Pet WHERE StuID = (SELECT StuID FROM Student WHERE LName = \textquotesingle Smith\textquotesingle)}. The scalar subquery and the \texttt{JOIN} return the same result when one student is named Smith, so both pass EX on that database; when a test-suite variant contains several students with that last name, the scalar subquery keeps only one.

@@ -25,17 +25,14 @@ SQL generation, and self-correction through prompting, without executing
 queries.
 
 %% P 2.1.2
-Because calling closed-source LLM services sends private schemas to external
-providers and incurs recurring inference costs, open fine-tuned models enable
-local deployment~\cite{li2024codes}. Open Text-to-SQL models are fine-tuned on
-benchmark training sets after SQL-centric pre-training~\cite{li2024codes} or
-with large-scale synthetic training data~\cite{li2025omnisql}; for small
-language models of 0.5B to 1.5B parameters, SLM-SQL~\cite{sheng2025slmsql}
-relies on large-scale synthetic data, reinforcement learning with execution and
-format rewards, and multi-sample execution voting at inference. All of these
-fine-tuning approaches assume that training questions, gold SQL queries, and
-databases are pooled in one place rather than held separately by isolated
-organizations.
+Fine-tuned open Text-to-SQL models rely on benchmark training sets after
+SQL-centric pre-training~\cite{li2024codes} or on large-scale synthetic
+training data~\cite{li2025omnisql}; for small language models,
+SLM-SQL~\cite{sheng2025slmsql} combines synthetic training data, reinforcement
+learning with execution and format rewards, and multi-sample execution voting
+at inference. All of these fine-tuning approaches assume that training
+questions, gold SQL queries, and databases are pooled in one place rather than
+held separately by isolated organizations.
 
 \subsection{Execution-guided Text-to-SQL}\label{sec:rel-exec}
 
@@ -57,7 +54,7 @@ terms~\cite{papicchio2025think2sql,yao2026arctic,pourreza2025reasoningsql}.
 For SQL dialects beyond SQLite, ExeSQL~\cite{zhang2025exesql} combines
 iterative query generation, execution-based filtering, and preference-based
 training; we review execution-based preference optimization in
-Section~\ref{sec:rel-pref}. Thus, inference-time methods leave the generator
+Section~\ref{sec:rel-pref}. Overall, inference-time methods leave the generator
 untrained on execution results, and execution-guided training methods run
 centrally rather than across clients.
 
@@ -72,9 +69,7 @@ non-independent and identically distributed (non-IID) partitions such as
 Dirichlet label-distribution skew~\cite{li2022niidbench}. To keep communication compact for language models, federated fine-tuning
 applies LoRA~\cite{hu2022lora}, freezing the pretrained weights so clients train
 and exchange only adapters~\cite{ye2024openfedllm,kuang2024fsllm}.
-OpenFedLLM~\cite{ye2024openfedllm} implements seven federated learning
-algorithms, including FedAvg and FedProx, with LoRA for federated instruction
-tuning across general, finance, medical, code, and mixed datasets, and
+OpenFedLLM~\cite{ye2024openfedllm} runs federated LoRA fine-tuning and
 introduces federated value alignment via FedDPO (Section~\ref{sec:rel-pref}).
 
 %% P 2.3.2
@@ -119,17 +114,12 @@ and a likelihood term on the model's correct outputs. In Text-to-SQL,
 ExCoT~\cite{zhai2025excot} follows an off-policy DPO round on GPT-4o outputs
 with on-policy execution-verified rounds on the trained model's
 chain-of-thought outputs, whereas Liu et al.~\cite{liu2025cotdpo} build
-execution-labeled pairs once from an SFT model and train 6.7B to 15B models
-with plain DPO against that reference, finding that SQL-only outputs lower EX
-on 6 of 10 models under greedy decoding and majority voting (while raising all
-10 under Pass@1), whereas synthesized chains of thought improve all 10. For
-general code, CodeDPO~\cite{zhang2025codedpo} uses a separate model to generate
-offline code and tests once, scores solutions by executing them against those
-generated tests without gold tests, and trains with DPO plus a weighted SFT
-loss; outside execution, self-consistency preference
-optimization~\cite{prasad2025scpo} pairs majority-voted and least-voted sampled
-answers without gold answers in the pairs under an iterative weighted
-DPO-plus-NLL loss. Published results on adding a likelihood term to the DPO
+execution-labeled pairs once from an SFT model and train with plain DPO. For
+general code, CodeDPO~\cite{zhang2025codedpo} builds execution-scored pairs
+from code and tests generated once by another model and trains with DPO plus a
+weighted SFT term; self-consistency preference
+optimization~\cite{prasad2025scpo} builds pairs from votes over sampled answers
+instead of execution. Published results on adding a likelihood term to the DPO
 loss are mixed: iterative reasoning preference optimization raises one-round
 GSM8K accuracy from 61.8\% to 73.1\%~\cite{pang2024irpo}, and CodeLutra raises
 Spider EX from 17.2\% to 76.6\%~\cite{tao2024codelutra}, whereas Liu et
