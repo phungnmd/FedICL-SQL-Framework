@@ -734,6 +734,18 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{k2}{3}{k2}{4}` | 34 | Table S4, BIRD dev |
 | `\tsgain{bird}{k2}{3}{k2}{4}` | +2.54 | Table S4, BIRD dev |
 | `\tsgap{bird}{k2}{3}{k2}{4}` | 2.54 | Table S4, BIRD dev |
+| `\gain{bird}{k2}{3}{reagge}{3}` | -0.20 | Table of server weights (Supplementary), BIRD dev |
+| `\gap{bird}{k2}{3}{reagge}{3}` | 0.20 | Table of server weights (Supplementary), BIRD dev |
+| `\nfix{bird}{k2}{3}{reagge}{3}` | 27 | Table of server weights (Supplementary), BIRD dev |
+| `\nbrk{bird}{k2}{3}{reagge}{3}` | 30 | Table of server weights (Supplementary), BIRD dev |
+| `\tsgain{bird}{k2}{3}{reagge}{3}` | -0.13 | Table of server weights (Supplementary), BIRD dev |
+| `\tsgap{bird}{k2}{3}{reagge}{3}` | 0.13 | Table of server weights (Supplementary), BIRD dev |
+| `\gain{bird}{k2}{3}{reaggq}{3}` | +0.00 | Table of server weights (Supplementary), BIRD dev |
+| `\gap{bird}{k2}{3}{reaggq}{3}` | 0.00 | Table of server weights (Supplementary), BIRD dev |
+| `\nfix{bird}{k2}{3}{reaggq}{3}` | 10 | Table of server weights (Supplementary), BIRD dev |
+| `\nbrk{bird}{k2}{3}{reaggq}{3}` | 10 | Table of server weights (Supplementary), BIRD dev |
+| `\tsgain{bird}{k2}{3}{reaggq}{3}` | +0.26 | Table of server weights (Supplementary), BIRD dev |
+| `\tsgap{bird}{k2}{3}{reaggq}{3}` | 0.26 | Table of server weights (Supplementary), BIRD dev |
 | `\gain{bird}{k2}{3}{rft}{3}` | -1.83 | Table 4, BIRD dev |
 | `\gap{bird}{k2}{3}{rft}{3}` | 1.83 | Table 4, BIRD dev |
 | `\nfix{bird}{k2}{3}{rft}{3}` | 87 | Table 4, BIRD dev |
@@ -928,6 +940,14 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{k2}{3}{k2}{4}` | 32 | Table S4, Spider test |
 | `\tsgain{spider}{k2}{3}{k2}{4}` | +0.84 | Table S4, Spider test |
 | `\tsgap{spider}{k2}{3}{k2}{4}` | 0.84 | Table S4, Spider test |
+| `\gain{spider}{k2}{3}{reagge}{3}` | -0.52 | Table of server weights (Supplementary), Spider test |
+| `\gap{spider}{k2}{3}{reagge}{3}` | 0.52 | Table of server weights (Supplementary), Spider test |
+| `\nfix{spider}{k2}{3}{reagge}{3}` | 12 | Table of server weights (Supplementary), Spider test |
+| `\nbrk{spider}{k2}{3}{reagge}{3}` | 23 | Table of server weights (Supplementary), Spider test |
+| `\gain{spider}{k2}{3}{reaggq}{3}` | +0.32 | Table of server weights (Supplementary), Spider test |
+| `\gap{spider}{k2}{3}{reaggq}{3}` | 0.32 | Table of server weights (Supplementary), Spider test |
+| `\nfix{spider}{k2}{3}{reaggq}{3}` | 18 | Table of server weights (Supplementary), Spider test |
+| `\nbrk{spider}{k2}{3}{reaggq}{3}` | 11 | Table of server weights (Supplementary), Spider test |
 | `\gain{spider}{k2}{3}{rft}{3}` | -1.59 | Table 4, Spider test |
 | `\gap{spider}{k2}{3}{rft}{3}` | 1.59 | Table 4, Spider test |
 | `\nfix{spider}{k2}{3}{rft}{3}` | 76 | Table 4, Spider test |
@@ -1027,6 +1047,8 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{k2}{3}{fedavgp}{3}` | 81 | 128 | 0.0014 | 77 | 109 | 0.023 |  |
 | `{bird}{k2}{3}{feddpo}{3}` | 75 | 94 | 0.17 | 86 | 88 | 0.94 |  |
 | `{bird}{k2}{3}{k2}{4}` | 73 | 34 | 2.1e-4 | 74 | 35 | 2.4e-4 |  |
+| `{bird}{k2}{3}{reagge}{3}` | 27 | 30 | 0.79 | 27 | 29 | 0.89 |  |
+| `{bird}{k2}{3}{reaggq}{3}` | 10 | 10 | 1.00 | 11 | 7 | 0.48 |  |
 | `{bird}{k2}{3}{rft}{3}` | 87 | 115 | 0.057 | 77 | 103 | 0.062 |  |
 | `{bird}{k2}{4}{fedavgp}{4}` | 62 | 149 | 1.9e-9 | 63 | 136 | 2.5e-7 |  |
 | `{bird}{k2}{4}{feddpo}{4}` | 59 | 109 | 1.4e-4 | 60 | 121 | 6.8e-6 | 2.8e-4 |
@@ -1062,6 +1084,8 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{spider}{k2}{3}{fedavgp}{3}` | 83 | 126 | 0.0036 |  |  |  |  |
 | `{spider}{k2}{3}{feddpo}{3}` | 62 | 145 | 7.6e-9 | 65 | 153 | 2.3e-9 |  |
 | `{spider}{k2}{3}{k2}{4}` | 48 | 32 | 0.093 | 56 | 38 | 0.079 |  |
+| `{spider}{k2}{3}{reagge}{3}` | 12 | 23 | 0.09 |  |  |  |  |
+| `{spider}{k2}{3}{reaggq}{3}` | 18 | 11 | 0.26 |  |  |  |  |
 | `{spider}{k2}{3}{rft}{3}` | 76 | 110 | 0.015 |  |  |  |  |
 | `{spider}{k2}{4}{fedavgp}{4}` | 74 | 141 | 5.7e-6 |  |  |  |  |
 | `{spider}{k2}{4}{feddpo}{4}` | 61 | 166 | 2.1e-12 | 57 | 177 | 1.7e-15 | 1.6e-11 |

@@ -1,0 +1,16 @@
+%% Written by tools/paper_numbers.py. Do not edit.
+\setlength{\tabcolsep}{3.5pt}%
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & BIRD dev & Spider test \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{After 4 rounds}} \\
+$T_w = 0$ & 45.70 & 78.02 \\
+$T_w = 2$ (\method) & 48.76 & 78.20 \\
+$T_w = 3$ &  & 77.97 \\
+\addlinespace
+\multicolumn{3}{@{}l}{\textit{After one preference round, $T_w = 0$}} \\
+Preference pairs from samples alone & 41.85 &  \\
+Gold SQL pairs added for questions without a correct sample & 39.24 &  \\
+\bottomrule
+\end{tabular}

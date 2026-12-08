@@ -9,8 +9,8 @@ Writes, under paper/manuscript/generated/:
   numbers.tex   one macro per number the paper prints; none for a p
   numbers.md    the same macros with their values and result commits, and the exact McNemar
                 test of every pair a table or the text compares (for reading)
-  tab_*.tex     the tabular of each table (Tables 3 to 8 of the paper, Tables S3 to S7 and the
-                table of tests of the Supplementary Materials); captions are written with the
+  tab_*.tex     the tabular of each table of the paper and of the Supplementary Materials;
+                captions are written with the
                 section. No table but the table of tests (tab_tests) prints a p.
   missing.txt   the rows a table needs that are not committed
   results.md    the results the paper uses in one file, for reading (tools/results_book.py)
@@ -491,6 +491,68 @@ def table_rounds(d: Data) -> str:
         lines.append(row(cells))
     lines.append("\\bottomrule")
     return tabular("@{}lrrrr@{}", lines)
+
+
+# Rows of the Supplementary table of server weights: the client adapters of the first preference
+# round averaged by the number of pairs (the method), by the number of local questions and equally.
+WEIGHTS = [("Number of preference pairs (\\method)", "k2"), ("Number of local questions", "reaggq"),
+           ("Equal weights", "reagge")]
+
+
+def table_weights(d: Data) -> str:
+    """Supplementary Materials: EX after the first preference round under the three server weights,
+    and the difference of each row from the method (the values behind weights.*.ex_max); no test."""
+    sets = ("bird", "spider")
+    r = WARMUP + 1
+    lines = ["\\toprule",
+             row(["Aggregation weight"] + [f"\\multicolumn{{2}}{{c}}{{{SET_NAME[ds]}}}" for ds in sets]),
+             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
+             row([""] + ["EX", "$\\Delta$"] * len(sets)), "\\midrule"]
+    for name, line in WEIGHTS:
+        cells = [name]
+        for ds in sets:
+            where = f"Table of server weights (Supplementary), {SET_NAME[ds]}"
+            me, k_ = key(ds, "k2", r), key(ds, line, r)
+            cells += [run_value(d, k_, "ex", where, where)] + ([""] if line == "k2" else against_method(d, where, me, k_, "ex"))
+        lines.append(row(cells))
+    lines.append("\\bottomrule")
+    return tabular("@{}lrrrr@{}", lines)
+
+
+# Rows of the Supplementary table of warm-up schedules: (label, line, round, sets). The schedules are
+# read after ROUNDS rounds; the two pairing rules after one preference round from the pretrained
+# model, on the same samples and labels (B5, B8).
+SCHEDULES = [
+    (f"After {ROUNDS} rounds", [
+        ("$T_w = 0$", "k0", ROUNDS, ("bird", "spider")),
+        (f"$T_w = {WARMUP}$ (\\method)", "k2", ROUNDS, ("bird", "spider")),
+        (f"$T_w = {WARMUP + 1}$", "k3", ROUNDS, ("spider",)),
+    ]),
+    ("After one preference round, $T_w = 0$", [
+        ("Preference pairs from samples alone", "k0", 1, ("bird",)),
+        ("Gold SQL pairs added for questions without a correct sample", "k0gold", 1, ("bird",)),
+    ]),
+]
+
+
+def table_schedules(d: Data) -> str:
+    """Supplementary Materials: EX of the method by number of warm-up rounds after ROUNDS rounds, and
+    of one preference round from the pretrained model with and without pairs of the gold SQL query;
+    no test. A row is printed on the sets the text reads it on."""
+    sets = ("bird", "spider")
+    lines = ["\\toprule", row([""] + [SET_NAME[ds] for ds in sets]), "\\midrule"]
+    for i, (label, rows) in enumerate(SCHEDULES):
+        if i:
+            lines.append("\\addlinespace")
+        lines.append(row([f"\\multicolumn{{{1 + len(sets)}}}{{@{{}}l}}{{\\textit{{{label}}}}}"]))
+        for name, line, r, only in rows:
+            cells = [name]
+            for ds in sets:
+                where = f"Table of warm-up schedules (Supplementary), {SET_NAME[ds]}"
+                cells += [run_value(d, key(ds, line, r), "ex", where, where) if ds in only else ""]
+            lines.append(row(cells))
+    lines.append("\\bottomrule")
+    return tabular("@{}lrr@{}", lines)
 
 
 # The headline comparisons of the table of tests, in the order of its rows (by set, then model, then
@@ -1136,8 +1198,8 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
     for m, name in MODEL_NAME.items():  # the names of the models, as Table 5 prints them
         facts[f"model.{m}"] = (name, "tools/paper_numbers.py, MODEL_NAME")
     # how far the weights of the server average move EX after one preference round: the largest
-    # difference of the adapters averaged by questions or equally from the method (one sentence of
-    # Section 5.3, no table; owner, 2026-11-28)
+    # difference of the adapters averaged by questions or equally from the method (the cells of
+    # tab_weights in the Supplementary Materials)
     for ds in ("bird", "spider"):
         me = d.run(key(ds, "k2", WARMUP + 1), "text")
         other = [d.run(key(ds, line, WARMUP + 1), "text") for line in ("reaggq", "reagge")]
@@ -1463,6 +1525,8 @@ def main() -> None:
         "tab_cost": table_cost(cost),
         "tab_ablation": table_ablation(d),
         "tab_rounds": table_rounds(d),
+        "tab_schedules": table_schedules(d),
+        "tab_weights": table_weights(d),
         "tab_tests": table_tests(d),
     }
     for ds, model, la, ra, lb, rb in TEXT_DIFFS:

@@ -58,7 +58,7 @@ hai panel trong bài chính để trả lời RQ1. Nếu bản build vượt 22 
 rút theo thứ tự sau.
 
 1. Rút phân tích theo client ở 6.2.2. Giữ ý về C6, trỏ sang
-   Table S6 và nêu gọn C7, B6 sau so sánh partition.
+   Table S8 và nêu gọn C7, B6 sau so sánh partition.
 2. Chuyển chi tiết phần mềm và cấu hình triển khai của 5.5 vào Tables
    S2–S3. Giữ decoding và thông tin training seed để đọc Results.
 3. Rút thêm các dẫn chứng trùng ý ở 2.3.1. Giữ parser neural,
@@ -102,7 +102,7 @@ dạng; bảng ký hiệu ở `TERMS.md`.
 | RQ | Câu hỏi | Trả lời ở | Claims |
 |---|---|---|---|
 | RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Figs. 3–4 | A1 đến A7, C1, C2, C5 |
-| RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 và Table S6 | D1 đến D4, C6, C7, B6 |
+| RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 và Table S8 | D1 đến D4, C6, C7, B6 |
 | RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? | 6.3, Tables 5 và 4 | B1, B3, B4, B5, B9 |
 | RQ4 | How do the computation and communication costs of FedExec-SQL compare with those of FedAvg SFT? | 6.4, Table 6 | E1, E2 |
 
@@ -439,7 +439,7 @@ tái hiện.
   train trên Spider; database của train và evaluation rời nhau. Mô tả
   ba tập biến thể theo abstract của chúng (`checks/04_checks.md`, mục
   2). Không câu nào về nơi chọn setting: T và T_w là budget cố định
-  ở 4.1, mọi hàng báo global model sau round cuối, Table S4 in EX từng
+  ở 4.1, mọi hàng báo global model sau round cuối, Table S5 in EX từng
   round (owner, 2026-12-07; thay quyết định 2026-12-06; R13). Dùng:
   `li2023bird`, `yu2018spider`, `gan2021spidersyn`,
   `deng2021realistic`, `gan2021spiderdk`.
@@ -476,7 +476,7 @@ tái hiện.
   Spider-Realistic; BIRD dev, Spider test và Spider-DK chỉ có EX. Không
   định nghĩa lại EX hay hai loại incorrect. Dùng `zhong2020testsuite`.
 - 5.4.2 Cách báo kết quả. Chênh lệch điểm EX; exact McNemar test với
-  Holm correction cho các so sánh chính ở Table S5. Đây là chỗ duy nhất
+  Holm correction cho các so sánh chính ở Table S7. Đây là chỗ duy nhất
   của bài chính trỏ tới test. Dùng `mcnemar1947note`, `holm1979simple`.
 - 5.5.1 Model và prompt. Qwen2.5-Coder-1.5B-Instruct, thêm hai model
   cho RQ2; không nhắc lại khoảng kích thước (đã ở 1.1). Prompt x của
@@ -526,7 +526,7 @@ bảng; bảng mang số.
   nào tự train đạt FedAvg SFT. Dùng: A5, A7.
 - 6.1.3 Theo round, với Fig. 3. FedAvg SFT không tăng sau round thứ
   ba; từ cùng điểm xuất phát, một preference round thêm nhiều hơn một
-  SFT round nữa (BIRD +3.52 so với +0.98). Dùng: A2, A4; Table S4.
+  SFT round nữa (BIRD +3.52 so với +0.98). Dùng: A2, A4; Table S5.
 - 6.1.4 Loại lỗi thay đổi, với Fig. 4. Sau bốn round, execution error
   giảm từ 268 xuống 128 trên BIRD dev và từ 173 xuống 84 trên Spider
   test. Incorrect result tăng trên cả hai tập. Trong 268 câu BIRD dev
@@ -544,10 +544,10 @@ bảng; bảng mang số.
   BIRD dev sang thống kê sample và pair trên dữ liệu train. Trong
   Spider train, client 4 có 1,648 trong 3,479 câu hỏi trên database
   không có row. Tỷ lệ sample correct tăng ở mọi client của BIRD và
-  Spider giữa hai preference rounds (Table S6). Average lại các
+  Spider giữa hai preference rounds (Table S8). Average lại các
   adapter theo số câu hỏi hoặc với weight bằng nhau sau một preference
   round làm EX lệch tối đa 0.20 điểm trên BIRD dev và 0.52 trên Spider
-  test so với weight theo số pair. Dùng C7, C6, B6.
+  test so với weight theo số pair (Table S9). Dùng C7, C6, B6.
 - 6.2.3 Base model, với nửa dưới Table 3. Trên Spider test, gain so
   với FedAvg SFT giữ ở model nhỏ hơn (+2.10) và model họ khác (+5.40).
   Dùng D1, D2.
@@ -568,8 +568,9 @@ bảng; bảng mang số.
   khi bỏ warm-up. DK chỉ có EX. Nối ý: câu hỏi không có sample correct
   thì không cho pair (4.5); ghép gold SQL với sample incorrect cho các
   câu này thay vì warm-up làm EX giảm 2.61 điểm trên BIRD dev (không
-  warm-up, một preference round: 39.24 so với 41.85). Chỉ nêu trong
-  text, không thêm hàng vào bảng. Dùng B5, B8.
+  warm-up, một preference round: 39.24 so với 41.85). Số của các
+  schedule trên Spider test và của gold SQL pair nằm ở Table S6. Dùng
+  B5, B8.
 - 6.3.2.1 Ví dụ SQL và TS. Trong các prediction đạt EX nhưng bị suite
   loại trên Spider dev, 43/104 viết `JOIN` thành subquery khi bỏ
   warm-up, so với 16/75 khi có warm-up. Lấy ví dụ truy vấn tìm pet ID
@@ -604,7 +605,7 @@ Phải giữ:
 
 - Mỗi subsection mở bằng câu trả lời bằng chữ; chữ chỉ nêu những chênh
   lệch đáng kể và ý nghĩa của chúng.
-- Mỗi so sánh chính có test ở Table S5; claim nào cũng trong limit của
+- Mỗi so sánh chính có test ở Table S7; claim nào cũng trong limit của
   nó ở `CLAIMS.md`.
 
 ### 7 Discussion (0.7 trang, văn khoảng 2,000 ký tự, không lặp số của Results)
@@ -669,8 +670,10 @@ Phải giữ:
 
 Supplementary Materials (`supplement.tex`): S1 prompt (Fig. S1); S2
 federated setup (Table S1); S3 setting và phần mềm (Table S2, S3); S4
-execution labeling và time limit; S5 EX theo round (Table S4); S6 test
-của các so sánh chính (Table S5); S7 label ở từng client (Table S6).
+execution labeling và time limit (Table S4); S5 EX theo round (Table S5)
+và theo warm-up schedule, kèm gold SQL pair (Table S6); S6 test của các
+so sánh chính (Table S7); S7 label ở từng client (Table S8) và EX theo ba
+aggregation weight (Table S9).
 Đưa diễn biến loại lỗi theo round vào Supplementary khi rút Fig. 4 về
 hai panel sau bốn round.
 

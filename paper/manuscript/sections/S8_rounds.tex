@@ -26,3 +26,20 @@ each segment. Round~0 is the pretrained model, \method{} continues from
 FedAvg SFT after round~\setting{rounds.warmup}, and FedAvg SFT has a
 fifth round on Spider test only.}\label{fig:errors-rounds}
 \end{figure}
+
+Table~\ref{tab:schedules} gives the EX of the warm-up schedules and of
+the two pairing rules compared in Section~\ref{sec:ablation} of the main
+paper.
+
+\begin{table}[!ht]
+\centering
+\caption{EX (\%) of \method{} by number of warm-up rounds $T_w$ after
+\setting{rounds.total} rounds (top), and after one preference round from
+the pretrained model, with preference pairs from the samples alone or
+with pairs of the gold SQL query and an incorrect sample added for
+questions without a correct sample, on the same samples and labels
+(bottom). An empty cell marks a row not reported on that
+benchmark.}\label{tab:schedules}
+\footnotesize
+\input{generated/tab_schedules}
+\end{table}

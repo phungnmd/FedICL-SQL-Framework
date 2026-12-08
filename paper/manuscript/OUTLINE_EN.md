@@ -67,7 +67,7 @@ figures and tables. Fig. 4 keeps its two panels in the main paper to
 answer RQ1. If the build exceeds 22 pages, cut in this order.
 
 1. Cut the per-client analysis in 6.2.2. Keep the point on C6, point to
-   Table S6, and state C7 and B6 briefly after the partition comparison.
+   Table S8, and state C7 and B6 briefly after the partition comparison.
 2. Move the software and deployment details of 5.5 into Tables S2–S3.
    Keep decoding and the training seed, which the Results need.
 3. Cut further overlapping citations in 2.3.1. Keep neural parsers,
@@ -116,7 +116,7 @@ keep their form; the table of symbols is in `TERMS.md`.
 | RQ | Question | Answered in | Claims |
 |---|---|---|---|
 | RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Figs. 3–4 | A1 to A7, C1, C2, C5 |
-| RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 and Table S6 | D1 to D4, C6, C7, B6 |
+| RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 and Table S8 | D1 to D4, C6, C7, B6 |
 | RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? | 6.3, Tables 5 and 4 | B1, B3, B4, B5, B9 |
 | RQ4 | How do the computation and communication costs of FedExec-SQL compare with those of FedAvg SFT? | 6.4, Table 6 | E1, E2 |
 
@@ -480,7 +480,7 @@ reproduce it.
   disjoint. The three variant sets are described as their abstracts
   describe them (`checks/04_checks.md`, section 2). No sentence on
   where settings were chosen: T and T_w are a fixed budget in 4.1,
-  every row reports the global model after the last round, Table S4
+  every row reports the global model after the last round, Table S5
   prints EX per round (owner, 2026-12-07; replaces the 2026-12-06
   decision; R13). Uses: `li2023bird`,
   `yu2018spider`, `gan2021spidersyn`, `deng2021realistic`,
@@ -501,7 +501,7 @@ reproduce it.
   existing federated Text-to-SQL work trains (Zhang et al. fine-tune
   with FedAvg, no preference stage); its first two rounds are the
   method's warm-up rounds; on Spider it has a fifth round (Fig. 3,
-  Table S4). They share model, adapter, prompt and decoding. Three
+  Table S5). They share model, adapter, prompt and decoding. Three
   epochs for local and centralized SFT. The control at the
   preference-round settings belongs to 6.3.1. Uses `zhang2023fl4sp`,
   `mcmahan2017fedavg`, `li2020fedprox`, `ye2024openfedllm`.
@@ -521,7 +521,7 @@ reproduce it.
   only. EX and the two kinds of incorrect output are not defined again.
   Uses `zhong2020testsuite`.
 - 5.4.2 Reporting. Differences in EX points; exact McNemar tests with
-  the Holm correction for the main comparisons, in Table S5. The only
+  the Holm correction for the main comparisons, in Table S7. The only
   place in the main paper that points to the tests. Uses
   `mcnemar1947note`, `holm1979simple`.
 - 5.5.1 Model and prompt. Qwen2.5-Coder-1.5B-Instruct, plus two models
@@ -575,7 +575,7 @@ tables; the tables carry the numbers.
 - 6.1.3 By round, with Fig. 3. FedAvg SFT stops improving after the
   third round; from the same starting point, one preference round adds
   more than one more SFT round (BIRD +3.52 against +0.98). Uses: A2,
-  A4; Table S4.
+  A4; Table S5.
 - 6.1.4 Which errors change, with Fig. 4. After four rounds, execution
   errors fall from 268 to 128 on BIRD dev and from 173 to 84 on Spider
   test. Incorrect results rise on both sets. Of the 268 BIRD dev
@@ -593,11 +593,11 @@ tables; the tables carry the numbers.
   BIRD dev to statistics of samples and pairs on the training data. In
   Spider train, client 4 has 1,648 of 3,479 questions on databases
   without rows. The share of correct samples rises at every client of
-  BIRD and Spider between the two preference rounds (Table S6).
+  BIRD and Spider between the two preference rounds (Table S8).
   Re-averaging the adapters by question count or with equal weights
   after one preference round moves EX by at most 0.20 points on BIRD
-  dev and 0.52 on Spider test against pair-count weights. Uses C7, C6,
-  B6.
+  dev and 0.52 on Spider test against pair-count weights (Table S9).
+  Uses C7, C6, B6.
 - 6.2.3 Base models, with the bottom half of Table 3. On Spider test,
   the gain over FedAvg SFT holds for a smaller model (+2.10) and a model
   of another family (+5.40). Uses D1, D2.
@@ -620,8 +620,8 @@ tables; the tables carry the numbers.
   Link: questions without a correct sample yield no pair (4.5); pairing
   the gold SQL with an incorrect sample for them, instead of warm-up,
   lowers EX by 2.61 points on BIRD dev (no warm-up, one preference
-  round: 39.24 against 41.85). In the text only, no new table row.
-  Uses B5, B8.
+  round: 39.24 against 41.85). The values of the schedules on Spider
+  test and of the gold SQL pairs are in Table S6. Uses B5, B8.
 - 6.3.2.1 An SQL example and TS. Among predictions correct under EX but
   rejected by the suite on Spider dev, 43/104 write a `JOIN` as a
   subquery without warm-up, against 16/75 with warm-up. Take the v1
@@ -660,7 +660,7 @@ Must keep:
 
 - Each subsection opens with the answer in words; the text states only
   the meaningful differences and what they mean.
-- Each main comparison has its test in Table S5; every claim stays
+- Each main comparison has its test in Table S7; every claim stays
   within its limit in `CLAIMS.md`.
 
 ### 7 Discussion (0.7 pages, about 2,000 characters of prose, no numbers repeated from the Results)
@@ -729,9 +729,10 @@ Numbered in order of first mention.
 
 Supplementary Materials (`supplement.tex`): S1 prompt (Fig. S1); S2
 federated setups (Table S1); S3 settings and software (Tables S2, S3);
-S4 execution labeling and time limits; S5 EX by round (Table S4); S6
-tests of the main comparisons (Table S5); S7 labels at each client
-(Table S6). Move the change of error types by round into the
+S4 execution labeling and time limits (Table S4); S5 EX by round
+(Table S5) and by warm-up schedule, with gold SQL pairs (Table S6); S6
+tests of the main comparisons (Table S7); S7 labels at each client
+(Table S8) and EX under three aggregation weights (Table S9). Move the change of error types by round into the
 Supplementary when Fig. 4 is reduced to two panels after four rounds.
 
 ## 6. Open
