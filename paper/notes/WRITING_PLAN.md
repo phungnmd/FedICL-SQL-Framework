@@ -13,9 +13,10 @@ drafts and revises each section, from its
 lines of the outline and a prompt of the main session. The main session
 writes no sentence of the paper: it keeps the outline, the build, the
 tools and the notes, reviews each draft (`AGENTS.md`, Writing) and
-sends the writer its fixes as a prompt. An isolated `cold-session` on
-Opus reads the PDF of a finished section or of a full draft, and a
-helper on Opus may run the cited-work audit.
+sends the writer its fixes as a prompt. The main session reads each
+finished section in the PDF itself. An isolated `cold-session` on Opus
+reads the PDF only when the owner asks for a cold read (owner,
+2026-12-08), and a helper on Opus may run the cited-work audit.
 
 The plan comes before the text. `OUTLINE.md` holds the page budget and,
 for each section, its goal, the numbered steps of its argument (what
@@ -34,12 +35,16 @@ against section 3 of this file and `WRITING_GUIDES.md`, and checks it
 against section 4, `TERMS.md` and the sections already written; its
 findings pass the gate (section 4), and it sends the writer one prompt
 with the fixes the gate keeps, and reads again after each revision.
-Before `OUTLINE.md` marks the section written, a cold read of its pages
-against the advisor's guides runs (`cold-session` with
-`-t guides`, two sessions; prompts in `paper/notes/cold_read/prompts/`,
-the guide digests beside the guides in `mentor-guideline-feedback/thamkhao/`) and its findings pass the same gate
-and are placed. It runs once per section; it runs again only after a
-fix that changes the argument (a major point), not after each revision.
+A cold read is not a step of this loop: it runs when the owner asks for
+one (`cold-session`, two sessions; `-t guides` for a read against the
+advisor's guides, `-t guides_full` when every section is written;
+prompts in `paper/notes/cold_read/prompts/`, the guide digests beside
+the guides in `mentor-guideline-feedback/thamkhao/`), and its findings
+pass the same gate. Because the writer takes the wording of a prompt
+and of the outline into the text, the main session reads a rewritten
+part as a reader who has not seen its own prompt: against the tables,
+`CLAIMS.md`, the sections around it and the example papers, not against
+the frame it wrote.
 The paper is complete before it is trimmed.
 
 ## 2. Sources of a section
@@ -111,7 +116,7 @@ response to reviewers, not for writing.
 | Overlap | `make overlap` | five or more words in a row shared with CodeLutra, OpenFedLLM or an example paper, other than a stock phrase or a name |
 | Claims | each claim of the section beside its row of `CLAIMS.md` | a false sentence; a claim beyond its evidence or limit |
 | Cited work | each sentence about a cited paper and each cell of Table 1 beside its fact row | a statement without a fact row |
-| Cold read | `cold-session` skill on the PDF, two independent sessions (`-n 2`): a section when it is finished (`-t guides`, against the advisor's guides), the full draft before sending | nothing; each point passes the gate below, and is weighed against `JOURNAL_BAR.md`, since the simulated reviewers are stricter than CMC |
+| Cold read | `cold-session` skill on the PDF, two independent sessions (`-n 2`), only when the owner asks for one: a section (`-t guides`), the complete draft (`-t guides_full`), a referee read (`-t review`) | nothing; each point passes the gate below, and is weighed against `JOURNAL_BAR.md`, since the simulated reviewers are stricter than CMC |
 | Submission | `make submit` | a placeholder or a guess |
 
 The gate. A finding reaches the writer only through it, whether it

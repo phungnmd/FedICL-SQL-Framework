@@ -205,7 +205,8 @@ deviate.
   An instruction, sentence or formula handed to whoever writes the text
   is checked the same way before it is handed over. A finding reaches
   the writer only through the gate of `paper/notes/WRITING_PLAN.md`,
-  section 4; a cold read runs two independent sessions.
+  section 4. The main session does this reading itself; a cold read
+  (two independent sessions) runs only when the owner asks for one.
 - The paper argues its case: it leads with what the method does, on the
   measure where the effect shows. A limit decides which claim is made;
   it does not become a hedge inside the sentence. Limitations are one
