@@ -501,55 +501,24 @@ its log say whether the second runs 4 at a time cost them.
    ```
 
 7. The label time on the BIRD clients (owner, 2026-12-08; CPU only,
-   `fedicl-sql` `18fc826d`, pushed). The label step of the two BIRD
+   `fedicl-sql` `cd261524`, pushed). The label step of the two BIRD
    preference rounds took 159 and 168 minutes on 16 workers, against 3
-   minutes on Spider for about as many samples. Four lines, in order;
-   7b costs nothing, 7c and 7d run SQL on the BIRD train databases and
-   write only under `audits/protocol_v2/label_budget_probe/`. A wall
-   time of 7c or 7d means something only while no round is labeling
-   (a preference round of the seed blocks uses the same processors);
-   the SQL seconds and the label counts do not depend on that. No round
-   reads the output, and the labels of the paper stay those of the 30 s
-   budget.
-
-   7a. Pull the script.
-
-   ```powershell
-   & { $ErrorActionPreference='Stop'; git fetch origin; if ($LASTEXITCODE -ne 0) { throw 'git fetch failed' }; git merge --ff-only origin/main; if ($LASTEXITCODE -ne 0) { throw 'git merge failed' } }
-   ```
-
-   7b. What the rounds themselves logged (read-only, seconds): the
-   lines `SQL budget, this call: ...` of the BIRD tasks give the SQL
-   that met the budget, the second runs and the seconds spent in runs
-   alone. Send back the lines of the `bird_k2` rounds.
+   minutes on Spider for about as many samples. One line: it pulls,
+   publishes the `SQL budget, this call` lines that the BIRD tasks
+   wrote to the queue logs (what the rounds themselves spent in SQL
+   that met the budget and in second runs), then labels the stored
+   samples of preference round 1 again at 30 s (the budget of the
+   round; at most about 2.7 h, estimate) and at 5 s (shorter,
+   estimate), and publishes each summary when it is done. It writes
+   only under `audits/protocol_v2/label_budget_probe/`; no round reads
+   that, and the labels of the paper stay those of the 30 s budget. A
+   rerun of the same line continues and publishes nothing twice. The
+   wall time means something only while no round is labeling on the
+   same machine; the SQL seconds and the label counts do not depend on
+   that.
 
    ```powershell
-   & { $ErrorActionPreference='Stop'; $hits = Get-ChildItem -Path '.queue_state\logs' -Recurse -Filter '*.log' | Where-Object { $_.FullName -match 'bird' } | Select-String -Pattern 'SQL budget, this call'; if (-not $hits) { throw 'no SQL budget line in the BIRD task logs' }; $hits | ForEach-Object { "$($_.Path): $($_.Line)" } }
-   ```
-
-   7c. The samples of preference round 1 labeled again at the budget
-   the round used, 30 s (at most about 2.7 h, estimate: the round
-   itself took 159 minutes with training alongside). It shows where the
-   time goes on free processors.
-
-   ```powershell
-   & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $env:CUDA_VISIBLE_DEVICES=''; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; uv run --no-sync python -m scripts.label_budget_probe --src audits/protocol_v2/fedpref_bird_sftr2_p2_ddl_alpha01_s0 --round 1 --policy fa758a98597fb45c --dataset-profile bird_with_evidence --split-dir processed_data/protocol_v2/BIRD/original_train9428_dev1534/federated/alpha_0.1/k5 --budget 30 --score-workers 16; if ($LASTEXITCODE -ne 0) { throw 'label budget probe failed' } }
-   ```
-
-   7d. The same at 5 s (shorter than 7c, estimate): the time, and how
-   many labels and question kinds differ from the stored ones.
-
-   ```powershell
-   & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $env:CUDA_VISIBLE_DEVICES=''; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; uv run --no-sync python -m scripts.label_budget_probe --src audits/protocol_v2/fedpref_bird_sftr2_p2_ddl_alpha01_s0 --round 1 --policy fa758a98597fb45c --dataset-profile bird_with_evidence --split-dir processed_data/protocol_v2/BIRD/original_train9428_dev1534/federated/alpha_0.1/k5 --budget 5 --score-workers 16; if ($LASTEXITCODE -ne 0) { throw 'label budget probe failed' } }
-   ```
-
-   Each prints three closing lines (`budget ... s: ...`, the question
-   kinds stored and under the probe) and `DONE label budget probe`;
-   a rerun of the same line continues. Send back those lines, or
-   publish the two summaries:
-
-   ```powershell
-   & { $ErrorActionPreference='Stop'; git add 'audits/protocol_v2/label_budget_probe/*/summary.json' 'audits/protocol_v2/label_budget_probe/*/calls.jsonl'; if ($LASTEXITCODE -ne 0) { throw 'git add failed' }; git commit -m 'results: label budget probe on the BIRD clients, round 1, 30 s and 5 s'; if ($LASTEXITCODE -ne 0) { throw 'git commit failed' }; git push origin main; if ($LASTEXITCODE -ne 0) { throw 'git push failed' } }
+   & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $env:CUDA_VISIBLE_DEVICES=''; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; git fetch origin; if ($LASTEXITCODE -ne 0) { throw 'git fetch failed' }; git merge --ff-only origin/main; if ($LASTEXITCODE -ne 0) { throw 'git merge failed' }; $dir='audits/protocol_v2/label_budget_probe'; New-Item -ItemType Directory -Force -Path $dir | Out-Null; $lines="$dir/bird_round_sql_budget_lines.txt"; if (-not (Test-Path $lines)) { $hits = Get-ChildItem -Path '.queue_state\logs' -Recurse -Filter '*.log' | Where-Object { $_.FullName -match 'bird' } | Select-String -Pattern 'SQL budget, this call'; if ($hits) { $hits | ForEach-Object { "$($_.Path): $($_.Line)" } | Set-Content -Encoding utf8 -Path $lines; uv run --no-sync python -m scripts.publish_results --message 'results: SQL budget lines of the BIRD task logs' --paths $lines; if ($LASTEXITCODE -ne 0) { throw 'publication of the log lines failed' } } else { Write-Host 'no SQL budget line in the BIRD task logs' } }; foreach ($b in 30, 5) { uv run --no-sync python -m scripts.label_budget_probe --src audits/protocol_v2/fedpref_bird_sftr2_p2_ddl_alpha01_s0 --round 1 --policy fa758a98597fb45c --dataset-profile bird_with_evidence --split-dir processed_data/protocol_v2/BIRD/original_train9428_dev1534/federated/alpha_0.1/k5 --budget $b --score-workers 16 --publish; if ($LASTEXITCODE -ne 0) { throw "label budget probe at $b s failed" } } }
    ```
 
 ## Running and queued

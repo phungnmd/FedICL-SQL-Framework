@@ -4,6 +4,32 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: cost tables per client; label budget probe for the server
+
+- Cost tables (owner: "đổi đơn vị bảng ngay"): Table 6 and Table S5
+  print mean minutes of one client, the sums over the five clients
+  divided by five, as LESFT (average client latency) and FedCO (time of
+  one round) report cost; a federation runs its clients in parallel, so
+  the sums made the cost look five times a client's. BIRD: FedAvg SFT
+  round 34.6 GPU minutes; preference rounds 62.0 and 44.6 GPU minutes
+  and 31.9 and 33.7 labeling minutes; over 4 rounds 138.4 against
+  175.8 (+27%, unchanged). Spider: 24.7; 40.1 and 21.3; labeling 0.6
+  and 0.5; 98.8 against 110.8 (+12%).
+- Label time on BIRD (owner asked how to judge 159 and 168 minutes a
+  round against 3 on Spider). Read from the committed round records:
+  few samples met the budget (21 of 20,110 at client 1 and 70 of 15,950
+  at client 2 in round 1), the labels of later clients run in the
+  background while earlier clients train, and a query that meets the
+  budget short of CPU is run again alone with every other worker
+  stopped. Which of these carries the time is not measured yet.
+  `fedicl-sql` `cd261524`: `scripts/label_budget_probe.py` labels the
+  stored samples of a round again under a chosen budget (CPU only, its
+  own root, no round reads it) and publishes its summary; the command
+  is step 7 of `PIPELINE_NEXT.md` (30 s and 5 s on preference round 1,
+  and the `SQL budget` lines of the BIRD task logs). The rewrite of
+  6.4.2 (three steps of a preference round, why the BIRD label time is
+  what it is) waits for these numbers.
+
 ## 2026-12-08: references in the journal's form; Lorar stays out; exact match read from the committed predictions
 
 - References (commit `4b69578`): sentence-case titles with the word

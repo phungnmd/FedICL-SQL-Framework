@@ -667,6 +667,8 @@ def cost_facts() -> dict:
                     raise SystemExit(f"{ds} preference round {r}: a client trained in more than one call")
             out[f"cost.{ds}.pref{r}.sample"], out[f"cost.{ds}.pref{r}.label"], out[f"cost.{ds}.pref{r}.train"] = gen, lab, train
             stats = [c["pair_stats"] for c in rec["clients"].values()]
+            if out.setdefault(f"cost.{ds}.clients", len(stats)) != len(stats):
+                raise SystemExit(f"{ds}: the preference rounds differ in their number of clients")
             out[f"cost.{ds}.pref{r}.pairs"] = sum(s["pairs"] for s in stats)
             out[f"cost.{ds}.pref{r}.questions"] = sum(s["questions"] for s in stats)
             # a question with correct and incorrect samples yields pairs unless its database holds no rows
@@ -1006,37 +1008,61 @@ def minutes_of_steps(steps: list[float]) -> list[str]:
     return [str(x) for x in whole]
 
 
+def cost_clients(c: dict, ds: str) -> int:
+    """The clients of the main setup of `ds`, whose times the cost tables average."""
+    return c[f"cost.{ds}.clients"]
+
+
+def client_minutes(seconds: float, clients: int) -> float:
+    """Mean minutes of one client, to one decimal: the seconds summed over the clients of a
+    round (they ran one after another on one card), over the number of clients."""
+    return round(seconds / 60 / clients, 1)
+
+
+def cost_rows(c: dict, ds: str) -> dict:
+    """The times of the cost tables for `ds`, in mean minutes of one client. A total is the sum
+    of the cells printed beside it, so that a reader who adds them gets it."""
+    k = cost_clients(c, ds)
+    sft = client_minutes(c[f"cost.{ds}.sft.train"], k)
+    rounds = []
+    for r in range(1, ROUNDS - WARMUP + 1):
+        s, la, tr = (client_minutes(c[f"cost.{ds}.pref{r}.{k_}"], k) for k_ in ("sample", "label", "train"))
+        rounds.append({"sample": s, "train": tr, "gpu": round(s + tr, 1), "label": la})
+    return {"sft": sft, "rounds": rounds,
+            "fedavg_gpu": round(ROUNDS * sft, 1),
+            "method_gpu": round(WARMUP * sft + sum(x["gpu"] for x in rounds), 1),
+            "method_label": round(sum(x["label"] for x in rounds), 1)}
+
+
 def table_cost(c: dict) -> str:
-    """Table 8: what the clients train on in a round (questions; in a preference round the
-    questions that yield pairs, and the pairs) and its time by step. Sampling and training run on
-    the GPU and have a total; the labels are SQL executed on the CPU and stand apart (owner,
-    2026-11-27). The label time is the elapsed time of that step, run on the threads of
-    `\\setting{pref.label_threads}`, not CPU time. What a client sends, one adapter in every round,
-    is the same in both setups and its caption states it once (`\\fact{cost.bird.adapter_mb}`)."""
+    """The cost by round (Supplementary Materials): what the clients train on in a round
+    (questions; in a preference round the questions that yield pairs, and the pairs; all clients
+    together) and its time by step, in mean minutes of one client (owner, 2026-12-08: a
+    federation runs its clients in parallel, so the unit is a client, not the sum over the
+    clients that ran one after another on one card). Sampling and training run on the GPU and
+    have a total; the labels are SQL executed on the CPU and stand apart (owner, 2026-11-27).
+    The label time is the elapsed time of that step, run on the threads of
+    `\\setting{pref.label_threads}`, not CPU time."""
     if c["cost.bird.adapter_bytes"] != c["cost.spider.adapter_bytes"]:
-        raise SystemExit("the adapters of the two setups differ in size; the caption of Table 8 states one")
+        raise SystemExit("the adapters of the two setups differ in size; the text states one")
     lines = ["\\toprule",
-             row(["", "", "\\multicolumn{2}{c}{Trained on}", "\\multicolumn{3}{c}{GPU minutes}", "Labeling"]),
+             row(["", "", "\\multicolumn{2}{c}{Trained on}", "\\multicolumn{3}{c}{GPU minutes per client}",
+                  "Labeling"]),
              "\\cmidrule(lr){3-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-8}",
-             row(["Client data", "Round", "Questions", "Pairs", "Sampling", "Training", "Total", "Minutes"]),
+             row(["Client data", "Round", "Questions", "Pairs", "Sampling", "Training", "Total", "Minutes per client"]),
              "\\midrule"]
+    f1 = lambda v: f"{v:.1f}"  # noqa: E731
     for i, ds in enumerate(("bird", "spider")):
-        t = c[f"cost.{ds}.sft.train"]
-        gpu, label = [], []
+        t = cost_rows(c, ds)
         lines.append(row([TRAIN_NAME[ds] + " train", "FedAvg SFT round", count(c[f"cost.{ds}.pref1.questions"]), "",
-                          "", minutes(t), minutes(t), ""]))
-        for r in range(1, ROUNDS - WARMUP + 1):
-            s, la, tr = (c[f"cost.{ds}.pref{r}.{k_}"] for k_ in ("sample", "label", "train"))
+                          "", f1(t["sft"]), f1(t["sft"]), ""]))
+        for r, x in enumerate(t["rounds"], 1):
             lines.append(row(["", f"Preference round {r}", count(c[f"cost.{ds}.pref{r}.paired"]),
-                              count(c[f"cost.{ds}.pref{r}.pairs"]), *minutes_of_steps([s, tr]),
-                              minutes(s + tr), minutes(la)]))
-            gpu.append(int(minutes(s + tr)))
-            label.append(int(minutes(la)))
-        # the whole training: sums of the minutes printed above, as the facts cost.*.gpu_total
-        sft = int(minutes(t))
+                              count(c[f"cost.{ds}.pref{r}.pairs"]), f1(x["sample"]), f1(x["train"]), f1(x["gpu"]),
+                              f1(x["label"])]))
         lines += ["\\addlinespace",
-                  row(["", f"{ROUNDS} rounds, FedAvg SFT", "", "", "", "", str(ROUNDS * sft), ""]),
-                  row(["", f"{ROUNDS} rounds, \\method", "", "", "", "", str(WARMUP * sft + sum(gpu)), str(sum(label))])]
+                  row(["", f"{ROUNDS} rounds, FedAvg SFT", "", "", "", "", f1(t["fedavg_gpu"]), ""]),
+                  row(["", f"{ROUNDS} rounds, \\method", "", "", "", "", f1(t["method_gpu"]), f1(t["method_label"])])]
         if i == 0:
             lines.append("\\midrule")
     lines.append("\\bottomrule")
@@ -1044,17 +1070,16 @@ def table_cost(c: dict) -> str:
 
 
 def table_cost_totals(c: dict) -> str:
-    """Table 6 of the main paper: the GPU minutes of the whole training (sampling and training,
-    summed over the clients of every round) for FedAvg SFT and for the method, and the minutes of
-    the labeling step, which runs on the CPU and stands apart. The rows by round, with what the
+    """Table 6 of the main paper: the GPU minutes of the whole training (sampling and training)
+    for FedAvg SFT and for the method, and the minutes of the labeling step, which runs on the
+    CPU and stands apart, in mean minutes of one client. The rows by round, with what the
     clients train on, are `table_cost` in the Supplementary Materials (owner, 2026-12-08)."""
-    lines = ["\\toprule", row(["Client data", "Method", "GPU minutes", "Labeling minutes"]), "\\midrule"]
+    lines = ["\\toprule", row(["Client data", "Method", "GPU minutes per client", "Labeling minutes per client"]),
+             "\\midrule"]
     for i, ds in enumerate(("bird", "spider")):
-        sft = int(minutes(c[f"cost.{ds}.sft.train"]))
-        gpu = [int(minutes(c[f"cost.{ds}.pref{r}.sample"] + c[f"cost.{ds}.pref{r}.train"])) for r in range(1, ROUNDS - WARMUP + 1)]
-        label = [int(minutes(c[f"cost.{ds}.pref{r}.label"])) for r in range(1, ROUNDS - WARMUP + 1)]
-        lines += [row([TRAIN_NAME[ds] + " train", "FedAvg SFT", str(ROUNDS * sft), ""]),
-                  row(["", "\\method", str(WARMUP * sft + sum(gpu)), str(sum(label))])]
+        t = cost_rows(c, ds)
+        lines += [row([TRAIN_NAME[ds] + " train", "FedAvg SFT", f"{t['fedavg_gpu']:.1f}", ""]),
+                  row(["", "\\method", f"{t['method_gpu']:.1f}", f"{t['method_label']:.1f}"])]
         if i == 0:
             lines.append("\\midrule")
     lines.append("\\bottomrule")
@@ -1196,12 +1221,22 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
         # what the method adds to the GPU time of FedAvg SFT over the same rounds, in percent
         extra = 100 * ((WARMUP * sft + pref) / (ROUNDS * sft) - 1)
         facts[f"cost.{ds}.k2.gpu_extra_pct"] = (f"{extra:.0f}", "the GPU totals of Table 8")
+        # the same per client, as the cost tables print them (mean minutes of one client)
+        t = cost_rows(cost, ds)
+        src_client = "the cost tables: mean minutes of one client"
+        facts[f"cost.{ds}.fedavg{ROUNDS}.gpu_client"] = (f"{t['fedavg_gpu']:.1f}", src_client)
+        facts[f"cost.{ds}.k2.gpu_client"] = (f"{t['method_gpu']:.1f}", src_client)
+        facts[f"cost.{ds}.k2.label_client"] = (f"{t['method_label']:.1f}", src_client)
+        for r, x in enumerate(t["rounds"], 1):
+            facts[f"cost.{ds}.pref{r}.label_client"] = (f"{x['label']:.1f}", src_client)
+        if abs(100 * (t["method_gpu"] / t["fedavg_gpu"] - 1) - extra) > 0.5:
+            raise SystemExit(f"{ds}: the per-client GPU minutes do not give the printed percentage")
         # labeling minutes over the preference rounds, the sum Table 8 prints; never added to GPU minutes
         facts[f"cost.{ds}.k2.label_total"] = (
             sum(int(minutes(cost[f"cost.{ds}.pref{r}.label"])) for r in range(1, ROUNDS - WARMUP + 1)),
             "sum of the labeling minutes of Table 8")
     for k_, v in cost.items():
-        if k_.endswith(".rounds"):
+        if k_.endswith(".rounds") or k_.endswith(".clients"):
             continue
         if k_.endswith("adapter_bytes"):
             facts[k_.replace("adapter_bytes", "adapter_mb")] = (f"{v / 1e6:.1f}", "round record, communication_bytes")

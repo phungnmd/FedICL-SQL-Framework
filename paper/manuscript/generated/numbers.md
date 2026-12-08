@@ -1146,13 +1146,17 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{clients.spider.rft.error_fall_min}` | 2.9 | client pairs_stats of fedpref_sftr2_ddlrows_alpha01_s0, dpo/round_1, dpo/round_2, rft/round_2 |
 | `\fact{cost.adapter_pct}` | 2.4 | audits/protocol_v2/model_size (scripts/model_size.py); round record, communication_bytes |
 | `\fact{cost.bird.adapter_mb}` | 73.9 | round record, communication_bytes |
+| `\fact{cost.bird.fedavg4.gpu_client}` | 138.4 | the cost tables: mean minutes of one client |
 | `\fact{cost.bird.fedavg4.gpu_total}` | 692 | sum of the GPU minutes of Table 8 |
+| `\fact{cost.bird.k2.gpu_client}` | 175.8 | the cost tables: mean minutes of one client |
 | `\fact{cost.bird.k2.gpu_extra_pct}` | 27 | the GPU totals of Table 8 |
 | `\fact{cost.bird.k2.gpu_total}` | 879 | sum of the GPU minutes of Table 8 |
+| `\fact{cost.bird.k2.label_client}` | 65.6 | the cost tables: mean minutes of one client |
 | `\fact{cost.bird.k2.label_total}` | 327 | sum of the labeling minutes of Table 8 |
 | `\fact{cost.bird.pref1.all_correct}` | 416 | round record, pair_stats |
 | `\fact{cost.bird.pref1.gpu_min}` | 310 | round records and queue logs |
 | `\fact{cost.bird.pref1.gpu_ratio}` | 1.8 | round records and queue logs |
+| `\fact{cost.bird.pref1.label_client}` | 31.9 | the cost tables: mean minutes of one client |
 | `\fact{cost.bird.pref1.label_min}` | 159 | round records and queue logs |
 | `\fact{cost.bird.pref1.paired}` | 5877 | round record, pair_stats |
 | `\fact{cost.bird.pref1.paired_pct}` | 62.3 | round record, pair_stats |
@@ -1163,6 +1167,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{cost.bird.pref2.all_correct}` | 3016 | round record, pair_stats |
 | `\fact{cost.bird.pref2.gpu_min}` | 223 | round records and queue logs |
 | `\fact{cost.bird.pref2.gpu_ratio}` | 1.3 | round records and queue logs |
+| `\fact{cost.bird.pref2.label_client}` | 33.7 | the cost tables: mean minutes of one client |
 | `\fact{cost.bird.pref2.label_min}` | 168 | round records and queue logs |
 | `\fact{cost.bird.pref2.paired}` | 3533 | round record, pair_stats |
 | `\fact{cost.bird.pref2.paired_pct}` | 37.5 | round record, pair_stats |
@@ -1174,14 +1179,18 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{cost.model_mb}` | 3{,}087.4 | audits/protocol_v2/model_size (scripts/model_size.py) |
 | `\fact{cost.model_params}` | 1.54 billion | audits/protocol_v2/model_size (scripts/model_size.py) |
 | `\fact{cost.spider.adapter_mb}` | 73.9 | round record, communication_bytes |
+| `\fact{cost.spider.fedavg4.gpu_client}` | 98.8 | the cost tables: mean minutes of one client |
 | `\fact{cost.spider.fedavg4.gpu_total}` | 496 | sum of the GPU minutes of Table 8 |
 | `\fact{cost.spider.fedavg5.gpu_total}` | 620 | sum of the GPU minutes of Table 8 |
+| `\fact{cost.spider.k2.gpu_client}` | 110.8 | the cost tables: mean minutes of one client |
 | `\fact{cost.spider.k2.gpu_extra_pct}` | 12 | the GPU totals of Table 8 |
 | `\fact{cost.spider.k2.gpu_total}` | 555 | sum of the GPU minutes of Table 8 |
+| `\fact{cost.spider.k2.label_client}` | 1.1 | the cost tables: mean minutes of one client |
 | `\fact{cost.spider.k2.label_total}` | 6 | sum of the labeling minutes of Table 8 |
 | `\fact{cost.spider.pref1.all_correct}` | 2327 | round record, pair_stats |
 | `\fact{cost.spider.pref1.gpu_min}` | 201 | round records and queue logs |
 | `\fact{cost.spider.pref1.gpu_ratio}` | 1.6 | round records and queue logs |
+| `\fact{cost.spider.pref1.label_client}` | 0.6 | the cost tables: mean minutes of one client |
 | `\fact{cost.spider.pref1.label_min}` | 3 | round records and queue logs |
 | `\fact{cost.spider.pref1.paired}` | 4013 | round record, pair_stats |
 | `\fact{cost.spider.pref1.paired_pct}` | 46.3 | round record, pair_stats |
@@ -1192,6 +1201,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{cost.spider.pref2.all_correct}` | 4623 | round record, pair_stats |
 | `\fact{cost.spider.pref2.gpu_min}` | 106 | round records and queue logs |
 | `\fact{cost.spider.pref2.gpu_ratio}` | 0.9 | round records and queue logs |
+| `\fact{cost.spider.pref2.label_client}` | 0.5 | the cost tables: mean minutes of one client |
 | `\fact{cost.spider.pref2.label_min}` | 3 | round records and queue logs |
 | `\fact{cost.spider.pref2.paired}` | 1677 | round record, pair_stats |
 | `\fact{cost.spider.pref2.paired_pct}` | 19.4 | round record, pair_stats |
