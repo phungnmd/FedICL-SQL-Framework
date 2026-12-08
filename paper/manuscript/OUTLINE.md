@@ -156,7 +156,7 @@ khi lượt đọc toàn bài thấy 26 ý bị nói nhiều lần.
 | Câu hỏi trên database không có row thì không cho pair | 4.4 (một câu), Section S4 | client 4 của Spider train ở 6.2.2; số các client khác ở Section S7 |
 | TS kiểm tra gì | 5.4 | trỏ |
 | Warm-up trên các tập Spider: TS cao hơn; EX trên Spider test ngang | 6.3.2 với Table 4 | 7.2 diễn giải vai trò của warm-up, không nhắc lại EX trên Spider |
-| Centralized SFT sát FedAvg SFT; method cao hơn nó | 6.1.2 | abstract và contribution 3; 7.3 nêu cách đọc trong một vế |
+| Centralized SFT sát FedAvg SFT; method cao hơn nó | 6.1.2 (số, và cách đọc: execution label tính ở client thêm nhiều hơn việc gộp gold SQL) | một vế ở abstract; contribution 3; 7.3 dựa trên cách đọc, không nhắc số; 8 như bài học thứ hai |
 | Bỏ NLL term thì preference round đầu trên Spider test rơi dưới điểm xuất phát | 6.3.3 | không ở Section 7 |
 | Optimizer, schedule, version phần mềm, cách chia partition | Table S1 đến S3, Section S2 | mỗi thứ một câu ở 5.2 và 5.5 |
 | Thời gian là tổng qua các client chạy lần lượt | caption của Table 6 | không lặp ở 6.4 |
@@ -164,35 +164,40 @@ khi lượt đọc toàn bài thấy 26 ý bị nói nhiều lần.
 | Supervision theo client (label, số pair) | 6.2.2 | 7.1 dùng trong một vế, không kể lại; bảng ở Section S4 và S7 |
 | Method so với preference round tại một site | 6.3.5 (số, kể từ phía method) | 7.3 diễn giải, không nhắc lại số |
 | Round thứ năm của FedAvg SFT trên Spider | 6.1.3 (EX), 6.4.2 (GPU time) | một vế ở 5.3 |
-| Next steps | 7.4 (bốn hướng về federation và objective) | 8 kết bằng một hướng khác, rút từ kết quả của bài: label trên nhiều nội dung database |
+| Next steps | 7.4 (bốn hướng về federation và objective) | 8 nêu một hướng khác, rút từ kết quả của bài (label trên nhiều nội dung database), trước bài học kết bài |
+| Ví dụ của Fig. 1 | 1.4, kể trong văn | 4.3 đến 4.5 trỏ tới hình |
 
 ### Abstract (một đoạn, 200 đến 250 từ, không citation)
 
 Mục tiêu: trong một đoạn, người đọc biết bài toán, cách làm, hai kết
 quả chính và ý nghĩa của chúng.
 
-1. Setting, một câu: các tổ chức giữ database và câu hỏi kèm gold SQL
-   không chia sẻ được; federated fine-tuning cho họ train chung một
-   small language model cho Text-to-SQL.
-2. Gap, một câu: federated SFT chỉ học từ gold SQL; trong lúc train
-   không có gì được execute trên database của client, nên query của
-   chính model không bao giờ vào loss.
-3. Method, hai câu: FedExec-SQL trong một câu (sau các warm-up round,
-   mỗi preference round client sample query từ global model, execute
-   trên database của mình, label theo kết quả của gold SQL và train
-   trên pair gồm một sample correct và một sample incorrect với DPO
-   term cộng NLL term; tách hai câu nếu một câu quá dài); rồi phần
-   upload: mỗi round một LoRA adapter và số training example của
-   client, như FedAvg SFT.
-4. Kết quả, hai câu: sau cùng 4 round, cao hơn FedAvg SFT 6.19 EX trên
-   BIRD dev và 3.49 trên Spider test; cao hơn FedDPO train trên các
-   pair có execution label của preference round đầu (FedExec-SQL dựng
-   lại pair mỗi round) và cao hơn centralized SFT trên gold SQL
-   gộp của mọi client (nói rõ mỗi bên train trên gì, không kèm số);
-   execution error giảm khoảng một nửa.
-5. Ý nghĩa, một câu: database ở client là nguồn supervision mà
-   federated SFT bỏ qua, và dùng được mà data không rời client.
-
+1. Setting, mỗi câu một ý: các tổ chức giữ database và câu hỏi có
+   annotation không chia sẻ được; federated fine-tuning cho họ train
+   chung một small language model cho Text-to-SQL. Lần đầu nhắc gold
+   SQL thì nói nó là gì (SQL query tham chiếu được annotate cho một câu
+   hỏi).
+2. Gap, một câu kèm hệ quả: federated SFT chỉ học từ gold SQL, nên
+   query của chính model không bao giờ vào loss, dù mỗi client giữ
+   database kiểm được chúng. Một ý phủ định, không phải ba.
+3. Method: client làm gì trong một preference round (sample query từ
+   global model, execute trên database của mình, label theo gold
+   result) và việc train trên các pair có label làm gì (model học ưu
+   tiên query correct của chính nó hơn query incorrect của nó); DPO nêu
+   tên một lần, NLL term trên sample correct trong vài từ; các warm-up
+   round FedAvg SFT đi trước. Người đọc hiểu "preference round" qua
+   việc client làm trong nó. Rồi phần upload, ý chính làm mệnh đề
+   chính: client không upload gì ngoài thứ FedAvg SFT upload (mỗi round
+   một LoRA adapter và số training example của nó).
+4. Kết quả: method và gain đứng đầu câu (6.19 EX trên BIRD dev và 3.49
+   trên Spider test so với FedAvg SFT sau cùng 4 round; tên model đứng
+   sau); execution error giảm khoảng một nửa; cao hơn FedDPO train trên
+   các pair có execution label của preference round đầu. Phép so với
+   centralized SFT trên gold SQL gộp của mọi client có câu riêng, kèm
+   cách đọc trong một vế: execution label tính ở client thêm nhiều hơn
+   việc gộp gold SQL (A5; không kèm số).
+5. Ý nghĩa, câu kết: database ở client là nguồn supervision mà
+   federated SFT bỏ qua; câu kết ở đúng ý đó.
 Phải giữ:
 
 - Hai số (bước 4) và "khoảng một nửa" bằng chữ; không số nào khác
@@ -212,61 +217,83 @@ client không upload thêm gì. Khung do owner duyệt ngày 2026-12-08
 contributions; guide 1: gap trước aim, có hypothesis; guide 2: ví dụ cụ
 thể, contributions ngắn và kiểm chứng được).
 
-- 1.1 Motivation. Text-to-SQL trong một câu. Các tổ chức như bệnh viện
-  và ngân hàng giữ database cùng một số ít câu hỏi có annotation và
-  không gộp được; small language model đã fine-tune chạy trên phần
-  cứng của chính tổ chức; federated learning cho họ train chung một
-  model trong khi data ở lại client. Nói một lần rằng "federated
-  Text-to-SQL" là federated training của model. Ví dụ chỉ nêu loại tổ
-  chức: không câu nào gợi ý thí nghiệm dùng data bệnh viện hay ngân
-  hàng. Chưa giới thiệu Spider và BIRD ở đây. Dùng: `li2024codes`,
-  `li2025omnisql`, `sheng2025slmsql`, `mcmahan2017fedavg`,
-  `zhang2023fl4sp`.
-- 1.2 Vấn đề, kèm một con số. FedAvg SFT train trên một gold SQL cho
-  mỗi câu hỏi: trong lúc train model không sinh query nào, gold SQL
-  không được execute và không kết quả execution nào vào loss. Con số
-  cho thấy điều đó để lại gì: sau 4 round FedAvg SFT, 268 trên 1,534
-  prediction của BIRD dev kết thúc bằng execution error (trỏ 6.1). BIRD
-  và Spider được nêu là hai benchmark và cite ở đây, chỗ con số đầu
-  tiên xuất hiện. Trong khi đó mỗi
-  client giữ database chạy được, đủ để kiểm query của chính model với
-  gold result, và kết quả kiểm đó không rời client. Chưa nêu aim: aim
-  đứng sau gap. Dùng: `li2023bird`; C1.
+- 1.1 Motivation, viết thành chuỗi mà bước sau suy ra từ bước trước
+  (owner, 2026-12-08: đoạn cũ đặt năm dữ kiện cạnh nhau). (1)
+  Text-to-SQL trong một câu; các tổ chức như bệnh viện và ngân hàng giữ
+  database riêng và cần một model chạy trên phần cứng của chính mình,
+  để schema và câu hỏi ở lại tại chỗ. (2) Small language model làm
+  được việc này nhưng cần training cho task, mà một tổ chức chỉ có một
+  số ít câu hỏi có annotation và không chia sẻ được database hay câu
+  hỏi với tổ chức khác. (3) Federated learning là lời giải: các tổ chức
+  (client) train chung một model, chỉ model update rời client, còn câu
+  hỏi và database ở lại. Nói một lần, ở giữa đoạn, rằng "federated
+  Text-to-SQL" là federated training của model; đoạn kết bằng ý, không
+  kết bằng định nghĩa hay citation. Ví dụ chỉ nêu loại tổ chức: không
+  câu nào gợi ý thí nghiệm dùng data bệnh viện hay ngân hàng. Chưa giới
+  thiệu Spider và BIRD ở đây. Dùng: `li2024codes`, `li2025omnisql`,
+  `sheng2025slmsql`, `mcmahan2017fedavg`, `zhang2023fl4sp`.
+- 1.2 Vấn đề, viết như một chẩn đoán kèm một con số. FedAvg SFT học từ
+  một gold SQL cho mỗi câu hỏi: trong lúc train model không sinh query
+  nào, nên query của chính nó không bao giờ vào loss (một ý phủ định và
+  hệ quả của nó). Điều đó để lại gì: sau 4 round FedAvg SFT, 268 trên
+  1,534 prediction của BIRD dev vẫn kết thúc bằng execution error, tức
+  query không chạy được (trỏ 6.1); chủ ngữ và con số đến sớm trong câu,
+  BIRD và Spider được nêu là hai benchmark và cite trong một vế hoặc
+  một câu riêng. Con số là thứ SFT để lại, không phải nguyên nhân đã
+  chứng minh. Đoạn kết ở thứ client đã có sẵn: mỗi client giữ database
+  chạy được, đủ để kiểm query của chính model với gold result. Chưa nêu
+  aim: aim đứng sau gap. Dùng: `li2023bird`, `yu2018spider`; C1.
 - 1.3 Cái đã biết, gap, challenges. Các bài centralized dùng execution
-  ở inference (reranking), làm reward, và để label preference pair cho
-  DPO, viết thành vài câu ngắn, mỗi citation chỉ mang đúng điều bài đó
-  làm (chỗ duy nhất của Introduction cho bước local dùng chung:
-  `tao2024codelutra`, `zhai2025excot`, `pang2024irpo`); tất cả chạy ở
-  nơi data nằm một chỗ. Federated Text-to-SQL chỉ train bằng SFT;
-  FedDPO train trên preference dataset mà mỗi client đã có sẵn, với
-  reference cố định và không có NLL term. Gap: chưa có method federated
-  nào train model chung bằng execution supervision tạo ra ở client. Rồi
-  điều làm việc này khó trong federation, ba challenge mà method trả
-  lời và Section 6 đo: label chỉ tính được ở client, vì database và kết
-  quả execution không rời client; đầu quá trình train nhiều câu hỏi
-  chưa có sample correct để ghép pair; pair và reference dựng một lần
-  thì cũ đi khi global model đổi. Dùng: `ni2023lever`,
-  `papicchio2025think2sql`, `yao2026arctic`, `rafailov2023dpo`,
-  `ye2024openfedllm`.
-- 1.4 Hypothesis, aim và FedExec-SQL, với Fig. 1. Hypothesis trong một
-  câu, viết như cơ chế (vì sao nó nên hiệu quả): với SFT, query của
-  chính model không bao giờ vào loss; execution label ở client đánh dấu
-  chúng correct hay incorrect, và DPO term hạ xác suất các query
-  incorrect của chính model so với các query correct của nó. Câu này
-  không nhắc lại việc data ở lại client (1.1 và challenge thứ nhất đã
-  nói). Aim: "We propose
-  FedExec-SQL ...". Thiết kế viết như lời giải cho ba challenge: mỗi
-  client sample từ global model, execute, label theo gold result và
-  train trên pair với DPO term cộng NLL term trên sample correct (bước
-  local, như các bài centralized ở 1.3, không trình bày là của mình);
-  các warm-up round FedAvg SFT đi trước để nhiều câu hỏi có sample
-  correct hơn; mỗi preference round dựng lại pair và reference từ
-  global model của round, nguồn sample và reference chung của mọi
-  client. Fig. 1: một câu hỏi BIRD, 10 sample, 8 correct, 1 incorrect
-  result, 1 execution error, 2 pair. Upload không đổi: mỗi round một
-  LoRA adapter và một số nguyên, nói một lần kèm số nguyên đó là gì (số
-  training example của client, dùng làm weight khi average). Dùng: `hu2022lora`,
-  `ye2024openfedllm`, `kuang2024fsllm`.
+  theo ba cách, mỗi cách một câu ngắn, mỗi citation chỉ mang đúng điều
+  bài đó làm: ở inference (reranking), làm reward khi train, và để
+  label preference pair cho DPO (chỗ duy nhất của Introduction cho bước
+  local dùng chung: `tao2024codelutra`, `zhai2025excot`). Một vế nói
+  preference pair là gì (một query correct ghép với một query incorrect
+  của cùng câu hỏi) và một vế nói DPO làm gì với nó (train model ưu
+  tiên cái thứ nhất hơn cái thứ hai, đo so với reference model, một
+  model đóng băng để so). Tất cả chạy ở nơi data nằm một chỗ. Federated
+  Text-to-SQL chỉ train bằng SFT; FedDPO train trên preference dataset
+  mà mỗi client đã có sẵn, với reference model cố định suốt quá trình
+  train (việc nó không có NLL term không nói ở đây: 2.4.3, 5.3 và
+  Table 1 nói). Gap: chưa có method federated nào train model chung
+  bằng execution supervision tạo ra ở client. Rồi đoạn ba challenge,
+  giữ như đã viết: label chỉ tính được ở client, vì database và kết quả
+  execution không rời client; đầu quá trình train nhiều câu hỏi chưa có
+  sample correct để ghép pair; pair và reference dựng một lần thì cũ đi
+  khi global model đổi. Dùng: `ni2023lever`, `papicchio2025think2sql`,
+  `yao2026arctic`, `rafailov2023dpo`, `ye2024openfedllm`.
+- 1.4 Hypothesis, aim và FedExec-SQL, với Fig. 1; hai đoạn. Đoạn một.
+  Hypothesis trong một câu, và nó thuộc về federation (owner,
+  2026-12-08): supervision mà mỗi client tự tạo bằng cách execute query
+  của global model trên database của mình, và chỉ tới server bên trong
+  các adapter được average, làm model chung tốt hơn federated SFT trên
+  gold SQL. Vì sao nó nên hiệu quả, ghi công cho các bài centralized ở
+  1.3 bằng lời trung tính: execution label đánh dấu query của chính
+  model là correct hay incorrect, và train trên preference pair hạ xác
+  suất các query incorrect so với các query correct; điều còn mở, và
+  bài kiểm, là việc đó có còn đúng khi label được tính ở từng client
+  riêng và chỉ gộp lại bằng cách average adapter (phép thử là Table 2
+  trên cả hai benchmark; dòng one-site ở 6.3.5 là bằng chứng phụ). Aim:
+  "We propose FedExec-SQL ...". Bước local của một preference round
+  (sample từ global model, execute, label theo gold result, ghép sample
+  correct với sample incorrect, train với DPO term cộng NLL term trên
+  sample correct), như các bài centralized, không trình bày là của
+  mình. Ví dụ của Fig. 1 được kể trong văn, hai đến ba câu: với một câu
+  hỏi BIRD train (có bao nhiêu trang Wikipedia tiếng Catalan), gold
+  query đọc số trang đã lưu, lớn hơn một triệu; trong 10 sample có 8
+  correct; một sample đếm số row khớp, chạy không lỗi và trả về 1; một
+  sample gọi một column không tồn tại và lỗi. Ý của ví dụ: query chạy
+  được vẫn có thể incorrect, và chỉ execution trên database của client
+  mới phân biệt được sample correct với sample incorrect. Số từ 10 trở
+  lên là macro hoặc viết bằng chữ. Đoạn hai. Thiết kế federated là lời
+  giải cho hai challenge còn lại: các warm-up round FedAvg SFT đi trước
+  để nhiều câu hỏi có sample correct hơn; mỗi preference round dựng lại
+  pair và reference từ global model của round, nguồn sample và
+  reference chung của mọi client. Phần upload, ý chính làm mệnh đề
+  chính: client không upload gì ngoài thứ FedAvg SFT upload, mỗi round
+  một LoRA adapter và một số nguyên, nói một lần kèm số nguyên đó là gì
+  (số training example của client, dùng làm weight khi average). Dùng:
+  `hu2022lora`.
 - 1.5 Contributions, 3 bullet có nhãn đậm, mỗi bullet một đến hai câu,
   trỏ section của nó:
   1. Client-side execution supervision: label chỉ client tính được;
@@ -277,14 +304,15 @@ thể, contributions ngắn và kiểm chứng được).
      chữ của 1.4, không nhắc upload, kèm phần kiểm chứng được: trên
      BIRD dev, bỏ warm-up hoặc giữ pair và reference của preference
      round đầu làm EX thấp hơn (Section 6.3).
-  3. Evaluation: sau cùng 4 round, +6.19 EX trên BIRD dev và +3.49 trên
-     Spider test so với FedAvg SFT; cao hơn FedDPO train trên các pair
-     có execution label của preference round đầu và
-     centralized SFT trên gold SQL gộp; gain so với FedAvg SFT giữ qua
-     các client partition, base model và các tập Spider (một cụm,
-     không liệt kê); execution error giảm khoảng một nửa; cùng
-     communication, thêm computation ở client, không kèm số
-     (Section 6). Dùng A1, A5, A6, C1, D1 đến D4, E1, E2.
+  3. Evaluation, mỗi câu mang một kết quả: hai gain so với FedAvg SFT
+     sau cùng 4 round (+6.19 EX trên BIRD dev, +3.49 trên Spider test)
+     và execution error giảm khoảng một nửa; trong một câu riêng, cao
+     hơn FedDPO train trên các pair có execution label của preference
+     round đầu và cao hơn centralized SFT trên gold SQL gộp; gain so
+     với FedAvg SFT giữ qua các client partition, base model và các tập
+     Spider (một cụm, không liệt kê); chi phí trong một câu có chủ ngữ
+     là method: cùng communication, thêm computation ở client, không
+     kèm số (Section 6). Dùng A1, A5, A6, C1, D1 đến D4, E1, E2.
 - 1.6 Roadmap. Các section còn lại theo thứ tự, ngắn.
 
 Phải giữ:
@@ -472,13 +500,11 @@ Algorithm 1.
 - 4.6.2 Vì sao hai term và vì sao reference này. DPO term là term duy
   nhất dùng sample incorrect, nhưng chỉ ràng buộc hiệu của hai
   log-ratio; NLL term giữ likelihood của sample correct. Reference là
-  global model của round, nêu ở 4.6.1 (mọi client dùng chung). Một câu
-  nêu vì sao train trên preference pair thay vì execution reward online
-  (2.2): client sample và execute một lần mỗi round rồi train trên tập
-  pair cố định, execution nằm ngoài vòng training; không nêu kết quả,
-  không nói bên nào chính xác hơn. Không
+  global model của round, nêu ở 4.6.1 (mọi client dùng chung). Không
   đối chiếu lại với FedDPO và không ghi công lại việc làm mới pair: cả
-  hai đã ở 1.3 (cold read r5).
+  hai đã ở 1.3 (cold read r5). Không có câu về execution reward online
+  (cắt ngày 2026-12-08: bài không có kết quả nào về nó, và 7.4 nêu nó
+  là một next step).
 - 4.7.1 Aggregation. Client upload adapter và số pair; server average
   theo số pair (Eq. average với p_k^t), như FedAvg cân theo số example
   local.
@@ -490,13 +516,13 @@ Algorithm 1.
 
 Phải giữ:
 
-- Mỗi bước theo thứ tự: làm gì, vì sao, ví dụ, rồi phương trình. Dùng
-  lại ví dụ của Fig. 1 ở sampling, labeling và pairing, mỗi bước chỉ
-  phần ví dụ nó cần.
+- Mỗi bước theo thứ tự: làm gì, vì sao, rồi phương trình. Ví dụ của
+  Fig. 1 được kể một lần, ở 1.4; sampling, labeling và pairing trỏ tới
+  hình (2026-12-08).
 - Số bước trên Fig. 2 khớp 4.3 đến 4.6.
 - 4.1 nói trong một câu bước nào trả lời từng challenge trong ba
   challenge của 1.3 (label tính ở client: 4.3 đến 4.5; đầu training ít
-  sample correct: 4.2; pair và reference cũ đi: 4.6), để Method nối
+  sample correct: 4.2; pair và reference cũ đi: 4.5 và 4.6), để Method nối
   tiếp Introduction (owner, 2026-12-08).
 - Mỗi câu mang một định nghĩa hoặc một bước; danh sách ký hiệu sau Eq.
   loss tách thành vài câu. Từ của code ("execution reuse", "the
@@ -603,8 +629,9 @@ mang phát hiện đó (nhiều nhất ba hoặc bốn giá trị) và trỏ t�
 hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, và văn
 đọc như đọc bảng.
 
-- 6.0 Dẫn. Một câu: bốn RQ được trả lời theo thứ tự.
-
+- 6.0 Dẫn. Bốn RQ được trả lời theo thứ tự, và mọi kết quả là sau T = 4
+  round trừ khi câu ghi khác: nói một lần ở đây, giữ trong caption,
+  không lặp lại trong văn.
 6.1 RQ1, effectiveness
 - 6.1.1 Kết quả chính, với Table 2. Sau 4 round method cao hơn FedAvg
   SFT 6.19 điểm EX trên BIRD dev và 3.49 trên Spider test, ở mọi mức độ
@@ -613,36 +640,44 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
   (bằng lời). Kết quả test, một câu: các chênh lệch này significant ở
   mức 0.05 theo exact McNemar test sau Holm correction (Table S9);
   không in p-value trong text. Dùng A1, A3, A6.
-- 6.1.2 Centralized và local SFT. Method cao hơn centralized SFT trên
-  gold SQL gộp (5.47, 3.17), còn centralized SFT chỉ cách FedAvg SFT
-  dưới một điểm; không client nào train riêng mà đạt FedAvg SFT (bằng
-  lời; khoảng giá trị ở Table 2). Chênh lệch với centralized SFT cũng
-  significant (một vế, Table S9). Cách đọc phép so này thuộc về 7.3.
-  Dùng A5, A7.
+- 6.1.2 Centralized và local SFT, kể theo thang của Table 2. Không
+  client nào train riêng mà đạt FedAvg SFT (bằng lời; khoảng giá trị ở
+  Table 2). Centralized SFT trên gold SQL gộp chỉ cách FedAvg SFT dưới
+  một điểm. Method cao hơn centralized SFT 5.47 và 3.17 điểm, và các
+  chênh lệch này cũng significant (một vế, Table S9). Điều phép so này
+  tách ra được nói ở đây, một lần, nơi có số (owner, 2026-12-08): gộp
+  gold SQL của mọi client thêm chưa tới một điểm so với FedAvg SFT, còn
+  execution label tính ở client thêm nhiều hơn thế. Trong limit của
+  A5: không phải claim rằng federated training hơn centralized
+  training. Dùng A5, A7.
 - 6.1.3 Theo round, với Fig. 3. FedAvg SFT không tăng nữa sau round thứ
-  ba; từ cùng model, một preference round thêm nhiều hơn một SFT round
-  nữa (BIRD +3.52 so với +0.98; số của Spider ở Table S6). Dùng A2, A4.
+  ba; phạm vi nêu bằng chính các round (round 4 trên BIRD dev, round 4
+  và 5 trên Spider test), không bằng một cụm rào. Từ cùng model, một
+  preference round thêm nhiều hơn một SFT round nữa (BIRD +3.52 so với
+  +0.98; số của Spider ở Table S6, pointer trong ngoặc và không kết
+  đoạn). Dùng A2, A4.
 - 6.1.4 Loại lỗi nào thay đổi, với Fig. 4. Execution error giảm khoảng
   một nửa (268 xuống 128 trên BIRD dev, 173 xuống 84 trên Spider test).
-  Incorrect result không giảm: một vế, số ở Fig. 4; đây là chỗ duy nhất
-  của bài nói điều này. Dẫn sang 6.3.3. Câu đếm các execution error của
-  FedAvg SFT đi đâu chuyển sang Section S5. Dùng C1, C2.
-
+  Incorrect result không giảm: một vế, trỏ Fig. S2; đây là chỗ duy nhất
+  của bài nói điều này. Đoạn kết ở các con số: không có câu chỉ để dẫn
+  sang 6.3 (caption của Fig. 4 đã nói cột giữa là gì). Dùng C1, C2.
 6.2 RQ2, client heterogeneity và phạm vi của gain
 - 6.2.1 Partition, với khối trái của Table 3. Gain so với FedAvg SFT giữ
   trên cả bốn partition của BIRD train, từ 4.57 đến 6.19 điểm. Dùng D3.
-- 6.2.2 Supervision theo client: trả lời vế thứ hai của RQ2. Phát hiện:
-  lượng supervision khác nhau giữa các client, nhưng đổi cùng chiều ở
-  mọi client, và EX ít phụ thuộc cách đặt weight. Cái đo được: ở
+- 6.2.2 Supervision theo client: trả lời vế thứ hai của RQ2; một hoặc
+  hai đoạn. Câu chủ đề gọi tên thứ được đo (tỷ lệ sample correct, tỷ lệ
+  execution error, số pair của một client), không dùng danh từ trừu
+  tượng thay cho chúng, và thân đoạn theo thứ tự của câu chủ đề. Ở
   preference round đầu, execution error là phần lớn hơn của sample
-  incorrect trên cả hai tập train (bằng lời, Table S4); sang round thứ
-  hai, ở mọi client tỷ lệ sample correct tăng và tỷ lệ execution error
-  giảm (bằng lời, Table S10). Số pair một client đóng góp phụ thuộc
-  database của nó: client 4 của Spider train có nhiều câu hỏi nhất
-  nhưng 1,648 trên 3,479 câu nằm trên database không có row, nên không
-  cho pair. Average theo số câu hỏi hoặc với weight bằng nhau làm EX
-  lệch tối đa 0.20 (BIRD dev) và 0.52 (Spider test) (Table S11). Dùng
-  C6, C7, B6.
+  incorrect trên cả hai tập train (bằng lời, Table S4). Từ preference
+  round đầu sang round thứ hai, ở mọi client tỷ lệ sample correct tăng
+  và tỷ lệ execution error giảm, nhiều hơn so với sau một round không
+  có preference term (bằng lời, Table S10). Số pair một client đóng góp
+  phụ thuộc database của nó: client 4 của Spider train có nhiều câu hỏi
+  nhất nhưng 1,648 trên 3,479 câu nằm trên database không có row, nên
+  không cho pair. Weight của server ít ảnh hưởng: average theo số câu
+  hỏi hoặc với weight bằng nhau làm EX lệch tối đa 0.20 (BIRD dev) và
+  0.52 (Spider test) (Table S11). Dùng C6, C7, B6.
 - 6.2.3 Base model, với khối phải của Table 3 (không có cột pretrained model). Trên Spider test gain giữ ở
   model nhỏ hơn (+2.10) và model họ khác (+5.40); cả hai chênh lệch
   significant (một vế, Table S9). Dùng D1, D2.
@@ -699,7 +734,20 @@ Phải giữ:
 - Mỗi đoạn mở bằng phát hiện, viết bằng lời. Text chỉ đưa các giá trị
   OUTLINE nêu, không đưa ô nào khác của bảng; một dãy giá trị qua các
   hàng thì viết thành khoảng.
-- Diễn giải thuộc về Section 7: Section 6 nêu cái đo được.
+- Vì sao một phát hiện đúng thì thuộc về Section 7. Điều một phép so
+  tách ra được nói trong một vế, ở nơi có số của nó (6.1.2, 6.3.1).
+- Câu của field (owner, 2026-12-08). Phép so đã test (6.1.1, 6.1.2,
+  6.2.3) dùng động từ mà các bài của field dùng khi một method tốt hơn
+  method khác, không dùng động từ chỉ vị trí trên biểu đồ; ablation nêu
+  EX giảm bao nhiêu. Phạm vi nêu bằng chính thứ nó bao gồm (các round,
+  các baseline, các tập), không bằng một cụm rào. Một float hoặc một
+  mục của Supplementary được trỏ một lần cho mỗi phát hiện (bảng hoặc
+  section, không cả hai), trong ngoặc sau phát hiện, và pointer không
+  bao giờ là câu cuối đoạn.
+- 6.3.2 kể phép thử gold SQL pair trong hai câu (lựa chọn được thử, rồi
+  kết quả); 6.3.4 nêu chênh lệch trên Spider test bằng một con số;
+  6.4.2 nói labeling chạy ở đâu và mất bao lâu (caption của Table 6 đã
+  nói hai loại thời gian không cộng).
 - Một kết quả null hoặc bất lợi là một vế, một lần, tại đoạn của nó;
   không nằm ở câu chủ đề và không nhắc lại ở đoạn khác.
 - Mọi claim nằm trong limit của nó ở `CLAIMS.md`; chênh lệch tính bằng
@@ -718,34 +766,38 @@ trong bốn đoạn quanh một giới hạn và đọc như tự nêu điểm y
 bước của nó được đặt tên theo limit của `CLAIMS.md`.
 
 - 7.1 Vì sao supervision từ execution giúp ở chỗ SFT dừng lại. FedAvg
-  SFT không tăng EX sau round thứ ba (6.1.3): gold SQL không cho tín
-  hiệu nào về các query sai của chính model. Preference term là term
-  duy nhất dùng các query đó; có nó execution error giảm khoảng một
-  nửa, bỏ nó thì còn nhiều execution error hơn (6.3.3), và thay đổi này
-  xuất hiện ở mọi client (6.2.2). Diễn giải của bài, đánh dấu một lần:
-  kết quả khớp với giả thuyết của Introduction, rằng execution label
-  cho DPO term hạ xác suất các query sai của chính model so với query
-  đúng của nó. Dùng C1, B4, C6.
-- 7.2 Hai lựa chọn thiết kế đóng góp gì. Warm-up: train trên gold SQL
-  trước cho nhiều câu hỏi có sample correct hơn (4.2), nên nhiều câu
-  hỏi cho pair hơn; với warm-up EX trên BIRD dev và TS trên các tập
-  Spider cao hơn (6.3.2). Diễn giải của bài, đánh dấu một lần: gold SQL
-  do người viết đúng trên mọi nội dung database, còn sample correct chỉ
-  được kiểm trên một database, nên học từ gold SQL trước giúp các query
-  model sinh ra đứng vững dưới test suite (số ở Section S5, trỏ). Làm
-  mới pair và reference: pair theo lỗi của model hiện tại, nên giữ pair
-  cũ làm EX trên BIRD dev giảm (6.3.4). Không câu nào nói preference
-  round củng cố query sai, không câu nào nói chỗ dựa của warm-up "chỉ
-  là" TS. Dùng B5, B1.
-- 7.3 Federation được gì và tốn gì. Các round federated đạt gần bằng
-  cùng các preference round chạy trên data gộp (cách dưới một điểm EX,
-  6.3.5, không nhắc lại số) trong khi data ở lại client. Execution
+  SFT không tăng EX sau round thứ ba (6.1.3): train chỉ trên gold SQL
+  không cho tín hiệu nào về các query sai của chính model. Preference
+  term là term duy nhất dùng các query đó; có nó execution error giảm
+  khoảng một nửa, bỏ nó thì còn nhiều execution error hơn (6.3.3), và
+  thay đổi này xuất hiện ở mọi client (6.2.2). Diễn giải của bài, đánh
+  dấu một lần: kết quả nhất quán với hypothesis của Introduction, rằng
+  supervision tạo ra ở client và chỉ được chia sẻ qua các adapter được
+  average làm model chung tốt hơn, với preference term là phần dùng
+  các query sai của model. Dùng C1, B4, C6.
+- 7.2 Hai lựa chọn thiết kế đóng góp gì. Đoạn mở bằng điều mỗi lựa chọn
+  đóng góp; một kết quả được nhắc một lần, trong một vế kèm pointer, và
+  không nói lại ở câu kế. Warm-up: train trên gold SQL trước cho nhiều
+  câu hỏi có sample correct hơn (4.2), nên nhiều câu hỏi cho pair hơn;
+  với warm-up EX trên BIRD dev và TS trên các tập Spider cao hơn
+  (6.3.2). Diễn giải của bài, đánh dấu một lần và có câu riêng: gold
+  SQL do người viết đúng trên mọi nội dung database, còn sample correct
+  chỉ được kiểm trên một database, nên học từ gold SQL trước giúp các
+  query model sinh ra đứng vững dưới test suite (số ở Section S5, trỏ).
+  Làm mới pair và reference: pair theo lỗi của model hiện tại, nên giữ
+  pair cũ làm EX trên BIRD dev giảm (6.3.4). Không câu nào nói
+  preference round củng cố query sai, không câu nào nói chỗ dựa của
+  warm-up "chỉ là" TS. Dùng B5, B1.
+- 7.3 Federation được gì và tốn gì. Hai ý, mỗi ý đứng đầu một câu người
+  đọc sẽ nhớ, không ý nào được dẫn vào như phần nói thêm. Execution
   label tính ở client thêm nhiều hơn việc gộp gold SQL: centralized SFT
-  chỉ sát FedAvg SFT, method cao hơn cả hai (6.1.2). Giá: thêm
-  computation ở client; upload không đổi (6.4). Không rào "in this
-  single comparison", không câu phòng thủ về federated so với
-  centralized, không so sánh độ lớn của NLL term với bài khác. Dùng
-  A5, B7, E1, E2.
+  chỉ sát FedAvg SFT, method tốt hơn cả hai (6.1.2, không nhắc lại số).
+  Các round federated đạt gần bằng cùng các preference round chạy trên
+  data gộp (cách dưới một điểm EX, 6.3.5, không nhắc lại số) trong khi
+  data ở lại client. Giá: thêm computation ở client; upload không đổi
+  (6.4). Không rào "in this single comparison", không câu phòng thủ về
+  federated so với centralized, không so sánh độ lớn của NLL term với
+  bài khác. Dùng A5, B7, E1, E2.
 - 7.4 Phạm vi và next steps, một đoạn ngắn, giữ như bản hiện tại: cần
   gold SQL và database chạy được; label, như EX, so kết quả trên một
   database; SQLite và tiếng Anh; tối đa 10 client, tất cả tham gia mọi
@@ -772,23 +824,25 @@ Mục tiêu: người chỉ đọc Conclusion biết bài đề xuất gì, đ�
 104 từ, không có số, lặp câu cuối abstract và future work của 7.4, mỏng
 hơn Conclusion của các bài CMC và hơn outline của thầy.
 
-- 8.1 Bài đề xuất gì, một hoặc hai câu: FedExec-SQL, và cách nó tạo
-  supervision (client sample query từ global model, execute trên
-  database của mình, label theo gold result, ghép pair; warm-up round
-  rồi preference round). Đạt gì: sau cùng số round, EX cao hơn FedAvg
-  SFT 6.19 điểm trên BIRD dev và 3.49 trên Spider test; execution error
-  giảm khoảng một nửa; cost là thêm computation ở client, upload không
-  đổi. Bài học, câu kết: database ở client là nguồn supervision mà
-  federated SFT bỏ qua.
+- 8.1 Bài đề xuất gì, một câu, cơ chế chỉ là một vế (không lặp câu
+  method của abstract): FedExec-SQL biến việc execute SQL ở client
+  thành supervision cho training. Đạt gì: sau cùng số round, EX cao hơn
+  FedAvg SFT 6.19 điểm trên BIRD dev và 3.49 trên Spider test;
+  execution error giảm khoảng một nửa; cost là thêm computation ở
+  client, upload không đổi. Việc còn lại, một câu: label mỗi sample
+  trên nhiều nội dung của database ở client, như test suite làm lúc
+  evaluation. Bài học kết đoạn: database ở client là nguồn supervision
+  mà federated SFT bỏ qua, và supervision này thêm nhiều hơn việc gộp
+  gold SQL (A5).
 
 Phải giữ:
 
-- Hai số EX, không số nào khác. Câu kết là một hướng future work rút
-  từ kết quả của bài và khác danh sách ở 7.4 (owner, 2026-12-08): label
-  mỗi sample trên nhiều nội dung của database ở client, như test suite
-  làm lúc evaluation. Không claim nào ngoài limit của `CLAIMS.md`:
-  không nói incorrect result giảm.
-
+- Hai số EX, không số nào khác. Đoạn kết bằng bài học; hướng future
+  work duy nhất (rút từ kết quả của bài và khác danh sách ở 7.4) đứng
+  trước nó (owner, 2026-12-08, buổi tối; thay cho "câu kết là future
+  work" cùng ngày: câu cuối của bài khi đó nêu một giới hạn). Không
+  claim nào ngoài limit của `CLAIMS.md`: không nói incorrect result
+  giảm.
 ## 5. Floats
 
 Đánh số theo thứ tự nhắc lần đầu.

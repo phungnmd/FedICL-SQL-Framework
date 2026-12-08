@@ -175,7 +175,7 @@ more than once.
 | Questions on databases without rows yield no pair | 4.4 (one sentence), Section S4 | client 4 of Spider train in 6.2.2; the other clients' counts in Section S7 |
 | What TS checks | 5.4 | pointers |
 | Warm-up on the Spider sets: TS higher; EX level on Spider test | 6.3.2 with Table 4 | 7.2 interprets the role of warm-up and does not return to EX on Spider |
-| Centralized SFT is close to FedAvg SFT; the method is above it | 6.1.2 | abstract and contribution 3; 7.3 gives the reading in one clause |
+| Centralized SFT is close to FedAvg SFT; the method is above it | 6.1.2 (the numbers, and the reading: execution labels computed at the clients add more than pooling the gold SQL does) | one clause in the abstract; contribution 3; 7.3 builds on the reading without the numbers; 8 as its second lesson |
 | Without the NLL term the first preference round on Spider test falls below its start | 6.3.3 | not in Section 7 |
 | Optimizer, schedules, software versions, how the partitions are drawn | Tables S1 to S3, Section S2 | one sentence each in 5.2 and 5.5 |
 | Times are sums over clients run one after another | caption of Table 6 | not repeated in 6.4 |
@@ -183,36 +183,44 @@ more than once.
 | Supervision per client (labels, number of pairs) | 6.2.2 | one clause in 7.1, not retold; the tables are in Sections S4 and S7 |
 | The method against preference rounds at one site | 6.3.5 (the number, told from the method's side) | 7.3 interprets, without the number |
 | The fifth FedAvg SFT round on Spider | 6.1.3 (EX), 6.4.2 (GPU time) | a clause in 5.3 |
-| Next steps | 7.4 (four directions on the federation and the objective) | 8 closes on one other direction, drawn from the paper's findings: labels on several database contents |
+| Next steps | 7.4 (four directions on the federation and the objective) | 8 names one other direction, drawn from the paper's findings (labels on several database contents), before its closing lesson |
+| The example of Fig. 1 | 1.4, told in the text | 4.3 to 4.5 point to the figure |
 
 ### Abstract (one paragraph, 200 to 250 words, no citations)
 
 Goal: in one paragraph, the reader learns the problem, the approach,
 the two main results and what they mean.
 
-1. Setting, one sentence: organizations hold databases and questions
-   with gold SQL that they cannot share; federated fine-tuning lets them
-   train one small language model for Text-to-SQL together.
-2. Gap, one sentence: federated SFT learns only from the gold SQL;
-   nothing is executed on the clients' databases during training, so the
-   model's own queries never enter the loss.
-3. Method, two sentences: FedExec-SQL in one sentence (after warm-up
-   rounds, in each preference round a client samples queries from the
-   global model, executes them on its own databases, labels them against
-   the result of the gold SQL and trains on pairs of a correct and an
-   incorrect sample with a DPO term plus an NLL term; two sentences if
-   one runs long); then the upload: one LoRA adapter and the client's
-   number of training examples each round, as in FedAvg SFT.
-4. Results, two sentences: after the same 4 rounds, 6.19 EX above FedAvg
-   SFT on BIRD dev and 3.49 on Spider test; above FedDPO trained on the
-   execution-labeled pairs of the first preference round (FedExec-SQL
-   rebuilds its pairs each round) and above centralized SFT on the pooled
-   gold SQL of all clients (each arm named with what it trains on, no
-   number); execution errors fall by about half.
-5. Meaning, one sentence: the databases at the clients are a source of
-   supervision that federated SFT leaves unused, and it can be used
-   without data leaving a client.
-
+1. Setting, one idea per sentence: organizations hold databases and
+   annotated questions that they cannot share; federated fine-tuning
+   lets them train one small language model for Text-to-SQL together.
+   The first mention of the gold SQL says what it is (the reference SQL
+   query annotated for a question).
+2. Gap, one sentence with its consequence: federated SFT learns only
+   from the gold SQL, so the model's own queries never enter the loss,
+   although each client holds databases that can check them. One
+   negative statement, not three.
+3. Method: what a client does in a preference round (it samples queries
+   from the global model, executes them on its own databases and labels
+   them against the gold result) and what training on the labeled pairs
+   does (the model learns to prefer its own correct queries over its
+   incorrect ones); DPO is named once and the NLL term on the correct
+   sample takes a few words; warm-up rounds of FedAvg SFT come first. A
+   reader understands "preference round" from what the client does in
+   it. Then the upload, with the point as the main clause: a client
+   uploads nothing beyond what FedAvg SFT uploads (one LoRA adapter and
+   its number of training examples per round).
+4. Results: the method and its gain lead the sentence (6.19 EX on BIRD
+   dev and 3.49 on Spider test over FedAvg SFT after the same 4 rounds;
+   the model is named after them); execution errors fall by about half;
+   above FedDPO trained on the execution-labeled pairs of the first
+   preference round. The comparison with centralized SFT on the pooled
+   gold SQL of all clients has a sentence of its own, with its reading
+   in one clause: execution labels computed at the clients add more
+   than pooling the gold SQL does (A5; no number).
+5. Meaning, the closing sentence: the databases at the clients are a
+   source of supervision that federated SFT leaves unused; the sentence
+   ends on that point.
 Must keep:
 
 - Two numbers (step 4) and "about half" in words; no other number
@@ -234,64 +242,95 @@ motivation, challenges, gaps, objective, contributions; guide 1: gap
 before aim, a stated hypothesis; guide 2: a concrete example, short
 refutable contributions).
 
-- 1.1 Motivation. Text-to-SQL in one sentence. Organizations such as
-  hospitals and banks hold databases and a limited number of annotated
-  questions, and cannot pool them; a fine-tuned small language model
-  runs on an organization's own hardware; federated learning lets them
-  train one shared model while the data stay at the clients. Say once
-  that "federated Text-to-SQL" means federated training of the model.
-  The example names kinds of organization only: nothing suggests that
-  the experiments use hospital or bank data. Spider and BIRD are not
-  introduced here. Uses: `li2024codes`, `li2025omnisql`,
-  `sheng2025slmsql`, `mcmahan2017fedavg`, `zhang2023fl4sp`.
-- 1.2 The problem, with one number. FedAvg SFT trains on one gold SQL
-  query per question: the model generates no query during training, the
-  gold SQL is not executed, and no execution result enters the loss.
-  The number that shows what this leaves: after 4 rounds of FedAvg SFT,
-  268 of the 1,534 predictions on BIRD dev end in an execution error
-  (pointer to 6.1). BIRD and Spider are named as the two benchmarks and
-  cited here, where the first number appears. Yet each client holds executable databases that can
-  check the model's own queries against the gold result, and the result
-  of that check does not leave the client. No aim yet: the aim comes
-  after the gap. Uses: `li2023bird`; C1.
+- 1.1 Motivation, as a chain in which each step follows from the one
+  before (owner, 2026-12-08: the earlier paragraph set five facts side
+  by side). (1) Text-to-SQL in one sentence; organizations such as
+  hospitals and banks hold their own databases and want a model that
+  runs on their own hardware, so that schemas and questions stay on
+  premises. (2) Small language models make this possible but need
+  training for the task, and one organization holds only a limited
+  number of annotated questions and cannot share its databases or
+  questions with the others. (3) Federated learning answers this: the
+  organizations (clients) train one shared model, and only model
+  updates leave a client while questions and databases stay there. Say
+  once, inside the paragraph, that "federated Text-to-SQL" means
+  federated training of the model; the paragraph ends on the idea, not
+  on a definition or a citation. The example names kinds of
+  organization only: nothing suggests that the experiments use hospital
+  or bank data. Spider and BIRD are not introduced here. Uses:
+  `li2024codes`, `li2025omnisql`, `sheng2025slmsql`,
+  `mcmahan2017fedavg`, `zhang2023fl4sp`.
+- 1.2 The problem, as a diagnosis with one number. FedAvg SFT learns
+  from one gold SQL query per question: the model generates no query
+  during training, so its own queries never enter the loss (one
+  negative statement and its consequence). What this leaves: after 4
+  rounds of FedAvg SFT, 268 of the 1,534 predictions on BIRD dev still
+  end in an execution error, a query that fails to run (pointer to
+  6.1); the subject and the count come early in the sentence, and BIRD
+  and Spider are named as the two benchmarks and cited in a clause or a
+  sentence of their own. The number is what SFT leaves, not a proven
+  cause. The paragraph ends on what the clients already have: each
+  client holds executable databases that can check the model's own
+  queries against the gold result. No aim yet: the aim comes after the
+  gap. Uses: `li2023bird`, `yu2018spider`; C1.
 - 1.3 What is known, the gap, the challenges. Centralized work uses
-  execution at inference (reranking), as a reward, and to label
-  preference pairs for DPO, in several short sentences, each citation
-  carrying only what its paper does (the one place of the Introduction
-  for the shared local step: `tao2024codelutra`, `zhai2025excot`,
-  `pang2024irpo`); all of it runs where the data are held in one place.
-  Federated Text-to-SQL trains with SFT only; FedDPO trains on a
-  preference dataset that each client already holds, with a fixed
-  reference and no NLL term. Gap: no federated method trains the shared
-  model on execution supervision created at the clients. Then what
-  makes this hard in a federation, three challenges the method answers
-  and Section 6 measures: the labels can be computed only at the client,
-  since databases and execution results do not leave it; early in
-  training many questions have no correct sample to pair; pairs and a
-  reference built once age as the global model changes. Uses:
-  `ni2023lever`, `papicchio2025think2sql`, `yao2026arctic`,
-  `rafailov2023dpo`, `ye2024openfedllm`.
-- 1.4 Hypothesis, aim and FedExec-SQL, with Fig. 1. The hypothesis in
-  one sentence, as a mechanism (why it should work): under SFT the
-  model's own queries never enter the loss; execution labels at the
-  client mark them correct or incorrect, and the DPO term then lowers
-  the probability of the model's own incorrect queries relative to its
-  correct ones. The sentence does not restate that data stay at the
-  client (1.1 and the first challenge say it). The
-  aim: "We propose FedExec-SQL ...". The design as answers to the three
-  challenges: each client samples from the global model, executes,
-  labels against the gold result and trains on pairs with a DPO term
-  plus an NLL term on the correct sample (the local step, as in the
-  centralized work of 1.3, not presented as ours); warm-up rounds of
-  FedAvg SFT come first so that more questions have a correct sample;
-  each preference round rebuilds pairs and reference from the round's
-  global model, the common source of samples and reference for all
-  clients. Fig. 1: one BIRD question, 10 samples, 8 correct, 1 incorrect
-  result, 1 execution error, 2 pairs. The upload is unchanged: one LoRA
-  adapter and one integer per round, said once with what the integer is
-  (the client's number of training examples, which weights the
-  average). Uses: `hu2022lora`,
-  `ye2024openfedllm`, `kuang2024fsllm`.
+  execution in three ways, one short sentence each, each citation
+  carrying only what its paper does: at inference (reranking), as a
+  reward in training, and to label preference pairs for DPO (the one
+  place of the Introduction for the shared local step:
+  `tao2024codelutra`, `zhai2025excot`). One clause says what a
+  preference pair is (a correct query paired with an incorrect one for
+  the same question) and one what DPO does with it (it trains the model
+  to prefer the first over the second, measured against a reference
+  model, a frozen model the trained one is compared with). All of this
+  work runs where the data are held in one place. Federated Text-to-SQL
+  trains with SFT only; FedDPO trains on a preference dataset that each
+  client already holds, with a reference model fixed for the whole
+  training (its missing NLL term is not said here: 2.4.3, 5.3 and
+  Table 1 say it). Gap: no federated method trains the shared model on
+  execution supervision created at the clients. Then the paragraph of
+  the three challenges, kept as written: the labels can be computed
+  only at the client, since databases and execution results do not
+  leave it; early in training many questions have no correct sample to
+  pair; pairs and a reference built once age as the global model
+  changes. Uses: `ni2023lever`, `papicchio2025think2sql`,
+  `yao2026arctic`, `rafailov2023dpo`, `ye2024openfedllm`.
+- 1.4 Hypothesis, aim and FedExec-SQL, with Fig. 1; two paragraphs.
+  First paragraph. The hypothesis, one sentence, and it belongs to the
+  federation (owner, 2026-12-08): supervision that each client creates
+  by executing the global model's own queries on its databases, and
+  that reaches the server only inside the averaged adapters, improves
+  the shared model beyond federated SFT on the gold SQL. Why it should
+  work, credited to the centralized work of 1.3 in neutral words:
+  execution labels mark a model's own queries as correct or incorrect,
+  and training on preference pairs lowers the probability of the
+  incorrect ones relative to the correct ones; what is open, and what
+  the paper tests, is whether this carries over when the labels are
+  computed at separate clients and combined only by averaging adapters
+  (the test is Table 2 on both benchmarks; the one-site row of 6.3.5
+  supports it). The aim: "We propose FedExec-SQL ...". The local step
+  of a preference round (sample from the global model, execute, label
+  against the gold result, pair correct with incorrect samples, train
+  with a DPO term plus an NLL term on the correct sample), as in the
+  centralized work, not presented as ours. The example of Fig. 1 is
+  told in the text, in two or three sentences: for one BIRD training
+  question (how many Catalan-language Wikipedia pages there are), the
+  gold query reads the stored number of pages, which is above one
+  million; of the 10 samples, 8 are correct; one sample counts the
+  matching rows instead, runs without error and returns 1; one names a
+  column that does not exist and fails. The point of the example: a
+  query that executes can still be incorrect, and only execution on the
+  client's database tells the correct samples from the incorrect ones.
+  A number of 10 or more is a macro or a word. Second paragraph. The
+  federated design as answers to the other two challenges: warm-up
+  rounds of FedAvg SFT come first so that more questions have a correct
+  sample; each preference round rebuilds pairs and reference from the
+  round's global model, the common source of samples and reference for
+  all clients. The upload, with the point as the main clause: a client
+  uploads nothing beyond what FedAvg SFT uploads, one LoRA adapter and
+  one integer per round, said once with what the integer is (the
+  client's number of training examples, which weights the average).
+  Uses: `hu2022lora`.
 - 1.5 Contributions, 3 bullets with a bold label, one or two sentences
   each, each pointing to its section:
   1. Client-side execution supervision: labels that only the client can
@@ -303,14 +342,16 @@ refutable contributions).
      part:
      on BIRD dev, removing the warm-up rounds or keeping the pairs and
      reference of the first preference round lowers EX (Section 6.3).
-  3. Evaluation: after the same 4 rounds, +6.19 EX on BIRD dev and +3.49
-     on Spider test over FedAvg SFT; above FedDPO trained on the
-     execution-labeled pairs of the first preference round
-     and centralized SFT on the pooled gold SQL; the gain over FedAvg
-     SFT holds across client partitions, base models and Spider
-     evaluation sets (one phrase, no list); execution errors fall by
-     about half; same communication, more client computation, without
-     numbers (Section 6). Uses A1, A5, A6, C1, D1 to D4, E1, E2.
+  3. Evaluation, in sentences that each carry one result: the two gains
+     over FedAvg SFT after the same 4 rounds (+6.19 EX on BIRD dev,
+     +3.49 on Spider test) and execution errors cut by about half; in a
+     sentence of its own, above FedDPO trained on the execution-labeled
+     pairs of the first preference round and above centralized SFT on
+     the pooled gold SQL; the gain over FedAvg SFT holds across client
+     partitions, base models and Spider evaluation sets (one phrase, no
+     list); the cost in a sentence whose subject is the method: the
+     same communication, more client computation, without numbers
+     (Section 6). Uses A1, A5, A6, C1, D1 to D4, E1, E2.
 - 1.6 Roadmap. The remaining sections in order, short.
 
 Must keep:
@@ -517,14 +558,11 @@ with Algorithm 1.
   term that uses incorrect samples, but it constrains only the
   difference of two log-ratios; the NLL term keeps the likelihood of
   correct samples. The reference is the round's global model: every
-  client measures change from the same point, stated in 4.6.1. One
-  sentence on why the method trains on preference pairs and not with an
-  online execution reward (2.2): a client samples and executes once per
-  round and then trains on a fixed set of pairs, so execution stays
-  outside the training loop; no result, and no claim on which is more
-  accurate. No
+  client measures change from the same point, stated in 4.6.1. No
   second contrast with FedDPO and no second credit for renewing the
-  pairs: both are in 1.3 (cold read r5).
+  pairs: both are in 1.3 (cold read r5). No sentence on an online
+  execution reward (cut on 2026-12-08: the paper has no result on it,
+  and 7.4 names it as a next step).
 - 4.7.1 Aggregation. Clients upload the adapter and the pair count; the
   server averages by pair count (Eq. average with p_k^t), as FedAvg
   weights by the number of local examples.
@@ -537,13 +575,13 @@ with Algorithm 1.
 
 Must keep:
 
-- Each step in this order: what it does, why, an example, then the
-  equation. Reuse the example of Fig. 1 in sampling, labeling and
-  pairing, each step with only the part of the example it needs.
+- Each step in this order: what it does, why, then the equation. The
+  example of Fig. 1 is told once, in 1.4; sampling, labeling and
+  pairing point to the figure (2026-12-08).
 - The step numbers in Fig. 2 match 4.3 to 4.6.
 - 4.1 says in one sentence which step answers each of the three
   challenges of 1.3 (labels computed at the client: 4.3 to 4.5; few
-  correct samples early: 4.2; pairs and reference that age: 4.6), so
+  correct samples early: 4.2; pairs and reference that age: 4.5 and 4.6), so
   that the Method continues the Introduction (owner, 2026-12-08).
 - A sentence carries one definition or one step; the list of symbols
   after Eq. loss is several sentences. Words of the code ("execution
@@ -660,8 +698,9 @@ gives the few numbers that carry it (three or four values at most) and
 points to its table or figure. Rewritten on 2026-12-08 (owner): the
 earlier steps listed numbers, and the text read as tables read aloud.
 
-- 6.0 Lead-in. One sentence: the four RQs are answered in order.
-
+- 6.0 Lead-in. The four RQs are answered in order, and every result is
+  after T = 4 rounds unless a sentence says otherwise: said once here,
+  kept in the captions, not repeated in the text.
 6.1 RQ1, effectiveness
 - 6.1.1 The main result, with Table 2. After 4 rounds the method is 6.19
   EX points above FedAvg SFT on BIRD dev and 3.49 on Spider test, at
@@ -671,41 +710,49 @@ earlier steps listed numbers, and the text read as tables read aloud.
   sentence: these differences are significant at the 0.05 level under
   the exact McNemar test after the Holm correction (Table S9); no
   p-value is printed in the text. Uses A1, A3, A6.
-- 6.1.2 Centralized and local SFT. The method is above centralized SFT
-  on the pooled gold SQL (5.47, 3.17), which itself stays within a point
-  of FedAvg SFT; no client training alone reaches FedAvg SFT (in words;
-  the range is in Table 2). The difference to centralized SFT is
-  significant as well (one clause, Table S9). The reading of this
-  comparison is 7.3's. Uses A5, A7.
+- 6.1.2 Centralized and local SFT, told along the ladder of Table 2. No
+  client training alone reaches FedAvg SFT (in words; the range is in
+  Table 2). Centralized SFT on the pooled gold SQL stays within a point
+  of FedAvg SFT. The method exceeds centralized SFT by 5.47 and 3.17
+  points, and these differences are significant as well (one clause,
+  Table S9). What the comparison isolates is said here, once, where the
+  numbers are (owner, 2026-12-08): pooling the gold SQL of all clients
+  adds less than one point over FedAvg SFT, and execution labels
+  computed at the clients add more than that. Within the limit of A5:
+  not a claim that federated training beats centralized training. Uses
+  A5, A7.
 - 6.1.3 By round, with Fig. 3. FedAvg SFT gains nothing after its third
-  round; from the same model, one preference round adds more than one
-  more SFT round (BIRD +3.52 against +0.98; the Spider values are in
-  Table S6). Uses A2, A4.
+  round; the scope is named by its rounds (round 4 on BIRD dev, rounds
+  4 and 5 on Spider test), not by a qualifier. From the same model, one
+  preference round adds more than one more SFT round (BIRD +3.52
+  against +0.98; the Spider values are in Table S6, a pointer in
+  parentheses that does not end the paragraph). Uses A2, A4.
 - 6.1.4 Which errors change, with Fig. 4. Execution errors fall by about
   half (268 to 128 on BIRD dev, 173 to 84 on Spider test). Incorrect
-  results do not fall: one clause, counts in Fig. 4; this is the only
-  place of the paper that says so. A lead to 6.3.3. The sentence that
-  counts where the execution errors of FedAvg SFT go moves to Section
-  S5. Uses C1, C2.
-
+  results do not fall: one clause, pointing to Fig. S2; this is the
+  only place of the paper that says so. The paragraph ends on the
+  counts: no sentence that only leads to 6.3 (the caption of Fig. 4
+  says what its middle bar is). Uses C1, C2.
 6.2 RQ2, client heterogeneity and extent of gains
 - 6.2.1 Partitions, with the left block of Table 3. The gain over FedAvg SFT
   holds on all four partitions of BIRD train, from 4.57 to 6.19 points.
   Uses D3.
-- 6.2.2 Supervision per client: the answer to the second half of RQ2.
-  The finding: the amount of supervision differs among the clients, it
-  changes in the same direction at every client, and EX depends little
-  on how the server weights them. What was measured: in the first
-  preference round execution errors are the larger part of the
-  incorrect samples on both training sets (in words, Table S4); in the
-  second, the share of correct samples is higher and the share of
-  execution errors lower at every client (in words, Table S10). The
-  number of pairs a client contributes depends on its databases:
-  client 4 of Spider train holds the most questions, but 1,648 of its
-  3,479 questions are on databases without rows and so yield no pair.
-  Averaging by the number of questions or with equal weights moves EX
-  by at most 0.20 (BIRD dev) and 0.52 (Spider test) (Table S11). Uses
-  C6, C7, B6.
+- 6.2.2 Supervision per client: the answer to the second half of RQ2;
+  one or two paragraphs. The topic sentence names what was measured
+  (the share of correct samples, the share of execution errors, the
+  number of pairs of a client), not an abstraction of it, and the body
+  follows the order of the topic sentence. In the first preference
+  round execution errors are the larger part of the incorrect samples
+  on both training sets (in words, Table S4). From the first to the
+  second preference round the share of correct samples rises and the
+  share of execution errors falls at every client, by more than after a
+  round without the preference term (in words, Table S10). The number
+  of pairs a client contributes depends on its databases: client 4 of
+  Spider train holds the most questions, but 1,648 of its 3,479
+  questions are on databases without rows and so yield no pair. The
+  server's weights matter little: averaging by the number of questions
+  or with equal weights moves EX by at most 0.20 (BIRD dev) and 0.52
+  (Spider test) (Table S11). Uses C6, C7, B6.
 - 6.2.3 Base models, with the right block of Table 3 (no column for the pretrained model). On Spider test the gain
   holds for a smaller model (+2.10) and a model of another family
   (+5.40); both differences are significant (one clause, Table S9).
@@ -768,8 +815,20 @@ Must keep:
 - A paragraph opens with its finding in words. The text gives the
   values the outline names and no other cell of a table; a set of
   values across rows is given as a range.
-- Interpretation belongs to Section 7: Section 6 states what was
-  measured.
+- Why a finding holds belongs to Section 7. What a comparison isolates
+  is said in one clause where its numbers are (6.1.2, 6.3.1).
+- Sentences of the field (owner, 2026-12-08). A tested comparison
+  (6.1.1, 6.1.2, 6.2.3) uses the verbs of the field's papers for one
+  method doing better than another, not verbs of position on a chart;
+  an ablation states by how much EX falls. A scope is stated by naming
+  what it covers (the rounds, the baselines, the sets), not by a
+  qualifier. A float or a supplementary item is pointed to once per
+  finding (the table or the section, not both), in parentheses after
+  the finding, and a pointer is never the last sentence of a paragraph.
+- 6.3.2 tells the gold-SQL pairs in two sentences (the alternative that
+  was tested, then its result); 6.3.4 gives the Spider test difference
+  as a number; 6.4.2 says where labeling runs and how long it takes
+  (the caption of Table 6 says that the two times are not added).
 - A null or unfavourable result is one clause, once, in its own
   paragraph; it is not in a topic sentence and is not repeated in
   another paragraph.
@@ -790,33 +849,39 @@ a limit and read as the paper stating its own weaknesses, because its
 steps were named after limits of `CLAIMS.md`.
 
 - 7.1 Why supervision from execution helps where SFT stops. FedAvg SFT
-  gains no EX after its third round (6.1.3): the gold SQL carries no
-  signal about the model's own incorrect queries. The preference term
-  is the only term that uses those queries; with it execution errors
-  fall by about half, without it more execution errors remain (6.3.3),
-  and the change appears at every client (6.2.2). Our interpretation,
-  marked once: the results agree with the hypothesis of the
-  Introduction, that execution labels let a DPO term lower the
-  probability of the model's own incorrect queries relative to its
-  correct ones. Uses C1, B4, C6.
-- 7.2 What two design choices contribute. Warm-up: training on the gold
-  SQL first gives more questions a correct sample (4.2), so more
-  questions yield pairs; with warm-up, EX on BIRD dev and TS on the
-  Spider sets are higher (6.3.2). Our interpretation, marked once: a
-  gold SQL query written by an annotator holds on any database content,
-  while a correct sample is checked on one database, so learning from
-  the gold SQL first helps the model's queries hold under the test
-  suite (counts in Section S5, by pointer). Renewing pairs and
-  reference: the pairs follow the errors of the current model, and
-  keeping the first pairs lowers EX on BIRD dev (6.3.4). No sentence
-  says that a preference round reinforces wrong queries; none says
-  that the support for warm-up is "only" TS. Uses B5, B1.
-- 7.3 What federation gives and costs. The federated rounds come close
-  to the same preference rounds run on pooled data (less than one EX
-  point below, 6.3.5, the number not repeated) while data stay at the
-  clients. Execution labels computed at the clients add more than
+  gains no EX after its third round (6.1.3): training on the gold SQL
+  alone carries no signal about the model's own incorrect queries. The
+  preference term is the only term that uses those queries; with it
+  execution errors fall by about half, without it more execution errors
+  remain (6.3.3), and the change appears at every client (6.2.2). Our
+  interpretation, marked once: the results are consistent with the
+  hypothesis of the Introduction, that supervision created at the
+  clients and shared only through the averaged adapters improves the
+  shared model, with the preference term as the part that uses the
+  model's incorrect queries. Uses C1, B4, C6.
+- 7.2 What two design choices contribute. The paragraph opens with what
+  each choice contributes; a result is recalled once, in a clause with
+  its pointer, and is not restated in the next sentence. Warm-up:
+  training on the gold SQL first gives more questions a correct sample
+  (4.2), so more questions yield pairs; with warm-up, EX on BIRD dev
+  and TS on the Spider sets are higher (6.3.2). Our interpretation,
+  marked once and given a sentence of its own: a gold SQL query written
+  by an annotator holds on any database content, while a correct sample
+  is checked on one database, so learning from the gold SQL first helps
+  the model's queries hold under the test suite (counts in Section S5,
+  by pointer). Renewing pairs and reference: the pairs follow the
+  errors of the current model, and keeping the first pairs lowers EX on
+  BIRD dev (6.3.4). No sentence says that a preference round reinforces
+  wrong queries; none says that the support for warm-up is "only" TS.
+  Uses B5, B1.
+- 7.3 What federation gives and costs. Two points, each at the head of
+  a sentence that a reader will remember, neither introduced as an
+  afterthought. Execution labels computed at the clients add more than
   pooling the gold SQL does: centralized SFT stays close to FedAvg SFT,
-  and the method is above both (6.1.2). The cost: added client
+  and the method outperforms both (6.1.2, the numbers not repeated).
+  The federated rounds come close to the same preference rounds run on
+  pooled data (less than one EX point below, 6.3.5, the number not
+  repeated) while data stay at the clients. The cost: added client
   computation; the upload is unchanged (6.4). No hedge "in this single
   comparison", no defensive sentence on federated against centralized
   training, no comparison of the size of the NLL effect with other
@@ -850,26 +915,27 @@ repeated the last sentence of the abstract and the future work of 7.4,
 and was thinner than the conclusions of the CMC papers and than the
 advisor's outline asks.
 
-- 8.1 What the paper proposes, in one or two sentences: FedExec-SQL,
-  and how it creates supervision (a client samples queries from the
-  global model, executes them on its own databases, labels them against
-  the gold result and pairs them; warm-up rounds, then preference
-  rounds). What it reaches: after the same number of rounds, EX is 6.19
-  points above FedAvg SFT on BIRD dev and 3.49 on Spider test;
-  execution errors fall by about half; the cost is added client
-  computation, with the upload unchanged. The lesson, as the closing
-  sentence: the clients' databases are a source of supervision that
-  federated SFT leaves unused.
+- 8.1 What the paper proposes, in one sentence whose mechanism is one
+  clause (not the abstract's method sentence again): FedExec-SQL turns
+  SQL execution at the clients into training supervision. What it
+  reaches: after the same number of rounds, EX is 6.19 points above
+  FedAvg SFT on BIRD dev and 3.49 on Spider test; execution errors fall
+  by about half; the cost is added client computation, with the upload
+  unchanged. What is left, one sentence: labeling each sample on
+  several contents of the client's database, as a test suite does at
+  evaluation. The lessons close the paragraph: the clients' databases
+  are a source of supervision that federated SFT leaves unused, and
+  this supervision adds more than pooling the gold SQL does (A5).
 
 Must keep:
 
-- The two EX numbers and no other. The closing sentence is one
-  direction of future work drawn from the paper's findings and
-  different from the list of 7.4 (owner, 2026-12-08): labeling each
-  sample on several contents of the client's database, as a test suite
-  does at evaluation. No claim beyond its limit in `CLAIMS.md`: nothing
-  says that incorrect results fall.
-
+- The two EX numbers and no other. The paragraph ends on the lesson;
+  the one direction of future work (drawn from the paper's findings and
+  different from the list of 7.4) comes before it (owner, 2026-12-08,
+  evening; it replaces "the closing sentence is future work" of the
+  same day: the last sentence of the paper stated a limit). No claim
+  beyond its limit in `CLAIMS.md`: nothing says that incorrect results
+  fall.
 ## 5. Floats
 
 Numbered in order of first mention.
