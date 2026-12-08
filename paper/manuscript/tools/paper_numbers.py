@@ -313,7 +313,7 @@ def table_setups() -> tuple[str, dict]:
     lines = ["\\toprule",
              row(["", "", "", "\\multicolumn{2}{c}{Questions}", "\\multicolumn{2}{c}{Databases}", "Hard or extra"]),
              "\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}",
-             row(["Clients' data", "Partition", "Clients", "All", "Per client", "All", "Per client", "(\\%)"]),
+             row(["Client data", "Partition", "Clients", "All", "Per client", "All", "Per client", "(\\%)"]),
              "\\midrule"]
     facts = {}
     for ds, split, label, _, _ in SETUPS:
@@ -332,7 +332,7 @@ def table_federated(d: Data) -> str:
     """Table 6: FedAvg SFT against the method in the five setups at ROUNDS rounds, with the
     difference of the method; no test."""
     where = "Table 6"
-    lines = ["\\toprule", row(["Clients' data", "Partition", "Clients", "Evaluated on", "FedAvg SFT", "\\method", "$\\Delta$"]),
+    lines = ["\\toprule", row(["Client data", "Partition", "Clients", "Evaluated on", "FedAvg SFT", "\\method", "$\\Delta$"]),
              "\\midrule"]
     for ds, split, label, la, lb in SETUPS:
         f = split_facts(split)
@@ -1009,7 +1009,7 @@ def table_cost(c: dict) -> str:
     lines = ["\\toprule",
              row(["", "", "\\multicolumn{2}{c}{Trained on}", "\\multicolumn{3}{c}{GPU minutes}", "Labeling"]),
              "\\cmidrule(lr){3-4}\\cmidrule(lr){5-7}\\cmidrule(lr){8-8}",
-             row(["Clients' data", "Round", "Questions", "Pairs", "Sampling", "Training", "Total", "Minutes"]),
+             row(["Client data", "Round", "Questions", "Pairs", "Sampling", "Training", "Total", "Minutes"]),
              "\\midrule"]
     for i, ds in enumerate(("bird", "spider")):
         t = c[f"cost.{ds}.sft.train"]
