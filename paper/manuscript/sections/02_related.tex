@@ -58,12 +58,14 @@ centrally rather than across clients.
 \subsection{Federated fine-tuning of language models}\label{sec:rel-fed}
 
 %% P 2.3.1
-Federated learning trains a shared model across clients without centralizing
-raw data: FedAvg~\cite{mcmahan2017fedavg} weights local updates by each
-client's number of training examples, while FedProx~\cite{li2020fedprox} adds a
-proximal penalty that regularizes local updates toward the global model under
-non-independent and identically distributed (non-IID) partitions such as
-Dirichlet label-distribution skew~\cite{li2022niidbench}. To keep communication compact for language models, federated fine-tuning
+In federated learning, clients train a shared model while keeping raw data
+local. FedAvg weights each local update by the number of
+training examples at that client~\cite{mcmahan2017fedavg}. Data that follow
+different distributions across clients are not independent and identically
+distributed (non-IID), as in partitions with Dirichlet label-distribution
+skew~\cite{li2022niidbench}. FedProx addresses this heterogeneity by penalizing
+deviations of local models from the global model~\cite{li2020fedprox}.
+To keep communication compact for language models, federated fine-tuning
 applies LoRA~\cite{hu2022lora}, freezing the pretrained weights so clients train
 and exchange only adapters~\cite{ye2024openfedllm}.
 OpenFedLLM~\cite{ye2024openfedllm} runs federated LoRA fine-tuning and

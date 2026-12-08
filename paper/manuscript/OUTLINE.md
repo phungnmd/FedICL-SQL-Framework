@@ -665,9 +665,12 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
 - 6.2.1 Partition, với khối trái của Table 3. Gain so với FedAvg SFT giữ
   trên cả bốn partition của BIRD train, từ 4.57 đến 6.19 điểm. Dùng D3.
 - 6.2.2 Supervision theo client: trả lời vế thứ hai của RQ2; một hoặc
-  hai đoạn. Câu chủ đề gọi tên thứ được đo (tỷ lệ sample correct, tỷ lệ
-  execution error, số pair của một client), không dùng danh từ trừu
-  tượng thay cho chúng, và thân đoạn theo thứ tự của câu chủ đề. Ở
+  hai đoạn. Câu mở nêu phát hiện bằng chính thứ được đo (ở mọi client,
+  từ preference round đầu sang round thứ hai tỷ lệ sample correct tăng
+  và tỷ lệ execution error giảm; số pair của một client phụ thuộc
+  database của nó), không dùng danh từ trừu tượng và không liệt kê thứ
+  đoạn sẽ đo. Các câu sau là bằng chứng của nó, theo thứ tự dưới đây,
+  và không câu nào nói lại nó. Ở
   preference round đầu, execution error là phần lớn hơn của sample
   incorrect trên cả hai tập train (bằng lời, Table S4). Từ preference
   round đầu sang round thứ hai, ở mọi client tỷ lệ sample correct tăng

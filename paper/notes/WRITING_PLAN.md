@@ -6,9 +6,10 @@ with a folder of the workspace.
 
 ## 1. Who writes, and in what order
 
-A writer agent in its own session (Gemini Neon, model
-`gemini-4-neon-high`, which the main session runs through `agy` with
-the skill `antigravity` from the workspace root; owner, 2026-12-08)
+A writer agent in its own session (Codex, which the main session runs
+from the workspace root with `codex exec -C <workspace> --sandbox
+workspace-write -o <report> - < <prompt>`; owner, 2026-12-08, evening.
+Gemini Neon through `agy` wrote the rounds earlier that day)
 drafts and revises each section, from its lines of the outline and a
 prompt of the main session. The main session writes no sentence of the
 paper: it keeps the outline, the build, the tools and the notes, reviews

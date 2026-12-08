@@ -19,12 +19,12 @@ trained and communicated.
 
 %% P 3.1.2
 Let $\mathrm{exec}(y, d)$ be the execution result of query $y$ on $d$, and
-$\hat{y}_\theta(x)$ the output decoded from $\pi_\theta$ for $x$. For one model
-output $y$, the execution match $\mathrm{EX}(y, y^\star; d)$ compares the
-execution result on $d$ of the SQL query extracted from $y$ with
-$\mathrm{exec}(y^\star, d)$ under the benchmark's comparison rule, taking value
-$1$ on a match and $0$ otherwise; execution accuracy (EX) on a dataset is the
-mean of this indicator over its questions. The goal is an adapter $\theta^\star$
+$\hat{y}_\theta(x)$ the output decoded from $\pi_\theta$ for $x$. For a model
+output $y$, the execution match $\mathrm{EX}(y, y^\star; d)$ is $1$ if running
+the SQL extracted from $y$ on $d$ yields a result that matches
+$\mathrm{exec}(y^\star, d)$ under the benchmark's comparison rule, and $0$
+otherwise. Execution accuracy (EX) is the fraction of questions in a dataset
+with a matching execution result. The goal is an adapter $\theta^\star$
 maximizing expected EX over a distribution $\mathcal{D}_{\mathrm{new}}$ of
 triples $(q, d, y^\star)$ on unseen databases, with prompt $x$:
 \begin{equation}

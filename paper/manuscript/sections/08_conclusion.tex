@@ -2,4 +2,16 @@
 \section{Conclusion}\label{sec:conclusion}
 
 %% P 8.1
-This paper presents \method{}, a federated learning framework for Text-to-SQL that turns SQL execution at the clients into training supervision. After FedAvg SFT warm-up rounds, in each preference round each client samples queries from the round's global model, executes them on its own databases, labels them against the gold result, and pairs correct with incorrect samples for local training before the server averages the adapters. After the same \setting{rounds.total} rounds, \method{} raises EX over FedAvg SFT by \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on Spider test, while cutting execution errors by about half. These gains come at the cost of added client computation, with each client's per-round upload unchanged. Across organizations that cannot pool their data, the clients' executable databases are a source of supervision that federated SFT leaves unused. As future work, client-side execution labeling can check each sample against the gold result across multiple database content variants, as in test-suite evaluation, so that a correct label requires more than a match on a single database content.
+We propose \method{}, a federated learning framework for Text-to-SQL
+that uses the results of SQL execution at each client to supervise
+training. After the same number of rounds, \method{} improves execution
+accuracy over FedAvg SFT by \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev
+and \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. It cuts the
+number of execution errors by about half on both benchmarks, with more
+client computation and the same per-round upload. A next step is to
+label each sample across versions of a client's database with different
+rows, as in test-suite evaluation. Federated SFT leaves the databases at
+each client unused as a source of supervision. On both benchmarks,
+training on labels obtained from those databases yields a larger gain
+over FedAvg SFT than pooling the gold SQL from all clients for
+centralized SFT.

@@ -738,10 +738,13 @@ earlier steps listed numbers, and the text read as tables read aloud.
   holds on all four partitions of BIRD train, from 4.57 to 6.19 points.
   Uses D3.
 - 6.2.2 Supervision per client: the answer to the second half of RQ2;
-  one or two paragraphs. The topic sentence names what was measured
-  (the share of correct samples, the share of execution errors, the
-  number of pairs of a client), not an abstraction of it, and the body
-  follows the order of the topic sentence. In the first preference
+  one or two paragraphs. The opening sentence states the finding in
+  terms of what was measured (at every client the share of correct
+  samples rises and the share of execution errors falls from the first
+  to the second preference round; the number of pairs of a client
+  depends on its databases), not an abstraction of it and not a list of
+  what the paragraph will measure. The sentences after it are its
+  evidence, in this order, and none restates it. In the first preference
   round execution errors are the larger part of the incorrect samples
   on both training sets (in words, Table S4). From the first to the
   second preference round the share of correct samples rises and the

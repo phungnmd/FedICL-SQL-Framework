@@ -4,6 +4,52 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: voice round; the Introduction leads to the problem as an argument; Codex as writer
+
+- Owner, after comparing with other papers: the voice and the way the
+  argument is led are weak in places, the lead-in of the Introduction
+  above all. A proposal from the owner's other session
+  (`paper/manuscript/cold_reviews/2026-12-08_voice_proposal.md`, 54
+  items) was judged by the main session: its diagnosis holds (1.1 set
+  five facts side by side, 1.2 described SFT without a consequence, the
+  example of Fig. 1 was never told in the text, Section 6 used verbs of
+  position: "is above" five times, "outperforms" never for the method);
+  its class A for V25 and V27 was wrong (both sentences had been cut in
+  the trim, and the outline had not followed).
+- Owner's decisions: D3 (the hypothesis belongs to the federated
+  setting; its test is Table 2 on both benchmarks, the one-site row
+  supports it), D4 (what the comparison with centralized SFT isolates
+  is said in 6.1.2 and in one clause of the abstract), D6 (the
+  Conclusion ends on the lessons, the future work before them: the last
+  sentence of the paper had stated a limit), V25 back (one sentence in
+  4.1 that ties the steps to the three challenges). Not taken: V27 (no
+  sentence on an online reward), D1 (the NLL term stays in the abstract,
+  in a few words), D8, the items of rank 3. Decided by the main
+  session: 1.3 names FedDPO by its preference dataset and its fixed
+  reference and leaves the missing NLL term to 2.4.3, 5.3 and Table 1;
+  the example of Fig. 1 is told once, in 1.4, and 4.3 to 4.5 point to
+  the figure.
+- Outline first (`47bd0f9`), then Codex as writer (owner; `codex exec`,
+  model `gpt-6.2-sol`), one writer per file: the Introduction, the
+  Results and four single paragraphs (2.3.1, 3.1.2, 4.1.1, 5.2.2) at
+  the same time, then the Discussion, then the Conclusion and the
+  abstract. Each unit had one round of fixes through the gate; 6.2.2
+  needed its outline step rewritten after two patches (the main
+  session's fix note had asked the topic sentence to "cover what the
+  paragraph reports", and the writer returned a list of contents).
+- What the review caught in the drafts: the size of the small language
+  models and the place of the OmniSQL citation lost in 1.1; "gold SQL
+  query" unexplained; "only" lost in the sentence on federated SFT;
+  the null result in the topic sentence of 6.1.4; 6.4.2 read as if a
+  preference round cost 27% more (the figures are over the 4 rounds);
+  7.1 and 7.3 rewritten where the prompt had no list of what to keep
+  (the opening of 7.1 and the sentence that sets the result beside
+  centralized work were restored); "Text-to-SQL" gone from the abstract.
+- Build: 23 pages with 9 lines on the last, supplement 10 pages, lint 0
+  STOP, no `??`, overlap at most one run of five words in a section.
+  The abstract has about 256 words (the advisor asked for 150 to 250,
+  the journal for 200 to 400).
+
 ## 2026-12-08: label budget probe on the BIRD clients, 30 s and 5 s
 
 - Read from `fedicl-sql` `92d2ccf8` (`e7251aef` at 30 s, `92d2ccf8` at

@@ -31,6 +31,12 @@ DPO-plus-NLL loss with $\pi_{\theta^{t-1}}$ as the reference model. By default,
 $T = {}$\setting{rounds.total}, $T_w = {}$\setting{rounds.warmup},
 $N = {}$\setting{pref.samples}, $M = {}$\setting{pref.pairs}, and
 \setting{sft.epochs}~local epoch per round.
+To address the three challenges in Section~\ref{sec:intro}, the first three
+steps let each client build preference pairs from local execution results
+(Sections~\ref{sec:sampling}, \ref{sec:labeling}, and~\ref{sec:pairs}), warm-up
+helps more questions yield a correct sample (Section~\ref{sec:warmup}), and
+each preference round rebuilds the pairs (Section~\ref{sec:pairs}) and uses
+its global model as the reference (Section~\ref{sec:objective}).
 
 \subsection{Warm-up rounds}\label{sec:warmup}
 

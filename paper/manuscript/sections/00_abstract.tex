@@ -1,4 +1,29 @@
 %% Version 1 of the abstract: git show a314656:paper/manuscript/sections/00_abstract.tex
 %% One paragraph, no blank line: the class reads this file as one block.
 %% P A
-Organizations hold databases and questions with gold SQL they cannot share; federated fine-tuning lets them train one small language model for Text-to-SQL together. Federated supervised fine-tuning (SFT) learns only from gold SQL; during training, the model generates no queries, gold SQL is not executed, and no execution result enters the loss. We propose \method{}, a federated learning framework for Text-to-SQL that trains on execution labels computed at the clients. After federated averaging (FedAvg) SFT warm-up rounds, in each preference round each client samples queries from the global model, executes them on its databases, and labels them against the gold SQL result. The client trains a low-rank adaptation (LoRA) adapter on paired correct and incorrect samples with a direct preference optimization (DPO) term plus a negative log-likelihood term. Data and execution results stay local; as in FedAvg SFT, each client uploads a LoRA adapter and its number of training examples per round, and the server averages the adapters. With \setting{model}, after the same \setting{rounds.total} rounds, \method{} raises execution accuracy (EX) over FedAvg SFT by \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on Spider test, cutting execution errors by about half. \method{} also reaches higher EX than federated DPO trained on the execution-labeled pairs of the first preference round, and higher EX than centralized SFT on the pooled gold SQL of all clients. Client databases thus provide supervision that federated SFT leaves unused, and federated training uses it without data leaving a client.
+Confidentiality prevents organizations from sharing their databases and
+annotated questions. Federated fine-tuning lets them jointly train a small
+language model for Text-to-SQL. Federated supervised fine-tuning (SFT) learns only from each
+question's reference query (the gold SQL), so the model's own queries
+never enter the loss even though clients can check them on their
+databases. We propose \method{}, a federated learning framework that
+trains the shared model using labels derived from local query execution.
+After warm-up rounds of federated averaging (FedAvg) SFT, clients sample
+queries from the global model at the start of each preference round, run
+them on their own databases, and label them by whether they return the
+gold result. The model learns to
+favor correct samples over paired incorrect ones through direct
+preference optimization (DPO), with an extra loss term to increase the
+likelihood of correct samples. Each client sends no more than in
+FedAvg SFT, uploading one low-rank adapter and its number of training
+examples per round. \method{} improves execution accuracy over FedAvg
+SFT by \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
+\gap{spider}{fedavg}{4}{k2}{4} points on Spider test after
+\setting{rounds.total} rounds with \setting{model} for both methods.
+It cuts execution errors by about half on both benchmarks. It also
+achieves higher execution accuracy than federated DPO trained on the
+execution-labeled pairs from the initial \method{} preference round.
+\method{} surpasses centralized SFT on the pooled gold SQL from all
+clients, so training on local execution labels yields a larger gain than
+pooling alone. Client databases thus provide a source of training
+supervision that federated SFT leaves unused.
