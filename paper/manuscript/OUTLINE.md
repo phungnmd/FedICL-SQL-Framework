@@ -684,11 +684,18 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
 - 6.4.1 Communication, với Table 6. Một câu: mỗi client có update
   upload cùng một adapter 73.9 MB và một số nguyên như FedAvg SFT, so
   với 3,087.4 MB của full model. Dùng E1.
-- 6.4.2 Computation. GPU time qua 4 round tăng 27% trên BIRD và 12%
-  trên Spider; execution labeling trên CPU thread mất 327 và 6 phút,
-  báo riêng. Round thứ năm của FedAvg SFT trên Spider tốn GPU time hơn
-  method mà vẫn thấp hơn 4.28 điểm. Tỷ lệ từng round và số pair ở
-  Table 6. Dùng E2.
+- 6.4.2 Computation. Một preference round có ba bước ở client: sampling
+  và local training trên GPU, execution labeling trên CPU. GPU time qua
+  4 round tăng 27% trên BIRD và 12% trên Spider. Execution labeling mất
+  65.6 và 1.1 phút mỗi client qua hai preference round, báo riêng.
+  Trên BIRD một số query chạy tới time limit của evaluation, và chúng
+  quyết định thời gian labeling: label lại các sample của preference
+  round đầu với cùng time limit, hai trong năm client chiếm 70% thời
+  gian; với time limit 5 s mất
+  29% thời gian (9.5 so với 32.7 phút mỗi client) và 94% số câu hỏi có
+  pair vẫn có pair. Round thứ năm của FedAvg SFT trên Spider tốn GPU
+  time hơn method mà vẫn thấp hơn 4.28 điểm. Số từng round ở Table S5.
+  Dùng E2.
 
 Phải giữ:
 

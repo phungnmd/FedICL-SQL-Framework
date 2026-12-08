@@ -752,11 +752,19 @@ earlier steps listed numbers, and the text read as tables read aloud.
 - 6.4.1 Communication, with Table 6. One sentence: each updating client
   uploads the same 73.9 MB adapter and one integer as in FedAvg SFT,
   against 3,087.4 MB for the full model. Uses E1.
-- 6.4.2 Computation. GPU time over 4 rounds rises by 27% on BIRD and 12%
-  on Spider; execution labeling on CPU threads takes 327 and 6 minutes
-  and is reported apart. A fifth FedAvg SFT round on Spider costs more
-  GPU time than the method and stays 4.28 points below it. Per-round
-  ratios and numbers of pairs are in Table 6. Uses E2.
+- 6.4.2 Computation. A preference round has three client steps:
+  sampling and local training on the GPU, execution labeling on the
+  CPU. GPU time over 4 rounds rises by 27% on BIRD and 12% on Spider.
+  Execution labeling takes 65.6 and 1.1 minutes per client over the two
+  preference rounds and is reported apart. On BIRD some queries run up
+  to the time limit of the evaluation, and they set the labeling time:
+  labeling the samples of the first preference round again under the
+  same time limit, two of the five clients account for 70% of the time;
+  under a 5 s time limit it takes 29% of the
+  time (9.5 against 32.7 minutes per client) and 94% of the questions
+  that yield a pair still yield one. A fifth FedAvg SFT round on Spider
+  costs more GPU time than the method and stays 4.28 points below it.
+  Per-round values are in Table S5. Uses E2.
 
 Must keep:
 

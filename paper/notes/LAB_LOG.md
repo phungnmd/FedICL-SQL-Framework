@@ -4,6 +4,40 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: label budget probe on the BIRD clients, 30 s and 5 s
+
+- Read from `fedicl-sql` `92d2ccf8` (`e7251aef` at 30 s, `92d2ccf8` at
+  5 s; `audits/protocol_v2/label_budget_probe/..._b30` and `..._b5`,
+  `summary.json` and `calls.jsonl`). The label step of preference round
+  1 of `bird_k2`, run again on the stored samples (9,428 questions,
+  94,280 samples), 16 workers, no GPU. The load of the server at the
+  time was not recorded (by the queue's order the seed 2 blocks were
+  running; not checked).
+- 30 s (the budget of the round): 163.3 minutes elapsed against 159.4
+  in the round; 681 SQL met the budget, 405 jobs ran again after the
+  others and 73 alone, 290 timed out. 428 samples (0.45%) changed
+  label; questions with a pair 5,879 against 5,877. By client: 42.2,
+  57.2, 5.7, 1.6 and 56.7 minutes; clients 2 and 5 hold 70%.
+- 5 s: 47.4 minutes (29% of the time at 30 s); 1,439 SQL met the
+  budget, 1,061 timed out. 5,401 samples (5.7%) changed label, 5,079 of
+  them to no label because the gold SQL passed 5 s (questions without
+  a gold result 437 to 941); questions with a pair 5,550 (94%).
+- Reading, and a correction of the entry below: the second runs are
+  not caused by training taking the processor. Outside a round the
+  label step takes the same time with the same number of second runs,
+  and they sit with the databases: client 3 has 65 SQL at the budget
+  and 1 job run again, client 2 has 265 and 166. Slow queries on the
+  databases of clients 1, 2 and 5 get less than 80% of their
+  elapsed time as CPU time when 16 workers run together, and 391 of
+  the 681 finish on the second run. So the label time of BIRD is a
+  cost of the slow queries on its databases under the 30 s budget, and the budget is
+  the lever: 5 s cuts it to 29% and keeps 94% of the questions with a
+  pair. No model was trained on the 5 s labels.
+- Paper: facts `probe.bird.*` in `paper_numbers.py`; 6.4.2 gets the
+  three client steps and the two sentences on BIRD (outline and E2
+  updated); R21 in `REBUTTAL_NOTES.md` holds the breakdown and the
+  wall-clock upper bound (+74% BIRD, +13% Spider).
+
 ## 2026-12-08: where the label time of the BIRD rounds went (from the task logs)
 
 - Read from `fedicl-sql` `019a39b0`

@@ -1381,6 +1381,18 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{pairs.spider.pref2.neg_error}` | 1433 | round record, pair_stats |
 | `\fact{pairs.spider.pref2.neg_error_pct}` | 43 | round record, pair_stats |
 | `\fact{pairs.spider.pref2.neg_wrong}` | 1921 | round record, pair_stats |
+| `\fact{probe.bird.b30.budget}` | 30 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `\fact{probe.bird.b30.changed_pct}` | 0.45 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `\fact{probe.bird.b30.label_client}` | 32.7 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `\fact{probe.bird.b30.met_budget}` | 681 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `\fact{probe.bird.b30.paired}` | 5{,}879 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `\fact{probe.bird.b5.budget}` | 5 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `\fact{probe.bird.b5.label_client}` | 9.5 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `\fact{probe.bird.b5.met_budget}` | 1{,}439 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `\fact{probe.bird.b5.paired}` | 5{,}550 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `\fact{probe.bird.b5.paired_pct}` | 94 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `\fact{probe.bird.b5.time_pct}` | 29 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `\fact{probe.bird.top2_time_pct}` | 70 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
 | `\fact{questions.bird}` | 1534 | rows of the BIRD dev evaluations |
 | `\fact{questions.dk}` | 535 | rows of the Spider-DK evaluations |
 | `\fact{questions.realistic}` | 508 | rows of the Spider-Realistic evaluations |

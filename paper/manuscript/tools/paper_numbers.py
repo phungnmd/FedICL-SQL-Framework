@@ -684,6 +684,7 @@ def cost_facts() -> dict:
 
 
 NO_ROWS_AUDIT = "audits/protocol_v2/db_fuzz_probe/empty_vs_suite_gold/summary.json"
+LABEL_PROBE = "audits/protocol_v2/label_budget_probe/fedpref_bird_sftr2_p2_ddl_alpha01_s0_r1_fa758a98597fb45c_b{b}"
 
 
 def table_labels() -> str:
@@ -1235,6 +1236,31 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
         facts[f"cost.{ds}.k2.label_total"] = (
             sum(int(minutes(cost[f"cost.{ds}.pref{r}.label"])) for r in range(1, ROUNDS - WARMUP + 1)),
             "sum of the labeling minutes of Table 8")
+    # The label step of the first preference round on BIRD, run again on the stored samples with the
+    # budget of the evaluation and with a shorter one (scripts/label_budget_probe.py): where the
+    # labeling time sits, and what the budget costs. Mean minutes of one client, as the cost tables.
+    probe = {b: json.loads((CODE / LABEL_PROBE.format(b=b) / "summary.json").read_text()) for b in (30, 5)}
+    full, short = probe[30], probe[5]
+    if full["all"]["question_kinds_stored"]["mixed"] != cost["cost.bird.pref1.paired"]:
+        raise SystemExit("the label budget probe does not read the samples of the first BIRD preference round")
+    if not (full["all"]["wall_complete"] and short["all"]["wall_complete"]):
+        raise SystemExit("a label budget probe has a call without its elapsed time")
+    k = cost_clients(cost, "bird")
+    by_client = sorted((c["wall_seconds"] for c in full["clients"].values()), reverse=True)
+    if len(by_client) != k:
+        raise SystemExit("the label budget probe does not cover every BIRD client")
+    src = "label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s)"
+    for b, s in probe.items():
+        facts[f"probe.bird.b{b}.budget"] = (f"{s['budget_seconds']:g}", src)
+        facts[f"probe.bird.b{b}.label_client"] = (f"{client_minutes(s['all']['wall_seconds'], k):.1f}", src)
+        facts[f"probe.bird.b{b}.paired"] = (count(s["all"]["question_kinds_probe"]["mixed"]), src)
+        facts[f"probe.bird.b{b}.met_budget"] = (count(s["all"]["pool_counts"]["met_budget"]), src)
+    facts["probe.bird.top2_time_pct"] = (f"{100 * sum(by_client[:2]) / sum(by_client):.0f}", src)
+    facts["probe.bird.b5.time_pct"] = (f"{100 * short['all']['wall_seconds'] / full['all']['wall_seconds']:.0f}", src)
+    facts["probe.bird.b5.paired_pct"] = (
+        f"{100 * short['all']['question_kinds_probe']['mixed'] / full['all']['question_kinds_probe']['mixed']:.0f}", src)
+    facts["probe.bird.b30.changed_pct"] = (
+        f"{100 * full['all']['samples_label_changed'] / full['all']['samples']:.2f}", src)
     for k_, v in cost.items():
         if k_.endswith(".rounds") or k_.endswith(".clients"):
             continue

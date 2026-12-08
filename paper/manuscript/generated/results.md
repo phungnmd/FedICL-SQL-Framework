@@ -1050,6 +1050,23 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `em.spider.k0` | 54.73 | committed predictions on Spider test after the last round, column em |
 | `em.spider.k2` | 64.42 | committed predictions on Spider test after the last round, column em |
 
+### probe
+
+| Tên | Giá trị | Nguồn |
+| --- | ---: | --- |
+| `probe.bird.b30.budget` | 30 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `probe.bird.b30.changed_pct` | 0.45 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `probe.bird.b30.label_client` | 32.7 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `probe.bird.b30.met_budget` | 681 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `probe.bird.b30.paired` | 5,879 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `probe.bird.b5.budget` | 5 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `probe.bird.b5.label_client` | 9.5 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `probe.bird.b5.met_budget` | 1,439 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `probe.bird.b5.paired` | 5,550 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `probe.bird.b5.paired_pct` | 94 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `probe.bird.b5.time_pct` | 29 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+| `probe.bird.top2_time_pct` | 70 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
+
 ## 12. Mọi row bài dùng
 
 Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/paper_numbers.py`).
