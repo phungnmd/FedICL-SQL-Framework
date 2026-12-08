@@ -175,11 +175,13 @@ quả chính và ý nghĩa của chúng.
    mỗi preference round client sample query từ global model, execute
    trên database của mình, label theo kết quả của gold SQL và train
    trên pair gồm một sample correct và một sample incorrect với DPO
-   term cộng NLL term); rồi phần upload: mỗi round một LoRA adapter và
-   một số nguyên, như FedAvg SFT.
+   term cộng NLL term; tách hai câu nếu một câu quá dài); rồi phần
+   upload: mỗi round một LoRA adapter và số training example của
+   client, như FedAvg SFT.
 4. Kết quả, hai câu: sau cùng 4 round, cao hơn FedAvg SFT 6.19 EX trên
-   BIRD dev và 3.49 trên Spider test; cao hơn FedDPO train trên cùng
-   các pair có execution label và cao hơn centralized SFT trên gold SQL
+   BIRD dev và 3.49 trên Spider test; cao hơn FedDPO train trên các
+   pair có execution label của preference round đầu (FedExec-SQL dựng
+   lại pair mỗi round) và cao hơn centralized SFT trên gold SQL
    gộp của mọi client (nói rõ mỗi bên train trên gì, không kèm số);
    execution error giảm khoảng một nửa.
 5. Ý nghĩa, một câu: database ở client là nguồn supervision mà
@@ -218,8 +220,9 @@ thể, contributions ngắn và kiểm chứng được).
   mỗi câu hỏi: trong lúc train model không sinh query nào, gold SQL
   không được execute và không kết quả execution nào vào loss. Con số
   cho thấy điều đó để lại gì: sau 4 round FedAvg SFT, 268 trên 1,534
-  prediction của BIRD dev kết thúc bằng execution error (trỏ 6.1; BIRD
-  được gọi là benchmark và cite ở đây, lần nhắc đầu). Trong khi đó mỗi
+  prediction của BIRD dev kết thúc bằng execution error (trỏ 6.1). BIRD
+  và Spider được nêu là hai benchmark và cite ở đây, chỗ con số đầu
+  tiên xuất hiện. Trong khi đó mỗi
   client giữ database chạy được, đủ để kiểm query của chính model với
   gold result, và kết quả kiểm đó không rời client. Chưa nêu aim: aim
   đứng sau gap. Dùng: `li2023bird`; C1.
@@ -240,9 +243,12 @@ thể, contributions ngắn và kiểm chứng được).
   `papicchio2025think2sql`, `yao2026arctic`, `rafailov2023dpo`,
   `ye2024openfedllm`.
 - 1.4 Hypothesis, aim và FedExec-SQL, với Fig. 1. Hypothesis trong một
-  câu: execution label tính ở client cho model chung thứ supervision mà
-  riêng gold SQL không có, là query của chính nó được đánh dấu correct
-  hay incorrect trên database của client. Aim: "We propose
+  câu, viết như cơ chế (vì sao nó nên hiệu quả): với SFT, query của
+  chính model không bao giờ vào loss; execution label ở client đánh dấu
+  chúng correct hay incorrect, và DPO term hạ xác suất các query
+  incorrect của chính model so với các query correct của nó. Câu này
+  không nhắc lại việc data ở lại client (1.1 và challenge thứ nhất đã
+  nói). Aim: "We propose
   FedExec-SQL ...". Thiết kế viết như lời giải cho ba challenge: mỗi
   client sample từ global model, execute, label theo gold result và
   train trên pair với DPO term cộng NLL term trên sample correct (bước
@@ -252,7 +258,8 @@ thể, contributions ngắn và kiểm chứng được).
   global model của round, nguồn sample và reference chung của mọi
   client. Fig. 1: một câu hỏi BIRD, 10 sample, 8 correct, 1 incorrect
   result, 1 execution error, 2 pair. Upload không đổi: mỗi round một
-  LoRA adapter và một số nguyên. Dùng: `hu2022lora`,
+  LoRA adapter và một số nguyên, nói một lần kèm số nguyên đó là gì (số
+  training example của client, dùng làm weight khi average). Dùng: `hu2022lora`,
   `ye2024openfedllm`, `kuang2024fsllm`.
 - 1.5 Contributions, 3 bullet có nhãn đậm, mỗi bullet một đến hai câu,
   trỏ section của nó:
@@ -260,12 +267,13 @@ thể, contributions ngắn và kiểm chứng được).
      theo hiểu biết của chúng tôi là method federated training đầu tiên
      cho Text-to-SQL dùng chúng (Sections 2.5, 4.4). Nêu cái mới, không
      kể lại cơ chế.
-  2. Framework FedExec-SQL (Section 4), kèm phần kiểm chứng được: trên
+  2. Framework FedExec-SQL (Section 4), gọi theo hai loại round bằng
+     chữ của 1.4, không nhắc upload, kèm phần kiểm chứng được: trên
      BIRD dev, bỏ warm-up hoặc giữ pair và reference của preference
      round đầu làm EX thấp hơn (Section 6.3).
   3. Evaluation: sau cùng 4 round, +6.19 EX trên BIRD dev và +3.49 trên
-     Spider test so với FedAvg SFT (Spider cite ở đây, lần nhắc đầu);
-     cao hơn FedDPO train trên cùng các pair có execution label và
+     Spider test so với FedAvg SFT; cao hơn FedDPO train trên các pair
+     có execution label của preference round đầu và
      centralized SFT trên gold SQL gộp; gain so với FedAvg SFT giữ qua
      các client partition, base model và các tập Spider (một cụm,
      không liệt kê); execution error giảm khoảng một nửa; cùng

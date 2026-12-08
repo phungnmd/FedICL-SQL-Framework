@@ -193,11 +193,13 @@ the two main results and what they mean.
    rounds, in each preference round a client samples queries from the
    global model, executes them on its own databases, labels them against
    the result of the gold SQL and trains on pairs of a correct and an
-   incorrect sample with a DPO term plus an NLL term); then the upload:
-   one LoRA adapter and one integer each round, as in FedAvg SFT.
+   incorrect sample with a DPO term plus an NLL term; two sentences if
+   one runs long); then the upload: one LoRA adapter and the client's
+   number of training examples each round, as in FedAvg SFT.
 4. Results, two sentences: after the same 4 rounds, 6.19 EX above FedAvg
    SFT on BIRD dev and 3.49 on Spider test; above FedDPO trained on the
-   same execution-labeled pairs and above centralized SFT on the pooled
+   execution-labeled pairs of the first preference round (FedExec-SQL
+   rebuilds its pairs each round) and above centralized SFT on the pooled
    gold SQL of all clients (each arm named with what it trains on, no
    number); execution errors fall by about half.
 5. Meaning, one sentence: the databases at the clients are a source of
@@ -240,8 +242,8 @@ refutable contributions).
   gold SQL is not executed, and no execution result enters the loss.
   The number that shows what this leaves: after 4 rounds of FedAvg SFT,
   268 of the 1,534 predictions on BIRD dev end in an execution error
-  (pointer to 6.1; BIRD is named as a benchmark and cited here, its
-  first mention). Yet each client holds executable databases that can
+  (pointer to 6.1). BIRD and Spider are named as the two benchmarks and
+  cited here, where the first number appears. Yet each client holds executable databases that can
   check the model's own queries against the gold result, and the result
   of that check does not leave the client. No aim yet: the aim comes
   after the gap. Uses: `li2023bird`; C1.
@@ -263,9 +265,12 @@ refutable contributions).
   `ni2023lever`, `papicchio2025think2sql`, `yao2026arctic`,
   `rafailov2023dpo`, `ye2024openfedllm`.
 - 1.4 Hypothesis, aim and FedExec-SQL, with Fig. 1. The hypothesis in
-  one sentence: execution labels computed at the clients give the
-  shared model supervision that the gold SQL alone does not, its own
-  queries marked correct or incorrect on the client's databases. The
+  one sentence, as a mechanism (why it should work): under SFT the
+  model's own queries never enter the loss; execution labels at the
+  client mark them correct or incorrect, and the DPO term then lowers
+  the probability of the model's own incorrect queries relative to its
+  correct ones. The sentence does not restate that data stay at the
+  client (1.1 and the first challenge say it). The
   aim: "We propose FedExec-SQL ...". The design as answers to the three
   challenges: each client samples from the global model, executes,
   labels against the gold result and trains on pairs with a DPO term
@@ -276,7 +281,9 @@ refutable contributions).
   global model, the common source of samples and reference for all
   clients. Fig. 1: one BIRD question, 10 samples, 8 correct, 1 incorrect
   result, 1 execution error, 2 pairs. The upload is unchanged: one LoRA
-  adapter and one integer per round. Uses: `hu2022lora`,
+  adapter and one integer per round, said once with what the integer is
+  (the client's number of training examples, which weights the
+  average). Uses: `hu2022lora`,
   `ye2024openfedllm`, `kuang2024fsllm`.
 - 1.5 Contributions, 3 bullets with a bold label, one or two sentences
   each, each pointing to its section:
@@ -284,12 +291,14 @@ refutable contributions).
      compute; to our knowledge the first federated training method for
      Text-to-SQL to use them (Sections 2.5, 4.4). It states what is new,
      not the mechanism again.
-  2. The FedExec-SQL framework (Section 4), with its refutable part:
+  2. The FedExec-SQL framework (Section 4), named by its two kinds of
+     round in the words of 1.4, without the upload, with its refutable
+     part:
      on BIRD dev, removing the warm-up rounds or keeping the pairs and
      reference of the first preference round lowers EX (Section 6.3).
   3. Evaluation: after the same 4 rounds, +6.19 EX on BIRD dev and +3.49
-     on Spider test over FedAvg SFT (Spider cited here, its first
-     mention); above FedDPO trained on the same execution-labeled pairs
+     on Spider test over FedAvg SFT; above FedDPO trained on the
+     execution-labeled pairs of the first preference round
      and centralized SFT on the pooled gold SQL; the gain over FedAvg
      SFT holds across client partitions, base models and Spider
      evaluation sets (one phrase, no list); execution errors fall by

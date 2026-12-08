@@ -20,12 +20,12 @@ Standard federated averaging (FedAvg)~\cite{mcmahan2017fedavg} with supervised
 fine-tuning (SFT) trains on one gold SQL query per question by minimizing a
 negative log-likelihood (NLL) loss. During training, the model generates no
 queries, the gold SQL query is not executed, and no execution result enters the
-loss. On the BIRD Text-to-SQL benchmark~\cite{li2023bird}, after
-\setting{rounds.total} rounds of FedAvg SFT with \setting{model},
-\nerr{bird}{fedavg}{4} of the \fact{questions.bird} predictions on BIRD dev
-still end in an execution error (Section~\ref{sec:main}). Each client, however, already holds executable
-databases that can check the model's own queries against the gold result, and
-neither the databases nor the execution results leave the client.
+loss. On BIRD~\cite{li2023bird}, one of the two standard cross-domain Text-to-SQL
+benchmarks alongside Spider~\cite{yu2018spider}, after \setting{rounds.total}
+rounds of FedAvg SFT with \setting{model}, \nerr{bird}{fedavg}{4} of the
+\fact{questions.bird} predictions on BIRD dev still end in an execution error
+(Section~\ref{sec:main}). Each client, however, already holds executable
+databases that can check the model's own queries against the gold result.
 
 %% P 1.3
 Centralized Text-to-SQL methods already exploit execution results in several
@@ -73,10 +73,10 @@ incorrect ones; in both pairs the correct sample is SQL~1.}
 \end{figure}
 
 %% P 1.4
-Our hypothesis is that execution labels computed on each client's databases
-against the gold result can give the shared model supervision that gold SQL
-queries alone do not, marking the model's own queries as correct or incorrect
-without databases or execution results leaving the client. We propose
+Our hypothesis is that because the model's own queries never enter the loss
+under SFT, execution labels computed at each client mark them as correct or
+incorrect, allowing a DPO term to lower the probability of the model's
+incorrect queries relative to its correct ones. We propose
 \method{}, a federated learning framework for Text-to-SQL that brings this
 client-side execution supervision into federated training. To keep all
 execution local, each client runs a local preference step on its own databases,
@@ -95,7 +95,9 @@ pairs built from the model's samples in the first preference round of \method{}
 fine-tuning with low-rank adaptation
 (LoRA)~\cite{hu2022lora,ye2024openfedllm,kuang2024fsllm}, each client updates
 only an adapter on the frozen pretrained model and uploads one LoRA adapter and
-one integer per round, as in FedAvg SFT\@.
+one integer per round, its number of local training examples (questions in a
+warm-up round, preference pairs in a preference round) used to weight the
+average, as in FedAvg SFT\@.
 
 %% P 1.5
 Our main contributions are as follows:
@@ -106,21 +108,21 @@ our knowledge, \method{} is the first federated training method for Text-to-SQL
 to use this supervision (Sections~\ref{sec:positioning}
 and~\ref{sec:labeling}).
 \item \textbf{The \method{} framework.} We design a federated training
-framework that combines FedAvg SFT warm-up rounds with preference rounds
-anchored at the round's global model, while keeping each client's upload to one
-LoRA adapter and one integer per round (Section~\ref{sec:method}). Removing the
-warm-up rounds or keeping the pairs and reference model of the first preference
-round lowers execution accuracy (EX) on BIRD dev (Section~\ref{sec:ablation}).
+framework with FedAvg SFT warm-up rounds followed by preference rounds that
+rebuild the preference pairs and the reference model from the round's global
+model (Section~\ref{sec:method}). Removing the warm-up rounds or keeping the
+pairs and reference model of the first preference round lowers execution
+accuracy (EX) on BIRD dev (Section~\ref{sec:ablation}).
 \item \textbf{Empirical evaluation.} After the same \setting{rounds.total}
 rounds, \method{} raises EX over FedAvg SFT by \gap{bird}{fedavg}{4}{k2}{4}
-points on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on the test set of
-the Spider benchmark (Spider test)~\cite{yu2018spider}, is above FedDPO trained
-on the same first-round execution-labeled pairs and above centralized SFT on
-the pooled gold SQL queries of all clients, and cuts execution errors by about
-half relative to FedAvg SFT (Section~\ref{sec:main}). The gain over FedAvg SFT
-holds across client partitions, base models, and Spider evaluation sets
-(Section~\ref{sec:breadth}), with unchanged per-round communication volume and
-additional client computation (Section~\ref{sec:cost}).
+points on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on Spider test, is
+above FedDPO trained on the execution-labeled pairs of the first preference
+round and above centralized SFT on the pooled gold SQL queries of all clients,
+and cuts execution errors by about half relative to FedAvg SFT
+(Section~\ref{sec:main}). The gain over FedAvg SFT holds across client
+partitions, base models, and Spider evaluation sets (Section~\ref{sec:breadth}),
+with unchanged per-round communication volume and additional client computation
+(Section~\ref{sec:cost}).
 \end{itemize}
 
 %% P 1.6
