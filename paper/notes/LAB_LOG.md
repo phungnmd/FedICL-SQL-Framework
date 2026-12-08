@@ -4,6 +4,42 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: the abstract, the Introduction and Sections 2, 4, 5, 6 written again; the writing process changed
+
+- Cause found for the weak parts of the complete draft (owner asked
+  why): the outline listed contents and numbers, so the writer listed
+  them (Results read as tables aloud, contributions of 370 words with
+  about 15 numbers); the aim stood before the gap because the outline
+  put it there; no step asked for a hypothesis; the Introduction had
+  been patched round after round and never written again as a whole.
+  The same holds for the first rewrite of the day: "the same
+  execution-labeled pairs", "one integer" without its meaning, a
+  hypothesis that said what and not why, and a 6.3.3 without the
+  incorrect results (against the limit of B4) all came from the main
+  session's outline or prompt wording, which the writer follows to the
+  word. An outside comparison with two CMC papers (owner's other
+  session) found them; the main session's review against its own frame
+  did not.
+- Done: new frame of the abstract and the Introduction (owner approved:
+  motivation with an example, the problem with a number, gap,
+  challenges, hypothesis and aim, three short contributions; two
+  numbers in the abstract and a closing sentence); new outline of the
+  Results (a finding per paragraph, ranges for sets of values) and of
+  the Discussion (whole, four steps); a table in the outline of where
+  each shared point is said; Sections 2, 4, 5 trimmed to it. Four
+  writers ran at the same time without `make`. Main paper 27 to 25
+  pages. Fig. 2 no longer calls the gold SQL "the reference for the
+  labels".
+- Rules changed (owner): the main session reads and reviews itself and
+  runs a cold session only when the owner asks; `WRITING_PLAN.md`,
+  section 1, holds the six steps of the process (frame once, whole
+  units, parallel where independent, two passes of review and at most
+  two rounds of fixes, outside checks on request, one pass over the
+  whole paper).
+- A fork of the session left two sessions on the repository; closing
+  the earlier one interrupted the writers of Sections 5 and 6, which
+  were resumed from their conversations.
+
 ## 2026-12-08: full read and citation audit of the complete draft (two Opus agents, owner)
 
 - Full read (all 27 pages, the supplement, every section source): no

@@ -4,48 +4,68 @@ How the manuscript is written. What binds the text is in `AGENTS.md`,
 Writing. Paths are relative to `paper/manuscript/` unless they start
 with a folder of the workspace.
 
-## 1. Who writes
+## 1. Who writes, and in what order
 
 A writer agent in its own session (Gemini Neon, model
 `gemini-4-neon-high`, which the main session runs through `agy` with
 the skill `antigravity` from the workspace root; owner, 2026-12-08)
-drafts and revises each section, from its
-lines of the outline and a prompt of the main session. The main session
-writes no sentence of the paper: it keeps the outline, the build, the
-tools and the notes, reviews each draft (`AGENTS.md`, Writing) and
-sends the writer its fixes as a prompt. The main session reads each
-finished section in the PDF itself. An isolated `cold-session` on Opus
-reads the PDF only when the owner asks for a cold read (owner,
-2026-12-08), and a helper on Opus may run the cited-work audit.
+drafts and revises each section, from its lines of the outline and a
+prompt of the main session. The main session writes no sentence of the
+paper: it keeps the outline, the build, the tools and the notes, reviews
+each draft (`AGENTS.md`, Writing), sends the writer its fixes as a
+prompt, and commits. The writer does not commit.
 
-The plan comes before the text. `OUTLINE.md` holds the page budget and,
-for each section, its goal, the numbered steps of its argument (what
-each step tells the reader and what it uses) and what must be kept; the
-owner approves it. The writer chooses the paragraphs and transitions;
-a step that changes its point, or a claim that widens, changes there
-first. The Introduction is written first and read by the owner
-before the other sections; then Preliminaries and Method, Setup,
-Results, Related work, Discussion, Conclusion, Abstract.
+The steps (owner, 2026-12-08, after the rewrite of the complete draft;
+why: `LAB_LOG.md`, same day):
 
-A section goes: the writer reads its sources, writes it from its lines
-of the outline and runs `make` and `make lint`; it does not commit. The
-main session commits after its review. The main
-session reads the section in the PDF from start to end, as a reader,
-against section 3 of this file and `WRITING_GUIDES.md`, and checks it
-against section 4, `TERMS.md` and the sections already written; its
-findings pass the gate (section 4), and it sends the writer one prompt
-with the fixes the gate keeps, and reads again after each revision.
-A cold read is not a step of this loop: it runs when the owner asks for
-one (`cold-session`, two sessions; `-t guides` for a read against the
-advisor's guides, `-t guides_full` when every section is written;
-prompts in `paper/notes/cold_read/prompts/`, the guide digests beside
-the guides in `mentor-guideline-feedback/thamkhao/`), and its findings
-pass the same gate. Because the writer takes the wording of a prompt
-and of the outline into the text, the main session reads a rewritten
-part as a reader who has not seen its own prompt: against the tables,
-`CLAIMS.md`, the sections around it and the example papers, not against
-the frame it wrote.
-The paper is complete before it is trimmed.
+1. The frame first, approved by the owner once for the whole paper.
+   `OUTLINE.md` holds the page budget and, for each section, its goal
+   and the steps of its argument. A step says what the reader should
+   understand after it and names the few numbers that carry it; it is
+   not a list of contents (a list of numbers in a step gives text that
+   reads a table aloud). A point that several sections need has one
+   place that states it (`OUTLINE.md`, "Mỗi ý nói ở đâu"). A step that
+   changes its point, or a claim that widens, changes in the outline
+   before the text.
+2. The writer writes a whole unit (a section, or a paragraph with its
+   step) from the outline; it does not patch sentences across rounds.
+   The prompt gives checked facts, the bounds of each claim and what has
+   to survive a cut (a definition, an explanation). It gives no sample
+   sentence: the writer takes the wording of a prompt and of the outline
+   into the text, so any phrase the main session does give is checked
+   like a sentence of the paper. Before a prompt or an outline step goes
+   out, each statement of fact or of a bound in it is read against its
+   row of `CLAIMS.md` (the limit as well as the evidence), its fact row
+   and the table it speaks of.
+3. Sections that do not depend on one another are written at the same
+   time, one writer per file; these writers do not run `make` (the build
+   directory is shared), they run `python3 tools/lint.py` on their file,
+   and the main session builds once when all are back. Sections that
+   depend on another wait for it: the Discussion after the Results, the
+   Conclusion and the abstract last. A single writer on its own runs
+   `make` and `make lint` itself.
+4. The main session reviews in two passes. First the diff against the
+   sources: the tables, `CLAIMS.md`, the fact rows, `TERMS.md`. Then the
+   PDF from start to end as a reader who has not seen the prompt:
+   against section 3 of this file, `WRITING_GUIDES.md`, the sections
+   around it and the example papers, not against the frame the main
+   session wrote. Findings pass the gate (section 4) and go to the
+   writer as one prompt. At most two rounds of fixes: if a unit needs a
+   third, its outline step is wrong; the step is rewritten and the unit
+   written again.
+5. Checks from outside run only when the owner asks for them: a cold
+   read (`cold-session`, two sessions; `-t guides` for a read against
+   the advisor's guides, `-t guides_full` when every section is
+   written; prompts in `paper/notes/cold_read/prompts/`, the guide
+   digests beside the guides in `mentor-guideline-feedback/thamkhao/`),
+   and an audit that opens the cited papers themselves when sentences
+   about them have changed (a fact row can be wrong). Their findings
+   pass the same gate.
+6. One pass over the whole paper at the end: points stated more than
+   once, terms, cross-references, the build, the writing page.
+
+The paper is complete before it is trimmed. One session works on the
+paper at a time: after a fork, the earlier session is closed.
 
 ## 2. Sources of a section
 
