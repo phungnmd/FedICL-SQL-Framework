@@ -32,7 +32,7 @@ Written by `tools/paper_settings.py` from the committed configs.
 | FedAvg SFT round | Optimizer | `\setting{sft.optimizer}` | AdamW, weight decay 0.01, cosine schedule | fedls_sql/training/lora_trainer.py |
 | FedAvg SFT round | Learning-rate warm-up | `\setting{sft.warmup}` | 0.03 of the updates | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | LoRA dropout | `\setting{sft.dropout}` | 0.05 | FedAvg SFT round records (config.json, train_config) |
-| FedAvg SFT round | Averaging weights | `\setting{sft.weights}` | question count | FedAvg SFT round records (aggregation) |
+| FedAvg SFT round | Averaging weights | `\setting{sft.weights}` | number of questions | FedAvg SFT round records (aggregation) |
 | FedAvg SFT round | Epochs of centralized and local SFT | `\setting{central.epochs}` | 3 | centralized and local SFT records |
 | Preference round | Samples per question | `\setting{pref.samples}` | 10 | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Sampling | `\setting{pref.temperature}` | temperature 1, top-p 1, no top-k | preference round records (setup.json, arm.json, round.json); fedls_sql/models/vllm_student.py |
@@ -51,7 +51,7 @@ Written by `tools/paper_settings.py` from the committed configs.
 | Preference round | Optimizer | `\setting{pref.optimizer}` | AdamW, weight decay 0.0001, cosine schedule | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Learning-rate warm-up | `\setting{pref.warmup}` | 0.1 of the updates | preference round records (setup.json, arm.json, round.json) |
 | Preference round | LoRA dropout | `\setting{pref.dropout}` | 0 | fedls_sql/federated/pref_rounds.py |
-| Preference round | Averaging weights | `\setting{pref.weights}` | pair count | preference round records (setup.json, arm.json, round.json) |
+| Preference round | Averaging weights | `\setting{pref.weights}` | number of pairs | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Time limit of the execution labels | `\setting{pref.timeout}` | the time limit of evaluation on the benchmark | fedls_sql/eval/metrics.py |
 | Preference round | Threads of the execution labels | `\setting{pref.label_threads}` | 16 | queues/active.toml |
 | FedProx SFT round | Proximal coefficient mu | `\setting{fedprox.mu}` | 0.01 | queues/active.toml; FedProx SFT round records |

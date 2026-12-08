@@ -69,13 +69,13 @@ raw data: FedAvg~\cite{mcmahan2017fedavg} weights local updates by each
 client's number of training examples, while FedProx~\cite{li2020fedprox} adds a
 proximal penalty that regularizes local updates toward the global model under
 non-independent and identically distributed (non-IID) partitions such as
-Dirichlet label-distribution skew~\cite{li2022niidbench}. To keep communication
-compact for language models, federated fine-tuning freezes the pretrained
-weights and trains and exchanges only LoRA adapters~\cite{hu2022lora}.
+Dirichlet label-distribution skew~\cite{li2022niidbench}. To keep communication compact for language models, federated fine-tuning
+applies LoRA~\cite{hu2022lora}, freezing the pretrained weights so clients train
+and exchange only adapters~\cite{ye2024openfedllm,kuang2024fsllm}.
 OpenFedLLM~\cite{ye2024openfedllm} implements seven federated learning
 algorithms, including FedAvg and FedProx, with LoRA for federated instruction
-tuning across general and code tasks, and introduces federated value alignment
-via FedDPO (Section~\ref{sec:rel-pref}).
+tuning across general, finance, medical, code, and mixed datasets, and
+introduces federated value alignment via FedDPO (Section~\ref{sec:rel-pref}).
 
 %% P 2.3.2
 In federated semantic parsing, Zhang et al.~\cite{zhang2023fl4sp} formulate
@@ -85,8 +85,7 @@ each client's gold SQL queries and evaluating predictions by exact string match
 without executing any query. For SPARQL-based semantic parsing, Xu et
 al.~\cite{xu2024kgrfl} pair a multitask BART parser that converts questions
 into SPARQL queries with a reinforcement-learning-based model fusion strategy
-for federated aggregation, rather than training the parser from execution
-feedback. Existing federated semantic parsing therefore leaves client databases
+for federated aggregation. Existing federated semantic parsing therefore leaves client databases
 unused as a source of training supervision: in federated Text-to-SQL, training
 relies solely on each client's gold SQL queries, and nothing is executed.
 
@@ -111,8 +110,8 @@ models to collect correct reasoning paths for further fine-tuning, without a
 preference term on incorrect outputs.
 
 %% P 2.4.2
-In centralized code and Text-to-SQL generation, preference optimization builds
-pairs from execution or self-consistency at one site. The closest centralized
+In centralized code, Text-to-SQL, and reasoning tasks, preference optimization
+builds pairs from execution or self-consistency at one site. The closest centralized
 work to the local training step of our method is
 CodeLutra~\cite{tao2024codelutra}, which trains at one site over several
 iterations on execution-labeled samples of the current model with a DPO term
@@ -134,15 +133,15 @@ DPO-plus-NLL loss. Published results on adding a likelihood term to the DPO
 loss are mixed: iterative reasoning preference optimization raises one-round
 GSM8K accuracy from 61.8\% to 73.1\%~\cite{pang2024irpo}, and CodeLutra raises
 Spider EX from 17.2\% to 76.6\%~\cite{tao2024codelutra}, whereas Liu et
-al.~\cite{liu2025cotdpo} report a limited gain on SQL-only outputs (58.8\% to
+al.~\cite{liu2025cotdpo} report a limited gain on SQL-only outputs (59.0\% to
 60.0\% greedy EX), and Lanchantin et al.~\cite{lanchantin2025bridging} observe
-no benefit on their tasks.
+no benefit on their verifiable math task.
 
 %% P 2.4.3
 In federated value alignment, OpenFedLLM~\cite{ye2024openfedllm} introduces
-FedDPO, where each client trains with the plain DPO loss on its own preference
-dataset against a reference model fixed throughout federated training, with no
-NLL term and no step described to rebuild pairs across rounds. Personalized
+FedDPO, where each client trains with the plain DPO loss and no NLL term on its
+own preference dataset against a reference model fixed throughout federated
+training. Personalized
 extensions keep client-specific heads or private LoRA adapters local on fixed
 preference datasets~\cite{zhu2026fedpdpo,jiang2026pfeddpo}, while
 FedBiscuit~\cite{wu2025fedbiscuit} federates only binary preference selectors
@@ -160,7 +159,7 @@ rebuilds execution-labeled preference pairs from the round's global model.
 Table~\ref{tab:related} compares \method{} with the closest federated methods
 by task, client supervision, preference pairs, objective, and reference model.
 In \method{}, the local step of a preference round (sampling queries, computing
-execution labels, and training with the preference term and the NLL term)
+execution labels, and training with the DPO term and the NLL term)
 follows the centralized work reviewed in Section~\ref{sec:rel-pref}. \method{}
 carries this local step into federated training: each client computes execution
 labels on databases that the server never sees, preference rounds begin after

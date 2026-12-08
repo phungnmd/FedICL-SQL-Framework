@@ -4,8 +4,8 @@ Table~\ref{tab:clients} gives, for each client of the two main setups,
 its training questions, the questions that yield pairs and the pairs of
 each preference round, and two shares among the samples that the client
 draws for its own training questions in the labeling step: the samples
-labeled correct, and the execution errors, the samples that fail to
-execute or reach the time limit. The samples of the first preference
+labeled correct, and the execution errors, the samples that contain no extractable query or
+whose query fails to execute or reaches the time limit. The samples of the first preference
 round come from the FedAvg SFT model after round~\setting{rounds.warmup},
 those of the second from the global model after one preference round,
 and a further set from the global model after one round

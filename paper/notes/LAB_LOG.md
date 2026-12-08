@@ -4,6 +4,43 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-08: full read and citation audit of the complete draft (two Opus agents, owner)
+
+- Full read (all 27 pages, the supplement, every section source): no
+  number of the text disagrees with a table or figure. Found and fixed:
+  contribution 3 claimed the breadth results for three comparisons where
+  6.2 has one; "reference" in two senses; "DPO term" and "preference
+  term" never linked (now: "DPO term" before 4.6, named the preference
+  term there); EX used before its definition; pointers to "Section 6"
+  made specific; a causal opening of 7.1 against C5; the supplementary
+  statement listed a cost section that does not exist.
+- Citation audit (51 cited keys opened at the source: 44 in full text, 6
+  from abstract or record, Holm 1979 not read). No sentence flatly
+  unsupported. Fixed: Liu et al. 59.0 to 60.0 (58.8 was their SFT model;
+  our fact row J.3 was wrong); "token-normalized" now cited to Pang et
+  al. alone (CodeLutra's term is not normalized); the Introduction's
+  sentence on centralized preference optimization gave one recipe to
+  three papers; 7.2 said "as in" for a fall below the start that only
+  CodeLutra reports; Lanchantin et al. tested the NLL term on the math
+  task only; the LoRA paper was cited for a federated statement; FedAvg
+  is one of the algorithms Zhang et al. apply; "no released test suite"
+  for Spider test; the NIID-Bench rule is in its code. Bib:
+  `pourreza2025reasoningsql` is COLM 2025; `papicchio2025think2sql`
+  pinned to v5. Not changed: Holm's issue number (secondary sources
+  only).
+- For the owner, not errors: of the federated works of 2.4.3, PubSwap
+  (ICML 2026 workshops), Fed-GRPO (preprint) and FedPDPO (under review)
+  are not peer-reviewed; the first two are rows of Table 1.
+- Shortening plan of the full read: a text page holds 37 to 40 numbered
+  lines; repetition alone saves about 79 lines and unused content about
+  37 (to about 23.7 pages); reaching 22 needs a float moved (Algorithm 1
+  or Fig. 4) or references dropped. Not applied: the cap is the owner's
+  choice. Left for that round: voice and wording items (Results read as
+  table readouts, contribution 3, overloaded sentences, the rewritten
+  sentence of 1.3), Fig. 2 ("reference for the labels", theta for pi).
+- Reports (not committed): scratchpad `full_read_report.md` and
+  `citation_audit_report.md`.
+
 ## 2026-12-08: Sections 7 and 8 and the abstract written
 
 - Section 7 (writer: Gemini Neon, three rounds). Cold read with the

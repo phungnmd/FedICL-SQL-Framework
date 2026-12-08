@@ -252,7 +252,7 @@ def collect() -> list[tuple]:
     add(g, "Optimizer", "sft.optimizer", f"AdamW, weight decay {sft_wd:g}, cosine schedule", source="fedls_sql/training/lora_trainer.py")
     add(g, "Learning-rate warm-up", "sft.warmup", f"{t['warmup_ratio']:g} of the updates", source=src)
     add(g, "LoRA dropout", "sft.dropout", f"{t['lora_dropout']:g}", source=src)
-    add(g, "Averaging weights", "sft.weights", "question count", source="FedAvg SFT round records (aggregation)")
+    add(g, "Averaging weights", "sft.weights", "number of questions", source="FedAvg SFT round records (aggregation)")
     add(g, "Epochs of centralized and local SFT", "central.epochs", central_epochs, source="centralized and local SFT records")
 
     g = "Preference round"
@@ -286,7 +286,7 @@ def collect() -> list[tuple]:
         f"AdamW, weight decay {dpo['weight_decay']:g}, cosine schedule", psrc)
     add(g, "Learning-rate warm-up", "pref.warmup", f"{dpo['warmup_ratio']:g} of the updates", source=psrc)
     add(g, "LoRA dropout", "pref.dropout", f"{float(pref_dropout):g}", source="fedls_sql/federated/pref_rounds.py")
-    add(g, "Averaging weights", "pref.weights", {"pair_count": "pair count"}[agg[1]], source=psrc)
+    add(g, "Averaging weights", "pref.weights", {"pair_count": "number of pairs"}[agg[1]], source=psrc)
     in_code("fedls_sql/eval/metrics.py", r'"kind": "question"[\s\S]{0,200}?"budget": _budget\(evaluator\)',
             "the time limit of the execution labels")
     add(g, "Time limit of the execution labels", "pref.timeout", "the time limit of evaluation on the benchmark", source="fedls_sql/eval/metrics.py")

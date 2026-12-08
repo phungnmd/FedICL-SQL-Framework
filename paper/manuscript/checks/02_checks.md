@@ -30,6 +30,12 @@ Every cell of Table 1 and every sentence about a cited paper has its row and loc
 | Think2SQL | "GRPO with EX or partial rewards" | the best model uses a partial reward (weight 0.85) plus two format terms; arXiv v5 points to a newer TMLR paper under another title; our entry is the preprint |
 | Arctic-Text2SQL-R1 | reward 1 and 0.1 | correct; its abstract says "solely execution correctness"; the final model starts from an OmniSQL checkpoint |
 | SPFT-SQL | "verified synthesis plus self-play" | execution checks the model's output against the synthesized SQL; the paper does not say the synthesized SQL is executed before use; the self-play loss is of the SPIN kind, not DPO |
+| CodeLutra | NLL term "token-normalized" | Eq. (3)/(4) sums the log-likelihood with no length normalization, and no code is released; only Pang et al. normalize. A sentence that says "token-normalized" cites Pang et al. for it |
+| Pang et al. | "DPO alone degrades the model" | plain DPO (61.8) is above the starting model (55.6) and below DPO + NLL (73.1): a gap to the full loss, not a fall below the start. CodeLutra's DPO-only model (17.2) is below its base model (59.3) |
+| Lanchantin et al. | "no benefit on their tasks" | the NLL term is tested on the verifiable math task only (Sec. 4.2) |
+| ExCoT | "DPO plus a likelihood term" | no likelihood term in its DPO rounds; its first round is off-policy on GPT-4o outputs |
+| NIID-Bench | the rule that a client holding its equal share receives none of a tier | the rule is in the released code (`utils.py`), not in the paper |
+| Test suite | "Spider test has no official suite" | a hidden suite served the leaderboard and was never released: "no released suite" |
 | KGRFL | "an RL-based fusion weights client models" | so the abstract; it does not state that the BART parser is the model trained federatedly |
 
 Table 1 lists federated methods only (owner, 2026-11-28): Zhang et al., FedDPO as in OpenFedLLM, PubSwap, Fed-GRPO and the method, in Section 2.5.1 of version 2 (positioning). Its cells describe what each method does and are not yes or no answers to properties of our method (both sessions of the cold read of 2026-12-08 read a table of such columns as built so that only our row says yes): task; the supervision a client trains on; where its preference pairs come from; the objective; the reference model of the preference objective ("Fixed for all rounds" for FedDPO, stated outright by OpenFedLLM; the global model of the round for the method). A cell that does not apply is a dash. For FedDPO the pairs cell says what the paper states (each client holds a preference dataset); no cell or note argues what a paper leaves out. For PubSwap and Fed-GRPO the rows record a reward on the correctness of a response and not how it is computed. Liu et al., ExCoT and CodeLutra are described in the text of Section 2.4 and are not rows; of their reference models, CodeLutra's is renewed each iteration, Liu et al.'s is the SFT model, and ExCoT does not state its own.
@@ -78,5 +84,5 @@ Four published results on a likelihood term in DPO (locators in `02_related_rows
 
 - CodeLutra, Table 2: Spider 17.2 with the DPO term alone, 76.6 with the full loss.
 - Pang et al., Table 1: GSM8K 61.8 against 73.1, one round.
-- Liu et al., App. A, Table 7: an added SFT term on SQL-only output, 58.8 to 60.0, which they call a limited gain.
+- Liu et al., App. A, table "DPO Tricks" (Qwen2.5-7B-Instruct, BIRD dev, greedy): the SFT model is 58.8, plain DPO 59.0 (Table 1), DPO with an added SFT term 60.0; they call the gain limited. The effect of the added term is 59.0 to 60.0; 58.8 is the SFT model, not DPO alone (citation audit of 2026-12-08, read in the full text).
 - Lanchantin et al., Sec. 4.2: an added NLL term did not help in their task. (Cited only here.)

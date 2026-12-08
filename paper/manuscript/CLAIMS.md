@@ -142,8 +142,8 @@ tables or columns than the gold SQL: BIRD 191 against 136 under EX.
 8. "Federated Text-to-SQL" means federated training of the model, said
    once in the introduction.
 9. The method builds two pairs per question because the number of pairs
-   sets the length of local training (Section 4.5). No claim on other
-   numbers of pairs. Section 4.1 gives the share of BIRD questions that
+   sets the length of local training (Section 5.5). No claim on other
+   numbers of pairs. Section 4.5 gives the share of BIRD questions that
    yield pairs in the first preference round (62.3%).
 
 ## 5. Scope and future work (Discussion, one paragraph)

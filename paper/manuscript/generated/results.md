@@ -123,7 +123,7 @@ Khi một row về: `make numbers` (file này và tab Kết quả tự cập nh�
 | FedAvg SFT round | Optimizer | AdamW, weight decay 0.01, cosine schedule | fedls_sql/training/lora_trainer.py |
 | FedAvg SFT round | Learning-rate warm-up | 0.03 of the updates | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | LoRA dropout | 0.05 | FedAvg SFT round records (config.json, train_config) |
-| FedAvg SFT round | Averaging weights | question count | FedAvg SFT round records (aggregation) |
+| FedAvg SFT round | Averaging weights | number of questions | FedAvg SFT round records (aggregation) |
 | FedAvg SFT round | Epochs of centralized and local SFT | 3 | centralized and local SFT records |
 | Preference round | Samples per question | 10 | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Sampling | temperature 1, top-p 1, no top-k | preference round records (setup.json, arm.json, round.json); fedls_sql/models/vllm_student.py |
@@ -142,7 +142,7 @@ Khi một row về: `make numbers` (file này và tab Kết quả tự cập nh�
 | Preference round | Optimizer | AdamW, weight decay 0.0001, cosine schedule | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Learning-rate warm-up | 0.1 of the updates | preference round records (setup.json, arm.json, round.json) |
 | Preference round | LoRA dropout | 0 | fedls_sql/federated/pref_rounds.py |
-| Preference round | Averaging weights | pair count | preference round records (setup.json, arm.json, round.json) |
+| Preference round | Averaging weights | number of pairs | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Time limit of the execution labels | the time limit of evaluation on the benchmark | fedls_sql/eval/metrics.py |
 | Preference round | Threads of the execution labels | 16 | queues/active.toml |
 | FedProx SFT round | Proximal coefficient mu | 0.01 | queues/active.toml; FedProx SFT round records |

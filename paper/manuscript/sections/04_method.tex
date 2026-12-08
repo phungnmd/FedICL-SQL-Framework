@@ -26,9 +26,9 @@ SQL $y^\star$ differently (Fig.~\ref{fig:overview}). Each round~$t$ starts with
 the server broadcasting adapter $\theta^{t-1}$, giving the round's global model
 $\pi_{\theta^{t-1}}$. During warm-up ($t = 1, \dots, T_w$), $y^\star$ is the SFT target of the NLL
 loss (Section~\ref{sec:fedavg-lora}). During preference rounds
-($t = T_w + 1, \dots, T$), clients instead execute $y^\star$ as the reference
+($t = T_w + 1, \dots, T$), clients instead execute $y^\star$ to obtain the gold
 result for labeling model samples and train with a DPO-plus-NLL loss using
-$\pi_{\theta^{t-1}}$ as reference across four local steps
+$\pi_{\theta^{t-1}}$ as the reference model across four local steps
 (Fig.~\ref{fig:overview}): \textit{Sample} (Section~\ref{sec:sampling}), \textit{Execute} (Section~\ref{sec:labeling}),
 \textit{Pair} (Section~\ref{sec:pairs}), and \textit{Train}
 (Section~\ref{sec:objective}). By default, $T = {}$\setting{rounds.total},
@@ -47,7 +47,7 @@ but no correct sample drop from \fact{warmup.bird.k0.no_correct} under the
 pretrained model to \fact{warmup.bird.k2.no_correct} after
 \setting{rounds.warmup}~warm-up rounds. With $T_w = 0$, the preference rounds
 start from the pretrained model, because the LoRA adapter starts as a zero
-update; Section~\ref{sec:results} compares schedules.
+update; Section~\ref{sec:ablation} compares schedules.
 
 \subsection{Sampling from the global model}\label{sec:sampling}
 
@@ -172,12 +172,13 @@ updates, newly paired questions enter training without extra communication.
 
 %% P 4.6.1
 In step~4 (\textit{Train}, Fig.~\ref{fig:overview}), client~$k$ trains from
-$\theta^{t-1}$ on $\mathcal{P}_k^{t}$ using Eq.~\eqref{eq:dpo} plus a
-token-normalized NLL term on the correct
-sample~\cite{tao2024codelutra,pang2024irpo}, with
+$\theta^{t-1}$ on $\mathcal{P}_k^{t}$ using Eq.~\eqref{eq:dpo} plus an NLL
+term on the correct sample~\cite{tao2024codelutra,pang2024irpo}, normalized by
+token length~\cite{pang2024irpo}, with
 $\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$, the round's global model shared by all
-clients and fixed in round~$t$. The DPO term scores both full generated outputs, whereas the NLL term scores
-only the correct one. Execution labeling (Section~\ref{sec:labeling}) uses only
+clients and fixed in round~$t$. The DPO term, which we call the preference term
+in the rest of the paper, scores both full generated outputs, whereas the NLL
+term scores only the correct one. Execution labeling (Section~\ref{sec:labeling}) uses only
 the SQL query extracted from an output. For a pair $(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}$, the
 margin, the pair loss and the client loss are
 \begin{align}
@@ -227,7 +228,7 @@ $p_k^{t} = \lvert\mathcal{P}_k^{t}\rvert / \sum_{j=1}^{K} \lvert\mathcal{P}_j^{t
 in preference rounds) and averages the received adapters via
 Eq.~\eqref{eq:aggregation}. Weighting preference rounds by the number of pairs
 weights each client by its number of local training examples, as FedAvg does;
-Section~\ref{sec:results} compares this weighting against weighting by the
+Section~\ref{sec:breadth} compares this weighting against weighting by the
 number of questions and equal weights.
 
 %% P 4.7.2
@@ -236,7 +237,7 @@ remain local, so each updating client uploads a payload of the same size as
 FedAvg SFT (one adapter and one count). Beyond SFT, a preference round adds local
 generation of $N n_k$ samples and local SQL execution to label them, followed
 by \setting{pref.epochs}~epoch of training on $\mathcal{P}_k^{t}$ (measured
-costs in Section~\ref{sec:results}).
+costs in Section~\ref{sec:cost}).
 
 \subsection{Training algorithm}\label{sec:algorithm}
 
