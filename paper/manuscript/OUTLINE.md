@@ -41,15 +41,15 @@ Trạng thái của một section: dàn ý, đang viết, đã viết, đã chec
 
 | # | Section | Subsections | Floats | v1 | v2 | Trạng thái |
 |---|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | 0.9 | 0.9 | đã viết |
+|   | Title, abstract, keywords | | | 0.9 | 0.9 | đã check |
 | 1 | Introduction | không chia | Fig. 1 | 2.0 | 2.0 | đã check |
 | 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | đã check |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (trong Method) | 1.0 | đã check |
 | 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | đã check |
 | 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | đã check |
 | 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Table 2 đến 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | đã check |
-| 7 | Discussion | không chia | | 0.6 | 0.7 | đã viết |
-| 8 | Conclusion | không chia | | 0.3 | 0.3 | đã viết |
+| 7 | Discussion | không chia | | 0.6 | 0.7 | đã check |
+| 8 | Conclusion | không chia | | 0.3 | 0.3 | đã check |
 |   | Statements, references | | | 3.5 | 3.8 | v1 |
 |   | Tổng | | | 18.8 | 21.2 |  |
 
@@ -149,8 +149,10 @@ quả chính.
 4. Client upload LoRA adapter cùng kích thước và một số đếm, như
    FedAvg SFT.
 5. Kết quả, đặt cuối: sau cùng 4 round, cao hơn FedAvg SFT 6.19 EX trên
-   BIRD dev và 3.49 trên Spider test; cao hơn FedDPO và centralized
-   SFT; execution error giảm khoảng một nửa.
+   BIRD dev và 3.49 trên Spider test; cao hơn FedDPO train trên cùng
+   các pair có execution label, và cao hơn centralized SFT trên gold SQL
+   gộp của mọi client (nói rõ mỗi bên train trên gì); execution error
+   giảm khoảng một nửa.
 
 Phải giữ:
 
@@ -408,7 +410,11 @@ Algorithm 1.
 - 4.6.2 Vì sao hai term và vì sao reference này. DPO term là term duy
   nhất dùng sample incorrect, nhưng chỉ ràng buộc hiệu của hai
   log-ratio; NLL term giữ likelihood của sample correct. Reference là
-  global model của round, nêu ở 4.6.1 (mọi client dùng chung). Không
+  global model của round, nêu ở 4.6.1 (mọi client dùng chung). Một câu
+  nêu vì sao train trên preference pair thay vì execution reward online
+  (2.2): client sample và execute một lần mỗi round rồi train trên tập
+  pair cố định, execution nằm ngoài vòng training; không nêu kết quả,
+  không nói bên nào chính xác hơn. Không
   đối chiếu lại với FedDPO và không ghi công lại việc làm mới pair: cả
   hai đã ở 1.3 (cold read r5).
 - 4.7.1 Aggregation. Client upload adapter và số pair; server average
@@ -632,7 +638,9 @@ với training tại một site, và phạm vi của nó.
   tăng nhất quán, TS cao hơn ở cả ba tập có suite; diễn giải: correct
   sample là query của chính model khớp gold trên một database, warm-up
   train trên gold SQL trước nên ít prediction đạt EX mà rớt suite hơn
-  (6.3.2.1); vì vậy trên Spider đọc warm-up theo TS, DK chỉ có EX.
+  (6.3.2.1); TS thêm gì đã nêu ở 5.4, nên nói thẳng: trên các tập
+  Spider, warm-up được đỡ bởi TS chứ không bởi EX; trên Spider-DK chỉ
+  có EX và EX cao hơn khi bỏ warm-up.
   Dùng C1, C2, C5, B4, B5.
 - 7.2 Đối chiếu với training tại một site. Đọc A5: gộp gold SQL của
   mọi client (centralized SFT) thêm ít so với FedAvg SFT, còn execution
@@ -650,7 +658,8 @@ với training tại một site, và phạm vi của nó.
   tiếng Anh; tối đa 10 client,
   tất cả tham gia mọi round (partial participation); privacy là data
   isolation (differential privacy cho adapter); aggregation theo khác
-  biệt preference giữa các client. Dùng: `CLAIMS.md`, mục 5.
+  biệt preference giữa các client; so preference pair với execution
+  reward dưới federated GRPO ở client. Dùng: `CLAIMS.md`, mục 5.
 
 Phải giữ:
 
@@ -662,8 +671,11 @@ Phải giữ:
 Mục tiêu: người đọc mang về điều bài cho thấy và điều còn mở.
 
 - 8.1 Bài cho thấy gì: database ở client là nguồn supervision mà
-  federated SFT bỏ qua, và dùng nó qua execution label nâng model
-  chung mà client không gửi thêm gì. Còn lại gì: hai hướng của 7.3.
+  federated SFT bỏ qua; dùng nó nâng model chung, đổi lại là thêm
+  computation ở client, không thêm communication (một vế, không kể lại
+  method). Bài học của 7.1 trong một câu: query lỗi execution giảm
+  khoảng một nửa, query chạy được mà trả kết quả khác thì không giảm.
+  Còn lại gì: hai hướng về federation của 7.3.
 
 Phải giữ:
 

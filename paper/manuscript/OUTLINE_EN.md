@@ -50,15 +50,15 @@ being written, written, checked.
 
 | # | Section | Subsections | Floats | v1 | v2 | Status |
 |---|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | 0.9 | 0.9 | written |
+|   | Title, abstract, keywords | | | 0.9 | 0.9 | checked |
 | 1 | Introduction | none | Fig. 1 | 2.0 | 2.0 | checked |
 | 2 | Related work | 2.1 Text-to-SQL; 2.2 Execution-guided Text-to-SQL; 2.3 Federated fine-tuning of language models; 2.4 Preference optimization; 2.5 Positioning | Table 1 | 2.0 | 2.0 | checked |
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (in Method) | 1.0 | checked |
 | 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication; 4.8 Training algorithm | Fig. 2, Algorithm 1 | 2.6 | 3.2 | checked |
 | 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | checked |
 | 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Tables 2 to 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | checked |
-| 7 | Discussion | none | | 0.6 | 0.7 | written |
-| 8 | Conclusion | none | | 0.3 | 0.3 | written |
+| 7 | Discussion | none | | 0.6 | 0.7 | checked |
+| 8 | Conclusion | none | | 0.3 | 0.3 | checked |
 |   | Statements, references | | | 3.5 | 3.8 | v1 |
 |   | Total | | | 18.8 | 21.2 |  |
 
@@ -166,8 +166,10 @@ the two main results.
 4. Clients upload a LoRA adapter of the same size and one count, as in
    FedAvg SFT.
 5. Results, placed last: after the same 4 rounds, 6.19 EX above FedAvg
-   SFT on BIRD dev and 3.49 on Spider test; above FedDPO and centralized
-   SFT; execution errors fall by about half.
+   SFT on BIRD dev and 3.49 on Spider test; above FedDPO trained on the
+   same execution-labeled pairs, and above centralized SFT on the pooled
+   gold SQL of all clients (each arm named with what it trains on);
+   execution errors fall by about half.
 
 Must keep:
 
@@ -449,7 +451,12 @@ with Algorithm 1.
   term that uses incorrect samples, but it constrains only the
   difference of two log-ratios; the NLL term keeps the likelihood of
   correct samples. The reference is the round's global model: every
-  client measures change from the same point, stated in 4.6.1. No
+  client measures change from the same point, stated in 4.6.1. One
+  sentence on why the method trains on preference pairs and not with an
+  online execution reward (2.2): a client samples and executes once per
+  round and then trains on a fixed set of pairs, so execution stays
+  outside the training loop; no result, and no claim on which is more
+  accurate. No
   second contrast with FedDPO and no second credit for renewing the
   pairs: both are in 1.3 (cold read r5).
 - 4.7.1 Aggregation. Clients upload the adapter and the pair count; the
@@ -690,8 +697,10 @@ against training at one site, and its scope.
   sets with a suite; interpretation: the correct sample is the model's
   own query that matched the gold result on one database, and warm-up
   trains on the gold SQL first, so fewer predictions that pass EX fail
-  the suite (6.3.2.1); hence on Spider the effect of warm-up is read
-  under TS, and DK has EX alone. Uses C1, C2, C5, B4, B5.
+  the suite (6.3.2.1); what TS adds is said in 5.4, so the paragraph
+  says plainly that on the Spider sets the support for warm-up is under
+  TS and not under EX, and that on Spider-DK, which has EX alone, EX is
+  higher without warm-up. Uses C1, C2, C5, B4, B5.
 - 7.2 Against training at one site. The reading of A5: pooling the gold
   SQL of all clients (centralized SFT) adds little over FedAvg SFT,
   while execution labels at the clients add more (pointer to 6.1, no
@@ -709,8 +718,9 @@ against training at one site, and its scope.
   benchmarks are SQLite with English questions; at most 10 clients, all
   taking part in every round (partial participation); privacy is data
   isolation (differential privacy for the adapters); aggregation that
-  accounts for differences in preferences across clients. Uses:
-  `CLAIMS.md`, section 5.
+  accounts for differences in preferences across clients; a comparison
+  of preference pairs with an execution reward under federated GRPO at
+  the clients. Uses: `CLAIMS.md`, section 5.
 
 Must keep:
 
@@ -723,9 +733,12 @@ Must keep:
 Goal: the reader takes away what the paper shows and what remains open.
 
 - 8.1 What the paper shows: the clients' databases are a source of
-  supervision that federated SFT leaves unused, and using it through
-  execution labels improves the shared model with nothing more sent by
-  the clients. What remains: the two directions of 7.3.
+  supervision that federated SFT leaves unused; using it improves the
+  shared model at the cost of client computation and no added
+  communication (one clause, no recap of the method). The lesson of 7.1
+  in one sentence: queries that fail to execute drop by about half,
+  queries that execute and return another result do not. What remains:
+  the two directions of 7.3 that concern the federation.
 
 Must keep:
 

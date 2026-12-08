@@ -208,7 +208,12 @@ loss of Eq.~\eqref{eq:round-obj} in preference rounds.
 Only $L_{\mathrm{DPO}}$ uses $y^{-}$, penalizing execution errors and incorrect
 results against $y^{+}$. Because Eq.~\eqref{eq:logratio} depends only on a
 log-ratio difference, $L_{\mathrm{DPO}}$ can fall as $y^{+}$'s likelihood
-drops; the NLL term raises the likelihood of the correct sample.
+drops; the NLL term raises the likelihood of the correct sample. We train on
+preference pairs rather than an online execution reward
+(Section~\ref{sec:rel-exec}) because each client then samples and executes
+queries once per round and trains locally on a fixed set of pairs, keeping SQL
+execution outside the training loop instead of generating and scoring new
+outputs during updates.
 
 \subsection{Aggregation and communication}\label{sec:aggregation}
 

@@ -25,13 +25,27 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 - Decision of the main session: 7.2 cites `tao2024codelutra` by bracket
   only, as `OUTLINE.md` asks, although `AGENTS.md` does not list 7.2
   among the places of CodeLutra; no name and no description there.
-- Section 8: one paragraph, no number. Abstract: 237 words, two numbers
+- Section 8: one paragraph, no number. Abstract: 248 words after the last round, two numbers
   (the EX gains over FedAvg SFT on BIRD dev and Spider test).
 - New reviewer questions in `REBUTTAL_NOTES.md`: R17 (no one-site run on
   BIRD), R18 (labels on one database; the EX minus TS gap is 7.16 for
   FedAvg SFT and 7.25 for the method on Spider dev), R19 (preference
-  pairs against an execution reward). Open with the owner: A36
-  (`REVIEW_NOTES.md`).
+  pairs against an execution reward).
+- Cold read of the complete draft (`guides_full`, two sessions; reports
+  and gate table deleted). Fixed: the abstract and contribution 3 name
+  what each compared arm trains on (FedDPO on the same execution-labeled
+  pairs, centralized SFT on the pooled gold SQL), since both readers
+  read "centralized SFT on the pooled client data" as federated beating
+  centralized and FedDPO as a published method run as published; 4.6
+  gives in one sentence why the method trains on preference pairs and
+  not with an online execution reward (raised by both sessions in each
+  of the three reads of the day), and 7.3 names the comparison with
+  federated GRPO as a next step, which closes A36; 7.1 points to 5.4 for
+  what TS adds and says that on the Spider sets the support for warm-up
+  is under TS, not EX, with Spider-DK stated; the Conclusion gives the
+  lesson of 7.1 in place of a recap of the method.
+- Not fixed, by the journal's own instruction: the abstract ends with
+  its numbers and has no closing "what follows" sentence.
 - Template `paper/notes/cold_read/prompts/guides_full.md` (ours): the
   `guides` template with the two sentences on unwritten sections
   replaced, for a read of the complete draft.

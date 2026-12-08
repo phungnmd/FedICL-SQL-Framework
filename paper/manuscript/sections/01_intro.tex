@@ -100,7 +100,9 @@ after \setting{rounds.total} rounds (\setting{rounds.warmup} warm-up and
 (EX) gains of
 \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
 \gap{spider}{fedavg}{4}{k2}{4} points on Spider test over FedAvg SFT,
-surpassing FedDPO and centralized SFT on the pooled client data. These gains also hold on BIRD when databases
+surpassing FedDPO (trained on the execution-labeled pairs of the first
+preference round, held fixed with a fixed reference model and no NLL term) and
+centralized SFT on the pooled gold SQL queries of all clients. These gains also hold on BIRD when databases
 are spread evenly at random across clients as well as under the skewed main
 partition, with two other base models on Spider test, and on Spider dev,
 Spider-Syn~\cite{gan2021spidersyn}, Spider-Realistic~\cite{deng2021realistic},
