@@ -24,8 +24,13 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   rows the method keeps 3.85 on BIRD dev and 1.44 on Spider test. The
   part of the gain that is fewer execution errors can mostly be had at
   inference; the paper compares single greedy outputs and prints no
-  filter row. McNemar for the two differences with the filter is not
-  computed. `REBUTTAL_NOTES.md` C28, `CLAIMS.md` C1.
+  filter row. Exact McNemar, two-sided, not adjusted, from the
+  `ex_before` and `ex_after` columns of the four audit files: with the
+  filter on both rows 127 questions against 68 on BIRD dev (p 2.9e-5)
+  and 116 against 85 on Spider test (p 0.034); the method without the
+  filter against FedAvg SFT with it, +2.02 on BIRD dev (117 against 86,
+  p 0.035) and -0.05 on Spider test (102 against 103, p 1.0).
+  `REBUTTAL_NOTES.md` C28, `CLAIMS.md` C1.
 - The causes table read on two more committed rows showed an error in
   C8 and in point 21 of the writer's prompt: "without the NLL term
   malformed outputs appear" was read from FedDPO, which also keeps its
