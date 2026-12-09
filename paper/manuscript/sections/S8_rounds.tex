@@ -1,9 +1,8 @@
 \section{Results by round, ablations, and test-suite analysis}\label{sup:rounds}
 
-Table~\ref{tab:rounds} gives the EX of FedAvg SFT and of \method{} after
-each round, the values of these two lines in Fig.~\ref{fig:rounds} of
-the main paper, and Fig.~\ref{fig:errors-rounds} shows the breakdown of
-incorrect predictions by round.
+Table~\ref{tab:rounds} gives the values of the FedAvg SFT and \method{}
+curves in Fig.~\ref{fig:rounds} of the main paper. Figure~\ref{fig:errors-rounds}
+breaks down incorrect predictions by round.
 
 \begin{table}[!ht]
 \centering
@@ -27,19 +26,21 @@ FedAvg SFT after round~\setting{rounds.warmup}, and FedAvg SFT has a
 fifth round on Spider test only.}\label{fig:errors-rounds}
 \end{figure}
 
-After \setting{rounds.total} rounds (Section~\ref{sec:main} of the main
-paper), among the \nerr{bird}{fedavg}{4} BIRD dev questions that end in an
-execution error under FedAvg SFT, \method{} answers
-\fact{moved.bird.error.correct} correctly, returns an incorrect result on
-\fact{moved.bird.error.wrong}, and keeps an execution error on
-\fact{moved.bird.error.error}; among the \nerr{spider}{fedavg}{4} Spider test
-execution errors, the corresponding counts are
-\fact{moved.spider.error.correct} correct, \fact{moved.spider.error.wrong}
-incorrect results, and \fact{moved.spider.error.error} execution errors.
+To see what replaces the execution errors of FedAvg SFT, we compare
+predictions question by question after \setting{rounds.total} rounds
+(Section~\ref{sec:main} of the main paper). Of the
+\nerr{bird}{fedavg}{4} BIRD dev questions with an execution error under
+FedAvg SFT, \method{} answers \fact{moved.bird.error.correct} correctly
+and returns incorrect results on \fact{moved.bird.error.wrong}. The
+remaining \fact{moved.bird.error.error} still raise execution errors.
+Among the \nerr{spider}{fedavg}{4} corresponding questions on Spider
+test, \method{} answers \fact{moved.spider.error.correct} correctly,
+returns incorrect results on \fact{moved.spider.error.wrong}, and
+still raises execution errors on \fact{moved.spider.error.error}.
 
-Table~\ref{tab:ablation-earlier} reports the ablation variants of
-Section~\ref{sec:ablation} of the main paper after 3~rounds (the first
-preference round).
+Table~\ref{tab:ablation-earlier} gives the EX of the ablation variants
+in Section~\ref{sec:ablation} of the main paper after 3~rounds, at the
+end of the first preference round.
 
 \begin{table}[!ht]
 \centering
@@ -52,42 +53,47 @@ coincides with the first preference round of FedDPO.}\label{tab:ablation-earlier
 \input{generated/tab_ablation_earlier}
 \end{table}
 
-Table~\ref{tab:schedules} gives the EX of the warm-up schedules and of
-the two pairing rules compared in Section~\ref{sec:ablation} of the main
-paper.
+Table~\ref{tab:schedules} gives EX for the warm-up schedules and for
+the two pairing rules tested without warm-up
+(Section~\ref{sec:ablation} of the main paper).
 
 \begin{table}[!ht]
 \centering
-\caption{EX (\%) of \method{} by number of warm-up rounds $T_w$ after
-\setting{rounds.total} rounds (top), and after one preference round from
-the pretrained model, with preference pairs from the samples alone or
-with pairs of the gold SQL query and an incorrect sample added for
-questions without a correct sample, on the same samples and labels
-(bottom). An empty cell marks a row not reported on that
+\caption{EX (\%) of \method{} after \setting{rounds.total} rounds by
+number of warm-up rounds $T_w$ (top). The bottom compares two pairing
+rules after one preference round from the pretrained model, using the
+same samples and labels. One builds pairs from samples alone. The other
+adds pairs of the gold SQL query and an incorrect sample for questions
+with no correct sample. An empty cell marks a row not reported on that
 benchmark.}\label{tab:schedules}
 \footnotesize
 \input{generated/tab_schedules}
 \end{table}
 
-Predictions that pass EX but fail the test suite on Spider dev
-(Section~\ref{sec:ablation} of the main paper) differ in query structure when
-warm-up is removed. Among those rejected predictions,
-\fact{lucky.spiderdev.k0.4.subquery} of \fact{lucky.spiderdev.k0.4.all}
-without warm-up rewrite a \texttt{JOIN} of the gold SQL query as a subquery
-that matches the gold result only when a single row qualifies, against
-\fact{lucky.spiderdev.k2.4.subquery} of \fact{lucky.spiderdev.k2.4.all} with
-warm-up. For example, on a question asking for the pet IDs of students whose
-last name is Smith, the gold SQL query joins \texttt{student} and
-\texttt{has\_pet}, whereas \method{} without warm-up predicts
+Warm-up affects the structure of predictions that pass EX on Spider
+dev but fail the test suite (Section~\ref{sec:ablation} of the main
+paper). Without warm-up, \fact{lucky.spiderdev.k0.4.subquery} of the
+\fact{lucky.spiderdev.k0.4.all} predictions in this group replace a
+\texttt{JOIN} in the gold SQL with a subquery that matches the gold
+result only when a single row qualifies. With warm-up, this occurs in
+\fact{lucky.spiderdev.k2.4.subquery} of
+\fact{lucky.spiderdev.k2.4.all} rejected predictions.
+
+One question asks for the pet IDs of students whose last name is Smith.
+The gold SQL joins \texttt{student} and \texttt{has\_pet}.
+Without warm-up, \method{} predicts
 \texttt{SELECT PetID FROM Has\_Pet WHERE StuID = (SELECT StuID FROM Student WHERE LName = \textquotesingle Smith\textquotesingle)}.
-The scalar subquery and the \texttt{JOIN} return the same result when one
-student is named Smith, so both pass EX on that database; when a test-suite
-variant contains several students with that last name, the scalar subquery
-keeps only one. On Spider test, the exact set match of the Spider evaluation
-script (Spider is cited in Section~\ref{sec:datasets} of the main paper), which
-compares the components of a prediction with those of the gold SQL query, is
-\fact{em.spider.k2}\% for \method{} and \fact{em.spider.fedavg}\% for FedAvg
-SFT after \setting{rounds.total} rounds, against \fact{em.spider.k0}\% without
-warm-up rounds. With warm-up, the predictions of \method{} keep the form of the
-gold SQL as often as those of FedAvg SFT, whereas without warm-up they agree
-with it less often at equal EX (Section~\ref{sec:ablation} of the main paper).
+With one student named Smith, the scalar subquery and the \texttt{JOIN}
+return the same result, so both pass EX on that database. A test-suite
+variant with several students named Smith exposes the difference. The
+scalar subquery keeps only one.
+
+On Spider test, we use exact set match from the Spider evaluation script
+(Section~\ref{sec:datasets} of the main paper) to compare the components
+of each prediction with those of the gold SQL. After
+\setting{rounds.total} rounds, exact set match is \fact{em.spider.k2}\%
+for \method{} and \fact{em.spider.fedavg}\% for FedAvg SFT. Removing
+warm-up lowers it to \fact{em.spider.k0}\%. With warm-up, \method{} keeps
+the form of the gold SQL as often as FedAvg SFT. At comparable EX,
+\method{} without warm-up matches the gold query structure less often
+(Section~\ref{sec:ablation} of the main paper).

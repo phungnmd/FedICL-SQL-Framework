@@ -13,7 +13,7 @@ use their databases to judge the shared model's own queries.
 \caption{Overview of \method{}. Warm-up rounds run FedAvg SFT on gold SQL,
 whereas preference rounds sample from the global model, label samples by
 executing extracted queries against gold SQL, build preference pairs, and train
-with a DPO-plus-NLL loss.}
+with a DPO term and an NLL term.}
 \label{fig:overview}
 \end{figure}
 

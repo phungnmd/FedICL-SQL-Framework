@@ -62,7 +62,8 @@ Section~\ref{sec:overview}.
 \includegraphics{figures/fig_idea.pdf}
 \caption{Local supervision on one BIRD training question within
 client~$k$. \panel{a}~In FedAvg SFT, the prompt and the gold SQL query
-define the NLL loss, and no query is executed. \panel{b}~In the
+define the NLL loss. The model generates no queries, and the gold SQL
+is left unexecuted. \panel{b}~In the
 first preference round of \method, the client executes
 $N = {}$\setting{pref.samples} samples on the database: eight are
 correct (seven share the same query, SQL~1), one returns an incorrect

@@ -1,49 +1,52 @@
 \section{Labels at each client}\label{sup:clients}
 
-Table~\ref{tab:clients} gives, for each client of the two main setups,
-its training questions, the questions that yield pairs and the pairs of
-each preference round, and two shares among the samples that the client
-draws for its own training questions in the labeling step: the samples
-labeled correct, and the execution errors, the samples that contain no extractable query or
-whose query fails to execute or reaches the time limit. The samples of the first preference
-round come from the FedAvg SFT model after round~\setting{rounds.warmup},
-those of the second from the global model after one preference round,
-and a further set from the global model after one round
-without the preference term (Section~\ref{sec:ablation} of the main
-paper). At every client of both setups, one preference round raises
-the share of correct samples and lowers that of execution errors by
-more than a round without the preference term.
+Table~\ref{tab:clients} shows how much training supervision each client
+in the two main setups obtains from its own questions. For each
+preference round it gives the number of questions that yield pairs and
+the number of pairs. It also gives the shares of correct samples and
+execution errors among the samples drawn for each client's training
+questions, using the labels in Section~\ref{sup:labeling}.
+
+The first preference round draws samples from the FedAvg SFT model
+after round~\setting{rounds.warmup}. The second draws from the global
+model after one preference round. For comparison, we also sample
+from the global model after one round without the preference term
+(Section~\ref{sec:ablation} of the main paper). At every client in both
+setups, one preference round raises the share of correct samples and
+reduces the share of execution errors more than a round without the
+preference term.
 
 \begin{table}[!ht]
 \centering
-\caption{Each client on its own training questions: the questions that
-yield pairs and the pairs of each preference round, and the shares (\%)
-of correct samples and of execution errors among the samples of the
-labeling step, drawn from the FedAvg SFT model after
-round~\setting{rounds.warmup} (Start), from the global model after one
-preference round (After) and from the global model after
-one round without the preference term (No pref.).}\label{tab:clients}
+\caption{Training questions, qualifying questions, and preference pairs
+by client and preference round in the two main setups. The shares of
+correct samples and execution errors (\%) are computed on each client's
+own training questions.
+``Start'' samples from FedAvg SFT after round~\setting{rounds.warmup}.
+``After'' samples from the global model after one preference round.
+``No pref.'' samples from the global model after one round without the
+preference term.}\label{tab:clients}
 \footnotesize
 \input{generated/tab_clients}
 \end{table}
 
-The number of pairs that a client contributes, and with it its weight in
-the server average, depends on its databases. We exclude questions on
-databases without rows from pairing because queries with different
-meanings can return the same empty result. At client~4 of Spider train,
-\fact{clients.spider.4.no_rows} of its \fact{clients.spider.4.questions}
-training questions are on databases without rows. Of its
-\fact{clients.spider.4.mixed} questions with correct and incorrect
-samples in the first preference round,
-\fact{clients.spider.4.mixed_no_rows} are on such databases, so that
-\fact{clients.spider.4.paired} yield pairs. Client~3 has
-\fact{clients.spider.3.no_rows} questions on databases without rows, the
-other \fact{clients.spider.no_rows_none} clients none, and no client of
-BIRD train has any.
+The databases a client holds affect how many pairs it contributes and
+thus its aggregation weight. On Spider train,
+\fact{clients.spider.4.no_rows} of client~4's
+\fact{clients.spider.4.questions} training questions refer to databases
+without rows. In the first preference round, the client has
+\fact{clients.spider.4.mixed} questions with both correct and incorrect
+samples. Of these, \fact{clients.spider.4.mixed_no_rows} are excluded
+under the rule for databases without rows
+(Section~\ref{sec:labeling} of the main paper), leaving
+\fact{clients.spider.4.paired} questions that yield pairs. Client~3 has
+\fact{clients.spider.3.no_rows} questions on databases without rows.
+The other \fact{clients.spider.no_rows_none} Spider clients and all BIRD
+clients have none.
 
-Table~\ref{tab:weights} gives the EX after the first preference round
-when the server averages the same client adapters with each of three
-aggregation weights.
+We hold the client adapters of the first preference round fixed and
+vary only the aggregation weights. Table~\ref{tab:weights} gives the
+resulting EX for the three weighting rules.
 
 \begin{table}[!ht]
 \centering

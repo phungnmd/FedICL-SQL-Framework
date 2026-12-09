@@ -1,37 +1,40 @@
 \section{Federated setups}\label{sup:setups}
 
-Each database, with all its questions, is assigned to one client, so that
-a client is an organization that holds its databases. The difficulty of
-a training question is its level under the criteria of the evaluation
-script of Spider: easy, medium, hard or extra-hard. For BIRD train, the
-same criteria are applied to the query as parsed by sqlglot, since the
-parser of the Spider script does not read many queries of BIRD.
+Each client represents an organization that holds its own databases.
+We assign each database and all its questions to one client. We grade
+training questions as easy, medium, hard, or extra-hard using the
+criteria in the Spider evaluation script. On BIRD train we use the same
+criteria but parse queries with sqlglot, because the Spider parser
+cannot read many BIRD queries.
 
-In the IID setup, the databases are assigned at random in equal shares,
-so the setup is IID over databases, not over questions. In a non-IID
-setup, the databases are grouped into four tiers by the quartiles of
-their share of hard and extra-hard questions. For each tier, the shares
-of the clients are drawn from a Dirichlet distribution with
-concentration $\alpha$, and the databases of the tier are assigned in
-these shares. The partition follows the label-distribution skew of
-NIID-Bench, cited in Section~\ref{sec:fed-setups} of the main paper,
-with the tier as label and the database as unit, including the rule in
-its released code that a client
-that already holds its equal share of the databases when a tier is
-assigned receives none of that tier. A client can thus exceed its equal
-share within one tier. The partition is drawn again until every client
-holds at least \fact{split.bird.a0.1.k5.min_dbs} databases
+For the IID partition, we assign clients equal shares of databases at
+random. Randomization is at the database level, with all questions
+from each database assigned together.
+
+For the non-IID partitions, we calculate the share of hard or extra-hard
+questions in each database and use its quartiles across databases to
+form four tiers. We draw client shares for each tier from a Dirichlet
+distribution with concentration $\alpha$ and assign the databases in
+that tier according to those shares. This applies the label-distribution
+skew of NIID-Bench (Section~\ref{sec:fed-setups} of the main paper),
+using the tier as the label and the database as the unit. As in the
+released code, clients that already hold their equal share of all
+databases at the start of a tier receive none of that tier. An assignment
+within a tier can take a client above its equal share.
+
+Starting from split seed~\setting{split.seed}, we redraw a partition
+until each client holds at least \fact{split.bird.a0.1.k5.min_dbs} databases
 (\fact{split.bird.a0.5.k10.min_dbs} with
-\fact{split.bird.a0.5.k10.clients} clients), from split seed
-\setting{split.seed}. Table~\ref{tab:setups} gives the five setups.
+\fact{split.bird.a0.5.k10.clients} clients).
+Table~\ref{tab:setups} summarizes the five partitions.
 
 \begin{table}[!ht]
 \centering
-\caption{Federated setups. Each row partitions a training set among its
-clients, IID or with Dirichlet concentration $\alpha$. ``Per client''
-gives the smallest and the largest client, and ``Hard or extra'' gives the range over the
-clients of the share of a client's questions at the hard or extra-hard
-level.}\label{tab:setups}
+\caption{Federated setups. Each row gives an IID or Dirichlet partition
+of a training set, with concentration $\alpha$ for Dirichlet partitions.
+``Per client'' gives the minimum and maximum counts across clients.
+``Hard or extra'' gives the range across clients of the percentage of
+questions rated hard or extra-hard.}\label{tab:setups}
 \footnotesize
 \input{generated/tab_setups}
 \end{table}

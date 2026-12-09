@@ -1,9 +1,8 @@
 \section{The prompt}\label{sup:prompt}
 
-Fig.~\ref{fig:prompt} shows the prompt for one question of each
-benchmark. The prompt is the same for every model and is sent as the
-user message in the chat format of the model. For \setting{model}, this
-format also adds the default system message of the model.
+Figure~\ref{fig:prompt} shows one prompt from each benchmark. All models
+receive the same prompt as the user message in their own chat format.
+For \setting{model}, the chat format also adds the default system message.
 
 \begin{figure}[!ht]
 \lstset{basicstyle=\ttfamily\fontsize{7}{8}\selectfont, columns=fullflexible, keepspaces=true,
@@ -19,8 +18,8 @@ format also adds the default system message of the model.
 \lstinputlisting{generated/prompt_spider_schema.txt}
 \noindent{\ttfamily\fontsize{7}{8}\selectfont [...]}
 \lstinputlisting{generated/prompt_spider_rest.txt}
-\caption{The prompt of a question of \panel{a} BIRD dev and \panel{b} Spider test.
-The mark \texttt{[...]} stands for the \texttt{CREATE TABLE} statements
-of the other tables of the database, in \panel{b} each followed by its example
-rows.}\label{fig:prompt}
+\caption{Prompts for one question on \panel{a} BIRD dev and \panel{b} Spider
+test. The mark \texttt{[...]} replaces the \texttt{CREATE TABLE} statements
+for the remaining tables. In \panel{b}, it also replaces the example rows
+that follow each omitted statement.}\label{fig:prompt}
 \end{figure}

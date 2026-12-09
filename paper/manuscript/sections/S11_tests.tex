@@ -1,45 +1,46 @@
 \section{Statistical tests and the gain by database}\label{sup:tests}
 
-Table~\ref{tab:tests} gives a statistical test for the differences in
-EX of \method{} after \setting{rounds.total} rounds against FedAvg SFT,
-FedDPO, and centralized SFT on BIRD dev and Spider test, against FedProx
-SFT on BIRD dev, and against FedAvg SFT on Spider test with the two
-other models of Table~\ref{tab:models} of the main paper. The test is
-the exact McNemar test on the paired per-question outcomes of the two
-models, a two-sided binomial test on the questions that exactly one of them answers
-correctly, and its $p$-values are adjusted by the Holm correction over
-the rows of the table; Section~\ref{sec:metrics} of the main paper cites
-both. A difference is significant when its adjusted $p$ is below
+Table~\ref{tab:tests} reports tests of the EX differences between
+\method{} after \setting{rounds.total} rounds and FedAvg SFT, FedDPO, and
+centralized SFT on BIRD dev and Spider test. On BIRD dev, we also
+compare with FedProx SFT. On Spider test, we repeat the FedAvg SFT
+comparison for the two other base models in Table~\ref{tab:models} of
+the main paper.
+
+For each comparison, we pair the models' outcomes on the same questions.
+The exact McNemar test is a two-sided binomial test on the questions
+that exactly one model answers correctly. We apply the Holm correction
+across all rows (Section~\ref{sec:metrics} of the main paper). We call
+a difference significant when its adjusted $p$-value falls below
 \fact{test.alpha}.
 
-The gain over FedAvg SFT is spread over the databases of the
-evaluation sets. After \setting{rounds.total} rounds, \method{} has the
-higher EX on \fact{bydb.bird.gain} of the \fact{bydb.bird.databases}
-databases of BIRD dev and the lower EX on \fact{bydb.bird.loss}, and
-the higher EX on \fact{bydb.spider.gain} of the
-\fact{bydb.spider.databases} databases of Spider test and the lower EX
-on \fact{bydb.spider.loss}. With any one database left out, its
-difference in EX to FedAvg SFT lies between \fact{bydb.bird.loo_min}
-and \fact{bydb.bird.loo_max} points on BIRD dev and between
-\fact{bydb.spider.loo_min} and \fact{bydb.spider.loo_max} points on
-Spider test. A bootstrap that resamples whole databases, keeping their
-questions together (\fact{bydb.bootstrap} draws), gives a
-\fact{bydb.ci_level}\% confidence interval for the EX difference
-(\method{} minus FedAvg SFT after \setting{rounds.total} rounds) of
-\fact{bydb.bird.ci_low} to \fact{bydb.bird.ci_high} points on BIRD dev
-and \fact{bydb.spider.ci_low} to \fact{bydb.spider.ci_high} points on
-Spider test.
+The gain over FedAvg SFT is spread across databases. After
+\setting{rounds.total} rounds, \method{} has higher EX on
+\fact{bydb.bird.gain} of the \fact{bydb.bird.databases} BIRD dev
+databases and lower EX on \fact{bydb.bird.loss}. On Spider test, it has
+higher EX on \fact{bydb.spider.gain} of \fact{bydb.spider.databases}
+databases and lower EX on \fact{bydb.spider.loss}.
+
+We recompute the difference over FedAvg SFT with each database left out
+in turn. The gain then ranges from \fact{bydb.bird.loo_min} to
+\fact{bydb.bird.loo_max} EX points on BIRD dev and from
+\fact{bydb.spider.loo_min} to \fact{bydb.spider.loo_max} on Spider test.
+We also bootstrap the difference between \method{} and FedAvg SFT
+after \setting{rounds.total} rounds by resampling whole databases and
+keeping their questions together (\fact{bydb.bootstrap} draws).
+The \fact{bydb.ci_level}\% confidence interval is
+\fact{bydb.bird.ci_low} to \fact{bydb.bird.ci_high} EX points on BIRD dev
+and \fact{bydb.spider.ci_low} to \fact{bydb.spider.ci_high} on Spider test.
 
 \begin{table}[!ht]
 \centering
-\caption{\method{} after \setting{rounds.total} rounds against a
-baseline on one evaluation set (centralized SFT after
-\setting{central.epochs} epochs). The columns give the evaluation set,
-the pretrained model from which both are trained, the baseline, the
-difference in EX points (\method{} minus the baseline), the number of
-questions that only \method{} answers correctly, the number that only
-the baseline answers correctly, and the $p$-value of the exact McNemar
-test, Holm-adjusted over the rows of the table.}\label{tab:tests}
+\caption{Paired comparisons of \method{} after \setting{rounds.total}
+rounds with each baseline on the named evaluation set. Centralized
+SFT uses \setting{central.epochs} epochs. Both methods in each row
+start from the named pretrained model. $\Delta$ is the EX of \method{}
+minus that of the baseline, in points. The two counts give the questions
+that only \method{} or only the baseline answers correctly. The
+exact McNemar $p$-values are Holm-adjusted across rows.}\label{tab:tests}
 \footnotesize
 \input{generated/tab_tests}
 \end{table}
