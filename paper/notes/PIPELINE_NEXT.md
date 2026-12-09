@@ -2,7 +2,7 @@
 
 ## Status
 
-Queued 2026-12-09 (`fedicl-sql` `964ff74a`, pushed 2026-12-09 after review):
+Queued 2026-12-09 (`fedicl-sql` `716da59b`, pushed 2026-12-09 after review):
 `execfilter/*`, an execution filter at inference, for the rebuttal notes
 (`REBUTTAL_NOTES.md`, C28), not for the paper's tables. For FedAvg SFT
 round 4 and the method at 4 rounds (seed 0), on BIRD dev and Spider
@@ -14,8 +14,9 @@ enters the choice. Read on the Mac (CPU, committed rows): the filter
 samples 266 and 126 of the 1,534 BIRD dev questions and 173 and 84 of
 the 2,147 Spider test ones. The two BIRD dev rows whose gold meets the
 30 s budget (`test:518`, `test:701`) run on their own and stay counted
-as execution errors. The tasks stand last in the file, after the seed
-blocks and `strict_r/*`; about 1 h on one card (estimate). Nothing to
+as execution errors. The tasks stand right after the seed
+blocks (`bird_k2_s2/publish_eval_2`) and before `strict/*`; about 1 h on
+one card (estimate, not measured on the GPU). Nothing to
 run by hand: the worker reads them at its next pull. Seed 2 on BIRD dev
 so far (read 2026-12-09): FedAvg SFT round 4 43.68, the method after its
 first preference round 46.41; its round 4 is still to come.
