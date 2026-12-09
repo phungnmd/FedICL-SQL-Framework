@@ -128,6 +128,25 @@ guidance need not be followed closely in presentation. A caption names
 what the float shows and explains only what its labels cannot; a
 result recalled in Section 7 carries no pointer to a main section.
 
+Sixth to eighth rounds, same day: the paper has no Supplementary
+Materials any more, as the three federated papers of CMC have none
+(owner). Their content is the document `extended.tex`, whose PDF is kept
+in `fedicl-sql/docs/extended_results/`; the paper points to the
+repository for code and reproduction, not for results. New rule: a
+number the text states is carried by a table or figure of the paper, or
+it is not stated. Left the main text by it (still in the repository
+document): the causes of schema-binding errors, the questions that move
+from an error to a correct answer with the point that incorrect results
+do not fall, the agreement between updates, the aggregation weights, the
+pairs and databases of client 4, the execution errors of the NLL term,
+the syntax errors of FedDPO. Section 6.2 keeps one sentence: at every
+client the share of correct samples rises in the second preference
+round. RQ2 keeps only its part on partitions, models and evaluation
+sets. Section 7.1 keeps its first two sentences. Section 6.1.1 gives the
+mean and standard deviation over the three seeds. The steps 6.1.4,
+6.2.2, 6.3.3, 6.3.4 and 7.1 below describe the earlier version at those
+points.
+
 Every section opens with a short lead-in paragraph before its first
 subsection.
 
@@ -171,7 +190,7 @@ keep their form; the table of symbols is in `TERMS.md`.
 | RQ | Question | Answered in | Claims |
 |---|---|---|---|
 | RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Fig. 3 | A1 to A7, C1, C2, C5 |
-| RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 and Table S10 | D1 to D4, C6, C7, B6 |
+| RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets? | 6.2, Tables 3–4 | D1 to D4, C6, C7, B6 |
 | RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? | 6.3, Tables 5 and 4 | B1, B3, B4, B5, B9 |
 | RQ4 | How do the computation and communication costs of FedExec-SQL compare with those of FedAvg SFT? | 6.4, Table 6 | E1, E2 |
 

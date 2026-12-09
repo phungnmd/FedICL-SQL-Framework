@@ -7,7 +7,16 @@ tables, and its claims are then read against these rows. The rows are
 lab shorthand and supply no wording for the paper. Values are those of
 `generated/numbers.md` (one training seed) and print through their
 macros; the facts behind a claim are in `checks/NN_checks.md`. This file
-is corrected when a value changes or a row is wrong. Section and float numbers
+is corrected when a value changes or a row is wrong. Since 2026-12-09 the
+paper has no Supplementary Materials and states a number only when one
+of its tables or figures carries it: where a row below places a claim
+in "Section S..." or "Table S...", it is now in the extended results of
+the code repository (`extended.tex`), and the main text no longer states
+C2 (incorrect results), C7 (pairs and databases of a client), C8
+(causes of the execution errors), D5 (agreement between client
+updates), B6 (aggregation weights) or the error counts of B10; of C6
+it keeps one sentence (every client draws more correct samples in the
+second preference round). Section and float numbers
 are those of `OUTLINE.md` (version 2). Rebuilt on 2026-12-03 from the
 earlier version (commit `a314656`), which also holds the history of each
 row.

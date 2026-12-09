@@ -7,14 +7,7 @@ and Spider test, supporting our hypothesis
 that clients can improve the shared model by training on labels from
 executing its own queries on their local databases.
 The preference term reduces execution errors on both benchmarks:
-removing it leaves more errors than the full method. At every client,
-execution errors among training samples also fall further after one preference round than
-after a round without the term. Most FedAvg
-SFT execution errors on the evaluation sets are schema-binding errors.
-The first-round agreement
-between clients' updates suggests that corrections of this kind,
-learned from the model's own queries that clients label incorrect on
-different databases, can point in the same direction and survive averaging.
+removing it leaves more errors than the full method.
 
 %% P 7.2
 Gold SQL serves a different purpose at each stage. A gold query is
@@ -28,7 +21,7 @@ and reference model fixed lowers BIRD dev EX,
 and removing warm-up also lowers Spider TS.
 We take the TS gain as evidence that learning from gold SQL first
 helps the model learn query structures that generalize across
-test-suite variants (Section~\ref{sup:rounds}).
+test-suite variants.
 
 %% P 7.3
 The gains from execution labels computed at the clients extend the

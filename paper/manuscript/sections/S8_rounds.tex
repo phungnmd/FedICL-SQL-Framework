@@ -1,7 +1,8 @@
 \section{Results by round, ablations, and test-suite analysis}\label{sup:rounds}
 
 Table~\ref{tab:rounds} gives the values of the FedAvg SFT and \method{}
-curves in Fig.~\ref{fig:rounds} of the main paper.
+curves in Fig.~\ref{fig:rounds} of the main paper. Figure~\ref{fig:errors-rounds}
+breaks down incorrect predictions by round.
 
 \begin{table}[!ht]
 \centering
@@ -14,6 +15,17 @@ points.}\label{tab:rounds}
 \input{generated/tab_rounds}
 \end{table}
 
+\begin{figure}[!ht]
+\centering
+\includegraphics{figures/fig_errors_rounds.pdf}
+\caption{Incorrect predictions by round on \panel{a} BIRD dev and
+\panel{b} Spider test, split into execution errors (lower segment of each
+bar) and incorrect results (upper segment), with the count printed on
+each segment. Round~0 is the pretrained model, \method{} continues from
+FedAvg SFT after round~\setting{rounds.warmup}, and FedAvg SFT has a
+fifth round on Spider test only.}\label{fig:errors-rounds}
+\end{figure}
+
 To see what replaces the execution errors of FedAvg SFT, we compare
 predictions question by question after \setting{rounds.total} rounds
 (Section~\ref{sec:main} of the main paper). Of the
@@ -25,6 +37,25 @@ Among the \nerr{spider}{fedavg}{4} corresponding questions on Spider
 test, \method{} answers \fact{moved.spider.error.correct} correctly,
 returns incorrect results on \fact{moved.spider.error.wrong}, and
 still raises execution errors on \fact{moved.spider.error.error}.
+
+Most execution errors under FedAvg SFT are schema-binding errors, in
+which a query binds an existing schema column to a table or alias that
+lacks it (Table~\ref{tab:causes}). They account for
+\fact{causes.bird.fedavg.bind} of \nerr{bird}{fedavg}{4} errors on BIRD
+dev and \fact{causes.spider.fedavg.bind} of \nerr{spider}{fedavg}{4} on
+Spider test. \method{} cuts those counts to \fact{causes.bird.k2.bind}
+and \fact{causes.spider.k2.bind}, respectively. When training uses only
+the model's correct samples, \fact{causes.bird.rft.bind} schema-binding
+errors remain on BIRD dev and \fact{causes.spider.rft.bind} on Spider
+test. The NLL term further reduces execution errors when pairs and
+reference are renewed. After \setting{rounds.total} rounds, it reduces
+them from \nerr{bird}{nonll}{4} to \nerr{bird}{k2}{4} on BIRD dev and
+from \nerr{spider}{nonll}{4} to \nerr{spider}{k2}{4} on Spider test.
+FedDPO reduces schema-binding errors relative to FedAvg SFT and produces
+\fact{causes.bird.feddpo.syntax} syntax errors on BIRD dev and
+\fact{causes.spider.feddpo.syntax} on Spider test. With the NLL term,
+renewal, or both, syntax errors remain in the single digits on both
+benchmarks.
 
 \begin{table}[!ht]
 \centering
@@ -42,6 +73,21 @@ uses both loss terms and renews the pairs and reference each
 preference round.}\label{tab:causes}
 \footnotesize
 \resizebox{\linewidth}{!}{\input{generated/tab_causes}}
+\end{table}
+
+Table~\ref{tab:ablation-earlier} gives the EX of the ablation variants
+in Section~\ref{sec:ablation} of the main paper after 3~rounds, at the
+end of the first preference round.
+
+\begin{table}[!ht]
+\centering
+\caption{Ablation study on BIRD dev and Spider test after 3~rounds (EX, \%).
+All variants start from the FedAvg SFT adapter after \setting{rounds.warmup}
+warm-up rounds (top row). $\Delta$ is the EX of the row minus that of
+\method{} after the same 3~rounds, in points. ``No NLL term'' after 3~rounds
+coincides with the first preference round of FedDPO.}\label{tab:ablation-earlier}
+\footnotesize
+\input{generated/tab_ablation_earlier}
 \end{table}
 
 Table~\ref{tab:schedules} gives EX for the warm-up schedules
@@ -82,3 +128,13 @@ With one student named Smith, the scalar subquery and the \texttt{JOIN}
 return the same result, so both pass EX on that database. A test-suite
 variant with several students named Smith exposes the difference. The
 scalar subquery keeps only one.
+
+On Spider test, we use exact set match from the Spider evaluation script
+(Section~\ref{sec:metrics} of the main paper) to compare the components
+of each prediction with those of the gold SQL. After
+\setting{rounds.total} rounds, exact set match is \fact{em.spider.k2}\%
+for \method{} and \fact{em.spider.fedavg}\% for FedAvg SFT. Removing
+warm-up lowers it to \fact{em.spider.k0}\%. With warm-up, \method{} keeps
+the form of the gold SQL as often as FedAvg SFT. At comparable EX,
+\method{} without warm-up matches the gold query structure less often
+(Section~\ref{sec:ablation} of the main paper).

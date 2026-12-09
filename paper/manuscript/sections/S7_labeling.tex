@@ -18,10 +18,21 @@ of the main paper).
 
 On BIRD, we execute each prediction followed by the gold SQL query
 within a shared evaluation budget of \setting{timeout.bird}. On Spider,
-each query has its own limit of \setting{timeout.spider}.
+each query has its own limit of \setting{timeout.spider}. A first-run
+timeout stands if processor time is at least four fifths of elapsed
+time. Below that share, we rerun the query in isolation during evaluation
+and use that outcome regardless of the processor share.
+
+After \setting{rounds.total} rounds, \fact{timeouts.bird.fedavg.4} FedAvg
+SFT predictions and \fact{timeouts.bird.k2.4} \method{} predictions
+reach the limit on BIRD dev. No prediction from either method reaches
+the limit on Spider test.
 
 \subsection{Execution labels}
 
+For training samples, we retry timeouts below the same processor-time
+threshold in small batches after the first pass. Any job that times out
+below the threshold again runs in isolation, and that outcome stands.
 Among labeled samples, a missing query, a query that fails to execute,
 or a query that reaches the time limit counts as an execution error
 and receives an incorrect label (Section~\ref{sec:labeling} of the main
@@ -43,7 +54,9 @@ sample that finishes but leaves too little time for the gold query
 remains unlabeled because its result was never compared. If the gold
 SQL alone takes more than half of the shared budget, the question
 exceeds the time limit because a sample taking as long as the gold
-query could not finish within the same budget. On Spider, each query has its own
+query could not finish within the same budget. The number of questions
+left without labels for this reason varies between labeling runs because
+elapsed time depends on machine load. On Spider, each query has its own
 limit.
 
 \subsection{Questions that yield no pair}
@@ -64,11 +77,42 @@ on Spider train, it excludes \fact{clients.spider.4.mixed_no_rows} such
 questions at client~4. Questions excluded for any of these reasons
 remain training targets in the warm-up rounds.
 
+Table~\ref{tab:labels} gives the sample counts by label and the question
+counts by pairing outcome for each preference round.
+
+\begin{table}[!ht]
+\centering
+\caption{Sample and question counts by preference round of \method{}
+in the main setups on BIRD train and Spider train. \textit{Correct}
+counts samples whose execution result matches the gold result.
+\textit{Incorrect result} counts samples that return a different
+result. \textit{Execution error} covers samples with no extractable SQL,
+execution failures, and timeouts.
+\textit{No label} includes samples cut at the token limit or whose
+gold SQL fails or times out. It also includes BIRD samples whose
+budget is exceeded when the gold SQL time is included.
+\textit{Truncated} counts only the unlabeled samples cut at the token
+limit. On databases with rows, \textit{Yield pairs} counts questions
+with both correct and incorrect samples. For those databases,
+\textit{Only correct} and \textit{No correct} count questions with
+labeled samples that are all correct or all incorrect, respectively.
+\textit{Gold fails} counts questions on those databases whose gold SQL
+fails or times out. \textit{No rows} counts all questions on databases
+without rows. Their samples follow the same labeling rules and are
+included in the sample counts.}\label{tab:labels}
+\footnotesize
+\input{generated/tab_labels}
+\end{table}
+
 \subsection{Computation cost by round}
 
 Table~\ref{tab:cost-rounds} breaks down computation time and the number of
 training examples by round for the totals in Section~\ref{sec:cost} of
 the main paper.
+On BIRD, queries that reach the time limit dominate labeling time, and
+two of the \fact{split.bird.a0.1.k5.clients} clients account for
+\fact{probe.bird.top2_time_pct}\% of the labeling time in the first
+preference round.
 
 \begin{table}[!ht]
 \centering

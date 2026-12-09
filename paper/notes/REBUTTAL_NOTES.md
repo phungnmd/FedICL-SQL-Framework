@@ -74,6 +74,15 @@ tên bài do reviewer giả lập đọc được ghi "chưa kiểm" khi notes c
 
 ## Phân tích đã rời Supplementary ngày 2026-12-09
 
+Cập nhật cùng ngày: bài không còn Supplementary Materials. Toàn bộ nội
+dung của nó, kể cả các mục dưới đây và các phân tích rời bài chính
+(nguyên nhân lỗi schema-binding, độ đồng thuận giữa update, aggregation
+weight, client 4, câu hỏi chuyển từ lỗi sang đúng, execution error của
+NLL term, syntax error của FedDPO), nằm trong
+`paper/manuscript/extended.tex`; PDF ở
+`fedicl-sql/docs/extended_results/extended_results.pdf`. Khi reviewer
+hỏi, trả lời từ tài liệu đó.
+
 Owner quyết cắt Supplementary về những gì main text dựa vào và những gì
 cần để tái lập; chi tiết đã nằm trong code (code sẽ được release) không
 cần văn xuôi. Các bảng và hình dưới đây vẫn được `make numbers` và

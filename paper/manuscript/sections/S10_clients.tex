@@ -7,6 +7,8 @@ the number of pairs. It also gives the shares of correct samples and
 execution errors among the samples drawn for each client's training
 questions, using the labels in Section~\ref{sup:labeling}.
 
+In the first preference round, execution errors account for most of the
+incorrect samples on both training sets (Table~\ref{tab:labels}).
 The first preference round draws samples from the FedAvg SFT model
 after round~\setting{rounds.warmup}. The second draws from the global
 model after one preference round. For comparison, we also sample
@@ -15,6 +17,11 @@ from the global model after one round without the preference term
 setups, one preference round raises the share of correct samples and
 reduces the share of execution errors more than a round without the
 preference term.
+
+As the share of correct samples rises in the second preference round,
+every client contributes fewer pairs from fewer questions, because a
+question needs both a correct and an incorrect sample and more
+questions have only correct labeled samples (Table~\ref{tab:labels}).
 
 \begin{table}[!ht]
 \centering
@@ -47,6 +54,10 @@ clients have none.
 We hold the client adapters of the first preference round fixed and
 vary only the aggregation weights. Table~\ref{tab:weights} gives the
 resulting EX for the three weighting rules.
+Weighting by question count or using equal weights changes EX by at
+most \fact{weights.bird.ex_max} points on BIRD dev and
+\fact{weights.spider.ex_max} points on Spider test relative to
+weighting by pair count.
 
 \begin{table}[!ht]
 \centering
@@ -58,6 +69,23 @@ points.}\label{tab:weights}
 \footnotesize
 \input{generated/tab_weights}
 \end{table}
+
+After two rounds of FedAvg SFT, the third-round client updates have
+almost no common direction, including on the IID partition. We measure
+agreement as the mean pairwise cosine similarity between client
+updates, each computed by subtracting the round's global LoRA factors
+from the client's factors. From the same warm-up adapter at the
+preference-round settings, agreement stays low with another SFT round
+on gold SQL (\fact{agree.bird.sftp.r3} on BIRD and
+\fact{agree.spider.sftp.r3} on Spider) or with the NLL term alone on the
+model's correct samples. Adding the preference term in the first
+preference round raises agreement from \fact{agree.bird.nll.r3} to
+\fact{agree.bird.k2.r3} on BIRD and from \fact{agree.spider.nll.r3} to
+\fact{agree.spider.k2.r3} on Spider (Table~\ref{tab:agreement}).
+Agreement in \method{}'s first preference round ranges from
+\fact{agree.first.min} to \fact{agree.first.max} across all
+\fact{agree.first.setups} setups spanning four BIRD partitions, three
+BIRD training seeds, and three Spider base models.
 
 \begin{table}[!ht]
 \centering

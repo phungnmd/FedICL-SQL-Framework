@@ -142,7 +142,7 @@ response to reviewers, not for writing.
 
 | Check | Tool | Stops on |
 |---|---|---|
-| Build | `make` (`build/main.pdf`, `build/supplement.pdf`) | a section that does not compile; an undefined reference; the abstract outside 200 to 400 words |
+| Build | `make` (`build/main.pdf`, and `build/extended.pdf`, the extended results for the code repository, not part of the submission) | a section that does not compile; an undefined reference; the abstract outside 200 to 400 words |
 | Numbers, references, form | `make lint` | a number or setting typed by hand; a key not in `references.bib`; an entry without DOI, arXiv id or stable address. Its notes are read, not obeyed |
 | Overlap | `make overlap` | five or more words in a row shared with CodeLutra, OpenFedLLM or an example paper, other than a stock phrase or a name |
 | Claims | each claim of the section beside its row of `CLAIMS.md` | a false sentence; a claim beyond its evidence or limit |
@@ -162,7 +162,8 @@ finding gets one line: the quoted passage, what it was checked against
   repetition that costs the reader nothing, an objection the text
   already answers, and a reading that is true and favors the paper;
 - **elsewhere**: the point belongs to another section or to the
-  Supplementary Materials, and is fixed there if it is missing;
+  extended results of the code repository (`extended.tex`), and is
+  fixed there if it is missing;
 - **beyond the bar**: to `REBUTTAL_NOTES.md`, not to the text.
 
 A point of a cold read raised by one of the two sessions only is
@@ -206,7 +207,8 @@ row enters by one line in `ARMS` of
 `paper/notes/tools/overview_results.py`), the settings from the
 committed configs, and the rows that wait in `generated/missing.txt`.
 Result tables print differences in points and no p; the McNemar tests of
-the headline comparisons are `tab_tests` in the Supplementary Materials.
+the headline comparisons are `tab_tests` in the extended results of the
+code repository; the paper names the test and states the outcome.
 After a new evaluation: one line in `ARMS`, `make numbers`, `make`, then
 read again the sentences that use the row. The other targets are in the
 `Makefile`.

@@ -1,6 +1,6 @@
 # FedExec-SQL v2: dàn ý bài
 
-Bản thảo ngày 9/12/2026, 21 trang, kèm Supplementary Materials. Số liệu: Qwen2.5-Coder-1.5B-Instruct, 4 round, EX (%).
+Bản thảo ngày 9/12/2026, 21 trang, không có Supplementary Materials (code, prompt, partition và setting ở repo). Số liệu: Qwen2.5-Coder-1.5B-Instruct, 4 round, EX (%).
 
 ## Abstract (khoảng 250 từ)
 
@@ -49,7 +49,7 @@ Bản thảo ngày 9/12/2026, 21 trang, kèm Supplementary Materials. Số liệ
 
 ## 5. Experimental setup
 
-- 5.1 Bốn research question: RQ1 so với FedAvg SFT và FedDPO, loại lỗi; RQ2 heterogeneity và độ rộng của gain; RQ3 ablation thành phần; RQ4 chi phí.
+- 5.1 Bốn research question: RQ1 so với FedAvg SFT và FedDPO, loại lỗi; RQ2 độ rộng của gain qua partition, model và tập evaluation; RQ3 ablation thành phần; RQ4 chi phí.
 - 5.2 Dữ liệu và partition: BIRD train (9,428 câu, 69 DB), đánh giá BIRD dev; Spider train (8,659 câu, 146 DB), đánh giá Spider test, thêm Spider dev, Spider-Syn, Spider-Realistic, Spider-DK. Mỗi database thuộc một client; chia non-IID theo độ khó bằng Dirichlet (α = 0.1, 5 client); thêm IID, α = 0.5 với 5 và 10 client.
 - 5.3 Baselines: no training, local SFT, centralized SFT, FedAvg SFT, FedProx SFT, FedDPO (dùng đúng pair của preference round đầu, reference cố định, không NLL).
 - 5.4 Metrics: EX là chính; test-suite accuracy (TS) trên các tập Spider có suite chính thức; McNemar test với Holm correction.
@@ -58,28 +58,26 @@ Bản thảo ngày 9/12/2026, 21 trang, kèm Supplementary Materials. Số liệ
 ## 6. Results
 
 - 6.1 RQ1, hiệu quả và loại lỗi (Table 2, Fig. 3):
-  - Seed 0: 48.76 so với 42.57 (+6.19) trên BIRD dev, 78.20 so với 74.71 (+3.49) trên Spider test; gain ở mọi mức độ khó. Qua 3 seed gain 4.18 đến 6.19, có ý nghĩa ở từng seed; độ lệch chuẩn của FedExec-SQL 0.25 so với 1.04 của FedAvg SFT.
+  - Seed 0: 48.76 so với 42.57 (+6.19) trên BIRD dev, 78.20 so với 74.71 (+3.49) trên Spider test; gain ở mọi mức độ khó. Qua 3 seed: FedAvg SFT 43.63 (độ lệch chuẩn 1.04), FedExec-SQL 48.65 (0.25), gain trung bình 5.02 (từ 4.18 đến 6.19), có ý nghĩa ở từng seed.
   - Hơn FedDPO 3.26 (BIRD) và 4.89 (Spider); FedProx SFT gần bằng FedAvg SFT.
   - Gộp gold SQL (centralized SFT) chỉ thêm dưới 1 điểm; FedExec-SQL hơn centralized SFT 5.47 và 3.17.
   - Một preference round tăng EX nhiều hơn một round SFT nữa (BIRD: 3.52 so với 0.98).
-  - Execution error giảm khoảng một nửa (268 xuống 128; 173 xuống 84; cột cuối của Table 2), chủ yếu là schema-binding error (column gắn sai table/alias): 220 xuống 91, 153 xuống 46.
+  - Execution error giảm khoảng một nửa (268 xuống 128; 173 xuống 84; cột cuối của Table 2).
 - 6.2 RQ2, heterogeneity và độ rộng (Table 3, Table 4):
   - Gain giữ trên cả 4 partition BIRD: +4.57 đến +6.19.
-  - Mọi client có tỉ lệ sample đúng tăng ở preference round thứ hai; database không có row giới hạn số pair của client.
-  - Sau warm-up, update của các client gần như không cùng hướng (cosine ~0.01); preference term nâng lên 0.31 (BIRD) và 0.27 (Spider), NLL riêng chỉ 0.08 và 0.04.
-  - Cách đặt weight khi aggregate gần như không ảnh hưởng (tối đa 0.52 điểm).
+  - Ở mọi client, tỉ lệ sample đúng tăng ở preference round thứ hai.
   - Gain giữ với Qwen 0.5B (+2.10) và DeepSeek-Coder 1.3B (+5.40); trên Spider dev và 3 biến thể, EX +2.51 đến +3.92, TS +2.42 đến +3.67.
 - 6.3 RQ3, ablation (Table 5):
   - So với SFT cùng setting của preference round: vẫn +5.67 (BIRD) và +3.12 (Spider).
   - Warm-up: +3.06 EX trên BIRD dev; trên Spider tăng TS 3.20 đến 5.11 dù EX tương đương (không warm-up thì nhiều query chỉ đúng trên đúng database đó).
-  - Preference term: +3.52 (BIRD) và +1.26 (Spider) so với chỉ NLL trên sample đúng; giảm execution error.
-  - Tạo lại pair và reference mỗi round: +2.61 trên BIRD; NLL term: +0.65; cộng lại đúng khoảng cách 3.26 với FedDPO. Trên Spider, mỗi phần riêng đã lấy lại phần lớn khoảng cách. FedDPO còn nhiều syntax error.
+  - Preference term: +3.52 (BIRD) và +1.26 (Spider) so với chỉ NLL trên sample đúng; execution error 228 xuống 128 và 126 xuống 84.
+  - Tạo lại pair và reference mỗi round: +2.61 trên BIRD; NLL term: +0.65; cộng lại đúng khoảng cách 3.26 với FedDPO. Trên Spider, mỗi phần riêng đã lấy lại phần lớn khoảng cách.
   - Federated so với cùng preference training tập trung trên Spider: chênh dưới 0.75 điểm.
 - 6.4 RQ4, chi phí (Table 6): upload không đổi (adapter 73.9 MB so với model 3,087 MB); GPU time ở client tăng 27% (BIRD) và 12% (Spider); thêm thời gian thực thi SQL trên CPU (65.6 phút/client trên BIRD). Trên Spider, FedAvg SFT thêm round thứ 5 tốn GPU hơn mà vẫn thấp hơn 4.28 điểm.
 
 ## 7. Discussion
 
-- Kết quả ủng hộ hypothesis; preference term giảm execution error, và sự đồng thuận giữa update của các client gợi ý các sửa lỗi schema-binding học từ database khác nhau cùng hướng nên không bị triệt tiêu khi lấy trung bình.
+- Kết quả ủng hộ hypothesis; preference term giảm execution error (bỏ nó thì còn nhiều lỗi hơn).
 - Vai trò của gold SQL theo từng giai đoạn: warm-up học cấu trúc query tổng quát; execution label kiểm tra trên dữ liệu thật của client; tạo lại pair giữ training bám lỗi hiện tại của model.
 - Nối với kết quả centralized (Zhai et al.); vượt centralized SFT, gần bằng preference training tập trung.
 - Phạm vi và future work (một đoạn): cần gold SQL và database chạy được; label so trên một database; tiếng Anh, SQLite, tối đa 10 client tham gia mọi round; privacy là data isolation. Hướng tiếp: partial participation, differential privacy, aggregation thích nghi, so với federated GRPO.
@@ -89,6 +87,6 @@ Bản thảo ngày 9/12/2026, 21 trang, kèm Supplementary Materials. Số liệ
 - Client train shared model bằng kết quả thực thi query trên database của mình: +5.02 (BIRD dev, 3 seed) và +3.49 (Spider test), execution error giảm khoảng một nửa, upload không đổi.
 - Bước tiếp theo: label theo nhiều phiên bản database (như test-suite).
 
-## Supplementary Materials
+## Ngoài bài
 
-- S1 prompt và chat template; S2 partition; S3 setting training; S4 chi tiết execution labeling và chi phí theo round; S5 kết quả theo round, phân loại lỗi; S6 kiểm định thống kê và bảng theo seed; S7 label tại từng client.
+- Bài không có Supplementary Materials, như các bài federated khác trên CMC. Code, prompt, partition và setting ở repo (mục Availability of Data and Materials). Các phân tích không in trong bài (kiểm định thống kê, kết quả theo round và theo seed, nguyên nhân lỗi, số liệu theo client, độ đồng thuận giữa update, aggregation weight) nằm trong một tài liệu ở repo.

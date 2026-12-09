@@ -1,4 +1,4 @@
-\section{Statistical tests}\label{sup:tests}
+\section{Statistical tests and the gain by database}\label{sup:tests}
 
 Table~\ref{tab:tests} reports tests of the EX differences between
 \method{} after \setting{rounds.total} rounds and FedAvg SFT, FedDPO, and
@@ -15,6 +15,24 @@ that exactly one model answers correctly. We apply the Holm correction
 across all rows (Section~\ref{sec:metrics} of the main paper). We call
 a difference significant when its adjusted $p$-value falls below
 \fact{test.alpha}.
+
+The gain over FedAvg SFT is spread across databases. After
+\setting{rounds.total} rounds, \method{} has higher EX on
+\fact{bydb.bird.gain} of the \fact{bydb.bird.databases} BIRD dev
+databases and lower EX on \fact{bydb.bird.loss}. On Spider test, it has
+higher EX on \fact{bydb.spider.gain} of \fact{bydb.spider.databases}
+databases and lower EX on \fact{bydb.spider.loss}.
+
+We recompute the difference over FedAvg SFT with each database left out
+in turn. The gain then ranges from \fact{bydb.bird.loo_min} to
+\fact{bydb.bird.loo_max} EX points on BIRD dev and from
+\fact{bydb.spider.loo_min} to \fact{bydb.spider.loo_max} on Spider test.
+We also bootstrap the difference between \method{} and FedAvg SFT
+after \setting{rounds.total} rounds by resampling whole databases and
+keeping their questions together (\fact{bydb.bootstrap} draws).
+The \fact{bydb.ci_level}\% confidence interval is
+\fact{bydb.bird.ci_low} to \fact{bydb.bird.ci_high} EX points on BIRD dev
+and \fact{bydb.spider.ci_low} to \fact{bydb.spider.ci_high} on Spider test.
 
 \begin{table}[!ht]
 \centering

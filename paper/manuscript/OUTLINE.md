@@ -109,6 +109,21 @@ Caption rút còn 43 đến 71 chữ (Fig. 1: 99), pointer về section của
 bài chính còn 11 (roadmap và list RQ). Bản in 21 trang. Owner: không
 cần theo sát hướng dẫn của thầy ở phần trình bày.
 
+Đợt sáu đến tám cùng ngày: bài không còn Supplementary Materials, như ba
+bài federated trên CMC (owner). Nội dung của nó là tài liệu
+`extended.tex`, PDF để ở `fedicl-sql/docs/extended_results/`; bài trỏ
+về repo cho code và tái hiện, không cho kết quả. Quy tắc mới: số nào
+văn nêu thì có bảng hoặc hình của bài mang nó, không thì không nêu.
+Theo đó rời bài chính (vẫn ở tài liệu trong repo): nguyên nhân lỗi
+schema-binding, câu hỏi chuyển từ lỗi sang đúng và ý incorrect result
+không giảm, độ đồng thuận giữa update, aggregation weight, pair và
+database của client 4, execution error của NLL term, syntax error của
+FedDPO. Ở 6.2 giữ một câu: ở mọi client tỷ lệ sample correct tăng ở
+preference round thứ hai. RQ2 chỉ còn vế về partition, model và tập
+evaluation. Section 7.1 còn hai câu đầu. Section 6.1.1 nêu mean và độ
+lệch chuẩn qua ba seed. Các bước 6.1.4, 6.2.2, 6.3.3, 6.3.4 và 7.1 bên
+dưới mô tả bản trước đợt này ở những điểm đó.
+
 Mọi section mở bằng một đoạn dẫn ngắn trước subsection đầu tiên.
 
 ## 2. Problem formulation (3.1)
@@ -147,7 +162,7 @@ dạng; bảng ký hiệu ở `TERMS.md`.
 | RQ | Câu hỏi | Trả lời ở | Claims |
 |---|---|---|---|
 | RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Fig. 3 | A1 đến A7, C1, C2, C5 |
-| RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 và Table S10 | D1 đến D4, C6, C7, B6 |
+| RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets? | 6.2, Tables 3–4 | D1 đến D4, C6, C7, B6 |
 | RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? | 6.3, Tables 5 và 4 | B1, B3, B4, B5, B9 |
 | RQ4 | How do the computation and communication costs of FedExec-SQL compare with those of FedAvg SFT? | 6.4, Table 6 | E1, E2 |
 

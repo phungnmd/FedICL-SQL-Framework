@@ -73,17 +73,14 @@ We retain repeated samples in the multiset $Y(x)$.
 In \textit{Execute} (Fig.~\ref{fig:overview}), the client extracts SQL
 from each sample that finishes without being cut at the token limit
 and executes it on the read-only database $d$. It compares the result with
-$\mathrm{exec}(y^\star, d)$ under the benchmark's EX rule
-(Table~\ref{tab:settings-2} of the Supplementary Materials). A match
+$\mathrm{exec}(y^\star, d)$ under the benchmark's EX rule. A match
 gives the sample a correct label. An incorrect sample either raises an
 execution error (a runtime failure, a timeout, or no extractable SQL)
 or runs and returns an incorrect result, as in Fig.~\ref{fig:idea}.
 
 %% P 4.4.1
 Truncated samples remain unlabeled, as do all samples of a question whose
-gold SQL fails to execute or times out. Section~\ref{sup:labeling}
-details extraction, timeouts, exclusions, and
-how each distinct query is executed once per question. The execution
+gold SQL fails to execute or times out. The execution
 label $c(y)$ partitions the labeled samples into the two multisets below.
 Unlabeled samples belong to neither.
 \begin{align}

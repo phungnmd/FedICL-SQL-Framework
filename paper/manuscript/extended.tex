@@ -1,0 +1,57 @@
+%% FedExec-SQL: extended results and reproduction details.
+%% Not part of the submission. The built PDF goes to the code repository
+%% (fedicl-sql/docs/extended_results/), which the paper points to once. The section bodies are in
+%% sections/S*.tex; they read the labels of the main paper through xr ("Section x of the paper").
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=22mm]{geometry}  % 166 mm of text: the charts are 165.1 mm wide
+\usepackage{amsmath,amssymb,amsfonts,bm}
+\usepackage{graphicx,booktabs,array,multirow,ragged2e,xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\usepackage{listings}
+\usepackage{catchfile}
+\usepackage{textcomp}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+
+\input{macros}
+\input{generated/numbers}
+\input{generated/settings}
+
+%% Forms of the journal that the section bodies use.
+\newcommand{\panel}[1]{(\textbf{\MakeUppercase{#1}})}        % a panel of a figure, named in a caption
+
+\externaldocument{build/main}
+
+\title{\method{}: Extended Results and Reproduction Details}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent This document accompanies the paper ``\method{}: A Federated Learning Framework for Text-to-SQL with
+Preference Optimization from Client-Side Execution''. It gives the prompts, the federated setups, every
+training and evaluation setting, the rules of execution labeling, and the results that the paper
+summarizes in its text: results by round, causes of execution errors, statistical tests, training
+seeds, and statistics by client. Section, table, and figure numbers ``of the main paper'' refer to that paper.
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\input{sections/S1_prompt}
+\input{sections/S4_setups}
+\input{sections/S2_settings}
+\input{sections/S7_labeling}
+\input{sections/S8_rounds}
+\input{sections/S11_tests}
+\input{sections/S10_clients}
+
+\end{document}

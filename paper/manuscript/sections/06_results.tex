@@ -26,11 +26,13 @@ improves on FedAvg SFT by
 \gap{bird}{fedavg}{4}{k2}{4} EX points on BIRD dev and
 \gap{spider}{fedavg}{4}{k2}{4} on Spider test, with a gain at every
 difficulty level (Table~\ref{tab:main}). Across \fact{seeds.n} training
-seeds on BIRD dev, the gain over FedAvg SFT ranges from
-\fact{seeds.gap.min} to \fact{seeds.gap.max} EX points. EX varies less
+seeds on BIRD dev, mean EX is \fact{seeds.fedavg.mean}\% for FedAvg SFT
+and \fact{seeds.k2.mean}\% for \method{}. \method{} gains an average of
+\fact{seeds.gap.mean} EX points over FedAvg SFT, with gains ranging from
+\fact{seeds.gap.min} to \fact{seeds.gap.max} points. EX varies less
 across seeds for \method{}, with a sample standard deviation of
 \fact{seeds.k2.sd} EX points compared with \fact{seeds.fedavg.sd} for
-FedAvg SFT (Table~\ref{tab:seeds}).
+FedAvg SFT.
 FedProx SFT achieves nearly the same EX as FedAvg SFT on BIRD dev,
 and \method{} outperforms it as well. FedDPO with the first preference
 round's pairs trails \method{} by \gap{bird}{k2}{4}{feddpo}{4} EX points
@@ -39,8 +41,7 @@ On Spider test, \method{} gains EX in the first preference round, while
 FedDPO drops below the EX of the shared warm-up adapter
 (Fig.~\ref{fig:rounds}). The gain at each
 training seed on BIRD dev and the overall EX gains over these baselines
-are significant at the \fact{test.alpha} level (Holm-adjusted exact McNemar test,
-Table~\ref{tab:tests} of the Supplementary Materials).
+are significant at the \fact{test.alpha} level (Holm-adjusted exact McNemar test).
 
 %% P 6.1.2
 Pooling gold SQL yields a smaller gain than training with local
@@ -64,8 +65,7 @@ after \setting{rounds.total} rounds.}
 
 %% P 6.1.3
 \method{} pulls ahead of FedAvg SFT in the first preference round
-from their shared warm-up adapter (Fig.~\ref{fig:rounds},
-Table~\ref{tab:rounds}). One preference round raises EX more than
+from their shared warm-up adapter (Fig.~\ref{fig:rounds}). One preference round raises EX more than
 one more round of SFT on both benchmarks. On BIRD dev, the respective
 gains are \gap{bird}{fedavg}{2}{k2}{3} and
 \gap{bird}{fedavg}{2}{fedavg}{3} points. FedAvg SFT gains no further EX
@@ -74,18 +74,7 @@ on BIRD dev and round~5 on Spider test.
 
 %% P 6.1.4
 \method{} roughly halves execution errors on both benchmarks.
-Most execution errors under FedAvg SFT are schema-binding errors, in
-which a query binds an existing schema column to a table or alias that
-lacks it. They account for \fact{causes.bird.fedavg.bind}
-of \nerr{bird}{fedavg}{4} errors on BIRD dev and
-\fact{causes.spider.fedavg.bind} of \nerr{spider}{fedavg}{4} on Spider
-test. \method{} cuts those counts to
-\fact{causes.bird.k2.bind} and \fact{causes.spider.k2.bind}, respectively
-(Table~\ref{tab:causes}). Among questions with execution errors under
-FedAvg SFT, \method{} answers \fact{moved.bird.error.correct} correctly
-on BIRD dev and \fact{moved.spider.error.correct} on Spider test, with
-other newly executable predictions adding to the incorrect-result
-counts (Section~\ref{sup:rounds}). Total execution errors fall from
+Total execution errors fall from
 \nerr{bird}{fedavg}{4} to \nerr{bird}{k2}{4} on BIRD dev and from
 \nerr{spider}{fedavg}{4} to \nerr{spider}{k2}{4} on Spider test
 (Table~\ref{tab:main}).
@@ -103,45 +92,14 @@ $\Delta$ gives the EX of \method{} minus that of FedAvg SFT in points.}\label{ta
 \input{generated/tab_models}
 \end{table}
 
-%% P 6.2.1
+%% P 6.2.1 6.2.2
 The improvement over FedAvg SFT holds for all four BIRD training
 partitions. On BIRD dev, the gains across the IID and Dirichlet
 partitions range from \gap{bird}{fedavg_a05}{4}{k2_a05}{4} to
 \gap{bird}{fedavg}{4}{k2}{4} EX points (Table~\ref{tab:federated}, left).
-
-%% P 6.2.2
 In the second preference round, every client in the main BIRD and Spider
 partitions draws a higher share of correct samples and a lower share
-of execution errors than in the first. For every client, both
-shifts are larger than after a round without the preference term
-(Table~\ref{tab:clients}). The databases themselves affect how many
-pairs a client can contribute. Spider train's client~4 has the most
-questions, but \fact{clients.spider.4.no_rows} of its
-\fact{clients.spider.4.questions} questions are on databases with no
-rows and yield no pairs (Section~\ref{sup:clients}).
-
-%% P 6.2.2
-After two rounds of FedAvg SFT, the third-round client updates have
-almost no common direction, including on the IID partition. We measure
-agreement as the mean pairwise cosine similarity between client
-updates, each computed by subtracting the round's global LoRA factors
-from the client's factors. From the same warm-up adapter at the
-preference-round settings, agreement stays low with another SFT round
-on gold SQL or with the NLL term alone on the model's correct samples.
-Adding the preference term in the first preference round raises agreement from
-\fact{agree.bird.nll.r3} to \fact{agree.bird.k2.r3} on BIRD and from
-\fact{agree.spider.nll.r3} to \fact{agree.spider.k2.r3} on Spider
-(Table~\ref{tab:agreement}). Agreement in \method{}'s first preference
-round ranges from \fact{agree.first.min} to \fact{agree.first.max} across
-all \fact{agree.first.setups} setups spanning four BIRD partitions,
-three BIRD training seeds, and three Spider base models.
-
-%% P 6.2.2
-After the first preference round, averaging the same client adapters
-by question count or with equal weights instead of by pair count
-changes EX by at most \fact{weights.bird.ex_max} points on BIRD dev and
-\fact{weights.spider.ex_max} points on Spider test
-(Table~\ref{tab:weights}).
+of execution errors than in the first.
 
 %% P 6.2.3
 Changing the base model preserves the gain on Spider test
@@ -199,10 +157,9 @@ improves TS by
 \tsgap{spiderdev}{k0}{4}{k2}{4} to \tsgap{realistic}{k0}{4}{k2}{4}
 points on the three Spider sets with an official suite
 (Table~\ref{tab:robust}). Without warm-up, EX is comparable or higher
-on the Spider sets (Tables~\ref{tab:robust} and~\ref{tab:schedules}),
+on the Spider sets (Table~\ref{tab:robust}),
 but more matches of the gold result depend on the
-rows in a particular database and fail when the rows change
-(Section~\ref{sup:rounds}).
+rows in a particular database and fail when the rows change.
 
 %% P 6.3.3
 The preference term improves EX by \gap{bird}{k2}{4}{rft}{4} points on
@@ -212,16 +169,6 @@ uses on successful trajectories~\cite{chen2025fedse}
 (Table~\ref{tab:ablation}). It reduces execution errors from
 \nerr{bird}{rft}{4} to \nerr{bird}{k2}{4} on BIRD dev and from
 \nerr{spider}{rft}{4} to \nerr{spider}{k2}{4} on Spider test.
-Most schema-binding errors under FedAvg SFT
-remain when training uses only the correct samples:
-\fact{causes.bird.rft.bind} on BIRD dev and \fact{causes.spider.rft.bind}
-on Spider test (Table~\ref{tab:causes}).
-
-%% P 6.3.3
-The NLL term further reduces execution errors when pairs and reference
-are renewed. After \setting{rounds.total} rounds, it reduces them from
-\nerr{bird}{nonll}{4} to \nerr{bird}{k2}{4} on BIRD dev and from
-\nerr{spider}{nonll}{4} to \nerr{spider}{k2}{4} on Spider test.
 
 %% P 6.3.4
 Renewing the pairs and reference raises BIRD dev EX after
@@ -236,11 +183,7 @@ and~\ref{tab:main}). On Spider test, of the
 FedDPO, the NLL term alone closes \gap{spider}{feddpo}{4}{fixed}{4},
 leaving little further EX gain from renewal, and renewal alone closes
 \gap{spider}{feddpo}{4}{nonll}{4}, bringing
-both variants above FedAvg SFT\@. FedDPO reduces schema-binding errors
-but ends with \fact{causes.bird.feddpo.syntax} syntax errors on BIRD dev
-and \fact{causes.spider.feddpo.syntax} on Spider test. With either
-component or both, syntax errors remain in the single digits on both
-benchmarks.
+both variants above FedAvg SFT\@.
 
 %% P 6.3.5
 Keeping the preference rounds federated on Spider yields EX within
@@ -255,8 +198,7 @@ training on pooled client data at one site (Table~\ref{tab:ablation}).
 in the main setups, averaged over the \fact{split.bird.a0.1.k5.clients}
 clients run sequentially on one GPU\@. Labeling minutes measure elapsed
 time for execution labeling on \setting{pref.label_threads} CPU threads
-in the two preference rounds and are excluded from GPU minutes
-(per-round values in Table~\ref{tab:cost-rounds}).}\label{tab:cost}
+in the two preference rounds and are excluded from GPU minutes.}\label{tab:cost}
 \footnotesize
 \input{generated/tab_cost}
 \end{table}

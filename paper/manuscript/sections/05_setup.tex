@@ -13,8 +13,7 @@ The evaluation addresses four questions.
 compare with FedAvg SFT and FedDPO in EX? Which kinds of errors change
 relative to FedAvg SFT? (Section~\ref{sec:main})
 \item \textbf{RQ2.} How does the gain over FedAvg SFT vary across client
-partitions, base models, and Spider evaluation sets? How does
-execution supervision vary across clients? (Section~\ref{sec:breadth})
+partitions, base models, and Spider evaluation sets? (Section~\ref{sec:breadth})
 \item \textbf{RQ3.} How do warm-up, the two loss terms, and updating the
 pairs and reference together affect accuracy? (Section~\ref{sec:ablation})
 \item \textbf{RQ4.} How much computation and communication does
@@ -61,8 +60,6 @@ client an equal share of databases at random, and two Dirichlet
 partitions with $\alpha = {}$\fact{split.bird.a0.5.k5.alpha} and
 \fact{split.bird.a0.5.k5.clients} or \fact{split.bird.a0.5.k10.clients}
 clients. All clients participate in every round.
-Section~\ref{sup:setups} and Table~\ref{tab:setups} of the Supplementary
-Materials give the partition details.
 
 \subsection{Baselines}\label{sec:baselines}
 
@@ -100,7 +97,7 @@ round with the NLL term removed.
 
 %% P 5.4.1
 We score greedy predictions by EX using
-the benchmark's time limit (Section~\ref{sup:labeling}).
+the benchmark's time limit.
 We classify failures as execution errors or incorrect results as in
 Section~\ref{sec:labeling}, except that a prediction cut off at the
 evaluation token limit counts as an execution error. For breakdowns by
@@ -118,8 +115,7 @@ all three with the official Spider dev test suite.
 %% P 5.4.2
 For the main comparisons, we test paired outcomes on the same questions
 with two-sided exact McNemar tests~\cite{mcnemar1947note} and adjust the
-$p$-values across Table~\ref{tab:tests} by the Holm correction~\cite{holm1979simple}
-(Section~\ref{sup:tests}).
+$p$-values across all tested comparisons by the Holm correction~\cite{holm1979simple}.
 
 \subsection{Implementation}\label{sec:implementation}
 
@@ -131,8 +127,6 @@ The prompt $x$ contains the database's \texttt{CREATE TABLE} statements
 and includes the question's evidence on BIRD or three example rows per
 table on Spider. This follows the Qwen2.5-Coder evaluation prompt, which
 adapts the format of Chang and Fosler-Lussier~\cite{chang2023prompt}.
-Section~\ref{sup:prompt} gives the
-prompt (Fig.~\ref{fig:prompt}), chat template, and default system message.
 
 %% P 5.5.2
 We use a shared LoRA initialization with rank~\setting{lora.r}. In every
@@ -143,8 +137,6 @@ preference rounds. In preference rounds, $N$, sampling temperature,
 $\beta$, learning rate, pairs per update, local epochs, and weight
 decay follow CodeLutra~\cite{tao2024codelutra}. We set the number of
 pairs per question to $M = {}$\setting{pref.pairs}.
-Tables~\ref{tab:settings} and~\ref{tab:settings-2}
-in Section~\ref{sup:settings} give the remaining training settings.
 
 %% P 5.5.3
 Evaluation uses greedy decoding with at most \setting{eval.tokens}
@@ -155,5 +147,9 @@ seeds, for \fact{seeds.n} training seeds in total.
 The clients run sequentially on one graphics processing unit
 (GPU, \setting{hw.gpu}), with \setting{pref.label_threads} central
 processing unit (CPU) threads for execution labeling. We use
-vLLM~\cite{kwon2023vllm} for sampling and evaluation. Software versions
-are in Table~\ref{tab:settings-2}.
+\setting{sw.engine}~\cite{kwon2023vllm}.
+We also use Python \setting{sw.python}, PyTorch \setting{sw.torch},
+Transformers \setting{sw.transformers}, and PEFT \setting{sw.peft}.
+The code repository listed in the Availability of Data and Materials
+statement contains the code, the prompts with the chat template, the
+client partitions, and all training and evaluation settings.

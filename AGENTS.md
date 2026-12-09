@@ -79,8 +79,16 @@ alone (`paper/notes/JOURNAL_BAR.md`).
   paper calls no number held-out.
 - Prompt, training recipe and decoding follow widely used papers,
   checked in the paper or its code (`LITERATURE.md`, section 1.19). One
-  prompt serves training, sampling and evaluation, and the paper prints
-  it.
+  prompt serves training, sampling and evaluation; the paper describes
+  it and the code repository holds it.
+- The paper has no Supplementary Materials (owner, 2026-12-09), as the
+  federated papers of CMC have none. A number the text states is in a
+  table or figure of the paper, or it is not stated. What the paper
+  does not print (settings, labeling rules, tests, results by round,
+  seed and client, further analyses) is one document,
+  `paper/manuscript/extended.tex`, whose PDF is kept in the code
+  repository under `fedicl-sql/docs/extended_results/`; the paper
+  points to the repository for code and reproduction, not for results.
 - Compute: RTX A5000 cards with 24 GB; a direction has to fit in memory
   and run time.
 

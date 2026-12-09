@@ -13,13 +13,14 @@
 #                   (their arXiv sources in .sources/, outside Git: 2411.05199, 2402.06954)
 #                   and with the example papers (.sources/examples/)
 #   make submit     the flat one-directory source the journal asks for, compiled
+#   make repo-docs  copies build/extended.pdf, the extended results, into the code repository
 # The journal is CMC (owner, 2026-11-27): main.tex on the Tech Science Press class in
 # Definitions/.
 MAIN    := main
 STYLE   := $(wildcard Definitions/*)
-# the Supplementary Materials: a PDF of its own (build/supplement.pdf), built with the
+# the extended results for the code repository: a PDF of its own (build/extended.pdf), built with the
 # manuscript because the two read each other's labels (xr)
-SUPP    := supplement
+SUPP    := extended
 BUILD   := build
 # STRICT=1 stops on a number without a committed result; a draft prints it as ??, or as
 # value?? where \expect{value} gives a guess
@@ -35,7 +36,7 @@ LATEX   := pdflatex -interaction=nonstopmode -halt-on-error -file-line-error
 SOURCES := $(MAIN).tex macros.tex references.bib $(wildcard sections/*.tex) \
            $(wildcard generated/*.tex) $(wildcard figures/*.pdf) $(STYLE)
 
-.PHONY: all pdf numbers figures floats lint inventory overlap submit clean
+.PHONY: all pdf numbers figures floats lint inventory overlap submit clean repo-docs
 
 all: pdf
 
@@ -54,7 +55,7 @@ $(BUILD)/$(MAIN).pdf: $(SOURCES) $(SUPP).tex
 	   if [ "$$n" -gt 0 ] && [ "$(STRICT)" != "1" ]; then echo "draft: $$n undefined references in the Supplementary Materials print as ??"; fi
 	@if [ "$(STRICT)" = "1" ] && grep -n -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(SUPP).log; then \
 	   echo "STOP: undefined reference or number in the Supplementary Materials (lines above)"; exit 1; fi
-	@echo "Supplementary Materials: $$(grep -o 'Output written on .*' $(BUILD)/$(SUPP).log | grep -o '[0-9]* page')s, $(BUILD)/$(SUPP).pdf"
+	@echo "Extended results: $$(grep -o 'Output written on .*' $(BUILD)/$(SUPP).log | grep -o '[0-9]* page')s, $(BUILD)/$(SUPP).pdf"
 	@n=$$(grep -c "No committed number" $(BUILD)/$(MAIN).log); if [ "$$n" -gt 0 ]; then \
 	   if [ "$(STRICT)" = "1" ]; then grep -n "No committed number" $(BUILD)/$(MAIN).log; \
 	     echo "STOP: $$n numbers have no committed result"; exit 1; \
@@ -64,6 +65,10 @@ $(BUILD)/$(MAIN).pdf: $(SOURCES) $(SUPP).tex
 	@if [ "$(STRICT)" = "1" ] && grep -n -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(MAIN).log; then \
 	   echo "STOP: undefined reference, citation or number (lines above)"; rm -f $@; exit 1; fi
 	@$(PYTHON) tools/pages.py $(BUILD)/$(MAIN).log
+
+# the extended results, as the code repository keeps them (docs/extended_results/)
+repo-docs: pdf
+	cp $(BUILD)/$(SUPP).pdf ../../fedicl-sql/docs/extended_results/extended_results.pdf
 
 numbers:
 	$(PYTHON) tools/paper_settings.py

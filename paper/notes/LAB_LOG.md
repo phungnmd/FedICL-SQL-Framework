@@ -4,6 +4,48 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: no Supplementary Materials; numbers only where a table carries them
+
+- Owner, after hearing that none of the CMC papers checked has a
+  supplementary file (LESFT, FedCO, FedCCM by text search of the PDFs;
+  four of the seven read earlier, one appendix of 120 words): "chúng ta
+  đang tự làm khó ta"; put the material in the repository, with the
+  parts cut earlier, and do as the other papers do.
+- Done. `supplement.tex` is now `extended.tex`, a plain article (no
+  journal class, logo or DOI) with the full content of the supplement
+  before the cut of the same day (14 tables, 2 figures, 9 pages) and
+  the sentences that left the main text. `make repo-docs` copies its
+  PDF to `fedicl-sql/docs/extended_results/` (with a README). The main
+  paper reads no label of it, has no supplementary statement, and
+  points to the repository once, for code and reproduction
+  (Section 5.5), with the software versions in the text.
+- Owner then asked whether the detailed values without a table are
+  worth their place ("bài đã quá dài") and whether cutting them touches
+  the novelty against CodeLutra or the federated part. Main session's
+  reading: no claim of the abstract, the contributions or the
+  Conclusion rests on them; the novelty is carried by contributions 1
+  and 2, Table 1, the FedDPO row, and the warm-up, renewal and one-site
+  rows of Table 5; agreement does not track EX (FedDPO 0.34, highest).
+  Three of the six are federated observations (agreement, per-client,
+  weights). Owner: cut, keep the per-client sentence.
+- Left the main text (Codex, `cold_reviews/2026-12-09_trim6_prompt.md`
+  and `trim8`): causes of schema-binding errors, questions moving from
+  error to correct with the clause on incorrect results, agreement,
+  aggregation weights, client 4, the NLL term's execution errors,
+  FedDPO's syntax errors; the second question of RQ2; three sentences
+  of 7.1. Added: mean and standard deviation over the three seeds in
+  6.1.1 (the mean gain was only in the abstract and the Conclusion).
+  A table for causes and agreement was generated and dropped before use.
+- Build: 21 pages with 3 lines on the last (20.1 by lines), 12
+  numbered equations, 44 references, lint 0 STOP. `AGENTS.md`,
+  `WRITING_PLAN.md`, `CLAIMS.md` (header) and the outlines carry the
+  rule; the step text of 6.1.4, 6.2.2, 6.3.3, 6.3.4 and 7.1 in
+  `OUTLINE.md` still describes the earlier version.
+- Open for the owner: the repository must be public (or the statement
+  say "upon reasonable request") at submission; the statement on
+  availability of data and materials; the code repository commit is
+  local, not pushed.
+
 ## 2026-12-09: Supplementary Materials from 12 to 10 pages
 
 - Owner asked why we have a supplement when the other papers have none.
