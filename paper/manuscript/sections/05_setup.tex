@@ -151,9 +151,7 @@ We use AdamW~\cite{loshchilov2019adamw} with a learning rate of
 over \setting{sft.warmup}. Preference rounds use \setting{pref.batch}
 pairs per update and weight decay \setting{pref.wd}, with a cosine
 schedule and learning-rate warm-up over \setting{pref.warmup}.
-In preference rounds, $N$, the sampling temperature, $\beta$, learning
-rate, pairs per update, local epochs, and weight decay are set to the
-values used by CodeLutra~\cite{tao2024codelutra}. We construct
+We construct
 $M = {}$\setting{pref.pairs} pairs per qualifying question.
 
 %% P 5.5.3

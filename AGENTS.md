@@ -237,9 +237,12 @@ deviate.
   words and stay in the notes.
 - Prior work is credited by what is true and can be checked: a
   citation at the sentence that uses its idea, one neutral description
-  of what that work does, placed among the other works of its line,
-  and, for a setting taken from a paper, the value with the source
-  cited once. Crediting is never left out; rating is never added.
+  of what that work does, placed among the other works of its line.
+  Crediting is never left out; rating is never added. A setting is
+  stated by its value. A source is named for a value only where the
+  reader needs it to accept the value (the coefficient of a baseline
+  taken from its code); where our own values came from stays in the
+  notes for a reviewer.
 - When detail leaves the paper (a cut, a move to the repository), the
   paper still gives what the journal asks of a setup and what a reader
   needs to repeat the work: the run parameters with their values, how
@@ -252,6 +255,5 @@ deviate.
   the local step, which published centralized work also has, is
   credited by citation where the Introduction names it and at the
   objective. CodeLutra is described once, by what it does, in the
-  related-work subsection on preference optimization (2.4.2), and
-  named once in the implementation subsection for the settings taken
-  from it; Table 1 lists federated methods only.
+  related-work subsection on preference optimization (2.4.2), the
+  one place that names it; Table 1 lists federated methods only.

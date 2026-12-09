@@ -793,12 +793,12 @@ reproduce it.
   `hui2024qwen25coder`, `guo2024deepseekcoder`, `chang2023prompt`.
 - 5.5.2 Training. LoRA configuration, one shared initialization, the
   server averages each factor; settings of the SFT rounds and of the
-  preference rounds. CodeLutra is named once here: N, temperature,
-  beta, learning rate, pairs per update, epochs and weight decay follow
-  it; M = 2 beside CodeLutra's 10 pairs, with the reason (M sets the
-  number of pairs, hence the length of local training). Lambda = 1 is
-  not taken from CodeLutra (the NLL term here is a token mean). Uses:
-  `loshchilov2019adamw`, `tao2024codelutra`.
+  preference rounds, given by value. Since 2026-12-09 this subsection
+  does not name CodeLutra: seven values (N, temperature, beta, learning
+  rate, pairs per update, epochs, weight decay) were taken from it but
+  are common ones; the source is in `checks/04_checks.md` and
+  `REBUTTAL_NOTES.md`. M = 2 is given as the paper's value. Uses:
+  `loshchilov2019adamw`.
 - 5.5.3 Evaluation and software. Greedy decoding, at most 256 tokens;
   one training run with seed 0; one RTX A5000 GPU, the clients of a
   round run one after another; software with versions and makers; the
@@ -809,7 +809,8 @@ Must keep:
 - IID and non-IID are defined once, in 2.3.1; 5.2.2 only uses them.
 - FedDPO receives the pairs of the method's first preference round;
   said in 5.3.2 (limit of A6).
-- CodeLutra is named once, in 5.5.2.
+- Section 5 does not name CodeLutra (since 2026-12-09); it is described
+  in 2.4.2 and cited in 1.3, 1.4 and 4.6.
 - Setup facts only (owner, 2026-12-08). How the partitions are drawn
   is stated briefly in 5.2.2 with a pointer to Section S2; the optimizer
   and schedules briefly in 5.5.2 with the two learning rates and a

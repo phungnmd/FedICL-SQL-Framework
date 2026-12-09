@@ -4,6 +4,23 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: Section 5.5 no longer names the source of seven settings
+
+- Owner, after the prose revision: the sentence "N, the sampling
+  temperature, beta, learning rate, pairs per update, local epochs, and
+  weight decay are set to the values used by CodeLutra" may point a
+  reviewer at CodeLutra.
+- Checked: the values were taken from that paper (main text in
+  `.sources/2411.05199`: 10 samples at temperature 1.0, 1 epoch per
+  iteration; the appendix values as recorded in `LITERATURE.md`), and
+  each is a common value. The paper prints every value (4.1, 4.3, 4.6,
+  5.5), so nothing a reader needs to repeat the work is lost.
+- Done: the sentence is removed; the paper names CodeLutra in 2.4.2
+  only and cites it in 1.3, 1.4 and 4.6. `AGENTS.md` (Writing): a
+  setting is stated by its value, a source is named only where the
+  reader needs it. The source is in `REBUTTAL_NOTES.md` and
+  `checks/04_checks.md`.
+
 ## 2026-12-09: manuscript prose revision
 
 - The owner requested a single voice across the paper. Revised the

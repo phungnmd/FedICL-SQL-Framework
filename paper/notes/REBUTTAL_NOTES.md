@@ -107,3 +107,9 @@ cần văn xuôi. Các bảng và hình dưới đây vẫn được `make numbe
 - Hàng "No preference term" so với Fed-SE: hàng này (`rft`, `preference_weight` 0) train NLL trên phía chosen của đúng các pair của method, tức chỉ trên câu hỏi có cả sample correct và incorrect; Fed-SE giữ mọi trajectory thành công. Vì vậy bài không còn gọi hàng này là loại supervision của Fed-SE.
 - Tổng thời gian mỗi client trên BIRD: 175.8 + 65.6 = 241.4 phút so với 138.4 của FedAvg SFT (+74%); bài báo GPU time và labeling time riêng. Round 5 của hai hàng chính trên BIRD nằm trong queue của repo code.
 - Review cũng hỏi: 3 seed cho mọi baseline, ma trận đối xứng BIRD và Spider, độ nhạy của N, M, beta, lambda, p-value trong bài. Vượt mức các bài CMC đã đọc (`JOURNAL_BAR.md`); không chạy cho bài.
+
+## Nguồn của setting preference round (rời Section 5.5 ngày 2026-12-09)
+
+- Nếu reviewer hỏi các setting được chọn thế nào: bảy giá trị của preference round lấy từ một bài đã công bố, CodeLutra (arXiv 2411.05199v3), không chọn trên tập đánh giá. Main text của bài đó: 10 sample mỗi câu hỏi ở temperature 1.0, 1 epoch mỗi iteration; App. A.6 và Table 4: beta 0.1, learning rate 5e-5, batch 16, weight decay 1e-4. Lambda = 1 và M = 2 là của bài này (CodeLutra dùng 10 pair mỗi câu hỏi).
+- Vì sao bài không nêu nguồn: cả bảy đều là giá trị phổ biến (beta 0.1 là giá trị của bài DPO; 5e-5, batch 16, temperature 1 và 1 epoch mỗi round là mặc định thường gặp), và một câu liệt kê bảy setting từ một bài hướng người đọc sang bài đó. Ý tưởng của bước local vẫn được ghi công bằng cite ở 1.3, 1.4, 2.4.2 và 4.6.
+

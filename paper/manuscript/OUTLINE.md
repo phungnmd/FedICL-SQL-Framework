@@ -706,12 +706,12 @@ tái hiện.
   training, sampling và evaluation đã ở 3.1.1, không nhắc lại. Dùng:
   `hui2024qwen25coder`, `guo2024deepseekcoder`, `chang2023prompt`.
 - 5.5.2 Training. Cấu hình LoRA, khởi tạo chung, server average từng
-  factor; setting của SFT round và của preference round. CodeLutra được
-  nêu tên một lần ở đây: N, temperature, beta, learning rate, số pair
-  mỗi update, số epoch và weight decay theo bài đó; M = 2 đặt cạnh 10
-  pair của CodeLutra, với lý do (M đặt số pair, nên đặt độ dài local
-  training). Lambda = 1 không lấy từ CodeLutra (NLL ở đây lấy trung bình
-  theo token). Dùng: `loshchilov2019adamw`, `tao2024codelutra`.
+  factor; setting của SFT round và của preference round, nêu bằng giá trị.
+  Từ 2026-12-09 mục này không nêu tên CodeLutra: bảy giá trị (N,
+  temperature, beta, learning rate, số pair mỗi update, số epoch,
+  weight decay) lấy từ bài đó nhưng đều là giá trị phổ biến; nguồn nằm
+  ở `checks/04_checks.md` và `REBUTTAL_NOTES.md`. M = 2 nêu như giá trị
+  của bài. Dùng: `loshchilov2019adamw`.
 - 5.5.3 Evaluation và phần mềm. Greedy decoding, tối đa 256 token; một
   training run với seed 0; một GPU RTX A5000, các client của một round
   chạy lần lượt; phần mềm kèm version và nhà phát triển; danh sách đầy
@@ -722,7 +722,8 @@ Phải giữ:
 - IID và non-IID định nghĩa một lần, ở 2.3.1; 5.2.2 chỉ dùng lại.
 - FedDPO nhận các pair của preference round đầu của method; nói ở
   5.3.2 (limit của A6).
-- CodeLutra được nêu tên một lần, ở 5.5.2.
+- Section 5 không nêu tên CodeLutra (từ 2026-12-09); nó được mô tả ở
+  2.4.2 và cite ở 1.3, 1.4 và 4.6.
 - Chỉ nêu dữ kiện setup (owner, 2026-12-08). Cách chia partition nêu
   ngắn ở 5.2.2 kèm pointer tới Section S2; optimizer và schedule nêu
   ngắn ở 5.5.2 với hai learning rate và pointer tới Table S2, S3; phần
