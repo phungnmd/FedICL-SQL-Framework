@@ -4,6 +4,44 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: agreement between client updates, read from the committed round records (no run)
+
+- Why: the weakest point of the paper is novelty (the local step is
+  the one CodeLutra has at one site). Question asked of the records:
+  is there something the federated setting shows that a one-site loop
+  cannot? Every round already logs the pairwise cosine between client
+  updates (`delta_stats`: flattened LoRA factors of a client less the
+  round's global adapter). Tool: `paper/notes/tools/client_agreement.py`.
+  Not a number of the paper yet (no macro, no claim row).
+- FedAvg SFT, every line read (BIRD and Spider, alpha 0.1, alpha 0.5,
+  IID, 5 and 10 clients, three models, seeds 0 to 2, FedProx): mean
+  cosine 0.20 to 0.25 in round 1 (0.31 Qwen 0.5B, 0.56 DeepSeek), 0.03
+  to 0.08 in round 2, 0.004 to 0.02 in round 3, about 0 from round 4
+  (-0.003 on both main lines). The IID lines fall the same way, so this
+  is SFT running out of a shared direction, not a non-IID effect.
+- From the same start (FedAvg SFT round 2) and at the same settings
+  (those of the preference rounds), first round, BIRD / Spider: FedAvg
+  SFT on gold SQL 0.087 / 0.069; NLL on the model's correct samples
+  alone ("no preference term") 0.080 / 0.037; the method 0.311 / 0.272;
+  the DPO term alone on Spider 0.339. Second round: 0.027 / 0.016 for
+  SFT, 0.051 / 0.036 for the method.
+- The first preference round after warm-up is 0.27 to 0.35 on every
+  line: BIRD seed 0 0.311, seed 1 0.298, alpha 0.5 0.338, IID 0.338, 10
+  clients 0.345; Spider 0.272; DeepSeek 0.307; Qwen 0.5B 0.305 (0.221
+  and 0.199 after 4 and 6 warm-up rounds). Without warm-up, four
+  preference rounds: 0.40, 0.13, 0.06, 0.03 (BIRD) and 0.42, 0.13,
+  0.07, 0.06 (Spider), against 0.22, 0.04, 0.006, -0.003 for SFT at the
+  same round.
+- Reading: once SFT on gold SQL has stopped giving the clients a common
+  direction, the preference term gives one, at every partition, seed
+  and model read, and the NLL term alone does not. Limits: agreement is
+  not accuracy (gold SQL as the chosen side has 0.43 in its first round
+  and lower EX; fixed pairs and reference have 0.082 in the second
+  round against 0.051 renewed); it falls quickly after the first
+  preference round; SFT rounds at their own settings have larger steps
+  (norm about 5.4 against 2.2), so the comparison that counts is the
+  one at matched settings above.
+
 ## 2026-12-09: the whole paper rewritten in one writer session, model papers and the advisor's guides as the standard
 
 - Owner: after the voice round the paper still read as several hands
