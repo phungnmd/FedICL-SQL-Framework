@@ -121,9 +121,6 @@ Among the federated methods in Table~\ref{tab:related}, only \method{}
 trains a shared Text-to-SQL model on execution labels computed at the
 clients. Each preference round uses the global model broadcast by the
 server to rebuild every client's pairs and as their common reference.
-As in the centralized work in
-Section~\ref{sec:rel-pref}, the local step samples queries, labels them by
-execution, and trains with a DPO term and an NLL term.
 
 \begin{table}[!ht]
 \centering

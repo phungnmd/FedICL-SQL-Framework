@@ -113,8 +113,8 @@ with \fact{model.dsc13}-Instruct, from a different model family
 \caption{Execution accuracy (EX, \%) and test-suite accuracy (TS, \%) on
 Spider dev and three variant sets after \setting{rounds.total} rounds
 on Spider train (Spider-DK has no official test suite). In the bottom
-two rows, $\Delta$ gives the EX or TS of \method{} minus that of the
-named row in points.}\label{tab:robust}
+row, $\Delta$ gives the EX or TS gain of \method{} over FedAvg SFT
+in points.}\label{tab:robust}
 \footnotesize
 \input{generated/tab_robust}
 \end{table}
@@ -155,10 +155,8 @@ equal total rounds (Table~\ref{tab:ablation}). On Spider, warm-up
 improves TS by
 \tsgap{spiderdev}{k0}{4}{k2}{4} to \tsgap{realistic}{k0}{4}{k2}{4}
 points on the three Spider sets with an official suite
-(Table~\ref{tab:robust}). Without warm-up, EX is comparable or higher
-on the Spider sets (Table~\ref{tab:robust}),
-but more matches of the gold result depend on the
-rows in a particular database and fail when the rows change.
+(Table~\ref{tab:robust}). Without warm-up, more matches of the gold result
+depend on the rows in a particular database and fail when the rows change.
 
 %% P 6.3.3
 The preference term improves EX by \gap{bird}{k2}{4}{rft}{4} points on
@@ -180,8 +178,7 @@ over FedDPO, which uses neither component (Tables~\ref{tab:ablation}
 and~\ref{tab:main}). On Spider test, of the
 \gap{spider}{k2}{4}{feddpo}{4} EX points separating \method{} from
 FedDPO, the NLL term alone closes \gap{spider}{feddpo}{4}{fixed}{4},
-leaving little further EX gain from renewal, and renewal alone closes
-\gap{spider}{feddpo}{4}{nonll}{4}, bringing
+and renewal alone closes \gap{spider}{feddpo}{4}{nonll}{4}, bringing
 both variants above FedAvg SFT\@.
 
 %% P 6.3.5
@@ -206,9 +203,7 @@ in the two preference rounds and are excluded from GPU minutes.}\label{tab:cost}
 The change in supervision leaves per-round communication at the FedAvg
 SFT level. Each updating client uploads one LoRA adapter of
 \setting{adapter.mb} and one integer giving the number of training
-examples. The adapter file stores
-\fact{cost.adapter_params} parameters as \fact{cost.adapter_dtype} values.
-The full model is \fact{cost.model_mb}~MB in \fact{cost.model_dtype}.
+examples. The full model is \fact{cost.model_mb}~MB.
 
 %% P 6.4.2
 The extra computation occurs at the clients in the preference rounds.

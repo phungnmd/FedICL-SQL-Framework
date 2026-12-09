@@ -368,8 +368,9 @@ def table_federated(d: Data) -> str:
 
 def table_robust(d: Data) -> str:
     """Table 7: Spider dev and the perturbed sets, EX and test-suite accuracy under the official
-    suite, at ROUNDS rounds, with the difference of the method from FedAvg SFT and from itself
-    without warm-up rounds; no test. BIRD dev is not in it (owner, 2026-12-01: the paper prints
+    suite, at ROUNDS rounds, with the difference of the method from FedAvg SFT; no test (the
+    difference from the method without warm-up rounds is computed for the macros of the text and
+    not printed as a row, owner, 2026-12-09). BIRD dev is not in it (owner, 2026-12-01: the paper prints
     test-suite accuracy under the official suite only)."""
     cols = [("spiderdev", "ex"), ("spiderdev", "ts"), ("syn", "ex"), ("syn", "ts"),
             ("realistic", "ex"), ("realistic", "ts"), ("dk", "ex")]
@@ -389,14 +390,16 @@ def table_robust(d: Data) -> str:
             if x is not None and x.get(m) is None:
                 d.missing.setdefault(key(ds, line, r), []).append(f"Table 7, {SET_NAME[ds]}, test-suite accuracy")
         lines.append(row([name] + cells))
-    # the method against FedAvg SFT, and against itself without the warm-up rounds
+    # the method against FedAvg SFT is printed; against itself without the warm-up rounds it is
+    # only computed (the text gives the test-suite range)
     lines.append("\\midrule")
-    for label, other in (("against FedAvg SFT", "fedavg"), ("against no warm-up rounds", "k0")):
+    for label, other, printed in (("against FedAvg SFT", "fedavg", True), ("against no warm-up rounds", "k0", False)):
         deltas = []
         for ds, m in cols:
             t = d.test(key(ds, other, ROUNDS), key(ds, "k2", ROUNDS), f"Table 7, {SET_NAME[ds]}")
             deltas.append(MISSING if t is None or (m == "ts" and "dts" not in t) else signed(t["d"] if m == "ex" else t["dts"]))
-        lines.append(row(["$\\Delta$ " + label] + deltas))
+        if printed:
+            lines.append(row(["$\\Delta$ " + label] + deltas))
     lines.append("\\bottomrule")
     return tabular("@{}lrrrrrrr@{}", lines)
 

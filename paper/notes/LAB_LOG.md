@@ -4,6 +4,35 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: passages where the paper pointed at its own weak spots; 20 pages
+
+- Owner, on the three points left after the consistency read (the
+  per-client sentence, the error counts of 6.3.3, silence on incorrect
+  results): they are fine, since saying more would only show a
+  weakness; asked what else is hard on the paper. Seven places found;
+  owner: do them where the paper gets better and the novelty stays.
+- Done (Codex, `cold_reviews/2026-12-09_trim10_prompt.md`; `table_robust`
+  prints one row of differences): the row of differences against the
+  method without warm-up rounds leaves Table 4 (it printed -3.55 on
+  Spider-DK and -0.79 on Spider-Realistic) and 6.3.2 no longer says EX
+  is comparable or higher without warm-up; the clause that renewal adds
+  little on Spider test leaves 6.3.4; "more local computation" leaves
+  contribution 3 and the Conclusion (4.7 and 6.4 keep it); federated
+  GRPO leaves the future work; the 62.3% sentence leaves 4.5; the
+  precision of adapter and model leaves 6.4.1; the credit sentence
+  leaves the end of 2.5 (CodeLutra stays described in 2.4.2 and cited
+  in the Introduction, at the objective and in 5.5).
+- Not done as first proposed: the row of values without warm-up rounds
+  stays in Table 4 with the TS argument. It is the only evidence for
+  warm-up on Spider (EX on Spider test is level, Table 5), and warm-up
+  is part of contribution 2. The values 67.10 and 63.55 on Spider-DK
+  remain readable there.
+- Told to the owner and left: every table is on seed 0, the seed with
+  the largest gain (6.19 against a mean of 5.02); Table 1 names
+  Fed-GRPO and PubSwap as closest federated methods and neither is a
+  baseline; the row "Preference rounds at one site" has no BIRD value.
+- Build: 20 pages (19.8 by lines), lint 0 STOP.
+
 ## 2026-12-09: no Supplementary Materials; numbers only where a table carries them
 
 - Owner, after hearing that none of the CMC papers checked has a

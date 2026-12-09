@@ -147,6 +147,19 @@ mean and standard deviation over the three seeds. The steps 6.1.4,
 6.2.2, 6.3.3, 6.3.4 and 7.1 below describe the earlier version at those
 points.
 
+Ninth and tenth rounds, same day (owner: remove what makes the paper
+hard on itself or volunteers a weakness, where the paper gets better
+and the novelty stays). RQ1 asks how the number of execution errors
+changes; 6.1 is "Execution accuracy and execution errors". Table 4 has
+one row of differences, against FedAvg SFT (the row of values without
+warm-up rounds and the TS argument stay: they are the only evidence for
+warm-up on Spider); 6.3 no longer says that EX is comparable or higher
+without warm-up, nor that renewal adds little on Spider. The added
+computation is stated in 4.7 and 6.4 only, not in contribution 3 or the
+Conclusion. Future work no longer names federated GRPO. Removed: the
+62.3% sentence of 4.5, the precision of adapter and model in 6.4, the
+credit sentence that ended 2.5. The print has 20 pages.
+
 Every section opens with a short lead-in paragraph before its first
 subsection.
 

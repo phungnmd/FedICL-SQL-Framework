@@ -124,6 +124,17 @@ evaluation. Section 7.1 còn hai câu đầu. Section 6.1.1 nêu mean và độ
 lệch chuẩn qua ba seed. Các bước 6.1.4, 6.2.2, 6.3.3, 6.3.4 và 7.1 bên
 dưới mô tả bản trước đợt này ở những điểm đó.
 
+Đợt chín và mười cùng ngày (owner: bỏ những chỗ bài tự làm khó hoặc tự
+nêu điểm yếu, nếu bài tốt hơn và vẫn giữ novelty). RQ1 hỏi số execution
+error thay đổi thế nào; 6.1 tên là "Execution accuracy and execution
+errors". Table 4 chỉ còn hàng hiệu so với FedAvg SFT (hàng giá trị
+không warm-up và lập luận TS giữ nguyên, vì đó là bằng chứng duy nhất
+cho warm-up trên Spider); 6.3 không còn vế "EX ngang hoặc cao hơn khi
+bỏ warm-up" và vế "làm mới gần như không thêm gì trên Spider". Chi phí
+computation chỉ nêu ở 4.7 và 6.4, không ở contribution 3 và Conclusion.
+Future work không còn federated GRPO. Bỏ: câu 62.3% ở 4.5, precision
+của adapter và model ở 6.4, câu ghi công cuối 2.5. Bản in 20 trang.
+
 Mọi section mở bằng một đoạn dẫn ngắn trước subsection đầu tiên.
 
 ## 2. Problem formulation (3.1)

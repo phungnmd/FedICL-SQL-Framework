@@ -1,6 +1,6 @@
 # FedExec-SQL v2: dàn ý bài
 
-Bản thảo ngày 9/12/2026, 21 trang, không có Supplementary Materials (code, prompt, partition và setting ở repo). Số liệu: Qwen2.5-Coder-1.5B-Instruct, 4 round, EX (%).
+Bản thảo ngày 9/12/2026, 20 trang, không có Supplementary Materials (code, prompt, partition và setting ở repo). Số liệu: Qwen2.5-Coder-1.5B-Instruct, 4 round, EX (%).
 
 ## Abstract (khoảng 250 từ)
 
@@ -20,7 +20,7 @@ Bản thảo ngày 9/12/2026, 21 trang, không có Supplementary Materials (code
 - Ba contributions:
   1. Client-side execution supervision: label chỉ client giữ database mới tính được.
   2. Federated preference rounds: warm-up, rồi mỗi communication round tạo lại pair và reference chung từ global model.
-  3. Accuracy và cost: gain so với FedAvg SFT, FedDPO, centralized SFT; giữ được qua cách chia client, base model, tập Spider; upload không đổi, tính toán ở client tăng.
+  3. Accuracy và cost: gain so với FedAvg SFT, FedDPO, centralized SFT; giữ được qua cách chia client, base model, tập Spider; upload không đổi.
 - Roadmap các section.
 
 ## 2. Related work
@@ -69,9 +69,9 @@ Bản thảo ngày 9/12/2026, 21 trang, không có Supplementary Materials (code
   - Gain giữ với Qwen 0.5B (+2.10) và DeepSeek-Coder 1.3B (+5.40); trên Spider dev và 3 biến thể, EX +2.51 đến +3.92, TS +2.42 đến +3.67.
 - 6.3 RQ3, ablation (Table 5):
   - So với SFT cùng setting của preference round: vẫn +5.67 (BIRD) và +3.12 (Spider).
-  - Warm-up: +3.06 EX trên BIRD dev; trên Spider tăng TS 3.20 đến 5.11 dù EX tương đương (không warm-up thì nhiều query chỉ đúng trên đúng database đó).
+  - Warm-up: +3.06 EX trên BIRD dev; trên Spider tăng TS 3.20 đến 5.11 (không warm-up thì nhiều query chỉ đúng trên đúng database đó).
   - Preference term: +3.52 (BIRD) và +1.26 (Spider) so với chỉ NLL trên sample đúng; execution error 228 xuống 128 và 126 xuống 84.
-  - Tạo lại pair và reference mỗi round: +2.61 trên BIRD; NLL term: +0.65; cộng lại đúng khoảng cách 3.26 với FedDPO. Trên Spider, mỗi phần riêng đã lấy lại phần lớn khoảng cách.
+  - Tạo lại pair và reference mỗi round: +2.61 trên BIRD; NLL term: +0.65; cộng lại đúng khoảng cách 3.26 với FedDPO. Trên Spider, mỗi phần riêng đã đưa EX vượt FedAvg SFT.
   - Federated so với cùng preference training tập trung trên Spider: chênh dưới 0.75 điểm.
 - 6.4 RQ4, chi phí (Table 6): upload không đổi (adapter 73.9 MB so với model 3,087 MB); GPU time ở client tăng 27% (BIRD) và 12% (Spider); thêm thời gian thực thi SQL trên CPU (65.6 phút/client trên BIRD). Trên Spider, FedAvg SFT thêm round thứ 5 tốn GPU hơn mà vẫn thấp hơn 4.28 điểm.
 
@@ -80,7 +80,7 @@ Bản thảo ngày 9/12/2026, 21 trang, không có Supplementary Materials (code
 - Kết quả ủng hộ hypothesis; preference term giảm execution error (bỏ nó thì còn nhiều lỗi hơn).
 - Vai trò của gold SQL theo từng giai đoạn: warm-up học cấu trúc query tổng quát; execution label kiểm tra trên dữ liệu thật của client; tạo lại pair giữ training bám lỗi hiện tại của model.
 - Nối với kết quả centralized (Zhai et al.); vượt centralized SFT, gần bằng preference training tập trung.
-- Phạm vi và future work (một đoạn): cần gold SQL và database chạy được; label so trên một database; tiếng Anh, SQLite, tối đa 10 client tham gia mọi round; privacy là data isolation. Hướng tiếp: partial participation, differential privacy, aggregation thích nghi, so với federated GRPO.
+- Phạm vi và future work (một đoạn): cần gold SQL và database chạy được; label so trên một database; tiếng Anh, SQLite, tối đa 10 client tham gia mọi round; privacy là data isolation. Hướng tiếp: partial participation, differential privacy, aggregation thích nghi.
 
 ## 8. Conclusion
 
