@@ -193,6 +193,20 @@ must be as concise as possible", allow an appendix before the
 references and Supplementary Materials "not included in the main text
 due to space constraints", cited with the prefix S (Fig. S1, Table S1).
 
+Read again on 2026-12-09 (the fee page, the author instructions, and
+the publisher's pages https://www.techscience.com/ndetail/apc of
+2026-12-01 and https://www.techscience.com/ndetail/apc_faq): the fee
+page now says "USD 100 for each page above 15 pages, based on the page
+count of the accepted manuscript", and "The charges are determined at
+acceptance". None of the four pages says whether references,
+appendices or Supplementary Materials count, nor whether the
+Supplementary Materials are typeset or reviewed. The instructions
+treat them as materials submitted "along with" the article, "in a
+separate section", in any file format, and place an appendix inside
+the manuscript, before the references. Reading (ours, not the
+journal's): a separate supplement file is not part of the manuscript's
+page count, an appendix is; to be sure, ask the editorial office.
+
 ## 4. Papers read
 
 CMC, all in full:
