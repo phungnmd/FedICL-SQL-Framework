@@ -2,7 +2,7 @@
 
 ## Status
 
-Queued 2026-12-09 (`fedicl-sql` `5b3483dd`, not pushed: reviewed first):
+Queued 2026-12-09 (`fedicl-sql` `964ff74a`, pushed 2026-12-09 after review):
 `execfilter/*`, an execution filter at inference, for the rebuttal notes
 (`REBUTTAL_NOTES.md`, C28), not for the paper's tables. For FedAvg SFT
 round 4 and the method at 4 rounds (seed 0), on BIRD dev and Spider
@@ -16,7 +16,9 @@ the 2,147 Spider test ones. The two BIRD dev rows whose gold meets the
 30 s budget (`test:518`, `test:701`) run on their own and stay counted
 as execution errors. The tasks stand last in the file, after the seed
 blocks and `strict_r/*`; about 1 h on one card (estimate). Nothing to
-run by hand: after the push, the worker reads them at its next pull.
+run by hand: the worker reads them at its next pull. Seed 2 on BIRD dev
+so far (read 2026-12-09): FedAvg SFT round 4 43.68, the method after its
+first preference round 46.41; its round 4 is still to come.
 The push also changes code that queued tasks load (`fedls_sql/eval/loop.py`,
 `metrics.py`, `vllm_student.py`): the row scorer of the evaluation moves
 into a function and the sampler also returns its samples by question,

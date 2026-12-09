@@ -42,6 +42,40 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   (norm about 5.4 against 2.2), so the comparison that counts is the
   one at matched settings above.
 
+## 2026-12-09: causes of the execution errors; execution filter at inference queued; seed 2 so far
+
+- Causes of the execution errors after 4 rounds, from the committed
+  predictions (seed 0, main setups; tool
+  `paper/notes/tools/error_causes/report.py`; totals reproduce 268, 128,
+  228 on BIRD dev and 173, 84, 126 on Spider test). Not a number of the
+  paper yet. The largest cause by far is "no such column" for a column
+  that exists in the schema but is used with the wrong table or alias:
+  FedAvg SFT 220 of 268 (BIRD dev) and 153 of 173 (Spider test). The
+  method takes it to 91 and 46; without the preference term 181 and
+  108. FedDPO takes it as low (56, 52) but adds syntax errors (10 to 23
+  on BIRD, 3 to 50 on Spider), ambiguous columns (14, 20) and 30
+  outputs cut at the token limit on BIRD, which is what the NLL term
+  prevents. New errors of the method: 12 cut outputs and 4 timeouts on
+  BIRD, 16 "no such table" on Spider (10 of them on two databases).
+  Causes per client among the training samples cannot be read: the
+  committed audits hold counts only, the sample files are on the server.
+- Execution filter at inference (rebuttal row C28; owner: "cho agent
+  opus implement, thêm pipeline"): `scripts/exec_filter.py` in
+  `fedicl-sql` (`6fec086c`), tasks `execfilter/*` last in the queue
+  (`964ff74a`, pushed). The committed greedy prediction stays unless it
+  fails when run alone; then 10 samples at T 1.0 from the same adapter
+  and prompt, the first that runs replaces it; no gold in the choice.
+  Read on the Mac without a GPU: the filter would sample 266 and 126 of
+  the BIRD dev questions and 173 and 84 of the Spider test ones. About
+  1 h on one card (estimate). The evaluation loop's row scorer moved
+  into a function and the sampler returns its samples by question;
+  88 tests of the touched modules pass after the rebase on the server's
+  result commits.
+- Seed 2 on BIRD dev, read from the commits the server pushed today:
+  FedAvg SFT 43.02, 44.00, 43.68 after rounds 2 to 4; the method 46.41
+  after its first preference round; its round 4 not in yet. FedAvg SFT
+  at 4 rounds over three seeds: 42.57, 44.65, 43.68.
+
 ## 2026-12-09: the whole paper rewritten in one writer session, model papers and the advisor's guides as the standard
 
 - Owner: after the voice round the paper still read as several hands
