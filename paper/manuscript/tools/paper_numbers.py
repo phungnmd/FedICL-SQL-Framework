@@ -279,8 +279,28 @@ def table_main(d: Data) -> str:
                 if x is not None and not r_.get("ref") and x["err"] == fewest:
                     errors = bold(errors)
             lines.append(row([r_["name"]] + c + pad + [tail, errors]))
+        if ds == "bird":
+            lines += seed_rows(d, where, [k for _, k in levels], pad)
         lines.append("\\midrule" if ds == "bird" else "\\bottomrule")
     return tabular("@{}lrrrrrrr@{}", lines)
+
+
+def seed_rows(d: Data, where: str, level_keys: list[str], pad: list[str]) -> list[str]:
+    """Two rows of the BIRD block of the main table: FedAvg SFT and the method as the mean over the
+    training seeds SEEDS (EX with its sample standard deviation, the levels, the mean gain, the mean
+    count of execution errors). Empty while a seed row waits (owner, 2026-12-09: the abstract gives
+    the mean gain, so a table has to carry it)."""
+    st = seed_stats(d, where)
+    if st is None:
+        return []
+    out = ["\\addlinespace"]
+    for name, line, mean, sd, tail in (("FedAvg SFT", "fedavg", st["a_mean"], st["a_sd"], ""),
+                                       ("\\method", "k2", st["b_mean"], st["b_sd"], signed(st["d_mean"]))):
+        runs = [d.run(key("bird", line, ROUNDS, seed=s_), where) for s_ in SEEDS]
+        cells = [f"{f2(mean)} $\\pm$ {f2(sd)}"] + [f2(sum(x[k] for x in runs) / len(runs)) for k in level_keys]
+        errors = count(round(sum(x["err"] for x in runs) / len(runs)))
+        out.append(row([f"{name}, mean of {len(SEEDS)} seeds"] + cells + pad + [tail, errors]))
+    return out
 
 
 def table_models(d: Data) -> str:
@@ -372,12 +392,14 @@ def table_robust(d: Data) -> str:
     difference from the method without warm-up rounds is computed for the macros of the text and
     not printed as a row, owner, 2026-12-09). BIRD dev is not in it (owner, 2026-12-01: the paper prints
     test-suite accuracy under the official suite only)."""
+    # Spider-DK, the one set without an official test suite, is not in the table (owner, 2026-12-09);
+    # its rows stay committed; their values are in paper/notes/REBUTTAL_NOTES.md
     cols = [("spiderdev", "ex"), ("spiderdev", "ts"), ("syn", "ex"), ("syn", "ts"),
-            ("realistic", "ex"), ("realistic", "ts"), ("dk", "ex")]
+            ("realistic", "ex"), ("realistic", "ts")]
     lines = ["\\toprule",
              row(["", "\\multicolumn{2}{c}{Spider dev}", "\\multicolumn{2}{c}{Spider-Syn}",
-                  "\\multicolumn{2}{c}{Spider-Realistic}", "Spider-DK"]),
-             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-8}",
+                  "\\multicolumn{2}{c}{Spider-Realistic}"]),
+             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}",
              row([""] + ["EX" if m == "ex" else "TS" for _, m in cols]),
              "\\midrule"]
     rows = [("FedAvg SFT", "fedavg", ROUNDS), ("\\method, no warm-up rounds", "k0", ROUNDS),
@@ -401,7 +423,7 @@ def table_robust(d: Data) -> str:
         if printed:
             lines.append(row(["$\\Delta$ " + label] + deltas))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrrrrr@{}", lines)
+    return tabular("@{}lrrrrrr@{}", lines)
 
 
 # The rows of Table 4 by block: (name, line, the sets the row is run on; None for both). A blank cell

@@ -250,6 +250,7 @@ def collect() -> list[tuple]:
     if any(x.get("weight_decay", sft_wd) != sft_wd for x in trains):
         raise SystemExit("STOP: an SFT round of the main rows sets its own weight decay; the table would be wrong")
     add(g, "Optimizer", "sft.optimizer", f"AdamW, weight decay {sft_wd:g}, cosine schedule", source="fedls_sql/training/lora_trainer.py")
+    add(g, "Weight decay", "sft.wd", f"{sft_wd:g}", source="fedls_sql/training/checkpointing.py")
     add(g, "Learning-rate warm-up", "sft.warmup", f"{t['warmup_ratio']:g} of the updates", source=src)
     add(g, "LoRA dropout", "sft.dropout", f"{t['lora_dropout']:g}", source=src)
     add(g, "Averaging weights", "sft.weights", "number of questions", source="FedAvg SFT round records (aggregation)")
@@ -284,6 +285,7 @@ def collect() -> list[tuple]:
     add(g, "Pairs per update", "pref.batch", dpo["grad_accum"], source=psrc)
     add(g, "Optimizer", "pref.optimizer", f"AdamW, weight decay {sci(dpo['weight_decay'])}, cosine schedule",
         f"AdamW, weight decay {dpo['weight_decay']:g}, cosine schedule", psrc)
+    add(g, "Weight decay", "pref.wd", sci(dpo["weight_decay"]), f"{dpo['weight_decay']:g}", psrc)
     add(g, "Learning-rate warm-up", "pref.warmup", f"{dpo['warmup_ratio']:g} of the updates", source=psrc)
     add(g, "LoRA dropout", "pref.dropout", f"{float(pref_dropout):g}", source="fedls_sql/federated/pref_rounds.py")
     add(g, "Averaging weights", "pref.weights", {"pair_count": "number of pairs"}[agg[1]], source=psrc)
@@ -333,8 +335,8 @@ def collect() -> list[tuple]:
     add(g, "Transformers", "sw.transformers", f"{ver['transformers']} ({MAKER['transformers']})", source="uv.lock")
     add(g, "PEFT", "sw.peft", f"{ver['peft']} ({MAKER['peft']})", source="uv.lock")
     add(g, "SQL parser", "sw.sqlglot", f"sqlglot {ver['sqlglot']} ({MAKER['sqlglot']})", source="uv.lock")
-    add(g, "Generation engine", "sw.engine",
-        f"{ {'vllm': 'vLLM'}[engine['name']] } {engine['version']} ({MAKER['vllm']})".replace("  ", " ") + ", for sampling and evaluation",
+    add(g, "Generation engine (sampling and evaluation)", "sw.engine",
+        f"{ {'vllm': 'vLLM'}[engine['name']] } {engine['version']} ({MAKER['vllm']})".replace("  ", " "),
         source=esrc + "; preference round records (command)")
     add(g, "GPU", "hw.gpu", f"{same(env['gpu_names'], 'the GPU')}, 24 GB", source=esrc)
     return out
@@ -346,7 +348,7 @@ PAPER_NAME = {"deepseek-coder-1.3b-instruct": "DeepSeek-Coder-1.3B-Instruct"}
 # the two tables of Appendix B: one float with every group is longer than a page
 TABLES = {"tab_settings.tex": False, "tab_settings_2.tex": True}
 SECOND_TABLE = {"Preference round", "Evaluation", "Software and hardware"}
-IN_TABLE_SKIP = {"model.size", "models.size.min", "lora.r", "lora.alpha", "rounds.total", "rounds.warmup", "rounds.pref", "pref.t", "timeout.bird", "timeout.spider"}
+IN_TABLE_SKIP = {"model.size", "models.size.min", "lora.r", "lora.alpha", "rounds.total", "rounds.warmup", "rounds.pref", "pref.t", "timeout.bird", "timeout.spider", "sft.wd", "pref.wd"}
 
 ACCESSOR = r"""%% Written by tools/paper_settings.py from the committed configs. Do not edit.
 \makeatletter

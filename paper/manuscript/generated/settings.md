@@ -30,6 +30,7 @@ Written by `tools/paper_settings.py` from the committed configs.
 | FedAvg SFT round | Learning rate | `\setting{sft.lr}` | 0.0002 | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | Examples per update | `\setting{sft.batch}` | 16 | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | Optimizer | `\setting{sft.optimizer}` | AdamW, weight decay 0.01, cosine schedule | fedls_sql/training/lora_trainer.py |
+| FedAvg SFT round | Weight decay | `\setting{sft.wd}` | 0.01 | fedls_sql/training/checkpointing.py |
 | FedAvg SFT round | Learning-rate warm-up | `\setting{sft.warmup}` | 0.03 of the updates | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | LoRA dropout | `\setting{sft.dropout}` | 0.05 | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | Averaging weights | `\setting{sft.weights}` | number of questions | FedAvg SFT round records (aggregation) |
@@ -49,6 +50,7 @@ Written by `tools/paper_settings.py` from the committed configs.
 | Preference round | Learning rate | `\setting{pref.lr}` | 5e-05 | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Pairs per update | `\setting{pref.batch}` | 16 | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Optimizer | `\setting{pref.optimizer}` | AdamW, weight decay 0.0001, cosine schedule | preference round records (setup.json, arm.json, round.json) |
+| Preference round | Weight decay | `\setting{pref.wd}` | 0.0001 | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Learning-rate warm-up | `\setting{pref.warmup}` | 0.1 of the updates | preference round records (setup.json, arm.json, round.json) |
 | Preference round | LoRA dropout | `\setting{pref.dropout}` | 0 | fedls_sql/federated/pref_rounds.py |
 | Preference round | Averaging weights | `\setting{pref.weights}` | number of pairs | preference round records (setup.json, arm.json, round.json) |
@@ -69,5 +71,5 @@ Written by `tools/paper_settings.py` from the committed configs.
 | Software and hardware | Transformers | `\setting{sw.transformers}` | 5.10.2 (Hugging Face) | uv.lock |
 | Software and hardware | PEFT | `\setting{sw.peft}` | 0.19.1 (Hugging Face) | uv.lock |
 | Software and hardware | SQL parser | `\setting{sw.sqlglot}` | sqlglot 30.9.0 (sqlglot project) | uv.lock |
-| Software and hardware | Generation engine | `\setting{sw.engine}` | vLLM 0.33.0 (vLLM project), for sampling and evaluation | evaluation records (config.json, metrics.json); preference round records (command) |
+| Software and hardware | Generation engine (sampling and evaluation) | `\setting{sw.engine}` | vLLM 0.33.0 (vLLM project) | evaluation records (config.json, metrics.json); preference round records (command) |
 | Software and hardware | GPU | `\setting{hw.gpu}` | NVIDIA RTX A5000, 24 GB | evaluation records (config.json, metrics.json) |

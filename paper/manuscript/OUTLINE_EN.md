@@ -236,7 +236,15 @@ the repository document. Also true of the present paper:
   the repository holds code, prompts, partitions and settings.
 - Stated nowhere in the paper: incorrect results, causes of
   schema-binding errors, agreement between updates, aggregation
-  weights, client 4, federated GRPO as a next step.
+  weights, client 4, federated GRPO as a next step, Spider-DK.
+- After the five-questions review (2026-12-09): no sentence labels a
+  prior paper as the "closest" to the paper's step or writes "as in"
+  that paper; CodeLutra is described in 2.4.2 and cited at the sentence
+  in 1.4 and 4.6. 5.2 says how questions are rated on both training
+  sets (BIRD parsed with sqlglot) and has two variant sets. 5.4 gives
+  the two time limits. 5.5 gives the run parameters (LoRA alpha,
+  modules, dropout, weight decay, schedule, warm-up, examples per
+  update, sequence limit, the three seeds, the split seed).
 
 Each section has three parts.
 
@@ -830,7 +838,8 @@ number the text states is carried by a table or figure of the paper.
   above FedAvg SFT on BIRD dev and 3.49 on Spider test, at every
   difficulty level. Three seeds on BIRD dev: mean EX 43.63 (FedAvg SFT)
   and 48.65 (the method), mean gain 5.02, from 4.18 to 6.19; standard
-  deviations 1.04 and 0.25. FedProx SFT is level with FedAvg SFT. Above
+  deviations 1.04 and 0.25; the two rows of means over three seeds end
+  the BIRD dev block of Table 2. FedProx SFT is level with FedAvg SFT. Above
   FedDPO by 3.26 and 4.89; on Spider test FedDPO falls below the warm-up
   adapter (Fig. 3). One sentence on the tests: the gain at each seed and
   the gains over the baselines are significant at 0.05 (exact McNemar,
@@ -858,9 +867,10 @@ number the text states is carried by a table or figure of the paper.
 - 6.2.3 Base models, with the right block of Table 3. The gain holds
   with a smaller model (+2.10) and a model of another family (+5.40),
   both significant. Uses D1, D2.
-- 6.2.4 Evaluation sets, with Table 4. EX above FedAvg SFT on Spider dev
-  and the three variant sets (2.51 to 3.92), TS above it on the three
-  sets with an official suite (2.42 to 3.67). Uses D4.
+- 6.2.4 Evaluation sets, with Table 4 (the three sets with the official
+  suite; Spider-DK is no longer in the paper). EX above FedAvg SFT on
+  Spider dev and the two variant sets (2.51 to 3.87), TS above it on
+  all three (2.42 to 3.67). Uses D4.
 
 6.3 RQ3, components (Table 5)
 - 6.3.1 The training settings do not explain the gain: against FedAvg
@@ -873,7 +883,7 @@ number the text states is carried by a table or figure of the paper.
   database. No sentence says that EX on the Spider sets is level or
   higher without warm-up. Uses B5.
 - 6.3.3 Preference term. 3.52 and 1.26 EX points above learning from the
-  correct samples alone (the supervision of Fed-SE); execution errors
+  correct samples alone (not called the supervision of Fed-SE); execution errors
   228 to 128 and 126 to 84. Uses B4.
 - 6.3.4 Renewal of pairs and reference with the NLL term, read over
   four rows. BIRD dev: renewal adds 2.61 with or without the NLL term,

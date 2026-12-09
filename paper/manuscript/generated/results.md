@@ -55,11 +55,11 @@ Không có row nào chờ.
 | `local4` | Baseline | Local SFT ở client 4, không federated (epoch) | BIRD dev |
 | `local5` | Baseline | Local SFT ở client 5, không federated (epoch) | BIRD dev |
 | `central` | Baseline | Centralized SFT trên dữ liệu gộp của các client (epoch) | BIRD dev; Spider test |
-| `fedavg` | Baseline | FedAvg SFT | BIRD dev; Spider dev; Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-DK; Spider-Realistic; Spider-Syn |
+| `fedavg` | Baseline | FedAvg SFT | BIRD dev; Spider dev; Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-Realistic; Spider-Syn |
 | `fedprox` | Baseline | FedProx SFT, mu 0.01 | BIRD dev |
 | `feddpo` | Baseline | FedDPO: DPO term, không NLL term, pair và reference của preference round đầu giữ cố định. Round 3 của nó cũng là method không có NLL term sau một preference round | BIRD dev; Spider test |
-| `k2` | Method | FedExec-SQL: 2 warm-up round (FedAvg SFT), rồi preference round | BIRD dev; Spider dev; Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-DK; Spider-Realistic; Spider-Syn |
-| `k0` | Component | Method không warm-up round: mọi round là preference round, từ pretrained model | BIRD dev; Spider dev; Spider test; Spider-DK; Spider-Realistic; Spider-Syn |
+| `k2` | Method | FedExec-SQL: 2 warm-up round (FedAvg SFT), rồi preference round | BIRD dev; Spider dev; Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-Realistic; Spider-Syn |
+| `k0` | Component | Method không warm-up round: mọi round là preference round, từ pretrained model | BIRD dev; Spider dev; Spider test; Spider-Realistic; Spider-Syn |
 | `k3` | Component | Method với 3 warm-up round | Spider test |
 | `fixed` | Component | Method với pair và reference của preference round đầu giữ cố định | BIRD dev; Spider test |
 | `nonll` | Component | Method không có NLL term, pair và reference làm mới mỗi round | BIRD dev; Spider test |
@@ -118,6 +118,7 @@ Không có row nào chờ.
 | FedAvg SFT round | Learning rate | 0.0002 | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | Examples per update | 16 | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | Optimizer | AdamW, weight decay 0.01, cosine schedule | fedls_sql/training/lora_trainer.py |
+| FedAvg SFT round | Weight decay | 0.01 | fedls_sql/training/checkpointing.py |
 | FedAvg SFT round | Learning-rate warm-up | 0.03 of the updates | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | LoRA dropout | 0.05 | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | Averaging weights | number of questions | FedAvg SFT round records (aggregation) |
@@ -137,6 +138,7 @@ Không có row nào chờ.
 | Preference round | Learning rate | 5e-05 | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Pairs per update | 16 | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Optimizer | AdamW, weight decay 0.0001, cosine schedule | preference round records (setup.json, arm.json, round.json) |
+| Preference round | Weight decay | 0.0001 | preference round records (setup.json, arm.json, round.json) |
 | Preference round | Learning-rate warm-up | 0.1 of the updates | preference round records (setup.json, arm.json, round.json) |
 | Preference round | LoRA dropout | 0 | fedls_sql/federated/pref_rounds.py |
 | Preference round | Averaging weights | number of pairs | preference round records (setup.json, arm.json, round.json) |
@@ -157,7 +159,7 @@ Không có row nào chờ.
 | Software and hardware | Transformers | 5.10.2 (Hugging Face) | uv.lock |
 | Software and hardware | PEFT | 0.19.1 (Hugging Face) | uv.lock |
 | Software and hardware | SQL parser | sqlglot 30.9.0 (sqlglot project) | uv.lock |
-| Software and hardware | Generation engine | vLLM 0.33.0 (vLLM project), for sampling and evaluation | evaluation records (config.json, metrics.json); preference round records (command) |
+| Software and hardware | Generation engine (sampling and evaluation) | vLLM 0.33.0 (vLLM project) | evaluation records (config.json, metrics.json); preference round records (command) |
 | Software and hardware | GPU | NVIDIA RTX A5000, 24 GB | evaluation records (config.json, metrics.json) |
 
 ## 3. Kết quả chính sau 4 round
@@ -281,14 +283,6 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `k2` | 70.47 |
 | `k0` | 71.26 |
 
-### Spider-DK
-
-| Line | 4 |
-| --- | ---: |
-| `fedavg` | 59.63 |
-| `k2` | 63.55 |
-| `k0` | 67.10 |
-
 ### Spider test, DeepSeek-Coder-1.3B
 
 | Line | 4 |
@@ -393,7 +387,7 @@ Model train trên Spider, sau 4 round. Δ là method trừ FedAvg SFT. TS: suite
 | Spider dev | 75.15 | 77.66 | +2.51 | 0.021 | 67.99 | 70.41 | +2.42 | 0.027 | 77.27 | 67.21 |
 | Spider-Syn | 59.09 | 62.96 | +3.87 | 6.3e-4 | 51.84 | 55.51 | +3.67 | 4.2e-4 | 62.09 | 51.35 |
 | Spider-Realistic | 67.72 | 70.47 | +2.75 | 0.10 | 58.86 | 62.20 | +3.34 | 0.036 | 71.26 | 57.09 |
-| Spider-DK | 59.63 | 63.55 | +3.92 | 0.017 | -- | -- | -- | -- | 67.10 | -- |
+| Spider-DK | -- | -- | +3.92 | 0.017 | -- | -- | -- | -- | -- | -- |
 
 ## 9. Training seed
 
@@ -1264,15 +1258,15 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 
 | Line | Round | EX | Simple | Moderate | Challenging | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `fedavg` | 4 | 44.65 | 52.22 | 33.84 | 31.03 | -- | 247 | 0 | 602 | b2928687 | Table S (seeds); Table S5, BIRD dev; text |
-| `k2` | 4 | 48.83 | 55.35 | 41.16 | 31.72 | -- | 138 | 5 | 647 | a35efada | Table S (seeds); Table S5, BIRD dev; text |
+| `fedavg` | 4 | 44.65 | 52.22 | 33.84 | 31.03 | -- | 247 | 0 | 602 | b2928687 | Table 3, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
+| `k2` | 4 | 48.83 | 55.35 | 41.16 | 31.72 | -- | 138 | 5 | 647 | a35efada | Table 3, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
 
 ### BIRD dev, seed 2
 
 | Line | Round | EX | Simple | Moderate | Challenging | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `fedavg` | 4 | 43.68 | 51.46 | 32.33 | 30.34 | -- | 268 | 0 | 596 | 40878258 | Table S (seeds); Table S5, BIRD dev; text |
-| `k2` | 4 | 48.37 | 55.68 | 38.79 | 32.41 | -- | 122 | 11 | 670 | 9a50127c | Table S (seeds); Table S5, BIRD dev; text |
+| `fedavg` | 4 | 43.68 | 51.46 | 32.33 | 30.34 | -- | 268 | 0 | 596 | 40878258 | Table 3, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
+| `k2` | 4 | 48.37 | 55.68 | 38.79 | 32.41 | -- | 122 | 11 | 670 | 9a50127c | Table 3, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
 
 ### Spider test
 
@@ -1325,14 +1319,6 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `fedavg` | 4 | 67.72 | 88.07 | 75.86 | 53.54 | 42.27 | 58.86 | 54 | 0 | 110 | d246d243 | Table 7, Spider-Realistic |
 | `k2` | 4 | 70.47 | 84.40 | 77.83 | 61.62 | 48.45 | 62.20 | 37 | 0 | 113 | ca8c3a18 | Table 7, Spider-Realistic |
 | `k0` | 4 | 71.26 | 82.57 | 77.83 | 65.66 | 50.52 | 57.09 | 32 | 0 | 114 | ca8c3a18 | Table 7, Spider-Realistic |
-
-### Spider-DK
-
-| Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `fedavg` | 4 | 59.63 | 72.73 | 63.01 | 44.59 | 48.57 | -- | 65 | 0 | 151 | d246d243 | Table 7, Spider-DK |
-| `k2` | 4 | 63.55 | 78.18 | 64.63 | 48.65 | 56.19 | -- | 36 | 0 | 159 | ca8c3a18 | Table 7, Spider-DK |
-| `k0` | 4 | 67.10 | 79.09 | 67.48 | 58.11 | 60.00 | -- | 33 | 0 | 143 | ca8c3a18 | Table 7, Spider-DK |
 
 ### Spider test, DeepSeek-Coder-1.3B
 
@@ -1395,8 +1381,8 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedavg_a05 4 | k2_a05 4 | +4.57 | 141 | 71 | 1.7e-6 |  |  | Table 6 |
 |  | fedavg_a05k10 4 | k2_a05k10 4 | +5.28 | 159 | 78 | 1.6e-7 |  |  | Table 6 |
 |  | k0 1 | k0gold 1 | -2.61 | 86 | 126 | 0.0073 | -2.15 | 0.024 | text |
-| seed 1 | fedavg 4 | k2 4 | +4.18 | 136 | 72 | 1.1e-5 |  |  | Table S (seeds); Table S5, BIRD dev; text |
-| seed 2 | fedavg 4 | k2 4 | +4.69 | 151 | 79 | 2.4e-6 |  |  | Table S (seeds); Table S5, BIRD dev; text |
+| seed 1 | fedavg 4 | k2 4 | +4.18 | 136 | 72 | 1.1e-5 |  |  | Table 3, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
+| seed 2 | fedavg 4 | k2 4 | +4.69 | 151 | 79 | 2.4e-6 |  |  | Table 3, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
 
 ### Spider test
 
@@ -1457,10 +1443,3 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 |  | fedavg 4 | k2 4 | +2.75 | 39 | 25 | 0.10 | +3.34 | 0.036 | Table 7, Spider-Realistic |
 |  | k0 4 | k2 4 | -0.79 | 32 | 36 | 0.72 | +5.11 | 0.0067 | Table 7, Spider-Realistic |
-
-### Spider-DK
-
-| Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS | Dùng ở |
-| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-|  | fedavg 4 | k2 4 | +3.92 | 46 | 25 | 0.017 |  |  | Table 7, Spider-DK |
-|  | k0 4 | k2 4 | -3.55 | 26 | 45 | 0.032 |  |  | Table 7, Spider-DK |

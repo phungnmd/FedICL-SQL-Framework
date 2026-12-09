@@ -30,6 +30,7 @@
 \st@def{sft.lr}{$2\times10^{-4}$}
 \st@def{sft.batch}{16}
 \st@def{sft.optimizer}{AdamW, weight decay 0.01, cosine schedule}
+\st@def{sft.wd}{0.01}
 \st@def{sft.warmup}{0.03 of the updates}
 \st@def{sft.dropout}{0.05}
 \st@def{sft.weights}{number of questions}
@@ -49,6 +50,7 @@
 \st@def{pref.lr}{$5\times10^{-5}$}
 \st@def{pref.batch}{16}
 \st@def{pref.optimizer}{AdamW, weight decay $10^{-4}$, cosine schedule}
+\st@def{pref.wd}{$10^{-4}$}
 \st@def{pref.warmup}{0.1 of the updates}
 \st@def{pref.dropout}{0}
 \st@def{pref.weights}{number of pairs}
@@ -69,6 +71,6 @@
 \st@def{sw.transformers}{5.10.2 (Hugging Face)}
 \st@def{sw.peft}{0.19.1 (Hugging Face)}
 \st@def{sw.sqlglot}{sqlglot 30.9.0 (sqlglot project)}
-\st@def{sw.engine}{vLLM 0.33.0 (vLLM project), for sampling and evaluation}
+\st@def{sw.engine}{vLLM 0.33.0 (vLLM project)}
 \st@def{hw.gpu}{NVIDIA RTX A5000, 24 GB}
 \makeatother

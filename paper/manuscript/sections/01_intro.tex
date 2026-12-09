@@ -88,10 +88,10 @@ Keeping the pairs and reference fixed, as in FedDPO, would tie training
 to an earlier global model as the shared model changes. In each
 communication round after warm-up, we rebuild the pairs at each client
 with fresh samples from the global model the server broadcasts. That
-model also serves as the common reference for every client's loss. As in
-centralized preference training, clients label queries by comparing
-their results with the gold result and train with a DPO term on the
-pairs and an NLL term on the correct samples. The upload volume stays
+model also serves as the common reference for every client's loss. Clients
+label queries by comparing their results with the gold result and train
+with a DPO term on the pairs and an NLL term on the correct
+samples~\cite{tao2024codelutra,pang2024irpo}. The upload volume stays
 the same as in FedAvg SFT. In each round, each client sends one
 low-rank adaptation (LoRA)~\cite{hu2022lora} adapter and the number of
 training examples as its weight in the server average.

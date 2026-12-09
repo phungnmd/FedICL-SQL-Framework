@@ -1,15 +1,15 @@
 %% Written by tools/paper_numbers.py. Do not edit.
 \setlength{\tabcolsep}{3.5pt}%
-\begin{tabular}{@{}lrrrrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{Spider dev} & \multicolumn{2}{c}{Spider-Syn} & \multicolumn{2}{c}{Spider-Realistic} & Spider-DK \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}
- & EX & TS & EX & TS & EX & TS & EX \\
+ & \multicolumn{2}{c}{Spider dev} & \multicolumn{2}{c}{Spider-Syn} & \multicolumn{2}{c}{Spider-Realistic} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & EX & TS & EX & TS & EX & TS \\
 \midrule
-FedAvg SFT & 75.15 & 67.99 & 59.09 & 51.84 & 67.72 & 58.86 & 59.63 \\
-\method, no warm-up rounds & 77.27 & 67.21 & 62.09 & 51.35 & 71.26 & 57.09 & 67.10 \\
-\method & 77.66 & 70.41 & 62.96 & 55.51 & 70.47 & 62.20 & 63.55 \\
+FedAvg SFT & 75.15 & 67.99 & 59.09 & 51.84 & 67.72 & 58.86 \\
+\method, no warm-up rounds & 77.27 & 67.21 & 62.09 & 51.35 & 71.26 & 57.09 \\
+\method & 77.66 & 70.41 & 62.96 & 55.51 & 70.47 & 62.20 \\
 \midrule
-$\Delta$ against FedAvg SFT & +2.51 & +2.42 & +3.87 & +3.67 & +2.75 & +3.34 & +3.92 \\
+$\Delta$ against FedAvg SFT & +2.51 & +2.42 & +3.87 & +3.67 & +2.75 & +3.34 \\
 \bottomrule
 \end{tabular}

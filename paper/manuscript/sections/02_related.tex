@@ -81,10 +81,9 @@ loss~\cite{pang2024irpo}.
 In centralized code and Text-to-SQL training, execution supplies the
 labels for these comparisons, as in PLUM~\cite{zhang2024plum}, which runs
 the model's sampled code solutions against generated tests.
-CodeLutra~\cite{tao2024codelutra} is closest
-to our local training step. At one site, it repeatedly draws samples
-from the current model, labels them by execution, and trains with a DPO
-term and a likelihood term on the correct outputs. In its later DPO
+At a single site, CodeLutra~\cite{tao2024codelutra} repeatedly draws
+samples from the current model, labels them by execution, and trains
+with a DPO term and a likelihood term on the correct outputs. In its later DPO
 rounds, ExCoT trains on the model's own Text-to-SQL outputs after
 verifying them by execution~\cite{zhai2025excot}.
 Liu et al.~\cite{liu2025cotdpo} build execution-labeled pairs once from

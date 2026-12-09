@@ -4,6 +4,46 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: outside review by five questions; repairs
+
+- `paper/notes/5_questions_review_v1.md` (another agent, on the 20-page
+  PDF alone): significance good, novelty enough for CMC, methodology
+  fair, verifiability not met, presentation good. Checked by the main
+  session: its facts hold. It took the novelty limit from the paper's
+  own words ("CodeLutra is closest to our local training step", "As in
+  centralized preference training", "follow CodeLutra"), and three of
+  its gaps were opened by the cuts of the day (run parameters gone with
+  the supplement, how BIRD questions are rated, the round-5 point of
+  Fig. 3).
+- Owner: repair, tables may change. Done (Codex,
+  `cold_reviews/2026-12-09_trim11_prompt.md`):
+  - the two labels are gone; CodeLutra is described in 2.4.2 by what it
+    does and cited at the sentence in 1.4 and 4.6 (`AGENTS.md`, Writing,
+    has the rule);
+  - 5.5 gives the run parameters again (LoRA alpha, modules, dropout,
+    weight decay, schedule, warm-up, examples per update, sequence
+    limit, the three seeds, the split seed); 5.4 the two time limits;
+    5.2 how questions are rated on both training sets;
+  - Table 2 has two rows with the mean over the three training seeds on
+    BIRD dev (`seed_rows`: 43.63 +- 1.04 and 48.65 +- 0.25, gain 5.02,
+    execution errors 261 and 129), so the number of the abstract is in a
+    table;
+  - Table 4 has no Spider-DK column (the one set without an official
+    suite, where the method was 3.55 below itself without warm-up and
+    nothing could explain it); Spider-DK leaves 5.2 and the references
+    (43 now); its values are in `REBUTTAL_NOTES.md`;
+  - the clause that called the row "No preference term" the supervision
+    of Fed-SE is gone (the row trains on the questions with pairs only);
+  - the caption of Fig. 3 names the fifth round; the vLLM sentence is
+    repaired (`sw.engine` prints without a trailing phrase; `sft.wd`
+    and `pref.wd` are settings of their own); the two CMC references use
+    "Comput Mater Contin".
+- Not done: the reason for 3 epochs of centralized SFT (the SPFT-SQL
+  source has to be checked first); runs the review asks for (one site on
+  BIRD, sensitivity, seeds for every baseline), which are beyond what
+  the CMC papers read have; dashes and bold in Tables 3 to 6.
+- Build: 20 pages (the last one full), lint 0 STOP.
+
 ## 2026-12-09: passages where the paper pointed at its own weak spots; 20 pages
 
 - Owner, on the three points left after the consistency read (the

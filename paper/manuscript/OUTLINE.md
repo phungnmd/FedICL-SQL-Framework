@@ -205,7 +205,14 @@ không còn hiệu lực, và bài không trỏ sang tài liệu ở repo. Thêm
   prompt, partition và setting.
 - Không nêu ở đâu trong bài: incorrect result, nguyên nhân lỗi
   schema-binding, độ đồng thuận giữa update, aggregation weight, client
-  4, federated GRPO như một hướng tiếp.
+  4, federated GRPO như một hướng tiếp, Spider-DK.
+- Sau review 5 câu hỏi (2026-12-09): không câu nào gắn nhãn một bài
+  trước là "closest" với bước của bài hay viết "as in" bài đó; CodeLutra
+  được mô tả ở 2.4.2 và trích tại câu ở 1.4 và 4.6. 5.2 có câu chấm độ
+  khó cho cả hai tập train (BIRD parse bằng sqlglot) và chỉ còn hai
+  variant set. 5.4 nêu hai time limit. 5.5 nêu run parameter (LoRA alpha,
+  module, dropout, weight decay, schedule, warm-up, số mẫu mỗi update,
+  giới hạn độ dài, ba seed, seed chia client).
 
 Mỗi section có ba phần.
 
@@ -743,6 +750,7 @@ thì có bảng hoặc hình của bài mang nó.
   6.19 điểm EX trên BIRD dev và 3.49 trên Spider test, ở mọi mức độ khó.
   Ba seed trên BIRD dev: mean EX 43.63 (FedAvg SFT) và 48.65 (method),
   gain trung bình 5.02, từ 4.18 đến 6.19; độ lệch chuẩn 1.04 và 0.25.
+  Hai hàng trung bình ba seed nằm cuối khối BIRD dev của Table 2.
   FedProx SFT ngang FedAvg SFT. Cao hơn FedDPO 3.26 và 4.89; trên Spider
   test FedDPO rơi dưới warm-up adapter (Fig. 3). Một câu về test: gain ở
   từng seed và gain so với các baseline significant ở mức 0.05 (exact
@@ -767,9 +775,9 @@ thì có bảng hoặc hình của bài mang nó.
   tỷ lệ execution error thấp hơn round đầu. Không số, không bảng. Dùng C6.
 - 6.2.3 Base model, với khối phải của Table 3. Gain giữ với model nhỏ
   hơn (+2.10) và model họ khác (+5.40), cả hai significant. Dùng D1, D2.
-- 6.2.4 Evaluation set, với Table 4. EX cao hơn FedAvg SFT trên Spider
-  dev và ba variant set (2.51 đến 3.92), TS cao hơn trên ba tập có suite
-  chính thức (2.42 đến 3.67). Dùng D4.
+- 6.2.4 Evaluation set, với Table 4 (ba tập có official suite; không còn
+  Spider-DK). EX cao hơn FedAvg SFT trên Spider dev và hai variant set
+  (2.51 đến 3.87), TS cao hơn trên cả ba (2.42 đến 3.67). Dùng D4.
 
 6.3 RQ3, components (Table 5)
 - 6.3.1 Training setting không giải thích gain: so với FedAvg SFT chạy
@@ -780,7 +788,7 @@ thì có bảng hoặc hình của bài mang nó.
   thuộc vào row của một database cụ thể. Không có câu nào nói EX trên các
   tập Spider ngang hoặc cao hơn khi bỏ warm-up. Dùng B5.
 - 6.3.3 Preference term. Cao hơn 3.52 và 1.26 điểm EX so với chỉ học từ
-  sample correct (loại supervision của Fed-SE); execution error 228 xuống
+  sample correct (không gọi đó là supervision của Fed-SE); execution error 228 xuống
   128 và 126 xuống 84. Dùng B4.
 - 6.3.4 Làm mới pair và reference cùng NLL term, đọc qua bốn hàng. BIRD
   dev: làm mới thêm 2.61 dù có hay không có NLL term, NLL term thêm 0.65,

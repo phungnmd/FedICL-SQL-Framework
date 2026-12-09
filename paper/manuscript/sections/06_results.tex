@@ -15,7 +15,10 @@ rounds for federated methods and \setting{central.epochs} epochs for local
 and centralized SFT. Local SFT reports the mean across clients (lowest
 and highest client EX in parentheses), $\Delta$ gives the row's EX
 minus FedAvg SFT's in the same block in points, and bold marks the best
-federated value in each EX and error column.}\label{tab:main}
+federated value in each EX and error column. The last two BIRD dev rows
+report means over the three training seeds and give EX as mean $\pm$
+sample standard deviation. All other training runs use
+seed~\setting{seed}.}\label{tab:main}
 \footnotesize
 \input{generated/tab_main}
 \end{table}
@@ -32,7 +35,7 @@ and \fact{seeds.k2.mean}\% for \method{}. \method{} gains an average of
 \fact{seeds.gap.min} to \fact{seeds.gap.max} points. EX varies less
 across seeds for \method{}, with a sample standard deviation of
 \fact{seeds.k2.sd} EX points compared with \fact{seeds.fedavg.sd} for
-FedAvg SFT.
+FedAvg SFT (Table~\ref{tab:main}).
 FedProx SFT achieves nearly the same EX as FedAvg SFT on BIRD dev,
 and \method{} outperforms it as well. FedDPO with the first preference
 round's pairs trails \method{} by \gap{bird}{k2}{4}{feddpo}{4} EX points
@@ -59,7 +62,8 @@ and \gap{spider}{central}{3}{k2}{4} on Spider test
 \panel{b} Spider test. Round~0 shows the pretrained model, the dotted
 line marks centralized SFT after \setting{central.epochs} epochs, and
 the bracket gives the EX difference between \method{} and FedAvg SFT
-after \setting{rounds.total} rounds.}
+after \setting{rounds.total} rounds. FedAvg SFT has a fifth round
+on Spider test.}
 \label{fig:rounds}
 \end{figure}
 
@@ -111,20 +115,19 @@ with \fact{model.dsc13}-Instruct, from a different model family
 \begin{table}[!ht]
 \centering
 \caption{Execution accuracy (EX, \%) and test-suite accuracy (TS, \%) on
-Spider dev and three variant sets after \setting{rounds.total} rounds
-on Spider train (Spider-DK has no official test suite). In the bottom
-row, $\Delta$ gives the EX or TS gain of \method{} over FedAvg SFT
+Spider dev and two variant sets after \setting{rounds.total} rounds
+on Spider train. In the bottom row, $\Delta$ gives the EX or TS gain
+of \method{} over FedAvg SFT
 in points.}\label{tab:robust}
 \footnotesize
 \input{generated/tab_robust}
 \end{table}
 
 %% P 6.2.4
-The Spider gains extend to Spider dev and all three variant sets in EX,
-and to every set with an official test suite in TS
+The gains extend to Spider dev and both variant sets in EX and in TS
 (Table~\ref{tab:robust}). Over FedAvg SFT, the EX gain ranges from
 \gap{spiderdev}{fedavg}{4}{k2}{4} points on Spider dev to
-\gap{dk}{fedavg}{4}{k2}{4} on Spider-DK. The TS gain ranges from
+\gap{syn}{fedavg}{4}{k2}{4} on Spider-Syn. The TS gain ranges from
 \tsgap{spiderdev}{fedavg}{4}{k2}{4} points on Spider dev to
 \tsgap{syn}{fedavg}{4}{k2}{4} on Spider-Syn.
 
@@ -161,8 +164,7 @@ depend on the rows in a particular database and fail when the rows change.
 %% P 6.3.3
 The preference term improves EX by \gap{bird}{k2}{4}{rft}{4} points on
 BIRD dev and \gap{spider}{k2}{4}{rft}{4} on Spider test over learning
-from the model's correct samples alone, the kind of supervision Fed-SE
-uses on successful trajectories~\cite{chen2025fedse}
+from the model's correct samples alone
 (Table~\ref{tab:ablation}). It reduces execution errors from
 \nerr{bird}{rft}{4} to \nerr{bird}{k2}{4} on BIRD dev and from
 \nerr{spider}{rft}{4} to \nerr{spider}{k2}{4} on Spider test.

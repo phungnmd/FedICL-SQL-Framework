@@ -226,10 +226,12 @@ deviate.
   number, lab word, or account of how a value was chosen) and uses the
   terms and the notation table of `TERMS.md`; a new symbol enters the
   table in the same commit. The federated design is presented as ours;
-  the local step, which published centralized work also has, is cited
-  as prior work in neutral words ("as in"), so the reader sees what is
-  new. CodeLutra is described once in the related-work subsection on
-  preference optimization (2.4.2), cited where the Introduction names the shared
-  step and at the objective, and named
-  once in the implementation subsection; Table 1 lists federated methods
-  only.
+  the local step, which published centralized work also has, is
+  credited by citation where the Introduction names it and at the
+  objective. No sentence labels a prior paper as the closest to the
+  paper's own step or frames the step as "as in" that work (owner,
+  2026-12-09: an outside review took those labels as the paper's own
+  verdict on its novelty). CodeLutra is described once, by what it
+  does, in the related-work subsection on preference optimization
+  (2.4.2), and named once in the implementation subsection for the
+  settings taken from it; Table 1 lists federated methods only.

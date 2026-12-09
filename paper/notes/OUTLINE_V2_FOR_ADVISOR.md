@@ -50,7 +50,7 @@ Bản thảo ngày 9/12/2026, 20 trang, không có Supplementary Materials (code
 ## 5. Experimental setup
 
 - 5.1 Bốn research question: RQ1 so với FedAvg SFT và FedDPO, loại lỗi; RQ2 độ rộng của gain qua partition, model và tập evaluation; RQ3 ablation thành phần; RQ4 chi phí.
-- 5.2 Dữ liệu và partition: BIRD train (9,428 câu, 69 DB), đánh giá BIRD dev; Spider train (8,659 câu, 146 DB), đánh giá Spider test, thêm Spider dev, Spider-Syn, Spider-Realistic, Spider-DK. Mỗi database thuộc một client; chia non-IID theo độ khó bằng Dirichlet (α = 0.1, 5 client); thêm IID, α = 0.5 với 5 và 10 client.
+- 5.2 Dữ liệu và partition: BIRD train (9,428 câu, 69 DB), đánh giá BIRD dev; Spider train (8,659 câu, 146 DB), đánh giá Spider test, thêm Spider dev, Spider-Syn, Spider-Realistic. Mỗi database thuộc một client; chia non-IID theo độ khó bằng Dirichlet (α = 0.1, 5 client); thêm IID, α = 0.5 với 5 và 10 client.
 - 5.3 Baselines: no training, local SFT, centralized SFT, FedAvg SFT, FedProx SFT, FedDPO (dùng đúng pair của preference round đầu, reference cố định, không NLL).
 - 5.4 Metrics: EX là chính; test-suite accuracy (TS) trên các tập Spider có suite chính thức; McNemar test với Holm correction.
 - 5.5 Implementation: Qwen2.5-Coder-1.5B-Instruct (thêm 0.5B và DeepSeek-Coder-1.3B); prompt theo Qwen2.5-Coder; LoRA rank 16; hyperparameter preference round theo CodeLutra; greedy decoding, không repetition penalty; 3 seed cho so sánh chính trên BIRD; một GPU RTX A5000.
@@ -66,7 +66,7 @@ Bản thảo ngày 9/12/2026, 20 trang, không có Supplementary Materials (code
 - 6.2 RQ2, heterogeneity và độ rộng (Table 3, Table 4):
   - Gain giữ trên cả 4 partition BIRD: +4.57 đến +6.19.
   - Ở mọi client, tỉ lệ sample đúng tăng ở preference round thứ hai.
-  - Gain giữ với Qwen 0.5B (+2.10) và DeepSeek-Coder 1.3B (+5.40); trên Spider dev và 3 biến thể, EX +2.51 đến +3.92, TS +2.42 đến +3.67.
+  - Gain giữ với Qwen 0.5B (+2.10) và DeepSeek-Coder 1.3B (+5.40); trên Spider dev và 2 biến thể, EX +2.51 đến +3.87, TS +2.42 đến +3.67.
 - 6.3 RQ3, ablation (Table 5):
   - So với SFT cùng setting của preference round: vẫn +5.67 (BIRD) và +3.12 (Spider).
   - Warm-up: +3.06 EX trên BIRD dev; trên Spider tăng TS 3.20 đến 5.11 (không warm-up thì nhiều query chỉ đúng trên đúng database đó).
