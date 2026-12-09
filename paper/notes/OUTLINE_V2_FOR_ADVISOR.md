@@ -1,6 +1,6 @@
 # FedExec-SQL v2: dàn ý bài
 
-Bản thảo ngày 9/12/2026, 23 trang, kèm Supplementary Materials. Số liệu: Qwen2.5-Coder-1.5B-Instruct, 4 round, EX (%).
+Bản thảo ngày 9/12/2026, 22 trang, kèm Supplementary Materials. Số liệu: Qwen2.5-Coder-1.5B-Instruct, 4 round, EX (%).
 
 ## Abstract (khoảng 250 từ)
 
@@ -14,10 +14,9 @@ Bản thảo ngày 9/12/2026, 23 trang, kèm Supplementary Materials. Số liệ
 - Motivation: tổ chức (bệnh viện, ngân hàng) cần model Text-to-SQL chạy tại chỗ; model nhỏ 0.5B đến 1.5B cần fine-tune, nhưng mỗi nơi ít câu hỏi gán nhãn và không gộp được, nên dùng federated Text-to-SQL.
 - Hạn chế của FedAvg SFT: loss chỉ dùng gold SQL, model không sinh query, không thực thi gì. Sau 4 round vẫn còn 268/1,534 dự đoán trên BIRD dev không chạy được; gộp gold SQL để train tập trung chỉ thêm chưa tới 1 điểm EX.
 - Gap: execution đã được dùng ở centralized (rerank, reward, label pair cho DPO); federated Text-to-SQL mới chỉ có SFT; FedDPO giả định client có sẵn preference dataset và dùng một reference cố định. Chưa có method federated nào train Text-to-SQL bằng execution label tính ở client.
-- Ba khó khăn: client không có pair sẵn, phải tự tạo tại chỗ; đầu training nhiều câu hỏi không có sample đúng nên không có pair; giữ pair và reference cố định như FedDPO thì training bám vào một global model cũ.
 - Hypothesis: thực thi query của shared model trên database của client cho supervision giúp vượt FedAvg SFT, trong khi client chỉ trao đổi model update.
-- Ví dụ minh họa (Fig. 1): câu hỏi BIRD về số trang Wikipedia tiếng Catalan; 10 sample: 8 đúng, 1 lỗi column, 1 dùng COUNT(*) chạy được nhưng trả về 1. Chỉ so kết quả với gold result mới phân biệt được.
-- Ý tưởng FedExec-SQL: label tính ở client; warm-up để nhiều câu hỏi có sample đúng; mỗi round client tạo lại pair từ global model vừa nhận và dùng chính model đó làm reference chung. Không tăng upload.
+- Ví dụ minh họa (Fig. 1): một câu hỏi BIRD; một sample chạy không lỗi nhưng trả kết quả khác gold result. Chỉ chạy trên database của client và so với gold result mới phân biệt được. Số đếm (10 sample, 8 đúng) nằm ở hình và caption.
+- FedExec-SQL, một đoạn, mỗi khó khăn đi liền lựa chọn thiết kế trả lời nó: client không có pair sẵn và dữ liệu không rời client, nên label tính và pair tạo tại client; đầu training nhiều câu hỏi không có sample đúng, nên warm-up bằng FedAvg SFT trước; pair và reference cố định như FedDPO bám vào global model cũ, nên mỗi round client tạo lại pair từ global model vừa nhận và dùng chính model đó làm reference chung. Không tăng upload.
 - Ba contributions:
   1. Client-side execution supervision: label chỉ client giữ database mới tính được.
   2. Federated preference rounds: warm-up, rồi mỗi communication round tạo lại pair và reference chung từ global model.
@@ -26,10 +25,10 @@ Bản thảo ngày 9/12/2026, 23 trang, kèm Supplementary Materials. Số liệ
 
 ## 2. Related work
 
-- 2.1 Text-to-SQL: Spider, BIRD; các parser (RAT-SQL, PICARD, RESDSQL), prompting LLM (DIN-SQL), fine-tune model mở (CodeS, OmniSQL, SLM-SQL). Tất cả giả định dữ liệu ở một nơi.
-- 2.2 Execution-guided Text-to-SQL: dùng execution lúc inference để chọn query (execution-guided decoding, MBR-EXEC, verifier, reward model); dùng execution làm reward khi train (GRPO, ExeSQL). Đều train tập trung.
+- 2.1 Text-to-SQL: Spider, BIRD; fine-tune model mở (CodeS, OmniSQL, SLM-SQL). Tất cả giả định dữ liệu ở một nơi.
+- 2.2 Execution-guided Text-to-SQL: dùng execution lúc inference để rerank query (verifier, reward model); dùng execution làm reward khi train (GRPO, ExeSQL). Đều train tập trung.
 - 2.3 Federated fine-tuning: FedAvg, non-IID và Dirichlet partition, FedProx, FedCO; LoRA cho federated LLM (OpenFedLLM, LESFT). Federated Text-to-SQL (Zhang et al.): T5-base, SFT trên gold SQL, đánh giá exact match, không thực thi query.
-- 2.4 Preference optimization: RLHF, DPO; tạo lại pair từ model hiện tại tốt hơn offline DPO; iterative RPO thêm NLL term. Ở centralized code/Text-to-SQL: PLUM, CodeLutra (gần nhất với bước local), ExCoT, Liu et al. Ở federated: FedDPO (pair có sẵn, reference cố định, không NLL), các bản personalized, FedBiscuit, federated GRPO (PubSwap, Fed-GRPO), agent (FedAgent, Fed-SE). Không bài nào làm Text-to-SQL với execution ở client.
+- 2.4 Preference optimization: DPO; tạo lại pair từ model hiện tại tốt hơn offline DPO; iterative RPO thêm NLL term. Ở centralized code/Text-to-SQL: PLUM, CodeLutra (gần nhất với bước local), ExCoT, Liu et al. Ở federated: FedDPO (pair có sẵn, reference cố định, không NLL), các bản personalized, FedBiscuit, federated GRPO (PubSwap, Fed-GRPO), agent (FedAgent, Fed-SE). Không bài nào làm Text-to-SQL với execution ở client.
 - 2.5 Positioning: Table 1 so sánh với các method federated gần nhất theo task, supervision, pair, objective, reference model. Bước local giống centralized work; phần mới là federated.
 
 ## 3. Preliminaries
@@ -40,7 +39,7 @@ Bản thảo ngày 9/12/2026, 23 trang, kèm Supplementary Materials. Số liệ
 
 ## 4. Method
 
-- 4.1 Overview: T = 4 round, Tw = 2 warm-up round; preference round gồm 4 bước Sample, Execute, Pair, Train (Fig. 2). Pair tạo một lần đầu round rồi train, khác GRPO sample liên tục trong lúc train.
+- 4.1 Overview: T = 4 round, Tw = 2 warm-up round; preference round gồm 4 bước Sample, Execute, Pair, Train (Fig. 2). Pair tạo một lần đầu round rồi train, không cần truy cập database thêm.
 - 4.2 Warm-up rounds: FedAvg SFT trên gold SQL để có điểm xuất phát tốt cho sampling. Trên BIRD train, số câu hỏi không có sample đúng giảm từ 4,035 (pretrained) xuống 2,698 sau 2 warm-up round.
 - 4.3 Sampling: N = 10 sample mỗi câu hỏi từ global model của round, temperature 1, giữ cả sample trùng.
 - 4.4 Execution labeling: thực thi trên database read-only, so với gold result theo rule EX của benchmark; sai gồm execution error và kết quả sai; sample bị cắt và câu hỏi có gold SQL lỗi không được label; loại database Spider chỉ có schema.

@@ -76,7 +76,6 @@ multisets of samples of one prompt are $Y$.
 | $Y^{+}(x)$, $Y^{-}(x)$ | the sub-multisets of correct and incorrect labeled samples in $Y(x)$ | 4.4 |
 | $\mathcal{Q}_k^{t}$ | the qualifying questions of client $k$ in round $t$ | 4.5 |
 | $\mathcal{P}_k^{t}$ | the preference pairs $(x, y^{+}, y^{-})$ of client $k$ in round $t$, a multiset; $\lvert\mathcal{P}_k^{t}\rvert = M\lvert\mathcal{Q}_k^{t}\rvert$ | 4.5 |
-| $m_\theta$ | the margin of a pair against $\pi_{\theta^{t-1}}$, log-probabilities summed over tokens | 4.6 |
 | $L_{\mathrm{NLL}}$ | the token-normalized NLL of $y^{+}$ | 4.6 |
 | $\lambda$ | the weight of the NLL term | 4.6 |
 | $\ell(\theta; x, y^{+}, y^{-})$ | the loss of one pair, $L_{\mathrm{DPO}} + \lambda L_{\mathrm{NLL}}$ | 4.6 |

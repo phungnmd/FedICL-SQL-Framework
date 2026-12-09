@@ -4,6 +4,41 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: third and fourth trim rounds; 22 pages
+
+- Owner: the aim is a paper as short as is sufficient, not a page
+  count; references and related work looked long for their value.
+- Measured against LESFT (CMC 87(1), 23 pages, 11,193 words, 47
+  references, same count as ours): our total was the journal's normal
+  length; the Introduction alone was 50 to 70% longer than in the three
+  model papers (about 1,250 words against 739, 843 and 732).
+- Round 3 (Codex, `cold_reviews/2026-12-09_trim3_prompt.md`): the
+  paragraph of the three difficulties is merged into the paragraph that
+  proposes the method, each difficulty followed by its design choice;
+  section pointers of contribution 3 reduced to one; adapter details
+  and the role of the seed left to Table S2. A rewrite gave 3 lines.
+- Round 4 (Codex, `cold_reviews/2026-12-09_trim4_prompt.md`), by a test
+  for each sentence (needed for the problem and gap, for the method,
+  to trust a result, or to see what is new; otherwise out): the example
+  of Fig. 1 is one sentence in the text; 7 background references leave
+  with their sentences (RAT-SQL, PICARD, RESDSQL, DIN-SQL,
+  execution-guided decoding, MBR-EXEC, RLHF; 51 to 44); the margin
+  equation, a repeat of Eq. 5, is removed and the pair loss is written
+  with the DPO loss at the round's global model (12 numbered
+  equations; `TERMS.md` loses m); the contrast with GRPO in 4.1, the
+  result comparison rules in 4.4 (Table S3 has them) and three
+  sentences that repeat a caption go. Deletion by name gave 36 lines.
+- Layout: Algorithm 1 is declared at the head of 4.5 and sits at the
+  top of the page of 4.6; after the cuts it had moved into Section 5.
+- Build: 22 pages (21.3 by lines; 623 numbered lines against 709 at
+  the start of the day), supplement 12, lint 0 STOP.
+- Kept on purpose: everything specific to federation (6.2.2, Table 6,
+  the FedDPO comparison and its split), and the form the advisor asked
+  for (RQ list, roadmap, section lead-ins, Eqs. 1 and 2).
+- For the owner: a Text-to-SQL reviewer may miss the four classic
+  parser citations; they are in `references.bib` and return with one
+  sentence.
+
 ## 2026-12-09: second trim round; what a cut may not touch
 
 - Owner: aim for 21 pages by cutting wordy text of little value;

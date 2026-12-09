@@ -32,10 +32,8 @@ It samples queries (Section~\ref{sec:sampling}), executes them and the
 gold SQL (Section~\ref{sec:labeling}), pairs samples with different
 labels (Section~\ref{sec:pairs}), and trains with a DPO term and an NLL
 term (Section~\ref{sec:objective}). The client samples and executes at the
-start of the round, then trains on fixed pairs without further database access,
-whereas GRPO with execution rewards samples a group of outputs per prompt
-during training and scores each by
-execution~\cite{yao2026arctic,pourreza2025reasoningsql}. By default, we use
+start of the round, then trains on fixed pairs without further database access.
+By default, we use
 $T = {}$\setting{rounds.total} rounds with $T_w = {}$\setting{rounds.warmup}
 warm-up rounds and \setting{sft.epochs}~local epoch per round. In
 preference rounds, we draw $N = {}$\setting{pref.samples} samples per
@@ -75,9 +73,8 @@ We retain repeated samples in the multiset $Y(x)$.
 In \textit{Execute} (Fig.~\ref{fig:overview}), the client extracts SQL
 from each sample that finishes without being cut at the token limit
 and executes it on the read-only database $d$. It compares the result with
-$\mathrm{exec}(y^\star, d)$ under the benchmark's EX rule. BIRD compares
-sets of rows. Spider compares multisets with column order ignored and
-preserves row order when the gold SQL specifies an ordering. A match
+$\mathrm{exec}(y^\star, d)$ under the benchmark's EX rule
+(Table~\ref{tab:settings-2} of the Supplementary Materials). A match
 gives the sample a correct label. An incorrect sample either raises an
 execution error (a runtime failure, a timeout, or no extractable SQL)
 or runs and returns an incorrect result, as in Fig.~\ref{fig:idea}.
@@ -102,43 +99,7 @@ these databases are excluded from pairing (Section~\ref{sup:labeling}).
 
 \subsection{Pair construction}\label{sec:pairs}
 
-%% P 4.5.1
-In \textit{Pair} (Fig.~\ref{fig:overview}), a question qualifies when
-its database contains rows and its samples include at least one of each
-label. For each qualifying question, client~$k$ draws $M$ samples
-uniformly at random from each of $Y^{+}(x)$ and $Y^{-}(x)$. It draws without replacement if the multiset
-has at least $M$ samples, and with replacement otherwise, then matches
-the samples in draw order (Fig.~\ref{fig:idea}). All qualifying questions
-have equal weight in a local epoch because each yields $M$ pairs.
-Questions without pairs contribute to neither loss term in that round.
-Both queries in a pair come from the round's global model, so the
-DPO term compares outputs that the model generates.
-
-%% P 4.5.1
-In the first preference round, \fact{cost.bird.pref1.paired_pct}\% of BIRD
-training questions (\fact{cost.bird.pref1.paired} of
-\fact{cost.bird.pref1.questions}) qualify. Write $\mathcal{Q}_k^{t}$ for
-the qualifying questions and $\mathcal{P}_k^{t}$ for the multiset of
-pairs drawn from them.
-\begin{align}
-  \mathcal{Q}_k^{t} &= \bigl\{(q, d, y^\star) \in \mathcal{D}_k :
-    d \text{ has rows},\; Y^{+}(x) \neq \emptyset,\; Y^{-}(x) \neq \emptyset\bigr\},
-    \label{eq:qualifying} \\
-  \mathcal{P}_k^{t} &= \biguplus_{(q, d, y^\star) \in \mathcal{Q}_k^{t}}
-    \bigl\{\!\bigl\{(x, y_j^{+}, y_j^{-})\bigr\}\!\bigr\}_{j=1}^{M},
-    \qquad \lvert\mathcal{P}_k^{t}\rvert = M\lvert\mathcal{Q}_k^{t}\rvert.
-    \label{eq:pairs}
-\end{align}
-
-%% P 4.5.2
-Pair construction starts again in each preference round. The client
-resamples all questions in $\mathcal{D}_k$ using
-$\pi_{\theta^{t-1}}$, so a question that previously yielded no pair can
-enter training as the global model changes, without extra communication.
-
-\subsection{Local objective}\label{sec:objective}
-
-%% Algorithm 1 is declared at the head of Section 4.6 while Sections 5 to 8 are empty: under flafter a float never sits above its declaration on the same page, and declared later it falls past Section 5. Its final place is set in the layout phase.
+%% Algorithm 1 is declared at the head of Section 4.5: under flafter a float never sits above its declaration on the same page, so from here it lands at the top of the page on which Section 4.6 begins; declared in 4.6 it fell into Section 5.
 \begin{algorithm}[!t]
 \caption{\method}\label{alg:method}
 \begin{algorithmic}[1]
@@ -176,6 +137,42 @@ enter training as the global model changes, without extra communication.
 \end{algorithmic}
 \end{algorithm}
 
+%% P 4.5.1
+In \textit{Pair} (Fig.~\ref{fig:overview}), a question qualifies when
+its database contains rows and its samples include at least one of each
+label. For each qualifying question, client~$k$ draws $M$ samples
+uniformly at random from each of $Y^{+}(x)$ and $Y^{-}(x)$. It draws without replacement if the multiset
+has at least $M$ samples, and with replacement otherwise, then matches
+the samples in draw order (Fig.~\ref{fig:idea}). All qualifying questions
+have equal weight in a local epoch because each yields $M$ pairs.
+Questions without pairs contribute to neither loss term in that round.
+Both queries in a pair come from the round's global model, so the
+DPO term compares outputs that the model generates.
+
+%% P 4.5.1
+In the first preference round, \fact{cost.bird.pref1.paired_pct}\% of BIRD
+training questions (\fact{cost.bird.pref1.paired} of
+\fact{cost.bird.pref1.questions}) qualify. Write $\mathcal{Q}_k^{t}$ for
+the qualifying questions and $\mathcal{P}_k^{t}$ for the multiset of
+pairs drawn from them.
+\begin{align}
+  \mathcal{Q}_k^{t} &= \bigl\{(q, d, y^\star) \in \mathcal{D}_k :
+    d \text{ has rows},\; Y^{+}(x) \neq \emptyset,\; Y^{-}(x) \neq \emptyset\bigr\},
+    \label{eq:qualifying} \\
+  \mathcal{P}_k^{t} &= \biguplus_{(q, d, y^\star) \in \mathcal{Q}_k^{t}}
+    \bigl\{\!\bigl\{(x, y_j^{+}, y_j^{-})\bigr\}\!\bigr\}_{j=1}^{M},
+    \qquad \lvert\mathcal{P}_k^{t}\rvert = M\lvert\mathcal{Q}_k^{t}\rvert.
+    \label{eq:pairs}
+\end{align}
+
+%% P 4.5.2
+Pair construction starts again in each preference round. The client
+resamples all questions in $\mathcal{D}_k$ using
+$\pi_{\theta^{t-1}}$, so a question that previously yielded no pair can
+enter training as the global model changes, without extra communication.
+
+\subsection{Local objective}\label{sec:objective}
+
 %% P 4.6.1
 In \textit{Train} (Fig.~\ref{fig:overview}), client~$k$ starts local
 training at $\theta^{t-1}$ and uses the same global model,
@@ -188,19 +185,12 @@ token length~\cite{pang2024irpo}. The preference term scores both full generated
 outputs and the NLL term scores the full correct output.
 
 %% P 4.6.1
-For $(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}$, the margin compares
-sequence log-probabilities, summed over tokens for each sample.
-The pair loss combines
-$L_{\mathrm{DPO}} = -\log \sigma(m_\theta)$ with
-$\lambda L_{\mathrm{NLL}}$, and the client averages the loss across the
-pairs in the round.
+For each pair $(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}$, the client
+computes the pair loss using sequence log-probabilities summed over
+tokens and averages the loss over the pairs in the round.
 \begin{align}
-  m_\theta &= \beta \left[
-    \log \frac{\pi_\theta(y^{+} \mid x)}{\pi_{\theta^{t-1}}(y^{+} \mid x)}
-    - \log \frac{\pi_\theta(y^{-} \mid x)}{\pi_{\theta^{t-1}}(y^{-} \mid x)}
-  \right],
-  \label{eq:logratio} \\
-  \ell(\theta; x, y^{+}, y^{-}) &= -\log \sigma(m_\theta)
+  \ell(\theta; x, y^{+}, y^{-}) &=
+    L_{\mathrm{DPO}}(\theta; x, y^{+}, y^{-}, \pi_{\theta^{t-1}})
     - \frac{\lambda}{\lvert y^{+} \rvert} \log \pi_\theta(y^{+} \mid x),
   \label{eq:loss} \\
   \mathcal{L}_k^{t}(\theta) &= \frac{1}{\lvert\mathcal{P}_k^{t}\rvert}

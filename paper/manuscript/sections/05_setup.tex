@@ -70,8 +70,7 @@ Materials give the partition details.
 All baselines use the same base model, LoRA adapter configuration, prompt,
 and evaluation decoding as \method{}. \textit{No training} evaluates the
 pretrained model. \textit{Local SFT} on BIRD trains separate adapters at the
-clients, each for \setting{central.epochs} epochs on local data. We report
-the mean client EX with the minimum and maximum in parentheses.
+clients, each for \setting{central.epochs} epochs on local data.
 \textit{Centralized SFT} trains one adapter for \setting{central.epochs}
 epochs on the pooled client data.
 
@@ -117,10 +116,9 @@ Spider-Realistic use the same Spider dev databases, so we evaluate
 all three with the official Spider dev test suite.
 
 %% P 5.4.2
-We report differences in EX and TS in points. For the main comparisons,
-we test paired outcomes on the same questions with two-sided exact
-McNemar tests~\cite{mcnemar1947note} and adjust the $p$-values across
-Table~\ref{tab:tests} by the Holm correction~\cite{holm1979simple}
+For the main comparisons, we test paired outcomes on the same questions
+with two-sided exact McNemar tests~\cite{mcnemar1947note} and adjust the
+$p$-values across Table~\ref{tab:tests} by the Holm correction~\cite{holm1979simple}
 (Section~\ref{sup:tests} of the Supplementary Materials).
 
 \subsection{Implementation}\label{sec:implementation}
@@ -137,11 +135,9 @@ Section~\ref{sup:prompt} of the Supplementary Materials gives the
 prompt (Fig.~\ref{fig:prompt}), chat template, and default system message.
 
 %% P 5.5.2
-We use a shared LoRA initialization with rank~\setting{lora.r} and
-\texttt{lora\_alpha}~\setting{lora.alpha} on all attention and
-feed-forward projections. The server averages the two LoRA factors
-separately in every federated method. We train with
-AdamW~\cite{loshchilov2019adamw} at learning rate \setting{sft.lr} for
+We use a shared LoRA initialization with rank~\setting{lora.r}. In every
+federated method, the server averages the two LoRA factors separately.
+We train with AdamW~\cite{loshchilov2019adamw} at learning rate \setting{sft.lr} for
 SFT, including local and centralized SFT, and \setting{pref.lr} for
 preference rounds. In preference rounds, $N$, sampling temperature,
 $\beta$, learning rate, pairs per update, local epochs, and weight
@@ -152,9 +148,9 @@ in Section~\ref{sup:settings} give the remaining training settings.
 
 %% P 5.5.3
 Evaluation uses greedy decoding with at most \setting{eval.tokens}
-new tokens and no repetition penalty. The training seed, \setting{seed}
-by default, sets \setting{seed.role}. For the main BIRD dev
-comparison, we also train FedAvg SFT and \method{} with additional
+new tokens and no repetition penalty. The default training seed is
+\setting{seed}. For the main BIRD dev comparison, we also train
+FedAvg SFT and \method{} with additional
 seeds, for \fact{seeds.n} training seeds in total.
 The clients run sequentially on one graphics processing unit
 (GPU, \setting{hw.gpu}), with \setting{pref.label_threads} central

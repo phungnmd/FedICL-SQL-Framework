@@ -69,8 +69,9 @@ figures and tables. If the build exceeds 22 pages, cut in this order.
    Table S10, and state C7 and B6 briefly after the partition comparison.
 2. Move the software and deployment details of 5.5 into Tables S2–S3.
    Keep decoding and the training seed, which the Results need.
-3. Cut further overlapping citations in 2.3.1. Keep neural parsers,
-   execution-guided decoding and RLHF.
+3. Cut further overlapping citations in 2.3.1. (Neural parsers,
+   execution-guided decoding and RLHF, kept in the round of 2026-12-08,
+   were removed on 2026-12-09: see the note on the fourth round below.)
 
 The build of 2026-12-08 after the trimming round has 23 pages, the
 last holding a few lines of references (27, then 26, before it), with
@@ -100,6 +101,21 @@ the part that is specific to federation against the centralized papers,
 or the results. Kept for that reason: the federated design sentence of
 contribution 2, the per-client analysis and the agreement of 6.2.2, the
 per-client sentence of 7.1, Table 6.
+
+Third and fourth rounds, same day (owner: the aim is a paper as short
+as is sufficient, not a page count). Against LESFT (CMC), the advisor's
+sample paper and CodeLutra, the Introduction was 50 to 70% longer: the
+three challenges are merged into the paragraph that proposes the
+method, and the example of Fig. 1 is one sentence in the text. The
+test for a sentence: needed to understand the problem and the gap, to
+understand or reproduce the method, to trust a result, or to see what
+is new against the federated baselines and the centralized work;
+otherwise it goes. Removed by it: 7 references that were background
+only (RAT-SQL, PICARD, RESDSQL, DIN-SQL, execution-guided decoding,
+MBR-EXEC, RLHF), Eq. margin (a repeat of Eq. DPO), the contrast with
+GRPO in 4.1, the result comparison rule of each benchmark in 4.4
+(Table S3 has it). Kept as the advisor asked: the RQ list, the
+roadmap, the lead-in of each section, Eqs. 1 and 2.
 
 Every section opens with a short lead-in paragraph before its first
 subsection.
@@ -306,12 +322,8 @@ refutable contributions).
   client already holds, with a reference model fixed for the whole
   training (its missing NLL term is not said here: 2.4.3, 5.3 and
   Table 1 say it). Gap: no federated method trains the shared model on
-  execution supervision created at the clients. Then the paragraph of
-  the three challenges, kept as written: the labels can be computed
-  only at the client, since databases and execution results do not
-  leave it; early in training many questions have no correct sample to
-  pair; pairs and a reference built once age as the global model
-  changes. Uses: `ni2023lever`, `papicchio2025think2sql`,
+  execution supervision created at the clients. The three challenges are in
+  the second paragraph of 1.4 since 2026-12-09. Uses: `ni2023lever`, `papicchio2025think2sql`,
   `yao2026arctic`, `rafailov2023dpo`, `ye2024openfedllm`.
 - 1.4 Hypothesis, aim and FedExec-SQL, with Fig. 1; two paragraphs.
   First paragraph. The hypothesis, one sentence, and it belongs to the
@@ -330,21 +342,27 @@ refutable contributions).
   of a preference round (sample from the global model, execute, label
   against the gold result, pair correct with incorrect samples, train
   with a DPO term plus an NLL term on the correct sample), as in the
-  centralized work, not presented as ours. The example of Fig. 1 is
-  told in the text, in two or three sentences: for one BIRD training
-  question (how many Catalan-language Wikipedia pages there are), the
-  gold query reads the stored number of pages, which is above one
-  million; of the 10 samples, 8 are correct; one sample counts the
-  matching rows instead, runs without error and returns 1; one names a
-  column that does not exist and fails. The point of the example: a
+  centralized work, not presented as ours. The example of Fig. 1 in
+  the text carries only its point (since 2026-12-09; the counts and the
+  result of each query are in the caption and the figure): for one BIRD
+  training question (how many Catalan-language Wikipedia pages there
+  are), one sample runs without error but returns a result other than
+  the gold result, another fails to execute. The point of the example: a
   query that executes can still be incorrect, and only execution on the
   client's database tells the correct samples from the incorrect ones.
-  A number of 10 or more is a macro or a word. Second paragraph. The
-  federated design as answers to the other two challenges: warm-up
-  rounds of FedAvg SFT come first so that more questions have a correct
-  sample; each preference round rebuilds pairs and reference from the
-  round's global model, the common source of samples and reference for
-  all clients. The upload, with the point as the main clause: a client
+  A number of 10 or more is a macro or a word. Second paragraph, which opens
+  with the aim and carries the three challenges (in 1.3 before; owner,
+  2026-12-09: the Introduction is 50 to 70% longer than the three model
+  papers because one design is told three times). Each challenge is
+  said once and followed by the design choice that answers it: clients
+  have no pairs, and databases and execution results do not leave them,
+  so labels are computed and pairs built at the client; early in
+  training many questions have no correct sample, so warm-up rounds of
+  FedAvg SFT come first; pairs and a reference fixed as in FedDPO stay
+  with an old global model, so each communication round after warm-up
+  rebuilds the pairs from samples of the broadcast global model, which
+  is also the common reference of all clients. The local step is
+  credited here, once. The upload, with the point as the main clause: a client
   uploads nothing beyond what FedAvg SFT uploads, one LoRA adapter and
   one integer per round, said once with what the integer is (the
   client's number of training examples, which weights the average).
@@ -415,20 +433,18 @@ lacks for the problem, and where the paper sits among them.
 
 - 2.0 Lead-in. The four lines of work this paper connects, and 2.5
   places the paper among them.
-- 2.1.1 From neural parsers to LLMs. Neural parsers (encoding the
-  question with the schema, decoding constrained by grammar and schema)
-  briefly, then prompting with LLMs and the two benchmarks Spider and
-  BIRD. Uses `wang2020ratsql`, `scholak2021picard`, `li2023resdsql`,
-  `pourreza2023dinsql`, `yu2018spider`, `li2023bird`.
+- 2.1.1 The two benchmarks Spider and BIRD: answers on databases not
+  seen in training; one sentence, which opens the paragraph of 2.1.2
+  (since 2026-12-09 no sentence on neural parsers or on prompting with
+  LLMs). Uses `yu2018spider`, `li2023bird`.
 - 2.1.2 Fine-tuned small language models. Models of a few billion
   parameters reach usable accuracy when fine-tuned, and are what an
   organization trains and runs itself. Closing point: these methods
   assume the training data is in one place. Uses: `li2024codes`,
   `li2025omnisql`, `sheng2025slmsql`, `yi2025sktsql`.
-- 2.2.1 Execution at inference. Execution-guided decoding (discarding
-  candidates that fail or return empty results), then selecting or
-  reranking candidates by their execution results. Uses `wang2018egd`,
-  `shi2022mbrexec`, `ni2023lever`, `tritto2026gradesql`.
+- 2.2.1 Execution at inference. A verifier or an outcome reward model
+  reranks candidates from execution labels; the generator is not
+  trained on those results. Uses `ni2023lever`, `tritto2026gradesql`.
 - 2.2.2 Execution in training. Execution results as a reward or as a
   data filter. Closing point: every method runs queries where all the
   data is held; preference optimization from execution is left to 2.4.
@@ -443,11 +459,11 @@ lacks for the problem, and where the paper sits among them.
   work trains with SFT on gold SQL and executes nothing; another work
   does federated parsing into SPARQL. Uses: `zhang2023fl4sp`,
   `xu2024kgrfl`.
-- 2.4.1 From RLHF to DPO. Lead from RLHF to DPO, which learns from
-  pairs. Then the ways of renewing pairs from the current model and of
-  adding a likelihood term. Uses: `ouyang2022instructgpt`,
-  `rafailov2023dpo`, `pang2024irpo`, `lanchantin2025bridging`,
-  `yuan2023rft`.
+- 2.4.1 DPO. Preference optimization learns from comparisons; DPO
+  learns from pairs against a reference model. Then the ways of
+  renewing pairs from the current model and of adding a likelihood
+  term. Uses: `rafailov2023dpo`, `pang2024irpo`,
+  `lanchantin2025bridging`.
 - 2.4.2 Preference from execution, in one place. CodeLutra is described
   here, once: sample, label by execution, train with DPO plus a
   likelihood term on data at one site. Uses: `tao2024codelutra`,
@@ -580,9 +596,10 @@ with Algorithm 1.
   sampled again in the next round; one federated round coincides with
   one renewal of the pairs, so the errors of the new global model are
   found without extra communication.
-- 4.6.1 Loss. The margin against the reference, the round's global
-  model (Eq. margin); the loss is the DPO term plus lambda times the
-  NLL term on correct samples (Eq. loss); beta = 0.1, lambda = 1. Cite
+- 4.6.1 Loss. The loss of a pair is the DPO loss of Eq. DPO with the
+  round's global model as the reference, plus lambda times the NLL term
+  on correct samples (Eq. loss; since 2026-12-09 no Eq. margin and no
+  symbol m); beta = 0.1, lambda = 1. Cite
   at the NLL term: `pang2024irpo`, `tao2024codelutra` (DPO is cited in
   3.3).
 - 4.6.2 Why two terms and why this reference. The DPO term is the only

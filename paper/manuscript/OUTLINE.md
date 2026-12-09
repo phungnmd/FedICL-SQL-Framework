@@ -60,8 +60,9 @@ build vượt 22 trang, rút theo thứ tự sau.
    Table S10 và nêu gọn C7, B6 sau so sánh partition.
 2. Chuyển chi tiết phần mềm và cấu hình triển khai của 5.5 vào Tables
    S2–S3. Giữ decoding và thông tin training seed để đọc Results.
-3. Rút thêm các dẫn chứng trùng ý ở 2.3.1. Giữ parser neural,
-   execution-guided decoding và RLHF.
+3. Rút thêm các dẫn chứng trùng ý ở 2.3.1. (Parser neural,
+   execution-guided decoding và RLHF, giữ ở đợt 2026-12-08, đã bỏ ngày
+   2026-12-09: xem ghi chú đợt bốn bên dưới.)
 
 Bản build ngày 2026-12-08 sau đợt cắt gọt là 23 trang, trang cuối chỉ
 có vài dòng references (trước đó 27, rồi 26), Supplementary 10 trang.
@@ -87,6 +88,18 @@ chỗ cắt không được làm giảm novelty, phần riêng của federated s
 các bài centralized, hay kết quả. Vì vậy giữ: câu thiết kế federated ở
 contribution 2, phân tích theo client và độ đồng thuận ở 6.2.2, câu
 theo client ở 7.1, Table 6.
+
+Đợt ba và bốn cùng ngày (owner: mục tiêu là ngắn gọn vừa đủ, không
+phải một số trang). So với LESFT (CMC), bài mẫu của thầy và CodeLutra,
+Introduction dài hơn 50 đến 70%: ba challenge gộp vào đoạn đề xuất
+method, ví dụ Fig. 1 trong văn còn một câu. Phép thử cho một câu: cần
+để hiểu bài toán và gap, để hiểu hoặc tái hiện method, để tin một kết
+quả, hoặc để thấy cái mới so với baseline federated và các bài
+centralized; không thì bỏ. Theo đó bỏ 7 reference chỉ làm bối cảnh
+(RAT-SQL, PICARD, RESDSQL, DIN-SQL, execution-guided decoding, MBR-EXEC,
+RLHF), Eq. margin (lặp Eq. DPO), câu so với GRPO ở 4.1, quy tắc so kết
+quả của từng benchmark ở 4.4 (Table S3 có). Giữ theo yêu cầu của thầy:
+list RQ, roadmap, đoạn dẫn của mỗi section, Eq. 1 và 2.
 
 Mọi section mở bằng một đoạn dẫn ngắn trước subsection đầu tiên.
 
@@ -272,11 +285,8 @@ thể, contributions ngắn và kiểm chứng được).
   mà mỗi client đã có sẵn, với reference model cố định suốt quá trình
   train (việc nó không có NLL term không nói ở đây: 2.4.3, 5.3 và
   Table 1 nói). Gap: chưa có method federated nào train model chung
-  bằng execution supervision tạo ra ở client. Rồi đoạn ba challenge,
-  giữ như đã viết: label chỉ tính được ở client, vì database và kết quả
-  execution không rời client; đầu quá trình train nhiều câu hỏi chưa có
-  sample correct để ghép pair; pair và reference dựng một lần thì cũ đi
-  khi global model đổi. Dùng: `ni2023lever`, `papicchio2025think2sql`,
+  bằng execution supervision tạo ra ở client. Ba challenge nằm ở
+  đoạn hai của 1.4 từ 2026-12-09. Dùng: `ni2023lever`, `papicchio2025think2sql`,
   `yao2026arctic`, `rafailov2023dpo`, `ye2024openfedllm`.
 - 1.4 Hypothesis, aim và FedExec-SQL, với Fig. 1; hai đoạn. Đoạn một.
   Hypothesis trong một câu, và nó thuộc về federation (owner,
@@ -294,18 +304,24 @@ thể, contributions ngắn và kiểm chứng được).
   (sample từ global model, execute, label theo gold result, ghép sample
   correct với sample incorrect, train với DPO term cộng NLL term trên
   sample correct), như các bài centralized, không trình bày là của
-  mình. Ví dụ của Fig. 1 được kể trong văn, hai đến ba câu: với một câu
-  hỏi BIRD train (có bao nhiêu trang Wikipedia tiếng Catalan), gold
-  query đọc số trang đã lưu, lớn hơn một triệu; trong 10 sample có 8
-  correct; một sample đếm số row khớp, chạy không lỗi và trả về 1; một
-  sample gọi một column không tồn tại và lỗi. Ý của ví dụ: query chạy
+  mình. Ví dụ của Fig. 1 trong văn chỉ mang ý của nó (từ 2026-12-09; số
+  đếm và kết quả của từng query ở caption và trong hình): với một câu
+  hỏi BIRD train (có bao nhiêu trang Wikipedia tiếng Catalan), một
+  sample chạy không lỗi nhưng trả kết quả khác gold result, một sample
+  khác không chạy được. Ý của ví dụ: query chạy
   được vẫn có thể incorrect, và chỉ execution trên database của client
   mới phân biệt được sample correct với sample incorrect. Số từ 10 trở
-  lên là macro hoặc viết bằng chữ. Đoạn hai. Thiết kế federated là lời
-  giải cho hai challenge còn lại: các warm-up round FedAvg SFT đi trước
-  để nhiều câu hỏi có sample correct hơn; mỗi preference round dựng lại
-  pair và reference từ global model của round, nguồn sample và
-  reference chung của mọi client. Phần upload, ý chính làm mệnh đề
+  lên là macro hoặc viết bằng chữ. Đoạn hai, mở bằng aim và mang cả ba
+  challenge (trước ở 1.3; owner, 2026-12-09: Introduction dài hơn ba bài
+  mẫu 50 đến 70% vì một thiết kế được nói ba lần). Mỗi challenge nói
+  một lần, đi liền lựa chọn thiết kế trả lời nó: client không có pair
+  sẵn, database và kết quả execution không rời client, nên label tính
+  và pair dựng tại client; đầu quá trình train nhiều câu hỏi chưa có
+  sample correct, nên các warm-up round FedAvg SFT đi trước; pair và
+  reference cố định như FedDPO bám vào một global model cũ, nên mỗi
+  communication round sau warm-up dựng lại pair từ sample của global
+  model được broadcast, cũng là reference chung của mọi client. Bước
+  local được ghi công ở đây, một lần. Phần upload, ý chính làm mệnh đề
   chính: client không upload gì ngoài thứ FedAvg SFT upload, mỗi round
   một LoRA adapter và một số nguyên, nói một lần kèm số nguyên đó là gì
   (số training example của client, dùng làm weight khi average). Dùng:
@@ -371,19 +387,16 @@ với bài toán, và chỗ của bài giữa chúng.
 
 - 2.0 Đoạn dẫn. Bốn hướng nghiên cứu bài này nối lại, và 2.5 đặt bài
   vào giữa chúng.
-- 2.1.1 Từ parser neural đến LLM. Parser neural (encode câu hỏi cùng
-  schema, decoding ràng buộc theo grammar và schema) nêu gọn, rồi chuyển
-  sang prompting với LLM và hai benchmark Spider, BIRD. Dùng
-  `wang2020ratsql`, `scholak2021picard`, `li2023resdsql`,
-  `pourreza2023dinsql`, `yu2018spider`, `li2023bird`.
+- 2.1.1 Hai benchmark Spider, BIRD: trả lời trên database chưa thấy khi
+  train; một câu, mở đoạn 2.1.2 (từ 2026-12-09 không còn câu về parser
+  neural và prompting với LLM). Dùng `yu2018spider`, `li2023bird`.
 - 2.1.2 Small language model đã fine-tune. Model vài tỷ tham số đạt mức
   dùng được khi fine-tune, và là thứ một tổ chức tự train và tự chạy.
   Ý kết: các method này giả định dữ liệu train ở một nơi. Dùng:
   `li2024codes`, `li2025omnisql`, `sheng2025slmsql`, `yi2025sktsql`.
-- 2.2.1 Execution lúc inference. Execution-guided decoding (bỏ
-  candidate bị lỗi hoặc trả kết quả rỗng), rồi chọn hoặc rerank
-  candidate theo kết quả chạy. Dùng `wang2018egd`, `shi2022mbrexec`,
-  `ni2023lever`, `tritto2026gradesql`.
+- 2.2.1 Execution lúc inference. Verifier hoặc outcome reward model
+  rerank candidate theo execution label; generator không được train
+  trên các kết quả đó. Dùng `ni2023lever`, `tritto2026gradesql`.
 - 2.2.2 Execution lúc training. Kết quả chạy làm
   reward hoặc làm bộ lọc dữ liệu. Ý kết: mọi method đều chạy query ở nơi giữ toàn bộ dữ
   liệu; preference optimization từ execution để ở 2.4. Dùng:
@@ -397,10 +410,10 @@ với bài toán, và chỗ của bài giữa chúng.
 - 2.3.2 Federated semantic parsing. Bài federated Text-to-SQL đã có
   train bằng SFT trên gold SQL và không execute gì; một bài khác làm
   federated parsing sang SPARQL. Dùng: `zhang2023fl4sp`, `xu2024kgrfl`.
-- 2.4.1 Từ RLHF đến DPO. Dẫn từ RLHF đến DPO học từ pair. Sau
-  đó nêu các cách làm mới pair từ model hiện tại và thêm likelihood term.
-  Dùng: `ouyang2022instructgpt`, `rafailov2023dpo`, `pang2024irpo`,
-  `lanchantin2025bridging`, `yuan2023rft`.
+- 2.4.1 DPO. Preference optimization học từ so sánh; DPO học từ pair so
+  với reference model. Sau đó nêu các cách làm mới pair từ model hiện
+  tại và thêm likelihood term. Dùng: `rafailov2023dpo`, `pang2024irpo`,
+  `lanchantin2025bridging`.
 - 2.4.2 Preference từ execution, ở một nơi. CodeLutra được mô tả ở đây,
   một lần: sample, label bằng execution, train với DPO cộng likelihood
   term trên dữ liệu ở một site. Dùng: `tao2024codelutra`,
@@ -522,9 +535,9 @@ Algorithm 1.
   lại ở round sau; một federated round trùng với một lần làm mới pair,
   nên lỗi của global model mới được tìm ra mà không thêm
   communication.
-- 4.6.1 Loss. Margin với reference là global model của round (Eq.
-  margin); loss là DPO term cộng lambda lần NLL term trên sample
-  correct (Eq. loss); beta = 0.1, lambda = 1. Cite ở NLL term:
+- 4.6.1 Loss. Loss của một pair là DPO loss của Eq. DPO với reference
+  là global model của round, cộng lambda lần NLL term trên sample
+  correct (Eq. loss; từ 2026-12-09 không còn Eq. margin và ký hiệu m); beta = 0.1, lambda = 1. Cite ở NLL term:
   `pang2024irpo`, `tao2024codelutra` (DPO đã cite ở 3.3).
 - 4.6.2 Vì sao hai term và vì sao reference này. DPO term là term duy
   nhất dùng sample incorrect, nhưng chỉ ràng buộc hiệu của hai

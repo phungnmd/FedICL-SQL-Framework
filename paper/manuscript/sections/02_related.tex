@@ -9,16 +9,9 @@ optimization connects the two and provides a basis for comparing
 
 \subsection{Text-to-SQL}\label{sec:rel-t2s}
 
-%% P 2.1.1
+%% P 2.1.1 2.1.2
 On Spider~\cite{yu2018spider} and BIRD~\cite{li2023bird}, a Text-to-SQL
 parser must answer questions on databases it did not see in training.
-Neural parsers link words in a question to relevant tables and columns
-and address query validity during
-generation~\cite{wang2020ratsql,scholak2021picard,li2023resdsql}.
-Prompting pipelines with large language models followed. DIN-SQL, for
-example, corrects its output without executing queries~\cite{pourreza2023dinsql}.
-
-%% P 2.1.2
 CodeS and OmniSQL adapt open models to Text-to-SQL through
 fine-tuning~\cite{li2024codes,li2025omnisql}. SLM-SQL fine-tunes small
 language models using execution rewards in reinforcement
@@ -28,11 +21,8 @@ questions, gold SQL, and databases are available together at a single site.
 \subsection{Execution-guided Text-to-SQL}\label{sec:rel-exec}
 
 %% P 2.2.1
-At inference, execution-guided decoding filters out candidates that fail
-to execute~\cite{wang2018egd}. MBR-EXEC chooses among sampled queries by
-comparing their execution results~\cite{shi2022mbrexec}. A verifier or
-outcome reward model trained on execution labels can also rerank
-candidates~\cite{ni2023lever,tritto2026gradesql}.
+At inference, a verifier or outcome reward model trained on execution
+labels can rerank candidates~\cite{ni2023lever,tritto2026gradesql}.
 In these approaches, execution results
 guide selection while the generator itself receives no training on them.
 
@@ -77,10 +67,8 @@ BIRD and Spider using execution accuracy (Section~\ref{sec:setup}).
 
 %% P 2.4.1
 Preference optimization learns from comparisons between responses.
-Reinforcement learning from human feedback (RLHF) uses a learned reward
-model~\cite{ouyang2022instructgpt}. DPO learns from pairs of preferred and
-dispreferred responses relative to a reference model without a separate
-reward model~\cite{rafailov2023dpo}. Lanchantin et al.~\cite{lanchantin2025bridging}
+DPO learns from pairs of preferred and dispreferred responses relative
+to a reference model~\cite{rafailov2023dpo}. Lanchantin et al.~\cite{lanchantin2025bridging}
 found that regenerating pairs periodically or continuously from the current
 model outperformed offline DPO. Iterative
 reasoning preference optimization samples new solutions from the current

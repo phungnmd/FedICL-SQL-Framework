@@ -51,15 +51,6 @@ throughout training~\cite{ye2024openfedllm}. No prior federated method
 trains a shared Text-to-SQL model on execution supervision produced at
 the clients.
 
-%% P 1.3
-Using execution labels in a federation raises three difficulties. Each
-client starts without preference pairs and has to build them locally
-because its database and execution results stay on site. Early in
-training, the model generates no correct sample for many questions, so
-those questions yield no pairs. Keeping the pairs and reference model
-fixed as in FedDPO would tie training to an earlier global model as
-the shared model changes.
-
 \begin{figure}[!t]
 \centering
 \includegraphics{figures/fig_idea.pdf}
@@ -82,30 +73,31 @@ query language.}
 %% P 1.4
 We hypothesize that running the shared model's queries on client databases
 provides supervision that improves accuracy over FedAvg SFT while clients
-exchange only model updates. Figure~\ref{fig:idea} illustrates the signal
-on a question about the number of Catalan-language Wikipedia pages. The
-gold query retrieves a stored total of more than one million. Of the
-\setting{pref.samples} samples the client draws from the global model,
-eight return that total and one fails because it refers to a missing
-column. The remaining sample uses \texttt{COUNT(*)} to count the matching
-rows and returns~1 without an error. Checking its answer on the local
-database against the gold result
-distinguishes the count of one from the eight correct samples.
+exchange only model updates. As Fig.~\ref{fig:idea} shows for a BIRD
+training question, a sample can execute without error yet return a result
+that differs from the gold result, so the client can distinguish it from
+a correct sample only by executing it on its own database and comparing
+the two results.
 
 %% P 1.4
 We propose \method{}, a federated learning framework for Text-to-SQL
 that trains the shared model on labels from SQL execution at the clients.
-We compute the labels at each client so its databases and execution
-results stay on site. We start with FedAvg SFT warm-up so more questions
-yield a correct sample for pairing. In each subsequent communication
-round, each client rebuilds its pairs from fresh samples of the broadcast
-global model and uses that same model as the common reference for its
-loss. As in centralized preference training, clients label queries by
-comparing their results with the gold result and train with a DPO term
-on the pairs and an NLL term on the correct samples. This adds no upload
-volume over FedAvg SFT: each client sends one low-rank adaptation
-(LoRA)~\cite{hu2022lora} adapter and the number of training examples as
-the weight for averaging.
+Clients start without preference pairs. Because their databases and
+execution results stay on site, we compute the labels and build the
+pairs at each client. Early in training, the model generates no correct
+sample for many questions, leaving them without pairs. We start with
+FedAvg SFT warm-up so that more questions yield a correct sample.
+Keeping the pairs and reference fixed, as in FedDPO, would tie training
+to an earlier global model as the shared model changes. In each
+communication round after warm-up, we rebuild the pairs at each client
+with fresh samples from the global model the server broadcasts. That
+model also serves as the common reference for every client's loss. As in
+centralized preference training, clients label queries by comparing
+their results with the gold result and train with a DPO term on the
+pairs and an NLL term on the correct samples. The upload volume stays
+the same as in FedAvg SFT. In each round, each client sends one
+low-rank adaptation (LoRA)~\cite{hu2022lora} adapter and the number of
+training examples as its weight in the server average.
 
 %% P 1.5
 We make three contributions.
@@ -122,21 +114,18 @@ common reference (Section~\ref{sec:method}). On BIRD dev, warm-up and
 round-wise renewal each improve EX in the corresponding ablation
 (Section~\ref{sec:ablation}).
 \item \textbf{Accuracy and cost.} After \setting{rounds.total} rounds,
-\method{} improves on FedAvg SFT by \fact{seeds.gap.mean} EX points
-on BIRD dev, averaged over \fact{seeds.n} training seeds, and by
-\gap{spider}{fedavg}{4}{k2}{4} points on Spider test, with
-about half as many execution errors on both benchmarks
-(Section~\ref{sec:main}). With the same execution-labeled pairs in the
-first preference round, \method{} exceeds FedDPO, which keeps those
-pairs fixed, by
-\gap{bird}{k2}{4}{feddpo}{4} and \gap{spider}{k2}{4}{feddpo}{4} EX points,
-respectively (Sections~\ref{sec:baselines} and~\ref{sec:main}).
-\method{} also exceeds centralized SFT on both benchmarks
-(Section~\ref{sec:main}) and improves on FedAvg SFT across client
-partitions, base models, and Spider evaluation sets
-(Section~\ref{sec:breadth}).
-Clients upload the same volume per round as in FedAvg SFT and perform
-more local computation (Section~\ref{sec:cost}).
+the EX gain over FedAvg SFT is \fact{seeds.gap.mean} points on BIRD dev,
+averaged over \fact{seeds.n} training seeds, and
+\gap{spider}{fedavg}{4}{k2}{4} points on Spider test. \method{} produces
+about half as many execution errors on both benchmarks. With the same
+warm-up model and the same execution-labeled pairs in the first
+preference round, \method{} exceeds FedDPO by
+\gap{bird}{k2}{4}{feddpo}{4} EX points on BIRD dev and
+\gap{spider}{k2}{4}{feddpo}{4} on Spider test. \method{} also exceeds
+centralized SFT on both benchmarks, and its gain over FedAvg SFT holds
+across client partitions, base models, and Spider evaluation sets.
+\method{} keeps the same upload volume per round as FedAvg SFT and
+requires more local computation (Section~\ref{sec:results}).
 \end{itemize}
 
 %% P 1.6
