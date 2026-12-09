@@ -51,9 +51,15 @@ why: `LAB_LOG.md`, same day):
    against section 3 of this file, `WRITING_GUIDES.md`, the sections
    around it and the example papers, not against the frame the main
    session wrote. Findings pass the gate (section 4) and go to the
-   writer as one prompt. At most two rounds of fixes: if a unit needs a
-   third, its outline step is wrong; the step is rewritten and the unit
-   written again.
+   writer as one prompt. At most two rounds of fixes: if a unit needs a third, its
+   outline step is wrong; the step is rewritten and the unit written
+   again. A list of fixes is for what is false or misread. When the
+   text reads badly (voice, uneven sections, a weak lead to the problem)
+   the writer rewrites it whole in one session from its content, with
+   model papers of the field and the advisor's guides as the standard
+   and the judgment left to the writer; a list of style rules or of
+   sentence-level fixes gives stiff text (owner, 2026-12-09;
+   `LAB_LOG.md`, same day).
 5. Checks from outside run only when the owner asks for them: a cold
    read (`cold-session`, two sessions; `-t guides` for a read against
    the advisor's guides, `-t guides_full` when every section is

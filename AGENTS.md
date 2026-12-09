@@ -190,7 +190,10 @@ deviate.
   the outline, the method, the tables and the prompts of the main
   session. The main session keeps the outline, the build and the notes,
   reviews each draft and hands its fixes to the writer as a prompt; it
-  writes no sentence of the paper. The notes
+  writes no sentence of the paper. Fixes are for what is false or
+  misread; text that reads badly is rewritten whole by the writer from
+  its content, with model papers and the advisor's guides as the
+  standard, not patched by a list of style rules. The notes
   (`CLAIMS.md`, this file, the lab log) are lab shorthand: they say what
   is true and how far it goes and are never a source of wording. No
   count of words or characters, list of words or measure of style
