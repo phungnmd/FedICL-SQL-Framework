@@ -4,9 +4,10 @@
 %% P 8.1
 With \method{}, clients train a shared Text-to-SQL model using the
 results of queries executed on their own databases. At equal rounds,
-\method{} gains \gap{bird}{fedavg}{4}{k2}{4} EX points on BIRD dev and
-\gap{spider}{fedavg}{4}{k2}{4} on Spider test over FedAvg SFT and
-roughly halves execution errors on both benchmarks. Clients upload the
+\method{} gains \fact{seeds.gap.mean} EX points over FedAvg SFT on BIRD
+dev, averaged over \fact{seeds.n} training seeds, and
+\gap{spider}{fedavg}{4}{k2}{4} points on Spider test. It roughly halves
+execution errors on both benchmarks. Clients upload the
 same volume per round as in FedAvg SFT and perform more local computation.
 
 %% P 8.1

@@ -67,11 +67,17 @@ across clients violate the assumption that they are independent and
 identically distributed (IID). Dirichlet partitions with label skew
 produce such non-IID data~\cite{li2022niidbench}.
 FedProx addresses this heterogeneity by penalizing departures from the
-global model during local training~\cite{li2020fedprox}. To keep the
+global model during local training~\cite{li2020fedprox}. FedCO addresses
+label skew from Dirichlet partitions in image classification, using a
+label-skew-aware local loss and weighting the server average in part
+by each client's label entropy~\cite{wu2026fedco}. To keep the
 updates small for language models, federated fine-tuning can freeze the
 pretrained weights and use LoRA~\cite{hu2022lora} so that clients train and
-exchange only adapters~\cite{ye2024openfedllm}. OpenFedLLM uses federated
-LoRA fine-tuning and introduces FedDPO for value
+exchange only adapters~\cite{ye2024openfedllm}. LESFT uses split federated
+fine-tuning of small Qwen2.5 models, with the embedding and a few layers
+at the client, the middle layers at the server, and LoRA adapters on both
+sides trained with a token-weighted SFT loss~\cite{huang2026lesft}.
+OpenFedLLM uses federated LoRA fine-tuning and introduces FedDPO for value
 alignment~\cite{ye2024openfedllm} (Section~\ref{sec:rel-pref}).
 
 %% P 2.3.2

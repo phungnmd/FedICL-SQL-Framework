@@ -18,7 +18,8 @@ loss term increases its likelihood. The client uploads one low-rank
 adapter and its number of training examples per round, as in FedAvg
 SFT\@. After \setting{rounds.total} rounds with \setting{model},
 \method{} improves execution accuracy over FedAvg SFT by
-\gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
+\fact{seeds.gap.mean} points on BIRD dev, averaged over
+\fact{seeds.n} training seeds, and by
 \gap{spider}{fedavg}{4}{k2}{4} points on Spider test, with about half
 as many execution errors on each. It also outperforms federated DPO on
 both benchmarks. This baseline uses a fixed set of pairs labeled by

@@ -3,9 +3,11 @@
 Table~\ref{tab:tests} reports tests of the EX differences between
 \method{} after \setting{rounds.total} rounds and FedAvg SFT, FedDPO, and
 centralized SFT on BIRD dev and Spider test. On BIRD dev, we also
-compare with FedProx SFT. On Spider test, we repeat the FedAvg SFT
-comparison for the two other base models in Table~\ref{tab:models} of
-the main paper.
+compare with FedProx SFT and repeat the FedAvg SFT comparison with the
+additional training seeds in Table~\ref{tab:seeds}, using the same seed
+for both methods in each comparison. On Spider test, we repeat the
+FedAvg SFT comparison for the two other base models in
+Table~\ref{tab:models} of the main paper.
 
 For each comparison, we pair the models' outcomes on the same questions.
 The exact McNemar test is a two-sided binomial test on the questions
@@ -37,10 +39,24 @@ and \fact{bydb.spider.ci_low} to \fact{bydb.spider.ci_high} on Spider test.
 \caption{Paired comparisons of \method{} after \setting{rounds.total}
 rounds with each baseline on the named evaluation set. Centralized
 SFT uses \setting{central.epochs} epochs. Both methods in each row
-start from the named pretrained model. $\Delta$ is the EX of \method{}
+start from the named pretrained model and use training seed~\setting{seed}
+unless another seed is named. $\Delta$ is the EX of \method{}
 minus that of the baseline, in points. The two counts give the questions
 that only \method{} or only the baseline answers correctly. The
 exact McNemar $p$-values are Holm-adjusted across rows.}\label{tab:tests}
 \footnotesize
 \input{generated/tab_tests}
+\end{table}
+
+\begin{table}[!ht]
+\centering
+\caption{Execution accuracy (EX, \%) of FedAvg SFT and \method{} on BIRD
+dev after \setting{rounds.total} rounds, by training seed. $\Delta$ is
+the EX of \method{} minus that of FedAvg SFT, in points. The two counts
+give the questions that only \method{} or only FedAvg SFT answers
+correctly. The last row gives the mean and sample standard deviation
+across seeds for the EX of each method and for $\Delta$. The paired
+tests are in Table~\ref{tab:tests}.}\label{tab:seeds}
+\footnotesize
+\input{generated/tab_seeds}
 \end{table}

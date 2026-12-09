@@ -124,8 +124,9 @@ common reference (Section~\ref{sec:method}). On BIRD dev, warm-up and
 round-wise renewal each improve EX in the corresponding ablation
 (Section~\ref{sec:ablation}).
 \item \textbf{Accuracy and cost.} After \setting{rounds.total} rounds,
-\method{} improves on FedAvg SFT by \gap{bird}{fedavg}{4}{k2}{4} EX points
-on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on Spider test, with
+\method{} improves on FedAvg SFT by \fact{seeds.gap.mean} EX points
+on BIRD dev, averaged over \fact{seeds.n} training seeds, and by
+\gap{spider}{fedavg}{4}{k2}{4} points on Spider test, with
 about half as many execution errors on both benchmarks
 (Section~\ref{sec:main}). With the same execution-labeled pairs in the
 first preference round, \method{} exceeds FedDPO, which keeps those

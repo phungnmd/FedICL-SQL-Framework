@@ -15,10 +15,17 @@ $T = {}$\setting{rounds.total} rounds of training for the federated methods.
 \end{table}
 
 %% P 6.1.1
-At equal rounds, \method{} improves on FedAvg SFT by
+At equal rounds and with training seed~\setting{seed}, \method{}
+improves on FedAvg SFT by
 \gap{bird}{fedavg}{4}{k2}{4} EX points on BIRD dev and
 \gap{spider}{fedavg}{4}{k2}{4} on Spider test, with a gain at every
-difficulty level (Table~\ref{tab:main}). Relative to FedAvg SFT, EX is
+difficulty level (Table~\ref{tab:main}). Across \fact{seeds.n} training
+seeds on BIRD dev, the gain over FedAvg SFT ranges from
+\fact{seeds.gap.min} to \fact{seeds.gap.max} EX points and is significant
+at each seed (Holm-adjusted tests, Table~\ref{tab:tests}). EX varies less
+across seeds for \method{}, with a sample standard deviation of
+\fact{seeds.k2.sd} EX points compared with \fact{seeds.fedavg.sd} for
+FedAvg SFT (Table~\ref{tab:seeds}). Relative to FedAvg SFT, EX is
 higher on \fact{bydb.bird.gain} of \fact{bydb.bird.databases} BIRD dev
 databases and lower on \fact{bydb.bird.loss}. On Spider test, EX is
 higher on \fact{bydb.spider.gain} of \fact{bydb.spider.databases}
@@ -262,8 +269,9 @@ training on pooled client data at one site (Table~\ref{tab:ablation}).
 The change in supervision leaves per-round communication at the FedAvg
 SFT level. Each updating client uploads one LoRA adapter of
 \setting{adapter.mb} and one integer giving the number of training
-examples (Section~\ref{sec:aggregation}). The full model is
-\fact{cost.model_mb}~MB.
+examples (Section~\ref{sec:aggregation}). The adapter file stores
+\fact{cost.adapter_params} parameters as \fact{cost.adapter_dtype} values.
+The full model is \fact{cost.model_mb}~MB in \fact{cost.model_dtype}.
 
 %% P 6.4.2
 The extra computation occurs at the clients in the preference rounds.

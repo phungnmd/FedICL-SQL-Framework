@@ -157,8 +157,10 @@ in Section~\ref{sup:settings} give the remaining training settings.
 
 %% P 5.5.3
 Evaluation uses greedy decoding with at most \setting{eval.tokens}
-new tokens and no repetition penalty. Each model comes from one
-training run with seed~\setting{seed}, which sets \setting{seed.role}.
+new tokens and no repetition penalty. The training seed, \setting{seed}
+by default, sets \setting{seed.role}. For the main BIRD dev
+comparison, we also train FedAvg SFT and \method{} with additional
+seeds, for \fact{seeds.n} training seeds in total.
 The clients run sequentially on one graphics processing unit
 (GPU, \setting{hw.gpu}), with \setting{pref.label_threads} central
 processing unit (CPU) threads for execution labeling. We use
