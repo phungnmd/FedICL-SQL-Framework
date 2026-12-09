@@ -5,7 +5,7 @@
 Unless we specify a different round, comparisons use
 $T = {}$\setting{rounds.total} rounds of training for the federated methods.
 
-\subsection{Effectiveness and error analysis (RQ1)}\label{sec:main}
+\subsection{Execution accuracy and execution errors (RQ1)}\label{sec:main}
 
 \begin{table}[!ht]
 \centering
@@ -73,9 +73,8 @@ after round~3 and still trails \method{} at round~\setting{rounds.total}
 on BIRD dev and round~5 on Spider test.
 
 %% P 6.1.4
-\method{} roughly halves execution errors on both benchmarks.
-Total execution errors fall from
-\nerr{bird}{fedavg}{4} to \nerr{bird}{k2}{4} on BIRD dev and from
+Compared with FedAvg SFT, \method{} roughly halves the number of execution
+errors, from \nerr{bird}{fedavg}{4} to \nerr{bird}{k2}{4} on BIRD dev and from
 \nerr{spider}{fedavg}{4} to \nerr{spider}{k2}{4} on Spider test
 (Table~\ref{tab:main}).
 

@@ -41,6 +41,15 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   `WRITING_PLAN.md`, `CLAIMS.md` (header) and the outlines carry the
   rule; the step text of 6.1.4, 6.2.2, 6.3.3, 6.3.4 and 7.1 in
   `OUTLINE.md` still describes the earlier version.
+- Consistency read after the cuts (owner asked, with RQ1 as the example):
+  five repairs by the writer (`cold_reviews/2026-12-09_trim9_prompt.md`):
+  RQ1 asks how the number of execution errors changes; Section 6.1 is
+  "Execution accuracy and execution errors"; its last paragraph is one
+  sentence; 5.4 defines the execution error only; the sentence after
+  the loss ties L_NLL to its second term. Left as they are: the
+  per-client sentence of 6.2 and the error counts of 6.3.3 have no
+  table; the paper says nothing on incorrect results (BIRD dev 613 to
+  658), which the repository document covers.
 - Open for the owner: the repository must be public (or the statement
   say "upon reasonable request") at submission; the statement on
   availability of data and materials; the code repository commit is

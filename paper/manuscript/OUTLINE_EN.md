@@ -189,7 +189,7 @@ keep their form; the table of symbols is in `TERMS.md`.
 
 | RQ | Question | Answered in | Claims |
 |---|---|---|---|
-| RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Fig. 3 | A1 to A7, C1, C2, C5 |
+| RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and how does the number of execution errors change relative to FedAvg SFT? | 6.1, Table 2, Fig. 3 | A1 to A7, C1, C2, C5 |
 | RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets? | 6.2, Tables 3–4 | D1 to D4, C6, C7, B6 |
 | RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? | 6.3, Tables 5 and 4 | B1, B3, B4, B5, B9 |
 | RQ4 | How do the computation and communication costs of FedExec-SQL compare with those of FedAvg SFT? | 6.4, Table 6 | E1, E2 |

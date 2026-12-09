@@ -195,10 +195,10 @@ tokens and averages the loss over the pairs in the round.
     \ell(\theta; x, y^{+}, y^{-}),
   \label{eq:client-obj}
 \end{align}
-Here $L_{\mathrm{NLL}} =
--\tfrac{1}{\lvert y^{+} \rvert} \log \pi_\theta(y^{+} \mid x)$ is the
-per-example loss of Eq.~\eqref{eq:sft} with target $y^{+}$ in place of
-$y^\star$, and $\lvert y^{+} \rvert$ is its token length.
+The second term in Eq.~\eqref{eq:loss} is $\lambda L_{\mathrm{NLL}}$,
+where $L_{\mathrm{NLL}}$ is the per-example loss in Eq.~\eqref{eq:sft}
+with $y^{+}$ as the target in place of $y^\star$, and $\lvert y^{+} \rvert$
+is the token length of $y^{+}$.
 The scale $\beta > 0$ (default~\setting{pref.beta}) applies to the
 preference term, and $\lambda \ge 0$ (default~\setting{pref.nll}) weights
 the NLL term. The resulting $\mathcal{L}_k^{t}(\theta)$ is the client

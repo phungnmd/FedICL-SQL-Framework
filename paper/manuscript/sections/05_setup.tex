@@ -10,8 +10,8 @@ We compare training methods at equal rounds on BIRD and Spider.
 The evaluation addresses four questions.
 \begin{itemize}
 \item \textbf{RQ1.} At the same number of rounds, how does \method{}
-compare with FedAvg SFT and FedDPO in EX? Which kinds of errors change
-relative to FedAvg SFT? (Section~\ref{sec:main})
+compare with FedAvg SFT and FedDPO in EX? How does the number of
+execution errors change relative to FedAvg SFT? (Section~\ref{sec:main})
 \item \textbf{RQ2.} How does the gain over FedAvg SFT vary across client
 partitions, base models, and Spider evaluation sets? (Section~\ref{sec:breadth})
 \item \textbf{RQ3.} How do warm-up, the two loss terms, and updating the
@@ -98,9 +98,9 @@ round with the NLL term removed.
 %% P 5.4.1
 We score greedy predictions by EX using
 the benchmark's time limit.
-We classify failures as execution errors or incorrect results as in
-Section~\ref{sec:labeling}, except that a prediction cut off at the
-evaluation token limit counts as an execution error. For breakdowns by
+We count a prediction as an execution error if it fails to execute
+(under the same criteria as for samples in Section~\ref{sec:labeling})
+or is cut off at the evaluation token limit. For breakdowns by
 difficulty, we use the BIRD dev labels and the levels in the Spider
 evaluation script.
 
