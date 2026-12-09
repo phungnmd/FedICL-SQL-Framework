@@ -164,10 +164,9 @@ deviate.
   outline, written paragraphs, laid-out paper). It is generated, never
   edited by hand, by `paper/notes/tools/writing_page.py` from
   `paper/manuscript/OUTLINE.md`, the sections and the build, and it is
-  published as the owner's private Artifact. While the paper is being
-  written, a subagent on Opus runs the generator and publishes to that
-  same Artifact after each section or change of the outline
-  (`paper/notes/WRITING_PLAN.md`, section 4).
+  published as the owner's private Artifact. It is regenerated and
+  published only when the owner asks, by a subagent on Opus, never
+  after a change on its own (`paper/notes/WRITING_PLAN.md`, section 4).
 
 ## Writing
 

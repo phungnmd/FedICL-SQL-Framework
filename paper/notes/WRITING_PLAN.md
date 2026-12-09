@@ -183,9 +183,9 @@ pages, then a tab of the results the paper uses (`generated/results.md`). `pytho
 `OUTLINE.md`, `sections/*.tex` and `build/`. A paragraph of version 2
 carries the comment `%% P <id>` before it, with the id of the outline
 step it carries (`%% P 1.2 1.3` when it carries two), so that the page
-can pair text and outline. After a section is
-written, built and committed, after the outline changes, or after
-`make numbers` brings a new row, a subagent
+can pair text and outline. Only when the owner asks
+(owner, 2026-12-09; before that, after every section, outline change
+or new row), a subagent
 on Opus runs the generator and publishes to the same Artifact; the
 statuses it shows are those of `OUTLINE.md`, sections 0 and 1, which
 the main session keeps current. Artifact:
