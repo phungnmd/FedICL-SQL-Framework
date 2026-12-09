@@ -2,6 +2,27 @@
 
 ## Status
 
+Queued 2026-12-09 (`fedicl-sql` `5b3483dd`, not pushed: reviewed first):
+`execfilter/*`, an execution filter at inference, for the rebuttal notes
+(`REBUTTAL_NOTES.md`, C28), not for the paper's tables. For FedAvg SFT
+round 4 and the method at 4 rounds (seed 0), on BIRD dev and Spider
+test, the committed greedy prediction stays unless it fails when run on
+its own (SQL error, timeout, cut at 256 tokens, no SQL); then 10 samples
+at T 1.0 from the same adapter and prompt (the sampler of the preference
+rounds, seed 0), and the first whose SQL runs replaces it. No gold
+enters the choice. Read on the Mac (CPU, committed rows): the filter
+samples 266 and 126 of the 1,534 BIRD dev questions and 173 and 84 of
+the 2,147 Spider test ones. The two BIRD dev rows whose gold meets the
+30 s budget (`test:518`, `test:701`) run on their own and stay counted
+as execution errors. The tasks stand last in the file, after the seed
+blocks and `strict_r/*`; about 1 h on one card (estimate). Nothing to
+run by hand: after the push, the worker reads them at its next pull.
+The push also changes code that queued tasks load (`fedls_sql/eval/loop.py`,
+`metrics.py`, `vllm_student.py`): the row scorer of the evaluation moves
+into a function and the sampler also returns its samples by question,
+with the existing tests of both passing unchanged, so no task has to
+finish first.
+
 Read 2026-12-07 (`fedicl-sql` `da09c487`; `LAB_LOG.md`, same day):
 every cell of the paper's tables is committed (`missing.txt`: none).
 `bird_a05k10_k2`, `bird_nonll`, `nonll/round_2` and `rft/round_2` are
@@ -476,7 +497,10 @@ its log say whether the second runs 4 at a time cost them.
    - from the log of `bird_k0/round_2`
      (`.queue_state/logs/bird_k0/round_2.log`), if not sent yet: the
      lines with `SQL budget, this call` (jobs run again after the
-     others, jobs alone, seconds of each).
+     others, jobs alone, seconds of each);
+   - from each `execfilter/*` task (`.queue_state/logs/execfilter/`):
+     its last line (EX before and after, execution errors before and
+     after) and the `KV cache` line of vLLM.
 
 5. Any time, CPU only (a few minutes each), if not done yet: the pairs
    of the base student's round 1 samples by rejected outcome, and the
@@ -542,6 +566,7 @@ its log say whether the second runs 4 at a time cost them.
 | 52 | `bird_a05k10_sft/round_1` to `round_4`, `bird_a05k10_k2/round_1`, `round_2`, each with its evaluation | the same on `alpha_0.5/k10` of BIRD train: 10 clients against 5 at the same alpha | about 28 h (estimate; 10 clients over the same 9,428 rows) | queued 2026-11-29 (`0d98fb7c`); last in the file order, optional: it runs only if a card is free, and its row leaves Table 6 otherwise |
 | 55 | `bird_nonll/*`, `nonll/*`, `rft/round_2` with its evaluations (test, dev) | the three empty cells of the ablation table at 4 rounds: the method without the NLL term on BIRD and on Spider (pairs and reference renewed, continuing `bird_feddpo` round 1 and `decide/nonll` round 1), and without the preference term on Spider (continuing RFT round 1); against `bird_k2/round_2` (48.76) and `dpo_k2/round_2` (78.20) | about 8 h, 3.5 h and 3.5 h (estimates) | queued 2026-12-03 (`9172a28f`) |
 | 54 | `bird_sft_s1/*`, `bird_k2_s1/*`, then `bird_sft_s2/*`, `bird_k2_s2/*`: FedAvg SFT rounds 1 to 4 and DPO + NLL rounds 1 and 2 from FedAvg SFT round 2 of the same seed, with the evaluations of rounds 2 to 4 of FedAvg SFT and of both preference rounds | the two main BIRD rows over three training seeds (seed 0: 42.57 and 48.76 on BIRD dev at 4 rounds): the commands of `bird_sft` and `bird_k2` with `--seed` 1 and 2, own roots (`fedavg_bird_base_ddl_alpha01_s1`, `fedpref_bird_sftr2_p2_ddl_alpha01_s1`, the same with `_s2`), stage labels and arm names; the client split keeps its seed 42 | about 28 h a seed, 56 h in all (estimate) | queued 2026-12-01 (`6297dbb0`), last in the file order, after `bird_a05k10`; peak reserved expected as seed 0 (19.86 GiB FedAvg SFT, 18.90 GiB DPO + NLL, client 5) |
+| 56 | `execfilter/bird_sft_4`, `bird_k2_2`, `spider_sft_4`, `spider_k2_2`, each with its publication | for the rebuttal notes (C28): does an execution filter at inference, without training, give FedAvg SFT the part of the method's gain that comes from fewer execution errors (BIRD dev: 75 of the method's 153 wins are execution errors of FedAvg SFT). Results to `experiments/exec_filter/results/`: predictions, per-question audit, EX and execution errors before and after | about 1 h (estimate: 10 to 15 min a BIRD row, about 5 min a Spider row, from the engine start of the vLLM evaluations, at most 2,660 samples a row against the 94,280 of a BIRD round sampled in 27 min, and the greedy SQL alone in 4 to 34 s a row on the Mac) | queued 2026-12-09 (`5b3483dd`), last in the file; peak VRAM the 0.80 share of vLLM (19.2 GiB), as the preference rounds |
 | 31 | `spider_sets_dev/*`, `spider_sets_var/*`, `qwen05b_var/*` | evaluations only, the rounds on the other Spider sets: the two ablation rounds of the 1.5B on Spider dev; the 1.5B rows by round and the ten 0.5B rows on Syn, Realistic and DK | about 2 h (estimate: 3 min a row on dev, 6 min on the three sets) | queued 2026-11-23 19:15 (`e425fa42`); `spider_sets_dev/*` committed; `spider_sets_var/*` and `qwen05b_var/*` not committed, parked on the evening of 2026-11-28 (owner: no cell of a table needs them); `pooled_dev/*` runs with `pooled_k2` (row 28) |
 | 30 | `spider_dev/fedavg_r1` to `r3`, `spider_dev/k0_r1` to `r3`, `spider_dev/k2_r1`, `spider_dev/k3_r1`, `spider_dev/publish_rounds` | the 1.5B rows by round on Spider dev, so that the start of the DPO + NLL rounds (k = 0, 2, 3) reads on dev at every count of rounds; dev holds k = 0 and k = 2 at 4 rounds only (77.27, 77.66) | about 25 min, no training (estimate) | queued 2026-11-23 18:55 (`185d41cd`), first in the file. With `spider_dev/k3_r1` k is read on Spider dev at 4 rounds (k = 0, 2, 3); test-suite accuracy on the Mac after its publication |
 | 33 | `reagg/*` | the FedAvg weights of a DPO round: `dpo_k2/round_1` (Spider) and `bird_k2/round_1` (BIRD) aggregated again by questions and equally from the saved client adapters (pairs: the round itself, a check); read against 77.46 / 75.05 and 46.22 | about 45 min, no training (estimate) | read 2026-11-24: no weighting separated from pair counts (within 0.51 on Spider test, dev and BIRD dev); pair counts kept |
