@@ -575,6 +575,10 @@ HEADLINE = [
     ("spider", MAIN, "fedavg", ROUNDS), ("spider", MAIN, "feddpo", ROUNDS), ("spider", MAIN, "central", EPOCHS),
     ("spider", "qwen05", "fedavg", ROUNDS), ("spider", "dsc13", "fedavg", ROUNDS),
 ]
+# The two main BIRD rows over two more training seeds (owner, 2026-12-01): the method against FedAvg
+# SFT of the same seed, tested in the same family as the comparisons above.
+SEEDS = (0, 1, 2)
+HEADLINE_SEEDS = [("bird", MAIN, "fedavg", ROUNDS, s) for s in SEEDS[1:]]
 # A pair is tested in one order, the one the other tables and the text use, so that it has one set of
 # macros: FedDPO against the method (Table 4), the method against the other rows.
 AGAINST_METHOD = ("feddpo",)
@@ -593,9 +597,13 @@ def table_tests(d: Data) -> str:
              "\\cmidrule(lr){5-6}",
              row(["Evaluated on", "Model", "Compared with", "$\\Delta$", "\\method", "Baseline", "$p$"])]
     got = []
-    for ds, model, line, r in HEADLINE:
+    order = []  # the seed rows right after FedAvg SFT of seed 0 on the same set and model
+    for h in HEADLINE:
+        order.append((*h, 0))
+        order += [x for x in HEADLINE_SEEDS if x[:4] == h]
+    for ds, model, line, r, seed in order:
         where = f"Table S5, {SET_NAME[ds]}"
-        me, other = key(ds, "k2", ROUNDS, model=model), key(ds, line, r, model=model)
+        me, other = key(ds, "k2", ROUNDS, model=model, seed=seed), key(ds, line, r, model=model, seed=seed)
         d.run(other, where), d.run(me, where)
         if line in AGAINST_METHOD:
             t = d.test(me, other, where)
@@ -607,14 +615,14 @@ def table_tests(d: Data) -> str:
             diff, ours, theirs = cells
             if abs(100 * (ours - theirs) / d.runs[me]["n"] - diff) > 0.01 + 1e-9:
                 raise SystemExit(f"table of tests, {me} against {other}: the counts do not give the difference {diff}")
-        got.append((ds, model, line, t, cells))
-    adj = holm({i: t["pexact"] for i, (_, _, _, t, _) in enumerate(got) if t is not None})
+        got.append((ds, model, line, t, cells, seed))
+    adj = holm({i: t["pexact"] for i, (_, _, _, t, _, _) in enumerate(got) if t is not None})
     shown = (None, None)
-    for i, (ds, model, line, t, cells) in enumerate(got):
+    for i, (ds, model, line, t, cells, seed) in enumerate(got):
         if shown[0] != ds:
             lines.append("\\midrule")
         name = [SET_NAME[ds] if shown[0] != ds else "", MODEL_NAME[model] if shown != (ds, model) else "",
-                COMPARED_NAME[line]]
+                COMPARED_NAME[line] + ("" if seed == 0 else f", seed {seed}")]
         shown = (ds, model)
         if t is None:
             lines.append(row(name + [MISSING] * 4))
@@ -625,6 +633,64 @@ def table_tests(d: Data) -> str:
     lines.append("\\bottomrule")
     return tabular("@{}lllrrrl@{}", lines)
 
+
+
+def table_seeds(d: Data) -> str:
+    """The two main BIRD rows over the training seeds (tab:seeds): EX of FedAvg SFT and of the method
+    after ROUNDS rounds, the difference, and the questions that only one of them answers correctly,
+    with the mean and the sample standard deviation over the seeds. No p: the tests are in tab_tests."""
+    lines = ["\\toprule",
+             row(["", "", "", "", "\\multicolumn{2}{c}{Correct only with}"]),
+             "\\cmidrule(lr){5-6}",
+             row(["Training seed", "FedAvg SFT", "\\method", "$\\Delta$", "\\method", "FedAvg SFT"]),
+             "\\midrule"]
+    st = seed_stats(d, "Table S (seeds)")
+    if st is None:
+        return tabular("@{}lrrrrr@{}", lines + [row([MISSING] * 6), "\\bottomrule"])
+    for s_, (a, b, t) in zip(SEEDS, st["rows"]):
+        lines.append(row([str(s_), f2(a), f2(b), signed(t["d"]), count(t["fixed"]), count(t["broke"])]))
+    lines.append("\\midrule")
+    lines.append(row(["Mean $\\pm$ s.d.", f"{st['a_mean']:.2f} $\\pm$ {st['a_sd']:.2f}",
+                      f"{st['b_mean']:.2f} $\\pm$ {st['b_sd']:.2f}",
+                      f"{signed(st['d_mean'])} $\\pm$ {st['d_sd']:.2f}", "", ""]))
+    lines.append("\\bottomrule")
+    return tabular("@{}lrrrrr@{}", lines)
+
+
+def seed_stats(d: Data, where: str) -> dict | None:
+    """EX of FedAvg SFT and the method on BIRD dev after ROUNDS rounds for each training seed, their
+    tests, and the mean and sample standard deviation over the seeds; None while a row waits."""
+    import statistics as st_
+    rows = []
+    for s_ in SEEDS:
+        a, b = key("bird", "fedavg", ROUNDS, seed=s_), key("bird", "k2", ROUNDS, seed=s_)
+        xa, xb = d.run(a, where), d.run(b, where)
+        t = d.test(a, b, where)
+        if xa is None or xb is None or t is None:
+            return None
+        rows.append((xa["ex"], xb["ex"], t))
+    av, bv, dv = [r_[0] for r_ in rows], [r_[1] for r_ in rows], [r_[2]["d"] for r_ in rows]
+    return {"rows": rows, "a_mean": st_.mean(av), "a_sd": st_.stdev(av), "b_mean": st_.mean(bv),
+            "b_sd": st_.stdev(bv), "d_mean": st_.mean(dv), "d_sd": st_.stdev(dv), "d_min": min(dv), "d_max": max(dv)}
+
+
+def seed_facts(d: Data) -> dict:
+    """Macros of the training seeds (`seeds.*`): the number of seeds, the mean and standard deviation of
+    each row and of the gain, the smallest and largest gain, and the largest Holm-adjusted p of the
+    seed comparisons in tab_tests (run after table_tests)."""
+    st = seed_stats(d, "text")
+    if st is None:
+        return {}
+    src = "committed evaluations of seeds " + ", ".join(map(str, SEEDS)) + " (BIRD dev, round 4)"
+    f = {"seeds.n": (len(SEEDS), src),
+         "seeds.fedavg.mean": (f2(st["a_mean"]), src), "seeds.fedavg.sd": (f2(st["a_sd"]), src),
+         "seeds.k2.mean": (f2(st["b_mean"]), src), "seeds.k2.sd": (f2(st["b_sd"]), src),
+         "seeds.gap.mean": (f2(st["d_mean"]), src), "seeds.gap.sd": (f2(st["d_sd"]), src),
+         "seeds.gap.min": (f2(st["d_min"]), src), "seeds.gap.max": (f2(st["d_max"]), src)}
+    holm_ps = [r_[2].get("holm") for r_ in st["rows"]]
+    if all(p_ is not None for p_ in holm_ps):
+        f["seeds.p_max"] = (p_tex(max(holm_ps)), "tab_tests, Holm-adjusted exact McNemar")
+    return f
 
 # ---------------------------------------------------------------- cost (Table 8)
 FED_RUN = {"bird": "federated__fedavg__s0__7ecd649662f3__5e43d16b", "spider": "federated__fedavg__s0__2dd4b43f7431__74de6d4f"}
@@ -1278,6 +1344,19 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
     src = "audits/protocol_v2/model_size (scripts/model_size.py)"
     facts["cost.model_mb"] = (f"{size['mb']:,.1f}".replace(",", "{,}"), src)
     facts["cost.model_params"] = (f"{size['parameters'] / 1e9:.2f} billion", src)
+    facts["cost.model_dtype"] = ({"bfloat16": "bfloat16"}[size["dtype"]], src)
+    # The adapter file stores its weights in 32-bit floats: its size is 4 bytes per LoRA parameter
+    # (rank 16 on the seven projections of the 28 layers of Qwen2.5-Coder-1.5B) plus the file header.
+    hidden, kv, inter, layers, rank = 1536, 256, 8960, 28, 16
+    shapes = [(hidden, hidden), (hidden, kv), (hidden, kv), (hidden, hidden),
+              (hidden, inter), (hidden, inter), (inter, hidden)]
+    lora_params = layers * sum(rank * (a + b) for a, b in shapes)
+    header = cost["cost.bird.adapter_bytes"] - 4 * lora_params
+    if not 0 <= header < 200_000:
+        raise SystemExit(f"adapter: {cost['cost.bird.adapter_bytes']} bytes is not 4 bytes per LoRA parameter "
+                         f"({lora_params}) plus a header")
+    facts["cost.adapter_dtype"] = ("32-bit floating point", f"round record, communication_bytes = 4 x {lora_params} LoRA parameters + {header} bytes of header")
+    facts["cost.adapter_params"] = (f"{lora_params / 1e6:.1f} million", "LoRA shape of the round records")
     adapter_mb = float(facts["cost.bird.adapter_mb"][0])
     facts["cost.adapter_pct"] = (f"{100 * adapter_mb / size['mb']:.1f}", src + "; round record, communication_bytes")
     for ds in ("bird", "spider"):  # the steps of a preference round, as Table 8 prints them
@@ -1843,6 +1922,7 @@ def main() -> None:
         "tab_schedules": table_schedules(d),
         "tab_weights": table_weights(d),
         "tab_tests": table_tests(d),
+        "tab_seeds": table_seeds(d),
     }
     for ds, model, la, ra, lb, rb in TEXT_DIFFS:
         a, b = (ds, model, 0, la, ra), (ds, model, 0, lb, rb)
@@ -1860,7 +1940,7 @@ def main() -> None:
     GEN.mkdir(exist_ok=True)
     for name, text in tables.items():
         (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")
-    facts = {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **em_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client), **cause_facts(causes), **agreement_facts(agree)}
+    facts = {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **em_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client), **cause_facts(causes), **agreement_facts(agree), **seed_facts(d)}
     tex, md = macros(d, facts)
     (GEN / "numbers.tex").write_text(tex, encoding="utf-8")
     (GEN / "numbers.md").write_text(md, encoding="utf-8")

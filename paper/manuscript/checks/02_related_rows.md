@@ -370,6 +370,23 @@ Version read: arXiv 2406.06887v4 (12 Oct 2024; v1 of 11 Jun 2024), HTML, https:/
 | 2. Objective; once or repeated | DPO and KTO; no added likelihood term on the passing solutions was found (rejection-sampling SFT is a separate baseline). Algorithm 1 is written as a loop that updates the policy, but the main tables are not labeled as iterative; iterative runs are reported apart (Table 7), and the number of iterations was not found. | "We mainly consider two popular preference learning algorithms - Direct Preference Optimization ... and Kahneman-Tversky Optimization" | Sec. 2.4; Algorithm 1, Sec. 2.2; Table 7, Sec. 3.2. |
 | 3. Tasks; setting; "federated", "SQL"? | Code generation: HumanEval, MBPP and their EvalPlus versions, LiveCodeBench, a LeetCode set; code models such as CodeQwen, DeepSeek-Coder, Magicoder, OpenCodeInterpreter, StarCoder2. One site (each model trained on one GPU; no distributed setup described). "federated", "SQL" and "Text-to-SQL" do not occur (whole text read). | "up to 4.8% on average on standard benchmarks and 11.8% on LiveCodeBench" | Abstract; benchmarks and models: Sec. 3; App. A.2. |
 
+## AK. Huang et al. 2026, LESFT (`huang2026lesft`)
+
+Version read: the journal's HTML full text, https://www.techscience.com/cmc/v87n1/66082/html, read on 2026-12-09 through a fetch agent: abstract and Secs. 1 to 3 word for word, Sec. 4 from the agent's summary. Computers, Materials & Continua 87(1), article 66.
+
+| Statement | What the paper says | Quotation | Locator |
+|---|---|---|---|
+| 1. Federated fine-tuning of small language models with LoRA | Split federated fine-tuning: the client keeps the embedding and lightweight parts, the server the middle Transformer layers; both sides train LoRA adapters, and the client adapters are averaged weighted by dataset size. Qwen2.5 0.5B, 1.5B and 3B (models from the summary; 3B in the abstract); GSM8K, CommonsenseQA, AQUA_RAT. | (1) "The intermediate Transformer layers are deployed on the server to perform feature transformation" (2) "To further reduce the training overhead on the client, our framework introduces the LoRA technique." | (1), (2) Sec. 3.1; aggregation: Sec. 3.3, Eqs. 10 and 11. |
+| 2. Loss | A token-weighted cross-entropy adapted from NLFT: tokens are grouped by their probability given the ground-truth answer and weighted by group. No preference optimization in training (DPO only in related work); no Text-to-SQL. | "a weighted cross-entropy on the predicted probabilities" | Sec. 3.4, Eqs. 16 and 17; Sec. 2.3. |
+
+## AL. Wu et al. 2026, FedCO (`wu2026fedco`)
+
+Version read: the journal's HTML full text, https://www.techscience.com/cmc/v89n1/68400/html, read on 2026-12-09 through a fetch agent: abstract, Secs. 1, 2 and 3.1 word for word, the rest from the agent's summary. Computers, Materials & Continua 89(1), article 63.
+
+| Statement | What the paper says | Quotation | Locator |
+|---|---|---|---|
+| 1. Addresses non-IID client data in local training and in aggregation | A label-skew-aware correction loss and a feature-statistics regularization in local training, and server weights that scale each client's data size by its label entropy and its agreement with the global model. Image classification (CIFAR-10, CIFAR-100, TinyImageNet, MobileNetV2), Dirichlet partitions with alpha 0.05, 0.1 and 0.5, 10 clients by default. No language model. | "incorporates a label-skew-aware correction loss and neural feature distribution regularization during local training" ... "an adaptive global aggregation mechanism guided by label entropy" | Abstract; loss: Sec. 2.2, Eqs. 4 to 6; aggregation: Sec. 2.3, Eqs. 9 to 12; setup: Sec. 3.1. |
+
 ## Points for the editor
 
 Statements that were wrong or imprecise:

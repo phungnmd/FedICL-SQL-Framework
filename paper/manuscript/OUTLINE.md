@@ -939,7 +939,7 @@ sửa dòng claim trong `CLAIMS.md`, rồi xóa dòng khỏi bảng này.
 
 | Số | Line trong queue | Dùng ở | Claim | Trạng thái |
 |---|---|---|---|---|
-| FedAvg SFT và method sau 4 round với training seed 1 và 2, BIRD dev | `bird_sft_s1`, `bird_k2_s1`, `bird_sft_s2`, `bird_k2_s2` | ý ở đoạn 6.1.1 (gain của từng seed), một bảng mới ở Supplementary, câu về seed ở đoạn 5.5.2. Chưa có bảng trong `tools/paper_numbers.py`, nên chưa hiện trong `missing.txt` | A1; limit 2 | trong queue |
+| FedAvg SFT round 5 trên BIRD dev (ngang GPU time với 4 round của method) | `bird_more/sft_5` | ý ở đoạn 6.1.3 (thêm round SFT không đuổi kịp, như Spider round 5), Table S theo round | A2 | trong queue (khoảng 19:30 ngày 2026-12-09) |
 
 Ba ô của Table 5 đã về (2026-12-07). Block 3 round được giữ trong bảng
 (ở 3 round hai biến thể loss train trên cùng sample và pair); từ
