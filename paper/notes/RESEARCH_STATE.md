@@ -377,7 +377,10 @@ per iteration, 4 iterations. It does not mention empty gold results or
 databases without rows and applies no filter to the training questions;
 what it does with a question whose samples are all correct or all
 incorrect is not stated in the paper (`DPO_RESEARCH.md`, 2.3; such a
-question can give no pair), and its code was not checked. Different here:
+question can give no pair). No code is published (v3, read in full on
+2026-12-09: no repository link; Table 4 of App. A.1 confirms beta 0.1,
+lambda 1.0, batch 16, weight decay 1e-4, K 10; the likelihood term is a
+summed log-likelihood, no length normalization stated). Different here:
 a federated method (clients label by execution on their own databases, a
 round is a re-sampling step, the reference is the round's global model),
 at 1.5B, with the parts of 3.3.
@@ -386,8 +389,8 @@ Where the paper mentions CodeLutra, and nowhere else:
 
 | Place | What |
 |---|---|
-| Introduction, paragraph 1.3 | a citation among the centralized uses of execution, which names the shared local step (pairs from execution, DPO plus a likelihood term, pairs rebuilt each iteration) as prior work; no comparison (owner, 2026-12-06) |
-| Section 2.2, in the text | what it does and where this method differs, at full size and once. Table 1 lists the federated methods only (owner, 2026-11-28) |
+| Introduction, paragraph 1.3 | a citation among the centralized methods that label queries by execution for preference training; no comparison (owner, 2026-12-06) |
+| Section 2.4.2, in the text | what it does, once: at one site, samples drawn again from the current model, labeled by execution, DPO term plus a likelihood term on the correct outputs. Table 1 lists the federated methods only (owner, 2026-11-28) |
 | Section 4.6 (local objective) | a citation at the NLL term; no sentence of comparison (the renewal of pairs and reference is credited in 1.3) |
 | Section 5 (implementation) | one sentence: the settings of the preference rounds that follow it, and two pairs per question beside its ten |
 

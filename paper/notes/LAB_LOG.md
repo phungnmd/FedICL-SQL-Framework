@@ -4,6 +4,25 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: CodeLutra read again against what the paper and notes say
+
+- Read: the LaTeX of 2411.05199 (main text) and the v3 HTML appendix.
+  Every statement of the paper about it holds: Intro 1.3 (a citation
+  among execution-labeled preference training), Section 2.4.2 (one site,
+  samples redrawn from the current model, execution labels, DPO plus a
+  likelihood term), Section 4.6 (the NLL term cited to it and IRPO, the
+  length normalization to IRPO alone: CodeLutra's term is a summed
+  log-likelihood), Section 5.5 (N 10, T 1.0, beta 0.1, lr 5e-5, batch
+  16, 1 epoch, weight decay 1e-4 all in its Table 4; K 10 against our 2).
+- Notes corrected: `RESEARCH_STATE.md` 3.6 (section 2.4.2, not 2.2; the
+  Introduction row as the text now is; no code published), `CLAIMS.md`
+  scope 9 (LoRA rank and the NLL normalization also differ).
+- Where our rows read otherwise than CodeLutra: without the NLL term it
+  reports 17.2 against 76.6 on Spider; our row without it is 76.85
+  against 78.20 (BIRD dev 48.11 against 48.76), no collapse. It starts
+  from the base model; our start without warm-up rounds is 3.06 below on
+  BIRD dev (45.70 against 48.76).
+
 ## 2026-12-09: the writer's pass on the 27-point prompt, read and committed
 
 - Writer: Codex (`gpt-6.2-sol`, reasoning high), one session, the

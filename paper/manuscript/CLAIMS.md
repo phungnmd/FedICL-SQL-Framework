@@ -162,8 +162,12 @@ tables or columns than the gold SQL: BIRD 191 against 136 under EX.
 8. "Federated Text-to-SQL" means federated training of the model, said
    once in the introduction.
 9. The method builds two pairs per question; Section 5.5 gives the
-   value as the one preference-round setting that does not follow
-   CodeLutra, with no reason stated. No claim on other numbers of pairs. Section 4.5 gives the share of BIRD questions that
+   value beside the settings that follow CodeLutra (N, temperature,
+   beta, learning rate, pairs per update, epochs, weight decay; checked
+   against its Table 4 on 2026-12-09), with no reason stated. LoRA rank
+   (16 against its 8) and the length normalization of the NLL term
+   (from IRPO) also differ; the paper states them as our values, not as
+   following it. No claim on other numbers of pairs. Section 4.5 gives the share of BIRD questions that
    yield pairs in the first preference round (62.3%).
 
 ## 5. Scope and future work (Discussion, one paragraph)
