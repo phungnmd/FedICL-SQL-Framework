@@ -1,6 +1,6 @@
 # FedExec-SQL v2: dàn ý bài
 
-Bản thảo ngày 9/12/2026, 22 trang, kèm Supplementary Materials. Số liệu: Qwen2.5-Coder-1.5B-Instruct, 4 round, EX (%).
+Bản thảo ngày 9/12/2026, 21 trang, kèm Supplementary Materials. Số liệu: Qwen2.5-Coder-1.5B-Instruct, 4 round, EX (%).
 
 ## Abstract (khoảng 250 từ)
 
