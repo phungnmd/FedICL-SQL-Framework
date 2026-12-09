@@ -7,8 +7,8 @@ removing it leaves more errors than the full method
 (Section~\ref{sec:ablation}). At every client, execution errors among
 training samples also fall further after one preference round than
 after a round without the term (Section~\ref{sec:breadth}). Most FedAvg
-SFT execution errors on the evaluation sets bind a column to the wrong
-table or alias (Section~\ref{sec:main}). The first-round agreement
+SFT execution errors on the evaluation sets are schema-binding errors
+(Section~\ref{sec:main}). The first-round agreement
 between clients' updates suggests that corrections of this kind,
 learned from the model's own queries that clients label incorrect on
 different databases, can point in the same direction and survive averaging.
@@ -29,9 +29,12 @@ test-suite variants (Section~\ref{sup:rounds} of the Supplementary
 Materials).
 
 %% P 7.3
-Preference training improves the shared model when clients generate
-the labels and keep all training data local. This extends the finding
-by Zhai et al.~\cite{zhai2025excot} that training on execution-labeled
+At equal rounds, \method{} improves EX over FedAvg SFT on BIRD dev
+and Spider test (Section~\ref{sec:main}), supporting our hypothesis
+that clients can improve the shared model by training on labels from
+executing its own queries on their local databases
+(Section~\ref{sec:intro}). This extends the finding by
+Zhai et al.~\cite{zhai2025excot} that training on execution-labeled
 pairs improves Text-to-SQL execution accuracy at one site
 (Section~\ref{sec:rel-pref}). \method{} exceeds centralized SFT
 on the pooled gold SQL (Section~\ref{sec:main}) and, on Spider test,

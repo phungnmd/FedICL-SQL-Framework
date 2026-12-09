@@ -4,6 +4,26 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: the writer's pass on the 27-point prompt, read and committed
+
+- Writer: Codex (`gpt-6.2-sol`, reasoning high), one session, the
+  prompt `manuscript/cold_reviews/2026-12-09_writer_prompt.md` (27
+  points; point 27 added the citations of FedAgent, Fed-SE and PLUM,
+  fact rows AH, AI, AJ of `checks/02_related_rows.md`, read the same
+  day: PLUM and Fed-SE in full through a fetch agent, FedAgent from the
+  PDF of its project page; its venue from the NeurIPS 2026 page).
+- Read by the main session against `CLAIMS.md`, the fact rows, the
+  macros and, for Section S4, `fedls_sql/eval/sql_pool.py`: no false
+  statement found. A second prompt of four points to the same session
+  (`2026-12-09_writer_followup.md`): the term for the warm-up adapter in
+  6.1.1; "schema-binding errors" named where first described; the
+  Discussion returns to the hypothesis of the Introduction, which the
+  rewrite of 7.1 had dropped; the agreement paragraph of 6.2.2 carries
+  the contrast and leaves the cells to its table.
+- State: `make lint` 0 STOP; main paper 24 pages (23 before), supplement
+  11. Contribution 3 is longer than before. Not done: how the three
+  seeds are printed (seed 2 not finished).
+
 ## 2026-12-09: execution filter read; the NLL term and the renewal as four rows; prompt, claims and queue corrected
 
 - Execution filter at inference, four rows (`fedicl-sql` `de8d4bdc`,

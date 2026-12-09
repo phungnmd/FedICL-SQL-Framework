@@ -26,8 +26,8 @@ FedProx SFT achieves nearly the same EX as FedAvg SFT on BIRD dev,
 and \method{} outperforms it as well. FedDPO with the first preference
 round's pairs trails \method{} by \gap{bird}{k2}{4}{feddpo}{4} EX points
 on BIRD dev and \gap{spider}{k2}{4}{feddpo}{4} on Spider test.
-On Spider test, \method{} rises while FedDPO drops below the shared
-warm-up checkpoint in the first preference round
+On Spider test, \method{} gains EX in the first preference round, while
+FedDPO drops below the EX of the shared warm-up adapter
 (Fig.~\ref{fig:rounds}, Section~\ref{sec:ablation}). The overall EX
 gains of \method{} against these baselines are significant at the
 \fact{test.alpha} level (Holm-adjusted exact McNemar test,
@@ -68,10 +68,12 @@ in the third round on both benchmarks.
 
 %% P 6.1.4
 \method{} roughly halves execution errors on both benchmarks.
-Most execution errors under FedAvg SFT come from queries that bind a
-schema column to a table or alias that lacks it: \fact{causes.bird.fedavg.bind} of
-\nerr{bird}{fedavg}{4} on BIRD dev and \fact{causes.spider.fedavg.bind}
-of \nerr{spider}{fedavg}{4} on Spider test. \method{} cuts those counts to
+Most execution errors under FedAvg SFT are schema-binding errors, in
+which a query binds an existing schema column to a table or alias that
+lacks it. They account for \fact{causes.bird.fedavg.bind}
+of \nerr{bird}{fedavg}{4} errors on BIRD dev and
+\fact{causes.spider.fedavg.bind} of \nerr{spider}{fedavg}{4} on Spider
+test. \method{} cuts those counts to
 \fact{causes.bird.k2.bind} and \fact{causes.spider.k2.bind}, respectively
 (Table~\ref{tab:causes}). Among questions with execution errors under
 FedAvg SFT, \method{} answers \fact{moved.bird.error.correct} correctly
@@ -112,21 +114,16 @@ questions, but \fact{clients.spider.4.no_rows} of its
 rows and yield no pairs (Section~\ref{sup:clients}).
 
 %% P 6.2.2
-The preference term gives clients' updates a common direction in the
-first preference round. We measure agreement as the mean pairwise
-cosine similarity between client updates, each computed by subtracting
-the round's global LoRA factors from the client's factors. Under FedAvg
-SFT, agreement from round one to round three falls from
-\fact{agree.bird.sft.r1} to \fact{agree.bird.sft.r3} on BIRD and from
-\fact{agree.spider.sft.r1} to \fact{agree.spider.sft.r3} on Spider. It
-also falls on the IID partition. Starting from the same warm-up adapter
-and using the preference-round settings, one further round on gold SQL
-has agreement \fact{agree.bird.sftp.r3} on BIRD and
-\fact{agree.spider.sftp.r3} on Spider. Training with the NLL term alone
-on the model's correct samples gives \fact{agree.bird.nll.r3} and
-\fact{agree.spider.nll.r3}. With the preference term, agreement rises to
-\fact{agree.bird.k2.r3} and \fact{agree.spider.k2.r3} for \method{} and
-\fact{agree.bird.dpo.r3} and \fact{agree.spider.dpo.r3} for FedDPO
+After two rounds of FedAvg SFT, the third-round client updates have
+almost no common direction, including on the IID partition. We measure
+agreement as the mean pairwise cosine similarity between client
+updates, each computed by subtracting the round's global LoRA factors
+from the client's factors. From the same warm-up adapter at the
+preference-round settings, agreement stays low with another SFT round
+on gold SQL or with the NLL term alone on the model's correct samples.
+Adding the preference term in the first preference round raises agreement from
+\fact{agree.bird.nll.r3} to \fact{agree.bird.k2.r3} on BIRD and from
+\fact{agree.spider.nll.r3} to \fact{agree.spider.k2.r3} on Spider
 (Table~\ref{tab:agreement}). Agreement in \method{}'s first preference
 round ranges from \fact{agree.first.min} to \fact{agree.first.max} across
 all \fact{agree.first.setups} setups spanning four BIRD partitions,
