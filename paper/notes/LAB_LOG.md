@@ -4,6 +4,25 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: contribution 3 and Section 2.1, after a second agent's read
+
+- Another agent read the revised text against the advisor's feedback
+  and proposed: contribution 3 renamed with fewer numbers; Wang 2018
+  (execution-guided decoding), PICARD, RAT-SQL and RESDSQL back in
+  Section 2.
+- Taken (owner): contribution 3 is "Empirical evaluation", two headline
+  numbers, the rest in words; Section 2.1, 52 words, gets about two
+  sentences on what cross-domain Text-to-SQL asks of a parser, with
+  RAT-SQL and RESDSQL (schema linking). The outline has both.
+- Not taken: Wang 2018 and PICARD. Both are inference-time ways to
+  remove execution errors, and the filter run of the notes
+  (`REBUTTAL_NOTES.md`, C28) has FedAvg SFT with a filter at 78.25 on
+  Spider test against 78.20 for the method without one (BIRD dev: 46.74
+  against 48.76); a sentence that names the seminal filter points the
+  reader at that comparison. The inference-time line keeps LEVER and
+  GradeSQL in 2.2. RESDSQL is described by its schema linking, not by
+  its execution-guided selector. RLHF, DIN-SQL, MBR-EXEC stay out.
+
 ## 2026-12-09: why the self-pointing sentences kept coming back; the rule is now a test
 
 - Owner: "tại sao vẫn cứ lỗi kiểu vậy". Three rounds in one day: "as

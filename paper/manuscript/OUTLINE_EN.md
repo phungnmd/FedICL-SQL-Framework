@@ -221,6 +221,14 @@ the repository document. Also true of the present paper:
   roadmap, the RQ list, Algorithm 1 and two definitions (5.4 points to
   4.4; 2.5 no longer points to 2.4).
 - Captions are short; only Fig. 1 and Table 1 define abbreviations.
+- 1.5, contribution 3 (decided on the evening of 2026-12-09): the label
+  is "Empirical evaluation". Two numbers only: the gain over FedAvg
+  SFT on BIRD dev (mean of 3 seeds) and on Spider test. In words:
+  about half the execution errors; above FedDPO (with one short
+  qualifier: trained on fixed execution-labeled pairs) and above
+  centralized SFT; the gain holds across partitions, base models and
+  Spider sets; the unchanged upload is one clause. The two numbers
+  against FedDPO stay in 6.1 and Table 2.
 - 1.5: the contributions carry no pointers; contribution 3 does not
   name the added computation.
 - 2.5.1: no sentence credits the local step (2.4.2 describes CodeLutra;
@@ -514,9 +522,18 @@ lacks for the problem, and where the paper sits among them.
 - 2.0 Lead-in. The four lines of work this paper connects, and 2.5
   places the paper among them.
 - 2.1.1 The two benchmarks Spider and BIRD: answers on databases not
-  seen in training; one sentence, which opens the paragraph of 2.1.2
-  (since 2026-12-09 no sentence on neural parsers or on prompting with
-  LLMs). Uses `yu2018spider`, `li2023bird`.
+  seen in training. Then what the task asks of a parser: linking the
+  words of a question to the tables and columns of a schema it has
+  not seen (schema linking), and how two parsers before the
+  fine-tuning of LLMs handled it: RAT-SQL (the question and the schema
+  encoded together by relation-aware self-attention), RESDSQL (schema
+  linking separated from generating the skeleton of the SQL). About
+  two sentences, from fact rows X and Z; no numbers (RAT-SQL reports
+  exact match only). Not here: the execution-guided selector of
+  RESDSQL, PICARD, execution-guided decoding, DIN-SQL (the
+  inference-time line already has LEVER and GradeSQL in 2.2;
+  `REBUTTAL_NOTES.md`, C28). Uses `yu2018spider`, `li2023bird`,
+  `wang2020ratsql`, `li2023resdsql`.
 - 2.1.2 Fine-tuned small language models. Models of a few billion
   parameters reach usable accuracy when fine-tuned, and are what an
   organization trains and runs itself. Closing point: these methods

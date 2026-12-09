@@ -192,6 +192,13 @@ không còn hiệu lực, và bài không trỏ sang tài liệu ở repo. Thêm
 - Caption ngắn; chỉ Fig. 1 và Table 1 định nghĩa viết tắt.
 - 1.5: contribution không kèm pointer; contribution 3 không nêu
   computation tăng.
+- 1.5, contribution 3 (quyết định tối 2026-12-09): nhãn là "Empirical
+  evaluation". Chỉ hai số: gain so với FedAvg SFT trên BIRD dev (trung
+  bình 3 seed) và trên Spider test. Bằng chữ: execution error còn
+  khoảng một nửa; cao hơn FedDPO (kèm một định danh ngắn: train trên
+  pair cố định gán nhãn bằng execution) và centralized SFT; gain giữ
+  qua partition, base model, tập Spider; upload không đổi là một vế.
+  Hai số so với FedDPO chỉ ở 6.1 và Table 2.
 - 2.5.1: không còn câu ghi công bước local (2.4.2 mô tả CodeLutra, 1.4,
   4.6 và 5.5 trích).
 - 4.1.1: không có bốn pointer sau bốn bước, không có câu so với GRPO.
@@ -457,8 +464,16 @@ với bài toán, và chỗ của bài giữa chúng.
 - 2.0 Đoạn dẫn. Bốn hướng nghiên cứu bài này nối lại, và 2.5 đặt bài
   vào giữa chúng.
 - 2.1.1 Hai benchmark Spider, BIRD: trả lời trên database chưa thấy khi
-  train; một câu, mở đoạn 2.1.2 (từ 2026-12-09 không còn câu về parser
-  neural và prompting với LLM). Dùng `yu2018spider`, `li2023bird`.
+  train. Rồi điều bài toán đòi ở parser: nối từ trong câu hỏi với table
+  và column của một schema chưa thấy (schema linking), và hai parser
+  trước thời fine-tune LLM xử lý việc đó ra sao: RAT-SQL (encode câu
+  hỏi và schema cùng nhau bằng relation-aware self-attention), RESDSQL
+  (tách schema linking khỏi việc sinh skeleton của SQL). Khoảng hai
+  câu, từ fact row X và Z; không số (RAT-SQL chỉ báo exact match).
+  Không vào đây: selector theo execution của RESDSQL, PICARD,
+  execution-guided decoding, DIN-SQL (phương án lúc inference đã có
+  LEVER và GradeSQL ở 2.2; `REBUTTAL_NOTES.md`, C28). Dùng
+  `yu2018spider`, `li2023bird`, `wang2020ratsql`, `li2023resdsql`.
 - 2.1.2 Small language model đã fine-tune. Model vài tỷ tham số đạt mức
   dùng được khi fine-tune, và là thứ một tổ chức tự train và tự chạy.
   Ý kết: các method này giả định dữ liệu train ở một nơi. Dùng:
