@@ -4,6 +4,81 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: execution filter read; the NLL term and the renewal as four rows; prompt, claims and queue corrected
+
+- Execution filter at inference, four rows (`fedicl-sql` `de8d4bdc`,
+  `cfb90638`, `77a936f1`, `4d4f9d37`; seed 0, after 4 rounds; a greedy
+  prediction that fails to run is replaced by the first of 10 samples
+  at T 1.0 that runs, no gold in the choice).
+
+  | Row | Greedy EX | With filter | Execution errors | Replaced, now correct |
+  |---|---:|---:|---|---|
+  | FedAvg SFT, BIRD dev | 42.57 | 46.74 | 268 to 29 | 64 of 239 |
+  | Method, BIRD dev | 48.76 | 50.59 | 128 to 18 | 28 of 110 |
+  | FedAvg SFT, Spider test | 74.71 | 78.25 | 173 to 26 | 76 of 147 |
+  | Method, Spider test | 78.20 | 79.69 | 84 to 21 | 32 of 63 |
+
+  What it means: the filter gives FedAvg SFT 4.17 of the method's 6.19
+  points on BIRD dev and all of its 3.49 on Spider test (78.25 against
+  78.20 for the method without the filter). With the filter on both
+  rows the method keeps 3.85 on BIRD dev and 1.44 on Spider test. The
+  part of the gain that is fewer execution errors can mostly be had at
+  inference; the paper compares single greedy outputs and prints no
+  filter row. McNemar for the two differences with the filter is not
+  computed. `REBUTTAL_NOTES.md` C28, `CLAIMS.md` C1.
+- The causes table read on two more committed rows showed an error in
+  C8 and in point 21 of the writer's prompt: "without the NLL term
+  malformed outputs appear" was read from FedDPO, which also keeps its
+  pairs fixed. The row without the NLL term alone has none. After 4
+  rounds (BIRD dev / Spider test), EX and syntax errors:
+
+  | Row | NLL term | Renewal | EX | Syntax errors |
+  |---|---|---|---|---|
+  | FedDPO | no | no | 45.50 / 73.31 | 23 / 50 |
+  | Fixed pairs and reference | yes | no | 46.15 / 78.02 | 7 / 9 |
+  | No NLL term | no | yes | 48.11 / 76.85 | 5 / 6 |
+  | Method | yes | yes | 48.76 / 78.20 | 4 / 2 |
+
+  On BIRD dev the two parts add up (2.61 for the renewal and 0.65 for
+  the NLL term, each with and without the other; 3.26 to FedDPO). On
+  Spider test either one closes most of the 4.89 to FedDPO (the NLL
+  term 4.71, the renewal 3.54). This is the reading of the Spider rows
+  of the renewal, which the text so far gave as "level". `CLAIMS.md`
+  B10 (new), C8 (corrected), contribution 2 (what is claimed: the
+  federated schedule, not renewal as such). Notes only, round 3 (same
+  pairs and reference, the NLL term alone differs): syntax errors 21
+  against 4 and 30 against 6; printed by
+  `notes/tools/error_causes/report.py`.
+- `tools/paper_numbers.py`: the causes table has six rows (FedAvg SFT,
+  no preference term, FedDPO, fixed pairs, no NLL term, the method),
+  one block per benchmark; `\gap{bird}{feddpo}{4}{nonll}{4}` and the
+  Spider one are new text differences. Outline steps 1.2, 6.3.3 and
+  6.3.4 changed in both versions.
+- The writer's prompt (`manuscript/cold_reviews/2026-12-09_writer_prompt.md`,
+  not sent): point 1 carries the boundary of contribution 2; point 10
+  now asks for the four-row reading in 6.3.4 where it dropped the
+  Spider sentence; point 21 no longer gives malformed outputs to the
+  NLL term and says "most" for the preference term (without it the
+  binding errors still fall, 220 to 181 and 153 to 108); point 22
+  limits the Discussion sentence to what is counted (no kind of error
+  per client); point 24 follows; new point 25 (Section 1.2: centralized
+  SFT adds less than one EX point over FedAvg SFT) and point 26
+  (Section 4.1: one pass of sampling and execution per round, against
+  GRPO). Not in the prompt: citations of FedAgent, Fed-SE and PLUM
+  (no fact rows yet), and how the three seeds are printed (seed 2 is
+  not finished; seed 1 gives +4.18 against +6.19 for seed 0).
+- Queued (`fedicl-sql` `783ee784`, pushed): `bird_more/*`, after the
+  seed blocks. FedAvg SFT round 5 on BIRD (about 3 h, estimate): five
+  rounds take about the GPU time of the method's four (865 against 879
+  minutes), the comparison at equal compute that Spider already has.
+  A third preference round of `bird_k2` (6 to 7 h, estimate): the pairs
+  and reference renewed a second time. The commands are those of
+  `bird_sft/round_4` and `bird_k2/round_2` with the round changed (a
+  test of the code repository checks it), in the same roots, so the
+  prompt and the settings are those of the rows they continue; no
+  prompt was printed for them. Not queued: the preference rounds with
+  the clients pooled on BIRD, a count of error causes per client.
+
 ## 2026-12-09: error causes and client agreement as numbers of the paper; the writer's prompt
 
 - `tools/paper_numbers.py` now writes `\fact{causes.*}` (execution

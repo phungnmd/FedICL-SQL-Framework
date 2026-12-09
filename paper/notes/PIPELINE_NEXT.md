@@ -2,6 +2,24 @@
 
 ## Status
 
+Read 2026-12-09, afternoon (`fedicl-sql` `4d4f9d37`; `LAB_LOG.md`, same
+day): `execfilter/*` is finished. With the filter FedAvg SFT is 46.74
+on BIRD dev and 78.25 on Spider test, the method 50.59 and 79.69; the
+method keeps 3.85 and 1.44 over FedAvg SFT when both have the filter
+(6.19 and 3.49 without it). The rows stay in the rebuttal notes (C28).
+The worker goes on with seed 2 (`bird_k2_s2/round_2` and its
+evaluation, about 7 h, estimate).
+
+Queued 2026-12-09 (`fedicl-sql` `783ee784`, pushed): `bird_more/*`,
+after the seed blocks. `bird_more/sft_5`, FedAvg SFT round 5 on the
+BIRD clients with its evaluation (about 3 h, estimate), then
+`bird_more/k2_3`, a third preference round of `bird_k2` with its
+evaluation (6 to 7 h, estimate). Read against 42.57 and 48.76 on BIRD
+dev. Only the queue file and its test changed, so no task has to
+finish first; nothing to run by hand, the worker reads them at its
+next pull. To run them alone: the worker line of `Run now` with
+`--phase bird_more` after `--gpu 0`.
+
 Queued 2026-12-09 (`fedicl-sql` `02b7de04`, pushed 2026-12-09 after review):
 `execfilter/*`, an execution filter at inference, for the rebuttal notes
 (`REBUTTAL_NOTES.md`, C28), not for the paper's tables. For FedAvg SFT
