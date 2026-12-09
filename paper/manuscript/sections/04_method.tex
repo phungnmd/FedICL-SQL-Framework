@@ -175,8 +175,7 @@ in a preference round. Client~$k$ starts local training at $\theta^{t-1}$
 and freezes $\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$ for round~$t$.
 The objective combines the DPO loss (Eq.~\eqref{eq:dpo}), which we call
 the preference term, with an NLL term on the correct
-sample~\cite{tao2024codelutra,pang2024irpo}. The NLL term is normalized by
-token length~\cite{pang2024irpo}. The preference term scores both full
+sample~\cite{tao2024codelutra,pang2024irpo}. The preference term scores both full
 generated outputs, and the NLL term scores the full correct output. The
 client uses the extracted SQL to obtain the execution label.
 

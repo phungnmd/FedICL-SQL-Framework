@@ -243,6 +243,16 @@ deviate.
   reader needs it to accept the value (the coefficient of a baseline
   taken from its code); where our own values came from stays in the
   notes for a reviewer.
+- The test for these two rules is what a sentence makes the reader
+  do, not which words it has. Outside the related-work section, a
+  sentence that names or cites another paper stays only when the
+  reader needs it: credit for an idea (once in the Introduction and
+  once where the method states it), or the definition of a baseline,
+  a dataset or a metric. Anything else it tells (where a value, a
+  prompt or a detail of ours came from) is provenance: true, kept in
+  the notes, not printed. A review lists every such sentence and
+  sorts it; a rule or an earlier decision that asks for one of them
+  is checked by the same test before it is followed.
 - When detail leaves the paper (a cut, a move to the repository), the
   paper still gives what the journal asks of a setup and what a reader
   needs to repeat the work: the run parameters with their values, how

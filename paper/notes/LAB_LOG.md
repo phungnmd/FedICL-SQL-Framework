@@ -4,6 +4,36 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: why the self-pointing sentences kept coming back; the rule is now a test
+
+- Owner: "tại sao vẫn cứ lỗi kiểu vậy". Three rounds in one day: "as
+  in", "closest", then the list of seven settings.
+- Cause. Each repair removed the sentence and wrote a rule that asked
+  for the next one: the rule of the morning said to credit the step "in
+  neutral words (as in)"; the rule of the afternoon banned those words
+  and said "for a setting taken from a paper, the value with the source
+  cited once". A list of words catches a form, and the next sentence
+  has another form. Under it: the notes trace everything to its source
+  (`LITERATURE.md`, `checks/`, a test named after CodeLutra), which is
+  right for notes, and writer and reviewer carried that habit into the
+  paper; and the main session judged a sentence by whether it kept the
+  rule, not by what a reader does after reading it.
+- Done: `AGENTS.md` (Writing) and `WRITING_PLAN.md` (check "Own
+  verdict") now test the function: outside Section 2 a sentence that
+  names or cites another paper stays only for credit of an idea or to
+  define a baseline, dataset or metric; the rest is provenance and
+  stays in the notes. The review lists these sentences and sorts them.
+- The list for the present text (Sections 1, 3 to 8): credit and
+  definitions stay (the citation of the objective in 1.4 and 4.6, DPO,
+  FedAvg, LoRA, the benchmarks, NIID-Bench for the partition, Zhang et
+  al. and OpenFedLLM for the baselines, the test suite, the tests of
+  significance, the models and tools). Removed: "The NLL term is
+  normalized by token length [15]" in 4.6, a second citation for a
+  detail that Eq. (11) and the sentence after it already give.
+  Left to the owner: the second level of the prompt's source in 5.5,
+  the repeat of the one-site comparison in the Discussion, and the
+  sentence "even with one database per label" in the Conclusion.
+
 ## 2026-12-09: Section 5.5 no longer names the source of seven settings
 
 - Owner, after the prose revision: the sentence "N, the sampling
