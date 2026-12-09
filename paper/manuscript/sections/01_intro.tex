@@ -105,7 +105,8 @@ loss. As in centralized preference training, clients label queries by
 comparing their results with the gold result and train with a DPO term
 on the pairs and an NLL term on the correct samples. This adds no upload
 volume over FedAvg SFT: each client sends one low-rank adaptation
-(LoRA)~\cite{hu2022lora} adapter and its training-example count for averaging.
+(LoRA)~\cite{hu2022lora} adapter and the number of training examples as
+the weight for averaging.
 
 %% P 1.5
 We make three contributions.
@@ -125,17 +126,16 @@ round-wise renewal each improve EX in the corresponding ablation
 \item \textbf{Accuracy and cost.} After \setting{rounds.total} rounds,
 \method{} improves on FedAvg SFT by \gap{bird}{fedavg}{4}{k2}{4} EX points
 on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on Spider test, with
-about half as many execution errors on both benchmarks. Starting with
-the same execution-labeled pairs in the first preference round, it exceeds
-FedDPO, which keeps those pairs throughout training, by
+about half as many execution errors on both benchmarks
+(Section~\ref{sec:main}). With the same execution-labeled pairs in the
+first preference round, \method{} exceeds FedDPO, which keeps those
+pairs fixed, by
 \gap{bird}{k2}{4}{feddpo}{4} and \gap{spider}{k2}{4}{feddpo}{4} EX points,
 respectively (Sections~\ref{sec:baselines} and~\ref{sec:main}).
-We evaluate small language models on cross-domain BIRD and Spider against
-federated, centralized, and local baselines, using EX and test-suite
-accuracy (TS) where available (Section~\ref{sec:setup}). \method{} exceeds
-centralized SFT on both benchmarks and improves on FedAvg SFT across
-client partitions, base models, and Spider evaluation sets
-(Sections~\ref{sec:main} and~\ref{sec:breadth}).
+\method{} also exceeds centralized SFT on both benchmarks
+(Section~\ref{sec:main}) and improves on FedAvg SFT across client
+partitions, base models, and Spider evaluation sets
+(Section~\ref{sec:breadth}).
 Clients upload the same volume per round as in FedAvg SFT and perform
 more local computation (Section~\ref{sec:cost}).
 \end{itemize}

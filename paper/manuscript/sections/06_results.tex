@@ -20,8 +20,10 @@ At equal rounds, \method{} improves on FedAvg SFT by
 \gap{spider}{fedavg}{4}{k2}{4} on Spider test, with a gain at every
 difficulty level (Table~\ref{tab:main}). Relative to FedAvg SFT, EX is
 higher on \fact{bydb.bird.gain} of \fact{bydb.bird.databases} BIRD dev
-databases and \fact{bydb.spider.gain} of \fact{bydb.spider.databases}
-Spider test databases (Section~\ref{sup:tests}).
+databases and lower on \fact{bydb.bird.loss}. On Spider test, EX is
+higher on \fact{bydb.spider.gain} of \fact{bydb.spider.databases}
+databases and lower on \fact{bydb.spider.loss}. The two methods tie
+on the remaining databases (Section~\ref{sup:tests}).
 FedProx SFT achieves nearly the same EX as FedAvg SFT on BIRD dev,
 and \method{} outperforms it as well. FedDPO with the first preference
 round's pairs trails \method{} by \gap{bird}{k2}{4}{feddpo}{4} EX points
@@ -56,8 +58,9 @@ from their shared warm-up adapter (Fig.~\ref{fig:rounds},
 Table~\ref{tab:rounds}). One preference round raises EX more than
 one more round of SFT on both benchmarks. On BIRD dev, the respective
 gains are \gap{bird}{fedavg}{2}{k2}{3} and
-\gap{bird}{fedavg}{2}{fedavg}{3} points. FedAvg SFT reaches its best EX
-in the third round on both benchmarks.
+\gap{bird}{fedavg}{2}{fedavg}{3} points. FedAvg SFT gains no further EX
+after round~3 and still trails \method{} at round~\setting{rounds.total}
+on BIRD dev and round~5 on Spider test.
 
 \begin{figure}[!t]
 \centering
@@ -193,9 +196,10 @@ Spider dev is a subquery that matches a gold join only when a single
 row qualifies.
 
 %% P 6.3.2
-Pairing the model's samples alone gives higher BIRD dev EX than the
-gold SQL pairing variant after one preference round from the pretrained
-model (Section~\ref{sec:warmup}, Table~\ref{tab:schedules}).
+Pairing the model's samples alone improves BIRD dev EX by
+\gap{bird}{k0}{1}{k0gold}{1} points over the gold SQL pairing variant
+after one preference round from the pretrained model
+(Section~\ref{sec:warmup}, Table~\ref{tab:schedules}).
 
 %% P 6.3.3
 The preference term improves EX by \gap{bird}{k2}{4}{rft}{4} points on
@@ -238,9 +242,7 @@ both variants above FedAvg SFT\@. FedDPO reduces schema-binding errors
 but ends with \fact{causes.bird.feddpo.syntax} syntax errors on BIRD dev
 and \fact{causes.spider.feddpo.syntax} on Spider test. With either
 component or both, syntax errors remain in the single digits on both
-benchmarks (Table~\ref{tab:causes}). FedDPO also has
-\fact{causes.bird.feddpo.cut} BIRD dev outputs cut at the token limit,
-compared with \fact{causes.bird.k2.cut} for \method{}.
+benchmarks (Table~\ref{tab:causes}).
 
 %% P 6.3.5
 Keeping the preference rounds federated on Spider yields EX within

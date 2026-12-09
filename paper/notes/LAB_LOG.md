@@ -20,9 +20,20 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   Discussion returns to the hypothesis of the Introduction, which the
   rewrite of 7.1 had dropped; the agreement paragraph of 6.2.2 carries
   the contrast and leaves the cells to its table.
+- A third prompt of seven points (`2026-12-09_writer_followup_2.md`),
+  after a read against the advisor's guides and for places where the
+  text said less than the results: "number of training examples" (G3);
+  contribution 3 shortened, the sentence on what the evaluation covers
+  kept in Section 2.3 only; both counts by database in 6.1.1 again
+  (higher on 25 of 40 Spider test databases read as 15 worse; lower is
+  4, and none on BIRD dev); 6.1.3 says that further FedAvg SFT rounds
+  add no EX; the size of the gold SQL pairing difference in 6.3.2; the
+  sentence on cut outputs removed from 6.3.4; the Discussion opens on
+  the main finding and the hypothesis.
 - State: `make lint` 0 STOP; main paper 24 pages (23 before), supplement
-  11. Contribution 3 is longer than before. Not done: how the three
-  seeds are printed (seed 2 not finished).
+  11. Not done: how the three seeds are printed (seed 2 not finished).
+  The draft email to the advisor (`MENTOR_FEEDBACK_V1.md`) is rewritten
+  for this state, with the execution filter rows as a question.
 
 ## 2026-12-09: execution filter read; the NLL term and the renewal as four rows; prompt, claims and queue corrected
 

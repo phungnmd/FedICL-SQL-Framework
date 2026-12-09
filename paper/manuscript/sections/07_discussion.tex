@@ -2,6 +2,11 @@
 \section{Discussion}\label{sec:discussion}
 
 %% P 7.1
+At equal rounds, \method{} improves EX over FedAvg SFT on BIRD dev
+and Spider test (Section~\ref{sec:main}), supporting our hypothesis
+that clients can improve the shared model by training on labels from
+executing its own queries on their local databases
+(Section~\ref{sec:intro}).
 The preference term reduces execution errors on both benchmarks:
 removing it leaves more errors than the full method
 (Section~\ref{sec:ablation}). At every client, execution errors among
@@ -29,13 +34,9 @@ test-suite variants (Section~\ref{sup:rounds} of the Supplementary
 Materials).
 
 %% P 7.3
-At equal rounds, \method{} improves EX over FedAvg SFT on BIRD dev
-and Spider test (Section~\ref{sec:main}), supporting our hypothesis
-that clients can improve the shared model by training on labels from
-executing its own queries on their local databases
-(Section~\ref{sec:intro}). This extends the finding by
-Zhai et al.~\cite{zhai2025excot} that training on execution-labeled
-pairs improves Text-to-SQL execution accuracy at one site
+The gains from execution labels computed at the clients extend the
+finding by Zhai et al.~\cite{zhai2025excot} that training on
+execution-labeled pairs improves Text-to-SQL execution accuracy at one site
 (Section~\ref{sec:rel-pref}). \method{} exceeds centralized SFT
 on the pooled gold SQL (Section~\ref{sec:main}) and, on Spider test,
 approaches the EX of the same preference training on pooled data

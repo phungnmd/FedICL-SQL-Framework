@@ -97,34 +97,59 @@ mô tả method khác với method thật:
 
 ## Cho email report tới thầy
 
-Trạng thái (2026-12-09): bản nháp, chưa gửi. Gửi kèm `main.pdf` (bài
-chính, 23 trang) và `supplement.pdf` (10 trang) trong
-`paper/manuscript/build/`. Số lấy từ `paper/manuscript/generated/results.md`
-và `CLAIMS.md` (E1, E2). Trước khi gửi: điền tên, và xem lại mục 2 của
-phần "xin ý kiến" nếu seed 2 đã về.
+Trạng thái (2026-12-09, cập nhật buổi chiều): bản nháp, chưa gửi. Gửi kèm
+`main.pdf` (bài chính, 24 trang) và `supplement.pdf` (11
+trang) trong `paper/manuscript/build/`. Số lấy từ
+`paper/manuscript/generated/results.md`, `CLAIMS.md` và
+`REBUTTAL_NOTES.md` (C28). Trước khi gửi: điền tên; cập nhật mục 2 của
+phần "xin ý kiến" khi seed 2 về, và mục 3 khi round 5 trên BIRD về.
 
 Tiêu đề: FedExec-SQL v2: bản thảo đầy đủ và những chỗ khác outline của thầy
 
 > Kính gửi thầy,
 >
-> Em gửi thầy bản v2 đầy đủ của bài FedExec-SQL: bài chính 23 trang và
-> Supplementary Materials 10 trang (hai file PDF đính kèm). So với bản
-> v1, em đã viết lại toàn bộ theo outline và ba tài liệu hướng dẫn viết
-> thầy gửi.
+> Em gửi thầy bản v2 đầy đủ của bài FedExec-SQL: bài chính 24
+> trang và Supplementary Materials 11 trang (hai file PDF đính
+> kèm). So với bản v1, em đã viết lại toàn bộ theo outline và ba tài
+> liệu hướng dẫn viết thầy gửi.
 >
-> Kết quả chính, với Qwen2.5-Coder-1.5B-Instruct sau 4 round:
+> Kết quả chính, với Qwen2.5-Coder-1.5B-Instruct sau 4 round (EX, %):
 >
-> | | FedAvg SFT | FedExec-SQL | Chênh lệch |
-> |---|---|---|---|
-> | BIRD dev, EX | 42.57 | 48.76 | +6.19 |
-> | Spider test, EX | 74.71 | 78.20 | +3.49 |
-> | BIRD dev, số execution error | 268 | 128 | |
-> | Spider test, số execution error | 173 | 84 | |
+> | | FedAvg SFT | Centralized SFT | FedDPO | FedExec-SQL | So với FedAvg SFT |
+> |---|---|---|---|---|---|
+> | BIRD dev | 42.57 | 43.29 | 45.50 | **48.76** | +6.19 |
+> | Spider test | 74.71 | 75.03 | 73.31 | **78.20** | +3.49 |
+> | BIRD dev, số execution error | 268 | 209 | 139 | **128** | |
+> | Spider test, số execution error | 173 | 159 | 163 | **84** | |
 >
-> FedExec-SQL cũng cao hơn FedDPO (45.50 và 73.31) và centralized SFT
-> trên dữ liệu gộp của các client (43.29 và 75.03). Gain so với FedAvg
-> SFT giữ được trên bốn cách chia client của BIRD, hai base model khác
-> và bốn tập đánh giá của Spider.
+> FedExec-SQL cao hơn cả centralized SFT trên dữ liệu gộp của các
+> client: gộp gold SQL về một nơi chỉ thêm chưa tới một điểm EX so với
+> FedAvg SFT, còn label từ execution ở client thêm 6.19 và 3.49 điểm.
+> Gain so với FedAvg SFT giữ được trên bốn cách chia client của BIRD,
+> hai base model khác và bốn tập đánh giá của Spider.
+>
+> Ba phân tích em thêm để làm rõ method làm được gì:
+>
+> - Loại lỗi. Phần lớn execution error của FedAvg SFT là query gắn một
+>   column có trong schema vào sai table hoặc alias: 220 trên 268 ở BIRD
+>   dev, 153 trên 173 ở Spider test. FedExec-SQL hạ xuống 91 và 46.
+> - So với FedDPO. FedDPO thiếu hai thứ so với FedExec-SQL: NLL term và
+>   việc tạo lại pair cùng reference mỗi round. Bảng dưới là EX khi có
+>   từng thứ. Trên BIRD dev hai phần cộng lại (2.61 + 0.65 = 3.26);
+>   trên Spider test riêng mỗi phần đã lấy lại phần lớn khoảng cách.
+>
+>   | NLL term | Tạo lại pair và reference | BIRD dev | Spider test |
+>   |---|---|---|---|
+>   | không | không (FedDPO) | 45.50 | 73.31 |
+>   | có | không | 46.15 | 78.02 |
+>   | không | có | 48.11 | 76.85 |
+>   | có | có (FedExec-SQL) | **48.76** | **78.20** |
+>
+> - Update của các client. Sau hai round FedAvg SFT, update của các
+>   client gần như không còn hướng chung (cosine trung bình từng cặp
+>   khoảng 0.01). Ở preference round đầu, preference term đưa nó lên
+>   0.31 trên BIRD và 0.27 trên Spider; chỉ train NLL trên sample đúng
+>   thì vẫn ở 0.08 và 0.04.
 >
 > Bản v2 theo outline của thầy ở các điểm sau:
 >
@@ -164,11 +189,12 @@ Tiêu đề: FedExec-SQL v2: bản thảo đầy đủ và những chỗ khác o
 >    vào global model của round, nên không viết được thành một objective
 >    cố định. Mỗi client giữ nhiều database chứ không phải một.
 > 3. Contributions. Em gộp thành ba: (1) nguồn supervision mới là label
->    từ kết quả thực thi mà chỉ client tính được, (2) framework
->    FedExec-SQL (warm-up, rồi các preference round tạo lại pair và lấy
->    global model của round làm reference), (3) đánh giá thực nghiệm.
->    Communication không đổi so với FedAvg SFT nên em không nêu
->    "communication efficiency" là một đóng góp.
+>    từ kết quả thực thi mà chỉ client tính được, (2) lịch train
+>    federated: warm-up, rồi mỗi communication round mọi client tạo lại
+>    pair từ global model server vừa gửi và lấy chính model đó làm
+>    reference chung, (3) đánh giá thực nghiệm. Communication không đổi
+>    so với FedAvg SFT nên em không nêu "communication efficiency" là
+>    một đóng góp.
 > 4. Research gap về "naive aggregation" và challenge về client
 >    heterogeneity em không nêu ở Introduction, vì phương pháp dùng
 >    FedAvg theo số pair và không giải riêng hai vấn đề này. Em đo ảnh
@@ -194,33 +220,57 @@ Tiêu đề: FedExec-SQL v2: bản thảo đầy đủ và những chỗ khác o
 >    vì hình đó chưa có warm-up round, ghi "DPO + SFT", và có một ô đánh
 >    dấu đúng ở một kết quả sai.
 >
-> Ba điểm em muốn xin ý kiến thầy trước khi nộp:
+> Bốn điểm em muốn xin ý kiến thầy trước khi nộp:
 >
 > 1. Tính mới. Bước local của một preference round (sample từ model,
 >    label bằng execution, train với DPO cộng NLL trên sample đúng) trùng
->    với bài CodeLutra (Tao et al., arXiv 2411.05199), bài đó làm ở dạng
->    centralized. Vì vậy em không nêu cơ chế dựng preference pair là
->    đóng góp riêng (contribution 2 trong outline). Bài ghi nhận công
->    trình đó ở Related work và đặt đóng góp ở phần federated: label
->    tính tại client trên database mà server không thấy, warm-up bằng
->    FedAvg SFT, và ở mỗi round mọi client sample lại từ global model
->    của round rồi lấy chính nó làm reference. Em chưa tìm thấy method
->    federated nào train Text-to-SQL bằng execution ở client. Thầy thấy
->    định vị như vậy đã đủ chưa, hay nên nhấn điểm khác?
+>    với bài CodeLutra (Tao et al., arXiv 2411.05199), bài đó làm ở một
+>    site. Việc tạo lại pair từ model hiện tại ở mỗi vòng lặp cũng đã có
+>    ở các bài centralized. Bài ghi nhận các công trình đó ở Related
+>    work và đặt đóng góp ở phần federated: label tính tại client trên
+>    database mà server không thấy; warm-up bằng FedAvg SFT; communication
+>    round là đơn vị tạo lại pair, và global model của round là reference
+>    chung của mọi client, trong khi federated DPO đã công bố giữ một
+>    preference dataset và một reference cho mọi round. Em đã cite thêm
+>    ba bài gần: FedAgent và Fed-SE (federated, client tự sinh và tự
+>    đánh giá trên agent task, không phải Text-to-SQL, không dùng
+>    preference pair) và PLUM (preference pair từ execution cho code, ở
+>    một site). Em chưa tìm thấy method federated nào train Text-to-SQL
+>    bằng execution ở client. Thầy thấy định vị và mức ghi nhận như vậy
+>    đã đủ chưa, hay nên nhấn điểm khác?
 > 2. Training seed. Mọi số trong bài là của seed 0. Em đã chạy thêm
 >    seed 1 cho hai hàng chính trên BIRD: FedAvg SFT 44.65, FedExec-SQL
 >    48.83, chênh +4.18 (seed 0 là 42.57 và 48.76, chênh +6.19). Kết quả
 >    của FedExec-SQL gần như không đổi, còn baseline lệch khoảng 2 điểm.
->    Seed 2 đang chạy. Em xin ý kiến thầy: nên báo trung bình ba seed
->    cho hai hàng chính, hay giữ seed 0 ở các bảng và in thêm bảng theo
->    seed ở Supplementary?
-> 3. Quy mô thực nghiệm. Bài dùng 5 đến 10 client, mọi client tham gia
+>    Seed 2 đang chạy (FedAvg SFT 43.68; FedExec-SQL còn một round). Em
+>    xin ý kiến thầy: nên báo trung bình ba seed cho hai hàng chính, hay
+>    giữ seed 0 ở các bảng và in thêm bảng theo seed ở Supplementary?
+> 3. Execution filter lúc inference. Vì phần lớn gain là bớt execution
+>    error, em đã thử cho cả hai model một bộ lọc không cần train: câu
+>    nào query greedy không chạy được thì lấy sample đầu tiên chạy được
+>    trong 10 sample (không dùng gold SQL). Kết quả (EX, %):
+>
+>    | | FedAvg SFT | FedExec-SQL | Chênh lệch |
+>    |---|---|---|---|
+>    | BIRD dev, greedy | 42.57 | **48.76** | +6.19 |
+>    | BIRD dev, có filter | 46.74 | **50.59** | +3.85 |
+>    | Spider test, greedy | 74.71 | **78.20** | +3.49 |
+>    | Spider test, có filter | 78.25 | **79.69** | +1.44 |
+>
+>    Filter đưa FedAvg SFT lên ngang FedExec-SQL không filter trên Spider
+>    test (78.25 so với 78.20) và lấy lại 4.17 trên 6.19 điểm ở BIRD dev.
+>    Khi cả hai cùng có filter, FedExec-SQL vẫn cao hơn trên cả hai
+>    benchmark (exact McNemar chưa hiệu chỉnh: p = 2.9e-5 và p = 0.034).
+>    Hiện bài so sánh output greedy và không in các hàng này; em giữ
+>    chúng để trả lời reviewer. Thầy thấy nên đưa vào bài (ví dụ một bảng
+>    ở Supplementary) hay để như vậy?
+> 4. Quy mô thực nghiệm. Bài dùng 5 đến 10 client, mọi client tham gia
 >    mọi round, 4 round (2 warm-up và 2 preference round). Em đang chạy
->    thêm một kiểm tra: bật bộ lọc execution lúc inference (query lỗi
->    thì sinh lại) cho cả FedAvg SFT và FedExec-SQL, vì một nửa số câu
->    FedExec-SQL thắng trên BIRD là câu FedAvg SFT bị execution error.
->    Thầy thấy có cần thêm thực nghiệm nào về quy mô federated (thêm
->    client, partial participation, thêm round) trước khi nộp không?
+>    thêm round thứ 5 trên BIRD cho cả FedAvg SFT và FedExec-SQL: năm
+>    round FedAvg SFT tốn GPU time gần bằng bốn round của FedExec-SQL,
+>    nên đó là phép so ở cùng mức tính toán. Thầy thấy có cần thêm thực
+>    nghiệm nào về quy mô federated (thêm client, partial participation)
+>    trước khi nộp không?
 >
 > Nếu thầy muốn giữ đúng outline ở điểm nào, em sẽ sửa theo.
 >
