@@ -92,6 +92,15 @@ repeated sentences in 4.5, 5.2, 5.4 and the caption of Fig. 2. Not
 touched: the Introduction, the equations, the RQ list, Sections 7 and
 8. Details in `LAB_LOG.md`.
 
+Second round, same day: 679 to 662 numbered lines (22.3 pages by lines,
+the print still has 23). Repeated sentences and sentences that only
+announce another section are cut; the gold SQL pairing test moves to
+Section S5. The owner's criterion: a cut must not lower the novelty,
+the part that is specific to federation against the centralized papers,
+or the results. Kept for that reason: the federated design sentence of
+contribution 2, the per-client analysis and the agreement of 6.2.2, the
+per-client sentence of 7.1, Table 6.
+
 Every section opens with a short lead-in paragraph before its first
 subsection.
 
@@ -545,8 +554,7 @@ with Algorithm 1.
 - 4.2.1 Warm-up round. It is the FedAvg SFT round of 3.2. Why it is
   needed: a pair needs a correct sample; with samples from the
   pretrained model, 4,035 of 9,428 BIRD questions have no correct
-  sample, and after 2 warm-up rounds 2,698 remain. T_w = 0 still runs;
-  the result is in 6.3.
+  sample, and after 2 warm-up rounds 2,698 remain.
 - 4.3.1 Sampling. A client samples N queries per question from the
   round's global model, temperature 1, at most 256 tokens. Why from the
   current global model: the errors found are the errors the model is
@@ -814,10 +822,9 @@ earlier steps listed numbers, and the text read as tables read aloud.
   three Spider sets with a suite (by 3.20 to 5.11 points). EX on Spider
   test is level across 0, 2 and 3 warm-up rounds: one clause, pointing
   to Table S8; no set is named on which EX is higher without warm-up
-  (Table 4 prints those cells). Pairing the gold SQL with an incorrect
-  sample for questions without a correct sample, in place of warm-up,
-  gives a lower EX than pairs from samples alone (39.24 against 41.85
-  after one preference round from the pretrained model, Table S8). The
+  (Table 4 prints those cells). The test that pairs the gold SQL with an incorrect
+  sample for questions without a correct sample (39.24 against 41.85,
+  B8) is in Section S5 since 2026-12-09, not in the main paper. The
   paragraph on the structure of the queries the test suite rejects (the
   former step 6.3.2.1) moves to Section S5. Uses B5, B8.
 - 6.3.3 The two loss terms, after 4 rounds. Without the preference term
@@ -858,9 +865,7 @@ earlier steps listed numbers, and the text read as tables read aloud.
   CPU. GPU time over 4 rounds rises by 27% on BIRD and 12% on Spider.
   Execution labeling takes 65.6 and 1.1 minutes per client over the two
   preference rounds and is reported apart. On BIRD some queries run up
-  to the time limit of the evaluation, and they set the labeling time; in
-  the first preference round two of the five clients account for 70% of
-  it. A fifth FedAvg SFT round on Spider
+  to the time limit of the evaluation, and they set the labeling time. A fifth FedAvg SFT round on Spider
   costs more GPU time than the method and stays 4.28 points below it.
   Per-round values are in Table S5. Uses E2.
 
@@ -879,8 +884,7 @@ Must keep:
   qualifier. A float or a supplementary item is pointed to once per
   finding (the table or the section, not both), in parentheses after
   the finding, and a pointer is never the last sentence of a paragraph.
-- 6.3.2 tells the gold-SQL pairs in two sentences (the alternative that
-  was tested, then its result); 6.3.4 gives the Spider test difference
+- 6.3.4 gives the Spider test difference
   as a number; 6.4.2 says where labeling runs and how long it takes
   (the caption of Table 6 says that the two times are not added).
 - A null or unfavourable result is one clause, once, in its own

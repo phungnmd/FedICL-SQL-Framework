@@ -80,6 +80,14 @@ gian FedAvg SFT) rời bài chính; vài câu lặp ở 4.5, 5.2, 5.4 và captio
 Fig. 2. Không đụng: Introduction, phương trình, list RQ, Section 7 và 8.
 Chi tiết ở `LAB_LOG.md`.
 
+Đợt hai cùng ngày: 679 xuống 662 dòng đánh số (22,3 trang tính theo
+dòng, bản in vẫn 23 trang). Cắt câu lặp và câu chỉ để dẫn sang section
+khác; phép thử gold SQL pair sang Section S5. Tiêu chí của owner: một
+chỗ cắt không được làm giảm novelty, phần riêng của federated so với
+các bài centralized, hay kết quả. Vì vậy giữ: câu thiết kế federated ở
+contribution 2, phân tích theo client và độ đồng thuận ở 6.2.2, câu
+theo client ở 7.1, Table 6.
+
 Mọi section mở bằng một đoạn dẫn ngắn trước subsection đầu tiên.
 
 ## 2. Problem formulation (3.1)
@@ -490,7 +498,7 @@ Algorithm 1.
 - 4.2.1 Warm-up round. Là round FedAvg SFT của 3.2. Vì sao cần: một
   pair cần một sample correct; sample từ pretrained model thì 4,035
   trong 9,428 câu hỏi BIRD không có sample correct nào, sau 2 warm-up
-  round còn 2,698. T_w = 0 vẫn chạy được, kết quả ở 6.3.
+  round còn 2,698.
 - 4.3.1 Sampling. Client sample N query cho mỗi câu hỏi từ global model
   của round, temperature 1, tối đa 256 token. Vì sao từ global model
   hiện tại: lỗi tìm được là lỗi model đang mắc. Ví dụ: 10 sample của
@@ -734,10 +742,9 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
   trên BIRD dev thấp hơn 3.06 điểm, và TS thấp hơn trên cả ba tập
   Spider có suite (3.20 đến 5.11 điểm). EX trên Spider test ngang nhau
   với 0, 2 và 3 warm-up round: một vế, trỏ Table S8; không kể tên tập
-  nào có EX cao hơn khi bỏ warm-up (Table 4 in các ô đó). Ghép gold SQL
-  với sample incorrect cho câu hỏi không có sample correct, thay cho
-  warm-up, cho EX thấp hơn pair chỉ từ sample (39.24 so với 41.85 sau
-  một preference round từ pretrained model, Table S8). Đoạn về cấu trúc
+  nào có EX cao hơn khi bỏ warm-up (Table 4 in các ô đó). Phép thử ghép gold SQL
+  với sample incorrect cho câu hỏi không có sample correct (39.24 so với
+  41.85, B8) nằm ở Section S5 từ 2026-12-09, không ở bài chính. Đoạn về cấu trúc
   query bị test suite loại (bước 6.3.2.1 cũ) chuyển sang Section S5.
   Dùng B5, B8.
 - 6.3.3 Hai loss term, sau 4 round. Bỏ preference term thì EX thấp hơn
@@ -775,8 +782,7 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
   4 round tăng 27% trên BIRD và 12% trên Spider. Execution labeling mất
   65.6 và 1.1 phút mỗi client qua hai preference round, báo riêng.
   Trên BIRD một số query chạy tới time limit của evaluation, và chúng
-  quyết định thời gian labeling; ở preference round đầu, hai trong năm
-  client chiếm 70% thời gian. Round thứ năm của FedAvg SFT trên Spider tốn GPU
+  quyết định thời gian labeling. Round thứ năm của FedAvg SFT trên Spider tốn GPU
   time hơn method mà vẫn thấp hơn 4.28 điểm. Số từng round ở Table S5.
   Dùng E2.
 
@@ -795,8 +801,7 @@ Phải giữ:
   mục của Supplementary được trỏ một lần cho mỗi phát hiện (bảng hoặc
   section, không cả hai), trong ngoặc sau phát hiện, và pointer không
   bao giờ là câu cuối đoạn.
-- 6.3.2 kể phép thử gold SQL pair trong hai câu (lựa chọn được thử, rồi
-  kết quả); 6.3.4 đọc Spider test qua bốn tổ hợp của NLL term và việc
+- 6.3.4 đọc Spider test qua bốn tổ hợp của NLL term và việc
   làm mới (B10);
   6.4.2 nói labeling chạy ở đâu và mất bao lâu (caption của Table 6 đã
   nói hai loại thời gian không cộng).

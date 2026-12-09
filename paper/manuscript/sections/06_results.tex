@@ -21,8 +21,7 @@ improves on FedAvg SFT by
 \gap{spider}{fedavg}{4}{k2}{4} on Spider test, with a gain at every
 difficulty level (Table~\ref{tab:main}). Across \fact{seeds.n} training
 seeds on BIRD dev, the gain over FedAvg SFT ranges from
-\fact{seeds.gap.min} to \fact{seeds.gap.max} EX points and is significant
-at each seed (Holm-adjusted tests, Table~\ref{tab:tests}). EX varies less
+\fact{seeds.gap.min} to \fact{seeds.gap.max} EX points. EX varies less
 across seeds for \method{}, with a sample standard deviation of
 \fact{seeds.k2.sd} EX points compared with \fact{seeds.fedavg.sd} for
 FedAvg SFT (Table~\ref{tab:seeds}).
@@ -32,9 +31,9 @@ round's pairs trails \method{} by \gap{bird}{k2}{4}{feddpo}{4} EX points
 on BIRD dev and \gap{spider}{k2}{4}{feddpo}{4} on Spider test.
 On Spider test, \method{} gains EX in the first preference round, while
 FedDPO drops below the EX of the shared warm-up adapter
-(Fig.~\ref{fig:rounds}, Section~\ref{sec:ablation}). The overall EX
-gains of \method{} against these baselines are significant at the
-\fact{test.alpha} level (Holm-adjusted exact McNemar test,
+(Fig.~\ref{fig:rounds}, Section~\ref{sec:ablation}). The gain at each
+training seed on BIRD dev and the overall EX gains over these baselines
+are significant at the \fact{test.alpha} level (Holm-adjusted exact McNemar test,
 Table~\ref{tab:tests} of the Supplementary Materials).
 
 %% P 6.1.2
@@ -99,9 +98,7 @@ partitions range from \gap{bird}{fedavg_a05}{4}{k2_a05}{4} to
 \gap{bird}{fedavg}{4}{k2}{4} EX points (Table~\ref{tab:federated}, left).
 
 %% P 6.2.2
-Execution errors account for most incorrect samples in the first
-preference round on both training sets (Table~\ref{tab:labels}). In the
-second preference round, every client in the main BIRD and Spider
+In the second preference round, every client in the main BIRD and Spider
 partitions draws a higher share of correct samples and a lower share
 of execution errors than in the first. For every client, both
 shifts are larger than after a round without the preference term
@@ -187,12 +184,6 @@ but more matches of the gold result depend on the
 rows in a particular database and fail when the rows change
 (Sections~\ref{sec:metrics} and~\ref{sup:rounds}).
 
-%% P 6.3.2
-Pairing the model's samples alone improves BIRD dev EX by
-\gap{bird}{k0}{1}{k0gold}{1} points over the gold SQL pairing variant
-after one preference round from the pretrained model
-(Section~\ref{sec:warmup}, Table~\ref{tab:schedules}).
-
 %% P 6.3.3
 The preference term improves EX by \gap{bird}{k2}{4}{rft}{4} points on
 BIRD dev and \gap{spider}{k2}{4}{rft}{4} on Spider test over learning
@@ -265,9 +256,6 @@ takes an average of \fact{cost.bird.k2.label_client} minutes per
 client on BIRD and \fact{cost.spider.k2.label_client} minutes on
 Spider over the \setting{rounds.pref} preference rounds.
 Queries that reach the evaluation
-time limit dominate this time on BIRD. Two of the
-\fact{split.bird.a0.1.k5.clients} clients account for
-\fact{probe.bird.top2_time_pct}\% of the first preference round's
-labeling time. On Spider, adding a fifth round to FedAvg SFT takes
-its total GPU time above that of \method{} while its EX remains
+time limit dominate this time on BIRD. On Spider, adding a fifth round
+to FedAvg SFT takes its total GPU time above that of \method{} while its EX remains
 \gap{spider}{fedavg}{5}{k2}{4} points lower.

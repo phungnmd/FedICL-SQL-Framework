@@ -43,8 +43,7 @@ execution rewards with terms for format, syntax, or partial
 credit~\cite{papicchio2025think2sql,yao2026arctic,pourreza2025reasoningsql}.
 For SQL dialects beyond SQLite, ExeSQL combines iterative generation,
 execution-based filtering, and preference-based
-training~\cite{zhang2025exesql}. These approaches train centrally. We return
-to execution-based preference training in Section~\ref{sec:rel-pref}.
+training~\cite{zhang2025exesql}. These approaches train centrally.
 
 \subsection{Federated fine-tuning of language models}\label{sec:rel-fed}
 
@@ -115,9 +114,9 @@ training only for models that learn from human preferences to choose
 between two responses. The server trains the language model centrally
 with DPO on pairs generated once~\cite{wu2025fedbiscuit}.
 Federated reinforcement learning does use correctness rewards for
-verifiable tasks. With GRPO, PubSwap studies math and medical
-benchmarks~\cite{nayak2026pubswap}, and Fed-GRPO studies math and code
-benchmarks~\cite{guo2026fedgrpo}. On agent tasks, FedAgent rolls out the
+verifiable tasks. PubSwap~\cite{nayak2026pubswap} and
+Fed-GRPO~\cite{guo2026fedgrpo} both use GRPO with correctness rewards.
+On agent tasks, FedAgent rolls out the
 current policy in client environments and trains with GRPO or proximal
 policy optimization~\cite{chen2026fedagent}, while Fed-SE fits only
 successful trajectories from each client's current policy by maximum

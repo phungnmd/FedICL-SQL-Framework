@@ -58,8 +58,7 @@ because its database and execution results stay on site. Early in
 training, the model generates no correct sample for many questions, so
 those questions yield no pairs. Keeping the pairs and reference model
 fixed as in FedDPO would tie training to an earlier global model as
-the shared model changes. These difficulties motivate the design of
-the training rounds in Section~\ref{sec:overview}.
+the shared model changes.
 
 \begin{figure}[!t]
 \centering
@@ -112,9 +111,8 @@ the weight for averaging.
 We make three contributions.
 \begin{itemize}
 \item \textbf{Client-side execution supervision.} We train on labels that
-only the client holding the database can compute, since the database and
-execution results stay at that client. To our knowledge, \method{} is the
-first federated Text-to-SQL method to train on such labels
+only the client holding the database can compute. To our knowledge,
+\method{} is the first federated Text-to-SQL method to train on such labels
 (Sections~\ref{sec:positioning} and~\ref{sec:labeling}).
 \item \textbf{Federated preference rounds.} We design a federated schedule
 that starts with FedAvg SFT warm-up and uses each subsequent communication

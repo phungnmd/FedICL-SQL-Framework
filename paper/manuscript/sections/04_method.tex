@@ -31,11 +31,8 @@ labeling. The client runs four steps locally (Fig.~\ref{fig:overview}).
 It samples queries (Section~\ref{sec:sampling}), executes them and the
 gold SQL (Section~\ref{sec:labeling}), pairs samples with different
 labels (Section~\ref{sec:pairs}), and trains with a DPO term and an NLL
-term (Section~\ref{sec:objective}). Building pairs on site keeps
-execution results local. Drawing them afresh and using
-$\pi_{\theta^{t-1}}$ as the reference ties both the pairs and the loss
-to the current global model. The client samples and executes at the start
-of the round, then trains on fixed pairs without further database access,
+term (Section~\ref{sec:objective}). The client samples and executes at the
+start of the round, then trains on fixed pairs without further database access,
 whereas GRPO with execution rewards samples a group of outputs per prompt
 during training and scores each by
 execution~\cite{yao2026arctic,pourreza2025reasoningsql}. By default, we use
@@ -56,11 +53,7 @@ least one sample judged correct or incorrect under the execution rules
 (Section~\ref{sec:labeling}), the number with no correct sample drops from
 \fact{warmup.bird.k0.no_correct} for the pretrained model to
 \fact{warmup.bird.k2.no_correct} after \setting{rounds.warmup}~warm-up
-rounds. The adapter initially applies a zero update, so when $T_w = 0$
-the preference rounds start directly from the pretrained model.
-Section~\ref{sec:ablation} compares warm-up schedules and tests an
-alternative that pairs the gold SQL with an incorrect sample when a
-question yields no correct sample.
+rounds.
 
 \subsection{Sampling from the global model}\label{sec:sampling}
 
@@ -242,8 +235,6 @@ by its share of the training examples, using
 $p_k^{t} = n_k / \sum_{j=1}^{K} n_j$ in warm-up
 and $p_k^{t} = \lvert\mathcal{P}_k^{t}\rvert /
 \sum_{j=1}^{K} \lvert\mathcal{P}_j^{t}\rvert$ in preference rounds.
-Section~\ref{sec:breadth} compares the preference-round rule with
-weighting by the number of questions and with equal weights.
 
 %% P 4.7.2
 The upload is the same size as in FedAvg SFT, one adapter and one

@@ -80,9 +80,8 @@ epochs on the pooled client data.
 et al.\ use for federated Text-to-SQL~\cite{zhang2023fl4sp}, trains for $T$
 rounds. Its first $T_w$ rounds serve as the warm-up of \method{}, and the
 two methods continue from the same adapter at that point. On Spider, we
-also run a fifth round of FedAvg SFT (Section~\ref{sec:main} and
-Table~\ref{tab:rounds} in Section~\ref{sup:rounds} of the Supplementary
-Materials). \textit{FedProx SFT}~\cite{li2020fedprox} penalizes departures
+also run a fifth round of FedAvg SFT (Section~\ref{sec:main}).
+\textit{FedProx SFT}~\cite{li2020fedprox} penalizes departures
 from the global adapter during local training. We evaluate it on the
 main non-IID partition of BIRD, using the OpenFedLLM code default
 $\mu = {}$\setting{fedprox.mu} for the penalty coefficient~\cite{ye2024openfedllm}.
@@ -148,8 +147,7 @@ preference rounds. In preference rounds, $N$, sampling temperature,
 $\beta$, learning rate, pairs per update, local epochs, and weight
 decay follow CodeLutra~\cite{tao2024codelutra}. We set the number of
 pairs per question to $M = {}$\setting{pref.pairs}.
-Section~\ref{sec:method} gives the remaining round, sampling, and
-objective values, and Tables~\ref{tab:settings} and~\ref{tab:settings-2}
+Tables~\ref{tab:settings} and~\ref{tab:settings-2}
 in Section~\ref{sup:settings} give the remaining training settings.
 
 %% P 5.5.3

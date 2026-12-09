@@ -4,6 +4,34 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: second trim round; what a cut may not touch
+
+- Owner: aim for 21 pages by cutting wordy text of little value;
+  CodeLutra and the advisor's sample paper are much shorter. Measured
+  (same count, body with floats and captions): sample paper 6,047
+  words on 13 two-column pages, about 16 in the CMC template; ours
+  8,956. The gap is in setup and results (1,518 against 3,441), related
+  work (440 against 1,057) and the Introduction (843 against 1,318).
+  CodeLutra: 4,360 words of prose against our 6,880; its setup points
+  to an appendix and it has no federation, discussion or RQ list.
+- Owner's criterion for any further cut: it must not lower the novelty,
+  the part specific to federation against CodeLutra, or the results.
+- Done (Codex, one session, `cold_reviews/2026-12-09_trim2_prompt.md`):
+  repeated sentences and announcements of later sections in 1, 2.2,
+  2.4, 4.1, 4.2, 4.7, 5.3, 5.5, 6.1, 6.2, 6.4, 7.3; the gold SQL
+  pairing test (B8) is stated in Section S5 only. 679 to 662 numbered
+  lines: 22.3 pages by lines, the print still has 23 (13 lines of
+  references on the last page). Lint 0 STOP.
+- Reverted after the owner's criterion, both cut by the main session's
+  own prompt: the sentence of contribution 2 that the broadcast model
+  is the source of samples and the common reference, and the per-client
+  sentence of 7.1.
+- Main session's assessment: what remains to cut without touching
+  novelty, the federated analyses or results is about 30 lines, all of
+  it form the advisor asked for (Eq. 6, 7 and 11, the RQ list, the
+  roadmap); that gives 22 printed pages, not 21. 21 needs the federated
+  analyses of 6.2.2, Table 6 or references. Not done.
+
 ## 2026-12-09: trim of the main paper, 24 to 23 pages
 
 - Owner asked what could be cut without lowering quality, then to do

@@ -71,9 +71,13 @@ coincides with the first preference round of FedDPO.}\label{tab:ablation-earlier
 \input{generated/tab_ablation_earlier}
 \end{table}
 
-Table~\ref{tab:schedules} gives EX for the warm-up schedules and for
-the two pairing rules tested without warm-up
-(Section~\ref{sec:ablation} of the main paper).
+Table~\ref{tab:schedules} gives EX for the warm-up schedules
+(Section~\ref{sec:ablation} of the main paper) and the two pairing rules
+tested without warm-up. After one preference round from the pretrained
+model, with the same samples and labels, EX on BIRD dev is
+\gap{bird}{k0}{1}{k0gold}{1} points higher when pairs use the model's
+samples alone than when they also pair the gold SQL query with an
+incorrect sample for questions with no correct sample.
 
 \begin{table}[!ht]
 \centering
