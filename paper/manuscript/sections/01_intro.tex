@@ -12,7 +12,10 @@ usable Text-to-SQL accuracy~\cite{sheng2025slmsql}. The challenge is that
 each organization has few annotated questions, and confidentiality
 prevents pooling them. In federated Text-to-SQL, the organizations train a
 shared model by exchanging model updates while keeping their questions
-and databases on premises~\cite{mcmahan2017fedavg}.
+and databases on premises~\cite{mcmahan2017fedavg}. Because each
+organization holds its own databases, the clients' data differ in
+schemas and in question difficulty, and a federated method has to
+remain effective under this heterogeneity.
 
 %% P 1.2
 In supervised fine-tuning (SFT) with federated averaging (FedAvg), each
