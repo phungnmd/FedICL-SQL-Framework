@@ -48,7 +48,7 @@ pair. Warm-up therefore runs FedAvg SFT on the gold SQL
 \setting{model}, we sample queries for all
 \fact{cost.bird.pref1.questions} BIRD training questions across the five
 clients. Among questions with at least one sample that can be labeled
-under the execution rules, \fact{warmup.bird.k0.no_correct} yield no
+(Section~\ref{sec:labeling}), \fact{warmup.bird.k0.no_correct} yield no
 correct sample with the pretrained model. That count falls to
 \fact{warmup.bird.k2.no_correct} after \setting{rounds.warmup}~warm-up
 rounds.
@@ -73,10 +73,11 @@ The gold result $\mathrm{exec}(y^\star,d)$ gives the client a target
 against which to compare the result of a sampled query. For samples
 that finish without truncation, the client attempts to extract the SQL
 and execute it on the read-only database $d$. A sample is correct if
-the two results match under the benchmark's EX rule. A runtime failure,
-a timeout, or a failure to extract SQL gives an incorrect label, as
-does a query that runs and returns a different result
-(Fig.~\ref{fig:idea}).
+the two results match under the benchmark's EX rule. The client records
+an execution error if SQL extraction fails, the query fails to run, or
+it times out. These samples receive an incorrect label, as do samples
+that execute successfully and return a result different from the gold
+result (Fig.~\ref{fig:idea}).
 
 %% P 4.4.1
 The client leaves truncated samples unlabeled. If the gold SQL fails

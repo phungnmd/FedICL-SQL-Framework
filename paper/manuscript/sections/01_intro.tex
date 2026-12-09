@@ -25,9 +25,10 @@ SFT improves execution accuracy (EX) by less than one point over FedAvg
 SFT on either benchmark. On BIRD dev, \nerr{bird}{fedavg}{4} of
 \fact{questions.bird} predictions still fail to execute after
 \setting{rounds.total} rounds of FedAvg SFT with \setting{model}. These
-failures motivate a source of supervision already available at each
-client. By executing both the model's queries and the gold SQL locally,
-the client can check which predictions return the expected answer.
+remaining failures and the small gain from pooling gold SQL motivate
+looking for a different training signal in the clients' databases. By
+executing both the model's queries and the gold SQL locally, each client
+can check which predictions return the expected answer.
 
 %% P 1.3
 At a single site, execution can guide Text-to-SQL at inference by
@@ -98,7 +99,7 @@ that starts with FedAvg SFT warm-up and renews the pairs and reference
 at each subsequent communication round. The broadcast model supplies
 the samples and common reference for all clients. Warm-up and round-wise
 renewal each improve EX in the corresponding BIRD dev ablation.
-\item \textbf{Accuracy and cost.} After \setting{rounds.total} rounds,
+\item \textbf{Accuracy and communication.} After \setting{rounds.total} rounds,
 the EX gain over FedAvg SFT is \fact{seeds.gap.mean} points on BIRD dev,
 averaged over \fact{seeds.n} training seeds, and
 \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. \method{} produces
@@ -115,6 +116,6 @@ across client partitions, base models, and Spider evaluation sets.
 %% P 1.6
 Sections~\ref{sec:related} and~\ref{sec:preliminaries} review related work
 and formulate the problem. Section~\ref{sec:method} presents the
-framework, Sections~\ref{sec:setup} and~\ref{sec:results} describe the
-experiments, and Sections~\ref{sec:discussion} and~\ref{sec:conclusion}
-discuss the findings.
+framework. Sections~\ref{sec:setup} and~\ref{sec:results} describe the
+experiments. Section~\ref{sec:discussion} interprets the findings, and
+Section~\ref{sec:conclusion} concludes the paper.

@@ -11,12 +11,12 @@ propose \method{}, a federated learning
 framework that uses these checks for preference training. After warm-up
 rounds of federated averaging (FedAvg) SFT, clients sample fresh queries
 from the broadcast global model in each preference round. A client
-executes the queries on its database and pairs correct and incorrect
-samples for qualifying questions with both labels. Direct preference
-optimization (DPO) favors the correct sample over the incorrect one,
-with the broadcast model held fixed as the common reference for the
-round. A separate loss term encourages higher likelihood for the
-correct sample. Each updating
+executes the queries locally and pairs correct and incorrect samples for
+the same question when both are available and the database contains
+rows. Direct preference optimization (DPO) favors the correct sample
+over the incorrect one, with the broadcast model held fixed as the
+common reference for the round. A separate loss term encourages higher
+likelihood for the correct sample. Each updating
 client uploads one low-rank adapter and a training-example count,
 keeping each upload at the FedAvg SFT volume. After \setting{rounds.total}
 rounds with \setting{model}, \method{} improves execution accuracy over

@@ -61,10 +61,10 @@ models~\cite{huang2026lesft}.
 In federated Text-to-SQL, Zhang et al.~\cite{zhang2023fl4sp} assign eight
 single-domain datasets to eight clients and fine-tune T5-base on local
 gold SQL. They study FedAvg, FedOPT, and FedProx with loss-reduction
-reweighting and evaluate by exact string match. The local database
-therefore remains available as an additional source of supervision. We
-study execution-based supervision for small language models and evaluate
-them by execution accuracy on cross-domain BIRD and Spider.
+reweighting and evaluate by exact string match. We study how execution
+results from local databases can supervise the training of small
+language models and evaluate them by execution accuracy on cross-domain
+BIRD and Spider.
 
 \subsection{Preference optimization}\label{sec:rel-pref}
 

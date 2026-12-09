@@ -10,11 +10,11 @@ DPO loss used in the training procedure.
 
 %% P 3.1.1
 Each of the $K$ clients holds a local training set. At client $k$,
-the set $\mathcal{D}_k$ contains $n_k$ triples $(q, d, y^\star)$, where
-$q$ is a question about a local database $d$ and $y^\star$ is its
-required gold SQL query. A client can hold multiple databases, and all
-training data remain local. The prompt $x$ combines the question with
-a textual representation of the database and any evidence supplied by
+the set $\mathcal{D}_k$ contains $n_k$ triples $(q, d, y^\star)$, each
+with a question $q$ about a local database $d$ and its annotated query
+$y^\star$, called the gold SQL. A client can hold multiple databases,
+and all training data remain local. The prompt $x$ combines the question
+with a textual representation of the database and any evidence supplied by
 the benchmark, such as the evidence field in BIRD. We use the same
 prompt format for training, sampling, and evaluation. The shared model
 $\pi_\theta$ consists of a frozen pretrained model and a LoRA adapter
@@ -22,8 +22,8 @@ $\theta$. The adapter is the only part of the model that clients train
 and communicate.
 
 %% P 3.1.2
-Correctness depends on the result returned by the predicted SQL on the
-database in the question. Let $\mathrm{exec}(y,d)$ be the execution
+To judge correctness, we compare the predicted and gold SQL results on
+the same database $d$. Let $\mathrm{exec}(y,d)$ be the execution
 result of SQL query $y$ on $d$, and let $\hat{y}_\theta(x)$ denote the
 decoded output of $\pi_\theta$ on prompt $x$. For a model output $y$,
 $\mathrm{EX}(y, y^\star; d)$ is $1$ when the SQL extracted from $y$

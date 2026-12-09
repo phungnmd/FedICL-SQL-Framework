@@ -22,12 +22,14 @@ show higher EX with warm-up and with renewal of both pairs and the
 reference.
 
 %% P 7.3
-Zhai et al.~\cite{zhai2025excot} report gains in Text-to-SQL execution
-accuracy from training on execution-labeled pairs at one site. On both
-benchmarks in our study, execution supervision at the clients yields a
-larger gain over FedAvg SFT than pooling the gold SQL for centralized
-SFT. On Spider test, federated preference training also approaches the
-EX of the same preference training on pooled client data at one site.
+In a centralized setting, Zhai et al.~\cite{zhai2025excot} report higher
+Text-to-SQL execution accuracy with DPO on pairs of reasoning traces
+labeled by executing each trace's final SQL. We observe an EX gain over
+FedAvg SFT when clients compute execution labels separately and train
+the shared model using those labels. On both benchmarks, this gain is
+larger than the gain from pooling the gold SQL for centralized SFT. On
+Spider test, federated preference training also approaches the EX of
+the same preference training on pooled client data at one site.
 
 %% P 7.4
 The method requires clients to hold gold SQL for each training question

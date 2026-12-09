@@ -160,8 +160,8 @@ At equal total rounds, warm-up improves EX on BIRD dev by
 \gap{bird}{k0}{4}{k2}{4} points (Table~\ref{tab:ablation}) and TS on
 all three Spider sets with an official test suite by
 \tsgap{spiderdev}{k0}{4}{k2}{4} to \tsgap{realistic}{k0}{4}{k2}{4}
-points (Table~\ref{tab:robust}). Without warm-up, more queries match the
-gold result on the original database but fail when the rows change.
+points (Table~\ref{tab:robust}). The gap between EX and TS is larger
+without warm-up on all three of these sets.
 
 %% P 6.3.3
 Using the preference term alongside the NLL term improves EX over
@@ -177,12 +177,11 @@ On BIRD dev, the separate EX gains from pair and reference renewal and
 the NLL term account for the \gap{bird}{k2}{4}{feddpo}{4}-point lead
 over FedDPO after \setting{rounds.total} rounds
 (Tables~\ref{tab:ablation} and~\ref{tab:main}). Renewal adds
-\gap{bird}{k2}{4}{fixed}{4} points with the NLL term and
-\gap{bird}{feddpo}{4}{nonll}{4} without it. The NLL term adds
-\gap{bird}{k2}{4}{nonll}{4} points with renewal and
-\gap{bird}{feddpo}{4}{fixed}{4} with fixed pairs and reference. On Spider
-test, each change alone accounts for
-most of the \gap{spider}{k2}{4}{feddpo}{4}-point EX gap over FedDPO.
+\gap{bird}{k2}{4}{fixed}{4} EX points with or without the NLL term, and
+the NLL term adds \gap{bird}{k2}{4}{nonll}{4} EX points with either
+renewed or fixed pairs and reference. On Spider test, each change alone
+accounts for most of the \gap{spider}{k2}{4}{feddpo}{4}-point EX gap
+over FedDPO.
 The NLL term adds \gap{spider}{feddpo}{4}{fixed}{4} points with fixed
 pairs and reference, and renewal adds \gap{spider}{feddpo}{4}{nonll}{4}
 without the NLL term. Both variants exceed FedAvg SFT\@.
