@@ -248,9 +248,9 @@ deviate.
   sentence that names or cites another paper stays only when the
   reader needs it: credit for an idea (once in the Introduction and
   once where the method states it), or the definition of a baseline,
-  a dataset or a metric. Anything else it tells (where a value, a
-  prompt or a detail of ours came from) is provenance: true, kept in
-  the notes, not printed. A review lists every such sentence and
+  a dataset, a metric or a part of the setup that every row shares
+  (the prompt). Anything else it tells (where a value or a detail of
+  ours came from) is provenance: true, kept in the notes, not printed. A review lists every such sentence and
   sorts it; a rule or an earlier decision that asks for one of them
   is checked by the same test before it is followed.
 - When detail leaves the paper (a cut, a move to the repository), the
