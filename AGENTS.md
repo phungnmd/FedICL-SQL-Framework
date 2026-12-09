@@ -210,6 +210,9 @@ deviate.
   (`??` or `\expect{value}` until a row is committed), a fact row for
   every statement about a cited paper, and no claim beyond its evidence
   and limit in `CLAIMS.md`, which is corrected when it is wrong.
+- A review also reads a section once as a reviewer who looks for
+  sentences to quote against the paper; each one that no claim needs
+  is removed or reshaped.
 - A review reads a section against `checks/`, `CLAIMS.md`, the code and
   the sections and figures already written, terms and symbols alike.
   An instruction, sentence or formula handed to whoever writes the text
@@ -217,21 +220,38 @@ deviate.
   the writer only through the gate of `paper/notes/WRITING_PLAN.md`,
   section 4. The main session does this reading itself; a cold read
   (two independent sessions) runs only when the owner asks for one.
-- The paper argues its case: it leads with what the method does, on the
-  measure where the effect shows. A limit decides which claim is made;
-  it does not become a hedge inside the sentence. Limitations are one
-  short paragraph of scope and future work in the Discussion.
-  Weaknesses are told to the owner, not volunteered in the paper.
+- The paper argues its case and never passes judgment on itself. It
+  leads with what the method does, on the measure where the effect
+  shows. A limit decides which claim is made; it does not become a
+  hedge inside the sentence. Limitations are one short paragraph of
+  scope and future work in the Discussion. Weaknesses are told to the
+  owner, not volunteered in the paper. A sentence that tells the
+  reader how to rate the work is the paper's own verdict, and a
+  reviewer repeats it (the outside review of 2026-12-09 took its
+  limits on novelty from our own sentences). So the text has no word
+  that ranks a prior paper against our method or says ours is like it
+  ("closest", "as in", "similar to", "builds on", "inspired by"), no
+  cost, missing comparison or unfavorable number outside the place
+  that owns it, and no number that no table or figure of the paper
+  carries. The ranking words of these notes ("closest work") are lab
+  words and stay in the notes.
+- Prior work is credited by what is true and can be checked: a
+  citation at the sentence that uses its idea, one neutral description
+  of what that work does, placed among the other works of its line,
+  and, for a setting taken from a paper, the value with the source
+  cited once. Crediting is never left out; rating is never added.
+- When detail leaves the paper (a cut, a move to the repository), the
+  paper still gives what the journal asks of a setup and what a reader
+  needs to repeat the work: the run parameters with their values, how
+  a label, a split or a rating is made, what each row and mark of a
+  float is. A cut is checked against this before it is committed.
 - The text carries nothing of the lab (no note, date, decision, claim
   number, lab word, or account of how a value was chosen) and uses the
   terms and the notation table of `TERMS.md`; a new symbol enters the
   table in the same commit. The federated design is presented as ours;
   the local step, which published centralized work also has, is
   credited by citation where the Introduction names it and at the
-  objective. No sentence labels a prior paper as the closest to the
-  paper's own step or frames the step as "as in" that work (owner,
-  2026-12-09: an outside review took those labels as the paper's own
-  verdict on its novelty). CodeLutra is described once, by what it
-  does, in the related-work subsection on preference optimization
-  (2.4.2), and named once in the implementation subsection for the
-  settings taken from it; Table 1 lists federated methods only.
+  objective. CodeLutra is described once, by what it does, in the
+  related-work subsection on preference optimization (2.4.2), and
+  named once in the implementation subsection for the settings taken
+  from it; Table 1 lists federated methods only.

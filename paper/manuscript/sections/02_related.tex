@@ -5,7 +5,7 @@
 We review how Text-to-SQL methods use execution and how federated
 fine-tuning uses supervision available at the clients. Preference
 optimization connects the two and provides a basis for comparing
-\method{} with the closest federated methods.
+\method{} with federated methods that use other forms of supervision.
 
 \subsection{Text-to-SQL}\label{sec:rel-t2s}
 
@@ -123,7 +123,7 @@ server to rebuild every client's pairs and as their common reference.
 
 \begin{table}[!ht]
 \centering
-\caption{Comparison of \method{} with the closest federated methods by task,
+\caption{Comparison of \method{} with related federated methods by task,
 client supervision, preference pairs, objective, and preference reference
 model. An en dash (--) marks a property that does not apply. Abbreviations:
 DPO, direct preference optimization; GRPO, group relative policy optimization;

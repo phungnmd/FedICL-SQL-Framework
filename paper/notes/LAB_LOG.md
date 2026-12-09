@@ -4,6 +4,34 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: a general rule against the paper rating itself
+
+- Owner passed on a second outside reading of the CodeLutra sentences
+  (same finding: the paper's own labels hand the reviewer "CodeLutra
+  plus FedAvg") and asked for a generic rule for agents so that it does
+  not recur. Cause found by the main session: the rule in `AGENTS.md`
+  told the writer to credit the step "in neutral words (as in)", and
+  the notes call CodeLutra "the closest work"; the writer copied both.
+- `AGENTS.md`, Writing, now says in general terms: the paper never
+  passes judgment on itself (no word that ranks prior work against the
+  method or says the method is like it; no cost, missing comparison or
+  unfavorable number outside the place that owns it; no number without
+  a table or figure); prior work is credited by a citation at the
+  sentence, one neutral description among the works of its line, and a
+  taken setting by its value with the source cited once; a cut keeps
+  what a reader needs to repeat the work; a review reads once as a
+  reviewer looking for sentences to quote against the paper.
+  `WRITING_PLAN.md`, section 4, has two checks for it.
+- Text: the two remaining "closest federated methods" (lead-in of
+  Section 2, caption of Table 1) are "federated methods that use other
+  forms of supervision" and "related federated methods". Of the three
+  places of the second reading, 2.4 and the Introduction were already
+  repaired in the round before. The sentence of 5.5 that lists the
+  settings following CodeLutra stays: each item is checked, the values
+  are now in the paragraph, and the shorter form proposed ("except for
+  M, these settings adopt those of CodeLutra") would also cover lambda,
+  which the outline records as not taken from it.
+
 ## 2026-12-09: outside review by five questions; repairs
 
 - `paper/notes/5_questions_review_v1.md` (another agent, on the 20-page
