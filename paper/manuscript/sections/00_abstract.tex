@@ -4,11 +4,12 @@
 Organizations that cannot share their databases or annotated questions can
 still train a small Text-to-SQL model together through federated
 fine-tuning. In federated supervised fine-tuning (SFT), the loss is
-computed on the annotated query, or gold SQL, for each question. Each
-client can judge the model's own queries by running them on its database
-and checking the answers. We propose \method{}, a federated learning
-framework for Text-to-SQL that uses those checks to supervise training. After warm-up
-rounds of federated averaging (FedAvg) SFT, each client draws fresh
+computed on the annotated query, or gold SQL, for each question without
+using execution results. Each client can judge the model's own queries
+by running them on its database and checking the answers. We propose
+\method{}, a federated learning framework for Text-to-SQL that uses
+those checks to supervise training. After warm-up rounds of federated
+averaging (FedAvg) SFT, each client draws fresh
 queries from the global model at the start of every preference round.
 It labels them by whether they return the gold result and pairs correct
 and incorrect queries for the same question. Direct preference
@@ -22,5 +23,5 @@ SFT\@. After \setting{rounds.total} rounds with \setting{model},
 as many execution errors on each. It outperforms federated DPO trained
 on the first preference round's execution-labeled pairs on both
 benchmarks. On both, learning from execution results at the clients
-improves accuracy over FedAvg SFT more than pooling all clients' gold
-SQL for centralized SFT\@.
+improves accuracy over FedAvg SFT more than pooling the gold SQL from
+all clients for centralized SFT\@.

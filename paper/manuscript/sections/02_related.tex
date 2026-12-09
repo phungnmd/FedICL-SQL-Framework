@@ -12,12 +12,14 @@ optimization connects the two and provides a basis for comparing
 %% P 2.1.1
 On Spider~\cite{yu2018spider} and BIRD~\cite{li2023bird}, a Text-to-SQL
 parser must answer questions on databases it did not see in training.
-Neural parsers address schema linking and query validity at different
-points in generation. RAT-SQL encodes the question and schema jointly and
+Neural parsers link words in a question to relevant tables and columns
+(schema linking) and address query validity at different points in
+generation. RAT-SQL encodes the question and schema jointly and
 decodes with a grammar~\cite{wang2020ratsql}. PICARD constrains decoding
 incrementally using syntax and schema~\cite{scholak2021picard}, and
-RESDSQL ranks schema items and decodes the SQL skeleton
-first~\cite{li2023resdsql}. With large language models (LLMs), DIN-SQL
+RESDSQL ranks schema items and first decodes the SQL skeleton, a
+template of SQL keywords with slots for schema items and
+values~\cite{li2023resdsql}. With large language models (LLMs), DIN-SQL
 uses prompting to link the schema, classify and decompose the question,
 generate SQL, and correct its own output without executing
 queries~\cite{pourreza2023dinsql}.
@@ -105,10 +107,11 @@ labels for these comparisons. CodeLutra~\cite{tao2024codelutra} is closest
 to our local training step. At one site, it repeatedly draws samples
 from the current model, labels them by execution, and trains with a DPO
 term and a likelihood term on the correct outputs. In Text-to-SQL, ExCoT
-starts with an off-policy DPO round on GPT-4o outputs, then verifies the
-trained model's chain-of-thought outputs by execution for on-policy
-rounds~\cite{zhai2025excot}. Liu et al.~\cite{liu2025cotdpo} build
-execution-labeled pairs once from an SFT model and use plain DPO.
+begins with a DPO round on outputs from GPT-4o. In later DPO rounds, the
+model being trained generates its own chain-of-thought outputs, which
+ExCoT verifies by execution~\cite{zhai2025excot}.
+Liu et al.~\cite{liu2025cotdpo} build execution-labeled pairs once from
+an SFT model and use plain DPO.
 
 %% P 2.4.3
 Federated value alignment starts from a different source of supervision.
@@ -117,9 +120,10 @@ a preference dataset and trains with plain DPO, using one reference
 model throughout training and no NLL term. Personalized extensions
 keep client-specific heads or private LoRA adapters on the clients and
 train on fixed preference
-datasets~\cite{zhu2026fedpdpo,jiang2026pfeddpo}. FedBiscuit federates only
-binary selectors on human-preference data. The server trains the language
-model centrally with DPO on pairs generated once~\cite{wu2025fedbiscuit}.
+datasets~\cite{zhu2026fedpdpo,jiang2026pfeddpo}. FedBiscuit uses federated
+training only for models that learn from human preferences to choose
+between two responses. The server trains the language model centrally
+with DPO on pairs generated once~\cite{wu2025fedbiscuit}.
 Federated reinforcement learning does use correctness rewards for
 verifiable tasks. With GRPO, PubSwap studies math and medical
 benchmarks~\cite{nayak2026pubswap}, and Fed-GRPO studies math and code

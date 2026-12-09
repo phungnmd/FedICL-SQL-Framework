@@ -59,7 +59,7 @@ schedules.
 \subsection{Sampling from the global model}\label{sec:sampling}
 
 %% P 4.3.1
-In the first step of Fig.~\ref{fig:overview}, client~$k$ samples $N$
+In \textit{Sample} (Fig.~\ref{fig:overview}), client~$k$ samples $N$
 outputs for every question $(q, d, y^\star) \in \mathcal{D}_k$. It uses
 the round's global model at temperature~\setting{pref.t}, with a limit
 of \setting{pref.tokens} new tokens. This exposes errors of the model
@@ -73,8 +73,9 @@ We retain repeated samples in the multiset $Y(x)$.
 \subsection{Execution labeling}\label{sec:labeling}
 
 %% P 4.4.1
-The client extracts SQL from each finished sample and executes it on
-the read-only database $d$. It compares the result with
+In \textit{Execute} (Fig.~\ref{fig:overview}), the client extracts SQL
+from each finished sample and executes it on the read-only database $d$.
+It compares the result with
 $\mathrm{exec}(y^\star, d)$ under the benchmark's EX rule. BIRD compares
 sets of rows. Spider compares multisets with column order ignored and
 preserves row order when the gold SQL specifies an ordering. A match
@@ -103,10 +104,10 @@ these databases are excluded from pairing (Section~\ref{sup:labeling}).
 \subsection{Pair construction}\label{sec:pairs}
 
 %% P 4.5.1
-A question qualifies for pairing when its database contains rows and
-its samples include at least one of each label. For each qualifying
-question, client~$k$ draws $M$ samples uniformly at random from each
-of $Y^{+}(x)$ and $Y^{-}(x)$. It draws without replacement if the multiset
+In \textit{Pair} (Fig.~\ref{fig:overview}), a question qualifies when
+its database contains rows and its samples include at least one of each
+label. For each qualifying question, client~$k$ draws $M$ samples
+uniformly at random from each of $Y^{+}(x)$ and $Y^{-}(x)$. It draws without replacement if the multiset
 has at least $M$ samples, and with replacement otherwise, then matches
 the samples in draw order (Fig.~\ref{fig:idea}). All qualifying questions
 have equal weight in a local epoch because each yields $M$ pairs.
@@ -179,9 +180,10 @@ enter training as the global model changes, without extra communication.
 \end{algorithm}
 
 %% P 4.6.1
-Client~$k$ starts local training at $\theta^{t-1}$ and uses the same
-global model, $\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$, as its frozen
-reference for round~$t$. All clients therefore measure the change in
+In \textit{Train} (Fig.~\ref{fig:overview}), client~$k$ starts local
+training at $\theta^{t-1}$ and uses the same global model,
+$\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$, as its frozen reference for
+round~$t$. All clients therefore measure the change in
 preference against the same model. The objective combines the DPO loss
 (Eq.~\eqref{eq:dpo}), which we call the preference term, and an NLL term
 on the correct sample~\cite{tao2024codelutra,pang2024irpo}, normalized by

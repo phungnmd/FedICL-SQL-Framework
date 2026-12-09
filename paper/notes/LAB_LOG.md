@@ -47,6 +47,24 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   briefly" (`860d2bf`; they had produced sentences of 75 words), IID is
   defined with non-IID in 2.3.1, the Conclusion has two short
   paragraphs.
+- Same session, afterwards (owner: "làm", and a read against the
+  advisor's feedback, the guides and the journal's rules): the seven
+  sections of the Supplementary Materials rewritten in the voice of the
+  main paper (`3472c69`; no macro, label or table body changed, "the
+  labeler" gone, the reason for excluding databases without rows said
+  once, in Section 4.4); the captions of Fig. 1 and Fig. 2 in the terms
+  of the text. The read found the advisor's nine points met and nine
+  places short, all rewritten: the gap of 1.3 stated as a fact of the
+  field again ("No prior federated method ..."; the rewrite had turned
+  it into "the open problem is how"), contribution 1 says that only the
+  client can compute the labels, the abstract says federated SFT uses
+  no execution results, the sentence that introduces the method says
+  what it does, the chain of 1.1 (small models fit local hardware but
+  need task training, training needs annotations, each organization has
+  few), the step names of Fig. 2 in Sections 4.3 to 4.6, four terms of
+  Section 2 explained, the abbreviations of the caption of Fig. 1, no
+  plural possessive, 6.3.1 opening on its finding. 22 pages, abstract
+  232 words.
 - Left as it is: the outline still lists five citation keys that the
   trim to 22 pages removed from the text (`yi2025sktsql`, `xu2024kgrfl`,
   `yuan2023rft`, `zhang2025codedpo`, `prasad2025scpo`).

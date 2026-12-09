@@ -6,12 +6,13 @@ questions about its records in natural language. The model translates
 each question into a SQL query over a relational database. To keep
 questions and schemas on premises, the organization needs a model it can
 run on its own hardware~\cite{li2024codes}. Fine-tuned open models are
-available for such deployments~\cite{li2024codes,li2025omnisql}.
-Small language models with
-\setting{models.size.min} to \setting{model.size} parameters can run on local
-hardware and need task-specific training~\cite{sheng2025slmsql}. Each
-organization has few annotated questions, and confidentiality prevents
-pooling them. Federated Text-to-SQL lets the organizations act as clients
+available for such deployments~\cite{li2024codes,li2025omnisql}. Although
+small language models with \setting{models.size.min} to \setting{model.size}
+parameters fit on local hardware, they require task-specific training to
+reach usable Text-to-SQL accuracy~\cite{sheng2025slmsql}.
+That training needs annotated questions. Each organization has few,
+and confidentiality prevents pooling them. Federated Text-to-SQL lets
+the organizations act as clients
 and use their annotations to train one shared model. They exchange model
 updates while keeping their questions and databases on
 premises~\cite{mcmahan2017fedavg}.
@@ -43,9 +44,9 @@ model~\cite{rafailov2023dpo}. In these studies the training data are
 available at one site. Federated Text-to-SQL has so far trained on gold
 SQL through SFT~\cite{zhang2023fl4sp}. Federated DPO (FedDPO) takes a
 preference dataset already held by each client and uses one reference model
-throughout training~\cite{ye2024openfedllm}. The open problem is how to
-train a shared Text-to-SQL model using execution labels produced at the
-clients.
+throughout training~\cite{ye2024openfedllm}. No prior federated method
+trains a shared Text-to-SQL model on execution supervision produced at
+the clients.
 
 %% P 1.3
 Using execution labels in a federation raises three difficulties. Each
@@ -61,9 +62,10 @@ Section~\ref{sec:overview}.
 \centering
 \includegraphics{figures/fig_idea.pdf}
 \caption{Local supervision on one BIRD training question within
-client~$k$. \panel{a}~In FedAvg SFT, the prompt and the gold SQL query
-define the NLL loss. The model generates no queries, and the gold SQL
-is left unexecuted. \panel{b}~In the
+client~$k$. \panel{a}~In supervised fine-tuning (SFT) with federated
+averaging (FedAvg), the prompt and the gold SQL query define the
+negative log-likelihood (NLL) loss. The model generates no queries, and
+the gold SQL is left unexecuted. \panel{b}~In the
 first preference round of \method, the client executes
 $N = {}$\setting{pref.samples} samples on the database: eight are
 correct (seven share the same query, SQL~1), one returns an incorrect
@@ -87,7 +89,8 @@ runs. Checking its answer on the local database against the gold result
 distinguishes the count of one from the eight correct samples.
 
 %% P 1.4
-We propose \method{}, a federated learning framework for Text-to-SQL.
+We propose \method{}, a federated learning framework for Text-to-SQL
+that trains the shared model on labels from SQL execution at the clients.
 As in centralized preference training, each client samples queries,
 executes them on its own databases, and labels them by comparing their
 answers with the gold result. It pairs correct and incorrect samples and
@@ -102,9 +105,10 @@ averaging, as in FedAvg SFT\@.
 %% P 1.5
 We make three contributions.
 \begin{itemize}
-\item \textbf{Client-side execution supervision.} We use the labels that
-clients can compute by executing SQL on their databases. To our knowledge,
-\method{} is the first federated Text-to-SQL method to train on such labels
+\item \textbf{Client-side execution supervision.} We train on labels that
+only the client holding the database can compute, since the database and
+execution results stay at that client. To our knowledge, \method{} is the
+first federated Text-to-SQL method to train on such labels
 (Sections~\ref{sec:positioning} and~\ref{sec:labeling}).
 \item \textbf{Federated preference rounds.} We combine FedAvg SFT warm-up
 with preference rounds that rebuild the pairs and reset the reference to

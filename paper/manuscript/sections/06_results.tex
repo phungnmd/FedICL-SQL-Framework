@@ -141,11 +141,12 @@ and to every set with an official test suite in TS
 \end{table}
 
 %% P 6.3.1
-Continuing FedAvg SFT from round~\setting{rounds.warmup} with the
-preference-round settings leaves a gap of \gap{bird}{k2}{4}{fedavgp}{4} EX points
-on BIRD dev and \gap{spider}{k2}{4}{fedavgp}{4} on Spider test after
-\setting{rounds.total} rounds. The settings alone therefore cannot
-account for the gain (Table~\ref{tab:ablation}).
+The preference-round training settings alone cannot account for the
+gain over FedAvg SFT. Continuing FedAvg SFT from
+round~\setting{rounds.warmup} with those settings leaves it
+\gap{bird}{k2}{4}{fedavgp}{4} EX points below \method{} on BIRD dev and
+\gap{spider}{k2}{4}{fedavgp}{4} below on Spider test after
+\setting{rounds.total} rounds (Table~\ref{tab:ablation}).
 
 %% P 6.3.2
 Starting preference training from the pretrained model lowers BIRD dev
