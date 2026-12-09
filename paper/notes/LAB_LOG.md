@@ -4,6 +4,30 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: Supplementary Materials from 12 to 10 pages
+
+- Owner asked why we have a supplement when the other papers have none.
+  Answer given: they report fewer checks (no tests, seeds in 1 of 7 CMC
+  papers), FedCO and FedCCM release code, and ours grew from the rule
+  that every number traces to a result, from the cold reads, and from
+  trims that moved text there. Owner: have an Opus agent reduce it; the
+  code will be released.
+- Rule applied: an item stays if a main sentence points to it or rests
+  on it, or if it is needed to reproduce a label, a split or a setting
+  and is not a detail of the code. Left: Table of sample counts by
+  label, the figure of errors by round, the ablation after 3 rounds,
+  the exact set match paragraph, the gain by database (counts,
+  leave-one-out, bootstrap), the timeout retry rules, the split redraw
+  rule, the paragraph on fewer pairs in the second preference round.
+  Each is in `REBUTTAL_NOTES.md` with its numbers (new last section).
+  12 tables and 1 figure remain; main paper unchanged at 21 pages.
+- Not 7 to 8 pages as estimated: the two settings tables and the kept
+  result tables fill the pages. The generators still write the removed
+  tables. Row R3 of `REBUTTAL_NOTES.md` and its table numbers predate
+  the cut.
+- Open for the owner: the statement on availability of data and
+  materials (the repository address).
+
 ## 2026-12-09: presentation against three federated papers of CMC; 21 pages
 
 - Owner asked why the paper is so long against other CMC or federated

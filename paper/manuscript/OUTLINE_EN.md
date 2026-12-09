@@ -1039,12 +1039,17 @@ Numbered in order of first mention.
 | Table 5 | ablation, BIRD dev and Spider test | `tab_ablation` |
 | Table 6 | cost per round and in total | `tab_cost`, moved back from the Supplementary |
 
-Supplementary Materials (`supplement.tex`): S1 prompt (Fig. S1); S2
-federated setups (Table S1); S3 settings and software (Tables S2, S3);
-S4 execution labeling and time limits (Table S4); S5 EX by round
-(Table S6) and by warm-up schedule, with gold SQL pairs (Table S8); S6
-tests of the main comparisons (Table S9); S7 labels at each client
-(Table S10) and EX under three aggregation weights (Table S11). The change of error types by round is Fig. S2.
+Supplementary Materials (`supplement.tex`), 10 pages since 2026-12-09
+(12 before; owner: keep only what the main text relies on and what is
+needed to reproduce; the code will be released): S1 prompt (Fig. S1);
+S2 federated setups (Table S1); S3 settings and software (Tables S2,
+S3); S4 execution labeling, time limits and cost by round (Table S4);
+S5 EX by round (Table S5), causes of the execution errors (Table S6),
+warm-up schedules with gold SQL pairs (Table S7), the test-suite
+analysis; S6 tests of the main comparisons (Table S8) and the table by
+seed (Table S9); S7 labels at each client (Table S10), EX under three
+aggregation weights (Table S11), agreement (Table S12). What left the
+supplement is in `paper/notes/REBUTTAL_NOTES.md`.
 
 ## 6. Open
 

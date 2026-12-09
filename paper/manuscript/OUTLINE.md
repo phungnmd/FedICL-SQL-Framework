@@ -940,12 +940,16 @@ Phải giữ:
 | Table 5 | ablation, BIRD dev và Spider test | `tab_ablation` |
 | Table 6 | cost mỗi round và tổng | `tab_cost`, chuyển về từ Supplementary |
 
-Supplementary Materials (`supplement.tex`): S1 prompt (Fig. S1); S2
-federated setup (Table S1); S3 setting và phần mềm (Table S2, S3); S4
-execution labeling và time limit (Table S4); S5 EX theo round (Table S6)
-và theo warm-up schedule, kèm gold SQL pair (Table S8); S6 test của các
-so sánh chính (Table S9); S7 label ở từng client (Table S10) và EX theo ba
-aggregation weight (Table S11). Diễn biến loại lỗi theo round ở Fig. S2.
+Supplementary Materials (`supplement.tex`), 10 trang từ 2026-12-09 (trước
+là 12; owner: chỉ giữ thứ bài chính dựa vào và thứ cần để tái hiện, code
+sẽ công bố): S1 prompt (Fig. S1); S2 federated setup (Table S1); S3
+setting và phần mềm (Table S2, S3); S4 execution labeling, time limit và
+cost theo round (Table S4); S5 EX theo round (Table S5), nguyên nhân
+execution error (Table S6), warm-up schedule kèm gold SQL pair (Table
+S7), phân tích test suite; S6 test của các so sánh chính (Table S8) và
+bảng theo seed (Table S9); S7 label ở từng client (Table S10), EX theo
+ba aggregation weight (Table S11), độ đồng thuận (Table S12). Phần đã
+rời Supplementary nằm ở `paper/notes/REBUTTAL_NOTES.md`.
 
 ## 6. Open
 
