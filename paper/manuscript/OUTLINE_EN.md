@@ -380,7 +380,11 @@ Must keep:
 - Fig. 1 caption: 8 correct samples, 7 of them the same query SQL 1;
   the two correct samples in the two pairs are both SQL 1
   (`checks/01_checks.md`, section 1).
-- The numbers of the section: the 268 of 1,534 of 1.2 and the two gains
+- The numbers of the section: the 268 of 1,534 and, since 2026-12-09,
+  what centralized SFT adds over FedAvg SFT (less than one EX point on
+  both benchmarks, A5) in 1.2: pooling the gold SQL adds almost
+  nothing, while those 268 predictions still fail to run; and the two
+  gains
   of contribution 3; "about half" in words. No cost number, no number
   of an ablation.
 - No comparison with CodeLutra; cite it only in the sentence on
@@ -806,13 +810,22 @@ earlier steps listed numbers, and the text read as tables read aloud.
   the NLL term EX is 0.65 and 1.35 points lower; on Spider test the
   first preference round without it falls below its starting model
   (73.59 against 74.10). No clause on incorrect results. Uses B3, B4.
-  Since 2026-12-09 each term also has its errors: without the preference
-  term the schema-binding errors stay (181 and 108); without the NLL term
-  (FedDPO) syntax errors and outputs cut at the token limit appear (C8).
-- 6.3.4 Renewing pairs and reference. Opens with BIRD: keeping the
-  pairs and reference of the first preference round lowers EX by 2.61
-  points on BIRD dev. Spider test: one clause, the two are level (78.20
-  against 78.02). Uses B1.
+  Since 2026-12-09 the preference term also has its errors: without it
+  most schema-binding errors stay (181 and 108, against 91 and 46 for
+  the method; C8). Malformed outputs (syntax errors) do not belong to
+  the NLL term alone: the row without the NLL term that still renews
+  the pairs has none (5 and 6); they belong to FedDPO and are told in
+  6.3.4.
+- 6.3.4 Renewing pairs and reference, read with the NLL term as four
+  combinations (corrected 2026-12-09; B1, B10, C8). FedDPO has neither.
+  Opens with BIRD dev: the renewal adds 2.61 points with and without
+  the NLL term, the NLL term adds 0.65, and together they are the 3.26
+  to FedDPO. Spider test: the distance to FedDPO is 4.89; the NLL term
+  alone closes 4.71 and the renewal alone 3.54, so with the NLL term in
+  place the renewal leaves EX unchanged there. Syntax errors show the
+  same pattern: 23 and 50 for FedDPO, at most 9 in the three other rows
+  (Table S, causes). No sentence of its own for the 0.18 on Spider
+  test.
 - 6.3.5 Against preference rounds at one site, with Table 5. Told from
   the method's side: the federated rounds reach an EX on Spider test
   within 0.75 points of the same preference rounds run on the pooled

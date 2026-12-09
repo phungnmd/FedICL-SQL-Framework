@@ -71,6 +71,8 @@ TEXT_DIFFS = [
     ("bird", MAIN, "fedavg", 2, "feddpo", 3),  # the round without the NLL term against its start (B3)
     ("bird", MAIN, "feddpo", ROUNDS, "fixed", ROUNDS),  # the NLL term on the pairs of the first round (B3)
     ("spider", MAIN, "feddpo", ROUNDS, "fixed", ROUNDS),
+    ("bird", MAIN, "feddpo", ROUNDS, "nonll", ROUNDS),  # pairs and reference renewed, without the NLL term:
+    ("spider", MAIN, "feddpo", ROUNDS, "nonll", ROUNDS),  # with the two rows above, the two-by-two of B10
     ("bird", MAIN, "fedavg", ROUNDS, "rft", ROUNDS),    # training on correct samples alone against FedAvg SFT (B4)
     ("bird", MAIN, "rft", ROUNDS, "k2", ROUNDS),        # the preference term on top of the NLL term alone (B4)
     ("bird", MAIN, "fedavg", 3, "fedavgp", 3),  # FedAvg SFT at the settings of the preference rounds against
@@ -1538,9 +1540,13 @@ def database_facts(d: Data) -> dict:
 
 # ---------------------------------------------------------------- curves, for charts.py
 # ---------------------------------------------------------------- causes of the execution errors
-# The execution errors of four rows after the last round, by the error the database returns
-# (LAB_LOG.md, 2026-12-09; first read with notes/tools/error_causes/report.py).
-CAUSE_LINES = (("fedavg", "FedAvg SFT"), ("k2", "\\method"), ("rft", "No pref.\\ term"), ("feddpo", "FedDPO"))
+# The execution errors of six rows after the last round, by the error the database returns
+# (LAB_LOG.md, 2026-12-09; first read with notes/tools/error_causes/report.py): FedAvg SFT, the
+# method without the preference term, and the two-by-two of the NLL term and the renewal of pairs
+# and reference (FedDPO has neither, `fixed` the NLL term alone, `nonll` the renewal alone, the
+# method both).
+CAUSE_LINES = (("fedavg", "FedAvg SFT"), ("rft", "No pref.\\ term"), ("feddpo", "FedDPO"),
+               ("fixed", "Fixed pairs"), ("nonll", "No NLL term"), ("k2", "\\method"))
 CAUSES = (("bind", "Schema column on the wrong table or alias"),
           ("nocol", "Column not in the schema"),
           ("notable", "Table not in the schema"),
@@ -1633,19 +1639,20 @@ def cause_facts(counts: dict) -> dict:
 
 
 def table_causes(counts: dict) -> str:
-    sets = ("bird", "spider")
-    lines = ["\\toprule",
-             " & " + " & ".join(f"\\multicolumn{{{len(CAUSE_LINES)}}}{{c}}{{{SET_NAME[ds]}}}" for ds in sets) + " \\\\",
-             "".join(f"\\cmidrule(lr){{{2 + i * len(CAUSE_LINES)}-{1 + (i + 1) * len(CAUSE_LINES)}}}" for i in range(len(sets))),
-             row(["Cause"] + [name for _ in sets for _, name in CAUSE_LINES]), "\\midrule"]
-    for c, name in CAUSES:
-        lines.append(row([name] + [count(counts[(ds, line)][c]) if (ds, line) in counts else MISSING
-                                   for ds in sets for line, _ in CAUSE_LINES]))
-    lines.append("\\midrule")
-    lines.append(row(["All execution errors"] + [count(sum(counts[(ds, line)].values())) if (ds, line) in counts else MISSING
-                                                 for ds in sets for line, _ in CAUSE_LINES]))
+    """One block of rows per benchmark, the six rows of CAUSE_LINES as columns."""
+    n = len(CAUSE_LINES)
+    lines = ["\\toprule", row(["Cause"] + [name for _, name in CAUSE_LINES]), "\\midrule"]
+    for i, ds in enumerate(("bird", "spider")):
+        if i:
+            lines.append("\\addlinespace")
+        lines.append(row([f"\\multicolumn{{{1 + n}}}{{@{{}}l}}{{\\textit{{{SET_NAME[ds]}}}}}"]))
+        for c, name in CAUSES:
+            lines.append(row([name] + [count(counts[(ds, line)][c]) if (ds, line) in counts else MISSING
+                                       for line, _ in CAUSE_LINES]))
+        lines.append(row(["All execution errors"] + [count(sum(counts[(ds, line)].values())) if (ds, line) in counts
+                                                     else MISSING for line, _ in CAUSE_LINES]))
     lines.append("\\bottomrule")
-    return tabular("@{}l" + "r" * (len(sets) * len(CAUSE_LINES)) + "@{}", lines, sep="3pt")
+    return tabular("@{}l" + "r" * n + "@{}", lines)
 
 
 # ---------------------------------------------------------------- agreement between client updates

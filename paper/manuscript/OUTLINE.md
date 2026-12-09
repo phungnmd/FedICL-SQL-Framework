@@ -340,7 +340,10 @@ Phải giữ:
 - Caption Fig. 1: 8 sample correct, 7 trong đó cùng là query SQL 1; hai
   sample correct trong hai pair đều là SQL 1 (`checks/01_checks.md`,
   mục 1).
-- Số của section: 268 trên 1,534 ở 1.2 và hai gain ở contribution 3;
+- Số của section: 268 trên 1,534 và, từ 2026-12-09, mức centralized
+  SFT thêm được so với FedAvg SFT (dưới một điểm EX trên cả hai
+  benchmark, A5) ở 1.2: gộp gold SQL gần như không thêm gì, trong khi
+  268 prediction đó vẫn không chạy được; hai gain ở contribution 3;
   "khoảng một nửa" bằng chữ. Không số cost, không số ablation.
 - Không so sánh với CodeLutra; chỉ cite nó trong câu về preference
   optimization từ execution.
@@ -728,12 +731,20 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
   EX thấp hơn 0.65 và 1.35 điểm; trên Spider test preference round đầu
   không có nó rơi dưới model xuất phát (73.59 so với 74.10). Không có
   vế nào về incorrect result. Dùng B3, B4.
-  Từ 2026-12-09 mỗi term có thêm loại lỗi của nó: bỏ preference term thì
-  lỗi gắn sai schema còn nguyên (181 và 108); bỏ NLL term (FedDPO) thì
-  xuất hiện syntax error và output bị cắt ở token limit (C8).
-- 6.3.4 Làm mới pair và reference. Mở bằng BIRD: giữ pair và reference
-  của preference round đầu làm EX giảm 2.61 điểm trên BIRD dev. Spider
-  test: một vế, hai bên ngang nhau (78.20 so với 78.02). Dùng B1.
+  Từ 2026-12-09 preference term có thêm loại lỗi của nó: bỏ nó thì phần
+  lớn lỗi gắn sai schema còn lại (181 và 108, so với 91 và 46 của
+  method; C8). Output hỏng (syntax error) không thuộc về NLL term một
+  mình: hàng bỏ NLL term mà vẫn làm mới pair không có (5 và 6); nó thuộc
+  về FedDPO và được kể ở 6.3.4.
+- 6.3.4 Làm mới pair và reference, đọc cùng NLL term như bốn tổ hợp
+  (sửa 2026-12-09; B1, B10, C8). FedDPO không có cả hai. Mở bằng BIRD
+  dev: làm mới thêm 2.61 điểm dù có hay không có NLL term, NLL term
+  thêm 0.65, cộng lại đúng khoảng cách 3.26 tới FedDPO. Spider test:
+  khoảng cách tới FedDPO là 4.89; riêng NLL term lấy lại 4.71, riêng
+  việc làm mới lấy lại 3.54, nên khi đã có NLL term thì làm mới không
+  đổi EX ở đó. Syntax error cùng hình: 23 và 50 ở FedDPO, không quá 9
+  ở ba hàng còn lại (Table S, causes). Không câu nào đứng riêng cho
+  hiệu 0.18 trên Spider test.
 - 6.3.5 So với preference round tại một site, với Table 5. Kể từ phía
   method: các round federated đạt EX trên Spider test cách cùng các
   preference round chạy trên data Spider gộp tại một site 0.75 điểm.
@@ -770,7 +781,8 @@ Phải giữ:
   section, không cả hai), trong ngoặc sau phát hiện, và pointer không
   bao giờ là câu cuối đoạn.
 - 6.3.2 kể phép thử gold SQL pair trong hai câu (lựa chọn được thử, rồi
-  kết quả); 6.3.4 nêu chênh lệch trên Spider test bằng một con số;
+  kết quả); 6.3.4 đọc Spider test qua bốn tổ hợp của NLL term và việc
+  làm mới (B10);
   6.4.2 nói labeling chạy ở đâu và mất bao lâu (caption của Table 6 đã
   nói hai loại thời gian không cộng).
 - Một kết quả null hoặc bất lợi là một vế, một lần, tại đoạn của nó;

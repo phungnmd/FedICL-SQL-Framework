@@ -1091,6 +1091,13 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `causes.bird.feddpo.notable` | 2 | committed predictions after the last round, by the error message of the database |
 | `causes.bird.feddpo.other` | 11 | committed predictions after the last round, by the error message of the database |
 | `causes.bird.feddpo.syntax` | 23 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fixed.ambig` | 3 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fixed.bind` | 56 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fixed.cut` | 12 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fixed.nocol` | 2 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fixed.notable` | 3 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fixed.other` | 8 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fixed.syntax` | 7 | committed predictions after the last round, by the error message of the database |
 | `causes.bird.k2.ambig` | 2 | committed predictions after the last round, by the error message of the database |
 | `causes.bird.k2.bind` | 91 | committed predictions after the last round, by the error message of the database |
 | `causes.bird.k2.cut` | 12 | committed predictions after the last round, by the error message of the database |
@@ -1098,6 +1105,13 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `causes.bird.k2.notable` | 2 | committed predictions after the last round, by the error message of the database |
 | `causes.bird.k2.other` | 13 | committed predictions after the last round, by the error message of the database |
 | `causes.bird.k2.syntax` | 4 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.nonll.ambig` | 5 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.nonll.bind` | 112 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.nonll.cut` | 4 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.nonll.nocol` | 6 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.nonll.notable` | 2 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.nonll.other` | 7 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.nonll.syntax` | 5 | committed predictions after the last round, by the error message of the database |
 | `causes.bird.rft.ambig` | 2 | committed predictions after the last round, by the error message of the database |
 | `causes.bird.rft.bind` | 181 | committed predictions after the last round, by the error message of the database |
 | `causes.bird.rft.cut` | 3 | committed predictions after the last round, by the error message of the database |
@@ -1119,6 +1133,13 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `causes.spider.feddpo.notable` | 12 | committed predictions after the last round, by the error message of the database |
 | `causes.spider.feddpo.other` | 21 | committed predictions after the last round, by the error message of the database |
 | `causes.spider.feddpo.syntax` | 50 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fixed.ambig` | 12 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fixed.bind` | 45 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fixed.cut` | 0 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fixed.nocol` | 8 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fixed.notable` | 5 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fixed.other` | 18 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fixed.syntax` | 9 | committed predictions after the last round, by the error message of the database |
 | `causes.spider.k2.ambig` | 8 | committed predictions after the last round, by the error message of the database |
 | `causes.spider.k2.bind` | 46 | committed predictions after the last round, by the error message of the database |
 | `causes.spider.k2.cut` | 0 | committed predictions after the last round, by the error message of the database |
@@ -1126,6 +1147,13 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `causes.spider.k2.notable` | 16 | committed predictions after the last round, by the error message of the database |
 | `causes.spider.k2.other` | 6 | committed predictions after the last round, by the error message of the database |
 | `causes.spider.k2.syntax` | 2 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.nonll.ambig` | 8 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.nonll.bind` | 82 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.nonll.cut` | 0 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.nonll.nocol` | 7 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.nonll.notable` | 4 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.nonll.other` | 9 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.nonll.syntax` | 6 | committed predictions after the last round, by the error message of the database |
 | `causes.spider.rft.ambig` | 1 | committed predictions after the last round, by the error message of the database |
 | `causes.spider.rft.bind` | 108 | committed predictions after the last round, by the error message of the database |
 | `causes.spider.rft.cut` | 1 | committed predictions after the last round, by the error message of the database |
@@ -1186,8 +1214,8 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `k0` | 1 | 41.85 | 50.16 | 31.25 | 22.76 | 33.51 | 219 | 8 | 673 | 2dceb56f | Table of warm-up schedules (Supplementary), BIRD dev; text |
 | `k0` | 3 | 45.31 | 52.97 | 36.21 | 25.52 | 36.83 | 157 | 11 | 682 | 6e216115 | Section 5.2, form of the answers |
 | `k0` | 4 | 45.70 | 52.86 | 38.15 | 24.14 | 37.87 | 160 | 7 | 673 | f95ac4f1 | Section 5.2, form of the answers; Table 4, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; text |
-| `fixed` | 4 | 46.15 | 53.51 | 36.64 | 29.66 | 39.05 | 91 | 12 | 735 | 7f68fe95 | Table 4, BIRD dev; text |
-| `nonll` | 4 | 48.11 | 56.00 | 37.28 | 32.41 | -- | 141 | 4 | 655 | ca6a569b | Table 4, BIRD dev |
+| `fixed` | 4 | 46.15 | 53.51 | 36.64 | 29.66 | 39.05 | 91 | 12 | 735 | 7f68fe95 | Table 4, BIRD dev; tab_causes; text |
+| `nonll` | 4 | 48.11 | 56.00 | 37.28 | 32.41 | -- | 141 | 4 | 655 | ca6a569b | Table 4, BIRD dev; tab_causes; text |
 | `rft` | 3 | 44.39 | 51.78 | 34.70 | 28.28 | 37.35 | 248 | 1 | 605 | 62b41303 | Table 4, BIRD dev |
 | `rft` | 4 | 45.24 | 52.11 | 36.64 | 28.97 | 38.20 | 228 | 3 | 612 | 7dc8e9c3 | Table 4, BIRD dev; tab_causes; text |
 | `fedavgp` | 3 | 43.16 | 50.92 | 31.68 | 30.34 | 36.96 | 252 | 1 | 620 | 2ec3679e | Table 4, BIRD dev; text |
@@ -1220,8 +1248,8 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `k0` | 3 | 77.69 | 90.43 | 80.98 | 70.41 | 62.46 | 67.68 | 82 | 0 | 397 | 947ca9d8 | text |
 | `k0` | 4 | 78.02 | 88.94 | 81.10 | 72.57 | 63.31 | 68.56 | 69 | 0 | 403 | 4215a7e1 | Section 5.2, form of the answers; Table 4, Spider test; Table of warm-up schedules (Supplementary), Spider test; text |
 | `k3` | 4 | 77.97 | 91.28 | 80.86 | 72.35 | 60.78 | 70.33 | 112 | 1 | 361 | b3075597 | Table of warm-up schedules (Supplementary), Spider test; text |
-| `fixed` | 4 | 78.02 | 91.70 | 81.56 | 70.41 | 61.34 | 69.12 | 97 | 0 | 375 | aaae06ad | Table 4, Spider test; text |
-| `nonll` | 4 | 76.85 | 91.28 | 79.81 | 70.41 | 59.10 | -- | 116 | 0 | 381 | 9723105e | Table 4, Spider test |
+| `fixed` | 4 | 78.02 | 91.70 | 81.56 | 70.41 | 61.34 | 69.12 | 97 | 0 | 375 | aaae06ad | Table 4, Spider test; tab_causes; text |
+| `nonll` | 4 | 76.85 | 91.28 | 79.81 | 70.41 | 59.10 | -- | 116 | 0 | 381 | 9723105e | Table 4, Spider test; tab_causes; text |
 | `rft` | 3 | 75.87 | 90.43 | 79.35 | 67.60 | 59.10 | -- | 153 | 0 | 365 | 424cd93e | Table 4, Spider test |
 | `rft` | 4 | 76.94 | 91.49 | 80.05 | 70.41 | 58.82 | -- | 126 | 1 | 369 | 43c1afe5 | Table 4, Spider test; tab_causes |
 | `fedavgp` | 3 | 75.45 | 90.43 | 79.46 | 68.03 | 55.74 | -- | 177 | 0 | 350 | 1d85aa58 | Table 4, Spider test; text |
@@ -1308,6 +1336,7 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | k2 4 | k0 4 | -3.06 | 89 | 136 | 0.0021 | -3.72 | 1.5e-4 | Table 4, BIRD dev |
 |  | feddpo 4 | fixed 4 | +0.65 | 83 | 73 | 0.47 | +1.44 | 0.10 | text |
 |  | k2 4 | fixed 4 | -2.61 | 45 | 85 | 5.7e-4 | -2.54 | 6.2e-4 | Table 4, BIRD dev |
+|  | feddpo 4 | nonll 4 | +2.61 | 109 | 69 | 0.0033 |  |  | text |
 |  | k2 4 | nonll 4 | -0.65 | 55 | 65 | 0.41 |  |  | Table 4, BIRD dev |
 |  | k2 3 | rft 3 | -1.83 | 87 | 115 | 0.057 | -1.70 | 0.062 | Table 4, BIRD dev |
 |  | fedavg 4 | rft 4 | +2.67 | 94 | 53 | 9.1e-4 | +1.50 | 0.069 | text |
@@ -1348,6 +1377,7 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedavg 4 | k3 4 | +3.26 | 146 | 76 | 3.0e-6 | +2.28 | 0.0011 | text |
 |  | feddpo 4 | fixed 4 | +4.71 | 154 | 53 | 1.3e-12 | +4.61 | 4.8e-12 | text |
 |  | k2 4 | fixed 4 | -0.18 | 54 | 58 | 0.78 | -0.98 | 0.064 | Table 4, Spider test |
+|  | feddpo 4 | nonll 4 | +3.54 | 162 | 86 | 1.6e-6 |  |  | text |
 |  | k2 4 | nonll 4 | -1.35 | 51 | 80 | 0.014 |  |  | Table 4, Spider test |
 |  | k2 3 | rft 3 | -1.59 | 76 | 110 | 0.015 |  |  | Table 4, Spider test |
 |  | k2 4 | rft 4 | -1.26 | 67 | 94 | 0.04 |  |  | Table 4, Spider test |

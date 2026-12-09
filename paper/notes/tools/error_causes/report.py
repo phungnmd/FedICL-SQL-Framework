@@ -87,3 +87,12 @@ for c in ORDER:
     if n: print(f"| {c} | {n} | {t['correct']} | {t['incorrect result']} | {t['exec error']} |")
 newb=collections.Counter(cat(B[i]) for i in B if o.failure(B[i]) in("exec_error","cut") and i not in set(err))
 print("spider new under b:", sum(newb.values()), dict(newb))
+
+# The two-by-two of the NLL term and the renewal after 4 rounds, and the first preference round
+# with and without the NLL term (round 3; FedDPO round 3 is the method's round without the term).
+SHORT=[("bind","no such column: in schema, wrong table/alias"),("syntax","syntax error (incl. incomplete input, unrecognized token)"),("ambig","ambiguous column"),("cut","truncated output (length limit)")]
+for ds in ("bird","spider"):
+    print(f"\n### {ds}: NLL term and renewal")
+    for line,r,name in [("k2",3,"method r3"),("feddpo",3,"no NLL r3"),("k2",4,"method r4"),("nonll",4,"no NLL, renewed r4"),("fixed",4,"NLL, fixed pairs r4"),("feddpo",4,"FedDPO r4")]:
+        C=collections.Counter(cat(x) for x in L[(ds,line,r)][1].values())
+        print(f"{name}: total {sum(n for k,n in C.items() if k)} "+" ".join(f"{a} {C[b]}" for a,b in SHORT))

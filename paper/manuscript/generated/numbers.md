@@ -655,6 +655,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{feddpo}{4}{fixed}{4}` | 73 | text |
 | `\tsgain{bird}{feddpo}{4}{fixed}{4}` | +1.44 | text |
 | `\tsgap{bird}{feddpo}{4}{fixed}{4}` | 1.44 | text |
+| `\gain{bird}{feddpo}{4}{nonll}{4}` | +2.61 | text |
+| `\gap{bird}{feddpo}{4}{nonll}{4}` | 2.61 | text |
+| `\nfix{bird}{feddpo}{4}{nonll}{4}` | 109 | text |
+| `\nbrk{bird}{feddpo}{4}{nonll}{4}` | 69 | text |
 | `\gain{bird}{fedprox}{4}{k2}{4}` | +6.00 | Table S5, BIRD dev |
 | `\gap{bird}{fedprox}{4}{k2}{4}` | 6.00 | Table S5, BIRD dev |
 | `\nfix{bird}{fedprox}{4}{k2}{4}` | 155 | Table S5, BIRD dev |
@@ -873,6 +877,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{feddpo}{4}{fixed}{4}` | 53 | text |
 | `\tsgain{spider}{feddpo}{4}{fixed}{4}` | +4.61 | text |
 | `\tsgap{spider}{feddpo}{4}{fixed}{4}` | 4.61 | text |
+| `\gain{spider}{feddpo}{4}{nonll}{4}` | +3.54 | text |
+| `\gap{spider}{feddpo}{4}{nonll}{4}` | 3.54 | text |
+| `\nfix{spider}{feddpo}{4}{nonll}{4}` | 162 | text |
+| `\nbrk{spider}{feddpo}{4}{nonll}{4}` | 86 | text |
 | `\gain{spider}{k0}{3}{k2}{3}` | -0.23 | text |
 | `\gap{spider}{k0}{3}{k2}{3}` | 0.23 | text |
 | `\nfix{spider}{k0}{3}{k2}{3}` | 119 | text |
@@ -996,6 +1004,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{fedavg_iid}{4}{k2_iid}{4}` | 160 | 70 | 2.8e-9 |  |  |  |  |
 | `{bird}{feddpo}{3}{feddpo}{4}` | 64 | 56 | 0.52 | 49 | 69 | 0.08 |  |
 | `{bird}{feddpo}{4}{fixed}{4}` | 83 | 73 | 0.47 | 95 | 73 | 0.10 |  |
+| `{bird}{feddpo}{4}{nonll}{4}` | 109 | 69 | 0.0033 |  |  |  |  |
 | `{bird}{fedprox}{4}{k2}{4}` | 155 | 63 | 3.9e-10 |  |  |  | 2.4e-9 |
 | `{bird}{k0}{1}{k0gold}{1}` | 86 | 126 | 0.0073 | 84 | 117 | 0.024 |  |
 | `{bird}{k0}{4}{k2}{4}` | 136 | 89 | 0.0021 | 139 | 82 | 1.5e-4 |  |
@@ -1035,6 +1044,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{spider}{fedavg}{4}{k3}{4}` | 146 | 76 | 3.0e-6 | 134 | 85 | 0.0011 |  |
 | `{spider}{fedavg}{5}{k2}{4}` | 165 | 73 | 2.3e-9 | 140 | 82 | 1.2e-4 |  |
 | `{spider}{feddpo}{4}{fixed}{4}` | 154 | 53 | 1.3e-12 | 154 | 55 | 4.8e-12 |  |
+| `{spider}{feddpo}{4}{nonll}{4}` | 162 | 86 | 1.6e-6 |  |  |  |  |
 | `{spider}{k0}{3}{k2}{3}` | 119 | 124 | 0.80 | 155 | 121 | 0.047 |  |
 | `{spider}{k2}{3}{fedavgp}{3}` | 83 | 126 | 0.0036 |  |  |  |  |
 | `{spider}{k2}{3}{feddpo}{3}` | 62 | 145 | 7.6e-9 | 65 | 153 | 2.3e-9 |  |
@@ -1115,6 +1125,13 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{causes.bird.feddpo.notable}` | 2 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.bird.feddpo.other}` | 11 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.bird.feddpo.syntax}` | 23 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fixed.ambig}` | 3 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fixed.bind}` | 56 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fixed.cut}` | 12 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fixed.nocol}` | 2 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fixed.notable}` | 3 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fixed.other}` | 8 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fixed.syntax}` | 7 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.bird.k2.ambig}` | 2 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.bird.k2.bind}` | 91 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.bird.k2.cut}` | 12 | committed predictions after the last round, by the error message of the database |
@@ -1122,6 +1139,13 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{causes.bird.k2.notable}` | 2 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.bird.k2.other}` | 13 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.bird.k2.syntax}` | 4 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.nonll.ambig}` | 5 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.nonll.bind}` | 112 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.nonll.cut}` | 4 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.nonll.nocol}` | 6 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.nonll.notable}` | 2 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.nonll.other}` | 7 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.nonll.syntax}` | 5 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.bird.rft.ambig}` | 2 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.bird.rft.bind}` | 181 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.bird.rft.cut}` | 3 | committed predictions after the last round, by the error message of the database |
@@ -1143,6 +1167,13 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{causes.spider.feddpo.notable}` | 12 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.spider.feddpo.other}` | 21 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.spider.feddpo.syntax}` | 50 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fixed.ambig}` | 12 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fixed.bind}` | 45 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fixed.cut}` | 0 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fixed.nocol}` | 8 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fixed.notable}` | 5 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fixed.other}` | 18 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fixed.syntax}` | 9 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.spider.k2.ambig}` | 8 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.spider.k2.bind}` | 46 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.spider.k2.cut}` | 0 | committed predictions after the last round, by the error message of the database |
@@ -1150,6 +1181,13 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{causes.spider.k2.notable}` | 16 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.spider.k2.other}` | 6 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.spider.k2.syntax}` | 2 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.nonll.ambig}` | 8 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.nonll.bind}` | 82 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.nonll.cut}` | 0 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.nonll.nocol}` | 7 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.nonll.notable}` | 4 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.nonll.other}` | 9 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.nonll.syntax}` | 6 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.spider.rft.ambig}` | 1 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.spider.rft.bind}` | 108 | committed predictions after the last round, by the error message of the database |
 | `\fact{causes.spider.rft.cut}` | 1 | committed predictions after the last round, by the error message of the database |

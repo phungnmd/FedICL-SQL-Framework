@@ -1,4 +1,4 @@
-"""Committed predictions of the four arms read as `overview_results.py` reads them.
+"""Committed predictions of the arms of WANT read as `overview_results.py` reads them.
 Used by report.py: causes of the execution errors (LAB_LOG.md, 2026-12-09)."""
 import os
 import csv, json, sys
@@ -6,8 +6,8 @@ from pathlib import Path
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import overview_results as o
 csv.field_size_limit(10**9)
-WANT = {("bird","fedavg",4),("bird","k2",4),("bird","rft",4),("bird","feddpo",4),
-        ("spider","fedavg",4),("spider","k2",4),("spider","rft",4),("spider","feddpo",4)}
+WANT = ({(d, l, 4) for d in ("bird", "spider") for l in ("fedavg", "k2", "rft", "feddpo", "nonll", "fixed")}
+        | {(d, l, 3) for d in ("bird", "spider") for l in ("k2", "feddpo")})
 def load():
     out = {}
     for m in sorted(o.RESULTS.glob("*/metrics.json")):
