@@ -3,27 +3,27 @@
 %% P A
 Organizations that cannot share their databases or annotated questions can
 still train a small Text-to-SQL model together through federated
-fine-tuning. In federated supervised fine-tuning (SFT), the loss is
-computed on the annotated query, or gold SQL, for each question without
-using execution results. Each client can judge the model's own queries
-by running them on its database and checking the answers. We propose
-\method{}, a federated learning framework for Text-to-SQL that uses
-those checks to supervise training. After warm-up rounds of federated
-averaging (FedAvg) SFT, each client draws fresh
-queries from the global model at the start of every preference round.
-It labels them by whether they return the gold result and pairs correct
-and incorrect queries for the same question. Direct preference
-optimization (DPO) favors the correct query in each pair, and a separate
-loss term increases its likelihood. The client uploads one low-rank
-adapter and its number of training examples per round, as in FedAvg
-SFT\@. After \setting{rounds.total} rounds with \setting{model},
-\method{} improves execution accuracy over FedAvg SFT by
-\fact{seeds.gap.mean} points on BIRD dev, averaged over
+fine-tuning. In supervised fine-tuning (SFT), clients train on annotated
+queries, or gold SQL, without using execution results. Each client's
+database offers a further source of supervision because it lets the
+client check whether the model's queries return the gold result. We
+propose \method{}, a federated learning
+framework that uses these checks for preference training. After warm-up
+rounds of federated averaging (FedAvg) SFT, clients sample fresh queries
+from the broadcast global model in each preference round. A client
+executes the queries on its database and pairs correct and incorrect
+samples for qualifying questions with both labels. Direct preference
+optimization (DPO) favors the correct sample over the incorrect one,
+with the broadcast model held fixed as the common reference for the
+round. A separate loss term encourages higher likelihood for the
+correct sample. Each updating
+client uploads one low-rank adapter and a training-example count,
+keeping each upload at the FedAvg SFT volume. After \setting{rounds.total}
+rounds with \setting{model}, \method{} improves execution accuracy over
+FedAvg SFT by \fact{seeds.gap.mean} points on BIRD dev, averaged over
 \fact{seeds.n} training seeds, and by
-\gap{spider}{fedavg}{4}{k2}{4} points on Spider test, with about half
-as many execution errors on each. It also outperforms federated DPO on
-both benchmarks. This baseline uses a fixed set of pairs labeled by
-execution at the start of preference training. On both benchmarks,
-learning from execution results at the clients improves accuracy over
-FedAvg SFT more than pooling the gold SQL from all clients for
-centralized SFT\@.
+\gap{spider}{fedavg}{4}{k2}{4} points on Spider test. It roughly halves
+execution errors on both benchmarks and outperforms federated DPO
+trained on the fixed execution-labeled pairs from the first preference
+round. On both benchmarks, local execution supervision yields a greater
+gain over FedAvg SFT than pooling gold SQL for centralized SFT\@.

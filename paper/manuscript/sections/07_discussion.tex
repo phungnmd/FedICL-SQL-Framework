@@ -2,41 +2,40 @@
 \section{Discussion}\label{sec:discussion}
 
 %% P 7.1
-At equal rounds, \method{} improves EX over FedAvg SFT on BIRD dev
-and Spider test, supporting our hypothesis
-that clients can improve the shared model by training on labels from
-executing its own queries on their local databases.
-The preference term reduces execution errors on both benchmarks:
-removing it leaves more errors than the full method.
+Gold SQL serves as the training target during warm-up and supplies the
+result used to label samples during preference rounds. The gain over
+FedAvg SFT on both benchmarks supports the hypothesis that clients can
+improve the shared model with these local labels. The ablation also
+shows that incorporating rejected samples through the preference term
+reduces execution errors on both benchmarks.
 
 %% P 7.2
-Gold SQL serves a different purpose at each stage. A gold query is
-written to answer a question even if the rows change, while an
-execution label checks the answer on the rows the client actually
-holds. Warm-up uses the gold query itself and gives more training
-questions a correct sample to pair.
-Renewing the pairs and reference then keeps training focused on errors
-of the current global model. Removing warm-up or holding the pairs
-and reference model fixed lowers BIRD dev EX,
-and removing warm-up also lowers Spider TS.
-We take the TS gain as evidence that learning from gold SQL first
-helps the model learn query structures that generalize across
-test-suite variants.
+A gold query is intended to answer the question as the rows change,
+whereas a client-side label checks a sampled query on the rows the
+client holds. Warm-up helps the model produce a correct sample for more
+questions. We interpret the higher Spider TS with warm-up as evidence
+that this initial training helps the model produce queries whose
+answers remain correct across test-suite variants. Once preference
+training begins, rebuilding pairs around the round's global model keeps
+the training signal tied to its current errors. The BIRD dev ablations
+show higher EX with warm-up and with renewal of both pairs and the
+reference.
 
 %% P 7.3
-The gains from execution labels computed at the clients extend the
-finding by Zhai et al.~\cite{zhai2025excot} that training on
-execution-labeled pairs improves Text-to-SQL execution accuracy at one site.
-\method{} exceeds centralized SFT
-on the pooled gold SQL and, on Spider test,
-approaches the EX of the same preference training on pooled data.
+Zhai et al.~\cite{zhai2025excot} report gains in Text-to-SQL execution
+accuracy from training on execution-labeled pairs at one site. On both
+benchmarks in our study, execution supervision at the clients yields a
+larger gain over FedAvg SFT than pooling the gold SQL for centralized
+SFT. On Spider test, federated preference training also approaches the
+EX of the same preference training on pooled client data at one site.
 
 %% P 7.4
-The method requires gold SQL for every training question and access
-to an executable database at the client. Each label, like EX, compares
-results on one database. We study English questions and SQLite
-databases with up to \fact{split.bird.a0.5.k10.clients} clients,
-all participating in every round. Privacy in this setting comes
-from keeping data local. Future work can allow partial participation,
-apply differential privacy to adapter uploads, and adapt aggregation to
-differences in the pairs across clients.
+The method requires clients to hold gold SQL for each training question
+and a database on which the queries can run. An execution label compares
+results on one database, the same criterion used for EX. Our evaluation
+covers English questions and SQLite databases, with up to
+\fact{split.bird.a0.5.k10.clients} clients, all participating in every round.
+Questions, databases, and execution results stay local. Future work can
+allow partial participation, apply differential privacy to adapter
+uploads, and account for differences in the clients' pairs when
+aggregating their updates.

@@ -1,48 +1,53 @@
 \section{Preliminaries}\label{sec:preliminaries}
 
 %% P 3.0
-The goal of federated Text-to-SQL is to answer questions on new
-databases. For this setting, we define the evaluation criterion and
-give the FedAvg update for LoRA adapters and the DPO loss.
+In federated Text-to-SQL, clients use their local training data to fit
+a shared model that can answer questions on previously unseen databases.
+We define correctness by execution and describe the FedAvg update and
+DPO loss used in the training procedure.
 
 \subsection{Problem formulation}\label{sec:formulation}
 
 %% P 3.1.1
-Let $K$ be the number of clients. Each client $k$ holds its own
-training set $\mathcal{D}_k$ of $n_k$ triples $(q, d, y^\star)$. A triple
-contains a question $q$, the local database $d$ that it asks about, and
-the required gold SQL query $y^\star$. A client can hold several
-databases, and all of its training data stay local. We form the prompt
-$x$ from $q$, a textual representation of $d$, and any evidence supplied
-by the benchmark, as in BIRD. The prompt has the same format for
-training, sampling, and evaluation. The shared model $\pi_\theta$
-consists of a frozen pretrained model and a LoRA adapter $\theta$.
-Only the adapter is trained and communicated.
+Each of the $K$ clients holds a local training set. At client $k$,
+the set $\mathcal{D}_k$ contains $n_k$ triples $(q, d, y^\star)$, where
+$q$ is a question about a local database $d$ and $y^\star$ is its
+required gold SQL query. A client can hold multiple databases, and all
+training data remain local. The prompt $x$ combines the question with
+a textual representation of the database and any evidence supplied by
+the benchmark, such as the evidence field in BIRD. We use the same
+prompt format for training, sampling, and evaluation. The shared model
+$\pi_\theta$ consists of a frozen pretrained model and a LoRA adapter
+$\theta$. The adapter is the only part of the model that clients train
+and communicate.
 
 %% P 3.1.2
-A prediction is correct if it returns the gold result under the
-benchmark's comparison rule. Write $\mathrm{exec}(y, d)$ for the
-execution result of query $y$ on database $d$ and $\hat{y}_\theta(x)$
-for the decoded output of $\pi_\theta$ on prompt $x$. For each model
-output $y$, $\mathrm{EX}(y, y^\star; d)$ is $1$ if executing the SQL
-extracted from $y$ on $d$ yields a match with $\mathrm{exec}(y^\star, d)$
-under that rule, and $0$ otherwise. Execution accuracy (EX) is the fraction of
-questions with a match. Given a distribution $\mathcal{D}_{\mathrm{new}}$
-of triples on databases unseen during training, we seek the adapter
-$\theta^\star$ that maximizes expected EX.
+Correctness depends on the result returned by the predicted SQL on the
+database in the question. Let $\mathrm{exec}(y,d)$ be the execution
+result of SQL query $y$ on $d$, and let $\hat{y}_\theta(x)$ denote the
+decoded output of $\pi_\theta$ on prompt $x$. For a model output $y$,
+$\mathrm{EX}(y, y^\star; d)$ is $1$ when the SQL extracted from $y$
+returns the same result as $\mathrm{exec}(y^\star,d)$ under the
+benchmark's comparison rule, and $0$ otherwise. Execution accuracy
+(EX) is the fraction of questions for which the results match. Given
+a distribution $\mathcal{D}_{\mathrm{new}}$ of triples on databases
+unseen during training, we seek the adapter $\theta^\star$ that
+maximizes expected EX.
 \begin{equation}
   \theta^\star = \operatorname*{arg\,max}_{\theta}
     \mathbb{E}_{(q, d, y^\star) \sim \mathcal{D}_{\mathrm{new}}}
     \left[\mathrm{EX}\bigl(\hat{y}_\theta(x), y^\star; d\bigr)\right].
   \label{eq:goal}
 \end{equation}
-During training, each client applies the same comparison on its own
-database to label samples as correct ($1$) or incorrect ($0$).
+The same comparison can supply training labels. Each client applies
+it on its own database to label samples as correct ($1$) or
+incorrect ($0$).
 
 %% P 3.1.3
-Decoding and EX are discrete, so we train with differentiable losses.
-In round $t = 1, \dots, T$, the objective $F^{t}(\theta)$ combines the
-client losses $\mathcal{L}_k^{t}(\theta)$ with normalized weights $p_k^{t}$.
+Because decoding and EX are discrete, training uses differentiable
+losses. In round $t = 1, \dots, T$, the objective $F^{t}(\theta)$ is
+the weighted average of the client losses $\mathcal{L}_k^{t}(\theta)$,
+with normalized weights $p_k^{t}$.
 \begin{equation}
   F^{t}(\theta) = \sum_{k=1}^{K} p_k^{t} \, \mathcal{L}_k^{t}(\theta).
   \label{eq:round-obj}
@@ -51,22 +56,24 @@ client losses $\mathcal{L}_k^{t}(\theta)$ with normalized weights $p_k^{t}$.
 \subsection{Federated averaging with LoRA}\label{sec:fedavg-lora}
 
 %% P 3.2.1
-LoRA~\cite{hu2022lora} places trainable low-rank matrices in selected
-linear layers and keeps the pretrained weights frozen. In round $t$ of
-FedAvg~\cite{mcmahan2017fedavg}, the server broadcasts the current
-adapter $\theta^{t-1}$. Client $k$ trains it locally and uploads the
-result, $\theta_k^{t}$, along with the number of training examples $n_k$.
-The server assigns weights $p_k^{t} = n_k / \sum_{j=1}^{K} n_j$ and
-averages the adapters to obtain $\theta^{t}$.
+LoRA~\cite{hu2022lora} introduces trainable low-rank matrices in
+selected linear layers and leaves the pretrained weights frozen. At the
+start of FedAvg round $t$~\cite{mcmahan2017fedavg}, the server broadcasts
+the current adapter $\theta^{t-1}$, which client $k$ trains on its local
+data. The client sends back the
+result $\theta_k^{t}$ and its number of training examples $n_k$. The
+server obtains $\theta^{t}$ by averaging the adapters with weights
+$p_k^{t} = n_k / \sum_{j=1}^{K} n_j$.
 \begin{equation}
   \theta^{t} = \sum_{k=1}^{K} p_k^{t} \, \theta_k^{t}.
   \label{eq:aggregation}
 \end{equation}
 
 %% P 3.2.2
-In FedAvg SFT, client $k$ minimizes $\mathcal{L}_k^{\mathrm{SFT}}(\theta)$,
-the mean negative log-likelihood of the gold SQL queries after normalizing
-each query's loss by its token length $\lvert y^\star \rvert$.
+In FedAvg SFT, gold SQL serves as the training target. Client $k$
+minimizes $\mathcal{L}_k^{\mathrm{SFT}}(\theta)$, the local average of
+the negative log-likelihood of each gold SQL query normalized by its
+token length $\lvert y^\star \rvert$.
 \begin{equation}
   \mathcal{L}_k^{\mathrm{SFT}}(\theta) = \frac{1}{n_k}
     \sum_{(q, d, y^\star) \in \mathcal{D}_k}
@@ -77,12 +84,13 @@ each query's loss by its token length $\lvert y^\star \rvert$.
 \subsection{Direct preference optimization}\label{sec:dpo}
 
 %% P 3.3.1
-For a prompt $x$, DPO~\cite{rafailov2023dpo} trains $\pi_\theta$ on a
-pair with a preferred output $y^{+}$ and a rejected output $y^{-}$.
-It compares their relative likelihood under the trainable model with
+DPO~\cite{rafailov2023dpo} trains the model to prefer one output over
+another for the same prompt. For prompt $x$, let $y^{+}$ be the
+preferred output and $y^{-}$ the rejected output. The loss compares
+their relative likelihood under the trainable model $\pi_\theta$ with
 their relative likelihood under the reference model $\pi_{\mathrm{ref}}$.
-Minimizing the loss increases the preference for $y^{+}$ over $y^{-}$
-against that reference. With scale $\beta > 0$ and logistic sigmoid
+Minimizing it increases the preference for $y^{+}$ over $y^{-}$ with
+respect to that reference. With scale $\beta > 0$ and logistic sigmoid
 $\sigma(\cdot)$, the loss is
 \begin{equation}
   L_{\mathrm{DPO}}(\theta; x, y^{+}, y^{-}, \pi_{\mathrm{ref}}) =

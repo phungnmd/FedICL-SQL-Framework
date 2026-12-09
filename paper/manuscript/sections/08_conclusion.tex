@@ -2,19 +2,18 @@
 \section{Conclusion}\label{sec:conclusion}
 
 %% P 8.1
-With \method{}, clients train a shared Text-to-SQL model using the
-results of queries executed on their own databases. At equal rounds,
-\method{} gains \fact{seeds.gap.mean} EX points over FedAvg SFT on BIRD
-dev, averaged over \fact{seeds.n} training seeds, and
-\gap{spider}{fedavg}{4}{k2}{4} points on Spider test. It roughly halves
-execution errors on both benchmarks. Clients upload the
-same volume per round as in FedAvg SFT.
+\method{} lets clients train a shared Text-to-SQL model using execution
+labels from their own databases without increasing the size of a
+client upload. At equal numbers of rounds, the method improves EX over
+FedAvg SFT by \fact{seeds.gap.mean} points on BIRD dev, averaged over
+\fact{seeds.n} training seeds, and by
+\gap{spider}{fedavg}{4}{k2}{4} points on Spider test. It also roughly
+halves execution errors on both benchmarks.
 
 %% P 8.1
-A next step is to label each sample by whether it matches the gold
-result across versions of the local database with different rows, as in
-test-suite evaluation. With one database per label, clients can already
-judge the shared model's own answers and use those judgments in training.
-On both benchmarks, giving a central trainer access to all the gold SQL
-yields a smaller gain in execution accuracy than using these local
-judgments.
+A next step is to check candidate queries against the gold result across
+several versions of the local database, following the principle of
+test-suite evaluation. The results show what clients can gain even
+with one database per label. On both benchmarks, training with local
+execution labels yields a greater improvement over FedAvg SFT than
+pooling the clients' gold SQL for centralized SFT.

@@ -4,6 +4,19 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: manuscript prose revision
+
+- The owner requested a single voice across the paper. Revised the
+  Introduction and Related Work first, then Preliminaries through
+  Results, then Discussion, Conclusion and the Abstract. The voice
+  proposal in `paper/manuscript/cold_reviews/` was the brief. LESFT,
+  FedCO, FedCCM and FedCGVR served as examples for how each section
+  leads its reader.
+- Kept the research questions, citations, equations, algorithm,
+  figures, tables, settings and result macros. The strict PDF build
+  passed, lint reported 0 STOP, and the rendered 21-page main paper was
+  checked. The previous build had 20 pages.
+
 ## 2026-12-09: a general rule against the paper rating itself
 
 - Owner passed on a second outside reading of the CodeLutra sentences
