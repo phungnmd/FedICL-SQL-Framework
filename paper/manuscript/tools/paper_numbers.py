@@ -233,8 +233,9 @@ def local_cells(d: Data, ds: str, where: str) -> list[str] | None:
 
 def table_main(d: Data) -> str:
     """Table 3: the main rows on BIRD dev and Spider test at ROUNDS rounds, each row but local SFT
-    with its difference from FedAvg SFT of its block. No test: the tests of the headline
-    comparisons are in table_tests."""
+    with its difference from FedAvg SFT of its block, and the execution errors among its
+    predictions (the lowest count of the federated rows in bold; local SFT prints the mean over
+    the clients). No test: the tests of the headline comparisons are in table_tests."""
     lines = ["\\toprule"]
     for ds in ("bird", "spider"):
         where = f"Table 3, {SET_NAME[ds]}"
@@ -253,9 +254,13 @@ def table_main(d: Data) -> str:
             {"name": "\\method", "key": key(ds, "k2", ROUNDS)},
         ]
         cells = ex_cells(d, ds, rows, where)
-        lines.append(row([SET_NAME[ds], "EX"] + [name.capitalize() for name, _ in levels] + pad + ["$\\Delta$"]))
+        lines.append(row([SET_NAME[ds], "EX"] + [name.capitalize() for name, _ in levels] + pad
+                         + ["$\\Delta$", "Exec.\\ errors"]))
         lines.append("\\midrule")
-        for r_, c in zip(rows, cells):
+        runs = [None if r_.get("key") is None else d.run(r_["key"], where) for r_ in rows]
+        ranked = [x["err"] for x, r_ in zip(runs, rows) if x and not r_.get("ref")]
+        fewest = min(ranked) if len(ranked) > 1 else None
+        for r_, c, x in zip(rows, cells, runs):
             if r_.get("local"):
                 lc = local_cells(d, ds, where)
                 c = lc if lc else c
@@ -263,13 +268,19 @@ def table_main(d: Data) -> str:
                 # values, with no test (the clients are separate models)
                 base = d.run(fed, where)
                 tail = signed(round(float(lc[0].split()[0]) - base["ex"], 2)) if lc and base else MISSING
+                local = [d.run(key(ds, line, EPOCHS), where) for line in LOCAL]
+                errors = count(round(sum(y["err"] for y in local) / len(local))) if all(local) else MISSING
             elif r_.get("base"):
                 tail = ""
             else:
                 tail = diff_cell(d, r_.get("against", fed), r_["key"], where)
-            lines.append(row([r_["name"]] + c + pad + [tail]))
+            if not r_.get("local"):
+                errors = MISSING if x is None else count(x["err"])
+                if x is not None and not r_.get("ref") and x["err"] == fewest:
+                    errors = bold(errors)
+            lines.append(row([r_["name"]] + c + pad + [tail, errors]))
         lines.append("\\midrule" if ds == "bird" else "\\bottomrule")
-    return tabular("@{}lrrrrrr@{}", lines)
+    return tabular("@{}lrrrrrrr@{}", lines)
 
 
 def table_models(d: Data) -> str:
@@ -1828,7 +1839,7 @@ def table_agreement(a: dict) -> str:
 
 
 def curves(d: Data | None = None) -> dict:
-    """EX, execution errors and wrong results by round of the lines Fig. 3 and Fig. 4 draw."""
+    """EX, execution errors and wrong results by round of the lines Fig. 3 and Fig. S2 draw."""
     d = d or Data()
     out = {}
     for ds, lines in CURVES.items():

@@ -9,7 +9,7 @@ $T = {}$\setting{rounds.total} rounds of training for the federated methods.
 
 \begin{table}[!ht]
 \centering
-\caption{Execution accuracy (EX, \%) on BIRD dev and Spider test, overall and by difficulty level, after \setting{rounds.total} rounds for federated methods and \setting{central.epochs} epochs for local and centralized supervised fine-tuning (SFT). ``No training'' is the pretrained model; Local SFT on BIRD dev reports the mean across clients with the lowest and highest client EX in parentheses. $\Delta$ is the EX of the row minus that of FedAvg SFT in the same block, in points. Bold marks the highest value in each accuracy column within a block.}\label{tab:main}
+\caption{Execution accuracy (EX, \%) on BIRD dev and Spider test, overall and by difficulty level, after \setting{rounds.total} rounds for federated methods and \setting{central.epochs} epochs for local and centralized SFT. ``No training'' is the pretrained model. Local SFT on BIRD dev reports the mean across clients with the lowest and highest client EX in parentheses. $\Delta$ is the EX of the row minus that of FedAvg SFT in the same block, in points. \textit{Exec.\ errors} counts predictions with an execution error (Section~\ref{sec:metrics}) and gives the mean across clients for Local SFT. Within each block, bold marks the highest value in each accuracy column and the lowest execution-error count among federated methods.}\label{tab:main}
 \footnotesize
 \input{generated/tab_main}
 \end{table}
@@ -25,12 +25,7 @@ seeds on BIRD dev, the gain over FedAvg SFT ranges from
 at each seed (Holm-adjusted tests, Table~\ref{tab:tests}). EX varies less
 across seeds for \method{}, with a sample standard deviation of
 \fact{seeds.k2.sd} EX points compared with \fact{seeds.fedavg.sd} for
-FedAvg SFT (Table~\ref{tab:seeds}). Relative to FedAvg SFT, EX is
-higher on \fact{bydb.bird.gain} of \fact{bydb.bird.databases} BIRD dev
-databases and lower on \fact{bydb.bird.loss}. On Spider test, EX is
-higher on \fact{bydb.spider.gain} of \fact{bydb.spider.databases}
-databases and lower on \fact{bydb.spider.loss}. The two methods tie
-on the remaining databases (Section~\ref{sup:tests}).
+FedAvg SFT (Table~\ref{tab:seeds}).
 FedProx SFT achieves nearly the same EX as FedAvg SFT on BIRD dev,
 and \method{} outperforms it as well. FedDPO with the first preference
 round's pairs trails \method{} by \gap{bird}{k2}{4}{feddpo}{4} EX points
@@ -69,13 +64,6 @@ gains are \gap{bird}{fedavg}{2}{k2}{3} and
 after round~3 and still trails \method{} at round~\setting{rounds.total}
 on BIRD dev and round~5 on Spider test.
 
-\begin{figure}[!t]
-\centering
-\includegraphics{figures/fig_errors.pdf}
-\caption{Execution errors among the predictions on \panel{a} BIRD dev and \panel{b} Spider test after \setting{rounds.total} rounds for FedAvg SFT, ``No preference term'' (\method{} trained without the preference term; Section~\ref{sec:ablation}), and \method{}, with the count printed above each bar.}
-\label{fig:errors}
-\end{figure}
-
 %% P 6.1.4
 \method{} roughly halves execution errors on both benchmarks.
 Most execution errors under FedAvg SFT are schema-binding errors, in
@@ -92,7 +80,7 @@ other newly executable predictions adding to the incorrect-result
 counts (Section~\ref{sup:rounds}). Total execution errors fall from
 \nerr{bird}{fedavg}{4} to \nerr{bird}{k2}{4} on BIRD dev and from
 \nerr{spider}{fedavg}{4} to \nerr{spider}{k2}{4} on Spider test
-(Fig.~\ref{fig:errors}).
+(Table~\ref{tab:main}).
 
 \subsection{Client heterogeneity and extent of gains (RQ2)}\label{sec:breadth}
 
@@ -140,11 +128,10 @@ all \fact{agree.first.setups} setups spanning four BIRD partitions,
 three BIRD training seeds, and three Spider base models.
 
 %% P 6.2.2
-The choice of aggregation weights makes little difference to EX after
-the first preference round. Re-averaging the same client adapters by the number
-of questions or with equal weights changes EX by at most
-\fact{weights.bird.ex_max} points on BIRD dev and \fact{weights.spider.ex_max}
-points on Spider test, compared with weighting by the number of pairs
+After the first preference round, averaging the same client adapters
+by question count or with equal weights instead of by pair count
+changes EX by at most \fact{weights.bird.ex_max} points on BIRD dev and
+\fact{weights.spider.ex_max} points on Spider test
 (Table~\ref{tab:weights}).
 
 %% P 6.2.3
@@ -198,9 +185,7 @@ points on the three Spider sets with an official suite
 on the Spider sets (Tables~\ref{tab:robust} and~\ref{tab:schedules}),
 but more matches of the gold result depend on the
 rows in a particular database and fail when the rows change
-(Sections~\ref{sec:metrics} and~\ref{sup:rounds}). One such case on
-Spider dev is a subquery that matches a gold join only when a single
-row qualifies.
+(Sections~\ref{sec:metrics} and~\ref{sup:rounds}).
 
 %% P 6.3.2
 Pairing the model's samples alone improves BIRD dev EX by
@@ -215,8 +200,8 @@ from the model's correct samples alone, the kind of supervision Fed-SE
 uses on successful trajectories~\cite{chen2025fedse}
 (Table~\ref{tab:ablation}). It reduces execution errors from
 \nerr{bird}{rft}{4} to \nerr{bird}{k2}{4} on BIRD dev and from
-\nerr{spider}{rft}{4} to \nerr{spider}{k2}{4} on Spider test
-(Fig.~\ref{fig:errors}). Most schema-binding errors under FedAvg SFT
+\nerr{spider}{rft}{4} to \nerr{spider}{k2}{4} on Spider test.
+Most schema-binding errors under FedAvg SFT
 remain when training uses only the correct samples:
 \fact{causes.bird.rft.bind} on BIRD dev and \fact{causes.spider.rft.bind}
 on Spider test (Table~\ref{tab:causes}).
@@ -225,12 +210,8 @@ on Spider test (Table~\ref{tab:causes}).
 The NLL term further reduces execution errors when pairs and reference
 are renewed. After \setting{rounds.total} rounds, it reduces them from
 \nerr{bird}{nonll}{4} to \nerr{bird}{k2}{4} on BIRD dev and from
-\nerr{spider}{nonll}{4} to \nerr{spider}{k2}{4} on Spider test, mainly
-by reducing schema-binding errors from \fact{causes.bird.nonll.bind}
-to \fact{causes.bird.k2.bind} and from \fact{causes.spider.nonll.bind}
-to \fact{causes.spider.k2.bind}, respectively (Table~\ref{tab:causes}).
-The comparison below separates the EX gains from the NLL term and from
-renewing the pairs and reference.
+\nerr{spider}{nonll}{4} to \nerr{spider}{k2}{4} on Spider test
+(Table~\ref{tab:causes}).
 
 %% P 6.3.4
 Renewing the pairs and reference raises BIRD dev EX after
@@ -260,7 +241,7 @@ training on pooled client data at one site (Table~\ref{tab:ablation}).
 
 \begin{table}[!ht]
 \centering
-\caption{Computation cost per client over \setting{rounds.total} rounds in the main setups, reported as the mean over the \fact{split.bird.a0.1.k5.clients} clients run sequentially on one GPU\@. FedAvg SFT time is the mean GPU time across rounds with uninterrupted timing (rounds 1, 2, and 4 on BIRD and 1 and 2 on Spider), multiplied by the number of SFT rounds in the totals. GPU minutes cover sampling and local training; labeling minutes report the elapsed time of executing the samples on \setting{pref.label_threads} CPU threads in the two preference rounds and are not added to GPU minutes. Per-round values appear in Table~\ref{tab:cost-rounds} in Section~\ref{sup:labeling} of the Supplementary Materials.}\label{tab:cost}
+\caption{Computation cost per client over \setting{rounds.total} rounds in the main setups, reported as the mean over the \fact{split.bird.a0.1.k5.clients} clients run sequentially on one GPU\@. GPU minutes cover sampling and local training. Labeling minutes report the elapsed time of executing the samples on \setting{pref.label_threads} CPU threads in the two preference rounds and are not added to GPU minutes. Table~\ref{tab:cost-rounds} in Section~\ref{sup:labeling} of the Supplementary Materials gives the per-round values and explains how we compute the FedAvg SFT totals.}\label{tab:cost}
 \footnotesize
 \input{generated/tab_cost}
 \end{table}
@@ -282,9 +263,8 @@ rounds, sampling and local training in \method{} use
 at equal rounds (Table~\ref{tab:cost}). SQL execution on the CPU
 takes an average of \fact{cost.bird.k2.label_client} minutes per
 client on BIRD and \fact{cost.spider.k2.label_client} minutes on
-Spider over the \setting{rounds.pref} preference rounds
-(per-round labeling times in Table~\ref{tab:cost-rounds} of the
-Supplementary Materials). Queries that reach the evaluation
+Spider over the \setting{rounds.pref} preference rounds.
+Queries that reach the evaluation
 time limit dominate this time on BIRD. Two of the
 \fact{split.bird.a0.1.k5.clients} clients account for
 \fact{probe.bird.top2_time_pct}\% of the first preference round's

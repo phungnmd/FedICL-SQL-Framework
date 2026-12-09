@@ -4,6 +4,40 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: trim of the main paper, 24 to 23 pages
+
+- Owner asked what could be cut without lowering quality, then to do
+  it. Build before: 24 pages (23.5 by lines); after: 23 pages (22.5 by
+  lines, 679 numbered lines against 709), supplement 12, lint 0 STOP.
+- Done. Fig. 4 removed (`fig_errors` leaves `charts.py`); Table 2 has a
+  last column with the execution errors of every row (`table_main`;
+  lowest of the federated rows in bold, local SFT as the mean over the
+  clients: 382). Section 2: a cited paper keeps a clause only for a
+  property the argument uses; no citation dropped. Section 6: left to
+  the supplement, which already had them: the gain by database (S6),
+  the subquery example (S5), the schema-binding split of the NLL term
+  (Table S7), how the FedAvg SFT time is obtained (caption of Table
+  S5); the aggregation-weight finding is one sentence. Sections 4 and
+  5: the repeated sentence on the role of gold SQL in 4.5, repeated
+  abbreviations in the caption of Fig. 2, the grading sentence of 5.2
+  and the time-limit values and level names of 5.4.
+- Not in Table 5: the error column was first meant for the ablation
+  table; there "Fixed pairs and reference" has fewer execution errors
+  than the method on BIRD dev (91 against 128), so the column went to
+  Table 2, where the method is lowest on both benchmarks.
+- Proposed and not done, each for the owner to decide: fewer displayed
+  equations and Preliminaries merged into the Method (the advisor asked
+  for the objective and an equation per step); a shorter Introduction
+  (its second half was shaped the same day, contribution 3 with the
+  FedDPO differences); Discussion and Conclusion (at their budget, the
+  closing lesson is the owner's); the RQ list (owner, 2026-12-08). By
+  the main session's count these would give about 30 lines, enough for
+  22 pages.
+- Writer: Codex, four sessions in parallel, prompts
+  `cold_reviews/2026-12-09_trim_*_prompt.md`. Review: one change
+  reverted (the opening sentence of 2.4, which defines preference
+  optimization, had been cut unasked).
+
 ## 2026-12-09: seed 2 of the two main BIRD rows
 
 - The method after 4 rounds, seed 2: BIRD dev 48.37, 122 execution

@@ -68,9 +68,8 @@ Headings and labels (titles provisional, set when the section is written):
 
 Floats, in the order of first mention:
 
-- table `tab:main`, from `generated/tab_main` (Table 2)
+- table `tab:main`, from `generated/tab_main` (Table 2; its last column is the execution errors of each row, since 2026-12-09 in place of Fig. 4)
 - figure `fig:rounds`, `figures/fig_rounds.pdf` (Fig. 3)
-- figure `fig:errors`, `figures/fig_errors.pdf`, after 4 rounds (Fig. 4)
 - table `tab:federated` with `tab:models`, from `generated/tab_federated` and `generated/tab_models` (Table 3)
 - table `tab:robust`, from `generated/tab_robust` (Table 4)
 - table `tab:ablation`, from `generated/tab_ablation` (Table 5)

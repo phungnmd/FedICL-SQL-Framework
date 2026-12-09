@@ -47,9 +47,8 @@ knowledge to selected Spider questions.
 
 %% P 5.2.2
 A partition assigns each database and all its questions to a single
-client. We classify each training question as easy, medium, hard, or
-extra-hard using the criteria in the Spider evaluation script. We group
-databases into four tiers by the share of questions rated hard or extra-hard.
+client. We group databases into four tiers by the share of questions
+rated hard or extra-hard.
 Following NIID-Bench~\cite{li2022niidbench}, we use the tier as the
 partition label and draw the client shares of databases within each tier
 from a Dirichlet distribution. The main non-IID partitions use
@@ -103,14 +102,12 @@ round with the NLL term removed.
 
 %% P 5.4.1
 We score greedy predictions by EX (Section~\ref{sec:formulation}) using
-the benchmark's time limit, \setting{eval.timeout.bird} on BIRD and
-\setting{eval.timeout.spider} on Spider (Section~\ref{sup:labeling}).
+the benchmark's time limit (Section~\ref{sup:labeling}).
 We classify failures as execution errors or incorrect results as in
 Section~\ref{sec:labeling}, except that a prediction cut off at the
 evaluation token limit counts as an execution error. For breakdowns by
-difficulty, we use the BIRD dev labels (simple, moderate, challenging)
-and the levels in the Spider evaluation script (easy, medium, hard,
-extra-hard).
+difficulty, we use the BIRD dev labels and the levels in the Spider
+evaluation script.
 
 %% P 5.4.1
 A query that answers the question incorrectly can still match the gold

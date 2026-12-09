@@ -13,38 +13,27 @@ optimization connects the two and provides a basis for comparing
 On Spider~\cite{yu2018spider} and BIRD~\cite{li2023bird}, a Text-to-SQL
 parser must answer questions on databases it did not see in training.
 Neural parsers link words in a question to relevant tables and columns
-(schema linking) and address query validity at different points in
-generation. RAT-SQL encodes the question and schema jointly and
-decodes with a grammar~\cite{wang2020ratsql}. PICARD constrains decoding
-incrementally using syntax and schema~\cite{scholak2021picard}, and
-RESDSQL ranks schema items and first decodes the SQL skeleton, a
-template of SQL keywords with slots for schema items and
-values~\cite{li2023resdsql}. With large language models (LLMs), DIN-SQL
-uses prompting to link the schema, classify and decompose the question,
-generate SQL, and correct its own output without executing
-queries~\cite{pourreza2023dinsql}.
+and address query validity during
+generation~\cite{wang2020ratsql,scholak2021picard,li2023resdsql}.
+Prompting pipelines with large language models followed. DIN-SQL, for
+example, corrects its output without executing queries~\cite{pourreza2023dinsql}.
 
 %% P 2.1.2
-Open models can also learn the task through fine-tuning. CodeS fine-tunes
-on benchmark training sets after SQL-centric
-pre-training~\cite{li2024codes}, and OmniSQL uses large-scale synthetic
-training data~\cite{li2025omnisql}. For small language models, SLM-SQL
-combines synthetic training data with reinforcement learning on execution
-and format rewards, then uses multi-sample execution voting at
-inference~\cite{sheng2025slmsql}. These fine-tuning methods assume that
+CodeS and OmniSQL adapt open models to Text-to-SQL through
+fine-tuning~\cite{li2024codes,li2025omnisql}. SLM-SQL fine-tunes small
+language models using execution rewards in reinforcement
+learning~\cite{sheng2025slmsql}. These fine-tuning methods assume that
 questions, gold SQL, and databases are available together at a single site.
 
 \subsection{Execution-guided Text-to-SQL}\label{sec:rel-exec}
 
 %% P 2.2.1
-At inference, executing candidates gives a system evidence for choosing a
-prediction. Execution-guided decoding drops beam candidates that fail to
-execute and, when it assumes a non-empty answer, those that return no
-rows~\cite{wang2018egd}. MBR-EXEC selects among sampled queries by minimum
-Bayes risk based on agreement between their execution
-results~\cite{shi2022mbrexec}. A separate verifier~\cite{ni2023lever} or
-outcome reward model~\cite{tritto2026gradesql} can also learn to rerank
-candidates from execution labels. In these approaches, execution results
+At inference, execution-guided decoding filters out candidates that fail
+to execute~\cite{wang2018egd}. MBR-EXEC chooses among sampled queries by
+comparing their execution results~\cite{shi2022mbrexec}. A verifier or
+outcome reward model trained on execution labels can also rerank
+candidates~\cite{ni2023lever,tritto2026gradesql}.
+In these approaches, execution results
 guide selection while the generator itself receives no training on them.
 
 %% P 2.2.2
@@ -68,17 +57,12 @@ identically distributed (IID). Dirichlet partitions with label skew
 produce such non-IID data~\cite{li2022niidbench}.
 FedProx addresses this heterogeneity by penalizing departures from the
 global model during local training~\cite{li2020fedprox}. FedCO addresses
-label skew from Dirichlet partitions in image classification, using a
-label-skew-aware local loss and weighting the server average in part
-by each client's label entropy~\cite{wu2026fedco}. To keep the
-updates small for language models, federated fine-tuning can freeze the
-pretrained weights and use LoRA~\cite{hu2022lora} so that clients train and
-exchange only adapters~\cite{ye2024openfedllm}. LESFT uses split federated
-fine-tuning of small Qwen2.5 models, with the embedding and a few layers
-at the client, the middle layers at the server, and LoRA adapters on both
-sides trained with a token-weighted SFT loss~\cite{huang2026lesft}.
-OpenFedLLM uses federated LoRA fine-tuning and introduces FedDPO for value
-alignment~\cite{ye2024openfedllm} (Section~\ref{sec:rel-pref}).
+label skew under Dirichlet partitions in image classification~\cite{wu2026fedco}.
+In OpenFedLLM, clients use LoRA~\cite{hu2022lora} to train and exchange
+only adapters~\cite{ye2024openfedllm}. The framework introduces FedDPO for
+value alignment~\cite{ye2024openfedllm} (Section~\ref{sec:rel-pref}).
+LESFT applies split federated fine-tuning with LoRA to small Qwen2.5
+models~\cite{huang2026lesft}.
 
 %% P 2.3.2
 Zhang et al.~\cite{zhang2023fl4sp} study federated Text-to-SQL with eight
@@ -88,21 +72,16 @@ FedAvg, FedOPT, and FedProx, with a loss-reduction re-weighting scheme, and
 evaluate by exact string match without executing queries. This leaves
 client databases available as a source of supervision that the training
 objective does not use. We evaluate small language models on cross-domain
-BIRD and Spider using execution accuracy and, where a suite is available,
-test-suite accuracy, with federated, centralized, and local baselines
-(Section~\ref{sec:setup}).
+BIRD and Spider using execution accuracy (Section~\ref{sec:setup}).
 
 \subsection{Preference optimization}\label{sec:rel-pref}
 
 %% P 2.4.1
 Preference optimization learns from comparisons between responses.
-Reinforcement learning from human feedback (RLHF) first fits a reward
-model to human rankings and then uses it to optimize a supervised
-language model through reinforcement learning~\cite{ouyang2022instructgpt}.
-DPO learns directly from pairs of preferred and dispreferred responses
-relative to a reference model, initialized from the SFT model when
-available~\cite{rafailov2023dpo}. This removes the separate reward model
-and reinforcement-learning stage. Lanchantin et al.~\cite{lanchantin2025bridging}
+Reinforcement learning from human feedback (RLHF) uses a learned reward
+model~\cite{ouyang2022instructgpt}. DPO learns from pairs of preferred and
+dispreferred responses relative to a reference model without a separate
+reward model~\cite{rafailov2023dpo}. Lanchantin et al.~\cite{lanchantin2025bridging}
 found that regenerating pairs periodically or continuously from the current
 model outperformed offline DPO. Iterative
 reasoning preference optimization samples new solutions from the current
@@ -118,10 +97,9 @@ the model's sampled code solutions against generated tests.
 CodeLutra~\cite{tao2024codelutra} is closest
 to our local training step. At one site, it repeatedly draws samples
 from the current model, labels them by execution, and trains with a DPO
-term and a likelihood term on the correct outputs. In Text-to-SQL, ExCoT
-begins with a DPO round on outputs from GPT-4o. In later DPO rounds, the
-model being trained generates its own chain-of-thought outputs, which
-ExCoT verifies by execution~\cite{zhai2025excot}.
+term and a likelihood term on the correct outputs. In its later DPO
+rounds, ExCoT trains on the model's own Text-to-SQL outputs after
+verifying them by execution~\cite{zhai2025excot}.
 Liu et al.~\cite{liu2025cotdpo} build execution-labeled pairs once from
 an SFT model and use plain DPO.
 

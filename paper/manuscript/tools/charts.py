@@ -3,9 +3,8 @@
 
   fig_rounds   Fig. 3: EX by round, FedAvg SFT, FedDPO and the method, with centralized SFT as a
                horizontal line, BIRD dev and Spider test
-  fig_errors   Fig. 4: execution errors after the last round of FedAvg SFT, the method without its preference
-               term and the method, one bar each with its count
-  fig_errors_rounds  Fig. S2: the same split by round (the Supplementary Materials)
+  fig_errors_rounds  Fig. S2: execution errors and incorrect results by round (the Supplementary
+               Materials)
 
 The points come from `curves()` of paper_numbers.py. The figure rules of CMC
 (paper/figures/STYLE.md) are built in: 165.1 mm wide (the text width, printed at 1:1), at
@@ -54,8 +53,6 @@ SERIES = {
     "k2": {"label": "FedExec-SQL", "color": METHOD, "fill": METHOD_FILL, "deep": METHOD_DEEP, "marker": "s",
            "dash": "solid", "width": 2.0, "size": 5},
 }
-# the method trained on its correct samples alone (no preference term): a lighter violet, a variant of the method
-VARIANT = {"label": "No preference term", "color": "#C4B5FD"}
 # centralized SFT, a horizontal dotted line: a reference, not a federated line
 CENTRAL = {"label": "Centralized SFT", "color": DARK, "dash": (0, (1, 1.8))}
 # a count inside a bar is moved down by 0.8 pt: digits have no descender, so this centres them on the segment
@@ -129,26 +126,6 @@ def fig_rounds(data: dict):
     return fig
 
 
-def fig_errors(data: dict):
-    """Execution errors after the rounds of the main rows: FedAvg SFT, the method without its preference term, the method."""
-    h = 42  # mm
-    fig, axes = plt.subplots(1, 2, figsize=(WIDTH * MM, h * MM))
-    bars = (("fedavg", SERIES["fedavg"]), ("rft", VARIANT), ("k2", SERIES["k2"]))
-    for ax, (ds, name), ch in zip(axes, SETS, LETTERS):
-        counts = [next(q for q in data[ds][line] if q["r"] == pn.ROUNDS)["err"] for line, _ in bars]
-        ax.bar_label(ax.bar(range(len(bars)), counts, 0.6, color=[s["color"] for _, s in bars]), padding=1.5)
-        ax.set_xticks(range(len(bars)), [s["label"] for _, s in bars])
-        ax.set_xlim(-0.6, len(bars) - 0.4)
-        ax.set_ylim(0, max(counts) * 1.16)  # room for the count above the tallest bar
-        ax.yaxis.set_major_locator(MaxNLocator(nbins=5, steps=[1, 2, 5, 10]))
-        frame(ax)
-        ax.set_xlabel(f"After {pn.ROUNDS} rounds")
-        letter(ax, ch, name)
-    axes[0].set_ylabel("Execution errors")
-    fig.tight_layout(pad=0.3, w_pad=1.2)
-    return fig
-
-
 def fig_errors_rounds(data: dict):
     # panel widths in proportion to the rounds, so that a bar is as wide in both and its count fits inside it
     n = [len(data[ds]["fedavg"]) for ds, _ in SETS]
@@ -204,14 +181,8 @@ def main() -> None:
     style()
     d = pn.Data()
     data = pn.curves(d)
-    # Fig. 4 also draws the method without its preference term, at the last round of the main rows
-    for ds, name in SETS:
-        x = d.run(pn.key(ds, "rft", pn.ROUNDS), f"Fig. 4, {name}")
-        if x is None:
-            raise SystemExit(f"Fig. 4: no row for {ds} rft round {pn.ROUNDS}")
-        data[ds]["rft"] = [{"r": pn.ROUNDS, "ex": x["ex"], "err": x["err"], "wr": x["wr"]}]
     FIG.mkdir(exist_ok=True)
-    for name, draw in (("fig_rounds", fig_rounds), ("fig_errors", fig_errors), ("fig_errors_rounds", fig_errors_rounds)):
+    for name, draw in (("fig_rounds", fig_rounds), ("fig_errors_rounds", fig_errors_rounds)):
         fig = draw(data)
         out = FIG / f"{name}.pdf"
         fig.savefig(out, metadata={"CreationDate": None, "ModDate": None})

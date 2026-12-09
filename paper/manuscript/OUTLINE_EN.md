@@ -56,15 +56,14 @@ being written, written, checked.
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (in Method) | 1.0 | checked |
 | 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication | Fig. 2, Algorithm 1 | 2.6 | 3.2 | checked |
 | 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | checked |
-| 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Tables 2 to 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | checked |
+| 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Tables 2 to 6, Fig. 3 | 5.3 | 5.5 | checked |
 | 7 | Discussion | none | | 0.6 | 0.7 | checked |
 | 8 | Conclusion | none | | 0.3 | 0.3 | checked |
 |   | Statements, references | | | 3.5 | 3.8 | v1 |
 |   | Total | | | 18.8 | 21.2 |  |
 
 The estimate is 21.2 pages, leaving 0.8 pages for the placement of
-figures and tables. Fig. 4 keeps its two panels in the main paper to
-answer RQ1. If the build exceeds 22 pages, cut in this order.
+figures and tables. If the build exceeds 22 pages, cut in this order.
 
 1. Cut the per-client analysis in 6.2.2. Keep the point on C6, point to
    Table S10, and state C7 and B6 briefly after the partition comparison.
@@ -125,7 +124,7 @@ keep their form; the table of symbols is in `TERMS.md`.
 
 | RQ | Question | Answered in | Claims |
 |---|---|---|---|
-| RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Figs. 3–4 | A1 to A7, C1, C2, C5 |
+| RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Fig. 3 | A1 to A7, C1, C2, C5 |
 | RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 and Table S10 | D1 to D4, C6, C7, B6 |
 | RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? | 6.3, Tables 5 and 4 | B1, B3, B4, B5, B9 |
 | RQ4 | How do the computation and communication costs of FedExec-SQL compare with those of FedAvg SFT? | 6.4, Table 6 | E1, E2 |
@@ -170,7 +169,7 @@ more than once.
 | The round's global model is the common source of samples and the reference | 4.6 | one clause in 1.4 and in 4.1 |
 | Warm-up gives more questions a correct sample | 4.2, with its numbers | one clause in 1.4 |
 | What FedDPO is | 2.4.3 (as published), 5.3 (as run here) | one qualifier in the abstract and in contribution 3 |
-| Execution errors halve | 6.1.4 with Fig. 4 (execution errors only: FedAvg SFT, No preference term, the method) | "about half" in the abstract, contribution 3 and 8; 7.1 interprets |
+| Execution errors halve | 6.1.4 with the column Exec. errors of Table 2 (every row of the table); the row No preference term in 6.3.3 with Table S (causes) | "about half" in the abstract, contribution 3 and 8; 7.1 interprets |
 | Incorrect results do not fall | 6.1.4, with the reason: former execution errors that now run and return an incorrect result outnumber the rise (counts from Section S5, Fig. S2); the paragraph opens and lands on the halving | nowhere else |
 | Questions on databases without rows yield no pair | 4.4 (one sentence), Section S4 | client 4 of Spider train in 6.2.2; the other clients' counts in Section S7 |
 | What TS checks | 5.4 | pointers |
@@ -709,7 +708,7 @@ Must keep:
   M, beta, lambda, the sampling temperature and token limit) are not
   repeated; 5.5.2 gives only their source.
 
-### 6 Results (5.0 pages, Tables 2 to 6, Fig. 3, Fig. 4, about 6,500 characters of prose)
+### 6 Results (5.0 pages, Tables 2 to 6, Fig. 3, about 6,500 characters of prose)
 
 Goal: each RQ has an answer in words, readable without opening the
 tables; the tables carry the numbers. A paragraph states its finding,
@@ -746,12 +745,11 @@ earlier steps listed numbers, and the text read as tables read aloud.
   preference round adds more than one more SFT round (BIRD +3.52
   against +0.98; the Spider values are in Table S6, a pointer in
   parentheses that does not end the paragraph). Uses A2, A4.
-- 6.1.4 Which errors change, with Fig. 4. Execution errors fall by about
+- 6.1.4 Which errors change, with the column Exec. errors of Table 2 (since the trim of 2026-12-09, which took the paper from 24 to 23 pages; see `LAB_LOG.md`). Execution errors fall by about
   half (268 to 128 on BIRD dev, 173 to 84 on Spider test). Incorrect
   results do not fall: one clause, pointing to Fig. S2; this is the
   only place of the paper that says so. The paragraph ends on the
-  counts: no sentence that only leads to 6.3 (the caption of Fig. 4
-  says what its middle bar is). Uses C1, C2.
+  counts: no sentence that only leads to 6.3. Uses C1, C2.
   Since 2026-12-09 the paragraph also says what kind of error goes away:
   most execution errors of FedAvg SFT name a column of the schema on the
   wrong table or alias (220 of 268 on BIRD dev, 153 of 173 on Spider
@@ -992,9 +990,8 @@ Numbered in order of first mention.
 | Table 1 | closest federated methods, by property | written with Section 2 |
 | Fig. 2 | overview: warm-up round and preference round | `fig_method_overview` |
 | Algorithm 1 | training procedure | `sections/S3_algorithm.tex`, in 4.7 |
-| Table 2 | main rows, BIRD dev and Spider test | `tab_main` |
+| Table 2 | main rows, BIRD dev and Spider test: EX, EX by difficulty level, execution errors | `tab_main` |
 | Fig. 3 | EX by round | `fig_rounds` |
-| Fig. 4 | execution errors and incorrect results after four rounds, two panels BIRD dev and Spider test | `fig_errors` |
 | Table 3 | other partitions (BIRD dev); other models (Spider test) | `tab_federated`, `tab_models` |
 | Table 4 | EX on Spider dev, Syn, Realistic, DK and TS on dev, Syn, Realistic | `tab_robust` |
 | Table 5 | ablation, BIRD dev and Spider test | `tab_ablation` |
@@ -1005,8 +1002,7 @@ federated setups (Table S1); S3 settings and software (Tables S2, S3);
 S4 execution labeling and time limits (Table S4); S5 EX by round
 (Table S6) and by warm-up schedule, with gold SQL pairs (Table S8); S6
 tests of the main comparisons (Table S9); S7 labels at each client
-(Table S10) and EX under three aggregation weights (Table S11). Move the change of error types by round into the
-Supplementary when Fig. 4 is reduced to two panels after four rounds.
+(Table S10) and EX under three aggregation weights (Table S11). The change of error types by round is Fig. S2.
 
 ## 6. Open
 

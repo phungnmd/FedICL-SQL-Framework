@@ -1,6 +1,6 @@
 # FedExec-SQL v2: dàn ý bài
 
-Bản thảo ngày 9/12/2026, 24 trang, kèm Supplementary Materials. Số liệu: Qwen2.5-Coder-1.5B-Instruct, 4 round, EX (%).
+Bản thảo ngày 9/12/2026, 23 trang, kèm Supplementary Materials. Số liệu: Qwen2.5-Coder-1.5B-Instruct, 4 round, EX (%).
 
 ## Abstract (khoảng 250 từ)
 
@@ -58,12 +58,12 @@ Bản thảo ngày 9/12/2026, 24 trang, kèm Supplementary Materials. Số liệ
 
 ## 6. Results
 
-- 6.1 RQ1, hiệu quả và loại lỗi (Table 2, Fig. 3, Fig. 4):
+- 6.1 RQ1, hiệu quả và loại lỗi (Table 2, Fig. 3):
   - Seed 0: 48.76 so với 42.57 (+6.19) trên BIRD dev, 78.20 so với 74.71 (+3.49) trên Spider test; gain ở mọi mức độ khó. Qua 3 seed gain 4.18 đến 6.19, có ý nghĩa ở từng seed; độ lệch chuẩn của FedExec-SQL 0.25 so với 1.04 của FedAvg SFT.
   - Hơn FedDPO 3.26 (BIRD) và 4.89 (Spider); FedProx SFT gần bằng FedAvg SFT.
   - Gộp gold SQL (centralized SFT) chỉ thêm dưới 1 điểm; FedExec-SQL hơn centralized SFT 5.47 và 3.17.
   - Một preference round tăng EX nhiều hơn một round SFT nữa (BIRD: 3.52 so với 0.98).
-  - Execution error giảm khoảng một nửa (268 xuống 128; 173 xuống 84), chủ yếu là schema-binding error (column gắn sai table/alias): 220 xuống 91, 153 xuống 46.
+  - Execution error giảm khoảng một nửa (268 xuống 128; 173 xuống 84; cột cuối của Table 2), chủ yếu là schema-binding error (column gắn sai table/alias): 220 xuống 91, 153 xuống 46.
 - 6.2 RQ2, heterogeneity và độ rộng (Table 3, Table 4):
   - Gain giữ trên cả 4 partition BIRD: +4.57 đến +6.19.
   - Mọi client có tỉ lệ sample đúng tăng ở preference round thứ hai; database không có row giới hạn số pair của client.

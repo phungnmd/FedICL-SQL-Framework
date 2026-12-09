@@ -47,15 +47,14 @@ Trạng thái của một section: dàn ý, đang viết, đã viết, đã chec
 | 3 | Preliminaries | 3.1 Problem formulation; 3.2 Federated averaging with LoRA; 3.3 Direct preference optimization | | (trong Method) | 1.0 | đã check |
 | 4 | Method | 4.1 Overview; 4.2 Warm-up rounds; 4.3 Sampling from the global model; 4.4 Execution labeling; 4.5 Pair construction; 4.6 Local objective; 4.7 Aggregation and communication | Fig. 2, Algorithm 1 | 2.6 | 3.2 | đã check |
 | 5 | Experimental setup | 5.1 Research questions; 5.2 Datasets and federated partitions; 5.3 Baselines; 5.4 Metrics; 5.5 Implementation | | 1.6 | 1.8 | đã check |
-| 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Table 2 đến 6, Fig. 3, Fig. 4 | 5.3 | 5.5 | đã check |
+| 6 | Results | 6.1 RQ1; 6.2 RQ2; 6.3 RQ3; 6.4 RQ4 | Table 2 đến 6, Fig. 3 | 5.3 | 5.5 | đã check |
 | 7 | Discussion | không chia | | 0.6 | 0.7 | đã check |
 | 8 | Conclusion | không chia | | 0.3 | 0.3 | đã check |
 |   | Statements, references | | | 3.5 | 3.8 | v1 |
 |   | Tổng | | | 18.8 | 21.2 |  |
 
-Dự toán 21.2 trang, dư 0.8 trang cho vị trí hình và bảng. Giữ Fig. 4
-hai panel trong bài chính để trả lời RQ1. Nếu bản build vượt 22 trang,
-rút theo thứ tự sau.
+Dự toán 21.2 trang, dư 0.8 trang cho vị trí hình và bảng. Nếu bản
+build vượt 22 trang, rút theo thứ tự sau.
 
 1. Rút phân tích theo client ở 6.2.2. Giữ ý về C6, trỏ sang
    Table S10 và nêu gọn C7, B6 sau so sánh partition.
@@ -71,6 +70,15 @@ lượng; list RQ và URL của reference không có DOI được giữ. Đợt 
 theo kế hoạch đã đo ở `cold_reviews/2026-12-08_trim_to_22_report.md`
 và các mục dự phòng owner duyệt; chi tiết ở `LAB_LOG.md`. Các
 statement còn để trống và author block khi điền vào sẽ thêm vài dòng.
+
+Đợt rút ngày 2026-12-09 (owner): 24 xuống 23 trang (22,5 trang tính
+theo dòng), Supplementary 12 trang. Bỏ Fig. 4, số execution error của
+mọi hàng chính thành cột cuối của Table 2; Section 2 chỉ giữ thuộc tính
+mà lập luận dùng; ở Section 6 các chi tiết Supplementary đã có (gain
+theo database, ví dụ subquery, phân rã lỗi của NLL term, cách tính thời
+gian FedAvg SFT) rời bài chính; vài câu lặp ở 4.5, 5.2, 5.4 và caption
+Fig. 2. Không đụng: Introduction, phương trình, list RQ, Section 7 và 8.
+Chi tiết ở `LAB_LOG.md`.
 
 Mọi section mở bằng một đoạn dẫn ngắn trước subsection đầu tiên.
 
@@ -109,7 +117,7 @@ dạng; bảng ký hiệu ở `TERMS.md`.
 
 | RQ | Câu hỏi | Trả lời ở | Claims |
 |---|---|---|---|
-| RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Figs. 3–4 | A1 đến A7, C1, C2, C5 |
+| RQ1 | How does FedExec-SQL compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? | 6.1, Table 2, Fig. 3 | A1 đến A7, C1, C2, C5 |
 | RQ2 | How do FedExec-SQL’s gains over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? | 6.2, Tables 3–4 và Table S10 | D1 đến D4, C6, C7, B6 |
 | RQ3 | How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? | 6.3, Tables 5 và 4 | B1, B3, B4, B5, B9 |
 | RQ4 | How do the computation and communication costs of FedExec-SQL compare with those of FedAvg SFT? | 6.4, Table 6 | E1, E2 |
@@ -151,7 +159,7 @@ khi lượt đọc toàn bài thấy 26 ý bị nói nhiều lần.
 | Global model của round là nguồn sample chung và là reference | 4.6 | một vế ở 1.4 và ở 4.1 |
 | Warm-up cho nhiều câu hỏi có sample correct hơn | 4.2, kèm số | một vế ở 1.4 |
 | FedDPO là gì | 2.4.3 (như đã công bố), 5.3 (như chạy ở đây) | một vế ở abstract và contribution 3 |
-| Execution error giảm nửa | 6.1.4 với Fig. 4 (chỉ execution error: FedAvg SFT, No preference term, method) | "about half" ở abstract, contribution 3 và 8; 7.1 diễn giải |
+| Execution error giảm nửa | 6.1.4 với cột Exec. errors của Table 2 (mọi hàng của bảng); hàng No preference term ở 6.3.3 với Table S (causes) | "about half" ở abstract, contribution 3 và 8; 7.1 diễn giải |
 | Incorrect result không giảm | 6.1.4, kèm lý do: số execution error cũ nay chạy được nhưng sai kết quả nhiều hơn mức tăng (số ở Section S5, Fig. S2); đoạn mở và kết ở việc giảm một nửa | không ở chỗ nào khác |
 | Câu hỏi trên database không có row thì không cho pair | 4.4 (một câu), Section S4 | client 4 của Spider train ở 6.2.2; số các client khác ở Section S7 |
 | TS kiểm tra gì | 5.4 | trỏ |
@@ -638,7 +646,7 @@ Phải giữ:
   beta, lambda, temperature và token limit của sampling) không lặp lại;
   5.5.2 chỉ nêu nguồn của chúng.
 
-### 6 Results (5.0 trang, Table 2 đến 6, Fig. 3, Fig. 4, văn khoảng 6,500 ký tự)
+### 6 Results (5.0 trang, Table 2 đến 6, Fig. 3, văn khoảng 6,500 ký tự)
 
 Mục tiêu: mỗi RQ có câu trả lời bằng lời, đọc được mà không cần mở
 bảng; bảng mang các con số. Mỗi đoạn nêu phát hiện của nó, đưa vài số
@@ -673,11 +681,11 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
   preference round thêm nhiều hơn một SFT round nữa (BIRD +3.52 so với
   +0.98; số của Spider ở Table S6, pointer trong ngoặc và không kết
   đoạn). Dùng A2, A4.
-- 6.1.4 Loại lỗi nào thay đổi, với Fig. 4. Execution error giảm khoảng
+- 6.1.4 Loại lỗi nào thay đổi, với cột Exec. errors của Table 2. Execution error giảm khoảng
   một nửa (268 xuống 128 trên BIRD dev, 173 xuống 84 trên Spider test).
   Incorrect result không giảm: một vế, trỏ Fig. S2; đây là chỗ duy nhất
   của bài nói điều này. Đoạn kết ở các con số: không có câu chỉ để dẫn
-  sang 6.3 (caption của Fig. 4 đã nói cột giữa là gì). Dùng C1, C2.
+  sang 6.3. Dùng C1, C2.
   Từ 2026-12-09 đoạn nói thêm loại lỗi nào mất đi: phần lớn execution
   error của FedAvg SFT là cột có trong schema nhưng gắn sai bảng hoặc
   alias (220 trên 268 ở BIRD dev, 153 trên 173 ở Spider test); method hạ
@@ -897,9 +905,8 @@ Phải giữ:
 | Table 1 | các method federated gần nhất, theo thuộc tính | viết cùng Section 2 |
 | Fig. 2 | overview: warm-up round và preference round | `fig_method_overview` |
 | Algorithm 1 | training procedure | `sections/S3_algorithm.tex`, nằm trong 4.7 |
-| Table 2 | các dòng chính, BIRD dev và Spider test | `tab_main` |
+| Table 2 | các dòng chính, BIRD dev và Spider test: EX, EX theo mức độ khó, số execution error | `tab_main` |
 | Fig. 3 | EX theo round | `fig_rounds` |
-| Fig. 4 | execution error và incorrect result sau bốn round, hai panel BIRD dev và Spider test | `fig_errors` |
 | Table 3 | partition khác (BIRD dev); model khác (Spider test) | `tab_federated`, `tab_models` |
 | Table 4 | EX trên Spider dev, Syn, Realistic, DK và TS trên dev, Syn, Realistic | `tab_robust` |
 | Table 5 | ablation, BIRD dev và Spider test | `tab_ablation` |
@@ -910,9 +917,7 @@ federated setup (Table S1); S3 setting và phần mềm (Table S2, S3); S4
 execution labeling và time limit (Table S4); S5 EX theo round (Table S6)
 và theo warm-up schedule, kèm gold SQL pair (Table S8); S6 test của các
 so sánh chính (Table S9); S7 label ở từng client (Table S10) và EX theo ba
-aggregation weight (Table S11).
-Đưa diễn biến loại lỗi theo round vào Supplementary khi rút Fig. 4 về
-hai panel sau bốn round.
+aggregation weight (Table S11). Diễn biến loại lỗi theo round ở Fig. S2.
 
 ## 6. Open
 

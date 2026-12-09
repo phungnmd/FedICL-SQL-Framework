@@ -1,23 +1,23 @@
 %% Written by tools/paper_numbers.py. Do not edit.
 \setlength{\tabcolsep}{3.5pt}%
-\begin{tabular}{@{}lrrrrrr@{}}
+\begin{tabular}{@{}lrrrrrrr@{}}
 \toprule
-BIRD dev & EX & Simple & Moderate & Challenging &  & $\Delta$ \\
+BIRD dev & EX & Simple & Moderate & Challenging &  & $\Delta$ & Exec.\ errors \\
 \midrule
-No training & 29.47 & 35.89 & 20.47 & 17.24 &  & $-$13.10 \\
-Local SFT & 37.03 (34.16--39.50) & 44.48 & 26.55 & 23.04 &  & $-$5.54 \\
-Centralized SFT & 43.29 & 52.11 & 32.33 & 22.07 &  & +0.72 \\
-FedAvg SFT & 42.57 & 51.35 & 29.96 & 26.90 &  &  \\
-FedProx SFT & 42.76 & 51.46 & 29.53 & 29.66 &  & +0.19 \\
-FedDPO & 45.50 & 52.54 & 35.99 & 31.03 &  & +2.93 \\
-\method & \textbf{48.76} & \textbf{56.00} & \textbf{39.66} & \textbf{31.72} &  & +6.19 \\
+No training & 29.47 & 35.89 & 20.47 & 17.24 &  & $-$13.10 & 646 \\
+Local SFT & 37.03 (34.16--39.50) & 44.48 & 26.55 & 23.04 &  & $-$5.54 & 382 \\
+Centralized SFT & 43.29 & 52.11 & 32.33 & 22.07 &  & +0.72 & 209 \\
+FedAvg SFT & 42.57 & 51.35 & 29.96 & 26.90 &  &  & 268 \\
+FedProx SFT & 42.76 & 51.46 & 29.53 & 29.66 &  & +0.19 & 260 \\
+FedDPO & 45.50 & 52.54 & 35.99 & 31.03 &  & +2.93 & 139 \\
+\method & \textbf{48.76} & \textbf{56.00} & \textbf{39.66} & \textbf{31.72} &  & +6.19 & \textbf{128} \\
 \midrule
-Spider test & EX & Easy & Medium & Hard & Extra & $\Delta$ \\
+Spider test & EX & Easy & Medium & Hard & Extra & $\Delta$ & Exec.\ errors \\
 \midrule
-No training & 68.05 & 87.45 & 71.41 & 59.18 & 45.94 & $-$6.66 \\
-Centralized SFT & 75.03 & 91.06 & 78.30 & 67.17 & 56.30 & +0.32 \\
-FedAvg SFT & 74.71 & 90.64 & 78.18 & 66.74 & 55.74 &  \\
-FedDPO & 73.31 & 88.72 & 75.61 & 66.31 & 56.58 & $-$1.40 \\
-\method & \textbf{78.20} & \textbf{91.91} & \textbf{81.91} & \textbf{71.06} & \textbf{60.50} & +3.49 \\
+No training & 68.05 & 87.45 & 71.41 & 59.18 & 45.94 & $-$6.66 & 287 \\
+Centralized SFT & 75.03 & 91.06 & 78.30 & 67.17 & 56.30 & +0.32 & 159 \\
+FedAvg SFT & 74.71 & 90.64 & 78.18 & 66.74 & 55.74 &  & 173 \\
+FedDPO & 73.31 & 88.72 & 75.61 & 66.31 & 56.58 & $-$1.40 & 163 \\
+\method & \textbf{78.20} & \textbf{91.91} & \textbf{81.91} & \textbf{71.06} & \textbf{60.50} & +3.49 & \textbf{84} \\
 \bottomrule
 \end{tabular}
