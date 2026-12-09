@@ -171,7 +171,7 @@ more than once.
 | Warm-up gives more questions a correct sample | 4.2, with its numbers | one clause in 1.4 |
 | What FedDPO is | 2.4.3 (as published), 5.3 (as run here) | one qualifier in the abstract and in contribution 3 |
 | Execution errors halve | 6.1.4 with Fig. 4 (execution errors only: FedAvg SFT, No preference term, the method) | "about half" in the abstract, contribution 3 and 8; 7.1 interprets |
-| Incorrect results do not fall | one clause in 6.1.4, counts in Fig. S2 | nowhere else |
+| Incorrect results do not fall | 6.1.4, with the reason: former execution errors that now run and return an incorrect result outnumber the rise (counts from Section S5, Fig. S2); the paragraph opens and lands on the halving | nowhere else |
 | Questions on databases without rows yield no pair | 4.4 (one sentence), Section S4 | client 4 of Spider train in 6.2.2; the other clients' counts in Section S7 |
 | What TS checks | 5.4 | pointers |
 | Warm-up on the Spider sets: TS higher; EX level on Spider test | 6.3.2 with Table 4 | 7.2 interprets the role of warm-up and does not return to EX on Spider |

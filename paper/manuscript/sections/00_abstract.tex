@@ -20,8 +20,9 @@ SFT\@. After \setting{rounds.total} rounds with \setting{model},
 \method{} improves execution accuracy over FedAvg SFT by
 \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
 \gap{spider}{fedavg}{4}{k2}{4} points on Spider test, with about half
-as many execution errors on each. It outperforms federated DPO trained
-on the first preference round's execution-labeled pairs on both
-benchmarks. On both, learning from execution results at the clients
-improves accuracy over FedAvg SFT more than pooling the gold SQL from
-all clients for centralized SFT\@.
+as many execution errors on each. It also outperforms federated DPO on
+both benchmarks. This baseline uses a fixed set of pairs labeled by
+execution at the start of preference training. On both benchmarks,
+learning from execution results at the clients improves accuracy over
+FedAvg SFT more than pooling the gold SQL from all clients for
+centralized SFT\@.

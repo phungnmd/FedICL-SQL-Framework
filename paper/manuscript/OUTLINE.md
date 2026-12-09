@@ -152,7 +152,7 @@ khi lượt đọc toàn bài thấy 26 ý bị nói nhiều lần.
 | Warm-up cho nhiều câu hỏi có sample correct hơn | 4.2, kèm số | một vế ở 1.4 |
 | FedDPO là gì | 2.4.3 (như đã công bố), 5.3 (như chạy ở đây) | một vế ở abstract và contribution 3 |
 | Execution error giảm nửa | 6.1.4 với Fig. 4 (chỉ execution error: FedAvg SFT, No preference term, method) | "about half" ở abstract, contribution 3 và 8; 7.1 diễn giải |
-| Incorrect result không giảm | một vế ở 6.1.4, số ở Fig. S2 | không ở chỗ nào khác |
+| Incorrect result không giảm | 6.1.4, kèm lý do: số execution error cũ nay chạy được nhưng sai kết quả nhiều hơn mức tăng (số ở Section S5, Fig. S2); đoạn mở và kết ở việc giảm một nửa | không ở chỗ nào khác |
 | Câu hỏi trên database không có row thì không cho pair | 4.4 (một câu), Section S4 | client 4 của Spider train ở 6.2.2; số các client khác ở Section S7 |
 | TS kiểm tra gì | 5.4 | trỏ |
 | Warm-up trên các tập Spider: TS cao hơn; EX trên Spider test ngang | 6.3.2 với Table 4 | 7.2 diễn giải vai trò của warm-up, không nhắc lại EX trên Spider |

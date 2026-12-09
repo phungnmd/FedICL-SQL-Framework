@@ -65,6 +65,36 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   Section 2 explained, the abbreviations of the caption of Fig. 1, no
   plural possessive, 6.3.1 opening on its finding. 22 pages, abstract
   232 words.
+- Independent read (owner ran a prompt of the main session in another
+  agent session; report pasted into the chat, not kept as a file): 17
+  findings, every number it quoted matched `results.md` and `CLAIMS.md`.
+  Rewritten by the same Codex session (11 findings): 6.1.4 gives the
+  reason incorrect results do not fall (BIRD: of 268 former execution
+  errors 75 are now correct and 107 return an incorrect result, against
+  a rise of 45; Spider 67 and 51 against 14; `CLAIMS.md` C2 changed);
+  6.1.1 says the gain is spread over databases (BIRD dev 10 of 11
+  higher, none lower; Spider test 25 of 40 higher, 4 lower) and why
+  FedDPO ends below FedAvg SFT on Spider; 6.3.2 states the EX cells of
+  Table 4 without warm-up (Realistic +0.79, DK +3.55) beside TS; 6.3.3
+  says where each loss term shows; 5.2.2 names the unit (database) and
+  the label (difficulty tier) of the partition; the gold-SQL pairing
+  variant is introduced in 4.2; three wrong pointers (6.4, S2, S5);
+  the Conclusion no longer repeats the abstract's last sentence.
+  Not changed: T, T_w and M without a reason (owner, 2026-12-07;
+  `CLAIMS.md` limit 9), the gap sentence without "to our knowledge",
+  Zhai et al. in 7.3. Waiting for the owner: the headline with seed 1
+  committed (+4.18 against +6.19 with seed 0; FedAvg SFT 44.65 and
+  42.57, the method 48.83 and 48.76), an evaluation-only row for
+  execution at inference (`REBUTTAL_NOTES.md`, C28), the AI statement
+  and the captions of Fig. 1 and Fig. 2.
+- Pages: the round took the paper to 23 pages. A trim by the writer
+  back to 22 cut the opening claim of 7.1, the mechanism sentences of
+  7.2, the cost trade-off of 7.3 and the reason for the common
+  reference in 4.6; the main session restored those (the Discussion
+  from the commit before, one sentence of 4.6) and kept the writer's
+  other cuts (previews of Sections 4 to 6). 23 pages, 7 lines of
+  references on the last; the four statements still to be filled in
+  will move the count anyway.
 - Left as it is: the outline still lists five citation keys that the
   trim to 22 pages removed from the text (`yi2025sktsql`, `xu2024kgrfl`,
   `yuan2023rft`, `zhang2025codedpo`, `prasad2025scpo`).

@@ -2,9 +2,7 @@
 \section{Experimental setup}\label{sec:setup}
 
 %% P 5.0
-We use BIRD and Spider to compare training methods at the same number of
-rounds and to examine how the gain over FedAvg SFT varies with the
-clients, the model, and the evaluation set.
+We compare training methods at equal rounds on BIRD and Spider.
 
 \subsection{Research questions}\label{sec:rqs}
 
@@ -49,19 +47,23 @@ knowledge to selected Spider questions.
 
 %% P 5.2.2
 A partition assigns each database and all its questions to a single
-client. In the main non-IID setup, we partition by question difficulty
-with Dirichlet concentration $\alpha = {}$\fact{split.bird.a0.1.k5.alpha},
-using \fact{split.bird.a0.1.k5.clients} clients for BIRD train and
-\fact{split.spider.a0.1.k5.clients} for Spider train. We follow
-NIID-Bench~\cite{li2022niidbench}, with smaller $\alpha$ producing larger
-differences in the mix of difficulties across clients. For RQ2, we
-also use an IID partition of BIRD train, assigning each client an equal
-share of databases at random, and two Dirichlet partitions with
-$\alpha = {}$\fact{split.bird.a0.5.k5.alpha} and
+client. We classify each training question as easy, medium, hard, or
+extra-hard using the criteria in the Spider evaluation script. We group
+databases into four tiers by the share of questions rated hard or extra-hard.
+Following NIID-Bench~\cite{li2022niidbench}, we use the tier as the
+partition label and draw the client shares of databases within each tier
+from a Dirichlet distribution. The main non-IID partitions use
+$\alpha = {}$\fact{split.bird.a0.1.k5.alpha} and
+\fact{split.bird.a0.1.k5.clients} clients for BIRD train and
+\fact{split.spider.a0.1.k5.clients} for Spider train. A smaller $\alpha$
+produces larger differences in the mix of difficulties across clients.
+For RQ2, we also use an IID partition of BIRD train, assigning each
+client an equal share of databases at random, and two Dirichlet
+partitions with $\alpha = {}$\fact{split.bird.a0.5.k5.alpha} and
 \fact{split.bird.a0.5.k5.clients} or \fact{split.bird.a0.5.k10.clients}
-clients. All clients participate in every round. The partition details are
-in Section~\ref{sup:setups} and Table~\ref{tab:setups} of the
-Supplementary Materials.
+clients. All clients participate in every round.
+Section~\ref{sup:setups} and Table~\ref{tab:setups} of the Supplementary
+Materials give the partition details.
 
 \subsection{Baselines}\label{sec:baselines}
 

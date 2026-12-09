@@ -53,10 +53,10 @@ Using execution labels in a federation raises three difficulties. Each
 client starts without preference pairs and has to build them locally
 because its database and execution results stay on site. Early in
 training, the model generates no correct sample for many questions, so
-those questions yield no pairs. As the shared model changes, fixed pairs
-and a fixed reference model still reflect an earlier global model. These
-difficulties motivate the design of the training rounds in
-Section~\ref{sec:overview}.
+those questions yield no pairs. Keeping the pairs and reference model
+fixed as in FedDPO would tie training to an earlier global model as
+the shared model changes. These difficulties motivate the design of
+the training rounds in Section~\ref{sec:overview}.
 
 \begin{figure}[!t]
 \centering
@@ -84,8 +84,8 @@ gold query retrieves a stored total of more than one million. Of the
 \setting{pref.samples} samples the client draws from the global model,
 eight return that total and one fails because it refers to a missing
 column. The remaining sample uses \texttt{COUNT(*)} to count the matching
-rows and returns~1 without an error. Executing a query shows whether it
-runs. Checking its answer on the local database against the gold result
+rows and returns~1 without an error. Checking its answer on the local
+database against the gold result
 distinguishes the count of one from the eight correct samples.
 
 %% P 1.4

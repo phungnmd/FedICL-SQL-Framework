@@ -18,9 +18,9 @@ distribution with concentration $\alpha$ and assign the databases in
 that tier according to those shares. This applies the label-distribution
 skew of NIID-Bench (Section~\ref{sec:fed-setups} of the main paper),
 using the tier as the label and the database as the unit. As in the
-released code, clients that already hold their equal share of all
-databases at the start of a tier receive none of that tier. An assignment
-within a tier can take a client above its equal share.
+code released with NIID-Bench, clients that already hold their equal
+share of all databases at the start of a tier receive none of that tier.
+An assignment within a tier can take a client above its equal share.
 
 Starting from split seed~\setting{split.seed}, we redraw a partition
 until each client holds at least \fact{split.bird.a0.1.k5.min_dbs} databases

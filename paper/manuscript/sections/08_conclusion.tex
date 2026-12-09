@@ -12,6 +12,8 @@ computation and the same per-round upload volume.
 %% P 8.1
 A next step is to label each sample by whether it matches the gold
 result across versions of the local database with different rows, as in
-test-suite evaluation. On both benchmarks, even with one database per
-label, training on local execution results improves EX over FedAvg SFT
-more than pooling the gold SQL from all clients for centralized SFT.
+test-suite evaluation. With one database per label, clients can already
+judge the shared model's own answers and use those judgments in training.
+On both benchmarks, giving a central trainer access to all the gold SQL
+yields a smaller gain in execution accuracy than using these local
+judgments.

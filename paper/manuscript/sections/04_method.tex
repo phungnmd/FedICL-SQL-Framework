@@ -2,8 +2,7 @@
 
 %% P 4.0
 \method{} keeps the FedAvg exchange of model updates and changes how
-clients obtain training supervision. They first learn from gold SQL, then
-use their databases to judge the shared model's own queries.
+clients obtain training supervision.
 
 \subsection{Overview}\label{sec:overview}
 
@@ -46,15 +45,18 @@ question.
 
 %% P 4.2.1
 Warm-up runs FedAvg SFT on the gold SQL (Eq.~\eqref{eq:sft}) to give the
-model a better starting point for sampling. With \setting{model} on the
-\fact{cost.bird.pref1.questions} BIRD training questions across all five
-clients (Section~\ref{sec:setup}), the number of questions with labeled
-samples but no correct one drops from \fact{warmup.bird.k0.no_correct}
-for the pretrained model to \fact{warmup.bird.k2.no_correct} after
-\setting{rounds.warmup}~warm-up rounds. The adapter initially applies a
-zero update, so when $T_w = 0$ the preference rounds start directly from
-the pretrained model. Section~\ref{sec:ablation} compares warm-up
-schedules.
+model a better starting point for sampling. With \setting{model}, we
+draw samples for the \fact{cost.bird.pref1.questions} BIRD training
+questions across all five clients (Section~\ref{sec:setup}). Among questions with at
+least one sample judged correct or incorrect under the execution rules
+(Section~\ref{sec:labeling}), the number with no correct sample drops from
+\fact{warmup.bird.k0.no_correct} for the pretrained model to
+\fact{warmup.bird.k2.no_correct} after \setting{rounds.warmup}~warm-up
+rounds. The adapter initially applies a zero update, so when $T_w = 0$
+the preference rounds start directly from the pretrained model.
+Section~\ref{sec:ablation} compares warm-up schedules and tests an
+alternative that pairs the gold SQL with an incorrect sample when a
+question yields no correct sample.
 
 \subsection{Sampling from the global model}\label{sec:sampling}
 
@@ -74,8 +76,8 @@ We retain repeated samples in the multiset $Y(x)$.
 
 %% P 4.4.1
 In \textit{Execute} (Fig.~\ref{fig:overview}), the client extracts SQL
-from each finished sample and executes it on the read-only database $d$.
-It compares the result with
+from each sample that finishes without being cut at the token limit
+and executes it on the read-only database $d$. It compares the result with
 $\mathrm{exec}(y^\star, d)$ under the benchmark's EX rule. BIRD compares
 sets of rows. Spider compares multisets with column order ignored and
 preserves row order when the gold SQL specifies an ordering. A match
@@ -187,8 +189,7 @@ round~$t$. All clients therefore measure the change in
 preference against the same model. The objective combines the DPO loss
 (Eq.~\eqref{eq:dpo}), which we call the preference term, and an NLL term
 on the correct sample~\cite{tao2024codelutra,pang2024irpo}, normalized by
-token length~\cite{pang2024irpo}. Execution labeling uses the extracted
-SQL. In the loss, the preference term scores both full generated
+token length~\cite{pang2024irpo}. The preference term scores both full generated
 outputs and the NLL term scores the full correct output.
 
 %% P 4.6.1
