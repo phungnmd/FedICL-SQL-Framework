@@ -18,11 +18,10 @@ of the main paper).
 
 On BIRD, we execute each prediction followed by the gold SQL query
 within a shared evaluation budget of \setting{timeout.bird}. On Spider,
-each query has its own limit of \setting{timeout.spider}. A query counts
-as reaching the limit only if it spent at least four fifths of the elapsed
-time using the processor. If it reaches the limit while waiting for the
-processor and falls below that threshold, we rerun it once with no other
-query running and use the outcome of the retry.
+each query has its own limit of \setting{timeout.spider}. A first-run
+timeout stands if processor time is at least four fifths of elapsed
+time. Below that share, we rerun the query in isolation during evaluation
+and use that outcome regardless of the processor share.
 
 After \setting{rounds.total} rounds, \fact{timeouts.bird.fedavg.4} FedAvg
 SFT predictions and \fact{timeouts.bird.k2.4} \method{} predictions
@@ -31,7 +30,9 @@ the limit on Spider test.
 
 \subsection{Execution labels}
 
-We apply the same benchmark limits and retry rule to training samples.
+For training samples, we retry timeouts below the same processor-time
+threshold in small batches after the first pass. Any job that times out
+below the threshold again runs in isolation, and that outcome stands.
 Among labeled samples, a missing query, a query that fails to execute,
 or a query that reaches the time limit counts as an execution error
 and receives an incorrect label (Section~\ref{sec:labeling} of the main
@@ -47,12 +48,16 @@ separate during pair construction. If the gold SQL query fails or exceeds
 the time limit, all samples for that question remain unlabeled.
 
 On BIRD, the elapsed time measured for the gold SQL query counts against
-the budget of every sample for the question. A sample that finishes but
-exceeds its budget once the gold SQL time is added remains unlabeled.
-If the gold SQL alone takes more than half of the budget, the question
-exceeds the time limit. The number of questions left without labels for
-this reason varies between labeling runs because elapsed time depends
-on machine load. On Spider, each query has its own limit.
+the budget of every sample for the question. A sample that uses up the
+budget itself receives an incorrect label as an execution error. A
+sample that finishes but leaves too little time for the gold query
+remains unlabeled because its result was never compared. If the gold
+SQL alone takes more than half of the shared budget, the question
+exceeds the time limit because a sample taking as long as the gold
+query could not finish within the same budget. The number of questions
+left without labels for this reason varies between labeling runs because
+elapsed time depends on machine load. On Spider, each query has its own
+limit.
 
 \subsection{Questions that yield no pair}
 
@@ -110,6 +115,10 @@ the main paper.
 \caption{Computation cost per client by round and over \setting{rounds.total}
 rounds in the main setups. Times are means across the
 \fact{split.bird.a0.1.k5.clients} clients run sequentially on one GPU\@.
+FedAvg SFT time is the mean across rounds with uninterrupted timing
+(rounds 1, 2, and 4 on BIRD and 1 and 2 on Spider), multiplied by the
+number of SFT rounds in the totals. Preference rounds are timed
+individually.
 ``Trained on'' sums training questions across clients in a FedAvg SFT
 round and qualifying questions and preference pairs in a preference
 round. GPU minutes cover sampling and local training. Labeling minutes

@@ -27,10 +27,13 @@ setting on two cross-domain benchmarks, BIRD~\cite{li2023bird} and
 Spider~\cite{yu2018spider}.
 After \setting{rounds.total} rounds of FedAvg SFT with \setting{model},
 \nerr{bird}{fedavg}{4} of \fact{questions.bird} predictions on BIRD dev
-still fail to execute (Section~\ref{sec:main}). The client already has
-what it needs to check such predictions during training. It can run
-generated queries on its own database and compare their answers with
-the gold result.
+still fail to execute. Pooling the clients' gold SQL for centralized SFT
+adds less than one point in execution accuracy (EX) over FedAvg SFT
+on either benchmark (Section~\ref{sec:main}). These results motivate
+training on a signal that gold SQL alone does not supply: how the model's
+own queries behave.
+The client can check them during training by running them on its own
+database and comparing their answers with the gold result.
 
 %% P 1.3
 Centralized Text-to-SQL methods have used execution to rerank queries
@@ -71,7 +74,9 @@ $N = {}$\setting{pref.samples} samples on the database: eight are
 correct (seven share the same query, SQL~1), one returns an incorrect
 result (SQL~2), and one fails to execute (SQL~3). The
 $M = {}$\setting{pref.pairs} pairs each set a correct sample against one of the
-incorrect ones; in both pairs the correct sample is SQL~1.}
+incorrect ones. In both pairs the correct sample is SQL~1.
+DPO denotes direct preference optimization and SQL denotes structured
+query language.}
 \label{fig:idea}
 \end{figure}
 
@@ -91,16 +96,16 @@ distinguishes the count of one from the eight correct samples.
 %% P 1.4
 We propose \method{}, a federated learning framework for Text-to-SQL
 that trains the shared model on labels from SQL execution at the clients.
-As in centralized preference training, each client samples queries,
-executes them on its own databases, and labels them by comparing their
-answers with the gold result. It pairs correct and incorrect samples and
-trains with a DPO term on each pair and an NLL term on the correct sample.
-FedAvg SFT warm-up rounds give more questions a chance to yield a correct
-sample. In every subsequent preference round, clients rebuild their pairs
-from the round's global model and use that model as their common reference.
-Each client uploads one low-rank adaptation (LoRA)~\cite{hu2022lora}
-adapter and its number of local training examples as the weight for
-averaging, as in FedAvg SFT\@.
+We compute the labels at each client so its databases and execution
+results stay on site. We start with FedAvg SFT warm-up so more questions
+yield a correct sample for pairing. In each subsequent communication
+round, each client rebuilds its pairs from fresh samples of the broadcast
+global model and uses that same model as the common reference for its
+loss. As in centralized preference training, clients label queries by
+comparing their results with the gold result and train with a DPO term
+on the pairs and an NLL term on the correct samples. This adds no upload
+volume over FedAvg SFT: each client sends one low-rank adaptation
+(LoRA)~\cite{hu2022lora} adapter and its training-example count for averaging.
 
 %% P 1.5
 We make three contributions.
@@ -110,21 +115,29 @@ only the client holding the database can compute, since the database and
 execution results stay at that client. To our knowledge, \method{} is the
 first federated Text-to-SQL method to train on such labels
 (Sections~\ref{sec:positioning} and~\ref{sec:labeling}).
-\item \textbf{Federated preference rounds.} We combine FedAvg SFT warm-up
-with preference rounds that rebuild the pairs and reset the reference to
-the round's global model (Section~\ref{sec:method}). Removing warm-up or
-holding both the pairs and reference fixed at the first preference round
-lowers execution accuracy (EX) on BIRD dev (Section~\ref{sec:ablation}).
+\item \textbf{Federated preference rounds.} We design a federated schedule
+that starts with FedAvg SFT warm-up and uses each subsequent communication
+round to renew the pairs and reference across clients. The model broadcast
+for the round is both the source of every client's samples and their
+common reference (Section~\ref{sec:method}). On BIRD dev, warm-up and
+round-wise renewal each improve EX in the corresponding ablation
+(Section~\ref{sec:ablation}).
 \item \textbf{Accuracy and cost.} After \setting{rounds.total} rounds,
 \method{} improves on FedAvg SFT by \gap{bird}{fedavg}{4}{k2}{4} EX points
 on BIRD dev and \gap{spider}{fedavg}{4}{k2}{4} points on Spider test, with
-about half as many execution errors on both benchmarks. It also exceeds
-FedDPO trained on the first preference round's pairs and centralized SFT
-on the pooled gold SQL on both benchmarks (Section~\ref{sec:main}). The
-gain over FedAvg SFT holds across client partitions, base models, and
-Spider evaluation sets (Section~\ref{sec:breadth}). The method requires
-more client computation at the same per-round communication volume
-(Section~\ref{sec:cost}).
+about half as many execution errors on both benchmarks. Starting with
+the same execution-labeled pairs in the first preference round, it exceeds
+FedDPO, which keeps those pairs throughout training, by
+\gap{bird}{k2}{4}{feddpo}{4} and \gap{spider}{k2}{4}{feddpo}{4} EX points,
+respectively (Sections~\ref{sec:baselines} and~\ref{sec:main}).
+We evaluate small language models on cross-domain BIRD and Spider against
+federated, centralized, and local baselines, using EX and test-suite
+accuracy (TS) where available (Section~\ref{sec:setup}). \method{} exceeds
+centralized SFT on both benchmarks and improves on FedAvg SFT across
+client partitions, base models, and Spider evaluation sets
+(Sections~\ref{sec:main} and~\ref{sec:breadth}).
+Clients upload the same volume per round as in FedAvg SFT and perform
+more local computation (Section~\ref{sec:cost}).
 \end{itemize}
 
 %% P 1.6

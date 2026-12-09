@@ -2,20 +2,16 @@
 \section{Discussion}\label{sec:discussion}
 
 %% P 7.1
-The reduction in execution errors suggests that the shared model
-benefits from training on its own incorrect queries. FedAvg SFT
-optimizes the likelihood of the gold SQL, with no loss term computed
-on a query that the model generates. Its EX stops improving after
-the third round (Section~\ref{sec:main}). In \method{}, only the
-preference term trains on incorrect samples. The full method roughly
-halves execution errors relative to FedAvg SFT, and removing the
-preference term leaves more such errors on both benchmarks
-(Sections~\ref{sec:main} and~\ref{sec:ablation}). The same pattern
-appears in the training samples. At every client, execution errors fall
-further after one preference round than after a round without that term
-(Section~\ref{sec:breadth}). This evidence supports the role of the
-preference term in learning from queries that clients label as
-incorrect, consistent with our hypothesis (Section~\ref{sec:intro}).
+The preference term reduces execution errors on both benchmarks:
+removing it leaves more errors than the full method
+(Section~\ref{sec:ablation}). At every client, execution errors among
+training samples also fall further after one preference round than
+after a round without the term (Section~\ref{sec:breadth}). Most FedAvg
+SFT execution errors on the evaluation sets bind a column to the wrong
+table or alias (Section~\ref{sec:main}). The first-round agreement
+between clients' updates suggests that corrections of this kind,
+learned from the model's own queries that clients label incorrect on
+different databases, can point in the same direction and survive averaging.
 
 %% P 7.2
 Gold SQL serves a different purpose at each stage. A gold query is
@@ -24,7 +20,8 @@ execution label checks the answer on the rows the client actually
 holds. Warm-up uses the gold query itself and gives more training
 questions a correct sample to pair (Section~\ref{sec:warmup}).
 Renewing the pairs and reference then keeps training focused on errors
-of the current global model. Removing either choice lowers BIRD dev EX,
+of the current global model. Removing warm-up or holding the pairs
+and reference model fixed lowers BIRD dev EX,
 and removing warm-up also lowers Spider TS (Section~\ref{sec:ablation}).
 We take the TS gain as evidence that learning from gold SQL first
 helps the model learn query structures that generalize across
@@ -32,16 +29,16 @@ test-suite variants (Section~\ref{sup:rounds} of the Supplementary
 Materials).
 
 %% P 7.3
-Zhai et al.~\cite{zhai2025excot} reported higher Text-to-SQL execution
-accuracy from training on execution-labeled pairs at one site
-(Section~\ref{sec:rel-pref}). Our comparisons show that preference
-training can also improve the shared model when clients generate the
-labels and keep all training data local. \method{} exceeds centralized SFT
+Preference training improves the shared model when clients generate
+the labels and keep all training data local. This extends the finding
+by Zhai et al.~\cite{zhai2025excot} that training on execution-labeled
+pairs improves Text-to-SQL execution accuracy at one site
+(Section~\ref{sec:rel-pref}). \method{} exceeds centralized SFT
 on the pooled gold SQL (Section~\ref{sec:main}) and, on Spider test,
 approaches the EX of the same preference training on pooled data
-(Section~\ref{sec:ablation}). The trade-off is more client computation
-for sampling, local training, and labeling at the same per-client
-upload volume per round as FedAvg SFT (Section~\ref{sec:cost}).
+(Section~\ref{sec:ablation}). Each client uploads the same volume per
+round as in FedAvg SFT, with more local computation for sampling,
+training, and labeling (Section~\ref{sec:cost}).
 
 %% P 7.4
 The method requires gold SQL for every training question and access

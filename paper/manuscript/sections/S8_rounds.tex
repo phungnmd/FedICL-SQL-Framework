@@ -38,6 +38,24 @@ test, \method{} answers \fact{moved.spider.error.correct} correctly,
 returns incorrect results on \fact{moved.spider.error.wrong}, and
 still raises execution errors on \fact{moved.spider.error.error}.
 
+\begin{table}[!ht]
+\centering
+\caption{Causes of execution errors on BIRD dev and Spider test after
+\setting{rounds.total} rounds. Causes are classified by the database
+error message, with outputs cut at the token limit counted separately.
+The first row counts queries that attach an existing schema column to a
+table or alias that does not have it. FedAvg SFT trains on gold SQL.
+\textit{No pref.\ term} trains on the model's correct samples alone.
+FedDPO uses the preference term alone with fixed pairs and reference.
+\textit{Fixed pairs} retains both loss terms and keeps the pairs and
+reference of the first preference round. \textit{No NLL term} uses the
+preference term alone with renewed pairs and reference. \method{}
+uses both loss terms and renews the pairs and reference each
+preference round.}\label{tab:causes}
+\footnotesize
+\resizebox{\linewidth}{!}{\input{generated/tab_causes}}
+\end{table}
+
 Table~\ref{tab:ablation-earlier} gives the EX of the ablation variants
 in Section~\ref{sec:ablation} of the main paper after 3~rounds, at the
 end of the first preference round.

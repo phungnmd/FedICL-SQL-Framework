@@ -12,7 +12,9 @@ clients obtain training supervision.
 \caption{Overview of \method{}. Warm-up rounds run FedAvg SFT on gold SQL,
 whereas preference rounds sample from the global model, label samples by
 executing extracted queries against gold SQL, build preference pairs, and train
-with a DPO term and an NLL term.}
+with a DPO term and an NLL term. FedAvg denotes federated averaging, SFT
+supervised fine-tuning, SQL structured query language, DPO direct preference
+optimization, NLL negative log-likelihood, and LoRA low-rank adaptation.}
 \label{fig:overview}
 \end{figure}
 
@@ -34,7 +36,11 @@ labels (Section~\ref{sec:pairs}), and trains with a DPO term and an NLL
 term (Section~\ref{sec:objective}). Building pairs on site keeps
 execution results local. Drawing them afresh and using
 $\pi_{\theta^{t-1}}$ as the reference ties both the pairs and the loss
-to the current global model. By default, we use
+to the current global model. The client samples and executes at the start
+of the round, then trains on fixed pairs without further database access,
+whereas GRPO with execution rewards samples a group of outputs per prompt
+during training and scores each by
+execution~\cite{yao2026arctic,pourreza2025reasoningsql}. By default, we use
 $T = {}$\setting{rounds.total} rounds with $T_w = {}$\setting{rounds.warmup}
 warm-up rounds and \setting{sft.epochs}~local epoch per round. In
 preference rounds, we draw $N = {}$\setting{pref.samples} samples per
@@ -233,11 +239,11 @@ The NLL term raises the likelihood of $y^{+}$ directly.
 
 %% P 4.7.1
 In a preference round, each client with a non-empty $\mathcal{P}_k^{t}$
-uploads $\theta_k^{t}$ and $\lvert\mathcal{P}_k^{t}\rvert$. A client with
-no pairs skips local training and upload and receives weight
-$p_k^{t} = 0$. The server averages the uploaded adapters with
-Eq.~\eqref{eq:aggregation}. It weights each client by its share of the
-training examples, using $p_k^{t} = n_k / \sum_{j=1}^{K} n_j$ in warm-up
+uploads $\theta_k^{t}$ and $\lvert\mathcal{P}_k^{t}\rvert$. The server
+averages over the clients that upload using Eq.~\eqref{eq:aggregation},
+with $p_k^{t} = 0$ for clients outside that set. It weights each client
+by its share of the training examples, using
+$p_k^{t} = n_k / \sum_{j=1}^{K} n_j$ in warm-up
 and $p_k^{t} = \lvert\mathcal{P}_k^{t}\rvert /
 \sum_{j=1}^{K} \lvert\mathcal{P}_j^{t}\rvert$ in preference rounds.
 Section~\ref{sec:breadth} compares the preference-round rule with

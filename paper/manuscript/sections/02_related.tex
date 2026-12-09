@@ -76,11 +76,15 @@ alignment~\cite{ye2024openfedllm} (Section~\ref{sec:rel-pref}).
 
 %% P 2.3.2
 Zhang et al.~\cite{zhang2023fl4sp} study federated Text-to-SQL with eight
-single-domain clients. They fine-tune T5-base on local gold SQL using
+single-domain datasets, one per client. They fine-tune T5-base on local
+gold SQL using
 FedAvg, FedOPT, and FedProx, with a loss-reduction re-weighting scheme, and
 evaluate by exact string match without executing queries. This leaves
 client databases available as a source of supervision that the training
-objective does not use.
+objective does not use. We evaluate small language models on cross-domain
+BIRD and Spider using execution accuracy and, where a suite is available,
+test-suite accuracy, with federated, centralized, and local baselines
+(Section~\ref{sec:setup}).
 
 \subsection{Preference optimization}\label{sec:rel-pref}
 
@@ -92,9 +96,9 @@ language model through reinforcement learning~\cite{ouyang2022instructgpt}.
 DPO learns directly from pairs of preferred and dispreferred responses
 relative to a reference model, initialized from the SFT model when
 available~\cite{rafailov2023dpo}. This removes the separate reward model
-and reinforcement-learning stage. Since a fixed dataset can lag behind the
-model, regenerating pairs periodically or continuously from the current
-model outperforms offline DPO~\cite{lanchantin2025bridging}. Iterative
+and reinforcement-learning stage. Lanchantin et al.~\cite{lanchantin2025bridging}
+found that regenerating pairs periodically or continuously from the current
+model outperformed offline DPO. Iterative
 reasoning preference optimization samples new solutions from the current
 model at each iteration, pairs them by final-answer correctness, and uses
 the previous iteration's model as the new reference. It adds a
@@ -103,7 +107,9 @@ loss~\cite{pang2024irpo}.
 
 %% P 2.4.2
 In centralized code and Text-to-SQL training, execution supplies the
-labels for these comparisons. CodeLutra~\cite{tao2024codelutra} is closest
+labels for these comparisons, as in PLUM~\cite{zhang2024plum}, which runs
+the model's sampled code solutions against generated tests.
+CodeLutra~\cite{tao2024codelutra} is closest
 to our local training step. At one site, it repeatedly draws samples
 from the current model, labels them by execution, and trains with a DPO
 term and a likelihood term on the correct outputs. In Text-to-SQL, ExCoT
@@ -127,7 +133,12 @@ with DPO on pairs generated once~\cite{wu2025fedbiscuit}.
 Federated reinforcement learning does use correctness rewards for
 verifiable tasks. With GRPO, PubSwap studies math and medical
 benchmarks~\cite{nayak2026pubswap}, and Fed-GRPO studies math and code
-benchmarks~\cite{guo2026fedgrpo}. These federated methods
+benchmarks~\cite{guo2026fedgrpo}. On agent tasks, FedAgent rolls out the
+current policy in client environments and trains with GRPO or proximal
+policy optimization~\cite{chen2026fedagent}, while Fed-SE fits only
+successful trajectories from each client's current policy by maximum
+likelihood and averages the resulting LoRA adapters~\cite{chen2025fedse}.
+These federated methods
 address tasks outside Text-to-SQL, leaving open how to train on SQL
 execution at clients and rebuild execution-labeled pairs from each
 round's global model.
@@ -135,14 +146,13 @@ round's global model.
 \subsection{Positioning}\label{sec:positioning}
 
 %% P 2.5.1
-As in the centralized work in Section~\ref{sec:rel-pref}, the local step
-of a \method{} preference round samples queries, labels them by execution,
-and trains with a DPO term and an NLL term. What distinguishes
-\method{} in Table~\ref{tab:related} is where the supervision comes from
-and when it is renewed. Among the federated methods compared by task,
-supervision, pairs, objective, and reference model, only \method{} trains
-on execution labels computed at the clients and rebuilds preference pairs
-from each round's global model (Section~\ref{sec:method}).
+Among the federated methods in Table~\ref{tab:related}, only \method{}
+trains a shared Text-to-SQL model on execution labels computed at the
+clients. Each preference round uses the global model broadcast by the
+server to rebuild every client's pairs and as their common reference
+(Section~\ref{sec:method}). As in the centralized work in
+Section~\ref{sec:rel-pref}, the local step samples queries, labels them by
+execution, and trains with a DPO term and an NLL term.
 
 \begin{table}[!ht]
 \centering
@@ -191,6 +201,12 @@ Math, code &
 Correctness reward &
 -- &
 GRPO &
+-- \\
+Fed-SE~\cite{chen2025fedse} &
+Agent environments &
+Task success of local trajectories &
+-- &
+Supervised on successful trajectories &
 -- \\
 \midrule
 \method{} &
