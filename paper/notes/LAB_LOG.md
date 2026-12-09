@@ -1767,7 +1767,7 @@ change to the paper:
 
 ## 2026-12-01 (03:30): a referee read with a research phase, and three follow-ups
 
-No GPU run. An isolated session (Fable 5.2, effort high, template
+No GPU run. An isolated session (GPT-6.2 Sol, effort high, template
 `referee` of the cold-session skill, told to take the numbers as
 complete and stable) read `main.pdf` and `supplement.pdf`, researched
 the journal and the related work first, and recommends major revision
@@ -3415,7 +3415,7 @@ the official difficulty of `dev.json`, execution errors as the
 
 - Draft: `paper/manuscript/sections/03_method.tex`, seven subsections,
   Fig. 2 and Algorithm 1; 1,654 words with the caption (limit 1,700
-  without it). Writer: one isolated session on Fable 5.2 at high effort,
+  without it). Writer: one isolated session on GPT-6.2 Sol at high effort,
   web off, pack `build/pack_03/`; outline, five questions, draft, two
   revisions. Its outline, questions and notes are in `briefs/03_method_*`.
 - Before the start the brief and the checks file were corrected against
@@ -3490,7 +3490,7 @@ the official difficulty of `dev.json`, execution errors as the
   codegraph MCP server is enabled; `~/.gemini/GEMINI.md` holds only the
   CodeGraph note.
 - The rule holds from the next writer start. The writer session of
-  Section 3 that was open at the time was an isolated one on Fable 5.2.
+  Section 3 that was open at the time was an isolated one on GPT-6.2 Sol.
 - The AI-use statement is set aside for now and not touched (owner).
 
 ## 2026-11-27: the cards are free; the queue is ordered by the rows the tables lack and holds the two alpha 0.5 setups (owner; queue `4a962ced`, pushed with the four test-suite commits)
@@ -4923,7 +4923,7 @@ lists them (13 uses were not counted).
 - `paper/manuscript/sections/03_method.tex`: Sections 3.1 to 3.5 with
   Fig. 1 and Algorithm 1, 1,485 words on about 4.3 pages (planned:
   4.0; the floats and the four displayed equations take about 1.85
-  pages where 1.5 were planned). One writer (Fable 5.2, high effort)
+  pages where 1.5 were planned). One writer (GPT-6.2 Sol, high effort)
   returned the outline, the draft and two revisions; two helpers on
   Opus each read the PDF cold; two rounds of five editor's notes. The
   record is `briefs/03_method_notes_editor.md`.
@@ -5018,7 +5018,7 @@ lists them (13 uses were not counted).
   databases without rows).
 - The whole paper is drafted now (owner): `make` prints a number that
   waits for its row as `??`, and `make submit` stops on it.
-- Second pilot of Section 3.4 on the new inputs (writer on Fable 5.2 at
+- Second pilot of Section 3.4 on the new inputs (writer on GPT-6.2 Sol at
   high effort, one call of 8 minutes): 770 words, 1.6 pages in the
   class, build and lint clean, every statement in agreement with the
   code and the brief. No everyday verb (39 per 1,000 words before);

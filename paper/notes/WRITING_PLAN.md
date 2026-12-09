@@ -254,10 +254,5 @@ checked.
   and the caption of a diagram prepared with an AI tool names the tool
   and its version.
 
-The AI-use statement, in the Acknowledgement, is set by the owner and is
-not edited: "During the preparation of this manuscript, the authors used
-Claude (Anthropic; model Claude Fable 5.2) for drafting and revising the
-text from the authors' results, analyses and outline, and for assistance
-in writing the code of the experiments. The authors subsequently
-reviewed and revised the relevant content and accept full responsibility
-for the article."
+The owner sets the AI-use statement in the Acknowledgement. Its current
+wording is in `paper/manuscript/sections/90_statements_cmc.tex`.
