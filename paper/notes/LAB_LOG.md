@@ -21,6 +21,23 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 - Not decided: how the paper prints the seeds (advisor asked in
   `MENTOR_FEEDBACK_V1.md`, question 2).
 
+## 2026-12-09: three seeds, two CMC citations and the adapter precision in the paper
+
+- Owner's decision: the abstract, contribution 3 and the Conclusion give
+  the BIRD gain as the mean over three seeds (5.02); tables stay on
+  seed 0; 6.1.1 adds the range, the tests and the two spreads; a seed
+  table in S11 (`tab_seeds`); the seed comparisons join `tab_tests`
+  (11 tests, Holm; seeds 1 and 2 at 4.3e-5 and 1.2e-5).
+- Cited in 2.3.1: FedCO (CMC 89(1), beside FedProx, label skew) and
+  LESFT (CMC 87(1), split federated LoRA of Qwen2.5); fact rows AK, AL;
+  Crossref checked.
+- 6.4.1: the adapter is 18.5 million parameters in 32-bit floats, the
+  model 3,087.4 MB in bfloat16 (fix #2 of the cold review of 16:40, run
+  in another session, which handed both its fix lines here).
+- Writer: Codex, prompt `cold_reviews/2026-12-09_writer_seeds_prompt.md`;
+  read against the prompt, CLAIMS A1 and the fact rows; `make lint` 0
+  STOP; main 24 pages, supplement 12; abstract 249 words.
+
 ## 2026-12-09: three training seeds of the two main BIRD rows
 
 - Seed 2 committed (`fedicl-sql` `9a50127c`). BIRD dev, EX, with
