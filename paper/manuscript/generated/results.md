@@ -224,6 +224,20 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `k2_a05k10` |  |  |  |  | 46.74 |
 | `k0gold` |  | 39.24 |  |  |  |
 
+### BIRD dev, seed 1
+
+| Line | 4 |
+| --- | ---: |
+| `fedavg` | 44.65 |
+| `k2` | 48.83 |
+
+### BIRD dev, seed 2
+
+| Line | 4 |
+| --- | ---: |
+| `fedavg` | 43.68 |
+| `k2` | 48.37 |
+
 ### Spider test
 
 | Line | 0 | 1 | 2 | 3 | 4 | 5 |
@@ -604,6 +618,8 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 
 | Tên | Giá trị | Nguồn |
 | --- | ---: | --- |
+| `cost.adapter_dtype` | 32-bit floating point | round record, communication_bytes = 4 x 18464768 LoRA parameters + 52008 bytes of header |
+| `cost.adapter_params` | 18.5 million | LoRA shape of the round records |
 | `cost.adapter_pct` | 2.4 | audits/protocol_v2/model_size (scripts/model_size.py); round record, communication_bytes |
 | `cost.bird.adapter_mb` | 73.9 | round record, communication_bytes |
 | `cost.bird.fedavg4.gpu_client` | 138.4 | the cost tables: mean minutes of one client |
@@ -636,6 +652,7 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `cost.bird.pref2.sample_min` | 28 | round records and queue logs |
 | `cost.bird.pref2.train_min` | 195 | round records and queue logs |
 | `cost.bird.sft.train_min` | 173 | FedAvg SFT rounds 1, 2, 4 |
+| `cost.model_dtype` | bfloat16 | audits/protocol_v2/model_size (scripts/model_size.py) |
 | `cost.model_mb` | 3,087.4 | audits/protocol_v2/model_size (scripts/model_size.py) |
 | `cost.model_params` | 1.54 billion | audits/protocol_v2/model_size (scripts/model_size.py) |
 | `cost.spider.adapter_mb` | 73.9 | round record, communication_bytes |
@@ -1185,6 +1202,21 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `probe.bird.b5.time_pct` | 29 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
 | `probe.bird.top2_time_pct` | 70 | label budget probe of the first BIRD preference round (summary.json at 30 s and 5 s) |
 
+### seeds
+
+| Tên | Giá trị | Nguồn |
+| --- | ---: | --- |
+| `seeds.fedavg.mean` | 43.63 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
+| `seeds.fedavg.sd` | 1.04 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
+| `seeds.gap.max` | 6.19 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
+| `seeds.gap.mean` | 5.02 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
+| `seeds.gap.min` | 4.18 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
+| `seeds.gap.sd` | 1.04 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
+| `seeds.k2.mean` | 48.65 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
+| `seeds.k2.sd` | 0.25 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
+| `seeds.n` | 3 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
+| `seeds.p_max` | $4.3\times10^{-5}$ | tab_tests, Holm-adjusted exact McNemar |
+
 ## 12. Mọi row bài dùng
 
 Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/paper_numbers.py`).
@@ -1203,12 +1235,12 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `fedavg` | 1 | 38.85 | 46.16 | 28.66 | 24.83 | 32.99 | 372 | 1 | 566 | 91e5fcdd | Fig. 3 and Fig. 4, BIRD dev; Table S4, BIRD dev |
 | `fedavg` | 2 | 42.70 | 50.49 | 31.25 | 29.66 | 36.11 | 286 | 1 | 593 | 53c7bee1 | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
 | `fedavg` | 3 | 43.68 | 51.57 | 32.54 | 28.97 | 37.22 | 276 | 2 | 588 | f5b4eba2 | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
-| `fedavg` | 4 | 42.57 | 51.35 | 29.96 | 26.90 | 36.70 | 268 | 1 | 613 | 0603f35a | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; tab_causes; text |
+| `fedavg` | 4 | 42.57 | 51.35 | 29.96 | 26.90 | 36.70 | 268 | 1 | 613 | 0603f35a | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; tab_causes; text |
 | `fedprox` | 4 | 42.76 | 51.46 | 29.53 | 29.66 | -- | 260 | 3 | 618 | 08669404 | Table 3, BIRD dev; Table S5, BIRD dev |
 | `feddpo` | 3 | 44.98 | 52.11 | 35.34 | 30.34 | 38.92 | 133 | 19 | 711 | 42ad870d | Fig. 3 and Fig. 4, BIRD dev; Table 4, BIRD dev; text |
 | `feddpo` | 4 | 45.50 | 52.54 | 35.99 | 31.03 | 37.61 | 139 | 30 | 697 | 15f9df7d | Fig. 3 and Fig. 4, BIRD dev; Table 3, BIRD dev; Table 4, BIRD dev; Table S5, BIRD dev; tab_causes; text |
 | `k2` | 3 | 46.22 | 53.08 | 36.85 | 32.41 | 39.05 | 102 | 11 | 723 | 7e36808c | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; Table of server weights (Supplementary), BIRD dev; text |
-| `k2` | 4 | 48.76 | 56.00 | 39.66 | 31.72 | 41.59 | 128 | 12 | 658 | 7fec4eae | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; tab_causes; text |
+| `k2` | 4 | 48.76 | 56.00 | 39.66 | 31.72 | 41.59 | 128 | 12 | 658 | 7fec4eae | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; tab_causes; text |
 | `k0` | 1 | 41.85 | 50.16 | 31.25 | 22.76 | 33.51 | 219 | 8 | 673 | 2dceb56f | Table of warm-up schedules (Supplementary), BIRD dev; text |
 | `k0` | 3 | 45.31 | 52.97 | 36.21 | 25.52 | 36.83 | 157 | 11 | 682 | 6e216115 | Section 5.2, form of the answers |
 | `k0` | 4 | 45.70 | 52.86 | 38.15 | 24.14 | 37.87 | 160 | 7 | 673 | f95ac4f1 | Section 5.2, form of the answers; Table 4, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; text |
@@ -1227,6 +1259,20 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `fedavg_a05k10` | 4 | 41.46 | 49.95 | 28.23 | 29.66 | -- | 300 | 2 | 598 | bfa9d430 | Table 6 |
 | `k2_a05k10` | 4 | 46.74 | 53.19 | 38.36 | 32.41 | -- | 144 | 9 | 673 | e8a2489a | Table 6 |
 | `k0gold` | 1 | 39.24 | 46.38 | 29.74 | 24.14 | 31.36 | 105 | 29 | 827 | ff917437 | Table of warm-up schedules (Supplementary), BIRD dev; text |
+
+### BIRD dev, seed 1
+
+| Line | Round | EX | Simple | Moderate | Challenging | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `fedavg` | 4 | 44.65 | 52.22 | 33.84 | 31.03 | -- | 247 | 0 | 602 | b2928687 | Table S (seeds); Table S5, BIRD dev; text |
+| `k2` | 4 | 48.83 | 55.35 | 41.16 | 31.72 | -- | 138 | 5 | 647 | a35efada | Table S (seeds); Table S5, BIRD dev; text |
+
+### BIRD dev, seed 2
+
+| Line | Round | EX | Simple | Moderate | Challenging | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| `fedavg` | 4 | 43.68 | 51.46 | 32.33 | 30.34 | -- | 268 | 0 | 596 | 40878258 | Table S (seeds); Table S5, BIRD dev; text |
+| `k2` | 4 | 48.37 | 55.68 | 38.79 | 32.41 | -- | 122 | 11 | 670 | 9a50127c | Table S (seeds); Table S5, BIRD dev; text |
 
 ### Spider test
 
@@ -1325,7 +1371,7 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedavg 1 | k2 4 | +9.91 | 228 | 76 | 8.4e-19 | +8.60 | 3.0e-16 | Table S4, BIRD dev |
 |  | fedavg 2 | k2 4 | +6.06 | 157 | 64 | 3.4e-10 | +5.48 | 4.5e-9 | Table S4, BIRD dev |
 |  | fedavg 3 | k2 4 | +5.08 | 141 | 63 | 4.9e-8 | +4.37 | 1.2e-6 | Table S4, BIRD dev |
-|  | fedavg 4 | k2 4 | +6.19 | 153 | 58 | 4.6e-11 | +4.89 | 4.2e-8 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev |
+|  | fedavg 4 | k2 4 | +6.19 | 153 | 58 | 4.6e-11 | +4.89 | 4.2e-8 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; text |
 |  | fedprox 4 | k2 4 | +6.00 | 155 | 63 | 3.9e-10 |  |  | Table S5, BIRD dev |
 |  | k2 3 | k2 4 | +2.54 | 73 | 34 | 2.1e-4 | +2.54 | 2.4e-4 | Table S4, BIRD dev |
 |  | k0 4 | k2 4 | +3.06 | 136 | 89 | 0.0021 | +3.72 | 1.5e-4 | text |
@@ -1349,6 +1395,8 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedavg_a05 4 | k2_a05 4 | +4.57 | 141 | 71 | 1.7e-6 |  |  | Table 6 |
 |  | fedavg_a05k10 4 | k2_a05k10 4 | +5.28 | 159 | 78 | 1.6e-7 |  |  | Table 6 |
 |  | k0 1 | k0gold 1 | -2.61 | 86 | 126 | 0.0073 | -2.15 | 0.024 | text |
+| seed 1 | fedavg 4 | k2 4 | +4.18 | 136 | 72 | 1.1e-5 |  |  | Table S (seeds); Table S5, BIRD dev; text |
+| seed 2 | fedavg 4 | k2 4 | +4.69 | 151 | 79 | 2.4e-6 |  |  | Table S (seeds); Table S5, BIRD dev; text |
 
 ### Spider test
 

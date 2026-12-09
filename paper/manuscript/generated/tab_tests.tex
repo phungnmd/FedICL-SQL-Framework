@@ -6,15 +6,17 @@
 \cmidrule(lr){5-6}
 Evaluated on & Model & Compared with & $\Delta$ & \method & Baseline & $p$ \\
 \midrule
-BIRD dev & Qwen2.5-Coder-1.5B & FedAvg SFT & +6.19 & 153 & 58 & $3.2\times10^{-10}$ \\
- &  & FedProx SFT & +6.00 & 155 & 63 & $2.4\times10^{-9}$ \\
+BIRD dev & Qwen2.5-Coder-1.5B & FedAvg SFT & +6.19 & 153 & 58 & $4.1\times10^{-10}$ \\
+ &  & FedAvg SFT, seed 1 & +4.18 & 136 & 72 & $4.3\times10^{-5}$ \\
+ &  & FedAvg SFT, seed 2 & +4.69 & 151 & 79 & $1.2\times10^{-5}$ \\
+ &  & FedProx SFT & +6.00 & 155 & 63 & $3.2\times10^{-9}$ \\
  &  & FedDPO & +3.26 & 109 & 59 & $2.8\times10^{-4}$ \\
- &  & Centralized SFT & +5.47 & 167 & 83 & $5.9\times10^{-7}$ \\
+ &  & Centralized SFT & +5.47 & 167 & 83 & $8.2\times10^{-7}$ \\
 \midrule
-Spider test & Qwen2.5-Coder-1.5B & FedAvg SFT & +3.49 & 150 & 75 & $2.6\times10^{-6}$ \\
- &  & FedDPO & +4.89 & 166 & 61 & $1.6\times10^{-11}$ \\
+Spider test & Qwen2.5-Coder-1.5B & FedAvg SFT & +3.49 & 150 & 75 & $3.9\times10^{-6}$ \\
+ &  & FedDPO & +4.89 & 166 & 61 & $2.1\times10^{-11}$ \\
  &  & Centralized SFT & +3.17 & 161 & 93 & $7.1\times10^{-5}$ \\
  & Qwen2.5-Coder-0.5B & FedAvg SFT & +2.10 & 149 & 104 & 0.0056 \\
- & DeepSeek-Coder-1.3B & FedAvg SFT & +5.40 & 184 & 68 & $1.4\times10^{-12}$ \\
+ & DeepSeek-Coder-1.3B & FedAvg SFT & +5.40 & 184 & 68 & $1.8\times10^{-12}$ \\
 \bottomrule
 \end{tabular}

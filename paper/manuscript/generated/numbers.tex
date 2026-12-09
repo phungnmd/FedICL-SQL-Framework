@@ -244,6 +244,30 @@
 \pn@def{err/qwen15/bird/rft/4}{228}
 \pn@def{wr/qwen15/bird/rft/4}{612}
 \pn@def{ts/qwen15/bird/rft/4}{38.20}
+\pn@def{ex/qwen15:s1/bird/fedavg/4}{44.65}
+\pn@def{lvl/qwen15:s1/bird/fedavg/4/simple}{52.22}
+\pn@def{lvl/qwen15:s1/bird/fedavg/4/moderate}{33.84}
+\pn@def{lvl/qwen15:s1/bird/fedavg/4/challenging}{31.03}
+\pn@def{err/qwen15:s1/bird/fedavg/4}{247}
+\pn@def{wr/qwen15:s1/bird/fedavg/4}{602}
+\pn@def{ex/qwen15:s1/bird/k2/4}{48.83}
+\pn@def{lvl/qwen15:s1/bird/k2/4/simple}{55.35}
+\pn@def{lvl/qwen15:s1/bird/k2/4/moderate}{41.16}
+\pn@def{lvl/qwen15:s1/bird/k2/4/challenging}{31.72}
+\pn@def{err/qwen15:s1/bird/k2/4}{138}
+\pn@def{wr/qwen15:s1/bird/k2/4}{647}
+\pn@def{ex/qwen15:s2/bird/fedavg/4}{43.68}
+\pn@def{lvl/qwen15:s2/bird/fedavg/4/simple}{51.46}
+\pn@def{lvl/qwen15:s2/bird/fedavg/4/moderate}{32.33}
+\pn@def{lvl/qwen15:s2/bird/fedavg/4/challenging}{30.34}
+\pn@def{err/qwen15:s2/bird/fedavg/4}{268}
+\pn@def{wr/qwen15:s2/bird/fedavg/4}{596}
+\pn@def{ex/qwen15:s2/bird/k2/4}{48.37}
+\pn@def{lvl/qwen15:s2/bird/k2/4/simple}{55.68}
+\pn@def{lvl/qwen15:s2/bird/k2/4/moderate}{38.79}
+\pn@def{lvl/qwen15:s2/bird/k2/4/challenging}{32.41}
+\pn@def{err/qwen15:s2/bird/k2/4}{122}
+\pn@def{wr/qwen15:s2/bird/k2/4}{670}
 \pn@def{ex/qwen15/dk/fedavg/4}{59.63}
 \pn@def{lvl/qwen15/dk/fedavg/4/easy}{72.73}
 \pn@def{lvl/qwen15/dk/fedavg/4/medium}{63.01}
@@ -758,6 +782,14 @@
 \pn@def{nbrk/qwen15/bird/rft/4/k2/4}{60}
 \pn@def{tsgain/qwen15/bird/rft/4/k2/4}{+3.39}
 \pn@def{tsgap/qwen15/bird/rft/4/k2/4}{3.39}
+\pn@def{gain/qwen15:s1/bird/fedavg/4/k2/4}{+4.18}
+\pn@def{gap/qwen15:s1/bird/fedavg/4/k2/4}{4.18}
+\pn@def{nfix/qwen15:s1/bird/fedavg/4/k2/4}{136}
+\pn@def{nbrk/qwen15:s1/bird/fedavg/4/k2/4}{72}
+\pn@def{gain/qwen15:s2/bird/fedavg/4/k2/4}{+4.69}
+\pn@def{gap/qwen15:s2/bird/fedavg/4/k2/4}{4.69}
+\pn@def{nfix/qwen15:s2/bird/fedavg/4/k2/4}{151}
+\pn@def{nbrk/qwen15:s2/bird/fedavg/4/k2/4}{79}
 \pn@def{gain/qwen15/dk/fedavg/4/k2/4}{+3.92}
 \pn@def{gap/qwen15/dk/fedavg/4/k2/4}{3.92}
 \pn@def{nfix/qwen15/dk/fedavg/4/k2/4}{46}
@@ -1179,6 +1211,8 @@
 \pn@def{fact/clients.spider.rft.correct_gain_min}{4.2}
 \pn@def{fact/clients.spider.rft.error_fall_max}{5.2}
 \pn@def{fact/clients.spider.rft.error_fall_min}{2.9}
+\pn@def{fact/cost.adapter_dtype}{32-bit floating point}
+\pn@def{fact/cost.adapter_params}{18.5 million}
 \pn@def{fact/cost.adapter_pct}{2.4}
 \pn@def{fact/cost.bird.adapter_mb}{73.9}
 \pn@def{fact/cost.bird.fedavg4.gpu_client}{138.4}
@@ -1211,6 +1245,7 @@
 \pn@def{fact/cost.bird.pref2.sample_min}{28}
 \pn@def{fact/cost.bird.pref2.train_min}{195}
 \pn@def{fact/cost.bird.sft.train_min}{173}
+\pn@def{fact/cost.model_dtype}{bfloat16}
 \pn@def{fact/cost.model_mb}{3{,}087.4}
 \pn@def{fact/cost.model_params}{1.54 billion}
 \pn@def{fact/cost.spider.adapter_mb}{73.9}
@@ -1434,6 +1469,16 @@
 \pn@def{fact/questions.spider}{2{,}147}
 \pn@def{fact/questions.spiderdev}{1{,}034}
 \pn@def{fact/questions.syn}{1{,}034}
+\pn@def{fact/seeds.fedavg.mean}{43.63}
+\pn@def{fact/seeds.fedavg.sd}{1.04}
+\pn@def{fact/seeds.gap.max}{6.19}
+\pn@def{fact/seeds.gap.mean}{5.02}
+\pn@def{fact/seeds.gap.min}{4.18}
+\pn@def{fact/seeds.gap.sd}{1.04}
+\pn@def{fact/seeds.k2.mean}{48.65}
+\pn@def{fact/seeds.k2.sd}{0.25}
+\pn@def{fact/seeds.n}{3}
+\pn@def{fact/seeds.p_max}{$4.3\times10^{-5}$}
 \pn@def{fact/split.bird.a0.1.k5.alpha}{0.1}
 \pn@def{fact/split.bird.a0.1.k5.clients}{5}
 \pn@def{fact/split.bird.a0.1.k5.databases}{69}
