@@ -20,18 +20,18 @@ with a DPO term and an NLL term. LoRA denotes low-rank adaptation.}
 The server begins every round $t$ by broadcasting adapter
 $\theta^{t-1}$, which gives the clients the round's global model
 $\pi_{\theta^{t-1}}$. In the first $T_w$ of $T$ rounds, each client uses
-the gold SQL $y^\star$ as the target in the SFT loss
-(Section~\ref{sec:fedavg-lora}). This warm-up gives more questions a
+the gold SQL $y^\star$ as the target in the SFT loss.
+This warm-up gives more questions a
 correct sample to pair when training switches to preference rounds
 ($t = T_w + 1, \dots, T$).
 
 %% P 4.1.1
 In a preference round, the gold SQL supplies the answer used for
 labeling. The client runs four steps locally (Fig.~\ref{fig:overview}).
-It samples queries (Section~\ref{sec:sampling}), executes them and the
-gold SQL (Section~\ref{sec:labeling}), pairs samples with different
-labels (Section~\ref{sec:pairs}), and trains with a DPO term and an NLL
-term (Section~\ref{sec:objective}). The client samples and executes at the
+It samples queries, executes them and the
+gold SQL, pairs samples with different
+labels, and trains with a DPO term and an NLL
+term. The client samples and executes at the
 start of the round, then trains on fixed pairs without further database access.
 By default, we use
 $T = {}$\setting{rounds.total} rounds with $T_w = {}$\setting{rounds.warmup}
@@ -46,9 +46,9 @@ question.
 Warm-up runs FedAvg SFT on the gold SQL (Eq.~\eqref{eq:sft}) to give the
 model a better starting point for sampling. With \setting{model}, we
 draw samples for the \fact{cost.bird.pref1.questions} BIRD training
-questions across all five clients (Section~\ref{sec:setup}). Among questions with at
-least one sample judged correct or incorrect under the execution rules
-(Section~\ref{sec:labeling}), the number with no correct sample drops from
+questions across all five clients. Among questions with at
+least one sample judged correct or incorrect under the execution rules,
+the number with no correct sample drops from
 \fact{warmup.bird.k0.no_correct} for the pretrained model to
 \fact{warmup.bird.k2.no_correct} after \setting{rounds.warmup}~warm-up
 rounds.
@@ -81,8 +81,8 @@ or runs and returns an incorrect result, as in Fig.~\ref{fig:idea}.
 
 %% P 4.4.1
 Truncated samples remain unlabeled, as do all samples of a question whose
-gold SQL fails to execute or times out. Section~\ref{sup:labeling} of the
-Supplementary Materials details extraction, timeouts, exclusions, and
+gold SQL fails to execute or times out. Section~\ref{sup:labeling}
+details extraction, timeouts, exclusions, and
 how each distinct query is executed once per question. The execution
 label $c(y)$ partitions the labeled samples into the two multisets below.
 Unlabeled samples belong to neither.
@@ -95,7 +95,7 @@ Unlabeled samples belong to neither.
 %% P 4.4.2
 Several Spider training databases contain only schemas. Because
 different executable queries can agree on an empty result, questions on
-these databases are excluded from pairing (Section~\ref{sup:labeling}).
+these databases are excluded from pairing.
 
 \subsection{Pair construction}\label{sec:pairs}
 
@@ -232,6 +232,6 @@ count per updating client. Questions, databases, gold SQL, samples,
 execution results, labels, and pairs all stay at the client. Compared
 with an SFT round, a preference round adds the generation of $N n_k$
 samples and SQL execution for labeling, followed by
-\setting{pref.epochs}~epoch of local training on $\mathcal{P}_k^{t}$
-(Section~\ref{sec:cost}). Algorithm~\ref{alg:method} gives the complete
+\setting{pref.epochs}~epoch of local training on $\mathcal{P}_k^{t}$.
+Algorithm~\ref{alg:method} gives the complete
 procedure.

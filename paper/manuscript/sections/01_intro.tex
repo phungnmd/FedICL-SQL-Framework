@@ -29,7 +29,7 @@ After \setting{rounds.total} rounds of FedAvg SFT with \setting{model},
 \nerr{bird}{fedavg}{4} of \fact{questions.bird} predictions on BIRD dev
 still fail to execute. Pooling the clients' gold SQL for centralized SFT
 adds less than one point in execution accuracy (EX) over FedAvg SFT
-on either benchmark (Section~\ref{sec:main}). These results motivate
+on either benchmark. These results motivate
 training on a signal that gold SQL alone does not supply: how the model's
 own queries behave.
 The client can check them during training by running them on its own
@@ -54,19 +54,16 @@ the clients.
 \begin{figure}[!t]
 \centering
 \includegraphics{figures/fig_idea.pdf}
-\caption{Local supervision on one BIRD training question within
-client~$k$. \panel{a}~In supervised fine-tuning (SFT) with federated
-averaging (FedAvg), the prompt and the gold SQL query define the
-negative log-likelihood (NLL) loss. The model generates no queries, and
-the gold SQL is left unexecuted. \panel{b}~In the
-first preference round of \method, the client executes
-$N = {}$\setting{pref.samples} samples on the database: eight are
-correct (seven share the same query, SQL~1), one returns an incorrect
-result (SQL~2), and one fails to execute (SQL~3). The
-$M = {}$\setting{pref.pairs} pairs each set a correct sample against one of the
-incorrect ones. In both pairs the correct sample is SQL~1.
-DPO denotes direct preference optimization and SQL denotes structured
-query language.}
+\caption{For one BIRD training question at client~$k$, \panel{a} shows
+FedAvg SFT training on gold SQL without executing it, and \panel{b}
+shows the first preference round of \method{}, in which the client
+executes $N = {}$\setting{pref.samples} samples, of which eight are
+correct (seven are SQL~1), one returns an incorrect result (SQL~2), and
+one fails to execute (SQL~3), with SQL~1 as the correct sample in each of
+the $M = {}$\setting{pref.pairs} pairs. The panels use FedAvg for
+federated averaging, SFT for supervised fine-tuning, SQL for structured
+query language, DPO for direct preference optimization, and NLL for
+negative log-likelihood.}
 \label{fig:idea}
 \end{figure}
 
@@ -104,15 +101,13 @@ We make three contributions.
 \begin{itemize}
 \item \textbf{Client-side execution supervision.} We train on labels that
 only the client holding the database can compute. To our knowledge,
-\method{} is the first federated Text-to-SQL method to train on such labels
-(Sections~\ref{sec:positioning} and~\ref{sec:labeling}).
+\method{} is the first federated Text-to-SQL method to train on such labels.
 \item \textbf{Federated preference rounds.} We design a federated schedule
 that starts with FedAvg SFT warm-up and uses each subsequent communication
 round to renew the pairs and reference across clients. The model broadcast
 for the round is both the source of every client's samples and their
-common reference (Section~\ref{sec:method}). On BIRD dev, warm-up and
-round-wise renewal each improve EX in the corresponding ablation
-(Section~\ref{sec:ablation}).
+common reference. On BIRD dev, warm-up and
+round-wise renewal each improve EX in the corresponding ablation.
 \item \textbf{Accuracy and cost.} After \setting{rounds.total} rounds,
 the EX gain over FedAvg SFT is \fact{seeds.gap.mean} points on BIRD dev,
 averaged over \fact{seeds.n} training seeds, and
@@ -125,7 +120,7 @@ preference round, \method{} exceeds FedDPO by
 centralized SFT on both benchmarks, and its gain over FedAvg SFT holds
 across client partitions, base models, and Spider evaluation sets.
 \method{} keeps the same upload volume per round as FedAvg SFT and
-requires more local computation (Section~\ref{sec:results}).
+requires more local computation.
 \end{itemize}
 
 %% P 1.6

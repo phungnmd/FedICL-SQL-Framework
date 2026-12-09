@@ -4,6 +4,32 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: presentation against three federated papers of CMC; 21 pages
+
+- Owner asked why the paper is so long against other CMC or federated
+  papers. Measured with one count (pdftotext): LESFT 23 pages, 11,169
+  words; FedCO (CMC 89(1)) 22 pages, 10,229; FedCCM (CMC 86(3)) 18
+  pages, 8,814; ours 22 pages, 10,347. Every section of ours is inside
+  their range. What differs is presentation: captions of 75 words on
+  average against 21, 13 and 28; 47 pointers "(Section x)" against 2,
+  5 and 5; 32 headings against 21, 15 and 22; 3 figures and 6 tables
+  against 7+3, 7+7 and 4+4; a 12-page supplement cited at 21 distinct
+  items against none; an RQ list none of them has.
+- Owner: do the caption and pointer work, and the advisor's guidance
+  need not be followed closely. Round 5 (Codex,
+  `cold_reviews/2026-12-09_trim5_prompt.md`): 7 captions shortened (675
+  to about 484 words), 36 pointers to main sections removed (11 left:
+  roadmap, RQ list, two definitions), repeats of supplementary pointers
+  and of "of the Supplementary Materials" removed. 21 pages (20.9 by
+  lines), lint 0 STOP. `WRITING_PLAN.md`, section 3, has the new
+  convention for captions and pointers.
+- Not done: merging thin subsections (4.2, 5.1). It renumbers 4.x and
+  5.x, which the step ids of `OUTLINE.md` and `CLAIMS.md` follow, for
+  about 5 lines.
+- The writing page is published only when the owner asks (`AGENTS.md`).
+- Next, on the owner's order: an Opus agent reduces the supplement to
+  what the main text relies on; the code will be released.
+
 ## 2026-12-09: third and fourth trim rounds; 22 pages
 
 - Owner: the aim is a paper as short as is sufficient, not a page

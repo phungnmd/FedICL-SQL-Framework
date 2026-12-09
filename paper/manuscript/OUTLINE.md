@@ -101,6 +101,14 @@ RLHF), Eq. margin (lặp Eq. DPO), câu so với GRPO ở 4.1, quy tắc so kế
 quả của từng benchmark ở 4.4 (Table S3 có). Giữ theo yêu cầu của thầy:
 list RQ, roadmap, đoạn dẫn của mỗi section, Eq. 1 và 2.
 
+Đợt năm cùng ngày, sau khi đo ba bài federated trên CMC (LESFT 23
+trang, FedCO 22, FedCCM 18; bài mình 22, cùng số chữ): độ dài không
+lệch, cách trình bày lệch. Caption 75 chữ so với 13 đến 28; 47 pointer
+"(Section x)" so với 2 đến 5; Supplementary 12 trang so với không có.
+Caption rút còn 43 đến 71 chữ (Fig. 1: 99), pointer về section của
+bài chính còn 11 (roadmap và list RQ). Bản in 21 trang. Owner: không
+cần theo sát hướng dẫn của thầy ở phần trình bày.
+
 Mọi section mở bằng một đoạn dẫn ngắn trước subsection đầu tiên.
 
 ## 2. Problem formulation (3.1)
@@ -824,8 +832,9 @@ Phải giữ:
   điểm. Kết quả test của các so sánh chính nói bằng lời ở 6.1.1,
   6.1.2 và 6.2.3; p-value chỉ ở Table S9. Ablation (6.3) đọc như
   chênh lệch quan sát được, không test.
-- Caption nói điều người đọc cần để đọc float, một lần; caption không
-  lặp lại text.
+- Caption gọi tên thứ float cho thấy và chỉ giải thích điều nhãn của
+  float không tự nói được (ký hiệu, chữ đậm), như các bài federated
+  trên CMC (owner, 2026-12-09); caption không lặp lại text.
 
 ### 7 Discussion (0.7 trang)
 
@@ -879,7 +888,8 @@ bước của nó được đặt tên theo limit của `CLAIMS.md`.
 Phải giữ:
 
 - Section 7 không đưa kết quả mới và không có con số nào ngoài số
-  client ở 7.4; kết quả nhắc trong một vế kèm pointer.
+  client ở 7.4; kết quả nhắc trong một vế, không kèm pointer về
+  section của bài chính (từ 2026-12-09).
 - Mỗi đoạn mở bằng điều method làm được. Mỗi diễn giải đánh dấu là của
   bài một lần và không rào thêm; không câu nào nêu nguyên nhân như đã
   được chứng minh (`CLAIMS.md`, C5); không diễn giải nào trái với ví dụ

@@ -117,6 +117,17 @@ GRPO in 4.1, the result comparison rule of each benchmark in 4.4
 (Table S3 has it). Kept as the advisor asked: the RQ list, the
 roadmap, the lead-in of each section, Eqs. 1 and 2.
 
+Fifth round, same day, after three federated papers of CMC were
+measured (LESFT 23 pages, FedCO 22, FedCCM 18; ours 22, with the same
+word count): the length is normal, the presentation is not. Captions
+of 75 words against 13 to 28; 47 pointers "(Section x)" against 2 to
+5; a supplement of 12 pages against none. Captions are now 43 to 71
+words (Fig. 1: 99) and 11 pointers to main sections remain (the
+roadmap and the RQ list). The print has 21 pages. Owner: the advisor's
+guidance need not be followed closely in presentation. A caption names
+what the float shows and explains only what its labels cannot; a
+result recalled in Section 7 carries no pointer to a main section.
+
 Every section opens with a short lead-in paragraph before its first
 subsection.
 

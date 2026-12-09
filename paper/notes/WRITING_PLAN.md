@@ -130,8 +130,12 @@ response to reviewers, not for writing.
   LESFT, CMC 87(1), and LoRA in `.sources/examples/`). They supply
   neither facts nor wording.
 - Conventions: active voice, "we" for a design choice or a finding; a
-  citation is a pointer, not a word; a caption can be read without the
-  text; an abbreviation is defined at first use; American spelling; no
+  citation is a pointer, not a word; a caption names what the float shows and explains only what
+  its own labels cannot (a symbol, a mark), as the federated papers of
+  CMC do (owner, 2026-12-09; before: a caption readable without the
+  text, which gave captions of 75 words against 13 to 28 there); a
+  pointer to a section of the main text is used only where the reader
+  cannot find the place alone; an abbreviation is defined at first use; American spelling; no
   em dashes.
 
 ## 4. Checks and tools

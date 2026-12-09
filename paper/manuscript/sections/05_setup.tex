@@ -79,14 +79,14 @@ epochs on the pooled client data.
 et al.\ use for federated Text-to-SQL~\cite{zhang2023fl4sp}, trains for $T$
 rounds. Its first $T_w$ rounds serve as the warm-up of \method{}, and the
 two methods continue from the same adapter at that point. On Spider, we
-also run a fifth round of FedAvg SFT (Section~\ref{sec:main}).
+also run a fifth round of FedAvg SFT.
 \textit{FedProx SFT}~\cite{li2020fedprox} penalizes departures
 from the global adapter during local training. We evaluate it on the
 main non-IID partition of BIRD, using the OpenFedLLM code default
 $\mu = {}$\setting{fedprox.mu} for the penalty coefficient~\cite{ye2024openfedllm}.
 
 %% P 5.3.2
-\textit{FedDPO} uses the OpenFedLLM scheme (Section~\ref{sec:rel-pref}),
+\textit{FedDPO} uses the OpenFedLLM scheme,
 with fixed pairs, one reference model, and no NLL term. Since clients
 start without a preference dataset, we give FedDPO the pairs of the
 first \method{} preference round, with the same warm-up model, samples,
@@ -99,7 +99,7 @@ round with the NLL term removed.
 \subsection{Metrics}\label{sec:metrics}
 
 %% P 5.4.1
-We score greedy predictions by EX (Section~\ref{sec:formulation}) using
+We score greedy predictions by EX using
 the benchmark's time limit (Section~\ref{sup:labeling}).
 We classify failures as execution errors or incorrect results as in
 Section~\ref{sec:labeling}, except that a prediction cut off at the
@@ -119,7 +119,7 @@ all three with the official Spider dev test suite.
 For the main comparisons, we test paired outcomes on the same questions
 with two-sided exact McNemar tests~\cite{mcnemar1947note} and adjust the
 $p$-values across Table~\ref{tab:tests} by the Holm correction~\cite{holm1979simple}
-(Section~\ref{sup:tests} of the Supplementary Materials).
+(Section~\ref{sup:tests}).
 
 \subsection{Implementation}\label{sec:implementation}
 
@@ -131,7 +131,7 @@ The prompt $x$ contains the database's \texttt{CREATE TABLE} statements
 and includes the question's evidence on BIRD or three example rows per
 table on Spider. This follows the Qwen2.5-Coder evaluation prompt, which
 adapts the format of Chang and Fosler-Lussier~\cite{chang2023prompt}.
-Section~\ref{sup:prompt} of the Supplementary Materials gives the
+Section~\ref{sup:prompt} gives the
 prompt (Fig.~\ref{fig:prompt}), chat template, and default system message.
 
 %% P 5.5.2
@@ -156,4 +156,4 @@ The clients run sequentially on one graphics processing unit
 (GPU, \setting{hw.gpu}), with \setting{pref.label_threads} central
 processing unit (CPU) threads for execution labeling. We use
 vLLM~\cite{kwon2023vllm} for sampling and evaluation. Software versions
-are in Table~\ref{tab:settings-2} of the Supplementary Materials.
+are in Table~\ref{tab:settings-2}.
