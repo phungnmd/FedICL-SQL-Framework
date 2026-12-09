@@ -177,7 +177,7 @@ more than once.
 | Warm-up on the Spider sets: TS higher; EX level on Spider test | 6.3.2 with Table 4 | 7.2 interprets the role of warm-up and does not return to EX on Spider |
 | Centralized SFT is close to FedAvg SFT; the method is above it | 6.1.2 (the numbers, and the reading: execution labels computed at the clients add more than pooling the gold SQL does) | one clause in the abstract; contribution 3; 7.3 builds on the reading without the numbers; 8 as its second lesson |
 | Without the NLL term the first preference round on Spider test falls below its start | 6.3.3 | not in Section 7 |
-| Optimizer, schedules, software versions, how the partitions are drawn | Tables S1 to S3, Section S2 | one sentence each in 5.2 and 5.5 |
+| Optimizer, schedules, software versions, how the partitions are drawn | Tables S1 to S3, Section S2 | stated briefly in 5.2 and 5.5 |
 | Times are sums over clients run one after another | caption of Table 6 | not repeated in 6.4 |
 | The tests of the main comparisons | 5.4 (the test), 6.1.1 (the outcome, in words) | one clause in 6.1.2 and in 6.2.3; p-values in Table S9 only |
 | Supervision per client (labels, number of pairs) | 6.2.2 | one clause in 7.1, not retold; the tables are in Sections S4 and S7 |
@@ -413,8 +413,9 @@ lacks for the problem, and where the paper sits among them.
   Uses: `papicchio2025think2sql`, `yao2026arctic`,
   `pourreza2025reasoningsql`, `zhang2025exesql`.
 - 2.3.1 Federated fine-tuning with LoRA. FedAvg, FedProx, LoRA and
-  non-IID partitions. Introduce OpenFedLLM as the bridge to FedDPO in
-  2.4.3. Uses `mcmahan2017fedavg`, `li2020fedprox`, `hu2022lora`,
+  non-IID partitions. OpenFedLLM is named once here, as the framework for
+  federated fine-tuning with LoRA; FedDPO is described in 2.4.3 only (a
+  pointer is enough here). Uses `mcmahan2017fedavg`, `li2020fedprox`, `hu2022lora`,
   `li2022niidbench`, `ye2024openfedllm`.
 - 2.3.2 Federated semantic parsing. The existing federated Text-to-SQL
   work trains with SFT on gold SQL and executes nothing; another work
@@ -440,8 +441,9 @@ lacks for the problem, and where the paper sits among them.
   each cell describes what the method does: task, supervision at the
   client, where the preference pairs come from, objective, reference
   model. The paper is placed from its federated design, said once and
-  briefly: the local step of a preference round follows the centralized
-  work of 2.4; in federated training, execution labels are computed at
+  briefly: the local step of a preference round is the step the
+  centralized work of 2.4 also has, credited in neutral words as in 1.4
+  (no verb saying this paper took it from or follows that work); in federated training, execution labels are computed at
   each client on databases the server never sees, the preference rounds
   start after warm-up, and every client samples from the round's global
   model and takes it as reference. The claim of being first is not
@@ -579,10 +581,14 @@ Must keep:
   example of Fig. 1 is told once, in 1.4; sampling, labeling and
   pairing point to the figure (2026-12-08).
 - The step numbers in Fig. 2 match 4.3 to 4.6.
-- 4.1 says in one sentence which step answers each of the three
+- 4.1 says which step answers each of the three
   challenges of 1.3 (labels computed at the client: 4.3 to 4.5; few
   correct samples early: 4.2; pairs and reference that age: 4.5 and 4.6), so
-  that the Method continues the Introduction (owner, 2026-12-08).
+  that the Method continues the Introduction (owner, 2026-12-08). The
+  pointers to 4.3 to 4.6 are already in the list of the four steps and
+  are not repeated in the same paragraph; Fig. 2 is pointed to in 4.1,
+  and the later steps name their step without pointing to the figure
+  again.
 - A sentence carries one definition or one step; the list of symbols
   after Eq. loss is several sentences. Words of the code ("execution
   reuse", "the labeler") do not appear.
@@ -678,11 +684,12 @@ Must keep:
 - FedDPO receives the pairs of the method's first preference round;
   said in 5.3.2 (limit of A6).
 - CodeLutra is named once, in 5.5.2.
-- Setup facts only (owner, 2026-12-08). How the partitions are drawn is
-  one sentence in 5.2.2 with a pointer to Section S2; the optimizer and
-  schedules are one sentence in 5.5.2 with the two learning rates and a
-  pointer to Tables S2 and S3; software and versions are one clause in
-  5.5.3 with a pointer to Table S3. A baseline is stated by what it is,
+- Setup facts only (owner, 2026-12-08). How the partitions are drawn
+  is stated briefly in 5.2.2 with a pointer to Section S2; the optimizer
+  and schedules briefly in 5.5.2 with the two learning rates and a
+  pointer to Tables S2 and S3; software and versions briefly in 5.5.3
+  with a pointer to Table S3. Brief means few facts, not many facts
+  packed into one sentence: a sentence carries one fact or one dataset. A baseline is stated by what it is,
   not by why it was run ("we also run a fifth round ... to test
   whether" becomes the fact). M = 2 is given with its reason in one
   clause. GPU and CPU are given in full at first use here.

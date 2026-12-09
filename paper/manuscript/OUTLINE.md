@@ -158,7 +158,7 @@ khi lượt đọc toàn bài thấy 26 ý bị nói nhiều lần.
 | Warm-up trên các tập Spider: TS cao hơn; EX trên Spider test ngang | 6.3.2 với Table 4 | 7.2 diễn giải vai trò của warm-up, không nhắc lại EX trên Spider |
 | Centralized SFT sát FedAvg SFT; method cao hơn nó | 6.1.2 (số, và cách đọc: execution label tính ở client thêm nhiều hơn việc gộp gold SQL) | một vế ở abstract; contribution 3; 7.3 dựa trên cách đọc, không nhắc số; 8 như bài học thứ hai |
 | Bỏ NLL term thì preference round đầu trên Spider test rơi dưới điểm xuất phát | 6.3.3 | không ở Section 7 |
-| Optimizer, schedule, version phần mềm, cách chia partition | Table S1 đến S3, Section S2 | mỗi thứ một câu ở 5.2 và 5.5 |
+| Optimizer, schedule, version phần mềm, cách chia partition | Table S1 đến S3, Section S2 | nêu ngắn ở 5.2 và 5.5 |
 | Thời gian là tổng qua các client chạy lần lượt | caption của Table 6 | không lặp ở 6.4 |
 | Test của các so sánh chính | 5.4 (cách test), 6.1.1 (kết quả, bằng lời) | một vế ở 6.1.2 và 6.2.3; p-value chỉ ở Table S9 |
 | Supervision theo client (label, số pair) | 6.2.2 | 7.1 dùng trong một vế, không kể lại; bảng ở Section S4 và S7 |
@@ -371,8 +371,9 @@ với bài toán, và chỗ của bài giữa chúng.
   `papicchio2025think2sql`, `yao2026arctic`, `pourreza2025reasoningsql`,
   `zhang2025exesql`.
 - 2.3.1 Federated fine-tuning với LoRA. FedAvg,
-  FedProx, LoRA và partition non-IID. Giới thiệu OpenFedLLM làm cầu nối
-  sang FedDPO ở 2.4.3. Dùng `mcmahan2017fedavg`, `li2020fedprox`,
+  FedProx, LoRA và partition non-IID. OpenFedLLM được nêu một lần ở đây,
+  là framework federated fine-tuning với LoRA; FedDPO chỉ mô tả ở 2.4.3
+  (ở đây một pointer là đủ). Dùng `mcmahan2017fedavg`, `li2020fedprox`,
   `hu2022lora`, `li2022niidbench`, `ye2024openfedllm`.
 - 2.3.2 Federated semantic parsing. Bài federated Text-to-SQL đã có
   train bằng SFT trên gold SQL và không execute gì; một bài khác làm
@@ -396,7 +397,9 @@ với bài toán, và chỗ của bài giữa chúng.
   mỗi ô mô tả method làm gì: task, supervision ở client, preference
   pair lấy từ đâu, objective, reference model. Đặt bài từ thiết kế
   federated của nó, nói một lần và ngắn: bước local của preference
-  round theo các bài centralized ở 2.4; trong federated training, label
+  round là bước các bài centralized ở 2.4 cũng có, ghi nhận bằng lời
+  trung tính như ở 1.4 (không dùng động từ nói bài này lấy từ hay đi
+  theo các bài đó); trong federated training, label
   từ execution tính ở từng client trên database server không thấy,
   preference round bắt đầu sau warm-up, và mọi client sample từ global
   model của round, lấy nó làm reference. Không nhắc lại claim "first"
@@ -520,10 +523,12 @@ Phải giữ:
   Fig. 1 được kể một lần, ở 1.4; sampling, labeling và pairing trỏ tới
   hình (2026-12-08).
 - Số bước trên Fig. 2 khớp 4.3 đến 4.6.
-- 4.1 nói trong một câu bước nào trả lời từng challenge trong ba
+- 4.1 nói bước nào trả lời từng challenge trong ba
   challenge của 1.3 (label tính ở client: 4.3 đến 4.5; đầu training ít
   sample correct: 4.2; pair và reference cũ đi: 4.5 và 4.6), để Method nối
-  tiếp Introduction (owner, 2026-12-08).
+  tiếp Introduction (owner, 2026-12-08). Pointer tới 4.3 đến 4.6 đã có
+  ở danh sách bốn bước nên không lặp lại trong cùng đoạn; Fig. 2 được
+  trỏ ở 4.1, các bước sau gọi tên bước mà không trỏ lại hình.
 - Mỗi câu mang một định nghĩa hoặc một bước; danh sách ký hiệu sau Eq.
   loss tách thành vài câu. Từ của code ("execution reuse", "the
   labeler") không xuất hiện.
@@ -610,10 +615,12 @@ Phải giữ:
 - FedDPO nhận các pair của preference round đầu của method; nói ở
   5.3.2 (limit của A6).
 - CodeLutra được nêu tên một lần, ở 5.5.2.
-- Chỉ nêu dữ kiện setup (owner, 2026-12-08). Cách chia partition là
-  một câu ở 5.2.2 kèm pointer tới Section S2; optimizer và schedule là
-  một câu ở 5.5.2 với hai learning rate và pointer tới Table S2, S3;
-  phần mềm và version là một vế ở 5.5.3 kèm pointer tới Table S3.
+- Chỉ nêu dữ kiện setup (owner, 2026-12-08). Cách chia partition nêu
+  ngắn ở 5.2.2 kèm pointer tới Section S2; optimizer và schedule nêu
+  ngắn ở 5.5.2 với hai learning rate và pointer tới Table S2, S3; phần
+  mềm và version nêu ngắn ở 5.5.3 kèm pointer tới Table S3. Ngắn là ít
+  dữ kiện, không phải dồn nhiều dữ kiện vào một câu: mỗi câu mang một
+  dữ kiện hoặc một tập dữ liệu.
   Baseline nêu nó là gì, không kể vì sao chạy ("we also run a fifth
   round ... to test whether" thành dữ kiện). M = 2 nêu kèm lý do trong
   một vế. GPU và CPU viết đầy đủ ở lần dùng đầu tại đây.
