@@ -2,138 +2,143 @@
 \section{Related work}\label{sec:related}
 
 %% P 2.0
-This section reviews Text-to-SQL modeling, execution-guided Text-to-SQL,
-federated fine-tuning of language models, and preference optimization, and
-positions \method{} among the closest federated methods.
+We review how Text-to-SQL methods use execution and how federated
+fine-tuning uses supervision available at the clients. Preference
+optimization connects the two and provides a basis for comparing
+\method{} with the closest federated methods.
 
 \subsection{Text-to-SQL}\label{sec:rel-t2s}
 
 %% P 2.1.1
-Cross-domain Text-to-SQL is commonly evaluated on Spider~\cite{yu2018spider}
-and BIRD~\cite{li2023bird}, where evaluation databases are unseen during
-training. Neural parsers addressed schema linking and query validity through
-joint question-schema encoding with grammar-based
-decoding~\cite{wang2020ratsql}, incremental syntax- and schema-constrained
-decoding at inference~\cite{scholak2021picard}, or schema-item ranking paired
-with skeleton-first decoding~\cite{li2023resdsql}. With large language models
-(LLMs), prompting pipelines such as DIN-SQL~\cite{pourreza2023dinsql} instead
-decompose the task into schema linking, query classification and decomposition,
-SQL generation, and self-correction through prompting, without executing
-queries.
+On Spider~\cite{yu2018spider} and BIRD~\cite{li2023bird}, a Text-to-SQL
+parser must answer questions on databases it did not see in training.
+Neural parsers address schema linking and query validity at different
+points in generation. RAT-SQL encodes the question and schema jointly and
+decodes with a grammar~\cite{wang2020ratsql}. PICARD constrains decoding
+incrementally using syntax and schema~\cite{scholak2021picard}, and
+RESDSQL ranks schema items and decodes the SQL skeleton
+first~\cite{li2023resdsql}. With large language models (LLMs), DIN-SQL
+uses prompting to link the schema, classify and decompose the question,
+generate SQL, and correct its own output without executing
+queries~\cite{pourreza2023dinsql}.
 
 %% P 2.1.2
-Fine-tuned open Text-to-SQL models rely on benchmark training sets after
-SQL-centric pre-training~\cite{li2024codes} or on large-scale synthetic
-training data~\cite{li2025omnisql}; for small language models,
-SLM-SQL~\cite{sheng2025slmsql} combines synthetic training data, reinforcement
-learning with execution and format rewards, and multi-sample execution voting
-at inference. All of these fine-tuning approaches assume that training
-questions, gold SQL queries, and databases are pooled in one place rather than
-held separately by isolated organizations.
+Open models can also learn the task through fine-tuning. CodeS fine-tunes
+on benchmark training sets after SQL-centric
+pre-training~\cite{li2024codes}, and OmniSQL uses large-scale synthetic
+training data~\cite{li2025omnisql}. For small language models, SLM-SQL
+combines synthetic training data with reinforcement learning on execution
+and format rewards, then uses multi-sample execution voting at
+inference~\cite{sheng2025slmsql}. These fine-tuning methods assume that
+questions, gold SQL, and databases are available together at a single site.
 
 \subsection{Execution-guided Text-to-SQL}\label{sec:rel-exec}
 
 %% P 2.2.1
-Because SQL queries can be executed directly against a database, one line of
-work uses execution outputs only at inference time. Execution-guided
-decoding~\cite{wang2018egd} discards beam candidates that fail to execute (or
-return empty results when non-empty answers are assumed), whereas
-MBR-EXEC~\cite{shi2022mbrexec} selects among sampled candidates by minimum
-Bayes risk over execution-output agreement. Other methods train a separate
-verifier~\cite{ni2023lever} or outcome reward model~\cite{tritto2026gradesql}
-on execution-labeled candidates to rerank queries at inference.
+At inference, executing candidates gives a system evidence for choosing a
+prediction. Execution-guided decoding drops beam candidates that fail to
+execute and, when it assumes a non-empty answer, those that return no
+rows~\cite{wang2018egd}. MBR-EXEC selects among sampled queries by minimum
+Bayes risk based on agreement between their execution
+results~\cite{shi2022mbrexec}. A separate verifier~\cite{ni2023lever} or
+outcome reward model~\cite{tritto2026gradesql} can also learn to rerank
+candidates from execution labels. In these approaches, execution results
+guide selection while the generator itself receives no training on them.
 
 %% P 2.2.2
-To train the generator itself from execution, recent methods apply group
-relative policy optimization (GRPO) with rewards computed from SQL execution,
-pairing execution accuracy with format, syntax, or partial-scoring
-terms~\cite{papicchio2025think2sql,yao2026arctic,pourreza2025reasoningsql}.
-For SQL dialects beyond SQLite, ExeSQL~\cite{zhang2025exesql} combines
-iterative query generation, execution-based filtering, and preference-based
-training; we review execution-based preference optimization in
-Section~\ref{sec:rel-pref}. Overall, inference-time methods leave the generator
-untrained on execution results, and execution-guided training methods run
-centrally rather than across clients.
+Execution results can instead supervise the generator during training.
+Methods based on group relative policy optimization (GRPO) combine
+execution rewards with terms for format, syntax, or partial
+credit~\cite{papicchio2025think2sql,yao2026arctic,pourreza2025reasoningsql}.
+For SQL dialects beyond SQLite, ExeSQL combines iterative generation,
+execution-based filtering, and preference-based
+training~\cite{zhang2025exesql}. These approaches train centrally. We return
+to execution-based preference training in Section~\ref{sec:rel-pref}.
 
 \subsection{Federated fine-tuning of language models}\label{sec:rel-fed}
 
 %% P 2.3.1
-In federated learning, clients train a shared model while keeping raw data
-local. FedAvg weights each local update by the number of
-training examples at that client~\cite{mcmahan2017fedavg}. Data that follow
-different distributions across clients are not independent and identically
-distributed (non-IID), as in partitions with Dirichlet label-distribution
-skew~\cite{li2022niidbench}. FedProx addresses this heterogeneity by penalizing
-deviations of local models from the global model~\cite{li2020fedprox}.
-To keep communication compact for language models, federated fine-tuning
-applies LoRA~\cite{hu2022lora}, freezing the pretrained weights so clients train
-and exchange only adapters~\cite{ye2024openfedllm}.
-OpenFedLLM~\cite{ye2024openfedllm} runs federated LoRA fine-tuning and
-introduces federated value alignment via FedDPO (Section~\ref{sec:rel-pref}).
+Federated learning trains a shared model on data held at the clients.
+FedAvg weights updates by the number of training examples at each
+client~\cite{mcmahan2017fedavg}. Data drawn from different distributions
+across clients violate the assumption that they are independent and
+identically distributed (IID). Dirichlet partitions with label skew
+produce such non-IID data~\cite{li2022niidbench}.
+FedProx addresses this heterogeneity by penalizing departures from the
+global model during local training~\cite{li2020fedprox}. To keep the
+updates small for language models, federated fine-tuning can freeze the
+pretrained weights and use LoRA~\cite{hu2022lora} so that clients train and
+exchange only adapters~\cite{ye2024openfedllm}. OpenFedLLM uses federated
+LoRA fine-tuning and introduces FedDPO for value
+alignment~\cite{ye2024openfedllm} (Section~\ref{sec:rel-pref}).
 
 %% P 2.3.2
-In federated semantic parsing, Zhang et al.~\cite{zhang2023fl4sp} formulate
-federated Text-to-SQL across eight single-domain clients, fine-tuning T5-base
-with FedAvg, FedOPT, and FedProx (and a loss-reduction re-weighting scheme) on
-each client's gold SQL queries and evaluating predictions by exact string match
-without executing any query. Existing federated Text-to-SQL therefore leaves
-client databases unused as a source of training supervision.
+Zhang et al.~\cite{zhang2023fl4sp} study federated Text-to-SQL with eight
+single-domain clients. They fine-tune T5-base on local gold SQL using
+FedAvg, FedOPT, and FedProx, with a loss-reduction re-weighting scheme, and
+evaluate by exact string match without executing queries. This leaves
+client databases available as a source of supervision that the training
+objective does not use.
 
 \subsection{Preference optimization}\label{sec:rel-pref}
 
 %% P 2.4.1
-Reinforcement learning from human feedback (RLHF) aligns a supervised language
-model by fitting a reward model to human rankings and optimizing the policy
-against it via reinforcement learning~\cite{ouyang2022instructgpt}.
-DPO~\cite{rafailov2023dpo} removes the separate reward model and
-reinforcement-learning stage, training directly on pairs of preferred and
-dispreferred responses relative to a reference policy, initialized from the SFT
-model when available. Because static offline pairs can lag behind the trained
-policy, periodically or continuously regenerating pairs from the current model
-outperforms offline DPO~\cite{lanchantin2025bridging}. Iterative reasoning
-preference optimization~\cite{pang2024irpo} renews pairs each iteration from
-solutions sampled by the current model, labels them by final-answer
-correctness, updates the reference model to the previous iteration's model, and
-adds a length-normalized NLL term on the winning response to the DPO loss.
+Preference optimization learns from comparisons between responses.
+Reinforcement learning from human feedback (RLHF) first fits a reward
+model to human rankings and then uses it to optimize a supervised
+language model through reinforcement learning~\cite{ouyang2022instructgpt}.
+DPO learns directly from pairs of preferred and dispreferred responses
+relative to a reference model, initialized from the SFT model when
+available~\cite{rafailov2023dpo}. This removes the separate reward model
+and reinforcement-learning stage. Since a fixed dataset can lag behind the
+model, regenerating pairs periodically or continuously from the current
+model outperforms offline DPO~\cite{lanchantin2025bridging}. Iterative
+reasoning preference optimization samples new solutions from the current
+model at each iteration, pairs them by final-answer correctness, and uses
+the previous iteration's model as the new reference. It adds a
+length-normalized NLL term on the preferred response to the DPO
+loss~\cite{pang2024irpo}.
 
 %% P 2.4.2
-In centralized code and Text-to-SQL tasks, preference optimization builds pairs
-from execution at one site. The closest centralized work to the local training
-step of our method is CodeLutra~\cite{tao2024codelutra}, which trains at one
-site over several iterations on execution-labeled samples of the current model
-with a DPO term and a likelihood term on the model's correct outputs. In
-Text-to-SQL, ExCoT~\cite{zhai2025excot} follows an off-policy DPO round on
-GPT-4o outputs with on-policy execution-verified rounds on the trained model's
-chain-of-thought outputs, whereas Liu et al.~\cite{liu2025cotdpo} build
-execution-labeled pairs once from an SFT model and train with plain DPO.
+In centralized code and Text-to-SQL training, execution supplies the
+labels for these comparisons. CodeLutra~\cite{tao2024codelutra} is closest
+to our local training step. At one site, it repeatedly draws samples
+from the current model, labels them by execution, and trains with a DPO
+term and a likelihood term on the correct outputs. In Text-to-SQL, ExCoT
+starts with an off-policy DPO round on GPT-4o outputs, then verifies the
+trained model's chain-of-thought outputs by execution for on-policy
+rounds~\cite{zhai2025excot}. Liu et al.~\cite{liu2025cotdpo} build
+execution-labeled pairs once from an SFT model and use plain DPO.
 
 %% P 2.4.3
-In federated value alignment, OpenFedLLM~\cite{ye2024openfedllm} introduces
-FedDPO, where each client trains with the plain DPO loss and no NLL term on its
-own preference dataset against a reference model fixed throughout federated
-training. Personalized
-extensions keep client-specific heads or private LoRA adapters local on fixed
-preference datasets~\cite{zhu2026fedpdpo,jiang2026pfeddpo}, while
-FedBiscuit~\cite{wu2025fedbiscuit} federates only binary preference selectors
-on human-preference data and trains the language model centrally at the server
-with DPO on pairs generated once. Recent federated reinforcement learning
-methods apply GRPO with correctness rewards to verifiable tasks, covering math
-and medical benchmarks in PubSwap~\cite{nayak2026pubswap} and math and code
-benchmarks in Fed-GRPO~\cite{guo2026fedgrpo}. None of these federated methods
-targets Text-to-SQL, executes SQL on client databases for supervision, or
-rebuilds execution-labeled preference pairs from the round's global model.
+Federated value alignment starts from a different source of supervision.
+In OpenFedLLM's FedDPO~\cite{ye2024openfedllm}, each client already holds
+a preference dataset and trains with plain DPO, using one reference
+model throughout training and no NLL term. Personalized extensions
+keep client-specific heads or private LoRA adapters on the clients and
+train on fixed preference
+datasets~\cite{zhu2026fedpdpo,jiang2026pfeddpo}. FedBiscuit federates only
+binary selectors on human-preference data. The server trains the language
+model centrally with DPO on pairs generated once~\cite{wu2025fedbiscuit}.
+Federated reinforcement learning does use correctness rewards for
+verifiable tasks. With GRPO, PubSwap studies math and medical
+benchmarks~\cite{nayak2026pubswap}, and Fed-GRPO studies math and code
+benchmarks~\cite{guo2026fedgrpo}. These federated methods
+address tasks outside Text-to-SQL, leaving open how to train on SQL
+execution at clients and rebuild execution-labeled pairs from each
+round's global model.
 
 \subsection{Positioning}\label{sec:positioning}
 
 %% P 2.5.1
-Table~\ref{tab:related} compares \method{} (Section~\ref{sec:method}) with the
-closest federated methods by task, client supervision, preference pairs,
-objective, and reference model. In \method{}, the local step of a preference
-round (sampling queries, computing execution labels, and training with the DPO
-term and the NLL term) follows the centralized work reviewed in
-Section~\ref{sec:rel-pref}. Among the federated methods compared, only \method{}
-trains on execution labels computed at the clients and rebuilds its preference
-pairs each round from the round's global model.
+As in the centralized work in Section~\ref{sec:rel-pref}, the local step
+of a \method{} preference round samples queries, labels them by execution,
+and trains with a DPO term and an NLL term. What distinguishes
+\method{} in Table~\ref{tab:related} is where the supervision comes from
+and when it is renewed. Among the federated methods compared by task,
+supervision, pairs, objective, and reference model, only \method{} trains
+on execution labels computed at the clients and rebuilds preference pairs
+from each round's global model (Section~\ref{sec:method}).
 
 \begin{table}[!ht]
 \centering

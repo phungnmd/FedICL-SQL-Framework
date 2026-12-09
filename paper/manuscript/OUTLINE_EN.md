@@ -617,7 +617,7 @@ reproduce it.
   `yu2018spider`, `gan2021spidersyn`, `deng2021realistic`,
   `gan2021spiderdk`.
 - 5.2.2 Partitions. Each database, with all its questions, sits
-  entirely at one client. IID is written in full here (non-IID is written in full in 2.3.1).
+  entirely at one client. IID and non-IID are written in full in 2.3.1.
   Main setup of each benchmark: 5 clients, non-IID by difficulty
   (databases grouped into four tiers by their share of hard and
   extra-hard questions, the clients' shares in each tier drawn from a
@@ -680,7 +680,7 @@ reproduce it.
 
 Must keep:
 
-- IID is defined here (5.2.2); non-IID is defined in 2.3.1.
+- IID and non-IID are defined once, in 2.3.1; 5.2.2 only uses them.
 - FedDPO receives the pairs of the method's first preference round;
   said in 5.3.2 (limit of A6).
 - CodeLutra is named once, in 5.5.2.
@@ -916,7 +916,7 @@ Must keep:
 - Limits are in 7.4 only. No sentence concedes, defends or plays down a
   result; none says that incorrect results fall.
 
-### 8 Conclusion (0.3 pages, one paragraph)
+### 8 Conclusion (0.3 pages, two short paragraphs)
 
 Goal: a reader of the Conclusion alone knows what the paper proposes,
 what it reaches and what it teaches. Rewritten on 2026-12-08 (owner,

@@ -4,6 +4,53 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: the whole paper rewritten in one writer session, model papers and the advisor's guides as the standard
+
+- Owner: after the voice round the paper still read as several hands
+  (short sentences in Sections 1, 6, 7; long compound sentences with
+  noun chains in Section 2; blocks of settings and numbers in Section
+  5). The main session first answered with a list of fixes, then with a
+  prompt of sentence rules for Sections 2 to 5 (one Codex session), and
+  the draft came back over-split: runs of "It ... [n]. It ... [n]." in
+  Section 2, display equations cut from their lead-in sentences. Two
+  rules of that prompt caused it ("one property of one cited method per
+  sentence", "the citation key on each sentence of a split"). That
+  draft and its fix round of 18 items were stopped and not committed.
+- Owner's correction: same content, better voice and presentation,
+  with other papers as models and the advisor's writing standards, the
+  whole paper written evenly, not fixed by rigid prompts. Now a rule of
+  `AGENTS.md` (Writing) and `WRITING_PLAN.md`, section 1, step 4.
+- What ran: one new Codex session (`gpt-6.2-sol`, reasoning high) on
+  the committed text of `072eaeb`, abstract to conclusion. The prompt
+  fixed the content (claims and their strength, macros, citation keys,
+  labels, floats, equations) and gave the standard: FedAvg, FedProx,
+  OpenFedLLM, LoRA, LESFT and the advisor's sample paper, read before
+  writing and again section by section, with `WRITING_GUIDES.md` and
+  `MENTOR_FEEDBACK_V1.md`; what reads worse in ours was left to the
+  writer to judge. Two content corrections went with it: 2.5 no longer
+  says the local step "follows" the centralized work (the outline step
+  itself had the verb, the writer had copied it), and 7.1 says FedAvg
+  SFT has no loss term computed on a query the model generates, not
+  that its loss "carries no signal" about incorrect queries
+  (`checks/01_checks.md`, section 1).
+- Check by the main session: no macro, citation key, label, float or
+  equation lost or changed (inventory before and after; only repeated
+  cross-references went); claims read against `CLAIMS.md` and the
+  checks; `make lint` 0 STOP; `make overlap` at most one five-word run
+  per section. Two short notes to the same session (six places where a
+  reader stumbled: the three difficulties of 1.3 named as such and tied
+  to 4.1, 6.1.4 opening on its finding, the FedProx sentence of 5.3,
+  the closing paragraph, three symbols of Section 3 named before their
+  equations, an unused abbreviation).
+- Result: 22 pages (23 before), supplement 10, abstract 226 words.
+  Outline: the "one sentence" rules of Section 5 became "stated
+  briefly" (`860d2bf`; they had produced sentences of 75 words), IID is
+  defined with non-IID in 2.3.1, the Conclusion has two short
+  paragraphs.
+- Left as it is: the outline still lists five citation keys that the
+  trim to 22 pages removed from the text (`yi2025sktsql`, `xu2024kgrfl`,
+  `yuan2023rft`, `zhang2025codedpo`, `prasad2025scpo`).
+
 ## 2026-12-08: voice round; the Introduction leads to the problem as an argument; Codex as writer
 
 - Owner, after comparing with other papers: the voice and the way the

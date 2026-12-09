@@ -554,7 +554,7 @@ tái hiện.
   `li2023bird`, `yu2018spider`, `gan2021spidersyn`,
   `deng2021realistic`, `gan2021spiderdk`.
 - 5.2.2 Partition. Mỗi database cùng mọi câu hỏi của nó nằm trọn ở một
-  client. IID viết đầy đủ ở đây (non-IID đã viết đầy đủ ở 2.3.1). Setup chính của mỗi
+  client. IID và non-IID đã viết đầy đủ ở 2.3.1. Setup chính của mỗi
   benchmark: 5 client, non-IID theo độ khó (database chia bốn nhóm theo
   tỷ lệ câu hard và extra hard, tỷ lệ của client trong mỗi nhóm rút từ
   Dirichlet với alpha = 0.1, theo label-distribution skew của
@@ -611,7 +611,7 @@ tái hiện.
 
 Phải giữ:
 
-- IID định nghĩa ở đây (5.2.2); non-IID đã định nghĩa ở 2.3.1.
+- IID và non-IID định nghĩa một lần, ở 2.3.1; 5.2.2 chỉ dùng lại.
 - FedDPO nhận các pair của preference round đầu của method; nói ở
   5.3.2 (limit của A6).
 - CodeLutra được nêu tên một lần, ở 5.5.2.
@@ -827,7 +827,7 @@ Phải giữ:
 - Giới hạn chỉ ở 7.4. Không câu nào nhượng bộ, phòng thủ hay tự hạ kết
   quả; không câu nào nói incorrect result giảm.
 
-### 8 Conclusion (0.3 trang, một đoạn)
+### 8 Conclusion (0.3 trang, hai đoạn ngắn)
 
 Mục tiêu: người chỉ đọc Conclusion biết bài đề xuất gì, đạt gì và rút ra
 điều gì. Viết lại ngày 2026-12-08 (owner, sau lượt đọc toàn bài): bản cũ

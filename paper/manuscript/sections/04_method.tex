@@ -1,7 +1,9 @@
 \section{Method}\label{sec:method}
 
 %% P 4.0
-\method{} adds client-side execution supervision to federated Text-to-SQL.
+\method{} keeps the FedAvg exchange of model updates and changes how
+clients obtain training supervision. They first learn from gold SQL, then
+use their databases to judge the shared model's own queries.
 
 \subsection{Overview}\label{sec:overview}
 
@@ -16,51 +18,53 @@ with a DPO-plus-NLL loss.}
 \end{figure}
 
 %% P 4.1.1
-\method{} splits $T$ rounds into warm-up and preference rounds that use gold
-SQL $y^\star$ differently (Fig.~\ref{fig:overview}). Each round~$t$ starts with
-the server broadcasting adapter $\theta^{t-1}$, giving the round's global model
-$\pi_{\theta^{t-1}}$. During warm-up ($t = 1, \dots, T_w$), $y^\star$ is the
-SFT target of the NLL loss (Section~\ref{sec:fedavg-lora}). During preference
-rounds ($t = T_w + 1, \dots, T$), clients instead execute $y^\star$ to obtain
-the gold result for labeling model samples. Each preference round consists of
-four local steps (Fig.~\ref{fig:overview}): \textit{Sample}
-(Section~\ref{sec:sampling}), \textit{Execute} (Section~\ref{sec:labeling}),
-\textit{Pair} (Section~\ref{sec:pairs}), and \textit{Train}
-(Section~\ref{sec:objective}). In the training step, clients minimize a
-DPO-plus-NLL loss with $\pi_{\theta^{t-1}}$ as the reference model. By default,
-$T = {}$\setting{rounds.total}, $T_w = {}$\setting{rounds.warmup},
-$N = {}$\setting{pref.samples}, $M = {}$\setting{pref.pairs}, and
-\setting{sft.epochs}~local epoch per round.
-To address the three challenges in Section~\ref{sec:intro}, the first three
-steps let each client build preference pairs from local execution results
-(Sections~\ref{sec:sampling}, \ref{sec:labeling}, and~\ref{sec:pairs}), warm-up
-helps more questions yield a correct sample (Section~\ref{sec:warmup}), and
-each preference round rebuilds the pairs (Section~\ref{sec:pairs}) and uses
-its global model as the reference (Section~\ref{sec:objective}).
+The server begins every round $t$ by broadcasting adapter
+$\theta^{t-1}$, which gives the clients the round's global model
+$\pi_{\theta^{t-1}}$. In the first $T_w$ of $T$ rounds, each client uses
+the gold SQL $y^\star$ as the target in the SFT loss
+(Section~\ref{sec:fedavg-lora}). This warm-up gives more questions a
+correct sample to pair when training switches to preference rounds
+($t = T_w + 1, \dots, T$).
+
+%% P 4.1.1
+In a preference round, the gold SQL supplies the answer used for
+labeling. The client runs four steps locally (Fig.~\ref{fig:overview}).
+It samples queries (Section~\ref{sec:sampling}), executes them and the
+gold SQL (Section~\ref{sec:labeling}), pairs samples with different
+labels (Section~\ref{sec:pairs}), and trains with a DPO term and an NLL
+term (Section~\ref{sec:objective}). Building pairs on site keeps
+execution results local. Drawing them afresh and using
+$\pi_{\theta^{t-1}}$ as the reference ties both the pairs and the loss
+to the current global model. By default, we use
+$T = {}$\setting{rounds.total} rounds with $T_w = {}$\setting{rounds.warmup}
+warm-up rounds and \setting{sft.epochs}~local epoch per round. In
+preference rounds, we draw $N = {}$\setting{pref.samples} samples per
+question and build $M = {}$\setting{pref.pairs} pairs per qualifying
+question.
 
 \subsection{Warm-up rounds}\label{sec:warmup}
 
 %% P 4.2.1
-Warm-up rounds ($t = 1, \dots, T_w$) run FedAvg SFT
-(Eq.~\eqref{eq:sft}, Section~\ref{sec:fedavg-lora}). Warm-up
-improves the availability of correct samples for pairing: with \setting{model}
-on the \fact{cost.bird.pref1.questions} BIRD training questions of all five
-clients (setup in Section~\ref{sec:setup}), questions with labeled samples
-but no correct sample drop from \fact{warmup.bird.k0.no_correct} under the
-pretrained model to \fact{warmup.bird.k2.no_correct} after
-\setting{rounds.warmup}~warm-up rounds. Because the LoRA adapter is initialized as a zero update, the preference rounds
-start from the pretrained model when $T_w = 0$; Section~\ref{sec:ablation}
-compares schedules.
+Warm-up runs FedAvg SFT on the gold SQL (Eq.~\eqref{eq:sft}) to give the
+model a better starting point for sampling. With \setting{model} on the
+\fact{cost.bird.pref1.questions} BIRD training questions across all five
+clients (Section~\ref{sec:setup}), the number of questions with labeled
+samples but no correct one drops from \fact{warmup.bird.k0.no_correct}
+for the pretrained model to \fact{warmup.bird.k2.no_correct} after
+\setting{rounds.warmup}~warm-up rounds. The adapter initially applies a
+zero update, so when $T_w = 0$ the preference rounds start directly from
+the pretrained model. Section~\ref{sec:ablation} compares warm-up
+schedules.
 
 \subsection{Sampling from the global model}\label{sec:sampling}
 
 %% P 4.3.1
-In step~1 (\textit{Sample}, Fig.~\ref{fig:overview}), client~$k$ generates $N$
-samples per question $(q, d, y^\star) \in \mathcal{D}_k$ from
-$\pi_{\theta^{t-1}}(\cdot \mid x)$ at temperature~\setting{pref.t} with at most
-\setting{pref.tokens} new tokens, surfacing errors of $\pi_{\theta^{t-1}}$
-rather than errors of an earlier model (example in Fig.~\ref{fig:idea}).
-Formally, the samples form a multiset:
+In the first step of Fig.~\ref{fig:overview}, client~$k$ samples $N$
+outputs for every question $(q, d, y^\star) \in \mathcal{D}_k$. It uses
+the round's global model at temperature~\setting{pref.t}, with a limit
+of \setting{pref.tokens} new tokens. This exposes errors of the model
+at the start of the current round, as illustrated in Fig.~\ref{fig:idea}.
+We retain repeated samples in the multiset $Y(x)$.
 \begin{equation}
   Y(x) = \{\!\{y_1, \dots, y_N\}\!\}, \qquad y_i \sim \pi_{\theta^{t-1}}(\cdot \mid x).
   \label{eq:sample}
@@ -69,19 +73,22 @@ Formally, the samples form a multiset:
 \subsection{Execution labeling}\label{sec:labeling}
 
 %% P 4.4.1
-In step~2 (\textit{Execute}, Fig.~\ref{fig:overview}), client~$k$ extracts the
-SQL query from each finished sample, runs it on the read-only database~$d$, and
-compares its result with $\mathrm{exec}(y^\star, d)$ via the benchmark's EX
-rule: row-set equality on BIRD, and column-order-invariant multiset equality on
-Spider (preserving row order when $y^\star$ specifies ordering). Matching
-samples are labeled \textit{correct}; non-matching ones are \textit{incorrect},
-split into \textit{execution errors} (runtime failures, timeouts, or no
-extractable SQL) and \textit{incorrect results} (executable queries returning a
-different result), as in Fig.~\ref{fig:idea}. Truncated samples and the samples of questions whose gold SQL query fails to
-execute or times out stay unlabeled rather than being marked incorrect
-(Section~\ref{sup:labeling} of the Supplementary Materials details extraction,
-timeouts, exclusions, and executing each distinct query once per question). Formally, each labeled sample $y \in Y(x)$ receives the label $c(y)$; unlabeled
-samples enter neither multiset:
+The client extracts SQL from each finished sample and executes it on
+the read-only database $d$. It compares the result with
+$\mathrm{exec}(y^\star, d)$ under the benchmark's EX rule. BIRD compares
+sets of rows. Spider compares multisets with column order ignored and
+preserves row order when the gold SQL specifies an ordering. A match
+gives the sample a correct label. An incorrect sample either raises an
+execution error (a runtime failure, a timeout, or no extractable SQL)
+or runs and returns an incorrect result, as in Fig.~\ref{fig:idea}.
+
+%% P 4.4.1
+Truncated samples remain unlabeled, as do all samples of a question whose
+gold SQL fails to execute or times out. Section~\ref{sup:labeling} of the
+Supplementary Materials details extraction, timeouts, exclusions, and
+how each distinct query is executed once per question. The execution
+label $c(y)$ partitions the labeled samples into the two multisets below.
+Unlabeled samples belong to neither.
 \begin{align}
   c(y) &= \mathrm{EX}(y, y^\star; d) \in \{0, 1\}, \label{eq:label} \\
   Y^{+}(x) &= \{\!\{y \in Y(x) : c(y) = 1\}\!\}, \qquad
@@ -89,27 +96,32 @@ samples enter neither multiset:
 \end{align}
 
 %% P 4.4.2
-In Spider train, several databases hold schemas without rows, so distinct
-executable queries can return the same empty result; these questions are
-excluded from pairing (Section~\ref{sup:labeling}).
+Several Spider training databases contain only schemas. Because
+different executable queries can agree on an empty result, questions on
+these databases are excluded from pairing (Section~\ref{sup:labeling}).
 
 \subsection{Pair construction}\label{sec:pairs}
 
 %% P 4.5.1
-In step~3 (\textit{Pair}, Fig.~\ref{fig:overview}), client~$k$ selects
-qualifying questions $\mathcal{Q}_k^{t}$: questions whose database has rows and
-whose $Y^{+}(x)$ and $Y^{-}(x)$ are both non-empty. For each question in
-$\mathcal{Q}_k^{t}$, the client draws $M$ samples uniformly at random from
-$Y^{+}(x)$ and $M$ from $Y^{-}(x)$ (without replacement when at least $M$
-exist, with replacement otherwise) and pairs them in draw order (example in
-Fig.~\ref{fig:idea}). Because $M$ is fixed, every qualifying question carries the same weight in a
-local epoch, while unpaired questions contribute to neither loss term in
-round~$t$. The gold SQL does not enter a pair: both sides are samples of the
-current global model, so the DPO term compares outputs the model produces, and
-the gold SQL remains the target of the warm-up rounds. On the same BIRD training questions,
-\fact{cost.bird.pref1.paired_pct}\% of questions (\fact{cost.bird.pref1.paired}
-of \fact{cost.bird.pref1.questions}) yield pairs in the first preference round. Formally, $\mathcal{P}_k^{t}$ is the multiset of $M$ drawn pairs per
-question:
+A question qualifies for pairing when its database contains rows and
+its samples include at least one of each label. For each qualifying
+question, client~$k$ draws $M$ samples uniformly at random from each
+of $Y^{+}(x)$ and $Y^{-}(x)$. It draws without replacement if the multiset
+has at least $M$ samples, and with replacement otherwise, then matches
+the samples in draw order (Fig.~\ref{fig:idea}). All qualifying questions
+have equal weight in a local epoch because each yields $M$ pairs.
+Questions without pairs contribute to neither loss term in that round.
+Both queries in a pair come from the round's global model, so the
+DPO term compares outputs that the model generates. The gold SQL is the
+training target during warm-up and supplies the gold result for labeling
+in the preference rounds.
+
+%% P 4.5.1
+In the first preference round, \fact{cost.bird.pref1.paired_pct}\% of BIRD
+training questions (\fact{cost.bird.pref1.paired} of
+\fact{cost.bird.pref1.questions}) qualify. Write $\mathcal{Q}_k^{t}$ for
+the qualifying questions and $\mathcal{P}_k^{t}$ for the multiset of
+pairs drawn from them.
 \begin{align}
   \mathcal{Q}_k^{t} &= \bigl\{(q, d, y^\star) \in \mathcal{D}_k :
     d \text{ has rows},\; Y^{+}(x) \neq \emptyset,\; Y^{-}(x) \neq \emptyset\bigr\},
@@ -121,10 +133,10 @@ question:
 \end{align}
 
 %% P 4.5.2
-In every preference round, client~$k$ resamples every question in
-$\mathcal{D}_k$ from $\pi_{\theta^{t-1}}$, including unpaired ones,
-and rebuilds $\mathcal{P}_k^{t}$ from the new samples. As the global model
-updates, newly paired questions enter training without extra communication.
+Pair construction starts again in each preference round. The client
+resamples all questions in $\mathcal{D}_k$ using
+$\pi_{\theta^{t-1}}$, so a question that previously yielded no pair can
+enter training as the global model changes, without extra communication.
 
 \subsection{Local objective}\label{sec:objective}
 
@@ -167,16 +179,23 @@ updates, newly paired questions enter training without extra communication.
 \end{algorithm}
 
 %% P 4.6.1
-In step~4 (\textit{Train}, Fig.~\ref{fig:overview}), client~$k$ trains from
-$\theta^{t-1}$ on $\mathcal{P}_k^{t}$ using Eq.~\eqref{eq:dpo} plus an NLL
-term on the correct sample~\cite{tao2024codelutra,pang2024irpo}, normalized by
-token length~\cite{pang2024irpo}, with
-$\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$, the round's global model shared by all
-clients and fixed in round~$t$. The DPO term, which we call the preference term
-in the rest of the paper, scores both full generated outputs, whereas the NLL
-term scores only the correct one. Execution labeling (Section~\ref{sec:labeling}) uses only
-the SQL query extracted from an output. For a pair $(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}$, the
-margin, the pair loss and the client loss are
+Client~$k$ starts local training at $\theta^{t-1}$ and uses the same
+global model, $\pi_{\mathrm{ref}} = \pi_{\theta^{t-1}}$, as its frozen
+reference for round~$t$. All clients therefore measure the change in
+preference against the same model. The objective combines the DPO loss
+(Eq.~\eqref{eq:dpo}), which we call the preference term, and an NLL term
+on the correct sample~\cite{tao2024codelutra,pang2024irpo}, normalized by
+token length~\cite{pang2024irpo}. Execution labeling uses the extracted
+SQL. In the loss, the preference term scores both full generated
+outputs and the NLL term scores the full correct output.
+
+%% P 4.6.1
+For $(x, y^{+}, y^{-}) \in \mathcal{P}_k^{t}$, the margin compares
+sequence log-probabilities, summed over tokens for each sample.
+The pair loss combines
+$L_{\mathrm{DPO}} = -\log \sigma(m_\theta)$ with
+$\lambda L_{\mathrm{NLL}}$, and the client averages the loss across the
+pairs in the round.
 \begin{align}
   m_\theta &= \beta \left[
     \log \frac{\pi_\theta(y^{+} \mid x)}{\pi_{\theta^{t-1}}(y^{+} \mid x)}
@@ -191,43 +210,42 @@ margin, the pair loss and the client loss are
     \ell(\theta; x, y^{+}, y^{-}),
   \label{eq:client-obj}
 \end{align}
-where the two terms of $\ell$ are $L_{\mathrm{DPO}} = -\log \sigma(m_\theta)$
-and $\lambda L_{\mathrm{NLL}}$, with
-$L_{\mathrm{NLL}} = -\tfrac{1}{\lvert y^{+} \rvert} \log \pi_\theta(y^{+} \mid x)$
-differing from the per-example loss of Eq.~\eqref{eq:sft} only in its target
-($y^{+}$ instead of $y^\star$). In $m_\theta$, log-probabilities are summed
-over the tokens of each sample, and $\lvert y^{+} \rvert$ is the token length
-of $y^{+}$. Here, $\beta > 0$ (default~\setting{pref.beta}) scales the
-preference term, $\lambda \ge 0$ (default~\setting{pref.nll}) weights the NLL
-term, and $\mathcal{L}_k^{t}(\theta)$ is the client loss of
-Eq.~\eqref{eq:round-obj} in preference rounds.
+Here $L_{\mathrm{NLL}} =
+-\tfrac{1}{\lvert y^{+} \rvert} \log \pi_\theta(y^{+} \mid x)$ is the
+per-example loss of Eq.~\eqref{eq:sft} with target $y^{+}$ in place of
+$y^\star$, and $\lvert y^{+} \rvert$ is its token length.
+The scale $\beta > 0$ (default~\setting{pref.beta}) applies to the
+preference term, and $\lambda \ge 0$ (default~\setting{pref.nll}) weights
+the NLL term. The resulting $\mathcal{L}_k^{t}(\theta)$ is the client
+loss in Eq.~\eqref{eq:round-obj} for a preference round.
 
 %% P 4.6.2
-Only $L_{\mathrm{DPO}}$ uses $y^{-}$, penalizing execution errors and incorrect
-results against $y^{+}$. Because Eq.~\eqref{eq:logratio} depends only on a
-log-ratio difference, $L_{\mathrm{DPO}}$ can fall as the likelihood of $y^{+}$
-drops; the NLL term raises the likelihood of the correct sample.
+The preference term is the only term that uses $y^{-}$. This lets the
+model learn to prefer a correct sample over an execution error or an
+incorrect result. The preference loss depends on a difference of log
+ratios, so it can decrease even when the likelihood of $y^{+}$ falls.
+The NLL term raises the likelihood of $y^{+}$ directly.
 
 \subsection{Aggregation and communication}\label{sec:aggregation}
 
 %% P 4.7.1
-Each client with $\mathcal{P}_k^{t} \neq \emptyset$ uploads $\theta_k^{t}$ and
-its number of preference pairs $\lvert\mathcal{P}_k^{t}\rvert$; a client with
-$\mathcal{P}_k^{t} = \emptyset$ skips local training, sends no update, and
-receives weight $p_k^{t} = 0$. The server normalizes the uploaded counts
-($p_k^{t} = n_k / \sum_{j=1}^{K} n_j$ in warm-up,
-$p_k^{t} = \lvert\mathcal{P}_k^{t}\rvert / \sum_{j=1}^{K} \lvert\mathcal{P}_j^{t}\rvert$
-in preference rounds) and averages the received adapters via
-Eq.~\eqref{eq:aggregation}. Aggregating by the number of pairs in preference rounds weights each client by
-its number of local training examples, as FedAvg does;
-Section~\ref{sec:breadth} compares this weighting against weighting by the
-number of questions and equal weights.
+In a preference round, each client with a non-empty $\mathcal{P}_k^{t}$
+uploads $\theta_k^{t}$ and $\lvert\mathcal{P}_k^{t}\rvert$. A client with
+no pairs skips local training and upload and receives weight
+$p_k^{t} = 0$. The server averages the uploaded adapters with
+Eq.~\eqref{eq:aggregation}. It weights each client by its share of the
+training examples, using $p_k^{t} = n_k / \sum_{j=1}^{K} n_j$ in warm-up
+and $p_k^{t} = \lvert\mathcal{P}_k^{t}\rvert /
+\sum_{j=1}^{K} \lvert\mathcal{P}_j^{t}\rvert$ in preference rounds.
+Section~\ref{sec:breadth} compares the preference-round rule with
+weighting by the number of questions and with equal weights.
 
 %% P 4.7.2
-Questions, databases, gold SQL, samples, execution results, labels, and pairs
-remain local, so each updating client uploads a payload of the same size as
-FedAvg SFT (one adapter and one count). Beyond SFT, a preference round adds local
-generation of $N n_k$ samples and local SQL execution to label them, followed
-by \setting{pref.epochs}~epoch of training on $\mathcal{P}_k^{t}$ (measured
-costs in Section~\ref{sec:cost}). Algorithm~\ref{alg:method} gives the full
-procedure of \method{}.
+The upload is the same size as in FedAvg SFT, one adapter and one
+count per updating client. Questions, databases, gold SQL, samples,
+execution results, labels, and pairs all stay at the client. Compared
+with an SFT round, a preference round adds the generation of $N n_k$
+samples and SQL execution for labeling, followed by
+\setting{pref.epochs}~epoch of local training on $\mathcal{P}_k^{t}$
+(Section~\ref{sec:cost}). Algorithm~\ref{alg:method} gives the complete
+procedure.

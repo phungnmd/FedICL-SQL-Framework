@@ -2,16 +2,16 @@
 \section{Conclusion}\label{sec:conclusion}
 
 %% P 8.1
-We propose \method{}, a federated learning framework for Text-to-SQL
-that uses the results of SQL execution at each client to supervise
-training. After the same number of rounds, \method{} improves execution
-accuracy over FedAvg SFT by \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev
-and \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. It cuts the
-number of execution errors by about half on both benchmarks, with more
-client computation and the same per-round upload. A next step is to
-label each sample across versions of a client's database with different
-rows, as in test-suite evaluation. Federated SFT leaves the databases at
-each client unused as a source of supervision. On both benchmarks,
-training on labels obtained from those databases yields a larger gain
-over FedAvg SFT than pooling the gold SQL from all clients for
-centralized SFT.
+With \method{}, clients train a shared Text-to-SQL model using the
+results of queries executed on their own databases. At equal rounds,
+\method{} gains \gap{bird}{fedavg}{4}{k2}{4} EX points on BIRD dev and
+\gap{spider}{fedavg}{4}{k2}{4} on Spider test over FedAvg SFT and
+roughly halves execution errors on both benchmarks, at higher client
+computation and the same per-round upload volume.
+
+%% P 8.1
+A next step is to label each sample by whether it matches the gold
+result across versions of the local database with different rows, as in
+test-suite evaluation. On both benchmarks, even with one database per
+label, training on local execution results improves EX over FedAvg SFT
+more than pooling all clients' gold SQL for centralized SFT.

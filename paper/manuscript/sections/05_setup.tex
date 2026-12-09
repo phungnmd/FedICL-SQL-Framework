@@ -2,55 +2,163 @@
 \section{Experimental setup}\label{sec:setup}
 
 %% P 5.0
-This section sets out the research questions, datasets, client partitions, baselines, metrics, and implementation settings used to evaluate \method{}.
+We use BIRD and Spider to compare training methods at the same number of
+rounds and to examine how the gain over FedAvg SFT varies with the
+clients, the model, and the evaluation set.
 
 \subsection{Research questions}\label{sec:rqs}
 
 %% P 5.1.1
-Our experiments answer four research questions:
+The evaluation addresses four questions.
 \begin{itemize}
-\item \textbf{RQ1.} How does \method{} compare with FedAvg SFT and FedDPO in execution accuracy at the same number of rounds, and which types of errors change relative to FedAvg SFT? (Section~\ref{sec:main})
-\item \textbf{RQ2.} How do the gains of \method{} over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets, and how does execution-derived supervision vary across clients? (Section~\ref{sec:breadth})
-\item \textbf{RQ3.} How do the warm-up rounds, the two loss terms, and the joint renewal of pairs and reference affect accuracy? (Section~\ref{sec:ablation})
-\item \textbf{RQ4.} How do the computation and communication costs of \method{} compare with those of FedAvg SFT? (Section~\ref{sec:cost})
+\item \textbf{RQ1.} At the same number of rounds, how does \method{}
+compare with FedAvg SFT and FedDPO in EX? Which kinds of errors change
+relative to FedAvg SFT? (Section~\ref{sec:main})
+\item \textbf{RQ2.} How does the gain over FedAvg SFT vary across client
+partitions, base models, and Spider evaluation sets? How does
+execution supervision vary across clients? (Section~\ref{sec:breadth})
+\item \textbf{RQ3.} How do warm-up, the two loss terms, and updating the
+pairs and reference together affect accuracy? (Section~\ref{sec:ablation})
+\item \textbf{RQ4.} How much computation and communication does
+\method{} require compared with FedAvg SFT? (Section~\ref{sec:cost})
 \end{itemize}
 
 \subsection{Datasets and federated partitions}\label{sec:datasets}\label{sec:fed-setups}
 
 %% P 5.2.1
-Clients train on either BIRD train~\cite{li2023bird} (\fact{split.bird.a0.1.k5.questions} questions over \fact{split.bird.a0.1.k5.databases} databases) or Spider train~\cite{yu2018spider} (\fact{split.spider.a0.1.k5.questions} questions over \fact{split.spider.a0.1.k5.databases} databases). Evaluation uses BIRD dev (\fact{questions.bird} questions, because the BIRD test set is not public) for models trained on BIRD train and Spider test (\fact{questions.spider} questions) for models trained on Spider train. For RQ2, we also evaluate Spider-trained models on Spider dev (\fact{questions.spiderdev} questions) and three Spider variant sets: Spider-Syn~\cite{gan2021spidersyn} (\fact{questions.syn}), which replaces schema-related words in Spider questions with manually selected synonyms; Spider-Realistic~\cite{deng2021realistic} (\fact{questions.realistic}), based on Spider dev with explicit column-name mentions removed; and Spider-DK~\cite{gan2021spiderdk} (\fact{questions.dk}), which modifies selected Spider questions by adding domain knowledge. On every benchmark and variant set, the training and evaluation databases are disjoint. BIRD is the main benchmark, on which we run every baseline and every client partition; Spider adds the other base models and the Spider variant sets.
+We run every baseline and client partition on BIRD. Spider adds
+the other models and evaluation sets. BIRD
+train~\cite{li2023bird} has \fact{split.bird.a0.1.k5.questions} questions on
+\fact{split.bird.a0.1.k5.databases} databases. As the BIRD test set is
+private, we evaluate on BIRD dev (\fact{questions.bird} questions).
+Spider train~\cite{yu2018spider} has
+\fact{split.spider.a0.1.k5.questions} questions on
+\fact{split.spider.a0.1.k5.databases} databases. Its main evaluation set
+is Spider test (\fact{questions.spider} questions). Training and
+evaluation databases are disjoint in every comparison.
+
+%% P 5.2.1
+For RQ2, we also evaluate models trained on Spider train using Spider dev
+(\fact{questions.spiderdev} questions) and three variant sets.
+Spider-Syn~\cite{gan2021spidersyn} (\fact{questions.syn}) substitutes
+manually selected synonyms for schema-related words in questions.
+Spider-Realistic~\cite{deng2021realistic} (\fact{questions.realistic})
+removes explicit mentions of column names from Spider dev questions.
+Spider-DK~\cite{gan2021spiderdk} (\fact{questions.dk}) adds domain
+knowledge to selected Spider questions.
 
 %% P 5.2.2
-Every partition places each training database with all of its questions at one client; in the main non-IID partition of each benchmark, we distribute the databases across \fact{split.bird.a0.1.k5.clients} clients on BIRD train and \fact{split.spider.a0.1.k5.clients} clients on Spider train by question difficulty with Dirichlet concentration $\alpha = {}$\fact{split.bird.a0.1.k5.alpha}, following NIID-Bench~\cite{li2022niidbench}, with smaller $\alpha$ producing larger differences in the mix of question difficulties across clients (Section~\ref{sup:setups} and Table~\ref{tab:setups} of the Supplementary Materials). For RQ2 on BIRD train, we add three partitions: an independent and identically distributed (IID) partition that assigns each client an equal share of the databases at random, and two Dirichlet partitions with $\alpha = {}$\fact{split.bird.a0.5.k5.alpha} across \fact{split.bird.a0.5.k5.clients} and \fact{split.bird.a0.5.k10.clients} clients. All clients take part in every round.
+A partition assigns each database and all its questions to a single
+client. In the main non-IID setup, we partition by question difficulty
+with Dirichlet concentration $\alpha = {}$\fact{split.bird.a0.1.k5.alpha},
+using \fact{split.bird.a0.1.k5.clients} clients for BIRD train and
+\fact{split.spider.a0.1.k5.clients} for Spider train. We follow
+NIID-Bench~\cite{li2022niidbench}, with smaller $\alpha$ producing larger
+differences in the mix of difficulties across clients. For RQ2, we
+also use an IID partition of BIRD train, assigning each client an equal
+share of databases at random, and two Dirichlet partitions with
+$\alpha = {}$\fact{split.bird.a0.5.k5.alpha} and
+\fact{split.bird.a0.5.k5.clients} or \fact{split.bird.a0.5.k10.clients}
+clients. All clients participate in every round. The partition details are
+in Section~\ref{sup:setups} and Table~\ref{tab:setups} of the
+Supplementary Materials.
 
 \subsection{Baselines}\label{sec:baselines}
 
 %% P 5.3.1
-All baselines share the base model, LoRA adapter configuration, prompt, and evaluation decoding of \method{}.
-``No training'' evaluates the pretrained model before any round.
-\textit{Local SFT} (BIRD only) trains a separate adapter at each client on its own data for \setting{central.epochs} epochs without federation, reported as the mean EX across clients with the lowest and highest in parentheses.
-\textit{Centralized SFT} trains a single adapter on the pooled training data of all clients for \setting{central.epochs} epochs.
-\textit{FedAvg SFT}~\cite{mcmahan2017fedavg} is one of the federated fine-tuning algorithms that Zhang et al.~\cite{zhang2023fl4sp} apply to Text-to-SQL; it runs $T$ rounds, the first $T_w$ of which serve as the warm-up rounds of \method{}, so the preference rounds start from the FedAvg SFT adapter after $T_w$ rounds. FedAvg SFT also runs a fifth round on Spider (Section~\ref{sec:main} and Table~\ref{tab:rounds} in Section~\ref{sup:rounds} of the Supplementary Materials).
-\textit{FedProx SFT}~\cite{li2020fedprox} (BIRD only, on the main non-IID partition) adds a proximal penalty with coefficient $\mu = {}$\setting{fedprox.mu}, the default of the OpenFedLLM code~\cite{ye2024openfedllm}, regularizing local updates toward the global adapter.
+All baselines use the same base model, LoRA adapter configuration, prompt,
+and evaluation decoding as \method{}. \textit{No training} evaluates the
+pretrained model. \textit{Local SFT} on BIRD trains separate adapters at the
+clients, each for \setting{central.epochs} epochs on local data. We report
+the mean client EX with the minimum and maximum in parentheses.
+\textit{Centralized SFT} trains one adapter for \setting{central.epochs}
+epochs on the pooled client data.
+
+%% P 5.3.1
+\textit{FedAvg SFT}~\cite{mcmahan2017fedavg}, one of the algorithms Zhang
+et al.\ use for federated Text-to-SQL~\cite{zhang2023fl4sp}, trains for $T$
+rounds. Its first $T_w$ rounds serve as the warm-up of \method{}, and the
+two methods continue from the same adapter at that point. On Spider, we
+also run a fifth round of FedAvg SFT (Section~\ref{sec:main} and
+Table~\ref{tab:rounds} in Section~\ref{sup:rounds} of the Supplementary
+Materials). \textit{FedProx SFT}~\cite{li2020fedprox} penalizes departures
+from the global adapter during local training. We evaluate it only on the
+main non-IID partition of BIRD, using the OpenFedLLM code default
+$\mu = {}$\setting{fedprox.mu} for the penalty coefficient~\cite{ye2024openfedllm}.
 
 %% P 5.3.2
-\textit{FedDPO} follows the OpenFedLLM scheme described in Section~\ref{sec:rel-pref} (fixed pairs, a fixed reference model, and no NLL term). Because the clients hold no preference dataset, we train FedDPO on the execution-labeled pairs from the first preference round of \method{} (using the same warm-up model, samples, execution labels, and $M$), with that round's global model held fixed as the reference model across rounds. Starting from the same warm-up model with the preference-round settings, FedDPO runs to $T$ rounds in total, so its round $T_w + 1$ coincides with the first preference round of \method{} without the NLL term.
+\textit{FedDPO} uses the OpenFedLLM scheme (Section~\ref{sec:rel-pref}),
+with fixed pairs, one reference model, and no NLL term. Since clients
+start without a preference dataset, we give FedDPO the pairs of the
+first \method{} preference round, with the same warm-up model, samples,
+execution labels, and $M$. That round's global model serves as the
+reference throughout FedDPO training. We use the preference-round
+settings and train from the shared warm-up adapter to $T$ rounds in
+total. Thus round $T_w + 1$ of FedDPO is the first \method{} preference
+round with the NLL term removed.
 
 \subsection{Metrics}\label{sec:metrics}
 
 %% P 5.4.1
-We compute EX (Section~\ref{sec:formulation}) on each model's greedy predictions within each benchmark's evaluation time limit (\setting{eval.timeout.bird} on BIRD; \setting{eval.timeout.spider} on Spider; Section~\ref{sup:labeling}). The two categories of incorrect outputs from Section~\ref{sec:labeling} apply to evaluation predictions as well, with any prediction truncated at the evaluation token limit counted as an execution error rather than left unlabeled. For difficulty breakdowns, we use the difficulty labels distributed with BIRD dev (simple, moderate, challenging) and the four-level classification of the Spider evaluation script (easy, medium, hard, extra-hard). Because an incorrect query can still match the gold result on a single database, we also report test-suite accuracy (TS)~\cite{zhong2020testsuite}, which requires a prediction to match the gold result across a suite of database content variants. We report TS on Spider dev, Spider-Syn, and Spider-Realistic using the official Spider dev test suite, as all three sets evaluate on the Spider dev databases.
+We score greedy predictions by EX (Section~\ref{sec:formulation}) using
+the benchmark's time limit, \setting{eval.timeout.bird} on BIRD and
+\setting{eval.timeout.spider} on Spider (Section~\ref{sup:labeling}).
+We classify failures as execution errors or incorrect results as in
+Section~\ref{sec:labeling}, except that a prediction cut off at the
+evaluation token limit counts as an execution error. For breakdowns by
+difficulty, we use the BIRD dev labels (simple, moderate, challenging)
+and the levels in the Spider evaluation script (easy, medium, hard,
+extra-hard).
+
+%% P 5.4.1
+A query that answers the question incorrectly can still match the gold
+result on one database. We therefore also report test-suite accuracy
+(TS)~\cite{zhong2020testsuite}, which requires an execution match across
+variants of the database contents. Spider dev, Spider-Syn, and
+Spider-Realistic use the same Spider dev databases, so we evaluate
+all three with the official Spider dev test suite.
 
 %% P 5.4.2
-In Section~\ref{sec:results}, we report accuracy differences in EX and TS points. For the main comparisons, Table~\ref{tab:tests} in Section~\ref{sup:tests} of the Supplementary Materials provides two-sided exact McNemar tests~\cite{mcnemar1947note} on the paired per-question outcomes, with $p$-values adjusted across the table by the Holm correction~\cite{holm1979simple}.
+We report differences in EX and TS in points. For the main comparisons,
+we test paired outcomes on the same questions with two-sided exact
+McNemar tests~\cite{mcnemar1947note} and adjust the $p$-values across
+Table~\ref{tab:tests} by the Holm correction~\cite{holm1979simple}
+(Section~\ref{sup:tests} of the Supplementary Materials).
 
 \subsection{Implementation}\label{sec:implementation}
 
 %% P 5.5.1
-The main experiments use \setting{model}~\cite{hui2024qwen25coder}; for RQ2 (Section~\ref{sec:breadth}), we also evaluate a smaller model, \fact{model.qwen05}-Instruct, and a model from a second family, \fact{model.dsc13}-Instruct~\cite{guo2024deepseekcoder}. The prompt $x$ of Section~\ref{sec:formulation} contains the \texttt{CREATE TABLE} statements of the database, the question's evidence on BIRD, and three example rows per table on Spider, following the Qwen2.5-Coder evaluation prompt, which adapts the format of Chang and Fosler-Lussier~\cite{chang2023prompt}. Section~\ref{sup:prompt} of the Supplementary Materials prints the prompt (Fig.~\ref{fig:prompt}) and specifies the chat template and default system message.
+Our main model is \setting{model}~\cite{hui2024qwen25coder}. For RQ2,
+we also use the smaller \fact{model.qwen05}-Instruct and a model from a
+different family, \fact{model.dsc13}-Instruct~\cite{guo2024deepseekcoder}.
+The prompt $x$ contains the database's \texttt{CREATE TABLE} statements
+and includes the question's evidence on BIRD or three example rows per
+table on Spider. This follows the Qwen2.5-Coder evaluation prompt, which
+adapts the format of Chang and Fosler-Lussier~\cite{chang2023prompt}.
+Section~\ref{sup:prompt} of the Supplementary Materials gives the
+prompt (Fig.~\ref{fig:prompt}), chat template, and default system message.
 
 %% P 5.5.2
-Every model attaches a LoRA adapter of rank~\setting{lora.r} with \texttt{lora\_alpha}~\setting{lora.alpha} to all attention and feed-forward projections from one shared initialization, and in every federated method the server averages the two LoRA factors separately. Training uses AdamW~\cite{loshchilov2019adamw} with learning rates of \setting{sft.lr} in SFT rounds (as well as local and centralized SFT) and \setting{pref.lr} in preference rounds; the remaining training settings are in Tables~\ref{tab:settings} and~\ref{tab:settings-2} in Section~\ref{sup:settings} of the Supplementary Materials. For the preference rounds, the number of samples $N$, the sampling temperature, $\beta$, the learning rate, the number of pairs per update, the number of local epochs, and the weight decay follow CodeLutra~\cite{tao2024codelutra}; the exception is the number of pairs per question, set to $M = {}$\setting{pref.pairs}. Section~\ref{sec:method} gives the remaining round, sampling, and objective values.
+We use a shared LoRA initialization with rank~\setting{lora.r} and
+\texttt{lora\_alpha}~\setting{lora.alpha} on all attention and
+feed-forward projections. The server averages the two LoRA factors
+separately in every federated method. We train with
+AdamW~\cite{loshchilov2019adamw} at learning rate \setting{sft.lr} for
+SFT, including local and centralized SFT, and \setting{pref.lr} for
+preference rounds. In preference rounds, $N$, sampling temperature,
+$\beta$, learning rate, pairs per update, local epochs, and weight
+decay follow CodeLutra~\cite{tao2024codelutra}. We set the number of
+pairs per question to $M = {}$\setting{pref.pairs}.
+Section~\ref{sec:method} gives the remaining round, sampling, and
+objective values, and Tables~\ref{tab:settings} and~\ref{tab:settings-2}
+in Section~\ref{sup:settings} give the remaining training settings.
 
 %% P 5.5.3
-At evaluation, every model decodes greedily with at most \setting{eval.tokens} new tokens and no repetition penalty. Each model comes from one training run with seed~\setting{seed}, which sets \setting{seed.role}. All runs execute on one graphics processing unit (GPU; \setting{hw.gpu}), with the clients of each round running one after another, and execution labeling runs on \setting{pref.label_threads} central processing unit (CPU) threads. Sampling and evaluation use vLLM~\cite{kwon2023vllm}; software versions are listed in Table~\ref{tab:settings-2} of the Supplementary Materials.
+Evaluation uses greedy decoding with at most \setting{eval.tokens}
+new tokens and no repetition penalty. Each model comes from one
+training run with seed~\setting{seed}, which sets \setting{seed.role}.
+The clients run sequentially on one graphics processing unit
+(GPU, \setting{hw.gpu}), with \setting{pref.label_threads} central
+processing unit (CPU) threads for execution labeling. We use
+vLLM~\cite{kwon2023vllm} for sampling and evaluation. Software versions
+are in Table~\ref{tab:settings-2} of the Supplementary Materials.
