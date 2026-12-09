@@ -1,0 +1,19 @@
+%% Written by tools/paper_numbers.py. Do not edit.
+\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{BIRD dev} & \multicolumn{4}{c}{Spider test} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Cause & FedAvg SFT & \method & No pref.\ term & FedDPO & FedAvg SFT & \method & No pref.\ term & FedDPO \\
+\midrule
+Schema column on the wrong table or alias & 220 & 91 & 181 & 56 & 153 & 46 & 108 & 52 \\
+Column not in the schema & 18 & 4 & 15 & 3 & 3 & 6 & 6 & 6 \\
+Table not in the schema & 10 & 2 & 7 & 2 & 3 & 16 & 2 & 12 \\
+Syntax error & 10 & 4 & 6 & 23 & 3 & 2 & 4 & 50 \\
+Ambiguous column & 1 & 2 & 2 & 14 & 4 & 8 & 1 & 20 \\
+Output cut at the token limit & 1 & 12 & 3 & 30 & 0 & 0 & 1 & 2 \\
+Other & 8 & 13 & 14 & 11 & 7 & 6 & 4 & 21 \\
+\midrule
+All execution errors & 268 & 128 & 228 & 139 & 173 & 84 & 126 & 163 \\
+\bottomrule
+\end{tabular}

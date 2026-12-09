@@ -1,0 +1,16 @@
+%% Written by tools/paper_numbers.py. Do not edit.
+\setlength{\tabcolsep}{3.5pt}%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{BIRD train, round} & \multicolumn{4}{c}{Spider train, round} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Clients train with & 1 & 2 & 3 & 4 & 1 & 2 & 3 & 4 \\
+\midrule
+FedAvg SFT & 0.22 & 0.04 & 0.01 & 0.00 & 0.22 & 0.03 & 0.00 & 0.00 \\
+\midrule
+FedAvg SFT, preference-round settings &  &  & 0.09 & 0.03 &  &  & 0.07 & 0.02 \\
+No preference term &  &  & 0.08 & 0.03 &  &  & 0.04 & 0.02 \\
+FedDPO &  &  & 0.34 & 0.06 &  &  & 0.34 & 0.05 \\
+\method &  &  & 0.31 & 0.05 &  &  & 0.27 & 0.04 \\
+\bottomrule
+\end{tabular}

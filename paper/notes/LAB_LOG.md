@@ -4,6 +4,34 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: error causes and client agreement as numbers of the paper; the writer's prompt
+
+- `tools/paper_numbers.py` now writes `\fact{causes.*}` (execution
+  errors after 4 rounds by the database's error message, four rows on
+  BIRD dev and Spider test; the classifier of
+  `notes/tools/error_causes/report.py`, checked to add up to the
+  execution errors of each row) and `\fact{agree.*}` (mean pairwise
+  cosine between client updates from the round records), with
+  `generated/tab_causes.tex` and `generated/tab_agreement.tex` for the
+  supplement. `CLAIMS.md` C8 and D5; outline steps 6.1.4, 6.2.2 and
+  6.3.3 extended. Not in the text yet.
+- One prompt for the writer (Codex, the session that wrote the paper;
+  its usage limit ended a first try), not sent yet:
+  `manuscript/cold_reviews/2026-12-09_writer_prompt.md`. Part A, 13
+  places where the rounds after the two independent reads made the paper
+  defend itself (unfavorable counts in 6.1.4 and 6.3.2, cost before
+  benefit, the paper's own design told as borrowed, a claim hedged
+  twice in 7.1); part B, 7 exact statements from the second independent
+  read (the FedAvg SFT round time is the mean of the rounds with a clean
+  timing, said in two captions; time-limit rules of Section S4; "either
+  choice"; the study of regenerated pairs attributed to its authors);
+  part C, the two findings above, the FedDPO gains in contribution 3
+  and what the evaluation adds to Zhang et al. Kept by decision: the
+  gap sentence of the Introduction, the Conclusion ending on the lesson.
+- Second independent read (report pasted by the owner): every number
+  matched; its estimate of acceptance 40% (30 to 50) against 60% of the
+  main session; both name novelty as the deciding point.
+
 ## 2026-12-09: agreement between client updates, read from the committed round records (no run)
 
 - Why: the weakest point of the paper is novelty (the local step is

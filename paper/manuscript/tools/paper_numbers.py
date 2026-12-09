@@ -1537,6 +1537,210 @@ def database_facts(d: Data) -> dict:
 
 
 # ---------------------------------------------------------------- curves, for charts.py
+# ---------------------------------------------------------------- causes of the execution errors
+# The execution errors of four rows after the last round, by the error the database returns
+# (LAB_LOG.md, 2026-12-09; first read with notes/tools/error_causes/report.py).
+CAUSE_LINES = (("fedavg", "FedAvg SFT"), ("k2", "\\method"), ("rft", "No pref.\\ term"), ("feddpo", "FedDPO"))
+CAUSES = (("bind", "Schema column on the wrong table or alias"),
+          ("nocol", "Column not in the schema"),
+          ("notable", "Table not in the schema"),
+          ("syntax", "Syntax error"),
+          ("ambig", "Ambiguous column"),
+          ("cut", "Output cut at the token limit"),
+          ("other", "Other"))
+
+
+def schema_columns(prompt: str) -> set:
+    """The column names of the CREATE TABLE statements of a prompt, in lower case."""
+    cols = set()
+    for chunk in re.split(r"(?i)CREATE TABLE\s+(?:IF NOT EXISTS\s+)?", prompt)[1:]:
+        i = chunk.find("(")
+        if i < 0:
+            continue
+        depth, piece, pieces = 0, "", []
+        for ch in chunk[i:]:
+            if ch == "(":
+                depth += 1
+                if depth == 1:
+                    continue
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    pieces.append(piece)
+                    break
+            if ch == "," and depth == 1:
+                pieces.append(piece)
+                piece = ""
+                continue
+            piece += ch
+        for s in pieces:
+            s = s.strip()
+            if not s:
+                continue
+            q = re.match(r"[`\"\[]([^`\"\]]+)[`\"\]]", s)
+            name = q.group(1) if q else s.split()[0]
+            if name.lower() not in ("primary", "foreign", "constraint", "unique", "check", "key"):
+                cols.add(name.lower())
+    return cols
+
+
+def cause(row: dict) -> str | None:
+    """The cause of the execution error of an evaluation row, None for a row without one."""
+    kind = ov.failure(row)
+    if kind not in ("exec_error", "cut"):
+        return None
+    if kind == "cut":
+        return "cut"
+    error = row["exec_error"].strip()
+    low = error.lower()
+    if not row["predicted"].strip() or "timeout" in low:
+        return "other"
+    if "no such column" in low:
+        name = error.split("no such column:", 1)[1].strip().split(".")[-1].strip("`\"[] ").lower()
+        return "bind" if name in schema_columns(row["full_prompt"]) else "nocol"
+    if "no such table" in low:
+        return "notable"
+    if "ambiguous column" in low:
+        return "ambig"
+    if "syntax error" in low or "incomplete input" in low or "unrecognized token" in low:
+        return "syntax"
+    return "other"
+
+
+def cause_counts(d: Data) -> dict:
+    """(set, line) -> {cause: count} for the rows of CAUSE_LINES after the last round."""
+    out = {}
+    for ds in ("bird", "spider"):
+        for line, _ in CAUSE_LINES:
+            k = key(ds, line, ROUNDS)
+            x = d.run(k, "tab_causes")
+            if x is None or k not in d.rows_of:
+                continue
+            n = {c: 0 for c, _ in CAUSES}
+            for r in d.rows_of[k].values():
+                c = cause(r)
+                if c:
+                    n[c] += 1
+            if sum(n.values()) != x["err"]:
+                raise SystemExit(f"{ds} {line}: the causes add up to {sum(n.values())}, not to the {x['err']} execution errors")
+            out[(ds, line)] = n
+    return out
+
+
+def cause_facts(counts: dict) -> dict:
+    src = "committed predictions after the last round, by the error message of the database"
+    return {f"causes.{ds}.{line}.{c}": (v, src) for (ds, line), n in counts.items() for c, v in n.items()}
+
+
+def table_causes(counts: dict) -> str:
+    sets = ("bird", "spider")
+    lines = ["\\toprule",
+             " & " + " & ".join(f"\\multicolumn{{{len(CAUSE_LINES)}}}{{c}}{{{SET_NAME[ds]}}}" for ds in sets) + " \\\\",
+             "".join(f"\\cmidrule(lr){{{2 + i * len(CAUSE_LINES)}-{1 + (i + 1) * len(CAUSE_LINES)}}}" for i in range(len(sets))),
+             row(["Cause"] + [name for _ in sets for _, name in CAUSE_LINES]), "\\midrule"]
+    for c, name in CAUSES:
+        lines.append(row([name] + [count(counts[(ds, line)][c]) if (ds, line) in counts else MISSING
+                                   for ds in sets for line, _ in CAUSE_LINES]))
+    lines.append("\\midrule")
+    lines.append(row(["All execution errors"] + [count(sum(counts[(ds, line)].values())) if (ds, line) in counts else MISSING
+                                                 for ds in sets for line, _ in CAUSE_LINES]))
+    lines.append("\\bottomrule")
+    return tabular("@{}l" + "r" * (len(sets) * len(CAUSE_LINES)) + "@{}", lines, sep="3pt")
+
+
+# ---------------------------------------------------------------- agreement between client updates
+# The mean pairwise cosine between the client updates of a round (`delta_stats` of the round record:
+# the flattened LoRA factors of a client less those of the round's global adapter). LAB_LOG.md,
+# 2026-12-09; first read with notes/tools/client_agreement.py.
+AGREE_DPO = {"bird": ("fedpref_bird_sftr2_p2_feddpo_ddl_alpha01_s0", "fedpref_bird_sftr2_p2_feddpo_ddl_alpha01_s0"),
+             "spider": ("fedpref_sftr2_nonll_ddlrows_alpha01_s0", "fedpref_sftr2_feddpo_ddlrows_alpha01_s0")}
+AGREE_SFTP = {"bird": r"fedavg_bird_prefset_\w+_r(\d+)_s0$", "spider": r"fedavg_prefset_\w+_r(\d+)_s0$"}
+AGREE_FIRST = ("fedpref_bird_sftr2_p2_ddl_alpha01_s0", "fedpref_bird_sftr2_p2_ddl_alpha01_s1",
+               "fedpref_bird_sftr2_p2_ddl_alpha01_s2", "fedpref_bird_sftr2_p2_ddl_alpha05_s0",
+               "fedpref_bird_sftr2_p2_ddl_iid_s0", "fedpref_bird_sftr2_p2_ddl_alpha05k10_s0",
+               "fedpref_sftr2_ddlrows_alpha01_s0", "fedpref_deepseek13b_sftr2_p2_ddlrows_alpha01_s0",
+               "fedpref_qwen05b_sftr2_p2_ddlrows_alpha01_s0")
+AGREE_ROWS = (("sft", "FedAvg SFT"), ("sftp", "FedAvg SFT, preference-round settings"),
+              ("nll", "No preference term"), ("dpo", "FedDPO"), ("k2", "\\method"))
+
+
+def mean_cosine(path: Path) -> float | None:
+    """The mean pairwise cosine of the client updates in a round record, None without the record."""
+    if not path.is_file():
+        return None
+
+    def find(x):
+        if isinstance(x, dict):
+            if "pairwise_cosine" in x:
+                yield x["pairwise_cosine"]
+            for v in x.values():
+                yield from find(v)
+        elif isinstance(x, list):
+            for v in x:
+                yield from find(v)
+
+    cos = next(find(json.loads(path.read_text(encoding="utf-8"))), None)
+    return None if not cos else sum(cos.values()) / len(cos)
+
+
+def agreement() -> dict:
+    """(set, row, round) -> mean cosine; the round is the round of training (1 to ROUNDS). And
+    ("first", folder) -> the first preference round of each setup of AGREE_FIRST."""
+    audits, out = CODE / "audits/protocol_v2", {}
+    stages = {}
+    for m in sorted((CODE / "experiments/federated/results").glob("*/metrics.json")):
+        stage = str(json.loads(m.read_text(encoding="utf-8")).get("stage"))
+        for ds, pattern in AGREE_SFTP.items():
+            hit = re.search(pattern, stage)
+            if hit:
+                stages[(ds, int(hit.group(1)))] = m
+    for ds in ("bird", "spider"):
+        for r in range(1, ROUNDS + 1):
+            out[(ds, "sft", r)] = mean_cosine(CODE / "experiments/federated/results" / f"{FED_RUN[ds]}__r{r}" / "metrics.json")
+        for r in range(1, ROUNDS - WARMUP + 1):
+            out[(ds, "k2", WARMUP + r)] = mean_cosine(audits / PREF_AUDIT[ds] / "dpo" / f"round_{r}" / "round.json")
+            out[(ds, "nll", WARMUP + r)] = mean_cosine(audits / PREF_AUDIT[ds] / "rft" / f"round_{r}" / "round.json")
+            out[(ds, "dpo", WARMUP + r)] = mean_cosine(audits / AGREE_DPO[ds][r - 1] / "dpo" / f"round_{r}" / "round.json")
+            out[(ds, "sftp", WARMUP + r)] = mean_cosine(stages[(ds, WARMUP + r)]) if (ds, WARMUP + r) in stages else None
+    for folder in AGREE_FIRST:
+        out[("first", folder)] = mean_cosine(audits / folder / "dpo" / "round_1" / "round.json")
+    return out
+
+
+def cos2(v: float) -> str:
+    s = f"{v:.2f}"
+    return "0.00" if s == "-0.00" else s
+
+
+def agreement_facts(a: dict) -> dict:
+    src = "round records, delta_stats: mean pairwise cosine between the client updates"
+    facts = {f"agree.{k[0]}.{k[1]}.r{k[2]}": (cos2(v), src) for k, v in a.items() if k[0] != "first" and v is not None}
+    first = [v for k, v in a.items() if k[0] == "first" and v is not None]
+    if len(first) != len(AGREE_FIRST):
+        raise SystemExit("agreement: a first preference round of AGREE_FIRST has no round record")
+    facts["agree.first.min"] = (cos2(min(first)), src + ", first preference round of every setup")
+    facts["agree.first.max"] = (cos2(max(first)), src + ", first preference round of every setup")
+    facts["agree.first.setups"] = (len(first), "tools/paper_numbers.py, AGREE_FIRST")
+    return facts
+
+
+def table_agreement(a: dict) -> str:
+    sets = ("bird", "spider")
+    rounds = range(1, ROUNDS + 1)
+    lines = ["\\toprule",
+             " & " + " & ".join(f"\\multicolumn{{{ROUNDS}}}{{c}}{{{TRAIN_NAME[ds]} train, round}}" for ds in sets) + " \\\\",
+             "".join(f"\\cmidrule(lr){{{2 + i * ROUNDS}-{1 + (i + 1) * ROUNDS}}}" for i in range(len(sets))),
+             row(["Clients train with"] + [str(r) for _ in sets for r in rounds]), "\\midrule"]
+    for name, label in AGREE_ROWS:
+        cells = [cos2(a[(ds, name, r)]) if a.get((ds, name, r)) is not None else "" for ds in sets for r in rounds]
+        lines.append(row([label] + cells))
+        if name == "sft":
+            lines.append("\\midrule")
+    lines.append("\\bottomrule")
+    return tabular("@{}l" + "r" * (len(sets) * ROUNDS) + "@{}", lines)
+
+
+
 def curves(d: Data | None = None) -> dict:
     """EX, execution errors and wrong results by round of the lines Fig. 3 and Fig. 4 draw."""
     d = d or Data()
@@ -1642,10 +1846,14 @@ def main() -> None:
     per_client = client_stats()
     tables["tab_clients"] = table_clients(per_client)
     tables["tab_labels"] = table_labels()
+    causes = cause_counts(d)
+    tables["tab_causes"] = table_causes(causes)
+    agree = agreement()
+    tables["tab_agreement"] = table_agreement(agree)
     GEN.mkdir(exist_ok=True)
     for name, text in tables.items():
         (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")
-    facts = {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **em_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client)}
+    facts = {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **em_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client), **cause_facts(causes), **agreement_facts(agree)}
     tex, md = macros(d, facts)
     (GEN / "numbers.tex").write_text(tex, encoding="utf-8")
     (GEN / "numbers.md").write_text(md, encoding="utf-8")

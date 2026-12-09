@@ -42,7 +42,6 @@ Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn củ
 
 ### Còn chờ
 
-- `fedavg` sau 4 round, seed 2: BIRD dev
 - `k2` sau 4 round, seed 2: BIRD dev
 
 Khi một row về: `make numbers` (file này và tab Kết quả tự cập nhật), rồi đọc lại claim của nó trong `CLAIMS.md`.
@@ -392,7 +391,7 @@ BIRD dev, sau 4 round; Δ là method trừ FedAvg SFT của cùng seed. Seed 1 v
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 42.57 | 48.76 | +6.19 | 153 | 58 | 4.6e-11 |
 | 1 | 44.65 | 48.83 | +4.18 | 136 | 72 | 1.1e-5 |
-| 2 | -- | -- | -- | -- | -- | -- |
+| 2 | 43.68 | -- | -- | -- | -- | -- |
 
 ## 10. Label và pair theo client
 
@@ -1042,6 +1041,99 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `form.spider.k2.4.other_ts_fail_pct` | 50.5 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |
 | `form.spider.k2.4.unparsed` | 2 | committed predictions; tables and columns read by gold_tables_columns |
 
+### agree
+
+| Tên | Giá trị | Nguồn |
+| --- | ---: | --- |
+| `agree.bird.dpo.r3` | 0.34 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.bird.dpo.r4` | 0.06 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.bird.k2.r3` | 0.31 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.bird.k2.r4` | 0.05 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.bird.nll.r3` | 0.08 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.bird.nll.r4` | 0.03 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.bird.sft.r1` | 0.22 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.bird.sft.r2` | 0.04 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.bird.sft.r3` | 0.01 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.bird.sft.r4` | 0.00 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.bird.sftp.r3` | 0.09 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.bird.sftp.r4` | 0.03 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.first.max` | 0.35 | round records, delta_stats: mean pairwise cosine between the client updates, first preference round of every setup |
+| `agree.first.min` | 0.27 | round records, delta_stats: mean pairwise cosine between the client updates, first preference round of every setup |
+| `agree.first.setups` | 9 | tools/paper_numbers.py, AGREE_FIRST |
+| `agree.spider.dpo.r3` | 0.34 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.spider.dpo.r4` | 0.05 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.spider.k2.r3` | 0.27 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.spider.k2.r4` | 0.04 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.spider.nll.r3` | 0.04 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.spider.nll.r4` | 0.02 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.spider.sft.r1` | 0.22 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.spider.sft.r2` | 0.03 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.spider.sft.r3` | 0.00 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.spider.sft.r4` | 0.00 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.spider.sftp.r3` | 0.07 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `agree.spider.sftp.r4` | 0.02 | round records, delta_stats: mean pairwise cosine between the client updates |
+
+### causes
+
+| Tên | Giá trị | Nguồn |
+| --- | ---: | --- |
+| `causes.bird.fedavg.ambig` | 1 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fedavg.bind` | 220 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fedavg.cut` | 1 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fedavg.nocol` | 18 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fedavg.notable` | 10 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fedavg.other` | 8 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.fedavg.syntax` | 10 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.feddpo.ambig` | 14 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.feddpo.bind` | 56 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.feddpo.cut` | 30 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.feddpo.nocol` | 3 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.feddpo.notable` | 2 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.feddpo.other` | 11 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.feddpo.syntax` | 23 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.k2.ambig` | 2 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.k2.bind` | 91 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.k2.cut` | 12 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.k2.nocol` | 4 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.k2.notable` | 2 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.k2.other` | 13 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.k2.syntax` | 4 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.rft.ambig` | 2 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.rft.bind` | 181 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.rft.cut` | 3 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.rft.nocol` | 15 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.rft.notable` | 7 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.rft.other` | 14 | committed predictions after the last round, by the error message of the database |
+| `causes.bird.rft.syntax` | 6 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fedavg.ambig` | 4 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fedavg.bind` | 153 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fedavg.cut` | 0 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fedavg.nocol` | 3 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fedavg.notable` | 3 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fedavg.other` | 7 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.fedavg.syntax` | 3 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.feddpo.ambig` | 20 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.feddpo.bind` | 52 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.feddpo.cut` | 2 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.feddpo.nocol` | 6 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.feddpo.notable` | 12 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.feddpo.other` | 21 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.feddpo.syntax` | 50 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.k2.ambig` | 8 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.k2.bind` | 46 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.k2.cut` | 0 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.k2.nocol` | 6 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.k2.notable` | 16 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.k2.other` | 6 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.k2.syntax` | 2 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.rft.ambig` | 1 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.rft.bind` | 108 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.rft.cut` | 1 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.rft.nocol` | 6 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.rft.notable` | 2 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.rft.other` | 4 | committed predictions after the last round, by the error message of the database |
+| `causes.spider.rft.syntax` | 4 | committed predictions after the last round, by the error message of the database |
+
 ### em
 
 | Tên | Giá trị | Nguồn |
@@ -1085,19 +1177,19 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `fedavg` | 1 | 38.85 | 46.16 | 28.66 | 24.83 | 32.99 | 372 | 1 | 566 | 91e5fcdd | Fig. 3 and Fig. 4, BIRD dev; Table S4, BIRD dev |
 | `fedavg` | 2 | 42.70 | 50.49 | 31.25 | 29.66 | 36.11 | 286 | 1 | 593 | 53c7bee1 | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
 | `fedavg` | 3 | 43.68 | 51.57 | 32.54 | 28.97 | 37.22 | 276 | 2 | 588 | f5b4eba2 | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
-| `fedavg` | 4 | 42.57 | 51.35 | 29.96 | 26.90 | 36.70 | 268 | 1 | 613 | 0603f35a | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; text |
+| `fedavg` | 4 | 42.57 | 51.35 | 29.96 | 26.90 | 36.70 | 268 | 1 | 613 | 0603f35a | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; tab_causes; text |
 | `fedprox` | 4 | 42.76 | 51.46 | 29.53 | 29.66 | -- | 260 | 3 | 618 | 08669404 | Table 3, BIRD dev; Table S5, BIRD dev |
 | `feddpo` | 3 | 44.98 | 52.11 | 35.34 | 30.34 | 38.92 | 133 | 19 | 711 | 42ad870d | Fig. 3 and Fig. 4, BIRD dev; Table 4, BIRD dev; text |
-| `feddpo` | 4 | 45.50 | 52.54 | 35.99 | 31.03 | 37.61 | 139 | 30 | 697 | 15f9df7d | Fig. 3 and Fig. 4, BIRD dev; Table 3, BIRD dev; Table 4, BIRD dev; Table S5, BIRD dev; text |
+| `feddpo` | 4 | 45.50 | 52.54 | 35.99 | 31.03 | 37.61 | 139 | 30 | 697 | 15f9df7d | Fig. 3 and Fig. 4, BIRD dev; Table 3, BIRD dev; Table 4, BIRD dev; Table S5, BIRD dev; tab_causes; text |
 | `k2` | 3 | 46.22 | 53.08 | 36.85 | 32.41 | 39.05 | 102 | 11 | 723 | 7e36808c | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; Table of server weights (Supplementary), BIRD dev; text |
-| `k2` | 4 | 48.76 | 56.00 | 39.66 | 31.72 | 41.59 | 128 | 12 | 658 | 7fec4eae | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; text |
+| `k2` | 4 | 48.76 | 56.00 | 39.66 | 31.72 | 41.59 | 128 | 12 | 658 | 7fec4eae | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S4, BIRD dev; Table S5, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; tab_causes; text |
 | `k0` | 1 | 41.85 | 50.16 | 31.25 | 22.76 | 33.51 | 219 | 8 | 673 | 2dceb56f | Table of warm-up schedules (Supplementary), BIRD dev; text |
 | `k0` | 3 | 45.31 | 52.97 | 36.21 | 25.52 | 36.83 | 157 | 11 | 682 | 6e216115 | Section 5.2, form of the answers |
 | `k0` | 4 | 45.70 | 52.86 | 38.15 | 24.14 | 37.87 | 160 | 7 | 673 | f95ac4f1 | Section 5.2, form of the answers; Table 4, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; text |
 | `fixed` | 4 | 46.15 | 53.51 | 36.64 | 29.66 | 39.05 | 91 | 12 | 735 | 7f68fe95 | Table 4, BIRD dev; text |
 | `nonll` | 4 | 48.11 | 56.00 | 37.28 | 32.41 | -- | 141 | 4 | 655 | ca6a569b | Table 4, BIRD dev |
 | `rft` | 3 | 44.39 | 51.78 | 34.70 | 28.28 | 37.35 | 248 | 1 | 605 | 62b41303 | Table 4, BIRD dev |
-| `rft` | 4 | 45.24 | 52.11 | 36.64 | 28.97 | 38.20 | 228 | 3 | 612 | 7dc8e9c3 | Table 4, BIRD dev; text |
+| `rft` | 4 | 45.24 | 52.11 | 36.64 | 28.97 | 38.20 | 228 | 3 | 612 | 7dc8e9c3 | Table 4, BIRD dev; tab_causes; text |
 | `fedavgp` | 3 | 43.16 | 50.92 | 31.68 | 30.34 | 36.96 | 252 | 1 | 620 | 2ec3679e | Table 4, BIRD dev; text |
 | `fedavgp` | 4 | 43.09 | 51.57 | 31.25 | 26.90 | 36.83 | 228 | 0 | 645 | a87eea60 | Table 4, BIRD dev; text |
 | `reaggq` | 3 | 46.22 | 53.30 | 37.07 | 30.34 | 39.31 | 105 | 11 | 720 | 7196832a | Table of server weights (Supplementary), BIRD dev; text |
@@ -1119,19 +1211,19 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `fedavg` | 1 | 72.43 | 89.15 | 75.26 | 63.71 | 54.90 | 65.11 | 215 | 0 | 377 | d6bfc763 | Fig. 3 and Fig. 4, Spider test; Table S4, Spider test |
 | `fedavg` | 2 | 74.10 | 89.36 | 78.65 | 65.23 | 54.62 | 67.16 | 183 | 0 | 373 | 0699ac6d | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test; Table S4, Spider test; text |
 | `fedavg` | 3 | 74.71 | 90.21 | 78.88 | 67.17 | 54.06 | 68.10 | 164 | 0 | 379 | 6558ebfe | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test; Table S4, Spider test; text |
-| `fedavg` | 4 | 74.71 | 90.64 | 78.18 | 66.74 | 55.74 | 68.05 | 173 | 0 | 370 | da0871d4 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; text |
+| `fedavg` | 4 | 74.71 | 90.64 | 78.18 | 66.74 | 55.74 | 68.05 | 173 | 0 | 370 | da0871d4 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; tab_causes; text |
 | `fedavg` | 5 | 73.92 | 90.64 | 79.11 | 64.36 | 51.82 | 67.40 | 188 | 1 | 372 | 1e6c9737 | Fig. 3 and Fig. 4, Spider test; Table S4, Spider test |
 | `feddpo` | 3 | 73.59 | 88.94 | 75.50 | 68.03 | 56.02 | 65.16 | 167 | 0 | 400 | f8485b4b | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test |
-| `feddpo` | 4 | 73.31 | 88.72 | 75.61 | 66.31 | 56.58 | 64.51 | 163 | 2 | 410 | 9f9aeb37 | Fig. 3 and Fig. 4, Spider test; Table 3, Spider test; Table 4, Spider test; Table S5, Spider test; text |
+| `feddpo` | 4 | 73.31 | 88.72 | 75.61 | 66.31 | 56.58 | 64.51 | 163 | 2 | 410 | 9f9aeb37 | Fig. 3 and Fig. 4, Spider test; Table 3, Spider test; Table 4, Spider test; Table S5, Spider test; tab_causes; text |
 | `k2` | 3 | 77.46 | 91.49 | 80.63 | 71.06 | 59.66 | 69.26 | 99 | 0 | 385 | be787676 | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test; Table S4, Spider test; Table of server weights (Supplementary), Spider test; text |
-| `k2` | 4 | 78.20 | 91.91 | 81.91 | 71.06 | 60.50 | 70.10 | 84 | 0 | 384 | 5c33e622 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; Table of warm-up schedules (Supplementary), Spider test |
+| `k2` | 4 | 78.20 | 91.91 | 81.91 | 71.06 | 60.50 | 70.10 | 84 | 0 | 384 | 5c33e622 | Fig. 3 and Fig. 4, Spider test; Section 5.2, form of the answers; Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; Table of warm-up schedules (Supplementary), Spider test; tab_causes |
 | `k0` | 3 | 77.69 | 90.43 | 80.98 | 70.41 | 62.46 | 67.68 | 82 | 0 | 397 | 947ca9d8 | text |
 | `k0` | 4 | 78.02 | 88.94 | 81.10 | 72.57 | 63.31 | 68.56 | 69 | 0 | 403 | 4215a7e1 | Section 5.2, form of the answers; Table 4, Spider test; Table of warm-up schedules (Supplementary), Spider test; text |
 | `k3` | 4 | 77.97 | 91.28 | 80.86 | 72.35 | 60.78 | 70.33 | 112 | 1 | 361 | b3075597 | Table of warm-up schedules (Supplementary), Spider test; text |
 | `fixed` | 4 | 78.02 | 91.70 | 81.56 | 70.41 | 61.34 | 69.12 | 97 | 0 | 375 | aaae06ad | Table 4, Spider test; text |
 | `nonll` | 4 | 76.85 | 91.28 | 79.81 | 70.41 | 59.10 | -- | 116 | 0 | 381 | 9723105e | Table 4, Spider test |
 | `rft` | 3 | 75.87 | 90.43 | 79.35 | 67.60 | 59.10 | -- | 153 | 0 | 365 | 424cd93e | Table 4, Spider test |
-| `rft` | 4 | 76.94 | 91.49 | 80.05 | 70.41 | 58.82 | -- | 126 | 1 | 369 | 43c1afe5 | Table 4, Spider test |
+| `rft` | 4 | 76.94 | 91.49 | 80.05 | 70.41 | 58.82 | -- | 126 | 1 | 369 | 43c1afe5 | Table 4, Spider test; tab_causes |
 | `fedavgp` | 3 | 75.45 | 90.43 | 79.46 | 68.03 | 55.74 | -- | 177 | 0 | 350 | 1d85aa58 | Table 4, Spider test; text |
 | `fedavgp` | 4 | 75.08 | 90.43 | 78.76 | 66.52 | 57.14 | -- | 175 | 0 | 360 | 3a4a9a32 | Table 4, Spider test; text |
 | `pooled` | 4 | 78.95 | 92.98 | 82.03 | 71.27 | 63.03 | 70.47 | 79 | 1 | 373 | 06b493cb | Table 4, Spider test |

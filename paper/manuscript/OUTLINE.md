@@ -668,6 +668,10 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
   Incorrect result không giảm: một vế, trỏ Fig. S2; đây là chỗ duy nhất
   của bài nói điều này. Đoạn kết ở các con số: không có câu chỉ để dẫn
   sang 6.3 (caption của Fig. 4 đã nói cột giữa là gì). Dùng C1, C2.
+  Từ 2026-12-09 đoạn nói thêm loại lỗi nào mất đi: phần lớn execution
+  error của FedAvg SFT là cột có trong schema nhưng gắn sai bảng hoặc
+  alias (220 trên 268 ở BIRD dev, 153 trên 173 ở Spider test); method hạ
+  xuống 91 và 46 (Table S, causes; C8).
 6.2 RQ2, client heterogeneity và phạm vi của gain
 - 6.2.1 Partition, với khối trái của Table 3. Gain so với FedAvg SFT giữ
   trên cả bốn partition của BIRD train, từ 4.57 đến 6.19 điểm. Dùng D3.
@@ -688,6 +692,14 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
   không cho pair. Weight của server ít ảnh hưởng: average theo số câu
   hỏi hoặc với weight bằng nhau làm EX lệch tối đa 0.20 (BIRD dev) và
   0.52 (Spider test) (Table S11). Dùng C6, C7, B6.
+  Từ 2026-12-09 có đoạn thứ ba thuộc bước này: độ đồng thuận giữa update
+  của các client (cosine trung bình từng cặp). Cùng xuất phát từ FedAvg
+  SFT round 2, cùng setting của preference round, một round: thêm một
+  round SFT 0.09 / 0.07, chỉ NLL term 0.08 / 0.04, FedDPO 0.34 / 0.34,
+  method 0.31 / 0.27 (BIRD / Spider); 0.27 đến 0.35 ở preference round
+  đầu của chín setup; FedAvg SFT 0.22 ở round 1 và khoảng 0 từ round 3,
+  kể cả IID. Chỉ nêu phép so sánh có đối chứng này; không claim đồng
+  thuận giải thích gain EX (D5).
 - 6.2.3 Base model, với khối phải của Table 3 (không có cột pretrained model). Trên Spider test gain giữ ở
   model nhỏ hơn (+2.10) và model họ khác (+5.40); cả hai chênh lệch
   significant (một vế, Table S9). Dùng D1, D2.
@@ -716,6 +728,9 @@ hình. Viết lại ngày 2026-12-08 (owner): các bước cũ liệt kê số, 
   EX thấp hơn 0.65 và 1.35 điểm; trên Spider test preference round đầu
   không có nó rơi dưới model xuất phát (73.59 so với 74.10). Không có
   vế nào về incorrect result. Dùng B3, B4.
+  Từ 2026-12-09 mỗi term có thêm loại lỗi của nó: bỏ preference term thì
+  lỗi gắn sai schema còn nguyên (181 và 108); bỏ NLL term (FedDPO) thì
+  xuất hiện syntax error và output bị cắt ở token limit (C8).
 - 6.3.4 Làm mới pair và reference. Mở bằng BIRD: giữ pair và reference
   của preference round đầu làm EX giảm 2.61 điểm trên BIRD dev. Spider
   test: một vế, hai bên ngang nhau (78.20 so với 78.02). Dùng B1.

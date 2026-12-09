@@ -740,6 +740,10 @@ earlier steps listed numbers, and the text read as tables read aloud.
   only place of the paper that says so. The paragraph ends on the
   counts: no sentence that only leads to 6.3 (the caption of Fig. 4
   says what its middle bar is). Uses C1, C2.
+  Since 2026-12-09 the paragraph also says what kind of error goes away:
+  most execution errors of FedAvg SFT name a column of the schema on the
+  wrong table or alias (220 of 268 on BIRD dev, 153 of 173 on Spider
+  test), and the method takes these to 91 and 46 (Table S, causes; C8).
 6.2 RQ2, client heterogeneity and extent of gains
 - 6.2.1 Partitions, with the left block of Table 3. The gain over FedAvg SFT
   holds on all four partitions of BIRD train, from 4.57 to 6.19 points.
@@ -763,6 +767,14 @@ earlier steps listed numbers, and the text read as tables read aloud.
   server's weights matter little: averaging by the number of questions
   or with equal weights moves EX by at most 0.20 (BIRD dev) and 0.52
   (Spider test) (Table S11). Uses C6, C7, B6.
+  Since 2026-12-09 a third paragraph under this step: agreement between
+  the clients' updates (mean pairwise cosine). From FedAvg SFT round 2
+  and at the preference-round settings, one round: a further SFT round
+  0.09 / 0.07, the NLL term alone 0.08 / 0.04, FedDPO 0.34 / 0.34, the
+  method 0.31 / 0.27 (BIRD / Spider); 0.27 to 0.35 in the first
+  preference round of the nine setups run; under FedAvg SFT 0.22 in
+  round 1 and about 0 from round 3, IID included. Only this controlled
+  comparison; no claim that agreement explains the EX gain (D5).
 - 6.2.3 Base models, with the right block of Table 3 (no column for the pretrained model). On Spider test the gain
   holds for a smaller model (+2.10) and a model of another family
   (+5.40); both differences are significant (one clause, Table S9).
@@ -794,6 +806,9 @@ earlier steps listed numbers, and the text read as tables read aloud.
   the NLL term EX is 0.65 and 1.35 points lower; on Spider test the
   first preference round without it falls below its starting model
   (73.59 against 74.10). No clause on incorrect results. Uses B3, B4.
+  Since 2026-12-09 each term also has its errors: without the preference
+  term the schema-binding errors stay (181 and 108); without the NLL term
+  (FedDPO) syntax errors and outputs cut at the token limit appear (C8).
 - 6.3.4 Renewing pairs and reference. Opens with BIRD: keeping the
   pairs and reference of the first preference round lowers EX by 2.61
   points on BIRD dev. Spider test: one clause, the two are level (78.20

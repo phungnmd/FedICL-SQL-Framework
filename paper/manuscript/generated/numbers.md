@@ -1058,6 +1058,33 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 
 | Macro | Value | Source |
 |---|---|---|
+| `\fact{agree.bird.dpo.r3}` | 0.34 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.bird.dpo.r4}` | 0.06 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.bird.k2.r3}` | 0.31 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.bird.k2.r4}` | 0.05 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.bird.nll.r3}` | 0.08 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.bird.nll.r4}` | 0.03 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.bird.sft.r1}` | 0.22 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.bird.sft.r2}` | 0.04 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.bird.sft.r3}` | 0.01 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.bird.sft.r4}` | 0.00 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.bird.sftp.r3}` | 0.09 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.bird.sftp.r4}` | 0.03 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.first.max}` | 0.35 | round records, delta_stats: mean pairwise cosine between the client updates, first preference round of every setup |
+| `\fact{agree.first.min}` | 0.27 | round records, delta_stats: mean pairwise cosine between the client updates, first preference round of every setup |
+| `\fact{agree.first.setups}` | 9 | tools/paper_numbers.py, AGREE_FIRST |
+| `\fact{agree.spider.dpo.r3}` | 0.34 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.spider.dpo.r4}` | 0.05 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.spider.k2.r3}` | 0.27 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.spider.k2.r4}` | 0.04 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.spider.nll.r3}` | 0.04 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.spider.nll.r4}` | 0.02 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.spider.sft.r1}` | 0.22 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.spider.sft.r2}` | 0.03 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.spider.sft.r3}` | 0.00 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.spider.sft.r4}` | 0.00 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.spider.sftp.r3}` | 0.07 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{agree.spider.sftp.r4}` | 0.02 | round records, delta_stats: mean pairwise cosine between the client updates |
 | `\fact{bydb.bird.ci_high}` | 8.83 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `\fact{bydb.bird.ci_low}` | 4.06 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `\fact{bydb.bird.databases}` | 11 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
@@ -1074,6 +1101,62 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{bydb.spider.loo_max}` | 3.73 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.spider.loo_min}` | 2.95 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.spider.loss}` | 4 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{causes.bird.fedavg.ambig}` | 1 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fedavg.bind}` | 220 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fedavg.cut}` | 1 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fedavg.nocol}` | 18 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fedavg.notable}` | 10 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fedavg.other}` | 8 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.fedavg.syntax}` | 10 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.feddpo.ambig}` | 14 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.feddpo.bind}` | 56 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.feddpo.cut}` | 30 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.feddpo.nocol}` | 3 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.feddpo.notable}` | 2 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.feddpo.other}` | 11 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.feddpo.syntax}` | 23 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.k2.ambig}` | 2 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.k2.bind}` | 91 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.k2.cut}` | 12 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.k2.nocol}` | 4 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.k2.notable}` | 2 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.k2.other}` | 13 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.k2.syntax}` | 4 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.rft.ambig}` | 2 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.rft.bind}` | 181 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.rft.cut}` | 3 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.rft.nocol}` | 15 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.rft.notable}` | 7 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.rft.other}` | 14 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.bird.rft.syntax}` | 6 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fedavg.ambig}` | 4 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fedavg.bind}` | 153 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fedavg.cut}` | 0 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fedavg.nocol}` | 3 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fedavg.notable}` | 3 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fedavg.other}` | 7 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.fedavg.syntax}` | 3 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.feddpo.ambig}` | 20 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.feddpo.bind}` | 52 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.feddpo.cut}` | 2 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.feddpo.nocol}` | 6 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.feddpo.notable}` | 12 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.feddpo.other}` | 21 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.feddpo.syntax}` | 50 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.k2.ambig}` | 8 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.k2.bind}` | 46 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.k2.cut}` | 0 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.k2.nocol}` | 6 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.k2.notable}` | 16 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.k2.other}` | 6 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.k2.syntax}` | 2 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.rft.ambig}` | 1 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.rft.bind}` | 108 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.rft.cut}` | 1 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.rft.nocol}` | 6 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.rft.notable}` | 2 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.rft.other}` | 4 | committed predictions after the last round, by the error message of the database |
+| `\fact{causes.spider.rft.syntax}` | 4 | committed predictions after the last round, by the error message of the database |
 | `\fact{clients.bird.1.mixed}` | 1{,}363 | client pairs_stats of fedpref_bird_sftr2_p2_ddl_alpha01_s0, dpo/round_1 |
 | `\fact{clients.bird.1.mixed_no_rows}` | 0 | client pairs_stats of fedpref_bird_sftr2_p2_ddl_alpha01_s0, dpo/round_1 |
 | `\fact{clients.bird.1.no_rows}` | 0 | client pairs_stats of fedpref_bird_sftr2_p2_ddl_alpha01_s0, dpo/round_1 |
