@@ -21,6 +21,27 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 - Not decided: how the paper prints the seeds (advisor asked in
   `MENTOR_FEEDBACK_V1.md`, question 2).
 
+## 2026-12-09: three training seeds of the two main BIRD rows
+
+- Seed 2 committed (`fedicl-sql` `9a50127c`). BIRD dev, EX, with
+  execution errors in brackets:
+
+  | Seed | SFT r3 | Method r3 | SFT r4 | Method r4 | Δ r4 | Only method / only SFT | p |
+  |---|---:|---:|---:|---:|---:|---|---:|
+  | 0 | 43.68 | 46.22 | 42.57 (268) | 48.76 (128) | +6.19 | 153 / 58 | 4.6e-11 |
+  | 1 | 44.39 | 46.48 | 44.65 (247) | 48.83 (138) | +4.18 | 136 / 72 | 1.1e-5 |
+  | 2 | 44.00 | 46.41 | 43.68 (268) | 48.37 (122) | +4.69 | 151 / 79 | 2.4e-6 |
+  | Mean ± sd | 44.02 | 46.37 | 43.63 ± 1.04 | 48.65 ± 0.25 | +5.02 ± 1.04 | | |
+
+- What it means: the gain holds in every seed (4.18 to 6.19, p 1.1e-5
+  or lower); seed 0, the row of every table, has the largest gap. The
+  method varies less across seeds than FedAvg SFT (sd 0.25 against
+  1.04). From round 3 to round 4 the method rises in each seed (+2.54,
+  +2.35, +1.96) while FedAvg SFT moves -1.11, +0.26, -0.32. Execution
+  errors fall to about half in each seed (48%, 56%, 46% of FedAvg SFT).
+- `CLAIMS.md` scope 2 corrected (three seeds for the two main BIRD
+  rows). How the paper prints them: proposal to the owner, not decided.
+
 ## 2026-12-09: CodeLutra read again against what the paper and notes say
 
 - Read: the LaTeX of 2411.05199 (main text) and the v3 HTML appendix.

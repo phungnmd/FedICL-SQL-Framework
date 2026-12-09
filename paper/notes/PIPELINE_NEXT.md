@@ -2,13 +2,12 @@
 
 ## Status
 
-Read 2026-12-09, afternoon (`fedicl-sql` `4d4f9d37`; `LAB_LOG.md`, same
-day): `execfilter/*` is finished. With the filter FedAvg SFT is 46.74
-on BIRD dev and 78.25 on Spider test, the method 50.59 and 79.69; the
-method keeps 3.85 and 1.44 over FedAvg SFT when both have the filter
-(6.19 and 3.49 without it). The rows stay in the rebuttal notes (C28).
-The worker goes on with seed 2 (`bird_k2_s2/round_2` and its
-evaluation, about 7 h, estimate).
+Read 2026-12-09, 16:30 (`fedicl-sql` `9a50127c`; `LAB_LOG.md`, same
+time): the seed blocks are finished. BIRD dev after 4 rounds, FedAvg SFT
+against the method: seed 1 44.65 and 48.83 (+4.18), seed 2 43.68 and
+48.37 (+4.69); with seed 0, mean 43.63 and 48.65, gain 5.02 (p 1.1e-5
+or lower in each seed). The worker goes on with `bird_more/sft_5`
+(about 3 h, estimate), then `bird_more/k2_3` (6 to 7 h, estimate).
 
 Queued 2026-12-09 (`fedicl-sql` `783ee784`, pushed): `bird_more/*`,
 after the seed blocks. `bird_more/sft_5`, FedAvg SFT round 5 on the

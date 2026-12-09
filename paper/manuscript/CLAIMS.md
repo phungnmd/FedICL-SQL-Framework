@@ -139,7 +139,9 @@ tables or columns than the gold SQL: BIRD 191 against 136 under EX.
 1. The label needs the gold SQL. The method is not unlabeled or
    self-supervised training, and execution alone does not show that a
    query is right.
-2. One training seed; differences in points; the tests in Table S9.
+2. The two main BIRD rows (FedAvg SFT, the method) have three training
+   seeds (0, 1, 2); every other row one (seed 0). Differences in points;
+   the tests in Table S9.
 3. BIRD numbers are on BIRD dev; no number is held-out.
 4. No EX gain is claimed for the warm-up rounds on Spider, and none for
    the weights of the average.
