@@ -89,3 +89,8 @@ Where a comparison table would simplify wrongly:
 - FL4SP has no preference stage at all. Its "labels" are exact match at evaluation time, so the cells for pairs and loss are "not applicable", not "no".
 - Model size: FL4SP does not print the size of T5-base. ExCoT does not say whether it uses LoRA or full fine-tuning. A size or a "full" entry for either would have no quotation behind it.
 - CodeLutra's reference model changes every iteration (pi_t). ExCoT does not state its reference model. OpenFedLLM's reference model is fixed. A single "reference" column would hold three different kinds of entry.
+
+
+## Fed-SE as a row of Table 1 (added 2026-12-09)
+
+Source: section AI of `02_related_rows.md` (arXiv 2512.08870v2, read in full through a fetch agent). Cells of the row: task, agent environments (BabyAI, WebShop, TextCraft, Maze, Wordle); client supervision, task success of the client's own trajectories (binary, from its local environment); preference pairs, none (failed trajectories are discarded); objective, supervised, maximum likelihood on successful trajectories; reference model, none.

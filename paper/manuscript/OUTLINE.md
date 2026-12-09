@@ -389,13 +389,20 @@ với bài toán, và chỗ của bài giữa chúng.
   một lần: sample, label bằng execution, train với DPO cộng likelihood
   term trên dữ liệu ở một site. Dùng: `tao2024codelutra`,
   `zhai2025excot`, `liu2025cotdpo`, `zhang2025codedpo`,
-  `prasad2025scpo`.
+  `prasad2025scpo`. Từ 2026-12-09 thêm `zhang2024plum` (pair từ việc
+  execute sample của chính policy trên test sinh ra, cho code), một
+  citation với nhiều nhất một vế.
 - 2.4.3 Federated preference optimization. FedDPO train trên preference
   dataset cố định với reference cố định; các bài sau dùng preference
   của người hoặc reward kiểm chứng được cho toán, y khoa, code. Không
   bài nào dùng execution của SQL ở client. Dùng: `ye2024openfedllm`,
   `wu2025fedbiscuit`, `zhu2026fedpdpo`, `jiang2026pfeddpo`,
-  `nayak2026pubswap`, `guo2026fedgrpo`.
+  `nayak2026pubswap`, `guo2026fedgrpo`. Từ 2026-12-09 thêm hai bài
+  federated cho agent, nơi client tự sinh bằng model hiện tại và tự
+  đánh giá: `chen2026fedagent` (rollout trong environment của client,
+  GRPO hoặc PPO) và `chen2025fedse` (chỉ giữ trajectory thành công,
+  maximum likelihood); Table 1 thêm một hàng Fed-SE; 6.3.3 nối hàng
+  "No preference term" với loại supervision của Fed-SE bằng một vế.
 - 2.5.1 Positioning, với Table 1. Table 1 chỉ gồm method federated;
   mỗi ô mô tả method làm gì: task, supervision ở client, preference
   pair lấy từ đâu, objective, reference model. Đặt bài từ thiết kế

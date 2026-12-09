@@ -434,13 +434,21 @@ lacks for the problem, and where the paper sits among them.
   here, once: sample, label by execution, train with DPO plus a
   likelihood term on data at one site. Uses: `tao2024codelutra`,
   `zhai2025excot`, `liu2025cotdpo`, `zhang2025codedpo`,
-  `prasad2025scpo`.
+  `prasad2025scpo`. Since 2026-12-09 also `zhang2024plum` (pairs from
+  executing the policy's own samples against generated tests, for
+  code), a citation with at most one clause.
 - 2.4.3 Federated preference optimization. FedDPO trains on a fixed
   preference dataset with a fixed reference; later works use human
   preferences or verifiable rewards for math, medicine and code. None
   uses execution of SQL at the clients. Uses: `ye2024openfedllm`,
   `wu2025fedbiscuit`, `zhu2026fedpdpo`, `jiang2026pfeddpo`,
-  `nayak2026pubswap`, `guo2026fedgrpo`.
+  `nayak2026pubswap`, `guo2026fedgrpo`. Since 2026-12-09 also two
+  federated works on agents in which a client generates with the
+  current model and judges the outputs itself: `chen2026fedagent`
+  (rollouts in the client's environment, GRPO or PPO) and
+  `chen2025fedse` (successful trajectories only, maximum likelihood);
+  Table 1 gains a row for Fed-SE; 6.3.3 links the row "No preference
+  term" to the kind of supervision of Fed-SE in one clause.
 - 2.5.1 Positioning, with Table 1. Table 1 holds federated methods only;
   each cell describes what the method does: task, supervision at the
   client, where the preference pairs come from, objective, reference

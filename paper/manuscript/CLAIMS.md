@@ -147,8 +147,13 @@ tables or columns than the gold SQL: BIRD 191 against 136 under EX.
    training for Text-to-SQL. Zhang et al. (federated semantic parsing)
    train with SFT; federated DPO (OpenFedLLM) uses fixed preference
    datasets; PubSwap and Fed-GRPO use verifiable rewards for math,
-   medical and code tasks; CodeLutra runs the sample, label and DPO plus
-   likelihood loop at one site. CodeLutra's places are in `AGENTS.md`,
+   medical and code tasks; FedAgent (rollouts of the current policy in
+   each client's environment, GRPO or PPO) and Fed-SE (likelihood on the
+   client's own successful trajectories) are federated work on agent
+   tasks, neither on Text-to-SQL nor on preference pairs (fact rows AH,
+   AI; cited since 2026-12-09); CodeLutra runs the sample, label and DPO
+   plus likelihood loop at one site, and PLUM builds execution-labeled
+   pairs for code from the policy's own samples (fact row AJ). CodeLutra's places are in `AGENTS.md`,
    Writing.
 6. Privacy is that data stay at the client. No claim about differential
    privacy or about what an adapter reveals.
