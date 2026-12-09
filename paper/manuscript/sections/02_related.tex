@@ -13,6 +13,11 @@ outputs into training pairs.
 %% P 2.1.1 2.1.2
 Spider~\cite{yu2018spider} and BIRD~\cite{li2023bird} evaluate
 Text-to-SQL parsers on questions about databases absent from training.
+Schema linking connects terms in the question to the relevant tables
+and columns of an unseen schema. RAT-SQL uses relation-aware
+self-attention to encode the question and schema jointly~\cite{wang2020ratsql},
+and RESDSQL separates schema linking from generation of the SQL
+skeleton~\cite{li2023resdsql}.
 CodeS and OmniSQL fine-tune open language models for this
 task~\cite{li2024codes,li2025omnisql}, and SLM-SQL adapts small language
 models by reinforcement learning with execution rewards~\cite{sheng2025slmsql}.

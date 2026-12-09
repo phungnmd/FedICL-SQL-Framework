@@ -99,18 +99,16 @@ that starts with FedAvg SFT warm-up and renews the pairs and reference
 at each subsequent communication round. The broadcast model supplies
 the samples and common reference for all clients. Warm-up and round-wise
 renewal each improve EX in the corresponding BIRD dev ablation.
-\item \textbf{Accuracy and communication.} After \setting{rounds.total} rounds,
-the EX gain over FedAvg SFT is \fact{seeds.gap.mean} points on BIRD dev,
-averaged over \fact{seeds.n} training seeds, and
-\gap{spider}{fedavg}{4}{k2}{4} points on Spider test. \method{} produces
-about half as many execution errors on both benchmarks. With the same
-warm-up model and the same execution-labeled pairs in the first
-preference round, \method{} exceeds FedDPO by
-\gap{bird}{k2}{4}{feddpo}{4} EX points on BIRD dev and
-\gap{spider}{k2}{4}{feddpo}{4} on Spider test. \method{} also exceeds
-centralized SFT on both benchmarks, and its gain over FedAvg SFT holds
-across client partitions, base models, and Spider evaluation sets.
-\method{} keeps the same upload volume per round as FedAvg SFT.
+\item \textbf{Empirical evaluation.} At the same number of rounds,
+\method{} improves EX over FedAvg SFT by \fact{seeds.gap.mean} points on
+BIRD dev, averaged over \fact{seeds.n} training seeds, and by
+\gap{spider}{fedavg}{4}{k2}{4} points on Spider test. On both benchmarks,
+it roughly halves execution errors relative to FedAvg SFT and achieves
+higher EX than centralized SFT and FedDPO, which uses fixed
+execution-labeled pairs.
+\method{} maintains its gains over FedAvg SFT across client partitions,
+base models, and Spider evaluation sets while matching the baseline's
+per-round upload volume.
 \end{itemize}
 
 %% P 1.6
