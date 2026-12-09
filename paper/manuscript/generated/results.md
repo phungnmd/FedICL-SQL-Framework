@@ -42,9 +42,7 @@ Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn củ
 
 ### Còn chờ
 
-- `k2` sau 4 round, seed 2: BIRD dev
-
-Khi một row về: `make numbers` (file này và tab Kết quả tự cập nhật), rồi đọc lại claim của nó trong `CLAIMS.md`.
+Không có row nào chờ.
 
 ## 1. Các line
 
@@ -391,7 +389,7 @@ BIRD dev, sau 4 round; Δ là method trừ FedAvg SFT của cùng seed. Seed 1 v
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | 0 | 42.57 | 48.76 | +6.19 | 153 | 58 | 4.6e-11 |
 | 1 | 44.65 | 48.83 | +4.18 | 136 | 72 | 1.1e-5 |
-| 2 | 43.68 | -- | -- | -- | -- | -- |
+| 2 | 43.68 | 48.37 | +4.69 | 151 | 79 | 2.4e-6 |
 
 ## 10. Label và pair theo client
 

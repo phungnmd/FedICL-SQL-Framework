@@ -4,6 +4,23 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-09: seed 2 of the two main BIRD rows
+
+- The method after 4 rounds, seed 2: BIRD dev 48.37, 122 execution
+  errors (`fedicl-sql` `9a50127c`); FedAvg SFT round 4, seed 2: 43.68,
+  268 errors (`40878258`). Delta +4.69, exact McNemar p = 2.4e-6.
+- Three seeds (0, 1, 2), BIRD dev after 4 rounds: FedAvg SFT 42.57,
+  44.65, 43.68 (mean 43.63, sd 1.04); the method 48.76, 48.83, 48.37
+  (mean 48.65, sd 0.25); delta +6.19, +4.18, +4.69 (mean +5.02). Seed 0
+  gives the largest delta of the three; the spread comes from the
+  baseline. Execution errors: 268 to 128, 247 to 138, 268 to 122.
+- By round (SFT r2, r3, r4; method r3, r4): seed 1 42.89, 44.39, 44.65;
+  46.48, 48.83. Seed 2 43.02, 44.00, 43.68; 46.41, 48.37. Each
+  preference round adds 2.0 to 2.5 points in every seed; FedAvg SFT
+  moves at most 0.26 after round 3.
+- Not decided: how the paper prints the seeds (advisor asked in
+  `MENTOR_FEEDBACK_V1.md`, question 2).
+
 ## 2026-12-09: CodeLutra read again against what the paper and notes say
 
 - Read: the LaTeX of 2411.05199 (main text) and the v3 HTML appendix.
