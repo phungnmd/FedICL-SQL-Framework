@@ -82,6 +82,16 @@ and the reserve items the owner approved; details in `LAB_LOG.md`. The
 statements still to be completed and the author block will add a few
 lines.
 
+Trim of 2026-12-09 (owner): 24 to 23 pages (22.5 by lines), Supplementary
+12 pages. Fig. 4 removed; the execution errors of every main row are
+the last column of Table 2. Section 2 keeps only the properties the
+argument uses. In Section 6 the details the Supplementary already has
+(gain by database, the subquery example, the error split of the NLL
+term, how the FedAvg SFT time is obtained) leave the main paper; a few
+repeated sentences in 4.5, 5.2, 5.4 and the caption of Fig. 2. Not
+touched: the Introduction, the equations, the RQ list, Sections 7 and
+8. Details in `LAB_LOG.md`.
+
 Every section opens with a short lead-in paragraph before its first
 subsection.
 
@@ -745,7 +755,7 @@ earlier steps listed numbers, and the text read as tables read aloud.
   preference round adds more than one more SFT round (BIRD +3.52
   against +0.98; the Spider values are in Table S6, a pointer in
   parentheses that does not end the paragraph). Uses A2, A4.
-- 6.1.4 Which errors change, with the column Exec. errors of Table 2 (since the trim of 2026-12-09, which took the paper from 24 to 23 pages; see `LAB_LOG.md`). Execution errors fall by about
+- 6.1.4 Which errors change, with the column Exec. errors of Table 2. Execution errors fall by about
   half (268 to 128 on BIRD dev, 173 to 84 on Spider test). Incorrect
   results do not fall: one clause, pointing to Fig. S2; this is the
   only place of the paper that says so. The paragraph ends on the
