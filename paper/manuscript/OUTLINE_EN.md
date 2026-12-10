@@ -939,7 +939,7 @@ How each RQ is answered.
   non-IID data. Every partition, IID included, gives each database to
   one client, so the clients' schemas are always disjoint; 5.2.2 says
   so.
-  Proposed (2026-12-11, awaiting the owner with this revision): 6.2
+  Added (approved by the owner, 2026-12-11): 6.2
   gains a step on the mechanism, from the agreement table already
   generated (`tab_agreement_main`, mean cosine between the client
   updates). In the first preference round on BIRD the client updates
@@ -947,8 +947,7 @@ How each RQ is answered.
   FedAvg SFT at the same round is 0.01, SFT at the preference settings
   0.09 and NLL alone 0.08; the second preference round is 0.05. Clients
   with disjoint schemas still pull the model one way when they learn
-  from execution labels. The "not in the paper" line for this table in
-  the revision above is replaced if the owner approves.
+  from execution labels.
 - RQ3. Two parts. Communication: clients train and send the adapter
   alone, 18.5 million of 1.54 billion parameters, 73.9 MB against
   3,087.4 MB for the full model per upload; the upload equals that of
@@ -959,16 +958,23 @@ How each RQ is answered.
   exchanging the full model, and every baseline has it; the paper does
   not say that the method reduces computation against FedAvg SFT. The
   communication numbers enter the cost table.
-  Proposed (2026-12-11, awaiting the owner with this revision): 6.3
+  Added (approved by the owner, 2026-12-11): 6.3
   gains accuracy by cost, from the results by round: EX against the
   cumulative upload in MB and against GPU time (on BIRD dev the method
   reaches 46.22 after 3 rounds of uploads, FedAvg SFT is 42.96 after
   5). The computation part of LoRA against full fine-tuning takes its
   measured numbers from R10.
 - RQ4. The ablation table is arranged by the advisor's three
-  components, its rows unchanged. Client-side execution feedback:
-  FedAvg SFT at the preference-round settings. Preference construction:
-  warm-up (a question needs a correct sample to give a pair), the
+  components, its rows unchanged. Client-side execution feedback and
+  the preference term are read as a ladder (approved by the owner,
+  2026-12-11), each step adding one thing to the step before at the
+  same training settings: FedAvg SFT at the preference-round settings
+  (43.09 BIRD dev, 75.08 Spider test); plus execution labels, NLL on
+  correct samples only (45.24, +2.15; 76.94, +1.86); plus the
+  preference term, the method (48.76, +3.52; 78.20, +1.26). On BIRD
+  dev the execution errors stay level at the middle step (228 and 228)
+  and fall only with the preference term (128). The other rows of
+  preference construction: warm-up (a question needs a correct sample to give a pair), the
   preference term, the NLL term, renewal of pairs and reference,
   FedDPO. Federated aggregation: the preference rounds at one site (the
   BIRD cell waits for R6), local SFT against FedAvg SFT, and the
@@ -989,6 +995,11 @@ Changes by section.
 | 7 Discussion | 7.4 stays one paragraph of scope and future work; future work may name federated reinforcement learning with an execution reward (the advisor lists it as an extension; the line "No federated GRPO" under Must keep is relaxed for this one clause) | 5 (Limitations, Potential extensions) |
 | 8 Conclusion | none | 5 |
 
+Two "Not stated" lines among the rules of 6 and 7 are relaxed for
+exactly the two things this revision adds: agreement between client
+updates (6.2) and alternative aggregation weights (6.4). The rest of
+those lines stays.
+
 Floats are renumbered by first mention: the base models and the Spider
 sets are cited in 6.1; the partitions and the per-client table in 6.2;
 the cost table (with the communication numbers) comes before the
@@ -1000,7 +1011,7 @@ Not taken from the advisor's outline, with the reason.
 |---|---|
 | "execution environments" in the research problem | The paper runs SQLite only and every client can run the queries; the outline itself lists SQL dialects under Limitations |
 | Research Gap 4: naive aggregation cannot handle client-specific preference distributions | The measurements do not support it: other aggregation weights move EX by at most 0.20 and 0.52 points; FedProx SFT is 0.19 above FedAvg SFT. The paper uses FedAvg by pair count |
-| The objective "reduce communication and computational overhead" and the closing "improvements in computational efficiency", said of the method | The method costs more computation than FedAvg SFT (cost table). The reduction is that of LoRA against the full model; RQ3 is answered in two parts as above |
+| The objective "reduce communication and computational overhead through parameter-efficient fine-tuning" and the closing "improvements in computational efficiency", if read as the method reducing computation against FedAvg SFT | Taken as worded: the saving is that of LoRA against full fine-tuning, measured by R10. Not written as the method reducing computation against FedAvg SFT: the method costs more (cost table) |
 | RQ2 read as "the method handles non-IID data" | FedAvg SFT does not fall under the skew as built; the conclusion is a stable gain and the effect of the number of clients |
 | Challenges, gaps, objectives, limitations, extensions as lists; limitations and extensions in the Conclusion | The federated papers of CMC write prose and fold limits into the discussion; the paper keeps one paragraph in 7.4 |
 | "Additional computational cost" among the Limitations | Cost has its own place in 6.3; 7.4 does not repeat it |

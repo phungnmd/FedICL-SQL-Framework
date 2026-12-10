@@ -847,10 +847,10 @@ reinforcement learning vào hướng mở rộng). Các line `bird_grpo`,
 baseline và Table 2 không thêm hàng.
 
 Không đưa vào bài (giữ ở notes cho rebuttal): bảng execution filter
-(`tab_filter`); bảng độ đồng thuận giữa client update
-(`tab_agreement_main`, sinh sẵn; chỉ dùng nếu R6 không cho kết quả
-gần); câu về cách chọn số warm-up round; FedPref (fact row AM và entry
+(`tab_filter`); câu về cách chọn số warm-up round; FedPref (fact row AM và entry
 bib có sẵn), FedTOPS, vision paper về reference reset, FedDePO.
+Bảng độ đồng thuận giữa client update (`tab_agreement_main`) vào 6.2
+từ 2026-12-11 (lượt sửa bốn RQ bên dưới).
 
 ### Lượt sửa ngày 2026-12-10: bốn RQ của thầy
 
@@ -897,15 +897,14 @@ Mỗi RQ được trả lời thế nào.
   46.74). Bài không viết rằng method khắc phục non-IID. Mọi partition,
   kể cả IID, giao mỗi database cho một client, nên schema của các
   client luôn rời nhau; 5.2.2 nói rõ điều này.
-  Đề xuất (2026-12-11, chờ owner duyệt cùng lượt này): 6.2 thêm một
+  Thêm (owner duyệt, 2026-12-11): 6.2 thêm một
   bước về cơ chế, từ bảng agreement đã sinh sẵn (`tab_agreement_main`,
   mean cosine giữa các client update). Ở preference round đầu trên BIRD
   các client update đồng hướng (0.31; 0.27 đến 0.35 qua chín setup),
   trong khi FedAvg SFT ở cùng round là 0.01, SFT ở setting của
   preference round 0.09, chỉ NLL 0.08; preference round thứ hai 0.05.
   Client có schema rời nhau vẫn kéo model về một hướng khi học từ
-  execution label. Dòng "không đưa vào bài" của bảng này ở lượt trên
-  được thay nếu owner duyệt.
+  execution label.
 - RQ3. Hai phần. Communication: client chỉ train và gửi adapter, 18.5
   triệu trên 1.54 tỉ parameter, 73.9 MB so với 3,087.4 MB của full
   model mỗi lượt upload; lượng upload bằng FedAvg SFT. Computation:
@@ -915,14 +914,21 @@ Mỗi RQ được trả lời thế nào.
   của LoRA so với trao đổi cả model và mọi baseline cũng có; bài không
   viết rằng method giảm computation so với FedAvg SFT. Các số
   communication vào Table 7 thay vì chỉ nằm trong câu.
-  Đề xuất (2026-12-11, chờ owner duyệt cùng lượt này): 6.3 thêm
+  Thêm (owner duyệt, 2026-12-11): 6.3 thêm
   accuracy theo cost, từ số theo round đã có: EX theo MB upload cộng
   dồn và theo GPU time (trên BIRD dev method đạt 46.22 sau 3 round
   upload, FedAvg SFT sau 5 round là 42.96). Vế computation của LoRA so
   với full fine-tuning lấy số đo từ R10.
 - RQ4. Table 6 xếp theo ba thành phần của thầy, các hàng giữ nguyên.
-  Client-side execution feedback: hàng FedAvg SFT ở setting của
-  preference round. Preference construction: warm-up (câu hỏi cần
+  Client-side execution feedback và preference term đọc thành bậc
+  thang (owner duyệt, 2026-12-11), mỗi bậc thêm một thứ vào bậc
+  trước ở cùng setting training: FedAvg SFT ở setting của preference
+  round (43.09 BIRD dev, 75.08 Spider test); thêm execution label,
+  chỉ NLL trên sample correct (45.24, +2.15; 76.94, +1.86); thêm
+  preference term, tức method (48.76, +3.52; 78.20, +1.26). Trên BIRD
+  dev execution error đứng yên ở bậc giữa (228 và 228) và chỉ giảm
+  khi có preference term (128). Các hàng còn lại của preference
+  construction: warm-up (câu hỏi cần
   sample correct mới có pair), preference term, NLL term, làm mới pair
   và reference, FedDPO. Federated aggregation: preference round tại một
   site (ô BIRD chờ R6), local SFT so với FedAvg SFT, và trọng số
@@ -943,6 +949,11 @@ Mỗi RQ được trả lời thế nào.
 | 7 Discussion | 7.4 giữ một đoạn phạm vi và future work; future work có thể nêu federated reinforcement learning với execution reward (thầy xếp nó vào hướng mở rộng; dòng "Không nêu federated GRPO" ở Phải giữ được nới cho đúng một vế này) | 5 (Limitations, Potential extensions) |
 | 8 Conclusion | không đổi | 5 |
 
+Hai dòng "Không nêu" ở phần Phải giữ của 6 và 7 được nới cho đúng
+hai thứ lượt này thêm: độ đồng thuận giữa client update (6.2) và
+trọng số aggregation khác (6.4). Các mục còn lại của hai dòng đó giữ
+nguyên.
+
 Floats đánh số lại theo thứ tự nhắc lần đầu: Table 3 (khối phải, base
 model) và Table 5 hiện có (tập Spider) được nhắc ở 6.1; Table 3 (khối
 trái, partition) và Table 4 (theo client) ở 6.2; Table 7 hiện có (cost,
@@ -955,7 +966,7 @@ Không lấy từ outline của thầy, kèm lý do.
 |---|---|
 | Cụm "execution environments" trong research problem | Bài chỉ chạy SQLite và mọi client đều chạy được query; chính outline xếp khác biệt SQL dialect vào Limitations |
 | Research Gap 4: naive aggregation không xử lý được khác biệt preference distribution giữa client | Số đo không ủng hộ: đổi trọng số aggregation dịch EX tối đa 0.20 và 0.52 điểm; FedProx SFT hơn FedAvg SFT 0.19 điểm. Bài dùng FedAvg theo số pair |
-| Objective "reduce communication and computational overhead" và câu kết "improvements in computational efficiency" nói về method | Method tốn thêm computation so với FedAvg SFT (Table 7). Mức giảm là của LoRA so với full model; RQ3 trả lời hai phần như trên |
+| Objective "reduce communication and computational overhead through parameter-efficient fine-tuning" và câu kết "improvements in computational efficiency", nếu hiểu là method giảm computation so với FedAvg SFT | Lấy đúng như lời: mức giảm là của LoRA so với full fine-tuning, có số đo từ R10. Không viết thành method giảm computation so với FedAvg SFT: method tốn thêm (Table 7) |
 | RQ2 hiểu như "method xử lý được non-IID" | FedAvg SFT không giảm dưới skew đã dựng; kết luận là gain ổn định và tác động của số client |
 | Challenges, gaps, objectives, limitations, extensions dạng list; limitations và extensions ở Conclusion | Các bài federated của CMC viết thành văn và gộp giới hạn vào discussion; bài giữ một đoạn ở 7.4 |
 | "Additional computational cost" trong Limitations | Cost có chỗ riêng ở 6.3; 7.4 không nhắc lại |
