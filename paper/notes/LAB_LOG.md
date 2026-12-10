@@ -21,6 +21,14 @@ BIRD dev, seed 0, paired McNemar (exact) on the 1,534 questions.
 - A third preference round adds nothing (-0.33): two preference rounds
   after two warm-up rounds stay the method's setting. Execution errors
   259 (FedAvg SFT round 5) and 129 (method, 5 rounds).
+- Why the third round adds nothing, from the pair stats of the five
+  clients (preference rounds 1, 2, 3 on their training questions):
+  samples with an execution error 33.5%, 7.5%, 6.9%; questions with
+  mixed samples 62.3%, 37.5%, 28.1%; all wrong 28.6%, 25.8%, 26.0%;
+  pairs 11,754, 7,066, 5,294, with an execution error on the rejected
+  side 6,616, 1,788, 1,580. The error signal is used up after the
+  second round and the questions the model never solves give no pair.
+  On BIRD dev the execution errors stay at 128 and 129.
 - FedAvg SFT round 5 training: 10,237 s, peak reserved 20,313 MB
   (19.84 GiB).
 - The queue is finished: `bird_more` was its last open line (the
