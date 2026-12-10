@@ -118,6 +118,19 @@ database goes whole to one client. `clients.csv` and `meta.json` of each partiti
 in `data_manifest/` list the databases, questions and difficulty levels per client
 without rebuilding anything.
 
+## Prompt and chat template
+
+One prompt serves training, sampling and evaluation. `fedls_sql/prompts/builder.py`
+builds it: the schema as `CREATE TABLE` statements (with three example rows per
+table on Spider, `--schema-style ddl_rows`; without rows on BIRD, `ddl`, rendered by
+`fedls_sql/data/spider.py`), the BIRD evidence as an external-knowledge line, the
+question, and the instruction to output only the final SQL query. The prompt is
+the single user message of the model's own chat template, applied with
+`tokenizer.apply_chat_template` (`fedls_sql/models/student.py`,
+`fedls_sql/training/dataset.py`); for Qwen2.5-Coder this template adds its default
+system message. The training target is the gold SQL followed by the end-of-turn
+token. Figure S1 of the extended results shows one full prompt per benchmark.
+
 ## Running the experiments
 
 Every command runs from the repository root, writes adapters under `artifacts/`
