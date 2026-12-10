@@ -49,6 +49,10 @@ Bản hiện tại.
   (mục 5).
 - Tag `v3` là checkpoint 20 trang trước đợt viết lại văn; văn của mọi
   section đã viết lại sau tag đó.
+- Tag `v4` là checkpoint đã gửi thầy: commit `3f2d05c` (tối 2026-12-09),
+  21 trang; PDF đã gửi là `build/FedExec-SQL_v2.pdf`. Sau tag đó bài có
+  thêm: round thứ năm của FedAvg SFT trên BIRD (sáng 2026-12-10), Table
+  4 theo client và contribution 2 viết lại.
 - Còn phải hoàn thành: bốn statement đang ghi "To be completed." và
   author block là placeholder (mục 6).
 - History: `paper/notes/LAB_LOG.md`.

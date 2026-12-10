@@ -4,6 +4,16 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-10: tag `v4`, the checkpoint sent to the advisor
+
+Annotated tag `v4` on `3f2d05c` (2026-12-09 21:01), local like `v1` to
+`v3`: the text of the evening of 2026-12-09, before this morning's
+changes (`26255ee`, `9c63a5b`: the fifth FedAvg SFT round on BIRD) and
+before the revision R1 to R3. Checked: the PDF built from the tag in a
+scratch copy equals `build/FedExec-SQL_v2.pdf` (the file sent, written
+2026-12-09 21:01) in its text, except the date in the page header; 21
+pages.
+
 ## 2026-12-10: arm `grpo` written and queued; what the revision of the paper takes
 
 - Code (`fedicl-sql` `5d77789a`, `2bfd15c0`, `a25a06c0`, `ab9fce6d`,
