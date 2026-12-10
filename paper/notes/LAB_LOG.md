@@ -4,6 +4,37 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-10: scan of the literature for the "first" claim (last scan 2026-11-27)
+
+One agent, about 24 web searches, 12 arXiv API queries, 30 OpenReview
+searches and 7 OpenAlex queries, 2023 to December 2026. Google Scholar,
+the Semantic Scholar API, DBLP and the OpenReview full texts were
+blocked. Not read again by this session: every row below needs a fact
+row before the paper cites it.
+
+- The claim holds: no work found trains a federated Text-to-SQL model
+  on execution of model samples at the clients. FL4SP stays the only
+  federated Text-to-SQL training paper. The sentence keeps
+  "Text-to-SQL", "execution" and "to our knowledge".
+- New works, none in `LITERATURE.md`:
+
+| Work | What it does | For the paper |
+|---|---|---|
+| FedPref (arXiv 2608.16971, MICCAI workshop; read in full) | radiology report extraction; candidates from four frozen teachers, ranked at each site against its gold annotation, pairs built once; round 0 SFT, rounds 1 to 3 DPO against a fixed reference; pair-count-weighted FedAvg of LoRA | cite in 2.4.3; "federated DPO with pairs labelled at the clients", "SFT round before DPO rounds" and "pair-count weights" each have this precedent |
+| FedDePO (OpenReview WRvZw0bpxA, ICLR 2027 submission, desk rejected; abstract only) | federated online preference optimization on freshly sampled responses, labels from judges | notes only; "first federated online DPO" is not true |
+| FedTOPS (arXiv 2609.32573; read in part) | clients sample rollouts from the round's model every round, KL to a fixed teacher | cite as on-policy sampling at clients |
+| Vision paper (arXiv 2611.05841, IEEE BigData 2026) | names "reference drift" in federated DPO, to be met by "synchronized reference resets" | cite if the text motivates the reference of the round |
+| Survey of FL for LLMs (CMC 88(2), 2026, doi 10.32604/cmc.2026.079321) | review, no Text-to-SQL | cite: the target journal |
+
+- Reading (this session): each single part of contribution 2 (an SFT
+  round first, pairs labelled at the clients, pair-count weights, the
+  reference reset each round, sampling from the round's model at the
+  clients) now has a federated precedent outside Text-to-SQL. The
+  contribution stands on what the paper measures on Text-to-SQL with
+  execution, which is where the rewrite of contribution 2 was already
+  going (one-site comparison, tables by client and of update
+  agreement).
+
 ## 2026-12-10: the form of the federated execution-reward baseline (arm `grpo`, being implemented)
 
 Sources, read twice by separate agents from the arXiv HTML (the
