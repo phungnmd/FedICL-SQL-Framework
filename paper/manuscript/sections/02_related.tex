@@ -55,8 +55,9 @@ departures from the global model through a proximal
 penalty~\cite{li2020fedprox}, and FedCO addresses label skew in federated
 image classification under Dirichlet partitions~\cite{wu2026fedco}.
 
-Federated fine-tuning of language models also raises the question of how
-many parameters clients need to update and exchange. OpenFedLLM uses
+In federated learning with large language models, which Jiang et al.\
+survey~\cite{jiang2026fedllmsurvey}, fine-tuning also raises the question
+of how many parameters clients need to update and exchange. OpenFedLLM uses
 LoRA~\cite{hu2022lora} so that clients train and exchange only adapters,
 and it includes FedDPO for value alignment~\cite{ye2024openfedllm}. LESFT
 uses LoRA in a split federated architecture for small Qwen2.5

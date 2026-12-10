@@ -100,8 +100,9 @@ this source of supervision.
 \item \textbf{Federated preference rounds.} We design a federated schedule
 that starts with FedAvg SFT warm-up and renews the pairs and reference
 at each subsequent communication round. The broadcast model supplies
-the samples and common reference for all clients. Warm-up and round-wise
-renewal each improve EX in the corresponding BIRD dev ablation.
+the samples and common reference for all clients. At every client in
+the main BIRD and Spider partitions, samples drawn from the global model
+improve from one preference round to the next.
 \item \textbf{Empirical evaluation.} At the same number of rounds,
 \method{} improves EX over FedAvg SFT by \fact{seeds.gap.mean} points on
 BIRD dev, averaged over \fact{seeds.n} training seeds, and by

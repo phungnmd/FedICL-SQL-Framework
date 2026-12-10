@@ -97,14 +97,30 @@ $\Delta$ gives the EX of \method{} minus that of FedAvg SFT in points.}\label{ta
 \input{generated/tab_models}
 \end{table}
 
-%% P 6.2.1 6.2.2
+\begin{table}[!ht]
+\centering
+\caption{Training questions, preference pairs, and sample outcomes by
+client in the main partitions. The round columns cover the first and
+second preference rounds after warm-up. Each client draws $N$ outputs
+per local training question from the global model broadcast at the start
+of the round. The percentages use all samples drawn by the client in
+that round and the execution labels in Section~\ref{sec:labeling}.}\label{tab:clients}
+\footnotesize
+\input{generated/tab_clients_main}
+\end{table}
+
+%% P 6.2.1
 \method{} improves on FedAvg SFT across all four BIRD training
 partitions. Gains on BIRD dev range from \gap{bird}{fedavg_a05}{4}{k2_a05}{4}
 to \gap{bird}{fedavg}{4}{k2}{4} EX points across the IID and Dirichlet
-partitions (Table~\ref{tab:federated}, left). On local training questions,
-every client in the main BIRD and Spider partitions draws a higher
-share of correct samples and a lower share of samples with execution
-errors in the second preference round than in the first.
+partitions (Table~\ref{tab:federated}, left).
+
+%% P 6.2.2
+Every client in the main BIRD and Spider partitions draws a higher share
+of correct samples and a lower share with execution errors in the second
+preference round than in the first (Table~\ref{tab:clients}). The shared
+model improves on local training questions across clients with widely
+different training set sizes and numbers of preference pairs.
 
 %% P 6.2.3
 The gain on Spider test persists with both alternative base models
