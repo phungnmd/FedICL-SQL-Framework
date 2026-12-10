@@ -1,0 +1,19 @@
+# Python and tooling
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.env
+
+# Downloaded benchmarks and the files rebuilt from them (scripts/rebuild_data.py)
+/data/raw/
+/processed_data/
+
+# Model cache, adapters, checkpoints, sampling and evaluation working files
+/.model_cache/
+/artifacts/
+*.safetensors
+*.pt
+*.bin
