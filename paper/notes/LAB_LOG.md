@@ -4,6 +4,40 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-10: the folder of the public code repository (`release/FedExec-SQL/`, ignored by the outer Git)
+
+Built by one agent from `fedicl-sql` `26a596c5` with
+`paper/notes/tools/export_release.py` (outer `7542906`, with
+`release_code.patch` and `release_template/`); its own Git, one commit
+(`614237e`), no remote, nothing pushed.
+
+- 1,086 files, 39 MB: the package `fedls_sql` and the four entry
+  points with what the paper does not report cut out (teacher and
+  server stages, FedNTD, strict labels, the generated suite, SynSQL,
+  Spider-DK, probes, filter, queue tools), `COMMANDS.md` (the commands
+  of each paper line, generated from the queue files, 192 distinct),
+  `paper_results/` (the 75 rows of the paper with configs, metrics and
+  predictions without question, gold SQL or prompt, and their
+  lineage), `data_manifest/` (partitions as identifiers and hashes; a
+  script downloads and rebuilds the data and checks it), the extended
+  results PDF, README.
+- Checked by this session: 398 tests pass and 1 is skipped with the
+  README's own command in the folder's environment; a grep for names,
+  home and server paths, e-mail addresses, lab files and tool names
+  over the tracked files finds nothing; the working tree is clean.
+  Read from the agent's report, not repeated here: the rebuilt data
+  match the committed files, the paired tests reproduce the eleven
+  adjusted p of the table of tests, and the Spider dev TS of the two
+  main rows.
+- Open, the owner's: license; repository name and address, authors
+  and DOI (placeholders); whether to ship the partition CSVs
+  themselves (Spider and BIRD are CC BY-SA 4.0), the table-building
+  code, the lab names of arms and roots.
+- To do before it is published: export again after the GRPO arm and
+  the BIRD one-site row (the script stops on the two new files until
+  they are classified); the extended results PDF still says FedAvg SFT
+  has a fifth round on Spider test only.
+
 ## 2026-12-10: tag `v4`, the checkpoint sent to the advisor
 
 Annotated tag `v4` on `3f2d05c` (2026-12-09 21:01), local like `v1` to
