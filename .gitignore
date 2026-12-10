@@ -41,3 +41,6 @@ __pycache__/
 
 # Reference PDFs of CMC papers (local reading only)
 /cmc-papers/
+
+# The public code release, built by paper/notes/tools/export_release.py (its own Git repository)
+/release/
