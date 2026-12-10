@@ -1,5 +1,7 @@
 # Feedback của mentor cho bản v1 và cách xử lý
 
+> **Bản ghi của một phiên bản cũ.** File này mô tả feedback của advisor cho bản v1 (19 trang, 2026-12-02) và cách xử lý đã chọn lúc đó. Đây là bản ghi, không cập nhật theo bài: các nhận định về bài trong file (số trang, section, bảng, Supplementary, câu trích) có thể không còn đúng. Trạng thái hiện tại của bài: `paper/manuscript/OUTLINE.md`, mục 1.
+
 Bản v1: `paper/manuscript/build/main.pdf` (19 trang, 2026-12-02).
 Tài liệu mentor gửi: `mentor-guideline-feedback/` (1-Outline,
 2-Illustration, 3-Problem Formulation, 4-bài IEEE Access làm mẫu văn

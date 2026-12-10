@@ -1,5 +1,11 @@
 # Đề xuất sửa dàn ý FedExec-SQL v2
 
+> Ghi chú (2026-12-09): file này là bản ghi một đề xuất làm trước bản bài
+> hiện tại (trước các đợt cắt và viết lại văn ngày 2026-12-09). Nó không
+> mô tả bài như bây giờ: các section, float và số liệu nó nhắc có thể đã
+> đổi hoặc đã bỏ. Trạng thái hiện tại của bài nằm ở `OUTLINE.md`, mục 1,
+> và ở chính các file `sections/*.tex`.
+
 Giữ cấu trúc tám section và thứ tự bốn research question. Results dẫn bằng gain trên BIRD dev và Spider test, đặt heterogeneity lên đầu RQ2, rồi dùng ablation để giải thích vai trò của preference term, warm-up và việc làm mới pair cùng reference. Giữ phân tích loại lỗi và đối chiếu EX với TS trong bài chính. Các mục dưới đây là nội dung đề xuất để duyệt trước khi cập nhật [OUTLINE.md](OUTLINE.md).
 
 ## 1. Mục tiêu EX trong Problem formulation §3.1.3

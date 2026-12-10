@@ -60,27 +60,30 @@ The two closest papers:
 
 ## 3. What this means for our paper
 
-Already at the level of what both publish:
+What the paper has now (manuscript of 2026-12-09, 21 pages, 45
+references, no Supplementary Materials), against what the read papers
+publish:
 
-- Spider test and BIRD dev with execution accuracy.
-- One seed with per-question McNemar tests: the protocol of GradeSQL,
-  and more than any CMC paper read reports.
-- A gain of 3.3 to 3.5 EX over the federated baseline at equal rounds.
-- An ablation per part of the method.
-- A non-IID split (alpha 0.1), privacy as data isolation.
+- Spider test and BIRD dev with execution accuracy, and test-suite
+  accuracy on Spider dev, Spider-Syn and Spider-Realistic (Table 4).
+- Per-question exact McNemar tests with the Holm correction (GradeSQL
+  corrects with Bonferroni); three training seeds for the main BIRD dev
+  comparison (Table 2), one seed elsewhere.
+- A gain over FedAvg SFT at equal rounds of 5.02 EX on BIRD dev (mean
+  of three seeds) and 3.49 on Spider test.
+- An ablation per part of the method (Table 5).
+- Three base models on Spider test (Table 3, right); every CMC
+  language-model paper has 3 or more, LESFT three Qwen2.5 sizes.
+- A cost and communication table (Table 6), as all federated papers
+  read have.
+- Four BIRD partitions: alpha 0.1 and 0.5, IID, 5 and 10 clients
+  (Table 3, left); all CMC federated papers vary one such factor.
+- Baselines: local SFT, centralized SFT, FedAvg SFT, FedProx SFT and
+  FedDPO (Table 2), against the 4 of LESFT.
+- Privacy as data isolation.
 
-Not there yet, by how often the read papers have it:
-
-1. More than one model. Every CMC language-model paper has 3 or more;
-   LESFT uses three Qwen2.5 sizes. At JIIS it is common but not general.
-2. A cost or communication table (all federated papers read).
-3. One federated factor varied: number of clients or alpha (all CMC
-   federated papers; no evidence either way at JIIS).
-4. Baselines: 2 federated ones now. Centralized SFT (queued) and a
-   local-only line would give 4, the count of LESFT.
-5. A correction for multiple comparisons where several McNemar tests are
-   printed (GradeSQL).
-6. For JIIS: a limitations part and released code and predictions.
+Still open, for JIIS only: a limitations part and released code and
+predictions (the CMC paper has one scope paragraph in the Discussion).
 
 Not needed by this evidence: standard deviations, differential privacy.
 
@@ -89,8 +92,8 @@ four JIIS full texts report the mean of 5 runs. A McNemar test measures
 the test questions, not the difference between two training runs.
 Since 2026-11-28 (owner) every row keeps one training seed. Since
 2026-12-01 (owner) the two main rows on BIRD run two more training
-seeds (queued; `RESEARCH_STATE.md`, section 3.4); the journal does not
-require them.
+seeds (run; the paper prints their means in Table 2); the journal does
+not require them.
 
 Federated papers at JIIS, by title (Crossref, title search for
 "federated" in ISSN 1573-7675, 2026-11-25): six from 2024 to 2026, four
@@ -180,8 +183,10 @@ figure; a discussion of 70 to 600 words with the limitations folded in
 (none has a limitations section); a conclusion of 55 to 480 words; one
 appendix of about 120 words in the four, no supplementary file. A page
 of a published paper holds 370 to 490 words on average, floats
-included; our build holds about 475, so its page count is a fair
-measure of the published one.
+included; our build held about 475 when measured (2026-11-28), so its
+page count is a fair measure of the published one. The build of
+2026-12-09 has 21 pages with 45 references and no Supplementary
+Materials.
 
 The fee page (https://www.techscience.com/cmc/info/article_charge)
 says "within 15 pages" and "an additional mandatory page charge of 100

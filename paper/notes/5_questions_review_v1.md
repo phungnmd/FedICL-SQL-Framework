@@ -1,5 +1,7 @@
 # 5-Questions CMC Review (v1)
 
+> **Bản ghi của một phiên bản cũ.** File này mô tả bản PDF 20 trang ngày 2026-12-09, trước các sửa của commit `8fa78dc` và trước lượt viết lại văn sau tag `v3`. Đây là bản ghi, không cập nhật theo bài: các nhận định về bài trong file (số trang, section, bảng, Supplementary, câu trích) có thể không còn đúng. Trạng thái hiện tại của bài: `paper/manuscript/OUTLINE.md`, mục 1.
+
 - **Manuscript:** *FedExec-SQL: A Federated Learning Framework for Text-to-SQL with Preference Optimization from Client-Side Execution*
 - **Source reviewed:** `paper/manuscript/build/main.pdf` (Version December 9, 2026, 20 pages; blind review based strictly on `main.pdf`)
 - **Target journal:** *Computers, Materials & Continua* (CMC), Tech Science Press

@@ -389,6 +389,11 @@ Version read: the journal's HTML full text, https://www.techscience.com/cmc/v89n
 
 ## Points for the editor
 
+Use of these rows in the present paper (text of 2026-12-09):
+
+- RAT-SQL (X) and RESDSQL (Z) are cited again, in 2.1, for schema linking only (RAT-SQL encodes question and schema jointly with relation-aware self-attention; RESDSQL separates schema linking from generation of the SQL skeleton). RESDSQL's execution-guided selector (Z, statement 2) is not mentioned in the paper.
+- PICARD (Y), DIN-SQL (AA), execution-guided decoding of Wang et al. 2018 (AB), MBR-EXEC (AC) and RLHF in InstructGPT (AE) are not cited. Their rows and the points on them below stay for a reviewer.
+
 Statements that were wrong or imprecise:
 
 - I.1: CodeLutra's DPO-only ablation is on Spider and DS-1000, not BIRD (Table 2: 17.2 vs 76.6 on Spider, 12.4 vs 48.6 on DS-1000). The paper writes the 59.4-point drop as "↓59.4%".

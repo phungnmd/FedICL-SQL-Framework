@@ -1,5 +1,7 @@
 # Citation audit, 2026-12-01
 
+> **Record of an earlier version.** This file describes the manuscript of 2026-12-01 (42 cited entries, main text and a supplement). It is a record and is not updated: its statements about the paper (pages, sections, tables, Supplementary Materials, quoted sentences) may no longer hold. The present state of the paper is in `paper/manuscript/OUTLINE.md`, section 1.
+
 Scope: the 42 entries of `paper/manuscript/references.bib` that the text
 cites (sections and supplement; the supplement cites none). The 20
 uncited entries are not printed and are not audited. Reference numbers

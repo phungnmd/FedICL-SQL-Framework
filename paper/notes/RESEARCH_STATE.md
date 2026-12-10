@@ -233,7 +233,7 @@ Spider rows next to them are run, but for RFT round 2, parked):
 | Without the preference term (RFT) | run: 44.39 at 3 rounds, 45.24 at 4 (3.52 below the method, p 5.2e-05) |
 | Without the NLL term | run at 3 rounds as round 1 of `bird_feddpo` (44.98, 1.24 below the method, p 0.17); at 4 rounds the published form (45.50) also fixes the pairs. The on-policy round 2 without NLL (`bird_nonll`, about 8 h) is parked |
 | The settings of the DPO + NLL rounds (the control: FedAvg SFT rounds 3 and 4 at those settings) | run: round 3 43.16 (the method 3.06 above it, p 0.0014), round 4 43.09 (the method 5.67 above it, p 1.9e-9) |
-| The SFT stage, k = 0 at equal rounds | `bird_k0` has 2 rounds (41.85, 43.02). Round 3 is queued first (owner, 2026-11-29; about 8 h): the row "No warm-up rounds" of Table 4 at 3 rounds, against `bird_k2/round_1` (46.22). Round 4 is parked (`queues/parked.toml`) and is queued only if round 3 leaves the comparison open (`PIPELINE_NEXT.md`). k = 2 at 4 rounds against k = 0 at 2 is never printed as the gain of the stage |
+| The SFT stage, k = 0 at equal rounds | `bird_k0` has 2 rounds (41.85, 43.02). Round 3 is queued first (owner, 2026-11-29; about 8 h): the row "No warm-up rounds" at 3 rounds (the paper prints it at 4 rounds in Table 5; the 3-round ablation is in the extended results, `extended.tex`), against `bird_k2/round_1` (46.22). Round 4 is parked (`queues/parked.toml`) and is queued only if round 3 leaves the comparison open (`PIPELINE_NEXT.md`). k = 2 at 4 rounds against k = 0 at 2 is never printed as the gain of the stage |
 | The SFT stage, k = 3 | not planned (one DPO + NLL round from `bird_sft/round_3`, about 7 h, ready if a reviewer asks) |
 | FedAvg weights of a DPO round | run (within 0.20) |
 
@@ -242,7 +242,7 @@ Breadth:
 | Row | Set | State |
 |---|---|---|
 | Qwen2.5-Coder-0.5B and DeepSeek-Coder-1.3B: with the 1.5B, three models | Spider | 0.5B run; DeepSeek FedAvg SFT round 3 run (70.80, the method 4.29 above it at 3 rounds, p 2.0e-9); round 4 of both lines running, then its rows on Spider dev and the variant sets (about 6 h) |
-| Variant sets (Syn, Realistic, DK) and test-suite accuracy | Spider | 1.5B run at 4 rounds, test-suite accuracy included (`c99b7bf4`). The 1.5B rows by round and the 0.5B rows on the three sets (`spider_sets_var`, `qwen05b_var`, about 2 h) fill no table: parked on the evening of 2026-11-28 (owner) |
+| Variant sets (Syn, Realistic, DK) and test-suite accuracy (the paper prints Spider dev, Syn and Realistic in Table 4; the DK row is run and stays in the notes) | Spider | 1.5B run at 4 rounds, test-suite accuracy included (`c99b7bf4`). The 1.5B rows by round and the 0.5B rows on the three sets (`spider_sets_var`, `qwen05b_var`, about 2 h) fill no table: parked on the evening of 2026-11-28 (owner) |
 | A second student model on BIRD (DeepSeek-Coder-1.3B) | BIRD | not planned (about 30 h, ready if a reviewer asks) |
 | The method at 5 rounds (`bird_k2/round_3`, with `bird_sft/round_5`) | BIRD | not planned (about 7 h and 3 h, ready if a reviewer asks) |
 | DPO + NLL with the clients pooled (the centralized run of the method's own rounds) | Spider | run: 77.08 at 3 rounds and 78.95 at 4, level with the federated rounds (77.46, 78.20; p 0.63, 0.26) |
@@ -275,9 +275,10 @@ the two main BIRD rows, which run seeds 1 and 2 as well (`bird_sft_s1`,
 `bird_k2_s1`, `bird_sft_s2`, `bird_k2_s2`, queued 2026-12-01 after the
 alpha 0.5 lines, about 28 h a seed). One of the seven CMC papers states
 seeds and none runs a significance test (`JOURNAL_BAR.md`, section 2),
-so the journal does not require them. How the paper prints the three
-seeds is open until they are read; pooled tests over seeds use the
-question-clustered test.
+so the journal does not require them. The paper prints the three seeds
+as two "mean of 3 seeds" rows of Table 2 (mean and sample standard
+deviation) and states that the gain is significant at each seed; the
+table by seed and the tests are in the extended results (`extended.tex`).
 
 Without a GPU: a cost table (client time per round for sampling, labels
 and training, and communication by adapter size, from the logs); a Holm
@@ -316,19 +317,20 @@ another agent; `LAB_LOG.md`):
   from common practice and from what ran here; they were not chosen
   after a paper, and none was searched on an evaluation set of BIRD.
   Seven of the preference-round values coincide with those of
-  CodeLutra, which is what the sentence of Section 4.4 records; that
-  sentence stays as it is. 2 pairs per question is a limit of run time.
+  CodeLutra; the paper gives them by value in Section 5.5 and does not
+  name their source (`REBUTTAL_NOTES.md`, last section). 2 pairs per
+  question is a limit of run time.
   The number of warm-up rounds was set on Spider (on dev; rounds and
   settings were read on Spider test, as the setup allows) before the
   BIRD rows were read, so nothing was chosen on BIRD dev, the set of the
-  headline. Every round is printed (Fig. 3, Table S4), so no checkpoint
-  was picked, and Section 5.3 prints 0, 2 and 3 warm-up rounds on
-  Spider test.
+  headline. Every round is shown (Fig. 3 in the paper; the table by
+  round is in the extended results, `extended.tex`), so no checkpoint
+  was picked. The paper prints 0 and 2 warm-up rounds (Table 5); 3
+  warm-up rounds on Spider test are in the extended results.
 - Spider-DK without the warm-up rounds: EX 67.10 against 63.55 with
-  them (Table 5 prints the difference, -3.55; since 2026-12-01 Section
-  5.5 states it, beside the 0.79 on Spider-Realistic, owner). Not
-  printed, ready for a reviewer: Spider-DK has no suite, so this EX
-  cannot be checked; on the
+  them. Spider-DK is not in the paper (Table 4 has Spider dev,
+  Spider-Syn and Spider-Realistic only). Ready for a reviewer:
+  Spider-DK has no suite, so this EX cannot be checked; on the
   three sets that have one, the suite rejects 13.0% to 19.9% of the
   predictions of that variant that EX counts as correct, against 9.3%
   to 11.8% with the warm-up rounds.
@@ -390,9 +392,12 @@ Where the paper mentions CodeLutra, and nowhere else:
 | Place | What |
 |---|---|
 | Introduction, paragraph 1.3 | a citation among the centralized methods that label queries by execution for preference training; no comparison (owner, 2026-12-06) |
-| Section 2.4.2, in the text | what it does, once: at one site, samples drawn again from the current model, labeled by execution, DPO term plus a likelihood term on the correct outputs. Table 1 lists the federated methods only (owner, 2026-11-28) |
+| Introduction, the paragraph that proposes the method | a citation, with Iterative RPO, at the sentence on the DPO term and the NLL term; no comparison |
+| Section 2.4, second paragraph | the only place that names it: what it does, once, among PLUM, ExCoT and Liu et al.: at one site, samples drawn again from the current model, labeled by execution, DPO term plus a likelihood term on the correct outputs. Table 1 lists the federated methods only (owner, 2026-11-28) |
 | Section 4.6 (local objective) | a citation at the NLL term; no sentence of comparison (the renewal of pairs and reference is credited in 1.3) |
-| Section 5 (implementation) | one sentence: the settings of the preference rounds that follow it, and two pairs per question beside its ten |
+
+Section 5.5 does not mention it: the preference-round settings are
+given by value (2026-12-09).
 
 OpenFedLLM (arXiv
 2402.06954) runs DPO inside FedAvg with fixed pairs and a reference fixed

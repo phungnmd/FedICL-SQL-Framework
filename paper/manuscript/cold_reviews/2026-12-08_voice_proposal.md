@@ -1,5 +1,7 @@
 # Voice proposal cho lượt viết lại FedExec-SQL
 
+> **Bản ghi của một phiên bản cũ.** File này mô tả bản PDF 20 trang lúc 19:54 ngày 2026-12-09 (sau commit `8fa78dc` và `3c9828b`, tag `v3`), cùng đề xuất ngày 2026-12-08 ở cuối file. Lượt viết lại văn mà file đề xuất đã làm xong (commit `ccb2cc3`, `6b6996a`, `cc1b108`, `20accef`). Đây là bản ghi, không cập nhật theo bài: các nhận định về bài trong file (số trang, section, bảng, Supplementary, câu trích) có thể không còn đúng. Trạng thái hiện tại của bài: `paper/manuscript/OUTLINE.md`, mục 1.
+
 Cập nhật ngày 2026-12-09. Căn cứ là [bản PDF 20 trang lúc 19:54:15](../build/main.pdf),
 SHA-256 bắt đầu bằng 23ad61caf0aa, sau các commit 8fa78dc và 3c9828b.
 Đọc lại Abstract và §1 đến §8, đối chiếu hình, bảng, claims và các đoạn

@@ -142,7 +142,7 @@ response to reviewers, not for writing.
 
 | Check | Tool | Stops on |
 |---|---|---|
-| Build | `make` (`build/main.pdf`, and `build/extended.pdf`, the extended results for the code repository, not part of the submission) | a section that does not compile; an undefined reference; the abstract outside 200 to 400 words |
+| Build | `make` (`build/main.pdf`, and `build/extended.pdf` from `extended.tex`, the extended results for the code repository, not part of the submission; `make repo-docs` copies it to `fedicl-sql/docs/extended_results/`) | a section that does not compile; an undefined reference; the abstract outside 200 to 400 words |
 | Numbers, references, form | `make lint` | a number or setting typed by hand; a key not in `references.bib`; an entry without DOI, arXiv id or stable address. Its notes are read, not obeyed |
 | Overlap | `make overlap` | five or more words in a row shared with CodeLutra, OpenFedLLM or an example paper, other than a stock phrase or a name |
 | Claims | each claim of the section beside its row of `CLAIMS.md` | a false sentence; a claim beyond its evidence or limit |
@@ -243,8 +243,12 @@ checked.
   ethics approval ("Not applicable"), conflicts of interest; then
   Supplementary Materials, appendices and references. Supplementary
   items are cited with the prefix S and do not duplicate the main text.
+  This paper has no Supplementary Materials and no pointer to any; what
+  it does not print is in `extended.tex`, kept in the code repository.
 - No page limit, but "as concise as possible"; the fee covers 15 pages
   (USD 100 for each page above). Federated papers in CMC have 18 to 23.
+  This paper: 21 pages with 45 references (build of 2026-12-09); the
+  owner's page budget is in `OUTLINE.md`, section 1.
 - Submission: one ZIP with all sources and images, under 200 MB; a
   cover letter (original, unpublished, not under review elsewhere,
   approved by all authors, the commitment to pay the charge). The first
