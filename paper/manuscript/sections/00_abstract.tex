@@ -25,5 +25,5 @@ FedAvg SFT by \fact{seeds.gap.mean} points on BIRD dev, averaged over
 \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. It roughly halves
 execution errors on both benchmarks and outperforms federated DPO
 trained on the fixed execution-labeled pairs from the first preference
-round. On both benchmarks, local execution supervision yields a greater
-gain over FedAvg SFT than pooling gold SQL for centralized SFT\@.
+round. On both benchmarks, \method{} also achieves higher execution
+accuracy than centralized SFT trained on the clients' pooled data.

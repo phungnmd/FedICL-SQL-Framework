@@ -56,7 +56,8 @@ remains an open question.
 FedAvg SFT training on gold SQL without executing it, and \panel{b}
 shows the first preference round of \method{}, in which the client
 executes $N = {}$\setting{pref.samples} samples, of which eight are
-correct (seven are SQL~1), one returns an incorrect result (SQL~2), and
+correct (seven are SQL~1 and the other is a different query omitted
+from the figure), one returns an incorrect result (SQL~2), and
 one fails to execute (SQL~3), with SQL~1 as the correct sample in each of
 the $M = {}$\setting{pref.pairs} pairs. The panels use FedAvg for
 federated averaging, SFT for supervised fine-tuning, SQL for structured

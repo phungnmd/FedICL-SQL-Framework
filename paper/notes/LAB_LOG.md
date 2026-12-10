@@ -4,6 +4,14 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-10: cold read with the owner's review skill; four text fixes
+
+Two Opus sessions (`cold-session`, prompt `paper/notes/cold_read/prompts/academic_review.md`: the owner's `academic-paper-review` skill verbatim, no CMC bar paragraph) read the PDF of 09:38. Both: Weak Accept with major revision, novelty 2/5. Triage beside the reports (`cold_reviews/2026-12-10_academic_review/`, not committed).
+
+- Fixed by the writer (Codex), owner's choice of fixes 1, 2, 3, 5: the comparison with centralized SFT is stated as one of models, not of sources of supervision (abstract, 6.1.2; the sentence removed from 7.3 and 8); the Spider sentences of the renewal ablation removed from 6.3.4 (Table 6 keeps the rows); warm-up in 6.3.2 as two results, BIRD dev EX and Spider TS; the eighth correct sample of Fig. 1 named in the caption. `CLAIMS.md` A5 and B10, `OUTLINE.md` changed first (`7603e25`).
+- Owner, same day: a fix removes or reshapes a sentence a reviewer quotes; it does not add a sentence that states a weakness, since the papers of the field print none. The sentence on where settings were chosen stays out (`JOURNAL_BAR.md`, 3a). Printing p in the paper (CMC instructions) not chosen this round.
+- Open, not text: on Spider test, fixed pairs with the NLL term are level with the method (78.02 against 78.20); federated GRPO is the baseline both readers asked for.
+
 ## 2026-12-10: the folder of the public code repository (`release/FedExec-SQL/`, ignored by the outer Git)
 
 Built by one agent from `fedicl-sql` `26a596c5` with
