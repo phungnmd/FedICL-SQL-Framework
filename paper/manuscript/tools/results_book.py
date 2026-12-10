@@ -263,7 +263,8 @@ class Book:
             f"{dd('bird', 'k2', 3, 'k2', 4)} (BIRD) và {dd('spider', 'k2', 3, 'k2', 4)} (Spider)", "B1, B2; mục 4, mục 5")
         say(f"Aggregation: đổi trọng số average sang theo số câu hỏi hoặc bằng nhau dịch EX tối đa "
             f"{fa('weights.bird.ex_max')} (BIRD) và {fa('weights.spider.ex_max')} (Spider). Preference round ở một site "
-            f"(không aggregation) trên Spider: {v2('spider', 'pooled', 4)} so với {v2('spider', 'k2', 4)} federated",
+            f"(không aggregation): Spider {v2('spider', 'pooled', 4)} so với {v2('spider', 'k2', 4)} federated, BIRD "
+            f"{v2('bird', 'pooled', 4)} so với {v2('bird', 'k2', 4)}",
             "B6, B7, C7; mục 5, mục 10")
         parts = []
         for suf, name in (("_iid", "IID"), ("_a05", "alpha 0.5, 5 client"), ("_a05k10", "alpha 0.5, 10 client")):
@@ -324,7 +325,7 @@ class Book:
             "(bài chỉ in p ở bảng test của Supplementary). `--` là row bài cần nhưng chưa commit.", "",
             "Mục lục: 0 Tóm tắt; 1 Các line; 2 Setup; 3 Kết quả chính; 4 Theo round; 5 Component; 6 Partition; 7 Model; "
             "8 Spider dev và biến thể; 9 Training seed; 10 Label và pair theo client; 11 Số đếm và chi phí; "
-            "12 Mọi row bài dùng; 13 Mọi so sánh bài dùng.", "",
+            "12 Mọi row bài dùng; 13 Mọi so sánh bài dùng; 14 Execution filter lúc inference.", "",
         ]
 
     def lines(self) -> None:
@@ -558,7 +559,31 @@ class Book:
                              "lllrrrrrrl")
 
 
-def write(d, facts: dict, client_stats: dict, out: Path, settings: Path) -> None:
+    def exec_filter(self, filt: dict, tests: dict) -> None:
+        """FedAvg SFT and the method after 4 rounds, greedy and with the execution filter at inference
+        (generated/tab_filter.tex), and the method against FedAvg SFT under each decoding (`tests`: set ->
+        the filtered pair, as filter_test of paper_numbers.py gives it)."""
+        self.h("14. Execution filter lúc inference")
+        self.p("Sau 4 round, seed 0. Prediction greedy không chạy được (execution error hoặc output bị cắt) thì thay "
+               "bằng sample đầu tiên chạy được trong các sample của câu hỏi, theo thứ tự sinh; không dùng gold SQL. "
+               "Chỉ b, Chỉ a, p: method (b) so với FedAvg SFT (a) cùng cách decode; p chưa hiệu chỉnh Holm.")
+        out, cmp = [], []
+        for ds in ("bird", "spider"):
+            for name, line in (("FedAvg SFT", "fedavg"), ("FedExec-SQL", "k2")):
+                x, f = self.d.runs.get(self.k(ds, line, 4)), filt.get((ds, line, 4))
+                out.append([SET_NAME[ds], name, f2(x and x["ex"]), f2(f and f["ex"]), x["err"] if x else "--",
+                            f["err"] if f else "--", f["sha"] if f else "--"])
+            cmp.append([SET_NAME[ds], "Greedy"] + self.cmp_cells(self.k(ds, "fedavg", 4), self.k(ds, "k2", 4)))
+            t = tests.get(ds)
+            cmp.append([SET_NAME[ds], "Filter"] + (["--"] * 4 if t is None else
+                                                   [sgn(t["d"]), t["fixed"], t["broke"], ov.p_text(t["pexact"])]))
+        self.md += table(["Set", "Row", "EX greedy", "EX filter", "Err greedy", "Err filter", "Result filter"], out,
+                         "llrrrrl")
+        self.md += table(["Set", "Decode", "Δ", "Chỉ b", "Chỉ a", "p"], cmp, "llrrrr")
+
+
+def write(d, facts: dict, client_stats: dict, out: Path, settings: Path, filt: dict | None = None,
+          filter_tests: dict | None = None) -> None:
     b = Book(d)
     b.head()
     b.summary(facts, settings)
@@ -575,4 +600,5 @@ def write(d, facts: dict, client_stats: dict, out: Path, settings: Path) -> None
     b.facts(facts)
     b.catalog()
     b.all_tests()
+    b.exec_filter(filt or {}, filter_tests or {})
     out.write_text("\n".join(b.md).rstrip() + "\n", encoding="utf-8")

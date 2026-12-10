@@ -1,0 +1,19 @@
+%% Written by tools/paper_numbers.py. Do not edit.
+\setlength{\tabcolsep}{3.5pt}%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{EX} & \multicolumn{2}{c}{Execution errors} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Greedy & Filtered & Greedy & Filtered \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{BIRD dev}} \\
+FedAvg SFT & 42.57 & 46.74 & 268 & 29 \\
+\method & 48.76 & 50.59 & 128 & 18 \\
+$\Delta$ against FedAvg SFT & +6.19 & +3.85 &  &  \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{Spider test}} \\
+FedAvg SFT & 74.71 & 78.25 & 173 & 26 \\
+\method & 78.20 & 79.69 & 84 & 21 \\
+$\Delta$ against FedAvg SFT & +3.49 & +1.44 &  &  \\
+\bottomrule
+\end{tabular}

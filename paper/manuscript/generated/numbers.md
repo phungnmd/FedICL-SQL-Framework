@@ -628,12 +628,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{fedavg}{4}{k0}{4}` | 115 | text |
 | `\tsgain{bird}{fedavg}{4}{k0}{4}` | +1.17 | text |
 | `\tsgap{bird}{fedavg}{4}{k0}{4}` | 1.17 | text |
-| `\gain{bird}{fedavg}{4}{k2}{4}` | +6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; text |
-| `\gap{bird}{fedavg}{4}{k2}{4}` | 6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; text |
-| `\nfix{bird}{fedavg}{4}{k2}{4}` | 153 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; text |
-| `\nbrk{bird}{fedavg}{4}{k2}{4}` | 58 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; text |
-| `\tsgain{bird}{fedavg}{4}{k2}{4}` | +4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; text |
-| `\tsgap{bird}{fedavg}{4}{k2}{4}` | 4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; text |
+| `\gain{bird}{fedavg}{4}{k2}{4}` | +6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; text |
+| `\gap{bird}{fedavg}{4}{k2}{4}` | 6.19 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; text |
+| `\nfix{bird}{fedavg}{4}{k2}{4}` | 153 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; text |
+| `\nbrk{bird}{fedavg}{4}{k2}{4}` | 58 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; text |
+| `\tsgain{bird}{fedavg}{4}{k2}{4}` | +4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; text |
+| `\tsgap{bird}{fedavg}{4}{k2}{4}` | 4.89 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; text |
 | `\gain{bird}{fedavg}{4}{rft}{4}` | +2.67 | text |
 | `\gap{bird}{fedavg}{4}{rft}{4}` | 2.67 | text |
 | `\nfix{bird}{fedavg}{4}{rft}{4}` | 94 | text |
@@ -866,12 +866,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{fedavg}{4}{k0}{4}` | 107 | text |
 | `\tsgain{spider}{fedavg}{4}{k0}{4}` | +0.51 | text |
 | `\tsgap{spider}{fedavg}{4}{k0}{4}` | 0.51 | text |
-| `\gain{spider}{fedavg}{4}{k2}{4}` | +3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
-| `\gap{spider}{fedavg}{4}{k2}{4}` | 3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
-| `\nfix{spider}{fedavg}{4}{k2}{4}` | 150 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
-| `\nbrk{spider}{fedavg}{4}{k2}{4}` | 75 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
-| `\tsgain{spider}{fedavg}{4}{k2}{4}` | +2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
-| `\tsgap{spider}{fedavg}{4}{k2}{4}` | 2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test |
+| `\gain{spider}{fedavg}{4}{k2}{4}` | +3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test |
+| `\gap{spider}{fedavg}{4}{k2}{4}` | 3.49 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test |
+| `\nfix{spider}{fedavg}{4}{k2}{4}` | 150 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test |
+| `\nbrk{spider}{fedavg}{4}{k2}{4}` | 75 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test |
+| `\tsgain{spider}{fedavg}{4}{k2}{4}` | +2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test |
+| `\tsgap{spider}{fedavg}{4}{k2}{4}` | 2.05 | Table 3, Spider test; Table 4, Spider test; Table 5; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test |
 | `\gain{spider}{fedavg}{4}{k3}{4}` | +3.26 | text |
 | `\gap{spider}{fedavg}{4}{k3}{4}` | 3.26 | text |
 | `\nfix{spider}{fedavg}{4}{k3}{4}` | 146 | text |
@@ -1352,6 +1352,26 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{em.spider.fedavg}` | 64.46 | committed predictions on Spider test after the last round, column em |
 | `\fact{em.spider.k0}` | 54.73 | committed predictions on Spider test after the last round, column em |
 | `\fact{em.spider.k2}` | 64.42 | committed predictions on Spider test after the last round, column em |
+| `\fact{filter.bird.fedavg.err}` | 29 | experiments/exec_filter/results/fedavg_bird_ddl_a01_r4_execfilter_bird.json, committed de8d4bdc |
+| `\fact{filter.bird.fedavg.ex}` | 46.74 | experiments/exec_filter/results/fedavg_bird_ddl_a01_r4_execfilter_bird.json, committed de8d4bdc |
+| `\fact{filter.bird.gain}` | +3.85 | experiments/exec_filter/results/fedavg_bird_ddl_a01_r4_execfilter_bird.json and experiments/exec_filter/results/fedpref_bird_sftr2_p2_dpo_ddl_a01_r2_execfilter_bird.json, filtered predictions paired by question |
+| `\fact{filter.bird.gap}` | 3.85 | experiments/exec_filter/results/fedavg_bird_ddl_a01_r4_execfilter_bird.json and experiments/exec_filter/results/fedpref_bird_sftr2_p2_dpo_ddl_a01_r2_execfilter_bird.json, filtered predictions paired by question |
+| `\fact{filter.bird.k2.err}` | 18 | experiments/exec_filter/results/fedpref_bird_sftr2_p2_dpo_ddl_a01_r2_execfilter_bird.json, committed cfb90638 |
+| `\fact{filter.bird.k2.ex}` | 50.59 | experiments/exec_filter/results/fedpref_bird_sftr2_p2_dpo_ddl_a01_r2_execfilter_bird.json, committed cfb90638 |
+| `\fact{filter.bird.nbrk}` | 68 | experiments/exec_filter/results/fedavg_bird_ddl_a01_r4_execfilter_bird.json and experiments/exec_filter/results/fedpref_bird_sftr2_p2_dpo_ddl_a01_r2_execfilter_bird.json, filtered predictions paired by question |
+| `\fact{filter.bird.nfix}` | 127 | experiments/exec_filter/results/fedavg_bird_ddl_a01_r4_execfilter_bird.json and experiments/exec_filter/results/fedpref_bird_sftr2_p2_dpo_ddl_a01_r2_execfilter_bird.json, filtered predictions paired by question |
+| `\fact{filter.bird.p}` | $2.9\times10^{-5}$ | experiments/exec_filter/results/fedavg_bird_ddl_a01_r4_execfilter_bird.json and experiments/exec_filter/results/fedpref_bird_sftr2_p2_dpo_ddl_a01_r2_execfilter_bird.json, filtered predictions paired by question, exact McNemar, not adjusted |
+| `\fact{filter.samples}` | 10 | experiments/exec_filter/results, identity.sampling.k |
+| `\fact{filter.spider.fedavg.err}` | 26 | experiments/exec_filter/results/fedavg_ddl_rows_a01_r4_execfilter_spider_test.json, committed 77a936f1 |
+| `\fact{filter.spider.fedavg.ex}` | 78.25 | experiments/exec_filter/results/fedavg_ddl_rows_a01_r4_execfilter_spider_test.json, committed 77a936f1 |
+| `\fact{filter.spider.gain}` | +1.44 | experiments/exec_filter/results/fedavg_ddl_rows_a01_r4_execfilter_spider_test.json and experiments/exec_filter/results/fedpref_sftr2_dpo_ddl_rows_a01_r2_execfilter_spider_test.json, filtered predictions paired by question |
+| `\fact{filter.spider.gap}` | 1.44 | experiments/exec_filter/results/fedavg_ddl_rows_a01_r4_execfilter_spider_test.json and experiments/exec_filter/results/fedpref_sftr2_dpo_ddl_rows_a01_r2_execfilter_spider_test.json, filtered predictions paired by question |
+| `\fact{filter.spider.k2.err}` | 21 | experiments/exec_filter/results/fedpref_sftr2_dpo_ddl_rows_a01_r2_execfilter_spider_test.json, committed 4d4f9d37 |
+| `\fact{filter.spider.k2.ex}` | 79.69 | experiments/exec_filter/results/fedpref_sftr2_dpo_ddl_rows_a01_r2_execfilter_spider_test.json, committed 4d4f9d37 |
+| `\fact{filter.spider.nbrk}` | 85 | experiments/exec_filter/results/fedavg_ddl_rows_a01_r4_execfilter_spider_test.json and experiments/exec_filter/results/fedpref_sftr2_dpo_ddl_rows_a01_r2_execfilter_spider_test.json, filtered predictions paired by question |
+| `\fact{filter.spider.nfix}` | 116 | experiments/exec_filter/results/fedavg_ddl_rows_a01_r4_execfilter_spider_test.json and experiments/exec_filter/results/fedpref_sftr2_dpo_ddl_rows_a01_r2_execfilter_spider_test.json, filtered predictions paired by question |
+| `\fact{filter.spider.p}` | 0.034 | experiments/exec_filter/results/fedavg_ddl_rows_a01_r4_execfilter_spider_test.json and experiments/exec_filter/results/fedpref_sftr2_dpo_ddl_rows_a01_r2_execfilter_spider_test.json, filtered predictions paired by question, exact McNemar, not adjusted |
+| `\fact{filter.temperature}` | 1 | experiments/exec_filter/results, identity.sampling.temperature |
 | `\fact{form.bird.base.0.gold}` | 459 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.bird.base.0.gold_right}` | 333 | committed predictions; tables and columns read by gold_tables_columns |
 | `\fact{form.bird.base.0.gold_right_ts}` | 296 | committed predictions; tables and columns read by gold_tables_columns; test-suite scores |

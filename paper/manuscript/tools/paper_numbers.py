@@ -44,7 +44,9 @@ SET_NAME = {"bird": "BIRD dev", "spider": "Spider test", "spiderdev": "Spider de
 LEVELS = {"bird": (("simple", "s"), ("moderate", "mo"), ("challenging", "c"))}
 SPIDER_LEVELS = (("easy", "e"), ("medium", "m"), ("hard", "h"), ("extra", "x"))
 ALPHA = 0.05  # the level of the tests of the table of tests; a p that rounds onto it gets a third digit
-MISSING = "--"
+# A cell whose row is not committed: prints a bold ?? and warns "No committed number", as an
+# undefined macro does, so that `make` counts it and `make submit` stops on it (\pending, numbers.tex)
+MISSING = "\\pending"
 TABCOLSEP = "3.5pt"  # the text is 131 mm wide; the default padding overfills it
 
 # Rows of the paper. A cell is (set, model, seed, line, round); the line names are those of
@@ -441,8 +443,10 @@ ABLATION = [
         # the method without the NLL term, pairs and reference renewed (FedDPO fixes them as well)
         ("No NLL term", "nonll", None),
         ("No preference term", "rft", None),
-        # the two preference rounds on the union of the clients' data, without aggregation (B7)
-        ("Preference rounds at one site", "pooled", ("spider",)),
+        # the two preference rounds on the union of the clients' data, without aggregation (B7);
+        # on BIRD dev the row and its pair with the method wait for the evaluation of
+        # fedpref_bird_pooled_sftr2_p2_dpo_ddl_r2 (ARMS of overview_results.py)
+        ("Preference rounds at one site", "pooled", None),
         # the method from the pretrained model: every round a preference round, no warm-up round
         ("No warm-up rounds", "k0", None),
     ]),
@@ -727,6 +731,150 @@ def seed_facts(d: Data) -> dict:
     if all(p_ is not None for p_ in holm_ps):
         f["seeds.p_max"] = (p_tex(max(holm_ps)), "tab_tests, Holm-adjusted exact McNemar")
     return f
+
+
+# ---------------------------------------------------------------- execution filter at inference
+# FedAvg SFT and the method after ROUNDS rounds, seed 0, with a filter at inference
+# (scripts of the code repository, experiments/exec_filter): a greedy prediction that fails when it
+# is run on its own (an execution error or an output cut at the token limit) is replaced by the first
+# of the samples of the question, in the order drawn, whose SQL runs; no gold SQL enters the choice.
+# (set, line, round) -> the stem of its files under FILTER_DIR. A row that is not committed prints
+# MISSING and enters missing.txt as the line "<line>+filter".
+FILTER_DIR = "experiments/exec_filter/results"
+FILTER_RUNS = {
+    ("bird", "fedavg", ROUNDS): "fedavg_bird_ddl_a01_r4_execfilter_bird",
+    ("bird", "k2", ROUNDS): "fedpref_bird_sftr2_p2_dpo_ddl_a01_r2_execfilter_bird",
+    ("spider", "fedavg", ROUNDS): "fedavg_ddl_rows_a01_r4_execfilter_spider_test",
+    ("spider", "k2", ROUNDS): "fedpref_sftr2_dpo_ddl_rows_a01_r2_execfilter_spider_test",
+}
+FILTER_SET = {"bird": "bird", "spider": "spider_test"}  # `identity.set` of the filter records
+
+
+def filter_key(ds: str, line: str, r: int) -> tuple:
+    """The key under which a filter row that is not committed enters missing.txt."""
+    return key(ds, f"{line}+filter", r)
+
+
+def load_filter(d: Data) -> dict:
+    """(set, line, round) -> the filter row: EX, execution errors (an execution error or an output
+    cut at the token limit, as `err` of a greedy row) and incorrect results after the filter, the
+    correctness of each question after it, the number of samples per question, their temperature and
+    the commit of the record. Every row is checked against its greedy row: the record names the
+    committed greedy predictions (by file and hash), its questions and their greedy correctness are
+    those of that row, and the counts of the record equal those recounted from its predictions."""
+    import hashlib
+    out = {}
+    for (ds, line, r), stem in FILTER_RUNS.items():
+        base = CODE / FILTER_DIR
+        record = base / f"{stem}.json"
+        if not record.is_file():
+            continue
+        rec = json.loads(record.read_text(encoding="utf-8"))
+        greedy = key(ds, line, r)
+        idn = rec["identity"]
+        if idn["set"] != FILTER_SET[ds] or ov.ARMS.get(rec["greedy_arm"].removesuffix("_vllm_inproc")) != (line, r):
+            raise SystemExit(f"{stem}: the record is not the filter of {ds} {line} round {r}")
+        if hashlib.sha256((CODE / rec["greedy_predictions"]).read_bytes()).hexdigest() != idn["greedy_predictions_sha256"]:
+            raise SystemExit(f"{stem}: the greedy predictions differ from those the filter read")
+        if greedy not in d.rows_of:
+            raise SystemExit(f"{stem}: its greedy row {greedy} is not committed")
+        g = d.rows_of[greedy]
+        with open(base / f"{stem}_audit.csv", encoding="utf-8", newline="") as h:
+            audit = {x["row_id"]: x for x in csv.DictReader(h)}
+        with open(base / f"{stem}.csv", encoding="utf-8", newline="") as h:
+            rows = {x["row_id"]: x for x in csv.DictReader(h)}
+        if set(audit) != set(g) or set(rows) != set(g):
+            raise SystemExit(f"{stem}: the questions differ from those of the greedy row")
+        if any(int(audit[i]["ex_before"]) != int(g[i]["ex"]) or int(audit[i]["ex_after"]) != int(rows[i]["ex"])
+               for i in g):
+            raise SystemExit(f"{stem}: the audit disagrees with the greedy row or with the filtered predictions")
+        kinds = [ov.failure(x) for x in rows.values()]
+        n = len(rows)
+        x = {"n": n, "ex": round(100 * sum(int(y["ex"]) for y in rows.values()) / n, 2),
+             "err": sum(k_ in ("exec_error", "cut") for k_ in kinds), "wr": sum(k_ == "wrong_result" for k_ in kinds),
+             "right": {i: int(y["ex"]) for i, y in rows.items()}, "k": idn["sampling"]["k"],
+             "temperature": idn["sampling"]["temperature"], "sha": ov.commit_of(record), "file": f"{FILTER_DIR}/{stem}.json"}
+        after, before = rec["result"]["after"], rec["result"]["before"]
+        if (after["rows"], after["ex"], after["exec_error"], after["wrong_result"]) != (n, x["ex"], x["err"], x["wr"]):
+            raise SystemExit(f"{stem}: the counts of the record differ from those of its predictions")
+        if (before["ex"], before["exec_error"]) != (d.runs[greedy]["ex"], d.runs[greedy]["err"]):
+            raise SystemExit(f"{stem}: the greedy counts of the record differ from the greedy row")
+        out[(ds, line, r)] = x
+    if len({(x["k"], x["temperature"]) for x in out.values()}) > 1:
+        raise SystemExit("the filter rows differ in the number or the temperature of their samples")
+    return out
+
+
+def filter_test(filt: dict, ds: str) -> dict | None:
+    """The method against FedAvg SFT, both with the filter, after ROUNDS rounds: the difference in EX
+    points, the questions only the method answers correctly (`fixed`) and only FedAvg SFT (`broke`),
+    and the exact McNemar p, not adjusted; None while a row waits."""
+    a, b = filt.get((ds, "fedavg", ROUNDS)), filt.get((ds, "k2", ROUNDS))
+    if a is None or b is None:
+        return None
+    fixed = sum(1 for i in a["right"] if not a["right"][i] and b["right"][i])
+    broke = sum(1 for i in a["right"] if a["right"][i] and not b["right"][i])
+    t = {"d": round(b["ex"] - a["ex"], 2), "fixed": fixed, "broke": broke, "pexact": ov.mcnemar(fixed, broke)}
+    if abs(100 * (fixed - broke) / a["n"] - t["d"]) > 0.01 + 1e-9:
+        raise SystemExit(f"{ds}, filter: the counts do not give the difference {t['d']}")
+    return t
+
+
+def table_filter(d: Data, filt: dict) -> str:
+    """The execution filter at inference (tab:filter): FedAvg SFT and the method after ROUNDS rounds,
+    one block per benchmark, EX and execution errors with greedy decoding (the rows of Table 3) and
+    with the filter, and the difference of the method from FedAvg SFT in EX under each decoding; no
+    test (the exact McNemar p of the filtered pair is a fact, `filter.<set>.p`)."""
+    where = "Table of the execution filter"
+    lines = ["\\toprule",
+             row(["", "\\multicolumn{2}{c}{EX}", "\\multicolumn{2}{c}{Execution errors}"]),
+             "\\cmidrule(lr){2-3}\\cmidrule(lr){4-5}",
+             row(["", "Greedy", "Filtered", "Greedy", "Filtered"]), "\\midrule"]
+    for i, ds in enumerate(("bird", "spider")):
+        if i:
+            lines.append("\\addlinespace")
+        lines.append(row([f"\\multicolumn{{5}}{{@{{}}l}}{{\\textit{{{SET_NAME[ds]}}}}}"]))
+        for name, line in (("FedAvg SFT", "fedavg"), ("\\method", "k2")):
+            x = d.run(key(ds, line, ROUNDS), f"{where}, {SET_NAME[ds]}")
+            f = filt.get((ds, line, ROUNDS))
+            if f is None:
+                d.missing.setdefault(filter_key(ds, line, ROUNDS), []).append(f"{where}, {SET_NAME[ds]}")
+            lines.append(row([name, MISSING if x is None else f2(x["ex"]), MISSING if f is None else f2(f["ex"]),
+                              MISSING if x is None else count(x["err"]), MISSING if f is None else count(f["err"])]))
+        t = filter_test(filt, ds)
+        lines.append(row(["$\\Delta$ against FedAvg SFT",
+                          diff_cell(d, key(ds, "fedavg", ROUNDS), key(ds, "k2", ROUNDS), f"{where}, {SET_NAME[ds]}"),
+                          MISSING if t is None else signed(t["d"]), "", ""]))
+    lines.append("\\bottomrule")
+    return tabular("@{}lrrrr@{}", lines)
+
+
+def filter_facts(filt: dict) -> dict:
+    """Macros of the filter (`filter.*`): EX and execution errors of each filtered row, the number of
+    samples per question and their temperature, and for the method against FedAvg SFT with the filter
+    on both the difference (`gain` signed, `gap` its size), the questions only the method answers
+    correctly (`nfix`) and only FedAvg SFT (`nbrk`), and the exact McNemar p, not adjusted (`p`)."""
+    facts = {}
+    for (ds, line, r), x in filt.items():
+        src = f"{x['file']}, committed {x['sha']}"
+        facts[f"filter.{ds}.{line}.ex"] = (f2(x["ex"]), src)
+        facts[f"filter.{ds}.{line}.err"] = (x["err"], src)
+    if filt:
+        x = next(iter(filt.values()))
+        facts["filter.samples"] = (x["k"], f"{FILTER_DIR}, identity.sampling.k")
+        facts["filter.temperature"] = (f"{x['temperature']:g}", f"{FILTER_DIR}, identity.sampling.temperature")
+    for ds in ("bird", "spider"):
+        t = filter_test(filt, ds)
+        if t is None:
+            continue
+        src = (f"{filt[(ds, 'fedavg', ROUNDS)]['file']} and {filt[(ds, 'k2', ROUNDS)]['file']}, "
+               "filtered predictions paired by question")
+        facts[f"filter.{ds}.gain"] = (signed(t["d"]), src)
+        facts[f"filter.{ds}.gap"] = (f2(abs(t["d"])), src)
+        facts[f"filter.{ds}.nfix"] = (t["fixed"], src)
+        facts[f"filter.{ds}.nbrk"] = (t["broke"], src)
+        facts[f"filter.{ds}.p"] = (p_tex(t["pexact"]), src + ", exact McNemar, not adjusted")
+    return facts
 
 # ---------------------------------------------------------------- cost (Table 8)
 FED_RUN = {"bird": "federated__fedavg__s0__7ecd649662f3__5e43d16b", "spider": "federated__fedavg__s0__2dd4b43f7431__74de6d4f"}
@@ -1213,6 +1361,8 @@ ACCESSORS = r"""%% Written by tools/paper_numbers.py from the committed evaluati
 \newcommand{\tsgap}[6][qwen15]{\pn@get{tsgap/#1/#2/#3/#4/#5/#6}}
 %% a count or a cost: \fact{name}
 \newcommand{\fact}[1]{\pn@get{fact/#1}}
+%% a table cell whose row is not committed (MISSING of tools/paper_numbers.py)
+\newcommand{\pending}{\textbf{??}\@latex@warning{No committed number for a table cell}}
 """
 
 
@@ -1960,6 +2110,8 @@ def main() -> None:
         "tab_tests": table_tests(d),
         "tab_seeds": table_seeds(d),
     }
+    filt = load_filter(d)
+    tables["tab_filter"] = table_filter(d, filt)
     for ds, model, la, ra, lb, rb in TEXT_DIFFS:
         a, b = (ds, model, 0, la, ra), (ds, model, 0, lb, rb)
         d.run(a, "text"), d.run(b, "text")
@@ -1976,7 +2128,7 @@ def main() -> None:
     GEN.mkdir(exist_ok=True)
     for name, text in tables.items():
         (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")
-    facts = {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **em_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client), **cause_facts(causes), **agreement_facts(agree), **seed_facts(d)}
+    facts = {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **em_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client), **cause_facts(causes), **agreement_facts(agree), **seed_facts(d), **filter_facts(filt)}
     tex, md = macros(d, facts)
     (GEN / "numbers.tex").write_text(tex, encoding="utf-8")
     (GEN / "numbers.md").write_text(md, encoding="utf-8")
@@ -1987,7 +2139,8 @@ def main() -> None:
     print(f"{len(d.used_runs)} rows, {len(d.used_tests)} comparisons ({family} tests in the table of tests), "
           f"{len(d.missing)} rows missing -> {GEN.relative_to(ROOT)}")
     # every committed result in one file for reading (after the macros: its extra tests add none)
-    results_book.write(d, facts, per_client, GEN / "results.md", GEN / "settings.md")
+    results_book.write(d, facts, per_client, GEN / "results.md", GEN / "settings.md", filt,
+                       {ds: filter_test(filt, ds) for ds in ("bird", "spider")})
     if args.check:
         check_page(d)
 

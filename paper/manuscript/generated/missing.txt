@@ -1,4 +1,4 @@
 # Rows the tables need that are not committed (written by tools/paper_numbers.py)
 # table | set | model | line (ARMS name) | round or epoch
 
-none
+Table 4, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | pooled | round 4

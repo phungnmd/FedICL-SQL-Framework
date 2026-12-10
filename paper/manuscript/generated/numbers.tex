@@ -19,6 +19,8 @@
 \newcommand{\tsgap}[6][qwen15]{\pn@get{tsgap/#1/#2/#3/#4/#5/#6}}
 %% a count or a cost: \fact{name}
 \newcommand{\fact}[1]{\pn@get{fact/#1}}
+%% a table cell whose row is not committed (MISSING of tools/paper_numbers.py)
+\newcommand{\pending}{\textbf{??}\@latex@warning{No committed number for a table cell}}
 
 \pn@def{ex/qwen15/bird/base/0}{29.47}
 \pn@def{lvl/qwen15/bird/base/0/simple}{35.89}
@@ -1265,6 +1267,26 @@
 \pn@def{fact/em.spider.fedavg}{64.46}
 \pn@def{fact/em.spider.k0}{54.73}
 \pn@def{fact/em.spider.k2}{64.42}
+\pn@def{fact/filter.bird.fedavg.err}{29}
+\pn@def{fact/filter.bird.fedavg.ex}{46.74}
+\pn@def{fact/filter.bird.gain}{+3.85}
+\pn@def{fact/filter.bird.gap}{3.85}
+\pn@def{fact/filter.bird.k2.err}{18}
+\pn@def{fact/filter.bird.k2.ex}{50.59}
+\pn@def{fact/filter.bird.nbrk}{68}
+\pn@def{fact/filter.bird.nfix}{127}
+\pn@def{fact/filter.bird.p}{$2.9\times10^{-5}$}
+\pn@def{fact/filter.samples}{10}
+\pn@def{fact/filter.spider.fedavg.err}{26}
+\pn@def{fact/filter.spider.fedavg.ex}{78.25}
+\pn@def{fact/filter.spider.gain}{+1.44}
+\pn@def{fact/filter.spider.gap}{1.44}
+\pn@def{fact/filter.spider.k2.err}{21}
+\pn@def{fact/filter.spider.k2.ex}{79.69}
+\pn@def{fact/filter.spider.nbrk}{85}
+\pn@def{fact/filter.spider.nfix}{116}
+\pn@def{fact/filter.spider.p}{0.034}
+\pn@def{fact/filter.temperature}{1}
 \pn@def{fact/form.bird.base.0.gold}{459}
 \pn@def{fact/form.bird.base.0.gold_right}{333}
 \pn@def{fact/form.bird.base.0.gold_right_ts}{296}

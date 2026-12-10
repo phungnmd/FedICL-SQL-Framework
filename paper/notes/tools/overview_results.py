@@ -136,6 +136,9 @@ ARMS["fedpref_qwen05b_sftr6_p2_dpo_ddl_rows_a01_r1"] = ("k6", 7)
 # the two DPO + NLL rounds of k = 2 with the five clients pooled into one (no aggregation)
 ARMS["fedpref_pooled_sftr2_p2_dpo_ddl_rows_r1"] = ("pooled", 3)
 ARMS["fedpref_pooled_sftr2_p2_dpo_ddl_rows_r2"] = ("pooled", 4)
+# the same on BIRD train, the five BIRD clients pooled into one
+ARMS["fedpref_bird_pooled_sftr2_p2_dpo_ddl_r1"] = ("pooled", 3)
+ARMS["fedpref_bird_pooled_sftr2_p2_dpo_ddl_r2"] = ("pooled", 4)
 ARMS["fedpref_sftr2_nearest_dpo_ddl_rows_a01_r2"] = ("nearest", 4)
 # the 1.5B line on the other Spider partitions: IID, alpha 0.5 with 5 clients, alpha 0.5 with 10
 for _s in ("iid", "a05", "a05k10"):
@@ -207,6 +210,8 @@ TESTS = [
     ("spider", "k2", 4, "k6", 7),
     ("spider", "k2", 3, "pooled", 3),
     ("spider", "k2", 4, "pooled", 4),
+    ("bird", "k2", 3, "pooled", 3),
+    ("bird", "k2", 4, "pooled", 4),
     ("spiderdev", "fedavg", 4, "k4", 5),
     ("spiderdev", "fedavg", 6, "k6", 7),
     ("spiderdev", "k2", 3, "k2", 4),
