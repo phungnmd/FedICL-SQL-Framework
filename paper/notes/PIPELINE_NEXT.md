@@ -2,8 +2,24 @@
 
 ## Status
 
+Queued 2026-12-10 (owner; `fedicl-sql` `26a596c5`, pushed): one line,
+`bird_pooled_k2/*`, the two preference rounds of `bird_k2` with the
+BIRD clients pooled at one site (`--pooled --n-clients 1` on the
+centralized `train.csv`, the same 9,428 rows; same start, FedAvg SFT
+round 2). It fills the BIRD cell of the row "Preference rounds at one
+site" (Spider test: 78.95 against 78.20 federated) and is read against
+`bird_k2` rounds 1 and 2 (46.22, 48.76 on BIRD dev). About 14 h on one
+card (estimate, from `bird_k2`: 28,171 s and 23,453 s a round); peak
+VRAM expected as `bird_k2` client 5 (18.90 GiB), not measured. It is
+the first ready task: start a worker with step 2 of `Run now`, or on
+this line alone with `--phase bird_pooled_k2` after `--gpu 0`. Send
+back the peak reserved VRAM of round 1 and the `pairs from` line.
+Still to come, not queued: a federated execution-reward baseline on
+BIRD and Spider (source check and design under way, `LAB_LOG.md`,
+2026-12-10).
+
 Read 2026-12-10 (`fedicl-sql` `8cd1316e`; `LAB_LOG.md`, same day): the
-queue is finished; nothing runs and nothing is queued. Its last line,
+queue was finished; nothing ran and nothing was queued. Its last line,
 `bird_more`, on BIRD dev: FedAvg SFT round 5 is 42.96 (round 4 42.57,
 p 0.53); a third preference round of the method is 48.44 (4 rounds
 48.76, p 0.64). The method at 4 rounds is 5.80 above FedAvg SFT at 5
@@ -562,6 +578,7 @@ its log say whether the second runs 4 at a time cost them.
 
 | # | Tasks | What it answers | About | State |
 | --- | --- | --- | --- | --- |
+| 57 | `bird_pooled_k2/round_1`, `round_2`, each with its evaluation on BIRD dev and publications | what the federation costs the preference rounds on BIRD: the two rounds of `bird_k2` with the clients pooled into one, no aggregation; read against 46.22 and 48.76 on BIRD dev. With centralized SFT (43.29) and FedAvg SFT (42.57) it gives SFT and preference training, federated and at one site, on both benchmarks | about 14 h (estimate) | queued 2026-12-10 (`26a596c5`), first ready task |
 | 48 | `sft_prefset/round_3`, `round_4`, `bird_sft_prefset/round_3`, `round_4`, each with its evaluation and publications | how much of the gain over FedAvg SFT comes from the training settings: FedAvg SFT rounds 3 and 4 from FedAvg SFT round 2 at the settings of the DPO + NLL rounds (learning rate 5e-5, weight decay 1e-4, warm-up 0.1, LoRA dropout 0), run as private stages in their own roots (`fedavg_prefset_ddlrows_alpha01_s0`, `fedavg_bird_prefset_ddl_alpha01_s0`); against FedAvg SFT (Spider test 74.71, 74.71; BIRD dev 43.68, 42.57), the method (77.46, 78.20; 46.22, 48.76) and RFT (75.87; 44.39, 45.24) | about 10.5 h (estimate) | done 2026-11-28 (12:37 to about 22:58): round 3 Spider test 75.45 (`1d85aa58`), BIRD dev 43.16 (`2ec3679e`); round 4 Spider test 75.08 (`3a4a9a32`), BIRD dev 43.09 (`a87eea60`) |
 | 46 | `bird_rft/round_2` with its evaluation | the method without its preference term at 4 rounds on BIRD: RFT round 2, samples drawn again from RFT round 1 (44.39), against `bird_k2/round_2` (48.76) | about 8.1 h (measured) | read 2026-11-28: 45.24, 3.52 below `bird_k2/round_2` (p 5.2e-05), 0.85 above its round 1 (p 0.14) |
 | 38 | `bird_feddpo/*` | federated DPO as published on BIRD from FedAvg SFT round 2: round 1 without NLL on the round 1 samples of `bird_k2` (copied), round 2 on the same pairs and reference; against `bird_k2` at 3 and 4 rounds | about 9.7 h (measured) | read 2026-11-28: round 1 44.98 (1.24 below `bird_k2/round_1`, p 0.17), round 2 45.50 (3.26 below `bird_k2/round_2`, p 0.00014) |

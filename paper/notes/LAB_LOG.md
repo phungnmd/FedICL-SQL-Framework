@@ -4,6 +4,53 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-10: three runs and two tables taken into the paper for its novelty (owner)
+
+The owner's target: the paper passes CMC on novelty with a chance of
+80% or more. Read of the draft by this session, as a CMC reviewer
+(estimate from reading, about 70% now): three sentences a reviewer can
+write. (1) Contribution 2 shows on one benchmark only: without warm-up
+and with fixed pairs and reference Spider test loses 0.18 each
+(Table 5). (2) Table 1 lists Fed-GRPO, PubSwap and Fed-SE and the
+tables compare with none of them. (3) Section 2.4 describes centralized
+work with the local step of the method.
+
+Decided (owner), each reversing an earlier "beyond the bar":
+
+- The preference rounds at one site on BIRD (`REBUTTAL_NOTES.md`, R17):
+  queued as `bird_pooled_k2/*` (`fedicl-sql` `26a596c5`, pushed), about
+  14 h (estimate). Resolved commands differ from `bird_k2` in
+  `--split-dir`, `--pooled --n-clients 1` and `--out` only; the
+  centralized `train.csv` holds exactly the rows of the five clients
+  (9,428). A BIRD training prompt was not rendered on the Mac (the
+  databases are on the server); the setup of the line equals that of
+  `bird_k2` with the three fields set back, and the prompt probe hash
+  is the same.
+- A federated execution-reward baseline (R19): the papers (Fed-GRPO,
+  PubSwap, FedMOA, SLM-SQL) are being read for the form before any
+  code; not queued.
+- The execution filter rows (C28): the table is generated
+  (`generated/tab_filter.tex`, facts `filter.*`, paper `adfd329`; the
+  four records reproduce C28 exactly) and no section inputs it. This
+  session first proposed to print it and withdrew that the same day:
+  the filter is a question of significance, not of novelty, one of four
+  cold reads raised it (as not needed at CMC), and the table would show
+  every reader FedAvg SFT with the filter level with the method on
+  Spider test (78.25 against 78.20). It stays ready for a rebuttal or
+  the extended results (owner may reopen). The same commit wires the
+  BIRD cell of "Preference rounds at one site" (pending, the one entry
+  of `missing.txt`; `make submit` stops on it until the row is
+  committed). Adding the two filtered tests to the Holm family (11 to
+  13) would keep every verdict at 0.05 and change every printed
+  adjusted p; the family is unchanged.
+- The update agreement table and the table by client come back from
+  the extended results into the paper (outline and writer, not done).
+
+Not taken up: strict labels (closed 2026-11-24), the hint for all-wrong
+questions (owner: not tried), any change of the aggregation weights
+(level, `tab:weights`). A scan of the literature for the "first" claim
+runs (last scan 2026-11-27).
+
 ## 2026-12-10: a fifth round of the two main BIRD rows (results `30678fc7`, `8cd1316e`)
 
 BIRD dev, seed 0, paired McNemar (exact) on the 1,534 questions.
