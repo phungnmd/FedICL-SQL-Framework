@@ -65,6 +65,20 @@ alone (`paper/notes/JOURNAL_BAR.md`).
   server with the same loss is a secondary part; a teacher is a research
   direction, not part of the method. Story: `RESEARCH_STATE.md`,
   section 3. Claims: `paper/manuscript/CLAIMS.md`.
+- Research problem and questions: the advisor's
+  (`mentor-guideline-feedback/1-FedExec-SQL-Outline.pdf`; owner,
+  2026-12-10), in his order. RQ1: does execution-guided preference
+  optimization improve on conventional federated SFT. RQ2: how
+  effective is the framework with heterogeneous, non-IID clients. RQ3:
+  how much communication and computation LoRA-based federated
+  preference optimization saves. RQ4: what client-side execution
+  feedback, preference construction and federated aggregation each
+  contribute. The paper is arranged by them and answers each as it is
+  worded; when the evidence does not answer one, the missing evidence is
+  named and run, and the question is not reworded to fit the results.
+  The rest of the advisor's outline is followed where it is true of
+  this work; what is not taken, with the reason, and the exact wording
+  of the questions are in `paper/manuscript/OUTLINE.md`, section 6.
 - Closest centralized work: CodeLutra (arXiv 2411.05199). It is not the
   frame of the method: no note or section defines the method or its
   contributions as differences from it. Notes: `RESEARCH_STATE.md`,

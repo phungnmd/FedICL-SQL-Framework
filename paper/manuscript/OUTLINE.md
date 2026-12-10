@@ -13,10 +13,15 @@ thái là một trong: xong, chờ duyệt, đang làm, chưa bắt đầu.
 
 | # | Phase | Nội dung của phase | Trạng thái |
 |---|---|---|---|
-| 1 | Khung bài | Bài nói gì: câu chuyện, contributions, bốn research question, problem formulation, cấu trúc section và số trang | xong |
+| 1 | Khung bài | Bài nói gì: câu chuyện, contributions, bốn research question, problem formulation, cấu trúc section và số trang | chờ duyệt |
 | 2 | Mạch lập luận | Mỗi section: mục tiêu, các bước lập luận người đọc đi qua và thứ mỗi bước dùng (float, claim, citation), điểm phải giữ | xong |
 | 3 | Viết từng đoạn | Văn của từng đoạn, đặt cạnh bước lập luận của nó; mọi section đã viết và sửa lại | xong |
 | 4 | Trình bày bài | Bài đã dàn trang: hình, bảng, phương trình, format của CMC; bản build 21 trang; còn bốn statement và author block | đang làm |
+
+Phase 1 mở lại ngày 2026-12-10: research problem và bốn research
+question đổi sang của thầy (mục 6, "Lượt sửa ngày 2026-12-10: bốn RQ
+của thầy"). Mục 1 đến 5 của file này vẫn mô tả văn hiện có; chúng đổi
+theo khi lượt sửa được viết vào văn.
 
 Ở phase 3, mỗi đoạn trong `sections/*.tex` mang một dòng comment
 `%% P <id>` ngay trước nó, với id của bước lập luận mà đoạn làm (ví dụ
@@ -118,6 +123,10 @@ Bảng ký hiệu ở `TERMS.md`.
 | RQ2 | How does the gain over FedAvg SFT vary across client partitions, base models, and Spider evaluation sets? | 6.2, Table 3 đến 5 | D1 đến D4, C6 |
 | RQ3 | How do warm-up, the two loss terms, and updating the pairs and reference together affect accuracy? | 6.3, Table 6 và 5 | B1, B3, B4, B5, B7, B9, B10 |
 | RQ4 | How much computation and communication does FedExec-SQL require compared with FedAvg SFT? | 6.4, Table 7 | E1, E2 |
+
+Bốn câu trên là của văn hiện có. Chúng được thay bằng bốn RQ của thầy,
+theo thứ tự của thầy (mục 6, "Lượt sửa ngày 2026-12-10: bốn RQ của
+thầy").
 
 ## 4. Mạch lập luận
 
@@ -816,7 +825,7 @@ and time limits.
 ### Lượt sửa ngày 2026-12-10: phần còn chờ kết quả
 
 Mục đích: phần federated của bài đứng trên kết quả đo được trên cả hai
-benchmark, và mọi hướng federated của Table 1 có một hàng đối chứng.
+benchmark.
 Lý do và số: `paper/notes/LAB_LOG.md`, 2026-12-10. Khi một mục được viết
 vào văn, dòng bước tương ứng ở mục 4 được sửa theo và mục đó rời khỏi
 đây.
@@ -830,10 +839,116 @@ Chờ kết quả (GPU chưa chạy):
 | # | Bước | Người đọc cần hiểu gì | Chờ |
 |---|---|---|---|
 | R6 | 6.3.5 và ô BIRD của hàng "Preference rounds at one site" (Table 6); vế thứ hai của contribution 2; câu kết abstract, 6.1.2, 7.3 và 8.1 nếu số cho phép | trên cả hai benchmark, preference round federated so với cùng preference training trên data gộp tại một site; cùng centralized SFT và FedAvg SFT, bài có đủ bốn ô (SFT hay preference, federated hay một site), nên câu "execution label local hơn gộp gold SQL" không còn so chéo hai trục | `bird_pooled_k2` (đã queue, `fedicl-sql` `26a596c5`); ô đang in `??` |
-| R7 | 5.3.3 (baseline mới), hai hàng của Table 2, một câu ở 6.1.1, RQ1 | FedAvg với GRPO tại client và execution reward nhị phân, trên đúng các sample của method, rollout rút một lần mỗi round từ global model (cùng ngân sách sampling và execution với method); method so với nó | arm `grpo` (đang viết code); tên hàng và cách viết quyết sau khi có số |
+
+R7 (baseline federated GRPO) đã bỏ ngày 2026-12-10 (owner: chi phí
+khoảng 44 giờ; outline của thầy không có GRPO và xếp federated
+reinforcement learning vào hướng mở rộng). Các line `bird_grpo`,
+`bird_grpo_lr5e5`, `grpo`, `grpo_lr5e5` rời queue; 5.3 không thêm
+baseline và Table 2 không thêm hàng.
 
 Không đưa vào bài (giữ ở notes cho rebuttal): bảng execution filter
 (`tab_filter`); bảng độ đồng thuận giữa client update
 (`tab_agreement_main`, sinh sẵn; chỉ dùng nếu R6 không cho kết quả
 gần); câu về cách chọn số warm-up round; FedPref (fact row AM và entry
 bib có sẵn), FedTOPS, vision paper về reference reset, FedDePO.
+
+### Lượt sửa ngày 2026-12-10: bốn RQ của thầy
+
+Mục đích: bài trả lời research problem và bốn research question thầy
+đặt (`mentor-guideline-feedback/1-FedExec-SQL-Outline.pdf`, mục 4.1),
+theo thứ tự của thầy. Văn hiện có đặt bốn câu hỏi theo cái đã đo; thí
+nghiệm phần lớn giữ nguyên, khung và cách xếp kết quả đổi. Lý do và số:
+`paper/notes/LAB_LOG.md`, 2026-12-10. Lượt này chờ owner duyệt trước
+khi giao cho người viết; khi một mục được viết vào văn, mục 1 đến 5 của
+file này sửa theo và mục đó rời khỏi đây.
+
+Research problem (lời của thầy, bỏ cụm "and execution environments"):
+"How can multiple clients collaboratively improve a shared Text-to-SQL
+model by exploiting locally generated SQL execution feedback and
+preference optimization, while preserving database privacy and
+addressing heterogeneous schemas and data distributions?"
+
+Bốn RQ, nguyên văn của thầy:
+
+| RQ | Câu hỏi | Trả lời ở | Bằng chứng đã có | Còn chờ |
+|---|---|---|---|---|
+| RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 6.1 | Table 2, Fig. 3 (A1 đến A7, C1); ba base model và ba tập Spider (D1, D2, D4), chuyển từ 6.2 sang | không |
+| RQ2 | How effective is the proposed framework in handling heterogeneous clients with non-IID database distributions? | 6.2 | bốn partition của BIRD train, 5 và 10 client (D3); theo client (C6); local SFT thấp nhất và cao nhất so với model chung (A7) | R8, rồi R9 nếu R8 cho kết quả |
+| RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 6.3 | adapter so với full model (E1); GPU time và labeling so với FedAvg SFT, kể cả round thứ năm (E2) | không bắt buộc (R10) |
+| RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 6.4 | SFT control (B9); preference term, NLL term, làm mới, warm-up (B4, B3, B1, B10, B5); một site trên Spider (B7); trọng số aggregation (B6, chưa in) | R6 |
+
+Mỗi RQ được trả lời thế nào.
+
+- RQ1. Có. Giữ các bước 6.1.1 đến 6.1.4. Hai bước 6.2.3 (base model) và
+  6.2.4 (tập evaluation của Spider) chuyển về đây: chúng nói gain rộng
+  tới đâu, không nói về client heterogeneity.
+- RQ2. Kết luận nêu đúng cái số liệu cho thấy. Gain so với FedAvg SFT
+  giữ từ 4.57 đến 6.19 điểm EX qua bốn partition và ở từng client
+  (Table 3 trái, Table 4). Method cao hơn centralized SFT ở mọi
+  partition, kể cả 10 client. Skew về độ khó không làm FedAvg SFT giảm
+  (IID 42.50, α = 0.1 42.57); thứ làm giảm là số client (5 lên 10
+  client ở α = 0.5: FedAvg SFT 44.65 xuống 41.46, method 49.22 xuống
+  46.74). Bài không viết rằng method khắc phục non-IID. Mọi partition,
+  kể cả IID, giao mỗi database cho một client, nên schema của các
+  client luôn rời nhau; 5.2.2 nói rõ điều này.
+- RQ3. Hai phần. Communication: client chỉ train và gửi adapter, 18.5
+  triệu trên 1.54 tỉ parameter, 73.9 MB so với 3,087.4 MB của full
+  model mỗi lượt upload; lượng upload bằng FedAvg SFT. Computation:
+  preference round thêm sampling và labeling ở client (GPU time +27%
+  trên BIRD, +12% trên Spider; labeling 65.6 và 1.1 phút mỗi client); ở
+  cùng GPU time, FedAvg SFT với round thứ năm vẫn thấp hơn. Mức giảm là
+  của LoRA so với trao đổi cả model và mọi baseline cũng có; bài không
+  viết rằng method giảm computation so với FedAvg SFT. Các số
+  communication vào Table 7 thay vì chỉ nằm trong câu.
+- RQ4. Table 6 xếp theo ba thành phần của thầy, các hàng giữ nguyên.
+  Client-side execution feedback: hàng FedAvg SFT ở setting của
+  preference round. Preference construction: warm-up (câu hỏi cần
+  sample correct mới có pair), preference term, NLL term, làm mới pair
+  và reference, FedDPO. Federated aggregation: preference round tại một
+  site (ô BIRD chờ R6), local SFT so với FedAvg SFT, và trọng số
+  aggregation (đổi sang số câu hỏi hoặc chia đều dịch EX tối đa 0.20
+  điểm trên BIRD dev, 0.52 trên Spider test), in thành một câu có số
+  trong bảng.
+
+Đổi theo section.
+
+| Section | Đổi gì | Theo outline của thầy |
+|---|---|---|
+| 1 Introduction | 1.1 nêu client heterogeneity là một challenge của setting mà RQ2 đo (dòng "Non-IID không phải challenge" ở Phải giữ được thay: bài nêu challenge, không claim một cơ chế riêng cho nó). 1.3 kết bằng research problem ở trên thay cho câu hỏi mở hiện có. Contribution 3 gọi tên bốn trục đánh giá: accuracy, client heterogeneity, communication, computation | Research Challenges 1 đến 4; Research Gaps 1 đến 3; Main Contributions 4 |
+| 2 Related work | không đổi; 2.1 đến 2.5 đã trùng | 2.1 đến 2.5 |
+| 3 Preliminaries, 4 Method | không đổi; các bước 3.1 đến 3.9 của thầy đã có ở 3.1, 4.1 đến 4.7 và Algorithm 1 (3.3 Federated Model Initialization là warm-up, 4.2) | 3.1 đến 3.9 |
+| 5.1 | bốn RQ của thầy, đúng thứ tự | 4.1 |
+| 5.2, 5.5 | base model và tập Spider thêm ghi cho RQ1 thay vì RQ2; 5.2.2 thêm một vế: mọi partition đều rời nhau về schema | 4.2, 4.3 |
+| 6 Results | 6.1 RQ1 (6.1.1 đến 6.1.4, rồi 6.2.3 và 6.2.4 hiện có); 6.2 RQ2 (6.2.1, 6.2.2, thêm bước về số client và so với centralized SFT theo partition); 6.3 RQ3 (6.4.1 và 6.4.2 hiện có); 6.4 RQ4 (6.3.1 đến 6.3.5 hiện có, xếp theo ba thành phần) | 4.6, 4.7 |
+| 7 Discussion | 7.4 giữ một đoạn phạm vi và future work; future work có thể nêu federated reinforcement learning với execution reward (thầy xếp nó vào hướng mở rộng; dòng "Không nêu federated GRPO" ở Phải giữ được nới cho đúng một vế này) | 5 (Limitations, Potential extensions) |
+| 8 Conclusion | không đổi | 5 |
+
+Floats đánh số lại theo thứ tự nhắc lần đầu: Table 3 (khối phải, base
+model) và Table 5 hiện có (tập Spider) được nhắc ở 6.1; Table 3 (khối
+trái, partition) và Table 4 (theo client) ở 6.2; Table 7 hiện có (cost,
+thêm các số communication) đứng trước Table 6 hiện có (ablation). Số
+float cuối cùng chốt khi viết.
+
+Không lấy từ outline của thầy, kèm lý do.
+
+| Điểm của outline | Vì sao không lấy |
+|---|---|
+| Cụm "execution environments" trong research problem | Bài chỉ chạy SQLite và mọi client đều chạy được query; chính outline xếp khác biệt SQL dialect vào Limitations |
+| Research Gap 4: naive aggregation không xử lý được khác biệt preference distribution giữa client | Số đo không ủng hộ: đổi trọng số aggregation dịch EX tối đa 0.20 và 0.52 điểm; FedProx SFT hơn FedAvg SFT 0.19 điểm. Bài dùng FedAvg theo số pair |
+| Objective "reduce communication and computational overhead" và câu kết "improvements in computational efficiency" nói về method | Method tốn thêm computation so với FedAvg SFT (Table 7). Mức giảm là của LoRA so với full model; RQ3 trả lời hai phần như trên |
+| RQ2 hiểu như "method xử lý được non-IID" | FedAvg SFT không giảm dưới skew đã dựng; kết luận là gain ổn định và tác động của số client |
+| Challenges, gaps, objectives, limitations, extensions dạng list; limitations và extensions ở Conclusion | Các bài federated của CMC viết thành văn và gộp giới hạn vào discussion; bài giữ một đoạn ở 7.4 |
+| "Additional computational cost" trong Limitations | Cost có chỗ riêng ở 6.3; 7.4 không nhắc lại |
+
+Chờ kết quả cho lượt này.
+
+| # | Bước | Người đọc cần hiểu gì | Chờ |
+|---|---|---|---|
+| R6 | như hàng R6 ở trên | vế federated aggregation của RQ4 trên BIRD | `bird_pooled_k2` |
+| R8 | chưa vào bài; quyết R9 | với 10 client, bước cập nhật của global model nhỏ đi (norm của update sau average trên norm trung bình của client update ở FedAvg SFT round 4: 0.48 đến 0.54 với 5 client, 0.40 với 10 client); server learning rate lớn hơn 1 có lấy lại EX không | probe không train: average lại các client adapter đã có của line 10 client với server learning rate 1.5 và 2.0, rồi evaluate (`PIPELINE_NEXT.md`) |
+| R9 | 6.2, một hàng hoặc một bảng nhỏ | nếu R8 cho gain từ khoảng 1 điểm: FedAvg SFT và method với server learning rate đó ở 10 client, rồi cặp 20 client; nếu không: cân nhắc riêng cặp 20 client | chưa queue; owner quyết sau R8 |
+| R10 | 6.3, một vế | LoRA so với full fine-tuning về thời gian mỗi update và peak VRAM, đo trên Qwen2.5-Coder-0.5B (model chính không full fine-tune được trên card 24 GB) | chưa queue; chỉ chạy nếu thầy cần số cho vế computation |
+
+Đã có sẵn, để ngoài queue: `bird_local_k2` (preference round chạy riêng
+ở từng client trên BIRD), hàng "local" của chính method cho RQ4; chạy
+khi owner muốn bộ ba local, federated, một site cho method.

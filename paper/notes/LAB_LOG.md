@@ -4,6 +4,85 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-10: the paper is reoriented to the advisor's research problem and four RQs; the GRPO baseline is dropped; a server learning-rate probe is queued first
+
+Owner, after reading `build/main.pdf` (15:31) against the advisor's
+outline (`mentor-guideline-feedback/1-FedExec-SQL-Outline.pdf`): the
+manuscript's own four RQs were written around what had been measured,
+and the advisor's are the ones to answer. Decided the same day: the
+advisor's research problem and four RQs, in his order; the goal is the
+federated value of the paper for CMC through these four questions, not
+a new mechanism for its own sake.
+
+- Where the paper stood against the four RQs. RQ1 (preference
+  optimization against federated SFT): answered, +5.02 on BIRD dev (3
+  seeds) and +3.49 on Spider test. RQ4 (execution feedback, preference
+  construction, federated aggregation): the rows exist under the
+  paper's own grouping; the aggregation part lacks the BIRD value of the
+  one-site row (`bird_pooled_k2`, queued) and the weights ablation is
+  not printed (at most 0.20 and 0.52 points). RQ3 (what LoRA saves): the
+  paper answered the reverse question (what the method adds: +27% and
+  +12% GPU time); the saving of LoRA (73.9 MB against 3,087.4 MB, 18.5 M
+  of 1.54 B parameters) was in a sentence only. RQ2 (heterogeneous
+  clients): the weakest. The skew as built does not lower FedAvg SFT
+  (IID 42.50, alpha 0.1 42.57), FedProx adds 0.19, and the base models
+  and Spider sets filed under it are not about clients.
+- What is not taken from the advisor's outline, each with its number:
+  `paper/manuscript/OUTLINE.md`, section 6 ("execution environments" in
+  the research problem; gap 4 on naive aggregation; a saving of
+  computation claimed for the method; RQ2 read as overcoming non-IID
+  data; limits and extensions as lists in the Conclusion).
+- Literature for RQ2 (one Opus subagent; `LITERATURE.md`, section 1.24):
+  Dirichlet skew over topics or difficulty does not lower LoRA
+  fine-tuning of generative models in the papers that measure it
+  (FedDIT, FedRot-LoRA, FS-LLM, the program-repair study), which is what
+  we see; label skew on classifiers, one dataset per client (FL4SP) and
+  more clients do. A server optimizer has the largest published effect
+  for federated Text-to-SQL (FedOPT +18.3 over FedAvg in FL4SP). The CMC
+  federated papers sweep alpha and the number of clients and compare the
+  classical aggregators; ours lacks only a second aggregator.
+- A read of the committed round records (session read, not committed as
+  a result): norm of the averaged client update over the mean norm of
+  the client updates, from `delta_norms`, `pairwise_cosine` and the
+  round's weights. FedAvg SFT on BIRD, round 4: 0.48 to 0.54 with 5
+  clients (averaged norm 2.60 to 2.85, client norm 5.3 to 5.5), 0.40
+  with 10 clients (1.64, 4.08). Preference rounds, alpha 0.5: 0.73 and
+  0.55 with 5 clients (averaged norm 1.66, 0.78), 0.78 and 0.54 with 10
+  (1.28, 0.63). The step of the global model is about 40% smaller with
+  10 clients in the SFT rounds and about 20% smaller in the preference
+  rounds. The norms are over the stored LoRA factors, not the product.
+  This agrees with a shrinking step as the cause of the 3.19 points lost
+  from 5 to 10 clients; it does not show that a larger server step
+  recovers them.
+- Queue (owner: put the probe first, drop GRPO): a probe without
+  training, the stored client adapters of the 10-client BIRD line
+  averaged again with a server learning rate of 1.5 and 2.0 and
+  evaluated on BIRD dev, placed before `execfilter` and
+  `bird_pooled_k2`; the phases `bird_grpo`, `bird_grpo_lr5e5`, `grpo`,
+  `grpo_lr5e5` leave the queue (none had run; about 44 h, estimate; the
+  advisor's outline has no GRPO and lists federated reinforcement
+  learning as an extension). Task ids and commits: `PIPELINE_NEXT.md`.
+- Rule for what follows the probe: a variant about 1 point or more
+  above the line's own row earns a full line (FedAvg SFT and the method
+  with that server step at 10 clients, then a 20-client pair); below
+  that, FedAvg stays and the 20-client pair is weighed on its own. The
+  owner decides after the read.
+- Parts of the method by the evidence behind them: sampling with
+  execution labels and the preference term show on both benchmarks;
+  warm-up (BIRD +3.06, no EX effect on Spider test), renewal (BIRD
+  +2.61, Spider +0.18) and the NLL term (Spider +1.35, BIRD +0.65) each
+  show on one; the aggregation weights show nothing and are the part to
+  change if RQ2 is extended. An aggregator that keeps the upload at one
+  adapter and one count (server step, FedAvgM, FedAdam, FedNova) keeps
+  the answer to RQ3.
+- Docs changed: `AGENTS.md` (the research problem and RQs are the
+  advisor's), `OUTLINE.md` and `OUTLINE_EN.md` (section 6, the revision;
+  phase 1 back to awaiting approval; R7 removed), `CLAIMS.md` (mapping
+  to the new RQs and two limits), `RESEARCH_STATE.md` (section 1),
+  `REBUTTAL_NOTES.md` (GRPO rows), `LITERATURE.md` (1.24). The
+  manuscript text is unchanged; the revision goes to the writer after
+  the owner approves the outline.
+
 ## 2026-12-10: cold read with the owner's review skill; four text fixes
 
 Two Opus sessions (`cold-session`, prompt `paper/notes/cold_read/prompts/academic_review.md`: the owner's `academic-paper-review` skill verbatim, no CMC bar paragraph) read the PDF of 09:38. Both: Weak Accept with major revision, novelty 2/5. Triage beside the reports (`cold_reviews/2026-12-10_academic_review/`, not committed).

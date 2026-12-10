@@ -919,6 +919,73 @@ optionally Fed-SE) belongs beside PubSwap and Fed-GRPO; in 2.2 PLUM
 belongs beside CodeLutra. Each needs a fact-sheet row in
 `paper/manuscript/checks/02_related_rows.md` before it enters the text.
 
+### 1.24 How federated papers build the heterogeneity experiment (scan of 2026-12-10)
+
+Read by one subagent (Opus) for the advisor's RQ2; the numbers below are
+as that reader reported them, with the table it named, and were not
+opened again by the main session (FL4SP's agree with section 1.2). Full
+text or tables read unless marked. Not read: FedIT and UDAP full texts,
+the FedAgent PDF (project page only); the venue of FedDIT is not
+verified.
+
+Which skew lowers LoRA fine-tuning of a language model.
+
+| Skew | Effect on FedAvg | Paper, where |
+|---|---|---|
+| Dirichlet over topics | none that grows with the skew: 57.20 / 58.17 / 57.55 / 55.40 at alpha 10, 1, 0.1, 0.01 | FedDIT/FedDCA (arXiv 2409.20135), Table 6, Llama3-8B LoRA r16 |
+| Dirichlet alpha 100, 1, 0.5 | flat: MNLI 0.868 / 0.864 / 0.866 | FedRot-LoRA (ICML 2026), Table 4 |
+| Code split by programming language | FedAvg 13.29 against centralized 13.54 (HumanEval) | FS-LLM (arXiv 2309.00363) |
+| Dirichlet 0.1 to about 0, program repair | "negligible" | TOSEM 2025 (arXiv 2412.01072); from the notes |
+| Task-level skew in agent RL | tracks the uniform split | FedAgent (NeurIPS 2026), plots on the project page |
+| Split by difficulty, federated GRPO | FedAvg 37.10, centralized 40.21, local 37.54 | Fed-GRPO (arXiv 2610.11502), Table 1 |
+| Label skew on classifiers | MNLI-m 86.90 to 82.03 under the severe split; BANKING77 92.80 to 60.96 from Dir 0.5 to 0.01 | FFA-LoRA (ICLR 2024), Table 2; LoRA-A2 (arXiv 2410.22815), Table 1 |
+| One Text-to-SQL dataset per client, sizes far apart, T5-base | MacroAvg EM: FedAvg 40.03, centralized 70.32, local 62.78; the smallest clients collapse | FL4SP (ACL 2023), Table 2 |
+| More clients | GLUE average 0.8712 (3 clients) to 0.8362 (10); FedAvg + DPO 82.73 (3) to 76.45 (10), with the partition changing too | FedRot-LoRA, Table 1; FedPDPO (arXiv 2603.19741), Table 1 |
+| Environment-level skew in agent RL | some collapse | FedAgent, plots |
+
+Ours fits the rows without an effect: FedAvg SFT is 42.50 under IID and
+42.57 under alpha 0.1 on BIRD dev, and only the number of clients lowers
+it (44.65 to 41.46 from 5 to 10 clients at alpha 0.5).
+
+What other aggregation or optimization gives over FedAvg.
+
+| Method | Gain | Paper |
+|---|---|---|
+| Server optimizer (FedOPT) | +18.3 MacroAvg EM (58.32 against 40.03) | FL4SP, Table 2 |
+| Lorar (weights by loss reduction) | FedAvg 60.16, FedOPT 62.55; by size 58.32, equal 61.04 | FL4SP, Tables 2 and 3 |
+| FedAvgM | 46.77 against 45.25 (coding); 51.93 against 48.99 | FlowerTune (NeurIPS D&B 2025), Table 7; FedDIT, Table 2 |
+| FedProx | 41.67 against 40.03; 44.65 against 45.25; 48.55 against 48.99; HumanEval 0.146 against 0.165 | FL4SP; FlowerTune; FedDIT; OpenFedLLM |
+| SCAFFOLD | 50.29 against 48.99; HumanEval 0.140 against 0.165 | FedDIT; OpenFedLLM |
+| Weights from the reward signal | +0.91 | Fed-GRPO, Table 4 |
+| Exact LoRA aggregation | commonsense 83.57 to 85.99 (centralized 86.37); Mistral GSM8K 56.94 to 62.62, on random splits | FedEx-LoRA (ACL 2025) |
+| Rotation alignment of the factors | HumanEval 0.288 to 0.409 | FedRot-LoRA, Table 5 |
+
+How the papers make the heterogeneity claim.
+
+1. A sweep of alpha (with IID) and of the number of clients, the gain
+   reported at each level: FedSA-LoRA, FedRot-LoRA, LoRA-A2, FedDIT,
+   FGRPO, and the CMC papers FedCO, FedCW, UDAP.
+2. A natural partition, one dataset, language or task per client: FL4SP,
+   FedPDPO, Flow of Knowledge (arXiv 2510.00543), FlexLoRA, FS-LLM,
+   OpenFedLLM.
+3. Results by client and for the worst client, macro beside micro
+   average: FL4SP; Flow of Knowledge (Min-Acc, H-mean).
+4. Local and centralized training as anchors: FL4SP, FS-LLM, FedEx-LoRA,
+   FLoRA, Fed-GRPO, FedAgent.
+5. A measurement of the mechanism: cosine of the A and B factors across
+   clients (FedSA-LoRA, Fig. 2), cosine of the updates (FedRPCA, Fig.
+   1), deviation from exact aggregation (FedEx-LoRA), loss curves by
+   client (FL4SP, Fig. 4).
+
+What the federated papers of CMC have: an alpha sweep (FedCO 0.05 to 1,
+FedCW 0.1 to 10, UDAP IID / 0.5 / 0.1; FedCCM one fixed alpha), a sweep
+of the number of clients (FedCO 10/20/30, LESFT 1 to 5), the classical
+baselines (FedAvg, FedProx, SCAFFOLD, FedOpt, FedNova), accuracy with
+communication and time, curves by round; no result by client. LESFT,
+the one federated language-model paper of CMC found, has no non-IID
+test. Against this our paper lacks only a second classical aggregator
+beside FedProx.
+
 ## 2. What already exists
 
 - Iterative on-policy execution-labelled DPO + SFT for SQL, centralized, at

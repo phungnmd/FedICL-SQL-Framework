@@ -30,6 +30,19 @@ rows of their one table, are in the extended results, section
 carry no test. "Notes only" marks a value that bounds a claim but is not
 printed.
 
+Research questions: the section headings below carry the RQ numbers of
+the present text (RQ3 components, RQ4 cost). The revision of 2026-12-10
+(`OUTLINE.md`, section 6) moves to the advisor's four RQs: his RQ1 takes
+section A and D1, D2, D4; his RQ2 takes D3, C6 and A7; his RQ3 is
+section E (cost); his RQ4 is section B, with B6 and B7 as its
+federated-aggregation part. The headings and the "In the paper" column
+change when the text does. Two limits the new frame adds: RQ2 is
+answered as a stable gain and an effect of the number of clients, not
+as a method that overcomes non-IID data (FedAvg SFT is 42.50 under IID
+and 42.57 under alpha 0.1); RQ3 states the saving of LoRA against the
+full model and the added computation of the method against FedAvg SFT,
+never a saving of the method against FedAvg SFT.
+
 Lines: `fedavg` FedAvg SFT; `k2` the method; `feddpo` FedDPO (no NLL
 term, the pairs and reference of the method's first preference round
 fixed); `fixed` the method with the pairs and reference of the first

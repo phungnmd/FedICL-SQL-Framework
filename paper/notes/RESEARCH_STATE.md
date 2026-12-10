@@ -1,6 +1,7 @@
 # FedExec-SQL: research state
 
-Updated 2026-11-28 (the rows of the paper and the order of the queue,
+Updated 2026-12-10 (section 1: the advisor's research problem and four
+research questions). Updated 2026-11-28 (the rows of the paper and the order of the queue,
 section 3.4; the results are those of 2026-11-25); where the method
 stands is in section 5.0, the role of each dataset and the list of rows
 the paper needs in section 3.4. On
@@ -20,6 +21,25 @@ Main question: does training on the execution of the model's own SQL on
 the clients' databases give a better model than FedAvg SFT, and than
 federated DPO as published (pairs made once, reference fixed), on the same
 data?
+
+Since 2026-12-10 (owner) the paper answers the research problem and
+the four research questions of the advisor
+(`mentor-guideline-feedback/1-FedExec-SQL-Outline.pdf`), in his order;
+the paper's own four questions, written around what had been measured,
+are replaced. Exact wording, what each answer rests on and what is not
+taken from the advisor's outline: `paper/manuscript/OUTLINE.md`,
+section 6.
+
+| RQ | Asks | Answer the results give | Weak point | Waiting |
+|---|---|---|---|---|
+| RQ1 | does execution-guided preference optimization beat conventional federated SFT | yes: +5.02 EX on BIRD dev (3 seeds), +3.49 on Spider test; above local and centralized SFT; holds for 3 base models and 3 Spider sets | none | nothing |
+| RQ2 | how effective with heterogeneous, non-IID clients | the gain stays at 4.57 to 6.19 across four BIRD partitions and at every client; above centralized SFT in each | the skew as built does not lower FedAvg SFT (IID 42.50, alpha 0.1 42.57), so there is nothing to withstand; only the number of clients lowers it (5 to 10: -3.19 for FedAvg SFT, -2.48 for the method) | the server learning-rate probe, then a 20-client pair or another aggregator (owner decides) |
+| RQ3 | how much communication and computation LoRA-based federated preference optimization saves | communication: the adapter is 18.5 M of 1.54 B parameters, 73.9 MB against 3,087.4 MB per upload, equal to FedAvg SFT; computation: the method costs +27% (BIRD) and +12% (Spider) GPU time and 65.6 and 1.1 labeling minutes per client | the saving is LoRA's and every baseline has it; no full fine-tuning was measured | optional: LoRA against full fine-tuning on the 0.5B model |
+| RQ4 | what execution feedback, preference construction and federated aggregation contribute | execution feedback: +5.67 / +3.12 over SFT at the same settings; construction: preference term 3.52 / 1.26, renewal 2.61 on BIRD, NLL term 1.35 on Spider, warm-up 3.06 on BIRD; aggregation: one site is 0.75 above federated on Spider, weights move EX by at most 0.20 / 0.52 | warm-up, renewal and the NLL term each show on one benchmark; the one-site row has no BIRD value | `bird_pooled_k2` |
+
+What published federated papers do for the heterogeneity question, and
+which skews lower LoRA fine-tuning of language models: `LITERATURE.md`,
+section 1.24.
 
 Second question: a server usually has public Text-to-SQL data. Does
 pre-training on it help, and does the gain of the main part remain on top
