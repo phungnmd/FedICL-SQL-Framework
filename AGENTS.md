@@ -78,7 +78,14 @@ alone (`paper/notes/JOURNAL_BAR.md`).
   named and run, and the question is not reworded to fit the results.
   The rest of the advisor's outline is followed where it is true of
   this work; what is not taken, with the reason, and the exact wording
-  of the questions are in `paper/manuscript/OUTLINE.md`, section 6.
+  of the questions are in `paper/manuscript/OUTLINE.md`, sections 3
+  and 7.
+- Frame of the paper: the advisor's five sections, in his order and
+  with his headings (Introduction, Related Work, Methodology,
+  Experimental Setup and Results, Conclusion; owner, 2026-12-11). The
+  paper is written new from `OUTLINE.md`, each section in one pass;
+  the earlier text (8 sections, tag `v5`) is a source of checked facts
+  only, never of structure, paragraph order or sentences.
 - Closest centralized work: CodeLutra (arXiv 2411.05199). It is not the
   frame of the method: no note or section defines the method or its
   contributions as differences from it. Notes: `RESEARCH_STATE.md`,
@@ -241,8 +248,9 @@ deviate.
 - The paper argues its case and never passes judgment on itself. It
   leads with what the method does, on the measure where the effect
   shows. A limit decides which claim is made; it does not become a
-  hedge inside the sentence. Limitations are one short paragraph of
-  scope and future work in the Discussion. Weaknesses are told to the
+  hedge inside the sentence. Limitations and extensions are two short
+  paragraphs of the Conclusion, as the advisor's outline places them.
+  Weaknesses are told to the
   owner, not volunteered in the paper. A sentence that tells the
   reader how to rate the work is the paper's own verdict, and a
   reviewer repeats it (the outside review of 2026-12-09 took its
@@ -250,7 +258,8 @@ deviate.
   that ranks a prior paper against our method or says ours is like it
   ("closest", "as in", "similar to", "builds on", "inspired by"), no
   cost, missing comparison or unfavorable number outside the place
-  that owns it, and no number that no table or figure of the paper
+  that owns it (the added computation of the preference rounds: the
+  results for RQ3 and one clause of the limitations), and no number that no table or figure of the paper
   carries. The ranking words of these notes ("closest work") are lab
   words and stay in the notes.
 - Prior work is credited by what is true and can be checked: a
@@ -283,5 +292,5 @@ deviate.
   the local step, which published centralized work also has, is
   credited by citation where the Introduction names it and at the
   objective. CodeLutra is described once, by what it does, in the
-  related-work subsection on preference optimization (2.4.2), the
+  related-work subsection on preference optimization (2.4), the
   one place that names it; Table 1 lists federated methods only.

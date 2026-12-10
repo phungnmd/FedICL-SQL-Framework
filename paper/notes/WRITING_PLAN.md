@@ -74,6 +74,20 @@ why: `LAB_LOG.md`, same day):
 The paper is complete before it is trimmed. One session works on the
 paper at a time: after a fork, the earlier session is closed.
 
+The rewrite of 2026-12-11 (owner). The paper takes the advisor's frame
+of five sections and his four research questions, and is written new
+from `OUTLINE.md`, not assembled from the earlier text. Each section is
+one unit, written in one pass from its goal and steps. The writer gets
+the outline of the section, the generated tables and macros, the claim
+rows and, as a source of checked facts only, the earlier text (tag
+`v5`; `OUTLINE.md`, section 8, says where each fact is); it keeps no
+paragraph order, opening, transition or sentence of that text. Order:
+Section 3, Section 4, Section 2, then Section 1, Section 5 and the
+abstract. Before the first prompt goes out the main session finishes
+the list "Trước khi viết" of `OUTLINE.md`, section 6 (claims, new
+citations with fact rows, floats, equation numbers). The new section
+files replace the old ones; the old ones stay in the tag.
+
 ## 2. Sources of a section
 
 - `OUTLINE.md` (the goal and steps of the section, what must be kept,
