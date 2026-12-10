@@ -4,6 +4,59 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11: RQ1 stated by observation; two more probes queued for RQ2 and RQ3
+
+- Correction: the execution filter tasks were done and read on
+  2026-12-09 (entry below); a reply of 2026-12-10 and `PIPELINE_NEXT.md`
+  had them as queued. The note is corrected.
+- RQ1 (owner): 6.1 states the fall in execution errors as an
+  observation from the Err column of Table 2, not as the whole gain,
+  and does not set the method beside a filter at inference. Reason, from
+  the filter rows: with the filter FedAvg SFT reaches 78.25 on Spider
+  test, the method without it 78.20; on BIRD dev the method keeps 3.85
+  with the filter on both rows. With the filter on both rows the method
+  has fewer incorrect results (740 against 788 on BIRD dev, 415 against
+  441 on Spider test; computed here from EX and the error counts of the
+  four rows, not a generated number). The filter table stays in the
+  notes. Outline: `f140fdf`.
+- RQ2, read: the weak point is the setup, not the aggregator. The skew
+  does not lower FedAvg SFT (IID 42.50, alpha 0.1 42.57), so an
+  aggregator has nothing to repair there; only the 10-client lines lose
+  (FedAvg SFT 44.65 to 41.46, the method 49.22 to 46.74). No new
+  aggregator is looked for as a part of the method before the probes
+  are read. Proposed for 6.2, awaiting the owner: the agreement table
+  (mean cosine between client updates on BIRD: first preference round
+  0.31, FedAvg SFT at the same round 0.01, SFT at the preference
+  settings 0.09, NLL alone 0.08; second preference round 0.05).
+- RQ3, read: as worded it is half answered. Communication is a count of
+  parameters; no number measures what LoRA saves in computation, and
+  the only computation number is the method's extra GPU time. Proposed
+  for 6.3, awaiting the owner: EX against cumulative upload and GPU
+  time, from the rows by round (BIRD dev: the method 46.22 after 3
+  rounds, FedAvg SFT 42.96 after 5). A rank sweep is not proposed.
+- Queued (owner; `fedicl-sql` `9a25979a`, `ea8fa84d`, `b3664d6f`,
+  pushed), after `server_lr`:
+  - `product_avg/*`: the four rounds of `server_lr` averaged in product
+    space (weighted mean of the client products B·A per module, best
+    rank-16 approximation by SVD), evaluated on BIRD dev. The upload
+    stays one adapter. The round records already hold the distance of
+    the factor average from the mean product relative to the whole
+    adapter: 0.0056, 0.0037, 0.0036 for the three preference rounds and
+    0.029 for FedAvg SFT round 4 with 10 clients, so the effect in the
+    preference rounds is expected small.
+  - `fullft_cost/*`: client 4 of the Spider split on
+    Qwen2.5-Coder-0.5B, one FedAvg SFT round and one preference round
+    on stored pairs, with LoRA and with every weight trainable, in one
+    harness; seconds, peak VRAM, trainable parameters, upload bytes.
+    Cost only: the full fine-tuning runs use the LoRA recipe unchanged
+    (learning rate 2e-4, bfloat16 weights and optimizer states), nothing
+    is evaluated and no weights are saved, so its loss values mean
+    nothing. A float32 copy of the weights would cost more memory than
+    the card has; the measured saving is a lower bound on memory.
+  - Tests: 710 passed, 5 skipped (subagent's full run); 59 passed, 5
+    skipped on the three files of the probes (main session). Not run on
+    a GPU; times and VRAM in `PIPELINE_NEXT.md` are estimates.
+
 ## 2026-12-10: the paper is reoriented to the advisor's research problem and four RQs; the GRPO baseline is dropped; a server learning-rate probe is queued first
 
 Owner, after reading `build/main.pdf` (15:31) against the advisor's

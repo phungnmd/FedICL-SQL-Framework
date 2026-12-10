@@ -913,8 +913,8 @@ The four RQs, in the advisor's words:
 | RQ | Question | Answered in | Evidence at hand | Waiting |
 |---|---|---|---|---|
 | RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 6.1 | main table and EX by round (A1 to A7, C1); three base models and three Spider sets (D1, D2, D4), moved from 6.2 | nothing |
-| RQ2 | How effective is the proposed framework in handling heterogeneous clients with non-IID database distributions? | 6.2 | four partitions of BIRD train, 5 and 10 clients (D3); by client (C6); lowest and highest local SFT against the shared model (A7) | R8, then R9 if R8 shows a gain |
-| RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 6.3 | adapter against full model (E1); GPU time and labeling against FedAvg SFT, with its fifth round (E2) | optional (R10) |
+| RQ2 | How effective is the proposed framework in handling heterogeneous clients with non-IID database distributions? | 6.2 | four partitions of BIRD train, 5 and 10 clients (D3); by client (C6); lowest and highest local SFT against the shared model (A7) | R8 and R11, then R9 if either shows a gain |
+| RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 6.3 | adapter against full model (E1); GPU time and labeling against FedAvg SFT, with its fifth round (E2) | R10 |
 | RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 6.4 | SFT control (B9); preference term, NLL term, renewal, warm-up (B4, B3, B1, B10, B5); one site on Spider (B7); aggregation weights (B6, not printed yet) | R6 |
 
 How each RQ is answered.
@@ -939,6 +939,16 @@ How each RQ is answered.
   non-IID data. Every partition, IID included, gives each database to
   one client, so the clients' schemas are always disjoint; 5.2.2 says
   so.
+  Proposed (2026-12-11, awaiting the owner with this revision): 6.2
+  gains a step on the mechanism, from the agreement table already
+  generated (`tab_agreement_main`, mean cosine between the client
+  updates). In the first preference round on BIRD the client updates
+  point the same way (0.31; 0.27 to 0.35 over nine setups), while
+  FedAvg SFT at the same round is 0.01, SFT at the preference settings
+  0.09 and NLL alone 0.08; the second preference round is 0.05. Clients
+  with disjoint schemas still pull the model one way when they learn
+  from execution labels. The "not in the paper" line for this table in
+  the revision above is replaced if the owner approves.
 - RQ3. Two parts. Communication: clients train and send the adapter
   alone, 18.5 million of 1.54 billion parameters, 73.9 MB against
   3,087.4 MB for the full model per upload; the upload equals that of
@@ -949,6 +959,12 @@ How each RQ is answered.
   exchanging the full model, and every baseline has it; the paper does
   not say that the method reduces computation against FedAvg SFT. The
   communication numbers enter the cost table.
+  Proposed (2026-12-11, awaiting the owner with this revision): 6.3
+  gains accuracy by cost, from the results by round: EX against the
+  cumulative upload in MB and against GPU time (on BIRD dev the method
+  reaches 46.22 after 3 rounds of uploads, FedAvg SFT is 42.96 after
+  5). The computation part of LoRA against full fine-tuning takes its
+  measured numbers from R10.
 - RQ4. The ablation table is arranged by the advisor's three
   components, its rows unchanged. Client-side execution feedback:
   FedAvg SFT at the preference-round settings. Preference construction:
@@ -996,7 +1012,8 @@ Waiting for results.
 | R6 | 6.4, the BIRD cell of the row "Preference rounds at one site" | the federated-aggregation part of RQ4 on BIRD: federated preference rounds against the same training on pooled data at one site | `bird_pooled_k2` (queued) |
 | R8 | not in the paper; decides R9 | with 10 clients the step of the global model shrinks (norm of the averaged update over the mean norm of the client updates in FedAvg SFT round 4: 0.48 to 0.54 with 5 clients, 0.40 with 10); does a server learning rate above 1 recover EX | a probe without training: the stored client adapters of the 10-client line averaged again with server learning rate 1.5 and 2.0, then evaluated (`PIPELINE_NEXT.md`) |
 | R9 | 6.2, a row or a small table | if R8 gains about 1 point or more: FedAvg SFT and the method with that server learning rate at 10 clients, then a 20-client pair; if not: the 20-client pair is weighed on its own | not queued; the owner decides after R8 |
-| R10 | 6.3, one clause | LoRA against full fine-tuning in time per update and peak VRAM, measured on Qwen2.5-Coder-0.5B (the main model cannot be fully fine-tuned on a 24 GB card) | not queued; run only if the advisor needs a number for the computation part |
+| R10 | 6.3, one clause and one row of the cost table | how much client computation and upload LoRA saves against full fine-tuning, measured: one client round of SFT and one of preference training on Qwen2.5-Coder-0.5B, LoRA and full fine-tuning in the same harness (GPU time, peak VRAM, upload bytes); nothing evaluated (the main model cannot be fully fine-tuned on a 24 GB card) | probe `fullft_cost` (owner, 2026-12-11; `PIPELINE_NEXT.md`) |
+| R11 | not in the paper; decided with R8 | averaging A and B separately gives mean(B)·mean(A), which differs from the mean of the products B·A when clients differ; does averaging in product space, cut back to rank 16, change EX, and how far apart are the two at 5 and 10 clients. The upload stays one adapter | probe `product_avg` (owner, 2026-12-11), no training, on the four rounds of R8 |
 
 R7, the federated GRPO baseline, was dropped on 2026-12-10 (owner: about
 44 h; the advisor's outline has no GRPO and lists federated
