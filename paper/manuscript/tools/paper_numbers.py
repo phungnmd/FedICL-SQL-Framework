@@ -1171,6 +1171,39 @@ def table_clients(stats: dict) -> str:
     return tabular("@{}lrrrrrrrrrrr@{}", lines)
 
 
+def table_clients_main(stats: dict) -> str:
+    """The compact Table S8 of the main text: at each client of the main BIRD and Spider partitions,
+    its training questions and, for the sampling step of each preference round, the pairs and the
+    shares of correct samples and of execution errors on its own training questions. The step of
+    the first preference round (round WARMUP + 1) samples from FedAvg SFT after the warm-up rounds
+    (dpo/round_1); that of the second (round WARMUP + 2) from the global model after the first
+    preference round (dpo/round_2). The rounds are counted as in the paper, warm-up included. The
+    run stops if a client's share of correct samples does not rise, or its share of execution
+    errors does not fall, from the first step to the second. No test."""
+    r1, r2 = WARMUP + 1, WARMUP + 2
+    lines = ["\\toprule",
+             row(["", "", "\\multicolumn{2}{c}{Pairs}", "\\multicolumn{2}{c}{Correct (\\%)}",
+                  "\\multicolumn{2}{c}{Execution errors (\\%)}"]),
+             "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}",
+             row(["Client", "Questions"] + [f"Round {r1}", f"Round {r2}"] * 3)]
+    for ds in ("bird", "spider"):
+        lines += ["\\midrule", f"\\multicolumn{{8}}{{@{{}}l}}{{{TRAIN_NAME[ds]} train}} \\\\"]
+        clients = sorted(c for d_, w, c in stats if d_ == ds and w == "start")
+        for c in clients:
+            s1, s2 = stats[(ds, "start", c)], stats[(ds, "pref", c)]
+            if s1["questions"] != s2["questions"]:
+                raise SystemExit(f"{ds} client {c}: the training questions differ between the preference rounds")
+            ok1, ok2 = share(s1, "samples_correct"), share(s2, "samples_correct")
+            er1, er2 = share(s1, "samples_exec_error"), share(s2, "samples_exec_error")
+            if not (float(ok2) > float(ok1) and float(er2) < float(er1)):
+                raise SystemExit(f"{ds} client {c}: the share of correct samples does not rise, or that of "
+                                 "execution errors does not fall, from the first preference round to the second")
+            lines.append(row([str(c), count(s1["questions"]), count(s1["pairs"]), count(s2["pairs"]),
+                              ok1, ok2, er1, er2]))
+    lines.append("\\bottomrule")
+    return tabular("@{}lrrrrrrr@{}", lines)
+
+
 # The records of the adapters of the first preference round averaged again (rows reaggq, reagge)
 REAGG_AUDIT = {"bird": "reagg_bird_sftr2_p2_ddl_alpha01_s0", "spider": "reagg_sftr2_ddlrows_alpha01_s0"}
 
@@ -2012,6 +2045,36 @@ def table_agreement(a: dict) -> str:
     return tabular("@{}l" + "r" * (len(sets) * ROUNDS) + "@{}", lines)
 
 
+# The rows of the compact table of the main text: the two that differ in the training objective alone
+# (gold SQL against the preference and NLL terms), both from FedAvg SFT after the warm-up rounds at
+# the preference-round settings.
+AGREE_MAIN = (("sftp", "FedAvg SFT, preference-round settings"), ("k2", "\\method"))
+
+
+def table_agreement_main(a: dict) -> str:
+    """The compact table of agreement of the main text: the rows of AGREE_MAIN in the preference
+    rounds (WARMUP + 1 to ROUNDS, counted as in the paper). The run stops if, in the first preference
+    round of a set, the client updates of the method agree less than those of FedAvg SFT at the same
+    settings, as the table prints them."""
+    sets = ("bird", "spider")
+    rounds = range(WARMUP + 1, ROUNDS + 1)
+    n = len(rounds)
+    for ds in sets:
+        sftp, k2 = a.get((ds, "sftp", WARMUP + 1)), a.get((ds, "k2", WARMUP + 1))
+        if sftp is None or k2 is None or not float(cos2(k2)) > float(cos2(sftp)):
+            raise SystemExit(f"agreement, {ds}: in the first preference round the method does not agree more than "
+                             "FedAvg SFT at the preference-round settings")
+    lines = ["\\toprule",
+             " & " + " & ".join(f"\\multicolumn{{{n}}}{{c}}{{{TRAIN_NAME[ds]} train}}" for ds in sets) + " \\\\",
+             "".join(f"\\cmidrule(lr){{{2 + i * n}-{1 + (i + 1) * n}}}" for i in range(len(sets))),
+             row(["Clients train with"] + [f"Round {r}" for _ in sets for r in rounds]), "\\midrule"]
+    for name, label in AGREE_MAIN:
+        lines.append(row([label] + [cos2(a[(ds, name, r)]) if a.get((ds, name, r)) is not None else ""
+                                    for ds in sets for r in rounds]))
+    lines.append("\\bottomrule")
+    return tabular("@{}l" + "r" * (len(sets) * n) + "@{}", lines)
+
+
 
 def curves(d: Data | None = None) -> dict:
     """EX, execution errors and wrong results by round of the lines Fig. 3 and Fig. S2 draw."""
@@ -2120,11 +2183,13 @@ def main() -> None:
     form = form_facts(d)
     per_client = client_stats()
     tables["tab_clients"] = table_clients(per_client)
+    tables["tab_clients_main"] = table_clients_main(per_client)
     tables["tab_labels"] = table_labels()
     causes = cause_counts(d)
     tables["tab_causes"] = table_causes(causes)
     agree = agreement()
     tables["tab_agreement"] = table_agreement(agree)
+    tables["tab_agreement_main"] = table_agreement_main(agree)
     GEN.mkdir(exist_ok=True)
     for name, text in tables.items():
         (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")
