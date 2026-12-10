@@ -882,6 +882,12 @@ Mỗi RQ được trả lời thế nào.
 - RQ1. Có. Giữ các bước 6.1.1 đến 6.1.4. Hai bước 6.2.3 (base model) và
   6.2.4 (tập evaluation của Spider) chuyển về đây: chúng nói gain rộng
   tới đâu, không nói về client heterogeneity.
+  Về cơ chế (owner, 2026-12-10): 6.1 nêu execution error giảm khoảng
+  một nửa ở cả hai benchmark như một quan sát từ cột Err của Table 2
+  (268 xuống 128 trên BIRD dev, 173 xuống 84 trên Spider test); bài
+  không viết rằng đó là toàn bộ gain và không đặt method cạnh việc lọc
+  query lúc inference. Bảng execution filter ở lại notes cho rebuttal
+  (C28). Bằng chứng chính của RQ1 là BIRD dev.
 - RQ2. Kết luận nêu đúng cái số liệu cho thấy. Gain so với FedAvg SFT
   giữ từ 4.57 đến 6.19 điểm EX qua bốn partition và ở từng client
   (Table 3 trái, Table 4). Method cao hơn centralized SFT ở mọi

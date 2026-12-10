@@ -922,6 +922,13 @@ How each RQ is answered.
 - RQ1. Yes. Steps 6.1.1 to 6.1.4 stay. Steps 6.2.3 (base models) and
   6.2.4 (Spider evaluation sets) move here: they say how far the gain
   extends, not how clients differ.
+  On the mechanism (owner, 2026-12-10): 6.1 states that execution
+  errors fall by about half on both benchmarks, as an observation from
+  the Err column of Table 2 (268 to 128 on BIRD dev, 173 to 84 on
+  Spider test); the paper does not write that this is the whole gain
+  and does not set the method beside filtering queries at inference.
+  The execution filter table stays in the notes for the rebuttal (C28).
+  The main evidence of RQ1 is BIRD dev.
 - RQ2. The conclusion states what the data show. The gain over FedAvg
   SFT stays between 4.57 and 6.19 EX points across the four partitions
   and at every client. The method is above centralized SFT in every
