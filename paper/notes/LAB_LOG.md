@@ -4,6 +4,44 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11: the paper takes the advisor's five-section frame and is written new
+
+- Owner: the outline follows the advisor's outline itself (order,
+  headings, four contributions, limitations and extensions in the
+  Conclusion), and the paper is written new from it, not assembled from
+  the 8-section text. The revision blocks of 2026-12-10, which patched
+  the four RQs onto the old frame, are replaced.
+- `OUTLINE.md` rebuilt (`0efa549`): Introduction (background,
+  challenges, gaps ending in the research problem, objectives, four
+  contributions), Related Work 2.1 to 2.5, Methodology 3.1 to 3.9 (no
+  Preliminaries section: LoRA, FedAvg SFT and DPO are defined at the
+  step that uses them), Experimental Setup and Results 4.1 to 4.8 (4.6
+  by RQ1 to RQ3, 4.7 is RQ4, 4.8 discussion), Conclusion. 80 steps; the
+  writing-page parser reads it. Section 7 of the outline lists what
+  differs from the advisor's outline and why; section 8 says where the
+  earlier text holds each fact.
+- Approved for the results the same day: the agreement table in 4.6.2,
+  accuracy by cost in 4.6.3, the ablation ladder in 4.7 (SFT at the
+  preference settings 43.09 / 75.08; plus execution labels with NLL
+  alone 45.24 / 76.94; plus the preference term 48.76 / 78.20; BIRD dev
+  execution errors 228, 228, 128).
+- The limit of claim D5 binds the agreement step: the paper states the
+  measured cosines; it does not say that agreement explains the EX
+  gain or comes from non-IID data (the IID line has the same values).
+  The reply to the owner of 2026-12-10 called it the mechanism of RQ2;
+  that was beyond the limit.
+- Taken back from the advisor's list of related work, one sentence
+  each once a fact row exists: LLM-based Text-to-SQL, execution-guided
+  decoding, self-correction, RLHF.
+- The earlier manuscript is tag `v5` (`238e6e0`). `AGENTS.md` and
+  `WRITING_PLAN.md` changed with it: limitations and extensions are in
+  the Conclusion; the added computation of the preference rounds may be
+  one clause there.
+- Before the first writer prompt (`OUTLINE.md`, section 6): claims D6,
+  E3, E4, B11 and the new places of D5, B6, E1 in `CLAIMS.md`; the four
+  new citations; tables in the new arrangement and Fig. 4; equation
+  numbers in `TERMS.md`. Not done yet.
+
 ## 2026-12-11: RQ1 stated by observation; two more probes queued for RQ2 and RQ3
 
 - Correction: the execution filter tasks were done and read on
