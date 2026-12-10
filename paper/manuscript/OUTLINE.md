@@ -805,3 +805,33 @@ and time limits.
 2. Author block đang là placeholder.
 3. Trước khi nộp: điền bốn statement và author block; ghi địa chỉ repo
    code trong Availability of Data and Materials; repo public lúc nộp.
+
+### Lượt sửa đề xuất ngày 2026-12-10 (chờ owner duyệt; chưa có trong văn)
+
+Mục đích: phần federated của bài đứng trên kết quả đo được trên cả hai
+benchmark, và mọi hướng federated của Table 1 có một hàng đối chứng.
+Lý do và số: `paper/notes/LAB_LOG.md`, 2026-12-10. Khi một mục được viết
+vào văn, dòng bước tương ứng ở mục 4 được sửa theo và mục đó rời khỏi
+đây.
+
+Viết được ngay (không chờ run nào):
+
+| # | Bước | Người đọc cần hiểu gì | Dùng |
+|---|---|---|---|
+| R1 | 6.2.2, thành đoạn riêng có bảng mới | ở từng client của hai partition chính, sample của global model tốt lên từ preference round đầu sang round thứ hai (tỷ lệ correct tăng, tỷ lệ execution error giảm), dù các client khác nhau về số câu hỏi và số pair; tức là lợi ích không dồn vào vài client | bảng theo client (`tab_clients_main`, đang sinh), đặt sau Table 3; C6. Bỏ ngoại lệ "câu theo client không số" ở Phải giữ của Section 6 |
+| R2 | contribution 2 (1.5) | phần thiết kế giữ nguyên (global model được broadcast cấp sample và reference chung; pair dựng lại mỗi round); bằng chứng đi kèm đổi từ hai ablation riêng của BIRD dev sang điều đúng trên cả hai benchmark: mọi client tốt lên qua các preference round (R1). Vế so với một site thêm sau (R6) | R1; B1 và B5 vẫn ở 6.3 |
+| R3 | 5.5, một câu | số warm-up round được chọn trên Spider dev và dùng nguyên cho BIRD, nên kết quả BIRD dev không phải kết quả của việc chọn setting trên BIRD dev | `LAB_LOG.md` 2026-11-24 (k chọn trong 0, 2, 3 ở 4 round); Table 4 mang hai trong ba giá trị. Sửa Phải giữ của Section 5: đây là câu duy nhất về cách chọn một setting; câu không nêu số |
+| R4 | 2.4.3, đoạn một, một câu trung tính | FedPref: ở mỗi site, candidate do các teacher model đóng băng sinh, xếp theo annotation của site, pair và reference cố định, DPO sau một round SFT | `fan2026fedpref`; fact row AM của `checks/02_related_rows.md` |
+| R5 | 2.3.1, đoạn hai, một vế | có survey về federated learning với LLM | `jiang2026fedllmsurvey`; fact row AN (mới đọc abstract) |
+
+Chờ kết quả (GPU chưa chạy):
+
+| # | Bước | Người đọc cần hiểu gì | Chờ |
+|---|---|---|---|
+| R6 | 6.3.5 và ô BIRD của hàng "Preference rounds at one site" (Table 5); vế thứ hai của contribution 2; câu kết abstract, 6.1.2, 7.3 và 8.1 nếu số cho phép | trên cả hai benchmark, preference round federated so với cùng preference training trên data gộp tại một site; cùng centralized SFT và FedAvg SFT, bài có đủ bốn ô (SFT hay preference, federated hay một site), nên câu "execution label local hơn gộp gold SQL" không còn so chéo hai trục | `bird_pooled_k2` (đã queue, `fedicl-sql` `26a596c5`); ô đang in `??` |
+| R7 | 5.3.3 (baseline mới), hai hàng của Table 2, một câu ở 6.1.1, RQ1 | FedAvg với GRPO tại client và execution reward nhị phân, trên đúng các sample của method, rollout rút một lần mỗi round từ global model (cùng ngân sách sampling và execution với method); method so với nó | arm `grpo` (đang viết code); tên hàng và cách viết quyết sau khi có số |
+
+Không đưa vào bài: bảng execution filter (`tab_filter`, giữ cho
+rebuttal), bảng độ đồng thuận giữa client update (`tab_agreement_main`,
+sinh sẵn; chỉ dùng nếu R6 không cho kết quả gần), FedTOPS, vision paper
+về reference reset, FedDePO.

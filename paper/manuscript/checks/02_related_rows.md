@@ -387,6 +387,27 @@ Version read: the journal's HTML full text, https://www.techscience.com/cmc/v89n
 |---|---|---|---|
 | 1. Addresses non-IID client data in local training and in aggregation | A label-skew-aware correction loss and a feature-statistics regularization in local training, and server weights that scale each client's data size by its label entropy and its agreement with the global model. Image classification (CIFAR-10, CIFAR-100, TinyImageNet, MobileNetV2), Dirichlet partitions with alpha 0.05, 0.1 and 0.5, 10 clients by default. No language model. | "incorporates a label-skew-aware correction loss and neural feature distribution regularization during local training" ... "an adaptive global aggregation mechanism guided by label entropy" | Abstract; loss: Sec. 2.2, Eqs. 4 to 6; aggregation: Sec. 2.3, Eqs. 9 to 12; setup: Sec. 3.1. |
 
+## AM. Fan et al. 2026, FedPref (`fan2026fedpref`)
+
+Version read: arXiv 2608.16971v1 (17 Aug 2026; header comment "Accepted at the 2nd Emerging LLM/LMM Applications in Medical Imaging (ELAMI 2026), held in conjunction with MICCAI 2026. To appear in the Springer proceedings."), HTML, https://arxiv.org/html/2608.16971, read on 2026-12-10 through two fetch agents: Secs. 1 to 5, Table 2 and App. A.1 to A.2 word for word, App. A.3 to A.6 from the agent's summary. Not in the paper yet (proposed for 2.4.3).
+
+| Statement | What the paper says | Quotation | Locator |
+|---|---|---|---|
+| 1. Task and what a site holds | Structured extraction from radiology reports (one JSON object per report: diseases and disease-location findings; MIMIC-CXR reports with Chest ImaGenome annotations). Six simulated sites, each holding reports with annotations. No program or SQL execution. | "Site k holds report-annotation pairs." | Sec. 3 (Overview); Sec. 4 (Task and cohorts). |
+| 2. Where the candidates of a pair come from | Four frozen teacher models, one greedy completion each; the federated target model generates none of them. | "Four frozen teachers, Qwen3-14B, Qwen2.5-14B-Instruct, Llama-3.1-8B-Instruct, and Mistral-7B-Instruct-v0.3, each generate one completion; the Qwen3-8B target is excluded." | Sec. 3 (Local preference construction). |
+| 3. How a pair is labelled | Each candidate is scored against the site's annotation by a weighted F1 (Eq. 1); the highest- and lowest-scoring candidates form the pair under a margin of 0.10. Training uses one retained pair corpus (2,961 training pairs); that the pairs are built once before training is from the agent's summary, not a quotation. | (1) "The annotation determines ordering but never enters a teacher prompt or candidate." (2) "the same retained preference-pair corpus" | (1) Sec. 3. (2) App. A.1. |
+| 4. Schedule, reference and loss | Round 0: one SFT epoch on the chosen responses. Rounds 1 to 3: DPO (beta 0.1, Eq. 2, no likelihood term) against a fixed reference, the round-0 model. | "In DPO rounds t=1,2,3, each policy continues from its preceding checkpoint while its round-0 root remains the fixed reference." | Sec. 3; settings: Sec. 4. |
+| 5. Upload and aggregation | Only LoRA states leave a site; FedAvg weighted by the number of pairs at each site (Eq. 3). | "In FedPref, reports, annotations, candidates, and preference pairs remain at their simulated sites; only LoRA states cross the boundary." | Sec. 3; Fig. 1 caption ("pair-count-weighted FedAvg"). |
+| Models | Target Qwen3-8B with LoRA rank 16, alpha 32; teachers as in row 2. | "DPO uses 5×10^-6, β=0.1, BF16, cosine scheduling." | Sec. 4. |
+
+## AN. Jiang et al. 2026, survey of federated learning with LLMs (`jiang2026fedllmsurvey`)
+
+Version read: the journal's article page, https://www.techscience.com/cmc/v88n2/67615 (from https://doi.org/10.32604/cmc.2026.079321), read on 2026-12-10 through a fetch agent: abstract and metadata only; the full text was not opened. Computers, Materials & Continua 88(2), printed as "88(2), 1"; issue published 15 June 2026. Not in the paper yet (proposed for 2.3.1).
+
+| Statement | What the paper says | Quotation | Locator |
+|---|---|---|---|
+| 1. A survey of federated learning with large language models | Yes: system architectures, data strategies for heterogeneity, retrieval-augmented generation in federated settings. Text-to-SQL, semantic parsing, DPO and reinforcement fine-tuning do not occur in the abstract or keywords (the body was not read). | (1) "This survey offers a structured overview of the federated LLM ecosystem." (2) "We present a comprehensive taxonomy encompassing system architectures, advanced data strategies for addressing heterogeneity, and retrieval-augmented generation in federated contexts." | Abstract. |
+
 ## Points for the editor
 
 Use of these rows in the present paper (text of 2026-12-09):
