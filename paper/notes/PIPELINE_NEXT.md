@@ -2,6 +2,14 @@
 
 ## Status
 
+Running since 2026-12-10 evening (results on `origin/main` up to
+`54f67525`): `server_lr`. Read so far, BIRD dev, the 10-client line,
+preference round 1 (45.76): server learning rate 1.5 gives 45.24, 2
+gives 36.38 (execution errors 277). Six rows still to come. The push
+of `3c114efa` changes `scripts/reaggregate_round.py`, which the rest of
+the phase loads: the factor path is unchanged and its records gain one
+field (`space`).
+
 Queued 2026-12-10 (owner; `fedicl-sql` `5658be65`, pushed): the phase
 `server_lr`, first in the queue, for the advisor's RQ2 (`LAB_LOG.md`,
 same day). It trains nothing: the stored client adapters of a finished
@@ -22,7 +30,7 @@ from each record under `audits/protocol_v2/reagg_slr_*`, the three
 `update_norms` values (`average`, `scaled`,
 `average_over_mean_client`) and `average_same_as_round_global`.
 
-Queued 2026-12-11 (owner; `fedicl-sql` `b3664d6f`, pushed), right after
+Queued 2026-12-11 (owner; `fedicl-sql` `3c114efa`, pushed), right after
 `server_lr`, two more probes that train no line (`LAB_LOG.md`, same
 day).
 `product_avg`, for RQ2: the same four rounds averaged again in product
@@ -587,9 +595,9 @@ its log say whether the second runs 4 at a time cost them.
 
 | # | Tasks | What it answers | About | State |
 | --- | --- | --- | --- | --- |
-| 60 | `fullft_cost/qwen05b_client4` with its publication | RQ3, measured: what LoRA saves a client against full fine-tuning in training time, peak VRAM and upload bytes; client 4 of the Spider split on Qwen2.5-Coder-0.5B, one FedAvg SFT round and one preference round on stored pairs, each with LoRA and with every weight trainable; nothing evaluated | about 2.5 h (estimate) | queued 2026-12-11 (`b3664d6f`), after `product_avg` |
-| 59 | `product_avg/*` (four re-aggregations in product space, each with its evaluation on BIRD dev and publications) | RQ2: does averaging the client products B·A, cut back to rank 16, differ from averaging A and B apart, in EX and in distance from the mean update, at 5 and 10 clients; the four rounds of `server_lr`, read against 45.76, 46.74, 49.22 and 41.46 | about 30 min (estimate) | queued 2026-12-11 (`b3664d6f`), after `server_lr` |
-| 58 | `server_lr/*` (eight re-aggregations at server learning rate 1.5 and 2, each with its evaluation on BIRD dev and publications) | whether a larger server step gives back what 10 clients lose (FedAvg SFT 44.65 to 41.46, the method 49.22 to 46.74 from 5 to 10 clients): the client adapters of `bird_a05k10_k2` rounds 1 and 2, `bird_a05_k2` round 2 and `bird_a05k10_sft` round 4 averaged again, no training; read against 45.76, 46.74, 49.22 and 41.46 | about 1 h (estimate) | queued 2026-12-10 (`5658be65`), first ready task |
+| 60 | `fullft_cost/qwen05b_client4` with its publication | RQ3, measured: what LoRA saves a client against full fine-tuning in training time, peak VRAM and upload bytes; client 4 of the Spider split on Qwen2.5-Coder-0.5B, one FedAvg SFT round and one preference round on stored pairs, each with LoRA and with every weight trainable; nothing evaluated | about 2.5 h (estimate) | queued 2026-12-11 (`3c114efa`), after `product_avg` |
+| 59 | `product_avg/*` (four re-aggregations in product space, each with its evaluation on BIRD dev and publications) | RQ2: does averaging the client products B·A, cut back to rank 16, differ from averaging A and B apart, in EX and in distance from the mean update, at 5 and 10 clients; the four rounds of `server_lr`, read against 45.76, 46.74, 49.22 and 41.46 | about 30 min (estimate) | queued 2026-12-11 (`3c114efa`), after `server_lr` |
+| 58 | `server_lr/*` (eight re-aggregations at server learning rate 1.5 and 2, each with its evaluation on BIRD dev and publications) | whether a larger server step gives back what 10 clients lose (FedAvg SFT 44.65 to 41.46, the method 49.22 to 46.74 from 5 to 10 clients): the client adapters of `bird_a05k10_k2` rounds 1 and 2, `bird_a05_k2` round 2 and `bird_a05k10_sft` round 4 averaged again, no training; read against 45.76, 46.74, 49.22 and 41.46 | about 1 h (estimate) | running; read so far (`063ba903`, `1ee3d36d`): the 10-client line, preference round 1, 45.24 at 1.5 and 36.38 at 2, against 45.76 |
 | 57 | `bird_pooled_k2/round_1`, `round_2`, each with its evaluation on BIRD dev and publications | what the federation costs the preference rounds on BIRD: the two rounds of `bird_k2` with the clients pooled into one, no aggregation; read against 46.22 and 48.76 on BIRD dev. With centralized SFT (43.29) and FedAvg SFT (42.57) it gives SFT and preference training, federated and at one site, on both benchmarks | about 14 h (estimate) | queued 2026-12-10 (`26a596c5`), after the three probes |
 | 48 | `sft_prefset/round_3`, `round_4`, `bird_sft_prefset/round_3`, `round_4`, each with its evaluation and publications | how much of the gain over FedAvg SFT comes from the training settings: FedAvg SFT rounds 3 and 4 from FedAvg SFT round 2 at the settings of the DPO + NLL rounds (learning rate 5e-5, weight decay 1e-4, warm-up 0.1, LoRA dropout 0), run as private stages in their own roots (`fedavg_prefset_ddlrows_alpha01_s0`, `fedavg_bird_prefset_ddl_alpha01_s0`); against FedAvg SFT (Spider test 74.71, 74.71; BIRD dev 43.68, 42.57), the method (77.46, 78.20; 46.22, 48.76) and RFT (75.87; 44.39, 45.24) | about 10.5 h (estimate) | done 2026-11-28 (12:37 to about 22:58): round 3 Spider test 75.45 (`1d85aa58`), BIRD dev 43.16 (`2ec3679e`); round 4 Spider test 75.08 (`3a4a9a32`), BIRD dev 43.09 (`a87eea60`) |
 | 46 | `bird_rft/round_2` with its evaluation | the method without its preference term at 4 rounds on BIRD: RFT round 2, samples drawn again from RFT round 1 (44.39), against `bird_k2/round_2` (48.76) | about 8.1 h (measured) | read 2026-11-28: 45.24, 3.52 below `bird_k2/round_2` (p 5.2e-05), 0.85 above its round 1 (p 0.14) |

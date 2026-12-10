@@ -19,6 +19,11 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   441 on Spider test; computed here from EX and the error counts of the
   four rows, not a generated number). The filter table stays in the
   notes. Outline: `f140fdf`.
+- `server_lr`, first two rows (`fedicl-sql` `063ba903`, `1ee3d36d`;
+  BIRD dev, the 10-client alpha 0.5 line, preference round 1, 45.76):
+  server learning rate 1.5 gives 45.24 (-0.52), 2 gives 36.38 (-9.38,
+  execution errors 277 against 129 at 1.5). Update norm of the average
+  1.28, 0.78 of the mean client norm. Six rows still to come.
 - RQ2, read: the weak point is the setup, not the aggregator. The skew
   does not lower FedAvg SFT (IID 42.50, alpha 0.1 42.57), so an
   aggregator has nothing to repair there; only the 10-client lines lose
@@ -34,8 +39,9 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   for 6.3, awaiting the owner: EX against cumulative upload and GPU
   time, from the rows by round (BIRD dev: the method 46.22 after 3
   rounds, FedAvg SFT 42.96 after 5). A rank sweep is not proposed.
-- Queued (owner; `fedicl-sql` `9a25979a`, `ea8fa84d`, `b3664d6f`,
-  pushed), after `server_lr`:
+- Queued (owner; `fedicl-sql` `a1455694`, `b3a5890f`, `3c114efa`,
+  pushed after a local rebase onto the result commits of the running
+  `server_lr` phase), after `server_lr`:
   - `product_avg/*`: the four rounds of `server_lr` averaged in product
     space (weighted mean of the client products B·A per module, best
     rank-16 approximation by SVD), evaluated on BIRD dev. The upload
