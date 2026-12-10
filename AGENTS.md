@@ -38,6 +38,10 @@ code, GPU and server rules live there.
   note of this project is never the reason a weakness is acceptable.
 - Look for ideas from the task itself, and put a short run that settles
   a direction before long ones.
+- A target the owner sets (a chance of acceptance, a level) is taken as
+  given: the reply says what reaches it and how it is counted, and the
+  work goes on. Whether it can be guaranteed is not discussed, and a
+  direction that does not help it is not proposed.
 
 ## The project
 
