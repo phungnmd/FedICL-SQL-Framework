@@ -2,22 +2,14 @@
 
 ## Status
 
-Read 2026-12-09, 16:30 (`fedicl-sql` `9a50127c`; `LAB_LOG.md`, same
-time): the seed blocks are finished. BIRD dev after 4 rounds, FedAvg SFT
-against the method: seed 1 44.65 and 48.83 (+4.18), seed 2 43.68 and
-48.37 (+4.69); with seed 0, mean 43.63 and 48.65, gain 5.02 (p 1.1e-5
-or lower in each seed). The worker goes on with `bird_more/sft_5`
-(about 3 h, estimate), then `bird_more/k2_3` (6 to 7 h, estimate).
-
-Queued 2026-12-09 (`fedicl-sql` `783ee784`, pushed): `bird_more/*`,
-after the seed blocks. `bird_more/sft_5`, FedAvg SFT round 5 on the
-BIRD clients with its evaluation (about 3 h, estimate), then
-`bird_more/k2_3`, a third preference round of `bird_k2` with its
-evaluation (6 to 7 h, estimate). Read against 42.57 and 48.76 on BIRD
-dev. Only the queue file and its test changed, so no task has to
-finish first; nothing to run by hand, the worker reads them at its
-next pull. To run them alone: the worker line of `Run now` with
-`--phase bird_more` after `--gpu 0`.
+Read 2026-12-10 (`fedicl-sql` `8cd1316e`; `LAB_LOG.md`, same day): the
+queue is finished; nothing runs and nothing is queued. Its last line,
+`bird_more`, on BIRD dev: FedAvg SFT round 5 is 42.96 (round 4 42.57,
+p 0.53); a third preference round of the method is 48.44 (4 rounds
+48.76, p 0.64). The method at 4 rounds is 5.80 above FedAvg SFT at 5
+rounds (150 questions against 61, p 7.8e-10). Seeds 1 and 2 finished on
+2026-12-09: mean of three seeds 43.63 and 48.65, gain 5.02. Not
+confirmed: the `DONE queue` line (step 1 of `Run now`).
 
 Queued 2026-12-09 (`fedicl-sql` `02b7de04`, pushed 2026-12-09 after review):
 `execfilter/*`, an execution filter at inference, for the rebuttal notes

@@ -4,6 +4,31 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-10: a fifth round of the two main BIRD rows (results `30678fc7`, `8cd1316e`)
+
+BIRD dev, seed 0, paired McNemar (exact) on the 1,534 questions.
+
+| Row | Rounds | EX | Against |
+|---|---:|---:|---|
+| FedAvg SFT round 5 (`bird_more/sft_5`) | 5 | 42.96 | round 4 (42.57): +0.39, 34 against 28, p 0.53 |
+| Method, third preference round (`bird_more/k2_3`) | 5 | 48.44 | method at 4 rounds (48.76): -0.33, 34 against 39, p 0.64 |
+| Method at 4 rounds | 4 | 48.76 | FedAvg SFT round 5: +5.80, 150 against 61, p 7.8e-10 |
+| Method, 5 rounds | 5 | 48.44 | FedAvg SFT round 5: +5.48, 155 against 71, p 2.3e-08 |
+
+- FedAvg SFT stays level after round 3 on BIRD too (43.68, 42.57,
+  42.96): the comparison at about equal GPU time that Spider has
+  (4.28 over FedAvg SFT round 5) now holds on BIRD, 5.80 points.
+- A third preference round adds nothing (-0.33): two preference rounds
+  after two warm-up rounds stay the method's setting. Execution errors
+  259 (FedAvg SFT round 5) and 129 (method, 5 rounds).
+- FedAvg SFT round 5 training: 10,237 s, peak reserved 20,313 MB
+  (19.84 GiB).
+- The queue is finished: `bird_more` was its last open line (the
+  `strict*` lines after it ran on 2026-11-24 and 25). Not confirmed on
+  the server: the `DONE queue` line of the worker.
+- Not in the paper yet: BIRD round 5 in Fig. 3, claim A2 and step 6.4.2
+  of the outline (owner's call).
+
 ## 2026-12-09: contribution 3 and Section 2.1, after a second agent's read
 
 - Another agent read the revised text against the advisor's feedback
