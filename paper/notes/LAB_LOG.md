@@ -34,8 +34,12 @@ BIRD dev, seed 0, paired McNemar (exact) on the 1,534 questions.
 - The queue is finished: `bird_more` was its last open line (the
   `strict*` lines after it ran on 2026-11-24 and 25). Not confirmed on
   the server: the `DONE queue` line of the worker.
-- Not in the paper yet: BIRD round 5 in Fig. 3, claim A2 and step 6.4.2
-  of the outline (owner's call).
+- Into the paper (owner, same day): FedAvg SFT round 5 on BIRD in
+  Fig. 3, the figure of incorrect predictions by round and the rounds
+  table (`26255ee`); A2, E2 and outline steps 5.3.1, 6.1.3, 6.4.2. GPU
+  minutes with a fifth round: FedAvg SFT 865 against the method's 879 on
+  BIRD (close, slightly below), 620 against 555 on Spider (above). The
+  text says it in words. The third preference round stays in the notes.
 
 ## 2026-12-09: contribution 3 and Section 2.1, after a second agent's read
 

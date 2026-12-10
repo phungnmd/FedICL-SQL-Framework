@@ -8,7 +8,7 @@ breaks down incorrect predictions by round.
 \centering
 \caption{EX (\%) after each round on BIRD dev and Spider test. \method{}
 continues from FedAvg SFT after round~\setting{rounds.warmup}, and FedAvg
-SFT has a fifth round on Spider test only. $\Delta$ is the EX of the row
+SFT has a fifth round on both benchmarks. $\Delta$ is the EX of the row
 minus that of \method{} after \setting{rounds.total} rounds, in
 points.}\label{tab:rounds}
 \footnotesize
@@ -23,7 +23,7 @@ points.}\label{tab:rounds}
 bar) and incorrect results (upper segment), with the count printed on
 each segment. Round~0 is the pretrained model, \method{} continues from
 FedAvg SFT after round~\setting{rounds.warmup}, and FedAvg SFT has a
-fifth round on Spider test only.}\label{fig:errors-rounds}
+fifth round in both panels.}\label{fig:errors-rounds}
 \end{figure}
 
 To see what replaces the execution errors of FedAvg SFT, we compare

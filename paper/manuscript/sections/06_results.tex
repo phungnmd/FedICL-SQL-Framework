@@ -65,7 +65,7 @@ differences significant (Table~\ref{tab:main}).
 line marks centralized SFT after \setting{central.epochs} epochs, and
 the bracket gives the EX difference between \method{} and FedAvg SFT
 after \setting{rounds.total} rounds. FedAvg SFT has a fifth round
-on Spider test.}
+in both panels.}
 \label{fig:rounds}
 \end{figure}
 
@@ -74,9 +74,9 @@ Starting from the same warm-up adapter, one preference round improves
 EX more than one additional round of SFT on both benchmarks
 (Fig.~\ref{fig:rounds}). On BIRD dev, the respective gains are
 \gap{bird}{fedavg}{2}{k2}{3} and \gap{bird}{fedavg}{2}{fedavg}{3}
-points. FedAvg SFT gains no further EX after round~3 and remains below
-\method{} at round~\setting{rounds.total} on BIRD dev and round~5 on
-Spider test.
+points. On both benchmarks, FedAvg SFT gains no further EX after its
+third round and stays below the \setting{rounds.total}-round EX of
+\method{} through the fifth SFT round.
 
 %% P 6.1.4
 Compared with FedAvg SFT, \method{} roughly halves the number of execution
@@ -218,6 +218,7 @@ time on BIRD and \fact{cost.spider.k2.gpu_extra_pct}\% more on Spider than FedAv
 CPU labeling takes an average of \fact{cost.bird.k2.label_client}
 minutes per client on BIRD and \fact{cost.spider.k2.label_client} on
 Spider. Queries that reach the evaluation time limit account for most
-of this time on BIRD. On Spider, a fifth round takes the total GPU time
-of FedAvg SFT above that of \method{}, while its EX remains
-\gap{spider}{fedavg}{5}{k2}{4} points lower.
+of this time on BIRD. A fifth round brings the total GPU time of
+FedAvg SFT to just below that of \method{} on BIRD and above it on
+Spider, while FedAvg SFT still trails by \gap{bird}{fedavg}{5}{k2}{4}
+and \gap{spider}{fedavg}{5}{k2}{4} EX points, respectively.

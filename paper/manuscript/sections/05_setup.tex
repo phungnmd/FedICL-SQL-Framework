@@ -79,8 +79,8 @@ trains one adapter for \setting{central.epochs} epochs.
 \textit{FedAvg SFT}~\cite{mcmahan2017fedavg}, one of the algorithms used by
 Zhang et al.\ for federated Text-to-SQL~\cite{zhang2023fl4sp}, trains for
 $T$ rounds. It shares its first $T_w$ rounds with \method{}, so the two
-methods continue from the same adapter after warm-up. On Spider, we
-also evaluate FedAvg SFT after a fifth round. We test \textit{FedProx SFT}
+methods continue from the same adapter after warm-up. We also evaluate
+FedAvg SFT after a fifth round on both benchmarks. We test \textit{FedProx SFT}
 on the main non-IID partition of BIRD. FedProx penalizes departures from
 the global adapter during local training~\cite{li2020fedprox}, with
 the coefficient $\mu = {}$\setting{fedprox.mu} from the OpenFedLLM
