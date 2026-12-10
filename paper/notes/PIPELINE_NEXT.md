@@ -2,30 +2,42 @@
 
 ## Status
 
-Queued 2026-12-10 (owner; `fedicl-sql` `26a596c5`, pushed): one line,
-`bird_pooled_k2/*`, the two preference rounds of `bird_k2` with the
-BIRD clients pooled at one site (`--pooled --n-clients 1` on the
-centralized `train.csv`, the same 9,428 rows; same start, FedAvg SFT
-round 2). It fills the BIRD cell of the row "Preference rounds at one
-site" (Spider test: 78.95 against 78.20 federated) and is read against
+Queued 2026-12-10 (owner; `fedicl-sql` `5658be65`, pushed): the phase
+`server_lr`, first in the queue, for the advisor's RQ2 (`LAB_LOG.md`,
+same day). It trains nothing: the stored client adapters of a finished
+round are averaged again with the round's own weights and the round's
+start is moved 1.5 or 2 times along that averaged update, then the new
+adapter is evaluated on BIRD dev with the command of the row it is read
+against. Eight rows: `bird_a05k10_k2` round 1 (45.76) and round 2
+(46.74), `bird_a05_k2` round 2 (49.22; 5 clients, the contrast) and
+`bird_a05k10_sft` round 4 (41.46), each at 1.5 and 2. About 1 h on one
+card (estimate: a BIRD dev evaluation took 5 to 7 min). A row about 1
+point or more above its own line earns a full line with that server
+step; the owner decides after the read. Not verified: that the client
+and start adapters of those rounds are still on the server (a missing
+one stops its task with the path). It is the first ready task: start a
+worker with step 2 of `Run now`, or on this phase alone with
+`--phase server_lr` after `--gpu 0`. Send back the eight EX values and,
+from each record under `audits/protocol_v2/reagg_slr_*`, the three
+`update_norms` values (`average`, `scaled`,
+`average_over_mean_client`) and `average_same_as_round_global`.
+
+After it, unchanged: `execfilter/*` (about 1 h, estimate), then
+`bird_pooled_k2/*` (`26a596c5`), the two preference rounds of `bird_k2`
+with the BIRD clients pooled at one site (`--pooled --n-clients 1` on
+the centralized `train.csv`, the same 9,428 rows; same start, FedAvg
+SFT round 2). It fills the BIRD cell of the row "Preference rounds at
+one site" (Spider test: 78.95 against 78.20 federated), the
+federated-aggregation part of the advisor's RQ4, and is read against
 `bird_k2` rounds 1 and 2 (46.22, 48.76 on BIRD dev). About 14 h on one
 card (estimate, from `bird_k2`: 28,171 s and 23,453 s a round); peak
-VRAM expected as `bird_k2` client 5 (18.90 GiB), not measured. It is
-the first ready task: start a worker with step 2 of `Run now`, or on
-this line alone with `--phase bird_pooled_k2` after `--gpu 0`. Send
+VRAM expected as `bird_k2` client 5 (18.90 GiB), not measured. Send
 back the peak reserved VRAM of round 1 and the `pairs from` line.
-Queued after it the same day (`fedicl-sql` `ab9fce6d`, pushed): the
-federated GRPO baseline, `bird_grpo/*`, `bird_grpo_lr5e5/*`, `grpo/*`,
-`grpo_lr5e5/*` (`LAB_LOG.md`, 2026-12-10): FedAvg with GRPO at the
-clients and a binary execution reward, on the round 1 samples of
-`bird_k2` and `dpo_k2`, learning rate 1e-5 and 5e-5 at round 1 on BIRD,
-the better one continued and used on Spider. About 44 h on one card
-(estimate), less by the share of duplicate samples. Its first task,
-`bird_grpo/groups_1`, is CPU only (a few minutes, estimate) and can
-run before a card is free: the worker line with `--phase bird_grpo`.
-Send back from `bird_grpo/round_1`: the peak reserved VRAM of the
-first updates (expected about 18.9 GiB) and the clip share of the last
-updates.
+
+Removed 2026-12-10 (owner): the federated GRPO baseline (`bird_grpo`,
+`bird_grpo_lr5e5`, `grpo`, `grpo_lr5e5`; 36 tasks, none run, about
+44 h, estimate). The advisor's outline has no GRPO. The code of the
+`grpo` arm stays in `fedicl-sql`.
 
 Read 2026-12-10 (`fedicl-sql` `8cd1316e`; `LAB_LOG.md`, same day): the
 queue was finished; nothing ran and nothing was queued. Its last line,
@@ -48,8 +60,8 @@ enters the choice. Read on the Mac (CPU, committed rows): the filter
 samples 266 and 126 of the 1,534 BIRD dev questions and 173 and 84 of
 the 2,147 Spider test ones. The two BIRD dev rows whose gold meets the
 30 s budget (`test:518`, `test:701`) run on their own and stay counted
-as execution errors. The tasks stand first in the file
-(owner, 2026-12-09: the server is stopped and these run first); about
+as execution errors. The tasks stand after the `server_lr` phase
+(first until 2026-12-10); about
 1 h on one card (estimate, not measured on the GPU). To run them alone,
 the worker line of `Run now` with `--phase execfilter` after `--gpu 0`. Nothing to
 run by hand: the worker reads them at its next pull. Seed 2 on BIRD dev
@@ -512,14 +524,10 @@ its log say whether the second runs 4 at a time cost them.
    ```
 
 3. GPU 1: the same line with `--gpu 1`. The workers take, in file
-   order: the alpha 0.5 line of 5 clients on BIRD (running; the
-   lines before it are done); last the BIRD line of 10 clients
-   (optional). The peak reserved VRAM of round 1 of
-   `bird_a05k10_sft` is to be read when it comes (expected near the
-   19.86 GiB of `bird_sft` and `bird_a05_sft`). After the line of 10 clients come the three
-   ablation rows of 2026-12-03 (`bird_nonll`, `nonll/round_2`, `rft/round_2`), then seeds 1 and
-   2 of the two main BIRD rows (`bird_sft_s1`, `bird_k2_s1`, then
-   `bird_sft_s2`, `bird_k2_s2`; queued 2026-12-01, owner).
+   order: `server_lr/*` (about 1 h, estimate), `execfilter/*` (about
+   1 h, estimate), `bird_pooled_k2/*` (about 14 h, estimate). To run
+   one phase alone, add `--phase server_lr` (or another phase name)
+   after `--gpu 0`.
 
    ```powershell
    & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; git fetch origin; if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }; git merge --ff-only origin/main; if ($LASTEXITCODE -ne 0) { throw 'Merge failed (a publication may be running: run the line again)' }; uv run --no-sync python -m scripts.gpu_worker run --gpu 1; if ($LASTEXITCODE -ne 0) { throw 'Worker stopped (see status)' } }
@@ -528,17 +536,16 @@ its log say whether the second runs 4 at a time cost them.
 4. Send back, when they come:
    - which card runs, and the task its worker shows;
    - the `DONE queue` or `STOP queue` line of each worker;
-   - from the log of `bird_k0/round_3`
-     (`.queue_state/logs/bird_k0/round_3.log`): the five `pairs from`
-     lines and the peak reserved VRAM of each client (expected under
-     19 GiB, as rounds 1 and 2 of the line);
-   - from the log of `bird_k0/round_2`
-     (`.queue_state/logs/bird_k0/round_2.log`), if not sent yet: the
-     lines with `SQL budget, this call` (jobs run again after the
-     others, jobs alone, seconds of each);
+   - from `server_lr/*`: the eight EX values on BIRD dev and, from
+     each record under `audits/protocol_v2/reagg_slr_*`, the
+     `update_norms` values (`average`, `scaled`,
+     `average_over_mean_client`) and `average_same_as_round_global`
+     (expected true);
    - from each `execfilter/*` task (`.queue_state/logs/execfilter/`):
      its last line (EX before and after, execution errors before and
-     after) and the `KV cache` line of vLLM.
+     after) and the `KV cache` line of vLLM;
+   - from `bird_pooled_k2/round_1`: the peak reserved VRAM and the
+     `pairs from` line.
 
 5. Any time, CPU only (a few minutes each), if not done yet: the pairs
    of the base student's round 1 samples by rejected outcome, and the
@@ -553,41 +560,12 @@ its log say whether the second runs 4 at a time cost them.
    & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $env:CUDA_VISIBLE_DEVICES=''; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; git fetch origin; if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }; git merge --ff-only origin/main; if ($LASTEXITCODE -ne 0) { throw 'Merge failed (a publication may be running: run the line again)' }; uv run --no-sync python -m scripts.log_times; if ($LASTEXITCODE -ne 0) { throw 'log_times failed' }; uv run --no-sync python -m scripts.publish_results --message 'results: wall times of the finished queue tasks, read from their logs' --paths audits/protocol_v2/run_times; if ($LASTEXITCODE -ne 0) { throw 'Publish failed (rerun if the worker was publishing)' } }
    ```
 
-6. Any time, CPU only (about a minute; `fedicl-sql` `39f9fd86`): the
-   number of parameters of Qwen2.5-Coder-1.5B-Instruct and its size in
-   bfloat16, for the adapter against the full model in Section 6.4
-   (claim E1). Send back the `done:` line.
-
-   ```powershell
-   & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $env:CUDA_VISIBLE_DEVICES=''; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; git fetch origin; if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }; git merge --ff-only origin/main; if ($LASTEXITCODE -ne 0) { throw 'Merge failed (a publication may be running: run the line again)' }; uv run --no-sync python -m scripts.model_size; if ($LASTEXITCODE -ne 0) { throw 'model_size failed' }; uv run --no-sync python -m scripts.publish_results --message 'results: parameter count of Qwen2.5-Coder-1.5B-Instruct' --paths audits/protocol_v2/model_size; if ($LASTEXITCODE -ne 0) { throw 'Publish failed (rerun if the worker was publishing)' } }
-   ```
-
-7. The label time on the BIRD clients (owner, 2026-12-08; CPU only,
-   `fedicl-sql` `cd261524`, pushed). The label step of the two BIRD
-   preference rounds took 159 and 168 minutes on 16 workers, against 3
-   minutes on Spider for about as many samples. One line: it pulls,
-   publishes the `SQL budget, this call` lines that the BIRD tasks
-   wrote to the queue logs (what the rounds themselves spent in SQL
-   that met the budget and in second runs), then labels the stored
-   samples of preference round 1 again at 30 s (the budget of the
-   round; at most about 2.7 h, estimate) and at 5 s (shorter,
-   estimate), and publishes each summary when it is done. It writes
-   only under `audits/protocol_v2/label_budget_probe/`; no round reads
-   that, and the labels of the paper stay those of the 30 s budget. A
-   rerun of the same line continues and publishes nothing twice. The
-   wall time means something only while no round is labeling on the
-   same machine; the SQL seconds and the label counts do not depend on
-   that.
-
-   ```powershell
-   & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $env:CUDA_VISIBLE_DEVICES=''; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; git fetch origin; if ($LASTEXITCODE -ne 0) { throw 'git fetch failed' }; git merge --ff-only origin/main; if ($LASTEXITCODE -ne 0) { throw 'git merge failed' }; $dir='audits/protocol_v2/label_budget_probe'; New-Item -ItemType Directory -Force -Path $dir | Out-Null; $lines="$dir/bird_round_sql_budget_lines.txt"; if (-not (Test-Path $lines)) { $hits = Get-ChildItem -Path '.queue_state\logs' -Recurse -Filter '*.log' | Where-Object { $_.FullName -match 'bird' } | Select-String -Pattern 'SQL budget, this call'; if ($hits) { $hits | ForEach-Object { "$($_.Path): $($_.Line)" } | Set-Content -Encoding utf8 -Path $lines; uv run --no-sync python -m scripts.publish_results --message 'results: SQL budget lines of the BIRD task logs' --paths $lines; if ($LASTEXITCODE -ne 0) { throw 'publication of the log lines failed' } } else { Write-Host 'no SQL budget line in the BIRD task logs' } }; foreach ($b in 30, 5) { uv run --no-sync python -m scripts.label_budget_probe --src audits/protocol_v2/fedpref_bird_sftr2_p2_ddl_alpha01_s0 --round 1 --policy fa758a98597fb45c --dataset-profile bird_with_evidence --split-dir processed_data/protocol_v2/BIRD/original_train9428_dev1534/federated/alpha_0.1/k5 --budget $b --score-workers 16 --publish; if ($LASTEXITCODE -ne 0) { throw "label budget probe at $b s failed" } } }
-   ```
-
 ## Running and queued
 
 | # | Tasks | What it answers | About | State |
 | --- | --- | --- | --- | --- |
-| 57 | `bird_pooled_k2/round_1`, `round_2`, each with its evaluation on BIRD dev and publications | what the federation costs the preference rounds on BIRD: the two rounds of `bird_k2` with the clients pooled into one, no aggregation; read against 46.22 and 48.76 on BIRD dev. With centralized SFT (43.29) and FedAvg SFT (42.57) it gives SFT and preference training, federated and at one site, on both benchmarks | about 14 h (estimate) | queued 2026-12-10 (`26a596c5`), first ready task |
+| 58 | `server_lr/*` (eight re-aggregations at server learning rate 1.5 and 2, each with its evaluation on BIRD dev and publications) | whether a larger server step gives back what 10 clients lose (FedAvg SFT 44.65 to 41.46, the method 49.22 to 46.74 from 5 to 10 clients): the client adapters of `bird_a05k10_k2` rounds 1 and 2, `bird_a05_k2` round 2 and `bird_a05k10_sft` round 4 averaged again, no training; read against 45.76, 46.74, 49.22 and 41.46 | about 1 h (estimate) | queued 2026-12-10 (`5658be65`), first ready task |
+| 57 | `bird_pooled_k2/round_1`, `round_2`, each with its evaluation on BIRD dev and publications | what the federation costs the preference rounds on BIRD: the two rounds of `bird_k2` with the clients pooled into one, no aggregation; read against 46.22 and 48.76 on BIRD dev. With centralized SFT (43.29) and FedAvg SFT (42.57) it gives SFT and preference training, federated and at one site, on both benchmarks | about 14 h (estimate) | queued 2026-12-10 (`26a596c5`), after `server_lr` and `execfilter` |
 | 48 | `sft_prefset/round_3`, `round_4`, `bird_sft_prefset/round_3`, `round_4`, each with its evaluation and publications | how much of the gain over FedAvg SFT comes from the training settings: FedAvg SFT rounds 3 and 4 from FedAvg SFT round 2 at the settings of the DPO + NLL rounds (learning rate 5e-5, weight decay 1e-4, warm-up 0.1, LoRA dropout 0), run as private stages in their own roots (`fedavg_prefset_ddlrows_alpha01_s0`, `fedavg_bird_prefset_ddl_alpha01_s0`); against FedAvg SFT (Spider test 74.71, 74.71; BIRD dev 43.68, 42.57), the method (77.46, 78.20; 46.22, 48.76) and RFT (75.87; 44.39, 45.24) | about 10.5 h (estimate) | done 2026-11-28 (12:37 to about 22:58): round 3 Spider test 75.45 (`1d85aa58`), BIRD dev 43.16 (`2ec3679e`); round 4 Spider test 75.08 (`3a4a9a32`), BIRD dev 43.09 (`a87eea60`) |
 | 46 | `bird_rft/round_2` with its evaluation | the method without its preference term at 4 rounds on BIRD: RFT round 2, samples drawn again from RFT round 1 (44.39), against `bird_k2/round_2` (48.76) | about 8.1 h (measured) | read 2026-11-28: 45.24, 3.52 below `bird_k2/round_2` (p 5.2e-05), 0.85 above its round 1 (p 0.14) |
 | 38 | `bird_feddpo/*` | federated DPO as published on BIRD from FedAvg SFT round 2: round 1 without NLL on the round 1 samples of `bird_k2` (copied), round 2 on the same pairs and reference; against `bird_k2` at 3 and 4 rounds | about 9.7 h (measured) | read 2026-11-28: round 1 44.98 (1.24 below `bird_k2/round_1`, p 0.17), round 2 45.50 (3.26 below `bird_k2/round_2`, p 0.00014) |
