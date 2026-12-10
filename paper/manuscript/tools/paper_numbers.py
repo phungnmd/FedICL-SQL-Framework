@@ -92,7 +92,7 @@ TEXT_DIFFS = [
 # WARMUP. Fig. 4 draws FedAvg SFT and the method only; Fig. 3 also FedDPO and, as a horizontal line,
 # centralized SFT after EPOCHS epochs where its row is committed.
 CURVES = {
-    "bird": {"fedavg": [0, 1, 2, 3, 4], "k2": [3, 4], "feddpo": [3, 4]},
+    "bird": {"fedavg": [0, 1, 2, 3, 4, 5], "k2": [3, 4], "feddpo": [3, 4]},
     "spider": {"fedavg": [0, 1, 2, 3, 4, 5], "k2": [3, 4], "feddpo": [3, 4]},
 }
 CONTINUE = ("k2", "feddpo")  # the lines that start from FedAvg SFT after WARMUP rounds
@@ -1317,7 +1317,7 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
             facts[f"cost.{ds}.pref{r}.paired_pct"] = (f"{share:.1f}", "round record, pair_stats")
     # GPU minutes over all rounds of a line: sums of the whole minutes Table 8 prints, so that a
     # reader who adds its cells gets the same figure. A FedAvg SFT round counts with its mean.
-    for ds, sft_rounds in (("bird", (ROUNDS,)), ("spider", (ROUNDS, ROUNDS + 1))):
+    for ds, sft_rounds in (("bird", (ROUNDS, ROUNDS + 1)), ("spider", (ROUNDS, ROUNDS + 1))):
         sft = int(minutes(cost[f"cost.{ds}.sft.train"]))
         pref = sum(int(facts[f"cost.{ds}.pref{r}.gpu_min"][0]) for r in range(1, ROUNDS - WARMUP + 1))
         facts[f"cost.{ds}.k2.gpu_total"] = (WARMUP * sft + pref, "sum of the GPU minutes of Table 8")

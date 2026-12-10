@@ -73,6 +73,10 @@ ARMS = {
     "fedpref_bird_sftr2_p2_dpo_ddl_a01_r1": ("k2", 3),
     "fedpref_bird_sftr2_p2_dpo_ddl_a01_r2": ("k2", 4),
     "fedavg_bird_ddl_a01_r4": ("fedavg", 4),
+    # a fifth round of the two main BIRD rows (bird_more): FedAvg SFT round 5 and a third
+    # preference round of the method
+    "fedavg_bird_ddl_a01_r5": ("fedavg", 5),
+    "fedpref_bird_sftr2_p2_dpo_ddl_a01_r3": ("k2", 5),
     # the two main BIRD rows with training seed 1 (the seed is read from the metrics file)
     **{f"fedavg_bird_ddl_a01_s1_r{r}": ("fedavg", r) for r in (2, 3, 4)},
     "fedpref_bird_sftr2_p2_dpo_ddl_a01_s1_r1": ("k2", 3),

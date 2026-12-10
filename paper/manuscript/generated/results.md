@@ -27,7 +27,7 @@ Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn củ
 - Method cao hơn FedAvg SFT sau cùng 4 round: BIRD dev 48.76 so với 42.57 (+6.19), Spider test 78.20 so với 74.71 (+3.49) (A1; mục 3).
 - Method cũng cao hơn centralized SFT trên dữ liệu gộp (+5.47 BIRD, +3.17 Spider), FedDPO (+3.26, +4.89) và FedProx SFT trên BIRD (+6.00). Không client nào tự train (local SFT) đạt FedAvg SFT: cao nhất 39.50 so với 42.57 (A5, A6, A7; mục 3).
 - Gain theo mức độ khó: BIRD dev ở mọi mức (Simple +4.65, Moderate +9.70, Challenging +4.82; lớn nhất ở Moderate); Spider test ở mọi mức (Easy +1.27, Medium +3.73, Hard +4.32, Extra +4.76; lớn nhất ở Extra) (A3; mục 3).
-- Thêm round SFT không bắt kịp. BIRD dev: FedAvg SFT cao nhất 43.68 ở round 3 và không tăng ở các round sau (tới round 4); một preference round từ FedAvg SFT round 2 thêm +3.52, một SFT round nữa thêm +0.98. Spider test: FedAvg SFT cao nhất 74.71 ở round 3 và không tăng ở các round sau (tới round 5); một preference round từ FedAvg SFT round 2 thêm +3.36, một SFT round nữa thêm +0.61 (A2, A4; mục 4).
+- Thêm round SFT không bắt kịp. BIRD dev: FedAvg SFT cao nhất 43.68 ở round 3 và không tăng ở các round sau (tới round 5); một preference round từ FedAvg SFT round 2 thêm +3.52, một SFT round nữa thêm +0.98. Spider test: FedAvg SFT cao nhất 74.71 ở round 3 và không tăng ở các round sau (tới round 5); một preference round từ FedAvg SFT round 2 thêm +3.36, một SFT round nữa thêm +0.61 (A2, A4; mục 4).
 - Execution error sau 4 round, FedAvg SFT so với method: BIRD 268 so với 128, Spider 173 so với 84. Incorrect result: BIRD 613 so với 658, Spider 370 so với 384. Trong các execution error của FedAvg SFT trên BIRD, method trả correct 75, incorrect result 107, còn lỗi 86 (C1, C2, C5; mục 3, mục 11 `moved`).
 - Label ở client tốt lên giữa hai preference round, ở mọi client: tỷ lệ sample correct tăng 18.0 đến 22.9 điểm (BIRD), 10.5 đến 13.8 (Spider); tỷ lệ execution error giảm 23.5 đến 29.4 và 7.5 đến 12.3 (C6; mục 10).
 - Training setting của preference round không giải thích gain: so với FedAvg SFT train với setting đó, method vẫn +5.67 (BIRD) và +3.12 (Spider) sau 4 round (B9; mục 5).
@@ -198,33 +198,33 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 
 ### BIRD dev
 
-| Line | 0 | 1 | 2 | 3 | 4 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| `base` | 29.47 |  |  |  |  |
-| `local1` |  |  |  | 34.81 |  |
-| `local2` |  |  |  | 37.68 |  |
-| `local3` |  |  |  | 38.98 |  |
-| `local4` |  |  |  | 34.16 |  |
-| `local5` |  |  |  | 39.50 |  |
-| `central` |  |  |  | 43.29 |  |
-| `fedavg` |  | 38.85 | 42.70 | 43.68 | 42.57 |
-| `fedprox` |  |  |  |  | 42.76 |
-| `feddpo` |  |  |  | 44.98 | 45.50 |
-| `k2` |  |  |  | 46.22 | 48.76 |
-| `k0` |  | 41.85 |  | 45.31 | 45.70 |
-| `fixed` |  |  |  |  | 46.15 |
-| `nonll` |  |  |  |  | 48.11 |
-| `rft` |  |  |  | 44.39 | 45.24 |
-| `fedavgp` |  |  |  | 43.16 | 43.09 |
-| `reaggq` |  |  |  | 46.22 |  |
-| `reagge` |  |  |  | 46.02 |  |
-| `fedavg_iid` |  |  |  |  | 42.50 |
-| `k2_iid` |  |  |  |  | 48.37 |
-| `fedavg_a05` |  |  |  |  | 44.65 |
-| `k2_a05` |  |  |  |  | 49.22 |
-| `fedavg_a05k10` |  |  |  |  | 41.46 |
-| `k2_a05k10` |  |  |  |  | 46.74 |
-| `k0gold` |  | 39.24 |  |  |  |
+| Line | 0 | 1 | 2 | 3 | 4 | 5 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `base` | 29.47 |  |  |  |  |  |
+| `local1` |  |  |  | 34.81 |  |  |
+| `local2` |  |  |  | 37.68 |  |  |
+| `local3` |  |  |  | 38.98 |  |  |
+| `local4` |  |  |  | 34.16 |  |  |
+| `local5` |  |  |  | 39.50 |  |  |
+| `central` |  |  |  | 43.29 |  |  |
+| `fedavg` |  | 38.85 | 42.70 | 43.68 | 42.57 | 42.96 |
+| `fedprox` |  |  |  |  | 42.76 |  |
+| `feddpo` |  |  |  | 44.98 | 45.50 |  |
+| `k2` |  |  |  | 46.22 | 48.76 |  |
+| `k0` |  | 41.85 |  | 45.31 | 45.70 |  |
+| `fixed` |  |  |  |  | 46.15 |  |
+| `nonll` |  |  |  |  | 48.11 |  |
+| `rft` |  |  |  | 44.39 | 45.24 |  |
+| `fedavgp` |  |  |  | 43.16 | 43.09 |  |
+| `reaggq` |  |  |  | 46.22 |  |  |
+| `reagge` |  |  |  | 46.02 |  |  |
+| `fedavg_iid` |  |  |  |  | 42.50 |  |
+| `k2_iid` |  |  |  |  | 48.37 |  |
+| `fedavg_a05` |  |  |  |  | 44.65 |  |
+| `k2_a05` |  |  |  |  | 49.22 |  |
+| `fedavg_a05k10` |  |  |  |  | 41.46 |  |
+| `k2_a05k10` |  |  |  |  | 46.74 |  |
+| `k0gold` |  | 39.24 |  |  |  |  |
 
 ### BIRD dev, seed 1
 
@@ -618,6 +618,7 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `cost.bird.adapter_mb` | 73.9 | round record, communication_bytes |
 | `cost.bird.fedavg4.gpu_client` | 138.4 | the cost tables: mean minutes of one client |
 | `cost.bird.fedavg4.gpu_total` | 692 | sum of the GPU minutes of Table 8 |
+| `cost.bird.fedavg5.gpu_total` | 865 | sum of the GPU minutes of Table 8 |
 | `cost.bird.k2.gpu_client` | 175.8 | the cost tables: mean minutes of one client |
 | `cost.bird.k2.gpu_extra_pct` | 27 | the GPU totals of Table 8 |
 | `cost.bird.k2.gpu_total` | 879 | sum of the GPU minutes of Table 8 |
@@ -1230,6 +1231,7 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `fedavg` | 2 | 42.70 | 50.49 | 31.25 | 29.66 | 36.11 | 286 | 1 | 593 | 53c7bee1 | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
 | `fedavg` | 3 | 43.68 | 51.57 | 32.54 | 28.97 | 37.22 | 276 | 2 | 588 | f5b4eba2 | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
 | `fedavg` | 4 | 42.57 | 51.35 | 29.96 | 26.90 | 36.70 | 268 | 1 | 613 | 0603f35a | Fig. 3 and Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; tab_causes; text |
+| `fedavg` | 5 | 42.96 | 51.46 | 31.03 | 26.90 | -- | 259 | 1 | 616 | 30678fc7 | Fig. 3 and Fig. 4, BIRD dev; Table S4, BIRD dev |
 | `fedprox` | 4 | 42.76 | 51.46 | 29.53 | 29.66 | -- | 260 | 3 | 618 | 08669404 | Table 3, BIRD dev; Table S5, BIRD dev |
 | `feddpo` | 3 | 44.98 | 52.11 | 35.34 | 30.34 | 38.92 | 133 | 19 | 711 | 42ad870d | Fig. 3 and Fig. 4, BIRD dev; Table 4, BIRD dev; text |
 | `feddpo` | 4 | 45.50 | 52.54 | 35.99 | 31.03 | 37.61 | 139 | 30 | 697 | 15f9df7d | Fig. 3 and Fig. 4, BIRD dev; Table 3, BIRD dev; Table 4, BIRD dev; Table S5, BIRD dev; tab_causes; text |
@@ -1358,6 +1360,7 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedavg 2 | k2 4 | +6.06 | 157 | 64 | 3.4e-10 | +5.48 | 4.5e-9 | Table S4, BIRD dev |
 |  | fedavg 3 | k2 4 | +5.08 | 141 | 63 | 4.9e-8 | +4.37 | 1.2e-6 | Table S4, BIRD dev |
 |  | fedavg 4 | k2 4 | +6.19 | 153 | 58 | 4.6e-11 | +4.89 | 4.2e-8 | Table 3, BIRD dev; Table 4, BIRD dev; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; text |
+|  | fedavg 5 | k2 4 | +5.80 | 150 | 61 | 7.8e-10 |  |  | Table S4, BIRD dev |
 |  | fedprox 4 | k2 4 | +6.00 | 155 | 63 | 3.9e-10 |  |  | Table S5, BIRD dev |
 |  | k2 3 | k2 4 | +2.54 | 73 | 34 | 2.1e-4 | +2.54 | 2.4e-4 | Table S4, BIRD dev |
 |  | k0 4 | k2 4 | +3.06 | 136 | 89 | 0.0021 | +3.72 | 1.5e-4 | text |

@@ -47,6 +47,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\nerr{bird}{fedavg}{4}` | 268 | 0603f35a |
 | `\nwr{bird}{fedavg}{4}` | 613 | 0603f35a |
 | `\ts{bird}{fedavg}{4}` | 36.70 | 0603f35a |
+| `\ex{bird}{fedavg}{5}` | 42.96 | 30678fc7 |
+| `\lvl{bird}{fedavg}{5}{simple}` | 51.46 | 30678fc7 |
+| `\lvl{bird}{fedavg}{5}{moderate}` | 31.03 | 30678fc7 |
+| `\lvl{bird}{fedavg}{5}{challenging}` | 26.90 | 30678fc7 |
+| `\nerr{bird}{fedavg}{5}` | 259 | 30678fc7 |
+| `\nwr{bird}{fedavg}{5}` | 616 | 30678fc7 |
 | `\ex{bird}{fedavg_a05}{4}` | 44.65 | 3e2513f1 |
 | `\lvl{bird}{fedavg_a05}{4}{simple}` | 52.00 | 3e2513f1 |
 | `\lvl{bird}{fedavg_a05}{4}{moderate}` | 34.70 | 3e2513f1 |
@@ -634,6 +640,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{fedavg}{4}{rft}{4}` | 53 | text |
 | `\tsgain{bird}{fedavg}{4}{rft}{4}` | +1.50 | text |
 | `\tsgap{bird}{fedavg}{4}{rft}{4}` | 1.50 | text |
+| `\gain{bird}{fedavg}{5}{k2}{4}` | +5.80 | Table S4, BIRD dev |
+| `\gap{bird}{fedavg}{5}{k2}{4}` | 5.80 | Table S4, BIRD dev |
+| `\nfix{bird}{fedavg}{5}{k2}{4}` | 150 | Table S4, BIRD dev |
+| `\nbrk{bird}{fedavg}{5}{k2}{4}` | 61 | Table S4, BIRD dev |
 | `\gain{bird}{fedavg_a05}{4}{k2_a05}{4}` | +4.57 | Table 6 |
 | `\gap{bird}{fedavg_a05}{4}{k2_a05}{4}` | 4.57 | Table 6 |
 | `\nfix{bird}{fedavg_a05}{4}{k2_a05}{4}` | 141 | Table 6 |
@@ -1002,6 +1012,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{fedavg}{4}{k0}{4}` | 163 | 115 | 0.0047 | 140 | 122 | 0.29 |  |
 | `{bird}{fedavg}{4}{k2}{4}` | 153 | 58 | 4.6e-11 | 131 | 56 | 4.2e-8 | 4.1e-10 |
 | `{bird}{fedavg}{4}{rft}{4}` | 94 | 53 | 9.1e-4 | 85 | 62 | 0.069 |  |
+| `{bird}{fedavg}{5}{k2}{4}` | 150 | 61 | 7.8e-10 |  |  |  |  |
 | `{bird}{fedavg_a05}{4}{k2_a05}{4}` | 141 | 71 | 1.7e-6 |  |  |  |  |
 | `{bird}{fedavg_a05k10}{4}{k2_a05k10}{4}` | 159 | 78 | 1.6e-7 |  |  |  |  |
 | `{bird}{fedavg_iid}{4}{k2_iid}{4}` | 160 | 70 | 2.8e-9 |  |  |  |  |
@@ -1274,6 +1285,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{cost.bird.adapter_mb}` | 73.9 | round record, communication_bytes |
 | `\fact{cost.bird.fedavg4.gpu_client}` | 138.4 | the cost tables: mean minutes of one client |
 | `\fact{cost.bird.fedavg4.gpu_total}` | 692 | sum of the GPU minutes of Table 8 |
+| `\fact{cost.bird.fedavg5.gpu_total}` | 865 | sum of the GPU minutes of Table 8 |
 | `\fact{cost.bird.k2.gpu_client}` | 175.8 | the cost tables: mean minutes of one client |
 | `\fact{cost.bird.k2.gpu_extra_pct}` | 27 | the GPU totals of Table 8 |
 | `\fact{cost.bird.k2.gpu_total}` | 879 | sum of the GPU minutes of Table 8 |
