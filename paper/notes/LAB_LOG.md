@@ -44,6 +44,15 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   2026-12-09), the citation of FedPref (no sentence of ours uses it;
   fact row and bib entry stay), the tables of the filter and of update
   agreement.
+- R1 to R3 written the same day (owner approved; writer Codex, one
+  round, prompt and report in `cold_reviews/2026-12-10_writer_*`;
+  paper `976a44b`, notes `8e415cd`): Table 4 is the table by client
+  (the tables after it move up by one: 5 Spider sets, 6 ablation,
+  7 cost), 6.2.2 is its own paragraph without numbers, contribution 2
+  ends on the result by client instead of the two BIRD ablations, 2.3
+  cites the CMC survey. Build 21 pages, 46 references, lint 0 STOP;
+  the two pending cells of Table 6 (one site on BIRD) still print
+  `??`. Read by this session against the table, C6 and fact row AN.
 
 ## 2026-12-10: scan of the literature for the "first" claim (last scan 2026-11-27)
 
