@@ -4,6 +4,47 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-10: arm `grpo` written and queued; what the revision of the paper takes
+
+- Code (`fedicl-sql` `5d77789a`, `2bfd15c0`, `a25a06c0`, `ab9fce6d`,
+  pushed; 689 tests pass): `fedls_sql/training/grpo.py`,
+  `fedls_sql/preference/groups.py`, the arm in `pref_rounds.py` and
+  `experiments/federated_pref/run.py`. Read by this session: the loss
+  (minus the min of ratio times advantage and its clip, a row's term
+  count / group size times the token mean, an update the mean over its
+  8 groups), the advantage (Bessel std plus 1e-4, groups of equal
+  rewards dropped) and the clipped-token count are as specified.
+  Tests assert that the group ids are the question ids the pair step
+  pairs, that merged duplicates give the gradient of the separate
+  rows, that a stopped run continues to the same bytes, and that all
+  35 committed `arm.json` of `dpo` and `rft` are rebuilt byte for byte.
+- Queue, after `bird_pooled_k2/*`: `bird_grpo/groups_1` (CPU: rows and
+  distinct rows per client), `bird_grpo/round_1` at lr 1e-5 in the
+  root of `bird_k2` (no sampling: its round 1 samples), then
+  `bird_grpo_lr5e5/round_1` at 5e-5 in its own root; round 2 on BIRD
+  and both rounds on Spider (`grpo/*`, `grpo_lr5e5/*`) run for the
+  learning rate with the higher BIRD dev EX at round 1 (a tie keeps
+  1e-5). Resolved commands differ from `bird_k2` and `dpo_k2` in
+  `--arm`, the three GRPO flags, `--lr` and, for 5e-5, `--out`.
+- Not verified on the Mac: peak VRAM (expected about 18.9 GiB, to read
+  on the first updates), times, the share of duplicate samples. The
+  logged loss is 0 at ratio 1 (advantages sum to zero in a group): the
+  clip share, the ratio and the KL estimate are the columns to read.
+- Paper tools (paper `e1583e8`): `tab_clients_main` (ten clients,
+  pairs and the shares of correct samples and of execution errors at
+  the two sampling steps) and `tab_agreement_main`, both generated,
+  neither input yet. `make numbers` stops if a client's correct share
+  does not rise or its error share does not fall.
+- The revision proposed in `OUTLINE.md`, section 6, after the owner's
+  "write what favors the paper, do not make it hard for ourselves":
+  R1 the table by client in 6.2.2, R2 contribution 2 on it, R3 the CMC
+  survey cited in 2.3.1; R6 (one site on BIRD) and R7 (the GRPO rows)
+  wait for results. Withdrawn by this session: a sentence on how the
+  warm-up length was chosen (the defense the owner removed on
+  2026-12-09), the citation of FedPref (no sentence of ours uses it;
+  fact row and bib entry stay), the tables of the filter and of update
+  agreement.
+
 ## 2026-12-10: scan of the literature for the "first" claim (last scan 2026-11-27)
 
 One agent, about 24 web searches, 12 arXiv API queries, 30 OpenReview

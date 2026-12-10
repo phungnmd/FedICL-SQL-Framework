@@ -14,9 +14,18 @@ VRAM expected as `bird_k2` client 5 (18.90 GiB), not measured. It is
 the first ready task: start a worker with step 2 of `Run now`, or on
 this line alone with `--phase bird_pooled_k2` after `--gpu 0`. Send
 back the peak reserved VRAM of round 1 and the `pairs from` line.
-Still to come, not queued: a federated execution-reward baseline on
-BIRD and Spider (source check and design under way, `LAB_LOG.md`,
-2026-12-10).
+Queued after it the same day (`fedicl-sql` `ab9fce6d`, pushed): the
+federated GRPO baseline, `bird_grpo/*`, `bird_grpo_lr5e5/*`, `grpo/*`,
+`grpo_lr5e5/*` (`LAB_LOG.md`, 2026-12-10): FedAvg with GRPO at the
+clients and a binary execution reward, on the round 1 samples of
+`bird_k2` and `dpo_k2`, learning rate 1e-5 and 5e-5 at round 1 on BIRD,
+the better one continued and used on Spider. About 44 h on one card
+(estimate), less by the share of duplicate samples. Its first task,
+`bird_grpo/groups_1`, is CPU only (a few minutes, estimate) and can
+run before a card is free: the worker line with `--phase bird_grpo`.
+Send back from `bird_grpo/round_1`: the peak reserved VRAM of the
+first updates (expected about 18.9 GiB) and the clip share of the last
+updates.
 
 Read 2026-12-10 (`fedicl-sql` `8cd1316e`; `LAB_LOG.md`, same day): the
 queue was finished; nothing ran and nothing was queued. Its last line,
