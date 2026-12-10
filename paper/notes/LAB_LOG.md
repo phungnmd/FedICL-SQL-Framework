@@ -23,7 +23,11 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   BIRD dev, the 10-client alpha 0.5 line, preference round 1, 45.76):
   server learning rate 1.5 gives 45.24 (-0.52), 2 gives 36.38 (-9.38,
   execution errors 277 against 129 at 1.5). Update norm of the average
-  1.28, 0.78 of the mean client norm. Six rows still to come.
+  1.28, 0.78 of the mean client norm. Round 2 (`51885bbc`, `c0c8d5ba`;
+  46.74): 1.5 gives 46.15 (-0.59, execution errors 132), 2 gives 44.52
+  (-2.22, 135); update norm 0.63, 0.54 of the mean client norm. No row
+  so far is 1 point above its line. Four rows still to come
+  (`bird_a05_k2` round 2, `bird_a05k10_sft` round 4).
 - RQ2, read: the weak point is the setup, not the aggregator. The skew
   does not lower FedAvg SFT (IID 42.50, alpha 0.1 42.57), so an
   aggregator has nothing to repair there; only the 10-client lines lose

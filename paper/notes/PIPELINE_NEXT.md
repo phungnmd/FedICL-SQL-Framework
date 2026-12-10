@@ -3,9 +3,12 @@
 ## Status
 
 Running since 2026-12-10 evening (results on `origin/main` up to
-`54f67525`): `server_lr`. Read so far, BIRD dev, the 10-client line,
-preference round 1 (45.76): server learning rate 1.5 gives 45.24, 2
-gives 36.38 (execution errors 277). Six rows still to come. The push
+`47c59345`, 2026-12-11 00:47): `server_lr`. Read so far, BIRD dev, the
+10-client line: preference round 1 (45.76), server learning rate 1.5
+gives 45.24, 2 gives 36.38 (execution errors 277); round 2 (46.74), 1.5
+gives 46.15, 2 gives 44.52. No row is 1 point above its line. Four rows
+still to come (`bird_a05_k2` round 2, whose 1.5 adapter is written,
+and `bird_a05k10_sft` round 4). The push
 of `3c114efa` changes `scripts/reaggregate_round.py`, which the rest of
 the phase loads: the factor path is unchanged and its records gain one
 field (`space`).
