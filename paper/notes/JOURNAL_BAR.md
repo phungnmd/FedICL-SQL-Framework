@@ -158,6 +158,34 @@ model and acceptance rate; everything beyond the abstract for the 5
 paywalled JIIS papers. "Not stated" for seeds and tests in a paper rests
 on a text search of the full text.
 
+## 3a. How published papers state the choice of their settings (read 2026-12-10)
+
+Four CMC papers, read through a fetch agent from the journal's HTML
+pages (LESFT, FedCO and the curriculum paper partly from the agent's
+summary of a cut page; TinySecGPT word for word). The eight papers
+closest to ours are in `LITERATURE.md`, section 1.19 ("Which checkpoint
+a reported number comes from", checked 2026-11-30).
+
+| Paper | How values were chosen | Separate validation set | Varies a setting of its own |
+|---|---|---|---|
+| LESFT (CMC) | not stated, values listed | none described | split ratio, samples, clients, token weights |
+| FedCO (CMC) | one coefficient "based on a sensitivity analysis on CIFAR-10 under the highest heterogeneity", its own Table 2, on the setting of the headline result; the rest listed | none ("the joint test set") | that coefficient; local epochs |
+| TinySecGPT (CMC) | not stated, values listed | a split exists, not used for selection | none |
+| Task-structured curriculum (CMC) | values listed; one weight "as in the original ... framework" | development sets | the weight, the phase ratios |
+| OpenFedLLM, ExCoT, OmniSQL, PubSwap (main text), SPFT-SQL (SFT) | preset budget, its end reported, no selection stated | none | |
+| Fed-GRPO, CodeLutra | best checkpoint or iteration on the reported set | none | |
+| FL4SP | best round on a merged dev set | yes | |
+
+Reading: a sentence on how settings were chosen is not what these
+papers print. Seven of twelve list values or a preset budget and say
+nothing; where a paper supports a value, it points to its own table
+that varies it (FedCO, the curriculum paper), on the reported set. Our
+paper has that form already: the values in 4.1 and 5.5, the warm-up
+rows of Tables 5 and 6 with 6.3.2, and EX by round in Fig. 3. The two
+facts a reviewer may ask for (no setting searched on BIRD dev; the
+warm-up length read on Spider dev) stay in `REBUTTAL_NOTES.md`, C9 and
+R13, and `checks/04_checks.md`.
+
 ## 3b. How long the published papers are (measured 2026-11-28)
 
 Pages of the published PDF, counted from the files linked on the
