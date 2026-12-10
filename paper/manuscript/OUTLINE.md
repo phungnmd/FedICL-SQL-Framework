@@ -150,7 +150,7 @@ các chỗ khác chỉ dùng một vế.
 | Warm-up cho nhiều câu hỏi có sample correct hơn | 4.2.1, kèm số | 1.4; 7.2 |
 | FedDPO là gì | 2.4.3 (như đã công bố), 5.3.2 (như chạy ở đây) | 1.3; abstract, contribution 3 và 6.1.1 (pair cố định có execution label) |
 | Execution error giảm khoảng một nửa | 6.1.4, cột execution error của Table 2 | abstract; contribution 3; 8.1; 7.1 diễn giải |
-| Gộp gold SQL thêm ít; method cao hơn centralized SFT | 6.1.2, kèm số | 1.2 (dưới một điểm); abstract; contribution 3; 7.3; 8.1 |
+| Gộp gold SQL thêm ít; method cao hơn centralized SFT | 6.1.2, kèm số | 1.2 (dưới một điểm); abstract; contribution 3 |
 | Database không có row không cho pair | 4.4.2 | 4.5.1 và Eq. 9 (điều kiện qualify) |
 | TS kiểm tra gì | 5.4.1 | 6.2.4; 6.3.2; 7.2; 8.1 (next step) |
 | Test của các so sánh chính | 5.4.2 (cách test) | 6.1.1, 6.1.2, 6.2.3 (kết quả, bằng lời) |
@@ -184,9 +184,9 @@ chính và ý nghĩa của chúng.
    3.49 trên Spider test; execution error giảm khoảng một nửa trên cả
    hai benchmark; cao hơn federated DPO train trên các pair cố định có
    execution label của preference round đầu. Dùng: A1, C1, A6.
-5. Câu kết: trên cả hai benchmark, execution supervision tại client cho
-   gain so với FedAvg SFT lớn hơn việc gộp gold SQL cho centralized SFT.
-   Dùng: A5.
+5. Câu kết: trên cả hai benchmark, method có EX cao hơn centralized SFT
+   trên data gộp của các client (so sánh hai model, không so hai nguồn
+   supervision). Dùng: A5.
 
 Phải giữ:
 
@@ -288,9 +288,10 @@ Phải giữ:
 - Câu về FedAvg SFT nói model không sinh query khi train và gold SQL
   không được execute; không viết rằng không query nào được execute
   (prompt Spider đọc ba row mẫu mỗi bảng, `checks/01_checks.md`, mục 1).
-- Caption Fig. 1: N = 10 sample, 8 correct (7 trong đó là SQL 1), 1
-  incorrect result (SQL 2), 1 execution error (SQL 3); SQL 1 là sample
-  correct trong cả M = 2 pair.
+- Caption Fig. 1: N = 10 sample, 8 correct (7 trong đó là SQL 1, sample
+  correct còn lại là một query khác, không vẽ trong hình), 1 incorrect
+  result (SQL 2), 1 execution error (SQL 3); SQL 1 là sample correct
+  trong cả M = 2 pair.
 - Non-IID không phải challenge: method không giải heterogeneity; độ
   rộng của gain là kết quả ở contribution 3.
 
@@ -642,8 +643,8 @@ bảng; bảng mang các con số.
   trên hai benchmark và so với FedProx SFT trên BIRD dev significant ở
   mức 0.05 (exact McNemar, Holm), cũng như gain so với FedAvg SFT ở từng
   seed. Dùng: Table 2, Fig. 3; A1, A3, A6.
-- 6.1.2 Gộp gold SQL. Gộp gold SQL cho gain nhỏ hơn execution label
-  local: trên BIRD dev FedAvg SFT cao hơn mọi model train ở một client;
+- 6.1.2 Gộp gold SQL. Method cao hơn centralized SFT trên data gộp
+  (so sánh hai model, không so hai nguồn supervision): trên BIRD dev FedAvg SFT cao hơn mọi model train ở một client;
   centralized SFT thêm dưới một điểm EX trên cả hai benchmark; method cao
   hơn centralized SFT 5.47 và 3.17, cả hai significant. Dùng: Table 2;
   A5, A7.
@@ -673,10 +674,12 @@ bảng; bảng mang các con số.
 - 6.3.1 Training setting, với Table 6. Từ cùng adapter của round 2 và
   cùng training setting của preference round, method cao hơn SFT control
   này 5.67 (BIRD dev) và 3.12 (Spider test). Dùng: Table 6; B9.
-- 6.3.2 Warm-up. Ở cùng tổng số round, warm-up tăng EX trên BIRD dev
-  3.06 điểm (Table 6) và TS trên ba tập Spider có official test suite
-  3.20 đến 5.11 điểm (Table 5); khoảng cách giữa EX và TS lớn hơn khi
-  không warm-up trên cả ba tập. Dùng: Table 5, Table 6; B5.
+- 6.3.2 Warm-up, hai kết quả tách riêng. BIRD dev: ở cùng tổng số
+  round, warm-up tăng EX 3.06 điểm (Table 6). Spider: tác dụng của
+  warm-up nằm ở TS, tăng 3.20 đến 5.11 điểm trên ba tập có official test
+  suite, và khoảng cách giữa EX và TS lớn hơn khi không warm-up trên cả
+  ba tập (Table 5). Không thêm số EX của Spider (các bảng đã in). Dùng:
+  Table 5, Table 6; B5.
 - 6.3.3 Preference term. Preference term cùng NLL term cao hơn chỉ train
   trên sample correct của model: 3.52 (BIRD dev) và 1.26 (Spider test)
   điểm EX; execution error 228 xuống 128 và 126 xuống 84. Dùng: Table 6;
@@ -684,10 +687,9 @@ bảng; bảng mang các con số.
 - 6.3.4 Làm mới và NLL term so với FedDPO. BIRD dev: gain riêng của làm
   mới pair và reference (2.61, có hoặc không có NLL term) và của NLL
   term (0.65, với pair làm mới hoặc cố định) cộng thành khoảng cách tới
-  FedDPO. Spider test: mỗi thay đổi riêng lẻ lấy lại phần lớn khoảng
-  cách: NLL term thêm 4.71 với pair và reference cố định, làm mới thêm
-  3.54 khi không có NLL term; cả hai biến thể vượt FedAvg SFT. Dùng:
-  Table 2, Table 6; B1, B3, B10.
+  FedDPO. Đoạn chỉ nói BIRD dev; kết quả Spider test của bốn tổ hợp nằm
+  trong Table 6, không có câu nào đọc nó. Dùng: Table 2, Table 6; B1, B3,
+  B10.
 - 6.3.5 Một site. Trên Spider test, preference round federated cách cùng
   preference training trên data gộp tại một site 0.75 điểm EX. Dùng:
   Table 6; B7.
@@ -741,8 +743,7 @@ của nó.
 - 7.3 Liên hệ với kết quả centralized. Zhai et al. báo EX cao hơn với
   DPO trên pair reasoning trace có execution label, ở một site; ở đây
   gain so với FedAvg SFT khi client tính label riêng và train model
-  chung trên chúng; trên hai benchmark gain này lớn hơn gain của việc
-  gộp gold SQL cho centralized SFT. Dùng: `zhai2025excot`; A5.
+  chung trên chúng. Dùng: `zhai2025excot`.
 - 7.4 Phạm vi và future work. Cần gold SQL cho mỗi câu hỏi train và
   database chạy được query; label, như EX, so kết quả trên một database;
   tiếng Anh, SQLite, tối đa 10 client, mọi client tham gia mọi round;
@@ -767,11 +768,9 @@ Phải giữ:
   chung bằng execution label từ database của mình mà không tăng kích
   thước upload; ở cùng số round gain EX so với FedAvg SFT 5.02 (BIRD
   dev, trung bình 3 training seed) và 3.49 (Spider test); execution
-  error giảm khoảng một nửa trên hai benchmark. Đoạn hai: trên hai
-  benchmark, execution label local cho gain lớn hơn việc gộp gold SQL
-  cho centralized SFT; câu kết là next step: kiểm query với gold result
-  trên nhiều phiên bản của database local, theo nguyên tắc của test-suite
-  evaluation. Dùng: A1, C1, A5.
+  error giảm khoảng một nửa trên hai benchmark. Đoạn hai: next step:
+  kiểm query với gold result trên nhiều phiên bản của database local,
+  theo nguyên tắc của test-suite evaluation. Dùng: A1, C1.
 
 Phải giữ:
 
