@@ -26,14 +26,18 @@ row before the paper cites it.
 | Vision paper (arXiv 2611.05841, IEEE BigData 2026) | names "reference drift" in federated DPO, to be met by "synchronized reference resets" | cite if the text motivates the reference of the round |
 | Survey of FL for LLMs (CMC 88(2), 2026, doi 10.32604/cmc.2026.079321) | review, no Text-to-SQL | cite: the target journal |
 
-- Reading (this session): each single part of contribution 2 (an SFT
-  round first, pairs labelled at the clients, pair-count weights, the
-  reference reset each round, sampling from the round's model at the
-  clients) now has a federated precedent outside Text-to-SQL. The
-  contribution stands on what the paper measures on Text-to-SQL with
-  execution, which is where the rewrite of contribution 2 was already
-  going (one-site comparison, tables by client and of update
-  agreement).
+- Reading (this session, corrected the same day after the owner asked
+  whether it was overstated; it was): these works change nothing the
+  paper has to do. Contribution 2 makes no priority claim on a single
+  part (the "first" is in contribution 1, scoped to Text-to-SQL and
+  execution), so no sentence of the paper becomes false, and the parts
+  already had cited precedents (Iterative RPO, CodeLutra, OpenFedLLM).
+  A workshop paper on radiology, a preprint on distillation, a vision
+  paper and a desk-rejected submission are not what a CMC reviewer
+  holds against the paper. Worth adding: one neutral sentence with
+  FedPref in 2.4.3 and the CMC survey. FedTOPS, the vision paper and
+  FedDePO stay in the notes. The rewrite of contribution 2 rests on
+  Table 5 (its two parts show on BIRD only), not on this scan.
 
 ## 2026-12-10: the form of the federated execution-reward baseline (arm `grpo`, being implemented)
 
