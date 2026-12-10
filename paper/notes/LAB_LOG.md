@@ -4,6 +4,46 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-10: the form of the federated execution-reward baseline (arm `grpo`, being implemented)
+
+Sources, read twice by separate agents from the arXiv HTML (the
+appendix of Fed-GRPO reached both as an extracted summary, not
+verbatim; the TRL trainer file could not be fetched):
+
+| Paper | Rollouts | Objective and reward | Clients send, server |
+|---|---|---|---|
+| Fed-GRPO (arXiv 2610.11502) | fresh at every local step (Alg. 1); 8 per prompt, T 1.0; 12 rounds of 5 local steps | clipped GRPO surrogate, eps 0.2, KL coefficient 0, binary accuracy reward | full-weight deltas; weights by reward std; its baseline is "standard FedAvg with GRPO as the local training algorithm" |
+| PubSwap (arXiv 2604.12160) | fresh at every local step (Sec. 3.4); 8 per prompt, T 0.7 | GRPO, clip 0.2 / 0.25 | LoRA r 32, lr 1e-5; A and B averaged separately, uniform weights |
+| FedMOA (arXiv 2602.00453) | not stated | surrogate only; 16 per prompt, lr 2e-5 | not stated |
+
+Form taken (this session; owner agreed to the baseline, not yet to
+this form): FedAvg with GRPO at the clients on the rollouts of the
+round. Each client trains one pass of the clipped surrogate (eps 0.2,
+no KL term) on the 10 samples per question it drew from the round's
+global model, reward 1 for a sample whose result equals the gold
+result and 0 otherwise, advantage normalized within the question,
+ratio against the round's global model. Samples, labels, questions,
+start adapter, number of updates (8 questions an update against 16
+pairs), LoRA and optimizer recipe, upload and aggregation are those of
+the method; round 1 trains on the stored round 1 samples of `bird_k2`
+and `dpo_k2`. Learning rate 1e-5 (PubSwap) and 5e-5 (the method's) on
+BIRD round 1, the higher BIRD dev EX continues and is used on Spider.
+
+- It differs from the three papers in one thing: rollouts are drawn
+  once per round, not at every local step. Drawing them at every step
+  does not fit one card here (HF generation inside the trainer:
+  about 22 to 40 h a BIRD round, estimate). One collection of rollouts
+  followed by clipped updates on them is the PPO schedule; the paper
+  has to state it. A version with four sampling steps inside a round
+  is the fallback if the clip share of the last updates is high or EX
+  falls below the start.
+- Not verified: the advantage normalization of TRL (std with Bessel's
+  correction plus 1e-4), taken from memory.
+- Time, estimates: BIRD round 1 about 11.8 h, round 2 about 8.6 h,
+  Spider 7.7 h and 4 h, plus 11.8 h for the second learning rate:
+  about 44 h on one card, less by the share of duplicate samples
+  (merged exactly).
+
 ## 2026-12-10: three runs and two tables taken into the paper for its novelty (owner)
 
 The owner's target: the paper passes CMC on novelty with a chance of
