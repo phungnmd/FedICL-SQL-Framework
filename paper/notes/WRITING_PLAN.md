@@ -147,9 +147,16 @@ response to reviewers, not for writing.
   qualifier; no sentence answers an objection the text has not raised (a
   reviewer's question goes to `REBUTTAL_NOTES.md`, not into the text).
 - Sentences are those of the field: read the same section of an example
-  paper first for how it leads its reader (the advisor's example paper;
-  LESFT, CMC 87(1), and LoRA in `.sources/examples/`). They supply
-  neither facts nor wording.
+  paper first for how it leads its reader. The model papers (owner,
+  2026-12-11) sit next to ours by journal or by topic: LESFT (CMC
+  87(1)), FedCO (CMC 89(1)) and FedCCM (CMC 86(3)) for the federated
+  method paper of CMC; Zhang et al. (ACL 2023) for federated
+  Text-to-SQL; OpenFedLLM for federated SFT and DPO; CodeLutra for how
+  briefly the local step is stated. Texts in `.sources/examples/` and
+  `.sources/<arXiv id>/`. The advisor's example paper and guides stay
+  the standard for structure. They supply neither facts nor wording,
+  and CodeLutra as a model of voice does not make it the frame of the
+  method.
 - Conventions: active voice, "we" for a design choice or a finding; a
   citation is a pointer, not a word; a caption names what the float shows and explains only what
   its own labels cannot (a symbol, a mark), as the federated papers of
