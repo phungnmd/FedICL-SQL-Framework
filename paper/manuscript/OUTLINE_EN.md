@@ -938,7 +938,7 @@ Numbered in order of first mention.
 | Table 4 | four BIRD train partitions on BIRD dev: FedAvg SFT, method, Δ; centralized SFT level | `tab_federated` |
 | Table 5 | by client of the two main partitions: number of train questions, local SFT EX (BIRD), number of pairs in the two preference rounds, share of correct samples and share of samples with an execution error in those two rounds | `tab_clients_main`, plus a local SFT column |
 | Table 6 | mean cosine between client updates, BIRD and Spider: FedAvg SFT, SFT in the preference-round setting, NLL term only, method in the first and second preference rounds | `tab_agreement_main` (generated) |
-| Table 7 | cost: upload bytes per client per round (adapter and full model); GPU time and labeling time per client over 4 rounds of FedAvg SFT and the method | `tab_cost`, plus the upload-bytes block |
+| Table 7 | cost: upload bytes per client per round (adapter and full model); GPU time and labeling time per client over 4 rounds, and peak VRAM in training, of FedAvg SFT and the method | `tab_cost`, plus the upload-bytes block and a peak VRAM column (from the records of the rounds already run) |
 | Fig. 4 | EX by cumulative client GPU time, BIRD dev and Spider test, FedAvg SFT (to round 5) and the method | new, `tools/charts.py` |
 | Table 8 | ablation on BIRD dev and Spider test after 4 rounds, arranged by three components: execution feedback and preference term (ladder), preference construction, federated aggregation (including the one-site rows and the weights) | `tab_ablation`, rearranged |
 

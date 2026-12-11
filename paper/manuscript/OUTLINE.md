@@ -870,7 +870,7 @@ Phải giữ:
 | Table 4 | bốn partition của BIRD train trên BIRD dev: FedAvg SFT, method, Δ; mức centralized SFT | `tab_federated` |
 | Table 5 | theo client của hai partition chính: số câu hỏi train, EX của local SFT (BIRD), số pair ở hai preference round, tỷ lệ sample correct và tỷ lệ sample có execution error ở hai round đó | `tab_clients_main`, thêm cột local SFT |
 | Table 6 | mean cosine giữa các client update, BIRD và Spider: FedAvg SFT, SFT ở setting của preference round, chỉ NLL term, method ở preference round đầu và thứ hai | `tab_agreement_main` (đã sinh) |
-| Table 7 | cost: byte upload mỗi client mỗi round (adapter và full model); GPU time và thời gian labeling mỗi client qua 4 round của FedAvg SFT và method | `tab_cost`, thêm khối byte upload |
+| Table 7 | cost: byte upload mỗi client mỗi round (adapter và full model); GPU time, thời gian labeling mỗi client qua 4 round và peak VRAM khi train của FedAvg SFT và method | `tab_cost`, thêm khối byte upload và cột peak VRAM (từ record của các round đã chạy) |
 | Fig. 4 | EX theo GPU time cộng dồn của client, BIRD dev và Spider test, FedAvg SFT (tới round 5) và method | mới, `tools/charts.py` |
 | Table 8 | ablation trên BIRD dev và Spider test sau 4 round, xếp theo ba thành phần: execution feedback và preference term (bậc thang), preference construction, federated aggregation (kể cả hàng một site và trọng số) | `tab_ablation`, xếp lại |
 

@@ -4,6 +4,29 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 10:26: the runs the outline needs; `bird_pooled_k2` round 1 published
+
+- Each RQ of the outline read against the committed rows and the queue:
+  the paper waits for one run, `bird_pooled_k2` (R6, the BIRD cell of
+  the one-site row of Table 8, RQ4). RQ1 and RQ2 are committed; RQ3
+  needs no run (upload bytes, GPU time, labeling time and peak VRAM are
+  in the records; Table 7 gains a peak VRAM column, which 4.5.3 names
+  as a measure and no table carried).
+- `bird_pooled_k2/round_1` (`47e98835`, published 10:18; not evaluated
+  yet): 11,840 pairs from 5,920 questions with mixed samples, 2,672
+  questions with no correct sample (the federated round of `bird_k2`:
+  11,754 pairs); sampling 1,760 s, labeling 4,967 s (one call
+  interrupted and continued), training 17,735 s; peak reserved
+  18.90 GiB.
+- Not queued (owner's yes needed, if the advisor asks for a harder
+  setup): partial participation on the 10 clients of alpha 0.5 (5 a
+  round, about 14 h, estimate; `--clients-per-round` exists, unused so
+  far), 20 clients (about 28 h, estimate, not the 20 h said earlier
+  today), one dataset per client (about 40 h, estimate).
+- `PIPELINE_NEXT.md`: `Status` rewritten to the current state; its
+  dated history (2026-11-21 to 2026-12-10) removed, as this log holds
+  it.
+
 ## 2026-12-11: the RQs after the survey; LoRA against full fine-tuning leaves the paper (owner)
 
 - The four RQs stay, in the advisor's order: their topics are the four
