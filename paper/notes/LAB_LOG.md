@@ -30,6 +30,21 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   and 1,298 to 2,028 questions a client; `generated/results.md`,
   section 2.1, gives 40 to 43% and 1,432 to 2,712 for `bird.iid.k5`.
 
+## 2026-12-11, 17:30: pooled round 2 on BIRD trained; its evaluation moved ahead of the hybrid rounds
+
+- `bird_pooled_k2/round_2` trained and published (`fedicl-sql`
+  `1ff3b408`, 16:47): 7,294 pairs from 3,647 questions, 55% of samples
+  correct (round 1: 11,840 pairs, 33%). No evaluation yet: the worker
+  takes the first ready task in file order, the hybrid rounds had been
+  queued first in the file, and `eval_2` stood far below them.
+- Owner: move it up. A task may need only earlier tasks, so the whole
+  pooled line (8 tasks, 6 done) now heads `queues/active.toml`, ahead
+  of the hybrid block; six order assertions of
+  `tests/test_active_queue.py` follow. `uv run pytest -q`: 731 passed.
+  `fedicl-sql` `c8601557`. The running hybrid round is not stopped; the
+  worker sees the new order after its next publication pulls.
+- No row of the paper changed: 18 rows still wait.
+
 ## 2026-12-11, 17:00: the paper rewritten shorter, 26 to 20 pages; model papers by journal and topic
 
 - Owner: the paper is too long against the published papers. Measured:
