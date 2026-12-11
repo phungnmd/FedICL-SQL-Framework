@@ -46,8 +46,13 @@ GPU and server rules.
   baselines in the same setup shows. A part of the method stays on a
   gain; nothing is added only to raise a number. A short run settles a
   direction before long ones.
-- Seeds and significance tests are not strengths (no CMC paper read
-  reports them). A gain is stated by its size, not gated on a p-value.
+- Statistics as the model papers use them: a positive difference is a
+  gain and is stated by its size, also when it is large on one
+  benchmark and small on the other. Seeds and significance tests are
+  worth having where a claim rests on them (a small difference a reader
+  would doubt, a claim of no difference); the papers we stand beside
+  mostly report none, so they are not demanded elsewhere or sold as a
+  strength.
 
 ## The project
 
@@ -132,14 +137,12 @@ Use these unless another way is simpler; say so in one line.
 - Truth: numbers are generated macros; every statement about a cited
   paper has a fact row; no claim goes beyond `CLAIMS.md`, which is
   corrected when wrong; no number that no table or figure carries.
-- Voice: an author presenting results, as the model papers do (LESFT,
-  FedCO, FedCCM): a result is what the method achieves, in the verbs of
-  the field. No account, defense, hedge or softened gain, no answer to
-  an objection nobody raised. A limit decides which claim is made; it is
-  not a hedge inside it. Limitations and extensions are two short
-  paragraphs of the Conclusion; the added computation appears only
-  there and in the RQ3 results. Nothing rates the work down or ranks a
-  prior paper against ours.
+- Voice: academic, as in the model papers (LESFT, FedCO, FedCCM), whose
+  authors present their work to its advantage. Each paragraph is a
+  connected argument that leads with what the method does, not a row
+  of points put down to cover the facts. A limit decides which claim is
+  made, inside the Conclusion's short limitations paragraph; the text
+  does not argue against itself or rank a prior paper against ours.
 - Credit: a citation at the sentence that uses an idea, with one
   neutral description. Outside related work, a cited sentence stays
   only for credit or to define a baseline, dataset, metric or shared
