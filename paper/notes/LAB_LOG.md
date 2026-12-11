@@ -12,10 +12,14 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   method). Numbers in them are the agents' readings and computations;
   not rechecked here.
 - From the records: with 5 clients that all take part the federated
-  rounds equal the rounds at one site on both sets (BIRD dev 46.22
-  against 45.89, p 0.77; Spider test 78.20 against 78.95, p 0.26), with
-  no structure by difficulty or error type, so no server or aggregation
-  part can show a gain there. The measured loss is at 10 clients: the
+  preference rounds equal the same rounds at one site from the same
+  federated warm-up, on both sets (BIRD dev 46.22 against 45.89 after
+  the first, p 0.77; Spider test 78.20 against 78.95 after the second,
+  p 0.26), with no structure by difficulty or error type, so a change
+  of the average in the preference rounds has nothing to win there.
+  Not measured: the method trained at one site from the start
+  (centralized SFT, then pooled preference rounds); queued the same
+  day (owner), R17. The measured loss is at 10 clients: the
   method 2.48 lower after 4 rounds (p 0.0039), the gap already in
   FedAvg SFT round 1 (-3.91); each client runs about half the local
   updates and the averaged update is 20 to 36% shorter, with the same
