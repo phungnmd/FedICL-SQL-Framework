@@ -383,18 +383,18 @@ FedExec-SQL sits in Table 1.
   linking from generating the SQL skeleton). Uses: `yu2018spider`,
   `li2023bird`, `wang2020ratsql`, `li2023resdsql`.
 - 2.1.2 LLMs and small language models. One sentence on methods that
-  prompt large LLMs for Text-to-SQL (the advisor's point; needs a bib
-  entry and fact row before writing, section 6); CodeS and OmniSQL
-  fine-tune open language models; SLM-SQL adapts small language models
-  with reinforcement learning with an execution reward. Closing point:
-  these methods assume questions, gold SQL and databases at one site.
-  Uses: `li2024codes`, `li2025omnisql`, `sheng2025slmsql`.
+  prompt large LLMs for Text-to-SQL (the advisor's point); CodeS and
+  OmniSQL fine-tune open language models; SLM-SQL adapts small language
+  models with reinforcement learning with an execution reward. Closing
+  point: these methods assume questions, gold SQL and databases at one
+  site. Uses: `pourreza2023dinsql`, `gao2024dailsql`, `li2024codes`,
+  `li2025omnisql`, `sheng2025slmsql`.
 - 2.2.1 Execution at inference. Execution-guided decoding and
   self-correction use execution results to discard or fix candidates (the
-  advisor's point; needs a bib entry and fact row, section 6); verifiers
-  or outcome reward models trained on execution labels rerank candidates;
-  in these approaches the generator does not change. Uses: `ni2023lever`,
-  `tritto2026gradesql`.
+  advisor's point); verifiers or outcome reward models trained on
+  execution labels rerank candidates; in these approaches the generator
+  does not change. Uses: `wang2018egd`, `chen2024selfdebug`,
+  `ni2023lever`, `tritto2026gradesql`.
 - 2.2.2 Execution supervises the generator. GRPO-based methods combine an
   execution reward with terms on format, syntax or partial credit;
   ExeSQL combines iterative generation, execution-based filtering and
@@ -417,10 +417,10 @@ FedExec-SQL sits in Table 1.
   for eight clients, fine-tune T5-base on local gold SQL, FedAvg, FedOPT
   and FedProx with loss-reduction reweighting, evaluated by exact string
   match. Uses: `zhang2023fl4sp`.
-- 2.4.1 RLHF and DPO. One sentence on RLHF (the advisor's point; needs a
-  bib entry and fact row, section 6); DPO learns from preferred and
-  dispreferred responses with a reference model, with no reward model
-  needed. Uses: `rafailov2023dpo`.
+- 2.4.1 RLHF and DPO. One sentence on RLHF (the advisor's point); DPO
+  learns from preferred and dispreferred responses with a reference
+  model, with no reward model needed. Uses: `ouyang2022instructgpt`,
+  `rafailov2023dpo`.
 - 2.4.2 Building and refreshing pairs. The pair set can be updated as the
   model changes: Lanchantin et al. (regenerate pairs periodically or
   continuously from the current model); iterative reasoning preference
@@ -993,16 +993,17 @@ Before writing (work of the main session).
    versus the SFT control); change the scope of D5, B6 and E1 (now stated
    in the paper, with their existing limits); change the "where stated"
    cells to the new section numbers; its section 2 becomes four
-   contributions.
+   contributions. (done 2026-12-11)
 2. New citations for the advisor's four points in Section 2 (LLM-based
    Text-to-SQL, execution-guided decoding, self-correction, RLHF): choose
    papers, add bib entries and fact rows in `checks/02_related_rows.md`.
+   (done 2026-12-11)
 3. Floats: `make numbers` generates Table 3 to 8 in the new arrangement
    and macros for the new numbers; Fig. 4 added to `tools/charts.py`;
    Fig. 2 adds the aggregation step if the current figure does not draw
    it.
 4. `TERMS.md`: new equation numbers (Eq. 1 to 12 per section 4, Section
-   3).
+   3). (done 2026-12-11)
 5. `writing_page.py` matches text to steps by the `%% P` marker; the old
    text carries ids of the old frame, so the page is right only once the
    new section files replace the old ones.

@@ -354,17 +354,16 @@ FedExec-SQL trong Table 1.
   skeleton). Dùng: `yu2018spider`, `li2023bird`, `wang2020ratsql`,
   `li2023resdsql`.
 - 2.1.2 LLM và small language model. Một câu về các method prompt LLM
-  lớn cho Text-to-SQL (ý của thầy; cần entry bib và fact row trước khi
-  viết, mục 6); CodeS và OmniSQL fine-tune open language model; SLM-SQL
-  adapt small language model bằng reinforcement learning với execution
-  reward. Ý kết: các method này giả định câu hỏi, gold SQL và database
-  ở cùng một site. Dùng: `li2024codes`, `li2025omnisql`,
-  `sheng2025slmsql`.
+  lớn cho Text-to-SQL (ý của thầy); CodeS và OmniSQL fine-tune open
+  language model; SLM-SQL adapt small language model bằng reinforcement
+  learning với execution reward. Ý kết: các method này giả định câu hỏi,
+  gold SQL và database ở cùng một site. Dùng: `pourreza2023dinsql`,
+  `gao2024dailsql`, `li2024codes`, `li2025omnisql`, `sheng2025slmsql`.
 - 2.2.1 Execution lúc inference. Execution-guided decoding và
   self-correction dùng kết quả execution để loại hoặc sửa candidate (ý
-  của thầy; cần entry bib và fact row, mục 6); verifier hoặc outcome
-  reward model train trên execution label rerank candidate; trong các
-  cách này generator không đổi. Dùng: `ni2023lever`,
+  của thầy); verifier hoặc outcome reward model train trên execution
+  label rerank candidate; trong các cách này generator không đổi. Dùng:
+  `wang2018egd`, `chen2024selfdebug`, `ni2023lever`,
   `tritto2026gradesql`.
 - 2.2.2 Execution supervise generator. Method dựa trên GRPO kết hợp
   execution reward với term về format, syntax hoặc partial credit;
@@ -388,9 +387,9 @@ FedExec-SQL trong Table 1.
   cho tám client, fine-tune T5-base trên gold SQL local, FedAvg, FedOPT
   và FedProx với loss-reduction reweighting, đánh giá bằng exact string
   match. Dùng: `zhang2023fl4sp`.
-- 2.4.1 RLHF và DPO. Một câu về RLHF (ý của thầy; cần entry bib và fact
-  row, mục 6); DPO học từ response preferred và dispreferred với
-  reference model, không cần reward model. Dùng: `rafailov2023dpo`.
+- 2.4.1 RLHF và DPO. Một câu về RLHF (ý của thầy); DPO học từ response
+  preferred và dispreferred với reference model, không cần reward model.
+  Dùng: `ouyang2022instructgpt`, `rafailov2023dpo`.
 - 2.4.2 Dựng và làm mới pair. Tập pair có thể cập nhật khi model đổi:
   Lanchantin et al. (tạo lại pair định kỳ hoặc liên tục từ model hiện
   tại); iterative reasoning preference optimization (sample mới mỗi
@@ -923,14 +922,16 @@ Trước khi viết (việc của main session).
    B11 (bậc execution label không có preference term so với SFT
    control); đổi phạm vi của D5, B6 và E1 (nay nêu trong bài, với limit
    hiện có); đổi các ô "nêu ở đâu" sang số mục mới; mục 2 của nó thành
-   bốn contribution.
+   bốn contribution. (xong 2026-12-11)
 2. Citation mới cho bốn ý của thầy ở Section 2 (LLM-based Text-to-SQL,
    execution-guided decoding, self-correction, RLHF): chọn bài, thêm
    entry bib và fact row ở `checks/02_related_rows.md`.
+   (xong 2026-12-11)
 3. Float: `make numbers` sinh Table 3 đến 8 theo cách xếp mới và macro
    cho các số mới; Fig. 4 thêm vào `tools/charts.py`; Fig. 2 thêm bước
    aggregation nếu hình hiện có chưa vẽ.
 4. `TERMS.md`: số phương trình mới (Eq. 1 đến 12 theo mục 4, Section 3).
+   (xong 2026-12-11)
 5. `writing_page.py` ghép văn với bước theo marker `%% P`; văn cũ mang
    id của khung cũ, nên trang chỉ đúng khi các file section mới thay
    file cũ.
