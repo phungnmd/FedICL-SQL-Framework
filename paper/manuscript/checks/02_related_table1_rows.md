@@ -94,3 +94,40 @@ Where a comparison table would simplify wrongly:
 ## Fed-SE as a row of Table 1 (added 2026-12-09)
 
 Source: section AI of `02_related_rows.md` (arXiv 2512.08870v2, read in full through a fetch agent). Cells of the row: task, agent environments (BabyAI, WebShop, TextCraft, Maze, Wordle); client supervision, task success of the client's own trajectories (binary, from its local environment); preference pairs, none (failed trajectories are discarded); objective, supervised, maximum likelihood on successful trajectories; reference model, none.
+
+## Table 1 of the new outline (step 2.5.1), cell by cell (2026-12-11)
+
+Six rows and five columns (task, client supervision, preference pair, objective, reference model). Each cell names the fact row it rests on; "--" means the property does not apply. The cells are those of the earlier Table 1 (tag `v5`), checked again against the rows.
+
+| Row | Task | Client supervision | Preference pair | Objective | Reference model |
+|---|---|---|---|---|---|
+| Zhang et al. (`zhang2023fl4sp`) | Text-to-SQL, eight single-domain datasets (section 1, property 2) | gold SQL of each client (section 1, property 4) | -- (section 1, properties 4 and 5) | supervised on gold SQL; the form of the local loss is not stated in the paper (section 1, property 6) | -- (section 1, property 6) |
+| FedDPO (`ye2024openfedllm`) | value alignment: helpfulness and harmlessness (section 2, property 2) | preference dataset held by the client (section 2, properties 3 and 4) | from the dataset, responses of other LLMs or human preference data; no regeneration described (section 2, properties 4 and 5) | DPO only (section 2, property 6) | fixed for the whole run, initialized from an instruction-tuned model (section 2, property 6) |
+| PubSwap (`nayak2026pubswap`) | math and medical (rows R and PS below) | correctness of the client's own responses on query-verifiable answer pairs (row PS.1) | -- (GRPO groups, row PS.2) | GRPO (row R, row PS.2) | -- as a preference reference; the GRPO runs carry a KL loss with coefficient 0.0001 (row PS.3) |
+| Fed-GRPO (`guo2026fedgrpo`) | math and code (row S) | binary correctness reward (row FG.1) | -- (GRPO groups, row FG.2) | GRPO (row S, row FG.2) | -- as a preference reference; the objective has a KL term to a reference policy, with coefficient 0 in the experiments (row FG.3) |
+| Fed-SE (`chen2025fedse`) | agent environments (row AI.3 of `02_related_rows.md`) | task success of the client's own trajectories (row AI.1) | -- (failed trajectories discarded, row AI.1) | maximum likelihood on successful trajectories (row AI.1) | -- (no preference term, row AI.1) |
+| FedExec-SQL | Text-to-SQL | gold SQL in warm-up; execution labels computed at the client against the gold result in preference rounds (outline 3.3.2, 3.5.1) | samples of the round's global model, rebuilt each preference round (outline 3.6.1, 3.6.2) | FedAvg SFT warm-up, then DPO term plus NLL term (outline 3.3.2, 3.7.2) | the round's global model (outline 3.7.1) |
+
+Rows added for the two GRPO cells (read 2026-12-11).
+
+PubSwap: arXiv 2604.12160v1, PDF, https://arxiv.org/abs/2604.12160v1, Secs. 3.1 to 3.4 and Table 9 read on 2026-12-11.
+
+| Statement | What the paper says | Quotation | Locator |
+|---|---|---|---|
+| PS.1 Client supervision | A client holds questions with answers that can be checked; the Balanced rule speaks of correct and incorrect answers, so the reward is the correctness of a response. The reward function itself is written only as r(x, y). | (1) "The local dataset at each client n ∈ [N] consists of query-verifiable answer pairs" (2) "under Balanced, a local answer is replaced by a global correct answer only when the local answer is incorrect." | (1) Sec. 3.2, p. 4. (2) Sec. 3.4, p. 6. |
+| PS.2 Objective, pairs | GRPO: group-normalized advantage of K responses to one prompt and the clipped surrogate (Eqs. 1 and 2); no preference pairs. | "the advantage is computed as A_k(x, y_k) := (r(x, y_k) − r̄(x)) / σ(x)" | Sec. 3.1, Eqs. (1) and (2), p. 4. |
+| PS.3 Reference model | Eq. (2) has no KL term, but the configuration tables of the runs list a KL loss coefficient of 0.0001 (the reference model of that loss is not named in the sections read). | "KL loss coefficient 0.0001" | Table 9 (Qwen3-1.7B), p. 21; the same value in the other configuration tables of the appendix. |
+
+Fed-GRPO: arXiv 2610.11502v1, PDF, https://arxiv.org/abs/2610.11502v1, Sec. 2 (preliminary on GRPO), Sec. 6.1 and the training details of the appendix read on 2026-12-11.
+
+| Statement | What the paper says | Quotation | Locator |
+|---|---|---|---|
+| FG.1 Client supervision | Binary correctness reward; in the appendix, a binary accuracy reward on the extracted answer. | (1) "under GRPO with a binary correctness reward" (2) "The reward function is a binary accuracy reward that checks whether the extracted" | (1) Sec. 6.1, p. 8. (2) Appendix, training details, p. 19. |
+| FG.2 Objective, pairs | GRPO on groups of rollouts with group-normalized rewards; no preference pairs. | "optimizes the policy πθ by maximizing the following objective" | Sec. 2, Eq. (1), p. 3. |
+| FG.3 Reference model | Eq. (1) includes β D_KL(πθ ∥ πref); the experiments set the KL coefficient to 0. | (1) "β controls the KL penalty strength" (2) "KL coefficient βKL = 0" | (1) Sec. 2, p. 3. (2) Appendix, training details, p. 19. |
+
+Points for the editor (2026-12-11):
+
+- Every cell of the six rows has a fact row. The FedExec-SQL row rests on the method as the outline states it, not on a fact row.
+- The column "Reference model" reads as the reference of a preference term (the caption of the earlier Table 1 said "preference reference model"). Under that reading "--" holds for PubSwap and Fed-GRPO. If the caption says only "reference model", a reader of PubSwap's configuration finds a KL loss (coefficient 0.0001) against a reference, so the caption should keep "preference" or the PubSwap cell should name its KL term.
+- Zhang et al.: "supervised" is our reading of training on gold (question, SQL) pairs; the paper does not name the loss. The cell says "supervised", not "cross-entropy" or "NLL".

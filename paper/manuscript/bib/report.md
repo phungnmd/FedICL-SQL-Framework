@@ -6,6 +6,13 @@ of `LITERATURE.md`, `DPO_RESEARCH.md`, `JOURNAL_BAR.md` and
 Four were added on 2026-12-05 for Section 2 of version 2 (RAT-SQL,
 PICARD, execution-guided decoding, InstructGPT), each from its arXiv
 record and, where one exists, its Crossref or proceedings record.
+One was added on 2026-12-11 for the self-correction sentence of 2.2.1
+in the new outline (Self-Debugging, `chen2024selfdebug`), from its
+ICLR 2024 proceedings page, its ML Anthology record and its arXiv
+record; the same day the DOIs of DIN-SQL, DAIL-SQL and InstructGPT
+were checked again against Crossref, and the arXiv records of
+execution-guided decoding, DIN-SQL, DAIL-SQL and InstructGPT against
+the arXiv API (no difference found).
 
 ## 1. Verification
 
@@ -56,6 +63,7 @@ What each paper did, as the project's notes record it.
 | 2.2 | ouyang2022instructgpt | RLHF: SFT, reward model from rankings, PPO with a KL penalty to the SFT policy; the PPO-ptx likelihood term is on pretraining text |
 | 2.2, 5.3 | miao2024aligning | DPO on the model's own samples beats SFT on correct samples; pairs from another model end below the start (Table 1) |
 | 2.2, 3.7 | lanchantin2025bridging | semi-online DPO (sampler synchronised every s steps); Math500 offline 53.7, s = 100 58.9, online 58.7 (Table 1) |
+| 2.2 (new outline 2.2.1) | chen2024selfdebug | Self-Debugging: few-shot prompting in which the model executes its predicted SQL query, explains it with the returned table and judges its correctness, then fixes it; no training; Spider dev with Codex 81.3 to 84.1 (Table 2) |
 | 2.2 | ni2023lever, shi2022mbrexec, wang2018egd | execution at inference: a learned verifier, Spider dev 75.3 to 81.9 (LEVER, Table 2); MBR over execution results of Codex samples (on Spider, picking the most likely executable query does better, Fig. 5); execution-guided decoding drops candidates with errors or empty results, WikiSQL Coarse2Fine 78.4 to 83.8 |
 | 2.3, 3, 4.4 | mcmahan2017fedavg | FedAvg |
 | 2.3, 4.5 | hu2022lora | LoRA |
@@ -88,7 +96,7 @@ A sentence about a cited paper is limited to what was read.
 | Read | Keys |
 |---|---|
 | In full | wang2018egd, scholak2021picard, tao2024codelutra (figures not read), li2024codes, li2025omnisql, ye2024openfedllm, kuang2024fsllm, tritto2026gradesql, pang2024irpo, ye2024fedllmbench, liu2025cotdpo (Spider appendix not read), yang2024sense, sheng2025slmsql, zhong2020testsuite, zhang2023fl4sp, zhong2024kid, prasad2025scpo, wu2025fedbiscuit, zhai2025excot, yao2026arctic, papicchio2025think2sql, pourreza2025reasoningsql, nayak2026pubswap, guo2026fedgrpo |
-| In part | wang2020ratsql (sections 1 to 5.2), li2023resdsql (pages 1 to 6), pourreza2023dinsql (sections 1 to 6, appendix A.6), shi2022mbrexec (sections 1 to 5, appendix A), ouyang2022instructgpt (sections 1, 3.1, 3.5, 4.2, appendix C.4), zhang2025codedpo (sections 1 to 6, appendices A to F, I), rafailov2023dpo (the passage on the reference model), gao2024dailsql (section 3.1), gao2025flowertune (sections 2 to 4.3, Tables 1, 2, 7, 8), zhang2025spftsql (sections 3 and 4, Table 1, appendix A.3 and A.4), zhang2025exesql (section 3.4, appendix A.3 and A.4, Table 9), ni2023lever (sections 2 to 4, Table 2), wu2026fedsurvey (the benchmark section and table), lanchantin2025bridging (Table 1, abstract), miao2024aligning (Table 1), hui2024qwen25coder (section 7.4), chang2023prompt (sections 3 to 5, appendix A.1) |
+| In part | wang2020ratsql (sections 1 to 5.2), li2023resdsql (pages 1 to 6), pourreza2023dinsql (sections 1 to 6, appendix A.6), shi2022mbrexec (sections 1 to 5, appendix A), ouyang2022instructgpt (sections 1, 3.1, 3.5, 4.2, appendix C.4), zhang2025codedpo (sections 1 to 6, appendices A to F, I), rafailov2023dpo (the passage on the reference model), gao2024dailsql (sections 1, 3.1 and 3.3; re-read 2026-12-11), chen2024selfdebug (abstract, sections 1, 4.1, 5.1, Tables 1 and 2), gao2025flowertune (sections 2 to 4.3, Tables 1, 2, 7, 8), zhang2025spftsql (sections 3 and 4, Table 1, appendix A.3 and A.4), zhang2025exesql (section 3.4, appendix A.3 and A.4, Table 9), ni2023lever (sections 2 to 4, Table 2), wu2026fedsurvey (the benchmark section and table), lanchantin2025bridging (Table 1, abstract), miao2024aligning (Table 1), hui2024qwen25coder (section 7.4), chang2023prompt (sections 3 to 5, appendix A.1) |
 | Abstract | yi2025sktsql, xu2024kgrfl |
 | Not read (cited as the source of a dataset, model, method or test) | mcmahan2017fedavg, hu2022lora, loshchilov2019adamw, li2023bird, zhang2024fedit, kwon2023vllm, mcnemar1947note, dietterich1998tests, holm1979simple, deng2021realistic, yu2018spider, gan2021spidersyn, gan2021spiderdk, li2020fedprox, hsu2019noniid, guo2024deepseekcoder |
 
