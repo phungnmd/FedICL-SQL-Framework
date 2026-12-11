@@ -142,6 +142,15 @@ response to reviewers, not for writing.
 - The discussion says why the findings hold, where they apply, and ends
   with the scope paragraph. The conclusion says what the work shows and
   what is left. Neither repeats the numbers of the results.
+- Length follows the model papers, as a habit and not as a quota
+  (owner, 2026-12-11; `AGENTS.md`, Writing). Asked before a section is
+  written or grows: how much do the model papers tell for a question of
+  this kind (about five analyses in a whole experiment section, where
+  ours told 22 with nine floats and ran to 26 pages); does the
+  paragraph say something its float does not; is this already said
+  elsewhere. A step of the outline is content, not a paragraph: one
+  paragraph may carry several steps. When an argument needs one more
+  paragraph or float, it is written.
 - A point is made once, in the place that owns it: prior work is cited
   once where the reader meets it; a claim the results support carries no
   qualifier; no sentence answers an objection the text has not raised (a

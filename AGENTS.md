@@ -287,11 +287,19 @@ deviate.
   ours came from) is provenance: true, kept in the notes, not printed. A review lists every such sentence and
   sorts it; a rule or an earlier decision that asks for one of them
   is checked by the same test before it is followed.
-- When detail leaves the paper (a cut, a move to the repository), the
-  paper still gives what the journal asks of a setup and what a reader
-  needs to repeat the work: the run parameters with their values, how
-  a label, a split or a rating is made, what each row and mark of a
-  float is. A cut is checked against this before it is committed.
+- Length (owner, 2026-12-11): the paper is about as long as the
+  published papers beside it (the model papers of
+  `paper/notes/WRITING_PLAN.md`, section 3), and gets there by choosing,
+  not by squeezing. A research question gets the evidence it needs, not
+  everything that was measured; a results paragraph states its finding
+  with the one or two numbers it rests on and leaves the cells to the
+  float; a thing is said in one place; a setup is told at the length
+  those papers give it. This is a way of working, not a limit: there is
+  no quota of pages, paragraphs or floats, and what an argument needs
+  is written. What leaves goes to the extended results, and the paper
+  still gives the run parameters with their values, how a label, a
+  split or a metric is made, and what each row and mark of a float is;
+  a cut is checked against this before it is committed.
 - The text carries nothing of the lab (no note, date, decision, claim
   number, lab word, or account of how a value was chosen) and uses the
   terms and the notation table of `TERMS.md`; a new symbol enters the
