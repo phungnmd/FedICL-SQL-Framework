@@ -10,9 +10,8 @@ candidate outputs into comparisons the model can learn from.
 \subsection{Natural Language to SQL Generation}\label{sec:rel-t2s}
 
 %% P 2.1.1
-Spider and BIRD provide cross-domain benchmarks for
-Text-to-SQL~\cite{yu2018spider,li2023bird}. Parsing a question against a
-new schema requires linking its terms to the relevant tables and columns.
+Parsing a question against a new schema in Spider or BIRD requires
+linking its terms to the relevant tables and columns.
 RAT-SQL represents these links with relation-aware self-attention that
 encodes the question and schema together~\cite{wang2020ratsql}.
 RESDSQL separates schema linking from SQL skeleton generation, ranking
@@ -25,7 +24,7 @@ which decomposes the task into prompted stages~\cite{pourreza2023dinsql},
 and DAIL-SQL, which selects and organizes example question-query pairs
 in the prompt~\cite{gao2024dailsql}.
 For model adaptation, CodeS continues pretraining open code models on a
-SQL-focused corpus before supervised fine-tuning (SFT)~\cite{li2024codes}, and OmniSQL
+SQL-focused corpus before SFT~\cite{li2024codes}, and OmniSQL
 fine-tunes open models on synthetic and benchmark
 examples~\cite{li2025omnisql}. SLM-SQL adapts small language models using
 reinforcement learning with an execution reward~\cite{sheng2025slmsql}.
@@ -51,17 +50,18 @@ relative policy optimization (GRPO), Think2SQL combines execution scores
 that can give partial credit with format rewards~\cite{papicchio2025think2sql}.
 Arctic-Text2SQL-R1 rewards result matches and gives partial credit for
 syntactically valid, executable SQL~\cite{yao2026arctic}, while Reasoning-SQL
-combines execution accuracy with rewards for properties such as format
+rewards matching execution results, among other properties such as format
 and schema linking~\cite{pourreza2025reasoningsql}. ExeSQL combines
 iterative query generation, execution-based filtering, and preference
-training for SQL dialects beyond SQLite~\cite{zhang2025exesql}. The
-GRPO studies train centrally on pooled question sets with access to the
-databases used to score candidates.
+training for SQL dialects beyond SQLite~\cite{zhang2025exesql}. Each of
+these GRPO studies trains a model on benchmark training data and executes
+candidates on the training databases to compute rewards. None considers
+training data held by separate parties.
 
 \subsection{Federated Learning for Language Models}\label{sec:rel-fed}
 
 %% P 2.3.1
-Federated averaging (FedAvg) combines local model updates in proportion
+FedAvg combines local model updates in proportion
 to the number of training examples at each client~\cite{mcmahan2017fedavg}.
 Client label distributions can differ. Dirichlet partitioning simulates
 departures from independent and identically distributed (IID) data by
@@ -78,8 +78,8 @@ Jiang et al.\ survey federated learning with LLMs, covering system
 architectures, strategies for data heterogeneity, and federated
 retrieval-augmented generation~\cite{jiang2026fedllmsurvey}.
 Parameter-efficient fine-tuning
-limits the trainable part of a model. With low-rank adaptation
-(LoRA)~\cite{hu2022lora}, OpenFedLLM trains and exchanges only adapter
+limits the trainable part of a model. With LoRA~\cite{hu2022lora},
+OpenFedLLM trains and exchanges only adapter
 parameters~\cite{ye2024openfedllm}. In LESFT, clients and the server
 hold different layers of small Qwen2.5 models and train LoRA adapters
 on both sides of the split~\cite{huang2026lesft}.
@@ -98,19 +98,19 @@ InstructGPT uses reinforcement learning from human feedback (RLHF) by
 fine-tuning on demonstrations, learning a reward model from human response
 rankings, and optimizing the language model with proximal policy
 optimization (PPO) and a penalty for diverging from the supervised
-model~\cite{ouyang2022instructgpt}. Direct preference optimization (DPO)
+model~\cite{ouyang2022instructgpt}. DPO
 replaces reward-model fitting with an objective on paired responses
 that compares their relative likelihood under the trainable model and
 a reference model~\cite{rafailov2023dpo}.
 
 %% P 2.4.2
 A preference dataset can change with the model that generates its
-responses. Lanchantin et al.\ study DPO with pairs regenerated from the
+responses. Lanchantin et al.\ study DPO with pairs rebuilt from the
 current model at intervals or after each update~\cite{lanchantin2025bridging}.
 In iterative reasoning preference optimization, Pang et al.\ draw new
 solutions in each iteration and pair them by final-answer correctness.
 They use the previous iteration's model as the reference and add a
-length-normalized negative log-likelihood (NLL) term on preferred
+length-normalized NLL term on preferred
 responses to the DPO objective~\cite{pang2024irpo}.
 
 %% P 2.4.3
@@ -155,7 +155,7 @@ supervision, so clients improve SQL generation through local preference
 optimization within federated training.
 Among the methods in Table~\ref{tab:related}, \method{} alone trains a
 shared Text-to-SQL model on execution labels computed at the clients.
-In each preference round, the model broadcast by the server supplies
+In each preference round, the broadcast model supplies
 the samples from which each client rebuilds its local pairs and serves
 as the shared reference for local preference optimization.
 
@@ -211,9 +211,9 @@ as the shared reference for local preference optimization.
     \method{} &
     Text-to-SQL &
     Gold SQL in warm-up, then local execution labels against the gold result &
-    Rebuilt each round from the broadcast model's samples &
+    Rebuilt each preference round from the broadcast model's samples &
     FedAvg SFT warm-up, then DPO + NLL &
-    Round's global model \\
+    Preference round's broadcast model \\
     \bottomrule
   \end{tabular}
 \end{table}

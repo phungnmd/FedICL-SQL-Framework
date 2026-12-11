@@ -2,10 +2,10 @@
 
 %% P 5.1
 \method{} trains a shared Text-to-SQL model using preference pairs that
-clients construct by executing queries on their own databases. In each
-preference round, clients sample queries from the broadcast model and
-use it as their shared reference for local DPO. At the same number of
-communication rounds, \method{} improves EX over FedAvg SFT by a mean of
+clients construct by executing queries on their own databases. Clients
+rebuild these pairs from samples of each preference round's broadcast
+model and use that model as the shared reference for local DPO. At the same
+number of communication rounds, \method{} improves EX over FedAvg SFT by a mean of
 \fact{seeds.gap.mean} points across training seeds on BIRD dev and by
 \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. Execution-error counts
 fall by about half on both benchmarks, and the EX gain holds across the

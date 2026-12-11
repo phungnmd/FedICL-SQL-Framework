@@ -4,6 +4,42 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 15:00: the paper written new in five sections, one writer session
+
+- One Codex session (thread `01a263d8-7ce4-7b13-b7ef-4f779b3bc95e`)
+  wrote Section 3, 4, 2, 1, 5 and the abstract in turn, then a pass
+  over the whole paper; each section was read here before the next
+  prompt (against the outline, `CLAIMS.md`, the code, the generated
+  floats, then the PDF) and its fixes went with the next prompt, one
+  round each. Paper repository `d44320d` to the commit of this entry.
+- Fixes by section: Section 3, three (a row break in Eq. 11, "labeled"
+  before its definition, "in that round"); Section 4, four (macros
+  for seven settings, the range of the gain by seed that no table
+  carries, the opening of 4.6.2.4, uploads in 4.6.3.3); Section 2,
+  four (the statement of position of 2.5, the place of Table 1, the
+  survey and FedCO sentences); Section 1, one (the second and third
+  gap were not stated); whole paper, five (a cost clause in the
+  abstract, "pooled" in 2.2.2, the centralized SFT sentence of 1.3
+  read as a cited result, abbreviations spelled out in several
+  sections, three verbs for building the pairs again).
+- Generator: setting macros `split.tiers`, `part.clients`,
+  `onesite.epochs`, `prompt.spider_rows` and fact `seeds.extra`; the
+  row name of the method at one site printed without its space.
+- Fact rows (`checks/02_related_rows.md`, `a9aec8a`): Spider, BIRD,
+  FedAvg, NIID-Bench, FedProx, LoRA, one row for OpenFedLLM, and the
+  training setting of seven Text-to-SQL papers read in full: none
+  mentions federated or multi-site training, and none uses "one
+  site" or "centralized" of itself; those words in the paper are
+  ours.
+- State: `make` and `make lint` pass, no undefined reference, overlap
+  at most 1% a section; 58 pending numbers, all of the rows that wait
+  (R6, R12 to R17). 26 pages against 21 planned (Introduction 3,
+  Related Work 3, Methodology 4, Experiments 11, Conclusion under 1,
+  statements and references 4); the layout is phase 4.
+- Open for the owner: 3.3.2 states 4,035 and 2,698 (questions with no
+  correct sample before and after warm-up) as the outline asks, and
+  no table carries them.
+
 ## 2026-12-11, 14:30: preparation for the rewrite read; outline and labels corrected
 
 - Two agents prepared the five-section paper (paper repository,

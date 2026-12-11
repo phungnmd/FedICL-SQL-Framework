@@ -24,7 +24,7 @@ not started.
 |---|---|---|---|
 | 1 | Paper frame | What the paper says: the advisor's research problem and four research questions, four contributions, problem formulation, the 5-section frame and page counts | done |
 | 2 | Line of argument | Each section: goal, the argument steps the reader goes through and what each step uses (float, claim, citation), points that must be kept | done |
-| 3 | Writing each paragraph | The text of each paragraph, written new from its argument step | in progress |
+| 3 | Writing each paragraph | The text of each paragraph, written new from its argument step | awaiting approval |
 | 4 | Laying out the paper | The laid-out paper: figures, tables, equations, CMC format; the four statements and the author block | not started |
 
 What writing new means in phase 3.
@@ -75,12 +75,12 @@ written, written, checked.
 
 | # | Section | Subsections | Floats | v1 | v2 | Status |
 |---|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | page 1 | page 1 | outline |
-| 1 | Introduction | not divided | Fig. 1 | 2 | 2 | outline |
-| 2 | Related Work | 2.1 Natural Language to SQL Generation; 2.2 Execution-Guided Text-to-SQL Learning; 2.3 Federated Learning for Language Models; 2.4 Preference Optimization for Language Models; 2.5 Research Positioning | Table 1 | 2 | 2 | outline |
-| 3 | Methodology | 3.1 Problem Formulation; 3.2 Overall Architecture; 3.3 Federated Model Initialization; 3.4 Client-Side SQL Generation; 3.5 Client-Side SQL Execution and Feedback Evaluation; 3.6 Execution-Based Preference Pair Construction; 3.7 Local Preference Optimization; 3.8 Federated Aggregation of Client Updates; 3.9 Training Algorithm | Fig. 2, Algorithm 1 | 6 | 5.5 | outline |
-| 4 | Experimental Setup and Results | 4.1 Experimental Research Questions; 4.2 Datasets and Federated Data Partitioning; 4.3 Implementation Details; 4.4 Baseline Methods; 4.5 Evaluation Metrics; 4.6 Results; 4.7 Ablation Studies; 4.8 Analysis and Discussion | Table 2 to 8, Fig. 3, Fig. 4 | 7 | 7.5 | outline |
-| 5 | Conclusion | not divided | | page 18 | 0.5 | outline |
+|   | Title, abstract, keywords | | | page 1 | page 1 | written |
+| 1 | Introduction | not divided | Fig. 1 | 2 | 2 | written |
+| 2 | Related Work | 2.1 Natural Language to SQL Generation; 2.2 Execution-Guided Text-to-SQL Learning; 2.3 Federated Learning for Language Models; 2.4 Preference Optimization for Language Models; 2.5 Research Positioning | Table 1 | 2 | 2 | written |
+| 3 | Methodology | 3.1 Problem Formulation; 3.2 Overall Architecture; 3.3 Federated Model Initialization; 3.4 Client-Side SQL Generation; 3.5 Client-Side SQL Execution and Feedback Evaluation; 3.6 Execution-Based Preference Pair Construction; 3.7 Local Preference Optimization; 3.8 Federated Aggregation of Client Updates; 3.9 Training Algorithm | Fig. 2, Algorithm 1 | 6 | 5.5 | written |
+| 4 | Experimental Setup and Results | 4.1 Experimental Research Questions; 4.2 Datasets and Federated Data Partitioning; 4.3 Implementation Details; 4.4 Baseline Methods; 4.5 Evaluation Metrics; 4.6 Results; 4.7 Ablation Studies; 4.8 Analysis and Discussion | Table 2 to 8, Fig. 3, Fig. 4 | 7 | 7.5 | written |
+| 5 | Conclusion | not divided | | page 18 | 0.5 | written |
 |   | Statements, references | | | 4 | 3.5 | outline |
 |   | Total | | | 21 | 21 |  |
 

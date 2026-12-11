@@ -96,8 +96,8 @@ table for Spider.
 %% P 4.3.2
 We adapt the attention and feed-forward projections
 (\setting{lora.modules}) with LoRA rank \setting{lora.r} and scaling
-parameter \setting{lora.alpha}. The server averages the two factors of each
-adapted matrix separately. LoRA dropout is \setting{sft.dropout} during SFT
+parameter \setting{lora.alpha}. The server averages the factors as specified
+in Section~\ref{sec:aggregation}. LoRA dropout is \setting{sft.dropout} during SFT
 and \setting{pref.dropout} in the preference rounds. For the main model the
 training sequence limit is \setting{max_len}. For
 \fact{model.dsc13}-Instruct it is \setting{max_len.deepseek}.
@@ -172,9 +172,9 @@ the settings of \method{}.
 \subsection{Evaluation Metrics}\label{sec:metrics}
 
 %% P 4.5.1
-EX is the percentage of greedy predictions whose executed results match
-those of the gold SQL. BIRD compares result rows as sets, with a joint
-time limit of \setting{timeout.bird} for the prediction and the gold
+For greedy predictions, we report the mean EX indicator defined in
+Section~\ref{sec:formulation} as a percentage. BIRD compares result rows as
+sets, with a joint time limit of \setting{timeout.bird} for the prediction and the gold
 query. Spider compares rows as multisets up to column permutation and
 requires row order to match when the gold query includes
 \texttt{ORDER BY}. Each Spider query has a limit of \setting{timeout.spider}.
@@ -205,7 +205,7 @@ training.
 
 \subsection{Results}\label{sec:results}
 
-\subsubsection{Execution Accuracy Across Benchmarks (RQ1)}\label{sec:main}
+\subsubsection{EX Across Benchmarks (RQ1)}\label{sec:main}
 
 %% P 4.6.1.1
 Execution-guided preference optimization improves EX over FedAvg SFT on
@@ -301,7 +301,8 @@ at \gap{syn}{fedavg}{4}{k2}{4} EX and
   \centering
   \caption{Results with different base models on Spider test (top, EX in \%) and
     with the main model on Spider dev and its variants (bottom, EX and TS in \%).
-    All results use $T$ rounds at seed~\setting{seed}. $\Delta$ gives the score of
+    All results use $T$ rounds at seed~\setting{seed}. The model names omit
+    the \texttt{-Instruct} suffix. $\Delta$ gives the score of
     \method{} minus that of FedAvg SFT in points. The variant without warm-up uses
     preference training from the pretrained model.}
   \label{tab:models}
@@ -390,8 +391,8 @@ pairwise cosines of \fact{agree.bird.k2.r3} on BIRD and
 same warm-up adapter gives values near zero
 (\fact{agree.bird.sft.r3} and \fact{agree.spider.sft.r3}). At the
 preference-round settings, the cosines are \fact{agree.bird.sftp.r3} and
-\fact{agree.spider.sftp.r3} for SFT and \fact{agree.bird.nll.r3} and
-\fact{agree.spider.nll.r3} for the NLL term alone. In the second preference
+\fact{agree.spider.sftp.r3} for FedAvg SFT and \fact{agree.bird.nll.r3} and
+\fact{agree.spider.nll.r3} for \emph{No preference term}. In the second preference
 round of \method{}, the cosines are \fact{agree.bird.k2.r4} and
 \fact{agree.spider.k2.r4} (Table~\ref{tab:cosine}).
 
@@ -472,9 +473,11 @@ same size per client (Fig.~\ref{fig:rounds}).
 
 %% P 4.7.1
 Training on execution-correct samples and adding the preference term each
-raise EX in the controlled comparison. Renewing pairs and the reference
-improves BIRD dev EX, and federated preference training performs close to
-pooled preference training on Spider test (Table~\ref{tab:ablation}).
+raise EX in the controlled comparison. BIRD dev EX also rises when clients
+rebuild pairs in each preference round and use that round's broadcast model
+as the shared reference.
+Federated preference training performs close to preference training at one
+site on Spider test (Table~\ref{tab:ablation}).
 To separate the effects of the local training steps, we hold the
 warm-up adapter and preference-round settings fixed. Continued SFT on
 gold SQL reaches \ex{bird}{fedavgp}{4}\% on BIRD dev and
@@ -499,24 +502,26 @@ samples through the preference term.
     warm-up checkpoint. The first block compares each change to the row above it,
     and preference construction compares each variant with \method{}. In the
     aggregation block, Centralized SFT after \setting{central.epochs} epochs is
-    compared with FedAvg SFT, and preference training at one site or at each client
-    alone is compared with \method{}. The one-site preference rounds start from the
-    shared federated warm-up. Each client training alone starts from its local SFT
-    after \setting{onesite.epochs} epochs, and the row gives the mean across clients with the EX
-    range in parentheses. Except for the stated checkpoints, federated results use
+    compared with FedAvg SFT. \emph{Preference rounds at one site} and
+    \emph{Preference rounds at each client alone} are compared with \method{}.
+    The former starts from the shared federated warm-up. Each client
+    training alone starts from its local SFT after \setting{onesite.epochs}
+    epochs, and the row gives the mean across clients with the EX range in
+    parentheses. Except for the stated checkpoints, federated results use
     $T$ rounds. The final block varies the weights on the same adapters after the
-    first preference round, with pair counts as the reference.}
+    first preference round and reports $\Delta$ relative to weighting by pair counts.}
   \label{tab:ablation}
   \footnotesize
   \input{generated/tab_ablation}
 \end{table}
 
 %% P 4.7.2
-The gains from renewal and from the NLL term add up to the gap between
-\method{} and FedDPO on BIRD dev. Renewing pairs and the reference adds
-\gap{bird}{k2}{4}{fixed}{4} EX points with or without the NLL term.
-Including the NLL term adds \gap{bird}{k2}{4}{nonll}{4} points with
-either fixed or renewed pairs and reference (Table~\ref{tab:ablation}).
+The gain from rebuilding pairs and using each round's broadcast model as
+the shared reference, together with the gain from the NLL term, accounts for the
+gap between \method{} and FedDPO on BIRD dev. The change in pair construction
+and reference adds \gap{bird}{k2}{4}{fixed}{4} EX points with or without
+the NLL term. Including the NLL term adds \gap{bird}{k2}{4}{nonll}{4}
+points under either schedule (Table~\ref{tab:ablation}).
 
 %% P 4.7.2
 Supervised warm-up raises BIRD dev EX by \gap{bird}{k0}{4}{k2}{4}
@@ -527,15 +532,15 @@ the official test suite, TS rises by \tsgap{spiderdev}{k0}{4}{k2}{4} to
 
 %% P 4.7.3
 Federated preference training comes within
-\gap{spider}{k2}{4}{pooled}{4} EX points of pooled preference training
+\gap{spider}{k2}{4}{pooled}{4} EX points of \emph{Preference rounds at one site}
 on Spider test when both use the same federated warm-up. For BIRD dev,
-pooled preference training scores \ex{bird}{pooled}{4}\% EX and
+preference training at one site scores \ex{bird}{pooled}{4}\% EX and
 federated preference training scores \ex{bird}{k2}{4}\%
 (Table~\ref{tab:ablation}).
 
 %% P 4.7.3
-Training each BIRD client separately provides a comparison without
-aggregation. Starting from its own local SFT, each client runs $T-T_w$
+The \emph{Preference rounds at each client alone} comparison omits
+aggregation. Starting from its own local SFT, each BIRD client runs $T-T_w$
 preference rounds. The mean BIRD dev EX is \fact{localk2.bird.mean}\%,
 with a range of \fact{localk2.bird.min}\% to \fact{localk2.bird.max}\%.
 Table~\ref{tab:ablation} places these client models alongside shared
@@ -564,7 +569,7 @@ falls at both steps.
 
 %% P 4.8.2
 The alignment of the updates in the first preference round and the small
-EX gap to pooled preference training on Spider test are consistent with
+EX gap to preference training at one site on Spider test are consistent with
 a common training signal across clients. Although the schemas differ,
 each client learns which outputs reproduce the gold result on its own
 databases.
@@ -575,9 +580,9 @@ each client evaluates samples on the rows it holds. Warm-up makes it
 more likely that a question yields a correct sample. The higher Spider
 TS with warm-up suggests that the initial supervision also helps the
 model produce queries that stay correct as database contents change.
-Once preference training starts, renewing the pairs and reference at
-each round keeps the comparisons tied to the queries and errors of
-the current shared model.
+Clients rebuild pairs and use each preference round's broadcast model as
+the shared reference, keeping the comparisons tied to the queries and
+errors of the current shared model.
 
 %% P 4.8.4
 Execution feedback has also been effective with centralized training.

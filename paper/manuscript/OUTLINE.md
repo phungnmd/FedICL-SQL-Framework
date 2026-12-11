@@ -19,7 +19,7 @@ thái là một trong: xong, chờ duyệt, đang làm, chưa bắt đầu.
 |---|---|---|---|
 | 1 | Khung bài | Bài nói gì: research problem và bốn research question của thầy, bốn contribution, problem formulation, khung 5 section và số trang | xong |
 | 2 | Mạch lập luận | Mỗi section: mục tiêu, các bước lập luận người đọc đi qua và thứ mỗi bước dùng (float, claim, citation), điểm phải giữ | xong |
-| 3 | Viết từng đoạn | Văn của từng đoạn, viết mới theo bước lập luận của nó | đang làm |
+| 3 | Viết từng đoạn | Văn của từng đoạn, viết mới theo bước lập luận của nó | chờ duyệt |
 | 4 | Trình bày bài | Bài đã dàn trang: hình, bảng, phương trình, format của CMC; bốn statement và author block | chưa bắt đầu |
 
 Viết mới nghĩa là gì ở phase 3.
@@ -65,12 +65,12 @@ Trạng thái của một section: dàn ý, đang viết, đã viết, đã chec
 
 | # | Section | Subsections | Floats | v1 | v2 | Trạng thái |
 |---|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | trang 1 | trang 1 | dàn ý |
-| 1 | Introduction | không chia | Fig. 1 | 2 | 2 | dàn ý |
-| 2 | Related Work | 2.1 Natural Language to SQL Generation; 2.2 Execution-Guided Text-to-SQL Learning; 2.3 Federated Learning for Language Models; 2.4 Preference Optimization for Language Models; 2.5 Research Positioning | Table 1 | 2 | 2 | dàn ý |
-| 3 | Methodology | 3.1 Problem Formulation; 3.2 Overall Architecture; 3.3 Federated Model Initialization; 3.4 Client-Side SQL Generation; 3.5 Client-Side SQL Execution and Feedback Evaluation; 3.6 Execution-Based Preference Pair Construction; 3.7 Local Preference Optimization; 3.8 Federated Aggregation of Client Updates; 3.9 Training Algorithm | Fig. 2, Algorithm 1 | 6 | 5.5 | dàn ý |
-| 4 | Experimental Setup and Results | 4.1 Experimental Research Questions; 4.2 Datasets and Federated Data Partitioning; 4.3 Implementation Details; 4.4 Baseline Methods; 4.5 Evaluation Metrics; 4.6 Results; 4.7 Ablation Studies; 4.8 Analysis and Discussion | Table 2 đến 8, Fig. 3, Fig. 4 | 7 | 7.5 | dàn ý |
-| 5 | Conclusion | không chia | | trang 18 | 0.5 | dàn ý |
+|   | Title, abstract, keywords | | | trang 1 | trang 1 | đã viết |
+| 1 | Introduction | không chia | Fig. 1 | 2 | 2 | đã viết |
+| 2 | Related Work | 2.1 Natural Language to SQL Generation; 2.2 Execution-Guided Text-to-SQL Learning; 2.3 Federated Learning for Language Models; 2.4 Preference Optimization for Language Models; 2.5 Research Positioning | Table 1 | 2 | 2 | đã viết |
+| 3 | Methodology | 3.1 Problem Formulation; 3.2 Overall Architecture; 3.3 Federated Model Initialization; 3.4 Client-Side SQL Generation; 3.5 Client-Side SQL Execution and Feedback Evaluation; 3.6 Execution-Based Preference Pair Construction; 3.7 Local Preference Optimization; 3.8 Federated Aggregation of Client Updates; 3.9 Training Algorithm | Fig. 2, Algorithm 1 | 6 | 5.5 | đã viết |
+| 4 | Experimental Setup and Results | 4.1 Experimental Research Questions; 4.2 Datasets and Federated Data Partitioning; 4.3 Implementation Details; 4.4 Baseline Methods; 4.5 Evaluation Metrics; 4.6 Results; 4.7 Ablation Studies; 4.8 Analysis and Discussion | Table 2 đến 8, Fig. 3, Fig. 4 | 7 | 7.5 | đã viết |
+| 5 | Conclusion | không chia | | trang 18 | 0.5 | đã viết |
 |   | Statements, references | | | 4 | 3.5 | dàn ý |
 |   | Tổng | | | 21 | 21 |  |
 

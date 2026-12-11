@@ -21,7 +21,7 @@ a trainable adapter $\theta$.
 
 %% P 3.1.2
 Let $\mathrm{exec}(y,d)$ denote the result of running SQL query $y$ on
-database $d$. For a model output $y$, the execution accuracy (EX) indicator
+database $d$. For a model output $y$, the EX indicator
 $\mathrm{EX}(y,y^\star;d)$ is $1$ if the query extracted from $y$ executes and
 its result matches $\mathrm{exec}(y^\star,d)$ under the benchmark's comparison
 rule. Otherwise, the indicator is $0$. A client uses this same comparison to
@@ -61,13 +61,15 @@ $T_w$ devoted to supervised warm-up. In each subsequent preference round, a
 client samples outputs from the broadcast model, executes queries to label
 those outputs, constructs pairs from the labels, and uses the pairs to train
 its adapter. The client completes sampling and execution before training, so
-it can train on a fixed set of pairs without further database access. The
+it can train on the round's pairs without further database access. The
 server then aggregates the local adapters (Fig.~\ref{fig:overview}).
 
 \begin{figure}[!t]
   \centering
   \includegraphics{figures/fig_method_overview.pdf}
-  \caption{Client training and server aggregation in the warm-up and preference rounds of \method{}.}
+  \caption{Client training and server aggregation in the warm-up and preference
+    rounds of \method{}. The global model is identified by its broadcast
+    adapter $\theta^{t-1}$.}
   \label{fig:overview}
 \end{figure}
 
@@ -81,7 +83,7 @@ draws \setting{pref.samples} samples per question ($N$) and forms
 \subsection{Federated Model Initialization}\label{sec:warmup}
 
 %% P 3.3.1
-Low-rank adaptation (LoRA)~\cite{hu2022lora} represents the change to each
+LoRA~\cite{hu2022lora} represents the change to each
 selected linear weight matrix as a scaled product of two trainable low-rank
 factors. The pretrained weights stay frozen, and the adapter collects the
 factors themselves. We construct one initial adapter, $\theta^0$, for all
@@ -102,13 +104,13 @@ model, compared with \fact{warmup.bird.k2.no_correct} after
 \setting{rounds.warmup} warm-up rounds.
 
 %% P 3.3.2
-For these $T_w$ rounds, we use supervised fine-tuning (SFT) with federated
-averaging (FedAvg)~\cite{mcmahan2017fedavg}. Each client starts from the
-broadcast adapter and trains on its gold SQL queries. The server combines the
+For these $T_w$ rounds, we use FedAvg SFT~\cite{mcmahan2017fedavg}.
+Each client starts from the broadcast adapter and trains on its gold SQL
+queries. The server combines the
 trained adapters using the question counts, as specified in
 Section~\ref{sec:aggregation}. Let $\pi_\theta(y\mid x)$ be the conditional
 probability of the output sequence $y$ and $\lvert y\rvert$ its length in
-tokens. Client $k$ takes the negative log-likelihood (NLL) of each gold query,
+tokens. Client $k$ takes the NLL of each gold query,
 divides it by the query's token length, and averages over its questions. This
 gives the local loss $\mathcal{L}_k^{\mathrm{SFT}}(\theta)$ used in
 Eq.~\eqref{eq:round-obj} during warm-up.
@@ -207,19 +209,20 @@ output in any pair.
 \end{equation}
 
 %% P 3.6.2
-Each preference round builds its pairs by sampling every local question again
-from the new broadcast model. A question that yielded no pair in the preceding
-round can therefore qualify as the global model changes. Rebuilding the pairs
+In each preference round, clients sample outputs for every local question
+from that round's broadcast model and rebuild their pairs from those samples.
+A question that yielded no pair in the preceding round can therefore qualify
+as the global model changes. Rebuilding the pairs
 uses the adapter that the server already broadcasts at the start of the round.
 
 \subsection{Local Preference Optimization}\label{sec:objective}
 
 %% P 3.7.1
-Direct preference optimization (DPO)~\cite{rafailov2023dpo} compares the
+DPO~\cite{rafailov2023dpo} compares the
 relative likelihood of the preferred and rejected outputs under the trainable
 model $\pi_\theta$ with their relative likelihood under a reference model
-$\pi_{\mathrm{ref}}$. We use the broadcast model as the common reference for
-all clients in a preference round. Each client initializes its trainable
+$\pi_{\mathrm{ref}}$. Each preference round uses that round's broadcast model
+as the shared reference. Each client initializes its trainable
 adapter at $\theta^{t-1}$ and holds $\pi_{\mathrm{ref}}=\pi_{\theta^{t-1}}$
 fixed while training. Thus the same global model supplies the samples and sets
 the point of comparison for the local updates. With a scale $\beta$ and the
@@ -301,10 +304,10 @@ pairs.
 
 %% P 3.9.1
 Algorithm~\ref{alg:method} starts from the shared initial adapter and uses the
-warm-up aggregate to open the first preference round. Each subsequent
-broadcast supplies both the model for drawing fresh outputs and the reference
-for training on the resulting pairs. The final server aggregate is the trained
-adapter.
+warm-up aggregate to open the first preference round. Each preference round
+uses its broadcast model for sampling in Eq.~\eqref{eq:sample} and as the
+shared reference in Eq.~\eqref{eq:dpo}. The final server aggregate is the
+trained adapter.
 
 \begin{algorithm}[!htbp]
   \caption{Federated training in \method{}.}\label{alg:method}

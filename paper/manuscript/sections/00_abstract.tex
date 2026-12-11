@@ -8,9 +8,10 @@ query returns the same result as the gold query. We present \method{},
 which uses these checks to construct local preference pairs. After warm-up
 with federated averaging (FedAvg) SFT, each client samples queries from
 the broadcast global model at the start of each preference round. The
-client executes the queries locally and pairs correct and incorrect samples
-for the same question. It trains with direct preference optimization (DPO),
-using the broadcast model as the shared reference, and a term that
+client executes the queries locally and rebuilds its preference pairs
+from correct and incorrect samples of the same question. It trains with
+direct preference optimization (DPO), using that round's broadcast model
+as the shared reference, and a term that
 increases the likelihood of correct samples. The server averages the
 clients' low-rank adaptation (LoRA) adapters. At the same number of
 communication rounds, \method{} improves execution accuracy (EX) over
@@ -22,7 +23,6 @@ Grounded in Text-to-SQL (BIRD), averaged across training seeds, and by
 } points on Spider test. Execution-error
 counts fall by about half on both benchmarks, and EX also exceeds that
 of centralized SFT on pooled data. The gain over FedAvg SFT holds
-across the measured client partitions and client counts. Preference
-rounds add local computation for generation and execution while keeping
-the same upload as FedAvg SFT, a LoRA adapter and a count per updating client.
+across the measured client partitions and client counts. Each updating
+client uploads one LoRA adapter and one count per round, the same as FedAvg SFT.
 The adapter occupies a small fraction of the full model's size in bytes.
