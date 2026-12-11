@@ -145,8 +145,8 @@ missing evidence is named and run, and the question is not rewritten.
 | RQ | Question | Answered in | Claims | Still pending |
 |---|---|---|---|---|
 | RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 4.6.1; Table 2, Fig. 3, Table 3 | A1 to A6, C1, D1, D2, D4 | none |
-| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | none; R8 and R11 are read, no row of the method is above its line; R9 proposed to stop, awaiting the owner (`paper/notes/RQ2_HETEROGENEITY.md`, `LAB_LOG.md` 2026-12-11) |
-| RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 4.6.3; Table 7, Fig. 4 | E1, E2, E3, E4 | R10 is read; how 4.6.3.2 states the computation result awaits the owner (section 6) |
+| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | none |
+| RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 4.6.3; Table 7, Fig. 4 | E1, E2, E3, E4 | none (the macros for the numbers of 4.6.3.2 are not generated yet) |
 | RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 8 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R6 |
 
 New claims of this rewrite (D6, E3, E4, B11) and claims whose scope
@@ -296,9 +296,10 @@ federated SFT does not use.
   local preference learning (DPO term on pairs and NLL term on correct
   samples, credited by citation), after FedAvg SFT warm-up because a
   question needs a correct sample before it has a pair; the global model
-  improves under non-IID client distributions; communication and
-  computation reduced through parameter-efficient fine-tuning (a client
-  trains and sends only one LoRA adapter). Uses: `tao2024codelutra`,
+  improves under non-IID client distributions; communication and the
+  memory needed to train at a client are reduced through
+  parameter-efficient fine-tuning (a client trains and sends only one
+  LoRA adapter). Uses: `tao2024codelutra`,
   `pang2024irpo`, `hu2022lora`.
 - 1.7 Contributions. Four bullets with bold labels, following the
   advisor's four contributions, no pointer to sections:
@@ -335,9 +336,10 @@ Must keep:
 - Client heterogeneity is a challenge of the setting that RQ2 measures;
   the paper claims no separate mechanism that handles it and does not
   write that the method overcomes non-IID.
-- The fifth objective is about parameter-efficient fine-tuning; no
-  sentence writes that the method reduces computation compared with
-  FedAvg SFT.
+- The fifth objective is about parameter-efficient fine-tuning and the
+  reduction in communication and memory; no sentence writes that LoRA
+  reduces training time, or that the method reduces computation
+  compared with FedAvg SFT (section 7).
 - No gap about naive aggregation (section 7).
 - CodeLutra is cited (by number) only in 1.5 and in the DPO term plus NLL
   term clause of 1.6; no sentence calls a prior paper "closest", or
@@ -688,8 +690,9 @@ answers RQ4, 4.8 interprets.
   across the tested comparisons. Uses: `mcnemar1947note`,
   `holm1979simple`.
 - 4.5.3 Cost. Communication: bytes one client uploads per round.
-  Computation: GPU time of sampling and training, labeling time on CPU,
-  peak VRAM during training.
+  Computation: number of trained parameters, training time and peak
+  allocated GPU memory during training; GPU time of sampling and
+  training, labeling time on CPU.
 
 RQ1 (4.6.1). Does execution-guided preference optimization improve
 Text-to-SQL generation performance compared with conventional federated
@@ -731,11 +734,14 @@ hold heterogeneous, non-IID database distributions?
   on all four BIRD train partitions (IID; α = 0.5 with 5 and 10 clients;
   α = 0.1 with 5 clients), by 4.57 to 6.19 EX points on BIRD dev, and
   above centralized SFT in every partition. Uses: Table 4; D3.
-- 4.6.2.2 Skew and client count. Difficulty skew does not lower FedAvg
-  SFT (IID 42.50, α = 0.1 42.57); what lowers both methods is the number
-  of clients (5 to 10 clients at α = 0.5: FedAvg SFT 44.65 down to 41.46,
-  method 49.22 down to 46.74), while the gain holds (5.28). Uses: Table
-  4; D3, D6.
+- 4.6.2.2 Skew and client count. The gain holds as the skew grows and as
+  the number of clients grows: at the same 5 clients, the EX of both
+  methods is nearly the same at IID and at α = 0.1 (FedAvg SFT 42.50 and
+  42.57; method 48.37 and 48.76); at α = 0.5, going from 5 to 10 clients
+  the method stays 5.28 points above FedAvg SFT (FedAvg SFT 44.65 and
+  41.46, method 49.22 and 46.74). The text states the values of Table 4
+  and gives no cause for the lower level at 10 clients. Uses: Table 4;
+  D3, D6.
 - 4.6.2.3 By client, with Table 5. No client training alone reaches the
   level of the shared model (local SFT 34.16 to 39.50 on BIRD dev). At
   every client of the two main partitions, the share of correct samples
@@ -760,15 +766,18 @@ reduced through LoRA-based federated preference optimization?
   of FedAvg SFT in both kinds of round; samples, labels and pairs do not
   leave the client. Uses: Table 7; E1.
 - 4.6.3.2 Computation of LoRA versus full fine-tuning, with Table 7.
-  Measured on Qwen2.5-Coder-0.5B-Instruct, one client, one SFT round and
-  one preference round, LoRA and full fine-tuning in the same setting:
-  training time, peak VRAM, number of trained parameters. R10 is measured
-  (`LAB_LOG.md`, 2026-12-11): 8.80 million trained parameters versus
-  494.03 million, upload 35.2 MB versus 988.1 MB, peak allocated VRAM
-  3.27 versus 6.16 GiB (SFT) and 5.29 versus 8.16 GiB (preference); the
-  training time of LoRA is longer (2,170.0 versus 1,338.7 seconds;
-  1,172.9 versus 781.0 seconds). How to state it awaits the owner
-  (section 6); the numbers have no macro yet. Uses: Table 7; E4.
+  Measured on Qwen2.5-Coder-0.5B-Instruct, one client of Spider train,
+  one SFT round and one preference round, LoRA and full fine-tuning in
+  the same setting. LoRA trains 8.80 million parameters instead of
+  494.03 million and uploads 35.2 MB instead of 988.1 MB; peak allocated
+  GPU memory during training is 3.27 versus 6.16 GiB in the SFT round and
+  5.29 versus 8.16 GiB in the preference round. Training time is not
+  reduced: 2,170 versus 1,339 seconds in the SFT round, 1,173 versus 781
+  seconds in the preference round, because the forward pass also goes
+  through the adapter. So the reduction of LoRA is in communication and
+  in the memory needed to train, not in training time. The numbers come
+  from the `fullft_cost` record of `fedicl-sql`; macros are not
+  generated yet. Uses: Table 7; E4.
 - 4.6.3.3 Extra computation of the preference round, with Table 7. The
   preference round adds local sampling and labeling; over 4 rounds GPU
   time rises 27% (BIRD) and 12% (Spider) over FedAvg SFT; CPU labeling
@@ -848,12 +857,16 @@ Must keep:
 - RQ2: the paper states that the gain holds across partitions and client
   counts, and the measured cosine values; do not write that the method
   overcomes non-IID, that the agreement explains the EX gain, or that it
-  is a consequence of non-IID (limit of D5). Probes R8 and R11 do not
-  enter the paper unless they give a gain.
+  is a consequence of non-IID (limit of D5); give no cause for the lower
+  level at 10 clients. The server learning-rate and product-space
+  averaging probes do not enter the paper.
 - RQ3: the reduction is that of LoRA versus the full model and full
-  fine-tuning; do not write that the method reduces computation compared
-  with FedAvg SFT. The numbers of 4.6.3.2 are on the 0.5B model and say
-  so.
+  fine-tuning, in communication, number of trained parameters and
+  memory; the training time of LoRA versus full fine-tuning is stated
+  once, at 4.6.3.2, and Table 7 prints it. Do not write that LoRA
+  reduces training time, or that the method reduces computation
+  compared with FedAvg SFT. The numbers of 4.6.3.2 are on the 0.5B model
+  and say so; memory is peak allocated (peak reserved is in the notes).
 - RQ4: Table 8 is arranged by the advisor's three components. The
   one-site comparison is only in 4.7.3 and Table 8; 4.8.2 uses one
   clause. Aggregation weights are stated only for the first preference
@@ -887,9 +900,8 @@ summarize, then the limitations and extensions of the paper.
   with the round's shared reference; at the same number of rounds the EX
   gain over FedAvg SFT is 5.02 (BIRD dev, mean of 3 training seeds) and
   3.49 (Spider test), execution errors drop by about half; the gain holds
-  across partitions and client counts; LoRA keeps upload and client
-  computation at a small fraction of full fine-tuning. Uses: A1, C1, D3,
-  E1.
+  across partitions and client counts; with LoRA, a client trains and
+  uploads a small fraction of the full model. Uses: A1, C1, D3, E1.
 - 5.2 Limitations, one paragraph, following the advisor's points. Needs
   gold SQL for each training question and databases at clients that can
   run queries; the label compares results on one database, so a pair can
@@ -908,8 +920,9 @@ summarize, then the limitations and extensions of the paper.
 Must keep:
 
 - Two EX numbers, no others.
-- Computation: 5.1 speaks of LoRA versus full fine-tuning; 5.2 states
-  the extra cost of the preference round in one clause, no number.
+- Computation: 5.1 speaks of what LoRA trains and uploads versus the
+  full model, not of training time; 5.2 states the extra cost of the
+  preference round in one clause, no number.
 - Limitations and extensions only here, written as prose; no sentence in
   other sections concedes or downplays the results.
 - No claim beyond the limits of `CLAIMS.md`. Privacy means data stays at
@@ -931,7 +944,7 @@ Numbered in order of first mention.
 | Table 4 | four BIRD train partitions on BIRD dev: FedAvg SFT, method, Δ; centralized SFT level | `tab_federated` |
 | Table 5 | by client of the two main partitions: number of train questions, local SFT EX (BIRD), number of pairs in the two preference rounds, share of correct samples and share of samples with an execution error in those two rounds | `tab_clients_main`, plus a local SFT column |
 | Table 6 | mean cosine between client updates, BIRD and Spider: FedAvg SFT, SFT in the preference-round setting, NLL term only, method in the first and second preference rounds | `tab_agreement_main` (generated) |
-| Table 7 | cost: upload bytes per client per round (adapter and full model); LoRA versus full fine-tuning on the 0.5B model (time, peak VRAM, trained parameters); GPU time and labeling time per client over 4 rounds of FedAvg SFT and the method | `tab_cost`, plus two blocks; the full fine-tuning block waits on R10 |
+| Table 7 | cost: upload bytes per client per round (adapter and full model); LoRA versus full fine-tuning on the 0.5B model, one SFT round and one preference round (trained parameters, upload bytes, peak allocated GPU memory, training time); GPU time and labeling time per client over 4 rounds of FedAvg SFT and the method | `tab_cost`, plus two blocks; the full fine-tuning block reads the `fullft_cost` record, not generated yet |
 | Fig. 4 | EX by cumulative client GPU time, BIRD dev and Spider test, FedAvg SFT (to round 5) and the method | new, `tools/charts.py` |
 | Table 8 | ablation on BIRD dev and Spider test after 4 rounds, arranged by three components: execution feedback and preference term (ladder), preference construction, federated aggregation (including the one-site rows and the weights) | `tab_ablation`, rearranged |
 
@@ -945,9 +958,11 @@ submission.
 
 Before writing (work of the main session).
 
-1. `CLAIMS.md`: add D6 (client count lowers both methods, the gain
-   holds), E3 (accuracy by cost), E4 (LoRA versus full fine-tuning;
-   R10 is measured), B11 (execution-label step without preference term
+1. `CLAIMS.md`: add D6 (the gain holds at 10 clients; both methods are
+   lower at 10 clients, one seed, no cause given), E3 (accuracy by
+   cost), E4 (LoRA versus full fine-tuning on the 0.5B model: less
+   communication, fewer trained parameters and less memory, no less
+   training time), B11 (execution-label step without preference term
    versus the SFT control); change the scope of D5, B6 and E1 (now stated
    in the paper, with their existing limits); change the "where stated"
    cells to the new section numbers; its section 2 becomes four
@@ -970,27 +985,6 @@ Waiting on results.
 | # | Goes into | What the reader needs to understand | Waiting on |
 |---|---|---|---|
 | R6 | 4.7.3, BIRD cell of the one-site row (Table 8) | the federated aggregation part of RQ4 on BIRD; all four cells SFT or preference, federated or one site | `bird_pooled_k2` (queued) |
-| R8 | not in the paper yet; decides R9 | whether a server learning rate above 1 recovers the EX lost going to 10 clients | read 2026-12-11: all six rows of the method are below their line (1.5: -0.52 to -0.72; 2: -2.22 to -9.39); FedAvg SFT at 10 clients 41.46 to 42.24 and 43.22 |
-| R11 | not in the paper yet; decided with R8 | whether averaging the product B·A then truncating to rank 16 differs from averaging A and B separately | read 2026-12-11: 45.70, 46.68, 48.63, 41.20 versus 45.76, 46.74, 49.22, 41.46; no difference |
-| R9 | 4.6.2, one row or a small table | if R8 or R11 gives a gain of about 1 point or more: a full line at 10 clients, then a 20-client pair | not queued; R8 and R11 give the method no gain; proposed to stop, awaiting the owner |
-| R10 | 4.6.3.2, full fine-tuning block of Table 7 | how much computation LoRA saves at a client compared with full fine-tuning | read 2026-12-11: upload 28.0 times smaller, 56.2 times fewer trained parameters, lower peak allocated VRAM; training time is not reduced (LoRA takes 1.62 and 1.50 times as long) |
-
-Awaiting the owner's decision (2026-12-11, after reading R8, R10, R11).
-
-1. 4.6.3.2 and E4: LoRA reduces communication and the number of trained
-   parameters, and lowers peak allocated VRAM, but does not reduce
-   training time on the 0.5B model. Proposed: Table 7 prints all four
-   quantities; the text states the reduction in communication and in
-   the trained state, and states that training time is not reduced.
-   This also touches the "Objective 5" row of section 7 and the fifth
-   objective at 1.5, which then speak of communication and memory only.
-2. The FedAvg SFT row at 10 clients with server learning rate 2 (43.22
-   versus 41.46): proposed to stay in the notes, not become a line; the
-   method's gain over that row is 3.52.
-3. R9: proposed to stop.
-4. 4.6.2.2: proposed to put the weight on the gain held at 10 clients;
-   the fall of FedAvg SFT going to 10 clients has one seed and about
-   half of it comes back with a server step (`LAB_LOG.md`, 2026-12-11).
 
 Already available, kept out of the queue: `bird_local_k2` (preference
 rounds run separately at each client on BIRD).
@@ -1004,8 +998,12 @@ Before submission.
    Materials; the repository public at submission.
 
 Not put in the paper (kept in the notes for the rebuttal): the execution
-filter table (`tab_filter`); the sentence on how the number of warm-up
-rounds was chosen; the federated GRPO baseline (dropped on 2026-12-10);
+filter table (`tab_filter`); the rows at server learning rate 1.5 and 2
+and with product-space averaging (probes of 2026-12-11; server learning
+rate 2 raises FedAvg SFT at 10 clients from 41.46 to 43.22, and the
+method stays 3.52 above that row); the peak reserved VRAM of LoRA and
+full fine-tuning; the sentence on how the number of warm-up rounds was
+chosen; the federated GRPO baseline (dropped on 2026-12-10);
 FedPref, FedTOPS, the vision paper on reference reset, FedDePO.
 
 ## 7. Differences from the advisor's outline
@@ -1018,7 +1016,7 @@ with reasons:
 |---|---|---|
 | The phrase "execution environments" in the research problem | drops this phrase | the paper runs only SQLite and every client can run queries; the outline itself places SQL dialect differences in Limitations |
 | Research Gap 4: naive aggregation cannot handle differences in preference distribution across clients | not stated | the measurements do not support it: changing aggregation weights shifts EX by at most 0.20 and 0.52 points; FedProx SFT is 0.19 points above FedAvg SFT; the paper uses FedAvg weighted by pair count |
-| Objective 5 and the closing phrase "improvements in computational efficiency" | taken exactly as worded: the reduction is that of LoRA (parameter-efficient fine-tuning) versus full fine-tuning | the method costs more computation than FedAvg SFT (Table 7), so the paper does not write that the method reduces computation compared with FedAvg SFT |
+| Objective 5 ("reduce communication and computational overhead through parameter-efficient fine-tuning") and the closing phrase "improvements in computational efficiency" | the paper states the reduction of LoRA versus full fine-tuning in communication and in the memory needed to train; it states that training time is not reduced, once, at 4.6.3.2 (owner, 2026-12-11; the advisor to be told) | measured on the 0.5B model: upload 28 times smaller, 56 times fewer trained parameters, peak allocated memory 35 to 47% lower, but LoRA trains 1.5 to 1.6 times as long as full fine-tuning; the method also costs more computation than FedAvg SFT (Table 7) |
 | RQ2: "in handling heterogeneous clients with non-IID database distributions" | changed to "when clients hold heterogeneous, non-IID database distributions" (owner, 2026-12-11; the advisor to be told); answered with what the numbers show: the gain holds across partitions and client counts, client updates point the same way | "handling" implies a part of the method for non-IID data, which the method does not have; the constructed skew does not lower FedAvg SFT, only client count lowers it, and it lowers both methods. The new wording asks whether the framework stays effective when clients differ, as FedAgent's Q2 does ("Is FedAgent robust when clients are heterogeneous?") |
 | Challenges, gaps, objectives, limitations, extensions as lists | written as prose, in the advisor's order; contributions stay a list | the paper is 21 pages; lists are longer without adding content |
 | Extension "Multi-agent SQL generation and verification" | not stated | not tied to any evidence of the paper; the other five extensions are stated |

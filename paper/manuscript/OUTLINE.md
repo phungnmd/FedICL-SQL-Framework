@@ -133,8 +133,8 @@ gọi tên và chạy, câu hỏi không được viết lại.
 | RQ | Câu hỏi | Trả lời ở | Claims | Còn chờ |
 |---|---|---|---|---|
 | RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 4.6.1; Table 2, Fig. 3, Table 3 | A1 đến A6, C1, D1, D2, D4 | không |
-| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | không; R8 và R11 đã đọc, không hàng nào của method cao hơn line của nó; R9 đề xuất dừng, chờ owner (`paper/notes/RQ2_HETEROGENEITY.md`, `LAB_LOG.md` 2026-12-11) |
-| RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 4.6.3; Table 7, Fig. 4 | E1, E2, E3, E4 | R10 đã đọc; cách nêu kết quả computation ở 4.6.3.2 chờ owner (mục 6) |
+| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | không |
+| RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 4.6.3; Table 7, Fig. 4 | E1, E2, E3, E4 | không (macro cho số của 4.6.3.2 chưa sinh) |
 | RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 8 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R6 |
 
 Claim mới của lần viết này (D6, E3, E4, B11) và các claim đổi phạm vi
@@ -274,9 +274,9 @@ dùng.
   learning local (DPO term trên pair và NLL term trên sample correct,
   ghi công bằng citation), sau warm-up FedAvg SFT vì một câu hỏi cần
   một sample correct mới có pair; global model tốt lên dưới phân phối
-  non-IID của client; communication và computation giảm nhờ
-  parameter-efficient fine-tuning (client chỉ train và gửi một LoRA
-  adapter). Dùng: `tao2024codelutra`, `pang2024irpo`, `hu2022lora`.
+  non-IID của client; communication và memory cần để train ở client
+  giảm nhờ parameter-efficient fine-tuning (client chỉ train và gửi
+  một LoRA adapter). Dùng: `tao2024codelutra`, `pang2024irpo`, `hu2022lora`.
 - 1.7 Contributions. Bốn bullet có nhãn đậm, theo bốn contribution của
   thầy, không pointer tới section:
   1. Federated Text-to-SQL framework: các client cùng tối ưu một model
@@ -311,8 +311,9 @@ Phải giữ:
 - Client heterogeneity là challenge của setting mà RQ2 đo; bài không
   claim một cơ chế riêng xử lý nó và không viết rằng method khắc phục
   non-IID.
-- Objective thứ năm nói về parameter-efficient fine-tuning; không câu
-  nào viết rằng method giảm computation so với FedAvg SFT.
+- Objective thứ năm nói về parameter-efficient fine-tuning và mức giảm
+  communication và memory; không câu nào viết rằng LoRA giảm thời gian
+  train, hay rằng method giảm computation so với FedAvg SFT (mục 7).
 - Không có gap về naive aggregation (mục 7).
 - CodeLutra chỉ được cite (bằng số) ở 1.5 và ở vế DPO term cộng NLL
   term của 1.6; không câu nào gọi một bài trước là "closest", hay viết
@@ -638,8 +639,9 @@ con số. 4.6 trả lời RQ1 đến RQ3, 4.7 trả lời RQ4, 4.8 diễn giải
   McNemar test hai phía cho mỗi so sánh chính, Holm correction qua các
   so sánh được test. Dùng: `mcnemar1947note`, `holm1979simple`.
 - 4.5.3 Cost. Communication: số byte một client upload mỗi round.
-  Computation: GPU time của sampling và training, thời gian labeling
-  trên CPU, peak VRAM khi train.
+  Computation: số parameter được train, thời gian train và peak GPU
+  memory allocated khi train; GPU time của sampling và training, thời
+  gian labeling trên CPU.
 
 RQ1 (4.6.1). Does execution-guided preference optimization improve
 Text-to-SQL generation performance compared with conventional federated
@@ -679,11 +681,13 @@ hold heterogeneous, non-IID database distributions?
   trên cả bốn partition của BIRD train (IID; α = 0.5 với 5 và 10
   client; α = 0.1 với 5 client), 4.57 đến 6.19 điểm EX trên BIRD dev,
   và cao hơn centralized SFT ở mọi partition. Dùng: Table 4; D3.
-- 4.6.2.2 Skew và số client. Skew về độ khó không làm FedAvg SFT giảm
-  (IID 42.50, α = 0.1 42.57); thứ làm cả hai method giảm là số client
-  (5 lên 10 client ở α = 0.5: FedAvg SFT 44.65 xuống 41.46, method
-  49.22 xuống 46.74), trong khi gain vẫn giữ (5.28). Dùng: Table 4; D3,
-  D6.
+- 4.6.2.2 Skew và số client. Gain giữ khi skew mạnh lên và khi số
+  client tăng: ở cùng 5 client, EX của cả hai method gần như nhau giữa
+  IID và α = 0.1 (FedAvg SFT 42.50 và 42.57; method 48.37 và 48.76); ở
+  α = 0.5, từ 5 lên 10 client method vẫn hơn FedAvg SFT 5.28 điểm
+  (FedAvg SFT 44.65 và 41.46, method 49.22 và 46.74). Văn nêu các giá
+  trị của Table 4 và không nêu nguyên nhân cho mức thấp hơn ở 10
+  client. Dùng: Table 4; D3, D6.
 - 4.6.2.3 Theo client, với Table 5. Không client nào train một mình đạt
   mức của model chung (local SFT 34.16 đến 39.50 trên BIRD dev). Ở mọi
   client của hai partition chính, tỷ lệ sample correct cao hơn và tỷ lệ
@@ -705,15 +709,17 @@ reduced through LoRA-based federated preference optimization?
   model mỗi lượt upload (2.4%); lượng upload bằng FedAvg SFT ở cả hai
   loại round; sample, label và pair không rời client. Dùng: Table 7; E1.
 - 4.6.3.2 Computation của LoRA so với full fine-tuning, với Table 7. Đo
-  trên Qwen2.5-Coder-0.5B-Instruct, một client, một round SFT và một
-  preference round, LoRA và full fine-tuning trong cùng setting: thời
-  gian train, peak VRAM, số parameter được train. R10 đã đo
-  (`LAB_LOG.md`, 2026-12-11): parameter được train 8.80 triệu so với
-  494.03 triệu, upload 35.2 MB so với 988.1 MB, peak VRAM allocated
-  3.27 so với 6.16 GiB (SFT) và 5.29 so với 8.16 GiB (preference);
-  thời gian train của LoRA dài hơn (2,170.0 so với 1,338.7 giây; 1,172.9
-  so với 781.0 giây). Cách nêu chờ owner (mục 6); số chưa có macro.
-  Dùng: Table 7; E4.
+  trên Qwen2.5-Coder-0.5B-Instruct, một client của Spider train, một
+  round SFT và một preference round, LoRA và full fine-tuning trong
+  cùng setting. LoRA train 8.80 triệu parameter thay vì 494.03 triệu và
+  upload 35.2 MB thay vì 988.1 MB; peak GPU memory allocated khi train
+  là 3.27 so với 6.16 GiB ở round SFT và 5.29 so với 8.16 GiB ở
+  preference round. Thời gian train không giảm: 2,170 so với 1,339
+  giây ở round SFT, 1,173 so với 781 giây ở preference round, vì
+  forward pass đi qua thêm adapter. Vậy mức giảm của LoRA nằm ở
+  communication và ở memory cần để train, không ở thời gian train. Số
+  lấy từ record `fullft_cost` của `fedicl-sql`; macro chưa sinh. Dùng:
+  Table 7; E4.
 - 4.6.3.3 Computation preference round thêm, với Table 7. Preference
   round thêm sampling và labeling local; qua 4 round GPU time tăng 27%
   (BIRD) và 12% (Spider) so với FedAvg SFT; CPU labeling trung bình
@@ -787,10 +793,15 @@ Phải giữ:
 - RQ2: bài nêu gain giữ qua partition và số client, và các giá trị
   cosine đo được; không viết rằng method khắc phục non-IID, rằng độ
   đồng hướng giải thích gain EX, hay rằng nó là hệ quả của non-IID
-  (limit của D5). Probe R8 và R11 không vào bài trừ khi cho gain.
-- RQ3: mức giảm là của LoRA so với full model và full fine-tuning;
-  không viết rằng method giảm computation so với FedAvg SFT. Số của
-  4.6.3.2 là trên model 0.5B và ghi rõ như vậy.
+  (limit của D5); không nêu nguyên nhân cho mức thấp hơn ở 10 client.
+  Probe server learning rate và product-space averaging không vào bài.
+- RQ3: mức giảm là của LoRA so với full model và full fine-tuning, ở
+  communication, số parameter được train và memory; thời gian train
+  của LoRA so với full fine-tuning được nêu một lần, ở 4.6.3.2, và
+  Table 7 in nó. Không viết rằng LoRA giảm thời gian train, hay rằng
+  method giảm computation so với FedAvg SFT. Số của 4.6.3.2 là trên
+  model 0.5B và ghi rõ như vậy; memory là peak allocated (peak reserved
+  ở notes).
 - RQ4: Table 8 xếp theo ba thành phần của thầy. So sánh tại một site
   chỉ ở 4.7.3 và Table 8; 4.8.2 dùng một vế. Trọng số aggregation chỉ
   nêu cho preference round đầu (limit của B6); không claim gain EX cho
@@ -822,9 +833,9 @@ và hướng mở rộng của bài.
   pair từ execution trên database của mình; federated DPO với reference
   chung của round; ở cùng số round gain EX so với FedAvg SFT 5.02 (BIRD
   dev, trung bình 3 training seed) và 3.49 (Spider test), execution
-  error giảm khoảng một nửa; gain giữ qua partition và số client; LoRA
-  giữ upload và computation ở client ở một phần nhỏ của full
-  fine-tuning. Dùng: A1, C1, D3, E1.
+  error giảm khoảng một nửa; gain giữ qua partition và số client; với
+  LoRA, client train và upload một phần nhỏ của full model. Dùng: A1,
+  C1, D3, E1.
 - 5.2 Limitations, một đoạn, theo các ý của thầy. Cần gold SQL cho mỗi
   câu hỏi train và database chạy được query ở client; label so kết quả
   trên một database, nên một pair có thể nhiễu khi query sai khớp gold
@@ -842,8 +853,9 @@ và hướng mở rộng của bài.
 Phải giữ:
 
 - Hai số EX, không số nào khác.
-- Computation: 5.1 nói về LoRA so với full fine-tuning; 5.2 nêu phần
-  thêm của preference round bằng một vế, không số.
+- Computation: 5.1 nói về phần LoRA train và upload so với full model,
+  không nói về thời gian train; 5.2 nêu phần thêm của preference round
+  bằng một vế, không số.
 - Limitations và extensions chỉ ở đây, viết thành văn; không câu nào
   nhượng bộ hay tự hạ kết quả ở các section khác.
 - Không claim nào ngoài limit của `CLAIMS.md`. Privacy là data ở lại
@@ -865,7 +877,7 @@ Phải giữ:
 | Table 4 | bốn partition của BIRD train trên BIRD dev: FedAvg SFT, method, Δ; mức centralized SFT | `tab_federated` |
 | Table 5 | theo client của hai partition chính: số câu hỏi train, EX của local SFT (BIRD), số pair ở hai preference round, tỷ lệ sample correct và tỷ lệ sample có execution error ở hai round đó | `tab_clients_main`, thêm cột local SFT |
 | Table 6 | mean cosine giữa các client update, BIRD và Spider: FedAvg SFT, SFT ở setting của preference round, chỉ NLL term, method ở preference round đầu và thứ hai | `tab_agreement_main` (đã sinh) |
-| Table 7 | cost: byte upload mỗi client mỗi round (adapter và full model); LoRA so với full fine-tuning trên model 0.5B (thời gian, peak VRAM, parameter được train); GPU time và thời gian labeling mỗi client qua 4 round của FedAvg SFT và method | `tab_cost`, thêm hai khối; khối full fine-tuning chờ R10 |
+| Table 7 | cost: byte upload mỗi client mỗi round (adapter và full model); LoRA so với full fine-tuning trên model 0.5B, một round SFT và một preference round (parameter được train, byte upload, peak GPU memory allocated, thời gian train); GPU time và thời gian labeling mỗi client qua 4 round của FedAvg SFT và method | `tab_cost`, thêm hai khối; khối full fine-tuning đọc record `fullft_cost`, chưa sinh |
 | Fig. 4 | EX theo GPU time cộng dồn của client, BIRD dev và Spider test, FedAvg SFT (tới round 5) và method | mới, `tools/charts.py` |
 | Table 8 | ablation trên BIRD dev và Spider test sau 4 round, xếp theo ba thành phần: execution feedback và preference term (bậc thang), preference construction, federated aggregation (kể cả hàng một site và trọng số) | `tab_ablation`, xếp lại |
 
@@ -879,8 +891,11 @@ bản nộp.
 
 Trước khi viết (việc của main session).
 
-1. `CLAIMS.md`: thêm D6 (số client làm cả hai method giảm, gain giữ),
-   E3 (accuracy theo cost), E4 (LoRA so với full fine-tuning; R10 đã đo),
+1. `CLAIMS.md`: thêm D6 (gain giữ ở 10 client; cả hai method thấp hơn
+   ở 10 client, một seed, không nêu nguyên nhân), E3 (accuracy theo
+   cost), E4 (LoRA so với full fine-tuning trên model 0.5B: giảm
+   communication, parameter được train và memory, không giảm thời gian
+   train),
    B11 (bậc execution label không có preference term so với SFT
    control); đổi phạm vi của D5, B6 và E1 (nay nêu trong bài, với limit
    hiện có); đổi các ô "nêu ở đâu" sang số mục mới; mục 2 của nó thành
@@ -901,26 +916,6 @@ Chờ kết quả.
 | # | Vào đâu | Người đọc cần hiểu gì | Chờ |
 |---|---|---|---|
 | R6 | 4.7.3, ô BIRD của hàng một site (Table 8) | vế federated aggregation của RQ4 trên BIRD; đủ bốn ô SFT hay preference, federated hay một site | `bird_pooled_k2` (đã queue) |
-| R8 | chưa vào bài; quyết R9 | server learning rate lớn hơn 1 có lấy lại EX mất khi lên 10 client không | đã đọc 2026-12-11: cả sáu hàng của method đều thấp hơn line (1.5: -0.52 đến -0.72; 2: -2.22 đến -9.39); FedAvg SFT 10 client 41.46 lên 42.24 và 43.22 |
-| R11 | chưa vào bài; quyết cùng R8 | average tích B·A rồi cắt về rank 16 có khác average A và B riêng không | đã đọc 2026-12-11: 45.70, 46.68, 48.63, 41.20 so với 45.76, 46.74, 49.22, 41.46; không khác |
-| R9 | 4.6.2, một hàng hoặc một bảng nhỏ | nếu R8 hoặc R11 cho gain từ khoảng 1 điểm: line đầy đủ ở 10 client, rồi cặp 20 client | chưa queue; R8 và R11 không cho gain cho method; đề xuất dừng, chờ owner |
-| R10 | 4.6.3.2, khối full fine-tuning của Table 7 | LoRA giảm bao nhiêu computation ở client so với full fine-tuning | đã đọc 2026-12-11: upload nhỏ hơn 28.0 lần, parameter được train ít hơn 56.2 lần, peak VRAM allocated thấp hơn; thời gian train không giảm (LoRA dài hơn 1.62 và 1.50 lần) |
-
-Chờ owner quyết (2026-12-11, sau khi đọc R8, R10, R11).
-
-1. 4.6.3.2 và E4: LoRA giảm communication và số parameter được train,
-   giảm peak VRAM allocated, nhưng không giảm thời gian train trên model
-   0.5B. Đề xuất: Table 7 in cả bốn đại lượng; văn nêu mức giảm ở
-   communication và ở phần state được train, và nêu thời gian train
-   không giảm. Kéo theo: hàng "Objective 5" ở mục 7 và objective thứ
-   năm ở 1.5 chỉ nói mức giảm communication và memory.
-2. Hàng FedAvg SFT 10 client với server learning rate 2 (43.22 so với
-   41.46): đề xuất giữ ở notes, không thành line; gain của method so
-   với hàng đó là 3.52.
-3. R9: đề xuất dừng.
-4. 4.6.2.2: đề xuất đặt trọng tâm vào gain giữ ở 10 client; mức giảm
-   của FedAvg SFT khi lên 10 client chỉ có một seed và khoảng một nửa
-   lấy lại được bằng server step (`LAB_LOG.md`, 2026-12-11).
 
 Đã có sẵn, để ngoài queue: `bird_local_k2` (preference round chạy riêng
 ở từng client trên BIRD).
@@ -934,7 +929,11 @@ Trước khi nộp.
    public lúc nộp.
 
 Không đưa vào bài (giữ ở notes cho rebuttal): bảng execution filter
-(`tab_filter`); câu về cách chọn số warm-up round; baseline federated
+(`tab_filter`); các hàng server learning rate 1.5 và 2 và product-space
+averaging (probe 2026-12-11; server learning rate 2 nâng FedAvg SFT ở
+10 client từ 41.46 lên 43.22, method vẫn hơn hàng đó 3.52); peak VRAM
+reserved của LoRA và full fine-tuning; câu về cách chọn số warm-up
+round; baseline federated
 GRPO (bỏ ngày 2026-12-10); FedPref, FedTOPS, vision paper về reference
 reset, FedDePO.
 
@@ -947,7 +946,7 @@ bốn RQ và bốn contribution. Các chỗ khác, kèm lý do:
 |---|---|---|
 | Cụm "execution environments" trong research problem | bỏ cụm này | bài chỉ chạy SQLite và mọi client đều chạy được query; chính outline xếp khác biệt SQL dialect vào Limitations |
 | Research Gap 4: naive aggregation không xử lý được khác biệt preference distribution giữa client | không nêu | số đo không ủng hộ: đổi trọng số aggregation dịch EX tối đa 0.20 và 0.52 điểm; FedProx SFT hơn FedAvg SFT 0.19 điểm; bài dùng FedAvg theo số pair |
-| Objective 5 và câu kết "improvements in computational efficiency" | lấy đúng như lời: mức giảm là của LoRA (parameter-efficient fine-tuning) so với full fine-tuning | method tốn thêm computation so với FedAvg SFT (Table 7), nên bài không viết rằng method giảm computation so với FedAvg SFT |
+| Objective 5 ("reduce communication and computational overhead through parameter-efficient fine-tuning") và câu kết "improvements in computational efficiency" | nêu mức giảm của LoRA so với full fine-tuning ở communication và ở memory cần để train; nêu thời gian train không giảm, một lần, ở 4.6.3.2 (owner, 2026-12-11; cần báo thầy) | đo trên model 0.5B: upload nhỏ hơn 28 lần, parameter được train ít hơn 56 lần, peak memory allocated thấp hơn 35 đến 47%, nhưng LoRA train lâu hơn full fine-tuning 1.5 đến 1.6 lần; method lại tốn thêm computation so với FedAvg SFT (Table 7) |
 | RQ2: "in handling heterogeneous clients with non-IID database distributions" | đổi thành "when clients hold heterogeneous, non-IID database distributions" (owner, 2026-12-11; cần báo thầy); trả lời bằng cái số liệu cho thấy: gain giữ qua partition và số client, client update đồng hướng | "handling" ngụ ý method có một phần xử lý non-IID, mà method không có; skew đã dựng không làm FedAvg SFT giảm, chỉ số client làm giảm, và giảm ở cả hai method. Lời mới hỏi framework có còn hiệu quả khi client không đồng nhất, như Q2 của FedAgent ("Is FedAgent robust when clients are heterogeneous?") |
 | Challenges, gaps, objectives, limitations, extensions dạng list | viết thành văn, đúng thứ tự của thầy; contributions giữ dạng list | bài 21 trang; list dài hơn mà không thêm nội dung |
 | Extension "Multi-agent SQL generation and verification" | không nêu | không nối với bằng chứng nào của bài; năm extension còn lại được nêu |

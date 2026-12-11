@@ -4,6 +4,32 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11: decisions after the probes (owner)
+
+- RQ3: Table 7 prints, for LoRA and full fine-tuning on the 0.5B model,
+  trained parameters, upload bytes, peak allocated GPU memory and
+  training time. The text states the reduction in communication and in
+  the memory needed to train, and says once (4.6.3.2) that training
+  time is not reduced. The advisor's objective 5 ("reduce communication
+  and computational overhead through parameter-efficient fine-tuning")
+  is written as communication and memory; the advisor is to be told,
+  with the reworded RQ2. Peak reserved VRAM stays in the notes.
+- The FedAvg SFT row at 10 clients with server learning rate 2 (43.22)
+  stays in the notes; no line is trained with a server step.
+- R9 is stopped: no 10-client line with a server step, no 20-client
+  pair, no mixed BIRD and Spider federation. The aggregator direction
+  (R8, R11) is closed.
+- 4.6.2.2 puts the weight on the gain held at 10 clients and gives no
+  cause for the lower level of both methods there (one seed; about
+  half of FedAvg SFT's fall comes back with a server step). The
+  agreement step states cosines, not a mechanism (limit of D5).
+- `OUTLINE.md` and `OUTLINE_EN.md` (steps 1.6, 4.5.3, 4.6.2.2, 4.6.3.2,
+  5.1, their "must keep" lines, Table 7, section 7), `AGENTS.md` (the
+  place that owns the training time of LoRA), `RQ2_HETEROGENEITY.md`,
+  `RESEARCH_STATE.md` and `PIPELINE_NEXT.md` changed. Not done: the
+  macros and the Table 7 block for the `fullft_cost` record; claim E4
+  in `CLAIMS.md`.
+
 ## 2026-12-11: the three probes read (`server_lr`, `product_avg`, `fullft_cost`); tests for the RQ2 pairs
 
 All on BIRD dev (1,534 rows) unless said; results on `origin/main` of

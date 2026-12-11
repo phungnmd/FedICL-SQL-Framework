@@ -14,9 +14,10 @@ a server learning rate above 1 lowers the method in all six rows (1.5:
 (41.46 to 42.24 and 43.22); averaging in product space changes no row
 by more than 0.59; full fine-tuning of the 0.5B model uploads 28 times
 the bytes of the LoRA adapter and trains faster than LoRA (0.62 and
-0.67 of its time) at about the same peak reserved VRAM. Open for the
-owner: how 4.6.3.2 states the computation result, and whether the
-FedAvg SFT row with server learning rate 2 stays in the notes.
+0.67 of its time) at about the same peak reserved VRAM. Decided by the
+owner the same day: no line follows from the probes (no server step,
+no 20-client pair, no mixed BIRD and Spider federation); the FedAvg
+SFT row with server learning rate 2 stays in the notes.
 
 `bird_pooled_k2/*` (`26a596c5`), the two preference rounds of `bird_k2`
 with the BIRD clients pooled at one site (`--pooled --n-clients 1` on

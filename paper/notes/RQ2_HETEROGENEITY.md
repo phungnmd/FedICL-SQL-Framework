@@ -89,10 +89,15 @@ Câu trả lời theo dạng FedAgent:
    trong prompt, executor và label chung cho mọi client (lập luận
    mixture của FedAgent, Theorem 1), và start pre-trained (Nguyen,
    Chen, Weller).
-4. Trục làm giảm: số client, ít data hơn mỗi client (Li et al. ICDE
-   2022; RoLoRA). Cả hai method giảm, gain giữ (5.28).
-5. Theo client và cơ chế: local SFT dưới model chung ở mọi client;
-   client update đồng hướng ở preference round đầu (0.31 so với 0.01).
+4. Số client: gain giữ ở 10 client (5.28). Cả hai method thấp hơn ở 10
+   client; bài nêu số của Table 4 và không nêu nguyên nhân (một seed;
+   server step 2 lấy lại khoảng một nửa mức giảm của FedAvg SFT, nên
+   "ít data hơn mỗi client" không phải lời giải thích duy nhất).
+5. Theo client và client update: local SFT dưới model chung ở mọi
+   client; ở preference round đầu cosine giữa client update gần như
+   nhau ở mọi partition (0.27 đến 0.35 qua chín setup, kể cả IID; FedAvg
+   SFT cùng round 0.01). Đây là số đo, không gọi là cơ chế (limit của
+   D5).
 
 Câu trả lời không nói method "handles", "overcomes" hay "is robust to"
 non-IID; nó nêu số.
@@ -123,9 +128,10 @@ Không có hướng nào hứa hẹn thêm một hiệu ứng mới cho method.
   hơn FedAvg (FRLoRA Tables 10 và 11; FedLLM-Bench Table 5). Probe server
   learning rate của mình cùng chiều cho method (cả sáu hàng giảm);
   `product_avg` (R11) đã đọc: 45.70, 46.68, 48.63, 41.20 so với 45.76,
-  46.74, 49.22, 41.46. Hướng R8, R9, R11 dừng ở đây. Một điểm lệch:
-  server step 2 nâng FedAvg SFT ở 10 client 1.76 điểm (một round
-  average lại, step đọc trên BIRD dev); đề xuất giữ ở notes.
+  46.74, 49.22, 41.46. Hướng R8, R9, R11 dừng (owner, 2026-12-11). Một
+  điểm lệch: server step 2 nâng FedAvg SFT ở 10 client 1.76 điểm (một
+  round average lại, step đọc trên BIRD dev); giữ ở notes, không train
+  thành line (owner, 2026-12-11).
 - Skew mạnh hơn trên cùng partition: không. Mọi bài dùng model
   pre-trained cộng LoRA đều thấy phẳng; lời giải thích chung là
   pre-trained init (Nguyen et al. và Chen et al., ICLR 2023; Weller et
@@ -177,7 +183,7 @@ làm. Sửa:
 |---|---|---|
 | Table 4 | Hàng theo thứ tự IID, α 0.5, α 0.1, rồi đường kẻ, α 0.5 với 10 client; giữ hàng centralized SFT làm mốc. Thêm hai cột thành phần client: số câu hỏi mỗi client (IID 1,432 đến 2,712; α 0.5 k5 1,273 đến 2,830; α 0.1 683 đến 3,059; α 0.5 k10 255 đến 1,541) và % câu hard mỗi client (40 đến 43; 34 đến 55; 25 đến 58; 26 đến 53) | Không, `tools/paper_numbers.py` đã sinh |
 | 4.6.2.2, vế skew | FedAvg SFT IID đặt cạnh ba seed của α 0.1; một câu giải thích cite Nguyen, Chen, Weller và FedAgent (có thể đặt ở 4.8) | Không |
-| 4.6.2.2, vế số client | McNemar FedAvg SFT α 0.5 k5 so với k10 significant (p 4.5e-5), nhưng chỉ một seed và khoảng một nửa mức giảm lấy lại được bằng server step 2. Đề xuất: câu đặt trọng tâm vào gain giữ (5.28); mức giảm nêu như số của Table 4, không kèm nguyên nhân | Không |
+| 4.6.2.2, vế số client | McNemar FedAvg SFT α 0.5 k5 so với k10 significant (p 4.5e-5), nhưng chỉ một seed và khoảng một nửa mức giảm lấy lại được bằng server step 2. Câu đặt trọng tâm vào gain giữ (5.28); mức giảm nêu như số của Table 4, không kèm nguyên nhân (đã vào `OUTLINE.md`, 4.6.2.2) | Không |
 | 4.6.2.3, 4.6.2.4 | Giữ như outline. Precedent cho Table 6: cosine giữa client của FedSA-LoRA Fig. 2 | Không |
 
 Việc mở:
@@ -192,5 +198,6 @@ Việc mở:
   đọc full, 2210.08090 chỉ abstract) và caption Fig. 6 lệch với text;
   FedAgent chưa đọc appendix K.3 và venue lấy theo PDF; venue của
   FedLLM-Bench chưa xác nhận; câu trích từ bài MDPI chỉ qua tóm tắt.
-- Owner quyết: dừng R8, R9; federation trộn BIRD và Spider có chạy hay
-  không.
+- Đã quyết (owner, 2026-12-11): dừng R8, R9, R11; không chạy line 10
+  client với server step, cặp 20 client, hay federation trộn BIRD và
+  Spider.
