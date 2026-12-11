@@ -76,6 +76,8 @@ alone (`paper/notes/JOURNAL_BAR.md`).
   contribute. The paper is arranged by them and answers each as it is
   worded; when the evidence does not answer one, the missing evidence is
   named and run, and the question is not reworded to fit the results.
+  One change, by the owner (2026-12-11): RQ2 drops "handling", since
+  the method has no part for non-IID data (`OUTLINE.md`, section 7).
   The rest of the advisor's outline is followed where it is true of
   this work; what is not taken, with the reason, and the exact wording
   of the questions are in `paper/manuscript/OUTLINE.md`, sections 3

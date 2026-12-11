@@ -145,7 +145,7 @@ missing evidence is named and run, and the question is not rewritten.
 | RQ | Question | Answered in | Claims | Still pending |
 |---|---|---|---|---|
 | RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 4.6.1; Table 2, Fig. 3, Table 3 | A1 to A6, C1, D1, D2, D4 | none |
-| RQ2 | How effective is the proposed framework in handling heterogeneous clients with non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | R8, R11; R9 if either gives a result |
+| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | McNemar on existing predictions; R11 (`product_avg`) read, then closed; R8, R9 proposed to stop |
 | RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 4.6.3; Table 7, Fig. 4 | E1, E2, E3, E4 | R10 |
 | RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 8 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R6 |
 
@@ -607,7 +607,7 @@ answers RQ4, 4.8 interprets.
 - 4.0 Lead paragraph. Compare the federated methods on BIRD and Spider at
   the same number of communication rounds; results after T = 4 rounds
   unless a comparison states another round.
-- 4.1.1 Research questions. The advisor's four RQs, verbatim, as a list
+- 4.1.1 Research questions. The advisor's four RQs, worded as in the table of section 3, as a list
   (table in section 3 of this file); each RQ comes with a clause saying
   what measures it.
 - 4.2.1 Datasets. BIRD for all baselines, partitions and ablations;
@@ -724,8 +724,8 @@ SFT?
   under both EX and TS; smallest on Spider dev (2.51 EX, 2.42 TS),
   largest on Spider-Syn (3.87 EX, 3.67 TS). Uses: Table 3; D1, D2, D4.
 
-RQ2 (4.6.2). How effective is the proposed framework in handling
-heterogeneous clients with non-IID database distributions?
+RQ2 (4.6.2). How effective is the proposed framework when clients
+hold heterogeneous, non-IID database distributions?
 
 - 4.6.2.1 Across partitions, with Table 4. The method is above FedAvg SFT
   on all four BIRD train partitions (IID; α = 0.5 with 5 and 10 clients;
@@ -833,7 +833,7 @@ overall performance?
 
 Must keep:
 
-- 4.1 prints the four RQs verbatim; each subsection of 4.6 and 4.7 opens
+- 4.1 prints the four RQs as worded in the table of section 3; each subsection of 4.6 and 4.7 opens
   with the answer to its RQ.
 - Each paragraph opens with the finding, in words. The text states only
   numbers that a table or figure of the paper carries.
@@ -997,7 +997,7 @@ with reasons:
 | The phrase "execution environments" in the research problem | drops this phrase | the paper runs only SQLite and every client can run queries; the outline itself places SQL dialect differences in Limitations |
 | Research Gap 4: naive aggregation cannot handle differences in preference distribution across clients | not stated | the measurements do not support it: changing aggregation weights shifts EX by at most 0.20 and 0.52 points; FedProx SFT is 0.19 points above FedAvg SFT; the paper uses FedAvg weighted by pair count |
 | Objective 5 and the closing phrase "improvements in computational efficiency" | taken exactly as worded: the reduction is that of LoRA (parameter-efficient fine-tuning) versus full fine-tuning | the method costs more computation than FedAvg SFT (Table 7), so the paper does not write that the method reduces computation compared with FedAvg SFT |
-| RQ2, if read as the method overcoming non-IID | answered with what the numbers show: the gain holds across partitions and client counts, client updates point the same way | the constructed skew does not lower FedAvg SFT; only client count lowers it, and it lowers both methods |
+| RQ2: "in handling heterogeneous clients with non-IID database distributions" | changed to "when clients hold heterogeneous, non-IID database distributions" (owner, 2026-12-11; the advisor to be told); answered with what the numbers show: the gain holds across partitions and client counts, client updates point the same way | "handling" implies a part of the method for non-IID data, which the method does not have; the constructed skew does not lower FedAvg SFT, only client count lowers it, and it lowers both methods. The new wording asks whether the framework stays effective when clients differ, as FedAgent's Q2 does ("Is FedAgent robust when clients are heterogeneous?") |
 | Challenges, gaps, objectives, limitations, extensions as lists | written as prose, in the advisor's order; contributions stay a list | the paper is 21 pages; lists are longer without adding content |
 | Extension "Multi-agent SQL generation and verification" | not stated | not tied to any evidence of the paper; the other five extensions are stated |
 | Subsections of 4.6 | divided by RQ1 to RQ3; 4.7 is RQ4 | the outline does not divide 4.6; dividing by RQ gives each question one place where it is answered |

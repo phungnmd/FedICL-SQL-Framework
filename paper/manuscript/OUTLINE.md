@@ -125,14 +125,15 @@ preference optimization, while preserving database privacy and
 addressing heterogeneous schemas and data distributions?" Bài nêu nó ở
 cuối phần gap của Section 1.
 
-Bốn RQ, nguyên văn của thầy, đúng thứ tự. Bài trả lời từng câu như nó
+Bốn RQ của thầy, đúng thứ tự; RQ1, RQ3, RQ4 nguyên văn. RQ2 bỏ chữ
+"handling" (owner, 2026-12-11; mục 7). Bài trả lời từng câu như nó
 được hỏi; khi bằng chứng chưa trả lời được thì bằng chứng thiếu được
 gọi tên và chạy, câu hỏi không được viết lại.
 
 | RQ | Câu hỏi | Trả lời ở | Claims | Còn chờ |
 |---|---|---|---|---|
 | RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 4.6.1; Table 2, Fig. 3, Table 3 | A1 đến A6, C1, D1, D2, D4 | không |
-| RQ2 | How effective is the proposed framework in handling heterogeneous clients with non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | R8, R11; R9 nếu một trong hai cho kết quả |
+| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | McNemar trên prediction có sẵn; R11 (`product_avg`) đọc rồi đóng; R8, R9 đề xuất dừng (`paper/notes/RQ2_HETEROGENEITY.md`) |
 | RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 4.6.3; Table 7, Fig. 4 | E1, E2, E3, E4 | R10 |
 | RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 8 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R6 |
 
@@ -560,7 +561,7 @@ con số. 4.6 trả lời RQ1 đến RQ3, 4.7 trả lời RQ4, 4.8 diễn giải
 - 4.0 Đoạn dẫn. So các method federated trên BIRD và Spider ở cùng số
   communication round; kết quả sau T = 4 round trừ khi một so sánh ghi
   round khác.
-- 4.1.1 Research questions. Bốn RQ của thầy, nguyên văn, thành list
+- 4.1.1 Research questions. Bốn RQ của thầy, đúng lời ở bảng mục 3, thành list
   (bảng ở mục 3 của file này); mỗi RQ kèm một vế nói nó được đo bằng
   gì.
 - 4.2.1 Dataset. BIRD cho mọi baseline, partition và ablation; Spider
@@ -671,8 +672,8 @@ SFT?
   EX và TS; nhỏ nhất ở Spider dev (2.51 EX, 2.42 TS), lớn nhất ở
   Spider-Syn (3.87 EX, 3.67 TS). Dùng: Table 3; D1, D2, D4.
 
-RQ2 (4.6.2). How effective is the proposed framework in handling
-heterogeneous clients with non-IID database distributions?
+RQ2 (4.6.2). How effective is the proposed framework when clients
+hold heterogeneous, non-IID database distributions?
 
 - 4.6.2.1 Qua các partition, với Table 4. Method cao hơn FedAvg SFT
   trên cả bốn partition của BIRD train (IID; α = 0.5 với 5 và 10
@@ -771,7 +772,7 @@ overall performance?
 
 Phải giữ:
 
-- 4.1 in bốn RQ nguyên văn; mỗi subsection của 4.6 và 4.7 mở bằng câu
+- 4.1 in bốn RQ đúng lời ở bảng mục 3; mỗi subsection của 4.6 và 4.7 mở bằng câu
   trả lời cho RQ của nó.
 - Mỗi đoạn mở bằng phát hiện, viết bằng lời. Văn chỉ nêu số mà một bảng
   hoặc hình của bài mang.
@@ -926,7 +927,7 @@ bốn RQ và bốn contribution. Các chỗ khác, kèm lý do:
 | Cụm "execution environments" trong research problem | bỏ cụm này | bài chỉ chạy SQLite và mọi client đều chạy được query; chính outline xếp khác biệt SQL dialect vào Limitations |
 | Research Gap 4: naive aggregation không xử lý được khác biệt preference distribution giữa client | không nêu | số đo không ủng hộ: đổi trọng số aggregation dịch EX tối đa 0.20 và 0.52 điểm; FedProx SFT hơn FedAvg SFT 0.19 điểm; bài dùng FedAvg theo số pair |
 | Objective 5 và câu kết "improvements in computational efficiency" | lấy đúng như lời: mức giảm là của LoRA (parameter-efficient fine-tuning) so với full fine-tuning | method tốn thêm computation so với FedAvg SFT (Table 7), nên bài không viết rằng method giảm computation so với FedAvg SFT |
-| RQ2, nếu hiểu là method khắc phục non-IID | trả lời bằng cái số liệu cho thấy: gain giữ qua partition và số client, client update đồng hướng | skew đã dựng không làm FedAvg SFT giảm; chỉ số client làm giảm, và giảm ở cả hai method |
+| RQ2: "in handling heterogeneous clients with non-IID database distributions" | đổi thành "when clients hold heterogeneous, non-IID database distributions" (owner, 2026-12-11; cần báo thầy); trả lời bằng cái số liệu cho thấy: gain giữ qua partition và số client, client update đồng hướng | "handling" ngụ ý method có một phần xử lý non-IID, mà method không có; skew đã dựng không làm FedAvg SFT giảm, chỉ số client làm giảm, và giảm ở cả hai method. Lời mới hỏi framework có còn hiệu quả khi client không đồng nhất, như Q2 của FedAgent ("Is FedAgent robust when clients are heterogeneous?") |
 | Challenges, gaps, objectives, limitations, extensions dạng list | viết thành văn, đúng thứ tự của thầy; contributions giữ dạng list | bài 21 trang; list dài hơn mà không thêm nội dung |
 | Extension "Multi-agent SQL generation and verification" | không nêu | không nối với bằng chứng nào của bài; năm extension còn lại được nêu |
 | Subsection của 4.6 | chia theo RQ1 đến RQ3; 4.7 là RQ4 | outline không chia 4.6; chia theo RQ để mỗi câu hỏi có một chỗ trả lời |

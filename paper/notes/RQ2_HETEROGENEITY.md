@@ -1,8 +1,10 @@
 # RQ2: các bài federated dựng và viết phần heterogeneity thế nào
 
-Note cho 4.6.2 (RQ2 của thầy: "How effective is the proposed framework
-in handling heterogeneous clients with non-IID database
-distributions?"). Nguồn: bốn note trong
+Note cho 4.6.2. RQ2, lời hiện dùng (owner, 2026-12-11): "How effective
+is the proposed framework when clients hold heterogeneous, non-IID
+database distributions?" Lời gốc của thầy: "... in handling
+heterogeneous clients with non-IID database distributions?" (mục 2a).
+Nguồn: bốn note trong
 `research_notes/Non IID trong federated LLM/` và report
 `reports/Non IID trong federated LLM.md` (scan 2026-12-11, bốn subagent
 Opus, khoảng 45 bài), cộng `LITERATURE.md` mục 1.24 (scan 2026-12-10).
@@ -46,9 +48,45 @@ FS-LLM, FedLLM-Bench, FL4SP...) đặt phần này thành "Impact/Effect of
 Data Heterogeneity" hoặc "Effect of Number of Clients". Bài các CMC đã
 biết (FedCO, FedCW, UDAP) cũng vậy, không có RQ.
 
-Với mình: RQ2 đã cố định lời, nên theo dạng của program repair và
-FedAgent: câu hỏi nêu ở Introduction, section 4.6.2 trả lời và đặt tên
-theo yếu tố.
+Với mình: câu hỏi nêu ở Introduction (4.1), section 4.6.2 trả lời,
+như program repair và FedAgent.
+
+## 2a. RQ2 đổi lời theo FedAgent
+
+So câu hỏi:
+
+| | Câu hỏi | Hỏi về |
+|---|---|---|
+| Lời gốc của thầy | "How effective is the proposed framework in handling heterogeneous clients with non-IID database distributions?" | framework, và ngụ ý nó có phần xử lý non-IID |
+| FedAgent, Q2 | "Is FedAgent robust when clients are heterogeneous?" | framework có còn hiệu quả khi client khác nhau |
+| Program repair, RQ2 | "How do data distributions in federated learning environments affect the repairing capabilities of LLMs?" | FL nói chung, không gắn một method (bài là empirical study) |
+| Lời mới | "How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions?" | như FedAgent: framework có còn hiệu quả khi client giữ database khác nhau |
+
+Vì sao đổi: "handling" ngụ ý method có một thành phần xử lý
+heterogeneity. Method không có; skew đã dựng không làm FedAvg SFT giảm,
+và số client làm cả hai method giảm. Lời mới giữ ý của thầy (framework
+hiệu quả tới đâu với client non-IID về database) và bỏ phần ngụ ý đó.
+Quyết định của owner, 2026-12-11; cần báo thầy.
+
+Câu trả lời theo dạng FedAgent:
+
+1. Mốc: method so với FedAvg SFT, centralized SFT và local SFT ở
+   partition IID (FedAgent 5.1: uniform split so với centralized và
+   local).
+2. Đổi một trục mỗi lần: skew độ khó (IID, α 0.5, α 0.1, cùng 5 client),
+   rồi số client (5 và 10, cùng α 0.5). Gain giữ ở mọi hàng (4.57 đến
+   6.19).
+3. Vì sao skew độ khó không làm hại: schema, câu hỏi, evidence nằm
+   trong prompt, executor và label chung cho mọi client (lập luận
+   mixture của FedAgent, Theorem 1), và start pre-trained (Nguyen,
+   Chen, Weller).
+4. Trục làm giảm: số client, ít data hơn mỗi client (Li et al. ICDE
+   2022; RoLoRA). Cả hai method giảm, gain giữ (5.28).
+5. Theo client và cơ chế: local SFT dưới model chung ở mọi client;
+   client update đồng hướng ở preference round đầu (0.31 so với 0.01).
+
+Câu trả lời không nói method "handles", "overcomes" hay "is robust to"
+non-IID; nó nêu số.
 
 ## 3. Họ setup thế nào
 

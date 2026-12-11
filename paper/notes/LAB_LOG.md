@@ -56,6 +56,14 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   in our probe. Proposed, awaiting the owner: stop R8 and R9; Table 4
   reordered with client composition columns; McNemar on existing
   predictions for IID against alpha 0.1 and 5 against 10 clients.
+- RQ2 reworded (owner): "How effective is the proposed framework when
+  clients hold heterogeneous, non-IID database distributions?" in place
+  of "... in handling heterogeneous clients with non-IID database
+  distributions?". Reason: "handling" implies a part of the method for
+  non-IID data, which it does not have. The new wording asks what
+  FedAgent's Q2 asks. The advisor is to be told. `OUTLINE.md` (sections
+  3 and 7), `OUTLINE_EN.md`, `AGENTS.md`, `RESEARCH_STATE.md`,
+  `RQ2_HETEROGENEITY.md` changed; the manuscript text is not.
 - Correction: the execution filter tasks were done and read on
   2026-12-09 (entry below); a reply of 2026-12-10 and `PIPELINE_NEXT.md`
   had them as queued. The note is corrected.
