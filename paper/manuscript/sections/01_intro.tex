@@ -1,1 +1,129 @@
 \section{Introduction}\label{sec:intro}
+
+%% P 1.1
+Text-to-SQL gives users a way to query relational databases by asking
+questions in natural language. Open models fine-tuned for this task are
+available~\cite{li2024codes,li2025omnisql}. Models with
+\setting{models.size.min} to \setting{model.size} parameters can run on an
+organization's own hardware, and adapting models at this scale to
+Text-to-SQL requires task-specific training~\cite{sheng2025slmsql}.
+
+%% P 1.2
+Training at a single site requires bringing questions, annotated queries,
+and databases together. Confidentiality can prevent hospitals or banks
+from pooling these data, and each organization may have few annotated
+questions of its own. Federated learning lets organizations train a
+shared model by exchanging updates while retaining their data
+locally~\cite{mcmahan2017fedavg}. We refer to federated training of a
+shared model for query generation as federated Text-to-SQL.
+
+%% P 1.3
+In supervised fine-tuning (SFT) with federated averaging (FedAvg), clients
+train on annotated queries, called gold SQL, by minimizing their negative
+log-likelihood (NLL). The model generates no queries during training, and
+clients do not execute the gold SQL, so execution results do not enter the
+loss. On the cross-domain benchmarks BIRD and
+Spider~\cite{li2023bird,yu2018spider}, pooling gold SQL for centralized SFT
+improves execution accuracy (EX), the share of predictions that return the
+gold result, by under one point over FedAvg SFT on either benchmark. After
+\setting{rounds.total} rounds of FedAvg SFT, \nerr{bird}{fedavg}{4} of
+\fact{questions.bird} BIRD dev predictions have execution errors.
+
+%% P 1.3
+A client's own database can also tell it whether a query that runs gives
+the expected answer (Fig.~\ref{fig:idea}). In the example, the question asks
+for the total number of Catalan-language Wikipedia pages. A sampled query
+counts the matching table rows and executes successfully. The client
+detects the error by comparing the returned row count with the page total
+returned by the gold query on the same database.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics{figures/fig_idea.pdf}
+  \caption{Training signals for a BIRD question at client $k$.
+    \panel{a} Gold SQL as the training target in FedAvg SFT.
+    \panel{b} Execution-based preferences in \method{}.
+    Of the $N={}$\setting{pref.samples} samples, eight are correct.
+    Seven yield SQL~1 and one yields a different query omitted from the figure.
+    SQL~2 returns an incorrect result and SQL~3 gives an execution error.
+    SQL~1 is the correct query in both of the $M={}$\setting{pref.pairs} pairs.}
+  \label{fig:idea}
+\end{figure}
+
+%% P 1.4
+Using this feedback in a federation raises four challenges. Schemas,
+questions, and query results can contain sensitive information and must
+stay with the client. A syntactically valid query can give an incorrect
+answer, so the client needs to compare execution results to label it on
+its database. Clients also differ in their schemas, SQL workloads, and
+question distributions. Preference optimization must therefore let
+clients participate in training a shared model while keeping their
+preference data and execution records local.
+
+%% P 1.5
+Direct preference optimization (DPO) learns from paired responses by
+comparing their relative likelihoods against a reference model, and
+centralized execution-guided variants construct and train on their
+pairs at one site~\cite{rafailov2023dpo,zhai2025excot,tao2024codelutra}.
+Federated Text-to-SQL has used supervised training on local gold SQL
+with server aggregation~\cite{zhang2023fl4sp}, while federated DPO
+(FedDPO) trains on preference datasets already held by clients with
+a fixed reference model~\cite{ye2024openfedllm}. Execution-guided
+Text-to-SQL also uses execution results to rerank candidates at
+inference~\cite{ni2023lever} or to reward model outputs during centralized
+training~\cite{papicchio2025think2sql,yao2026arctic}. How can multiple clients
+collaboratively improve a shared Text-to-SQL model by exploiting locally
+generated SQL execution feedback and preference optimization, while
+preserving database privacy and addressing heterogeneous schemas and data
+distributions?
+
+%% P 1.6
+We propose \method{}, a framework that trains a shared Text-to-SQL model
+while keeping the databases at their clients. To obtain preference
+supervision, clients sample queries from the broadcast global model and
+label them by comparing local execution results with the gold result.
+A question needs a correct sample to contribute a pair, so we warm up
+the model with FedAvg SFT before local preference optimization. Clients
+then fine-tune the model with a DPO term on the pairs and an NLL term on
+the correct samples~\cite{tao2024codelutra,pang2024irpo}.
+
+%% P 1.6
+We evaluate whether the shared model improves over FedAvg SFT when
+clients hold heterogeneous data. To limit communication and the number
+of trainable parameters, each client uses low-rank adaptation
+(LoRA)~\cite{hu2022lora}, training and uploading its adapter while the
+pretrained weights remain fixed.
+
+%% P 1.7
+Our contributions are as follows.
+\begin{itemize}
+  \item \textbf{Federated Text-to-SQL framework.} To our knowledge,
+  \method{} is the first federated Text-to-SQL method to use execution
+  at the clients as a source of supervision. The clients jointly train
+  a shared model while retaining their databases and execution records.
+
+  \item \textbf{Execution-based preference construction.} A client
+  constructs its preference data from locally checked samples of the
+  shared model. For the same question, it pairs a candidate that returns
+  the gold result with one labeled incorrect.
+
+  \item \textbf{Federated preference optimization.} After FedAvg SFT
+  warm-up, each communication round uses the broadcast model both to
+  regenerate the samples for every client's pairs and as the common
+  reference for local DPO. The server aggregates the adapters.
+  Each updating client's per-round upload volume matches FedAvg SFT.
+
+  \item \textbf{Evaluation.} At equal rounds, \method{} improves EX
+  over FedAvg SFT by \fact{seeds.gap.mean} points on BIRD dev, averaged
+  over \fact{seeds.n} training seeds, and by
+  \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. It reduces
+  execution errors to about half on both benchmarks. The EX gain holds
+  across the measured client partitions. We also measure communication
+  and computation at the clients.
+\end{itemize}
+
+%% P 1.8
+Section~\ref{sec:related} reviews related work,
+Section~\ref{sec:method} describes the framework,
+Section~\ref{sec:experiments} presents the experimental setup and results,
+and Section~\ref{sec:conclusion} concludes the paper.

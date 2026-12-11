@@ -69,12 +69,15 @@ varying the mix of labels assigned to clients~\cite{li2022niidbench}.
 FedProx adds a proximal
 penalty to keep local training close to the broadcast model~\cite{li2020fedprox}.
 FedCO studies label skew in image classification under Dirichlet
-partitions, using label statistics in local training and server
-aggregation~\cite{wu2026fedco}.
+partitions. Its local objective uses a label-skew-aware correction loss and
+feature-statistics regularization, and its server weights use label entropy
+and agreement with the global model~\cite{wu2026fedco}.
 
 %% P 2.3.2
-Federated architectures for LLMs differ in where parameters are trained
-and exchanged~\cite{jiang2026fedllmsurvey}. Parameter-efficient fine-tuning
+Jiang et al.\ survey federated learning with LLMs, covering system
+architectures, strategies for data heterogeneity, and federated
+retrieval-augmented generation~\cite{jiang2026fedllmsurvey}.
+Parameter-efficient fine-tuning
 limits the trainable part of a model. With low-rank adaptation
 (LoRA)~\cite{hu2022lora}, OpenFedLLM trains and exchanges only adapter
 parameters~\cite{ye2024openfedllm}. In LESFT, clients and the server
@@ -147,13 +150,16 @@ on mathematical, medical, coding, or agent tasks.
 \subsection{Research Positioning}\label{sec:positioning}
 
 %% P 2.5.1
+\method{} uses SQL execution at the clients as a source of preference
+supervision, so clients improve SQL generation through local preference
+optimization within federated training.
 Among the methods in Table~\ref{tab:related}, \method{} alone trains a
 shared Text-to-SQL model on execution labels computed at the clients.
 In each preference round, the model broadcast by the server supplies
 the samples from which each client rebuilds its local pairs and serves
 as the shared reference for local preference optimization.
 
-\begin{table}[H]
+\begin{table}[!htb]
   \centering
   \caption{Tasks and training signals of federated methods. Reference model denotes
     the reference for the pairwise preference objective. A dash marks a property
