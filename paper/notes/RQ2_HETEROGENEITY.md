@@ -1,0 +1,142 @@
+# RQ2: các bài federated dựng và viết phần heterogeneity thế nào
+
+Note cho 4.6.2 (RQ2 của thầy: "How effective is the proposed framework
+in handling heterogeneous clients with non-IID database
+distributions?"). Nguồn: bốn note trong
+`research_notes/Non IID trong federated LLM/` và report
+`reports/Non IID trong federated LLM.md` (scan 2026-12-11, bốn subagent
+Opus, khoảng 45 bài), cộng `LITERATURE.md` mục 1.24 (scan 2026-12-10).
+Số của mình lấy từ `paper/manuscript/generated/results.md` (mục 3, 6, 9).
+
+## 1. Mình đang đứng ở đâu
+
+BIRD dev, sau 4 round:
+
+| Partition | FedAvg SFT | Method | Δ |
+|---|---:|---:|---:|
+| IID, 5 client | 42.50 | 48.37 | +5.87 |
+| α 0.5, 5 client | 44.65 | 49.22 | +4.57 |
+| α 0.1, 5 client (3 seed) | 42.57 / 44.65 / 43.68 | 48.76 / 48.83 / 48.37 | +6.19 / +4.18 / +4.69 |
+| α 0.5, 10 client | 41.46 | 46.74 | +5.28 |
+
+- Skew theo độ khó database không làm FedAvg SFT giảm: IID 42.50 nằm
+  dưới cả ba seed của α 0.1.
+- Thứ làm giảm là số client: từ 5 lên 10 client, FedAvg SFT -3.19,
+  method -2.48. Mức giảm của FedAvg SFT chỉ khoảng 1.5 lần biên độ seed
+  (2.08); của method khoảng 5 lần (biên độ 0.46). Chưa có McNemar cho
+  hai cặp này.
+- Server learning rate 1.5 và 2 trên preference round của line 10
+  client đều làm EX giảm (`LAB_LOG.md`, 2026-12-11).
+
+## 2. Họ có RQ không
+
+Đa số không. Trong khoảng 45 bài đọc, heterogeneity hầu như là một
+subsection trong phần thực nghiệm, không phải một RQ có đánh số. Các
+bài có câu hỏi:
+
+| Bài | Câu hỏi về heterogeneity | Trả lời ở đâu |
+|---|---|---|
+| Program repair (arXiv 2412.01072, TOSEM 2025) | RQ2 "How do data distributions in federated learning environments affect the repairing capabilities of LLMs?" (RQ1: FL có giúp không; RQ3: so các thuật toán FL) | 5.2 "RQ2: Impact of data heterogeneity", Tables 4 đến 7, Findings 4 đến 6 |
+| FedAgent (NeurIPS 2026, theo PDF) | Câu ở Introduction: "(Q2) Is FedAgent robust when clients are heterogeneous?" (Q1: uniform split có bằng centralized không) | 5.2 "Impact of Task-Level Heterogeneity", 5.3 "Impact of Environment-Level Heterogeneity" |
+| FedSTIP-Tuning (Applied Sciences 2026, đọc qua tóm tắt) | RQ đánh số trong tiêu đề subsection, ví dụ "6.2.5 Client-Scale System Behavior (RQ4)" | mỗi RQ một subsection |
+| Code translation (arXiv 2501.05724) | RQ1 đến RQ3 so local, federated, centralized; không có RQ riêng về skew | |
+
+Các bài còn lại (FedSA-LoRA, FedPETuning, FedKSeed, FFA-LoRA, FedDPA,
+FS-LLM, FedLLM-Bench, FL4SP...) đặt phần này thành "Impact/Effect of
+Data Heterogeneity" hoặc "Effect of Number of Clients". Bài các CMC đã
+biết (FedCO, FedCW, UDAP) cũng vậy, không có RQ.
+
+Với mình: RQ2 đã cố định lời, nên theo dạng của program repair và
+FedAgent: câu hỏi nêu ở Introduction, section 4.6.2 trả lời và đặt tên
+theo yếu tố.
+
+## 3. Họ setup thế nào
+
+| Cách dựng | Bài | Baseline có giảm không |
+|---|---|---|
+| Dirichlet theo label hoặc topic, cột IID rồi α nhẹ đến nặng | FedSA-LoRA (IID, Dir 1, Dir 0.5), FedPETuning (α 0.1, 1, 10), FedKSeed (α 0.5, 5) | Phẳng với LoRA generative; chỉ giảm khi label skew mạnh trên classifier nhỏ |
+| Dirichlet theo đặc trưng của task, giữ mixture toàn cục cố định | Program repair (coding style, complexity, embedding; IID, 0.1, 0.01, extreme), FedAgent (task type, pool size, hardness) | Phẳng: "negligible", "within this training-noise floor" |
+| Mỗi client một dataset, task hoặc ngôn ngữ | FL4SP (8 dataset Text-to-SQL), FS-LLM (ngôn ngữ lập trình), FedDPA (task Flan), Weller (ngôn ngữ) | Ít, trừ FL4SP: client 78 đến 120 row trên T5-base thì sụp (MacroAvg 40.03 so với centralized 70.32) |
+| Số client, tổng data cố định | RoLoRA (3, 20, 50), FedSA-LoRA, FedVPA-GP (10, 50, 100) | Có, rõ: RoLoRA 88.20 / 78.90 / 70.72 |
+| Môi trường trả lời khác nhau cho cùng input | FedAgent environment-level | Có, sụp ở một biến thể |
+
+Mốc so sánh hay dùng: IID (bài sweep α), centralized và local (bài có
+split tự nhiên). Partition của mình đã có cả ba.
+
+Trình tự trong bài dựng kỹ nhất (FedAgent): kết quả ở split đều so với
+centralized và local, rồi hình thành phần client ở hai đầu skew, rồi
+đổi một trục mỗi lần, rồi số đo cơ chế. FL4SP và FedPETuning cũng mô tả
+client (bảng thống kê, hình phân phối) trước khi đưa kết quả.
+
+## 4. Có hướng nào từ họ cho mình không
+
+Không có hướng nào hứa hẹn thêm một hiệu ứng mới cho method.
+
+- Aggregator: không. Với LLM cộng LoRA, FedAdam, FedYogi, FedAvgM không
+  hơn FedAvg (FRLoRA Tables 10 và 11; FedLLM-Bench Table 5). Probe server
+  learning rate của mình cùng chiều. Hướng R8, R9 dừng ở đây;
+  `product_avg` (R11) đọc xong rồi đóng.
+- Skew mạnh hơn trên cùng partition: không. Mọi bài dùng model
+  pre-trained cộng LoRA đều thấy phẳng; lời giải thích chung là
+  pre-trained init (Nguyen et al. và Chen et al., ICLR 2023; Weller et
+  al., NAACL 2022), PEFT với ít local step (FedLLM-Bench), và "task nằm
+  trong prompt" (FedAgent, Theorem 1). Ở Text-to-SQL, schema, câu hỏi và
+  evidence nằm trong prompt, executor và cách label chung cho mọi
+  client, nên skew theo database là loại task-level.
+- Loại heterogeneity làm hại thật là môi trường khác nhau (ở SQL: khác
+  dialect hay engine). Bài chỉ chạy SQLite; outline đã xếp điểm này vào
+  Limitations.
+- Federation trộn 5 client BIRD cộng 5 client Spider: có tiền lệ dạng
+  "mỗi client một dataset" (FL4SP), chưa bài nào trộn hai benchmark này.
+  Dự đoán: FedAvg giảm ít, vì client lớn (ít nhất 683 câu hỏi), backbone
+  pre-trained, benchmark nhận ra được từ prompt. Thứ nó thêm được: một
+  partition tự nhiên, và lần đầu tăng số client mà giữ data mỗi client.
+  Rủi ro: tổng data tăng, nên một mức tăng sẽ đọc thành "thêm data".
+  Khoảng 1.5 đến 2 ngày GPU (ước tính). Vượt bar của CMC; không đề xuất.
+- Cặp 20 client: chỉ kéo dài trục số client đã thấy ở 10 client; không
+  đề xuất.
+
+## 5. Họ trình bày thế nào khi baseline không giảm
+
+Câu claim của họ nói về margin của method ở mọi mức skew, không nói
+baseline giảm bao nhiêu. Khi baseline phẳng, có bốn cách:
+
+1. Im lặng, chỉ báo margin (FedSA-LoRA, FedKSeed, FFA-LoRA ở mức mild).
+2. Nêu ra và giải thích bằng citation: "FedAvg is a robust method in
+   this scenario", vì "training from pre-trained model itself benefits
+   tackling the issue of data heterogeneity" và PEFT "with a small
+   number of local steps" (FedLLM-Bench, cite Nguyen và Chen).
+3. Cho thấy partition thật sự khác nhau: FedPETuning vẽ phân phối của
+   từng α (Fig. 6); FL4SP Table 1 thống kê từng client.
+4. Viết thành một phát hiện, có test: program repair dùng Wilcoxon và
+   Cliff's delta, Finding "negligible", "contrary to most previous
+   studies regarding federated learning on traditional DL tasks";
+   FedAgent dùng noise floor ("within this training-noise floor rather
+   than reflecting a systematic penalty").
+
+Cách hợp với mình là 2 cộng 3: nêu quan sát bằng số, đặt seed spread
+cạnh hàng IID, cite lời giải thích, và đưa thành phần client vào bảng.
+Không dùng "robust", "overcomes" hay lời tự đánh giá kiểu FedSA-LoRA.
+
+## 6. Setup và khung cho 4.6.2
+
+Khung trong `OUTLINE.md` (4.6.2.1 đến 4.6.2.4) đã khớp với cách các bài
+làm. Sửa:
+
+| Phần | Việc | Cần run? |
+|---|---|---|
+| Table 4 | Hàng theo thứ tự IID, α 0.5, α 0.1, rồi đường kẻ, α 0.5 với 10 client; giữ hàng centralized SFT làm mốc. Thêm hai cột thành phần client: số câu hỏi mỗi client (IID 1,432 đến 2,712; α 0.5 k5 1,273 đến 2,830; α 0.1 683 đến 3,059; α 0.5 k10 255 đến 1,541) và % câu hard mỗi client (40 đến 43; 34 đến 55; 25 đến 58; 26 đến 53) | Không, `tools/paper_numbers.py` đã sinh |
+| 4.6.2.2, vế skew | FedAvg SFT IID đặt cạnh ba seed của α 0.1; một câu giải thích cite Nguyen, Chen, Weller và FedAgent (có thể đặt ở 4.8) | Không |
+| 4.6.2.2, vế số client | Giữ nếu McNemar FedAvg SFT α 0.5 k5 so với k10 significant; nếu không, câu đặt trọng tâm vào gain giữ (5.28), không vào việc FedAvg SFT giảm | Không, McNemar trên prediction có sẵn |
+| 4.6.2.3, 4.6.2.4 | Giữ như outline. Precedent cho Table 6: cosine giữa client của FedSA-LoRA Fig. 2 | Không |
+
+Việc mở:
+
+- McNemar cho FedAvg SFT IID so với α 0.1 (seed 0) và α 0.5 k5 so với
+  α 0.5 k10, để trong notes.
+- Kiểm nguồn trước khi cite: Nguyen et al. có hai arXiv ID (2206.15387
+  đọc full, 2210.08090 chỉ abstract) và caption Fig. 6 lệch với text;
+  FedAgent chưa đọc appendix K.3 và venue lấy theo PDF; venue của
+  FedLLM-Bench chưa xác nhận; câu trích từ bài MDPI chỉ qua tóm tắt.
+- Owner quyết: dừng R8, R9; federation trộn BIRD và Spider có chạy hay
+  không.

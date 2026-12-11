@@ -44,6 +44,18 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
 ## 2026-12-11: RQ1 stated by observation; two more probes queued for RQ2 and RQ3
 
+- RQ2 literature (four Opus subagents, about 45 papers;
+  `RQ2_HETEROGENEITY.md`, sources in `research_notes/` and `reports/`):
+  with a pre-trained model and LoRA, skew by task, topic or difficulty
+  leaves FedAvg flat in most papers; what lowers it is less data per
+  client, tiny clients with different datasets (FL4SP), strong label skew
+  on classifiers, or environments that answer the same input
+  differently. Few papers give heterogeneity a numbered RQ; the claim is
+  the method's margin at each level. No aggregator direction: server
+  optimizers do not beat FedAvg for LLM LoRA (FRLoRA, FedLLM-Bench), as
+  in our probe. Proposed, awaiting the owner: stop R8 and R9; Table 4
+  reordered with client composition columns; McNemar on existing
+  predictions for IID against alpha 0.1 and 5 against 10 clients.
 - Correction: the execution filter tasks were done and read on
   2026-12-09 (entry below); a reply of 2026-12-10 and `PIPELINE_NEXT.md`
   had them as queued. The note is corrected.
