@@ -147,8 +147,8 @@ writer's choice.
 | 4.1 to 4.8 | `sec:rqs`, `sec:datasets`, `sec:implementation`, `sec:baselines`, `sec:metrics`, `sec:results`, `sec:ablation`, `sec:discussion` |
 | 4.2, the paragraphs on the federated partition | `sec:fed-setups` |
 | 4.6.1 to 4.6.3 | `sec:main`, `sec:noniid`, `sec:cost` |
-| Fig. 1 to 4 | `fig:idea`, `fig:overview`, `fig:rounds`, `fig:cost` |
-| Table 1 to 8 | `tab:related`, `tab:main`, `tab:models`, `tab:federated`, `tab:by-client`, `tab:cosine`, `tab:cost`, `tab:ablation` |
+| Fig. 1 to 3 | `fig:idea`, `fig:overview`, `fig:rounds` |
+| Table 1 to 7 | `tab:related`, `tab:main`, `tab:models`, `tab:federated`, `tab:cosine`, `tab:cost`, `tab:ablation` |
 | Algorithm 1 | `alg:method` |
 | Eq. 1 to 12 | `eq:goal`, `eq:round-obj`, `eq:sft`, `eq:sample`, `eq:label`, `eq:label-sets`, `eq:qualifying`, `eq:pairs`, `eq:dpo`, `eq:client-obj`, `eq:loss`, `eq:aggregation` |
 

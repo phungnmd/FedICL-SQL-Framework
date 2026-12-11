@@ -30,6 +30,43 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   and 1,298 to 2,028 questions a client; `generated/results.md`,
   section 2.1, gives 40 to 43% and 1,432 to 2,712 for `bird.iid.k5`.
 
+## 2026-12-11, 17:00: the paper rewritten shorter, 26 to 20 pages; model papers by journal and topic
+
+- Owner: the paper is too long against the published papers. Measured:
+  26 pages, 12.6k words, 13 floats, 51 references, against LESFT
+  (23 pages), FedCO (22) and FedCCM (18). The cause was not the
+  sentences: Section 4 told 22 analyses with nine floats (about five in
+  each CMC paper), the 99 steps of our outline each became a paragraph,
+  and the setup was written to be rerun from the text (1,280 words
+  against 349 to 843). The advisor's frame was followed throughout.
+- Model papers for voice, chosen by journal (LESFT, FedCO, FedCCM) and
+  by topic (Zhang et al. ACL 2023, OpenFedLLM, CodeLutra); LoRA is no
+  longer one. The writer read all six and reported how each part is
+  told (`cold_reviews/2026-12-11_models_report.md`).
+- Rewrite by the same writer session, three messages. Section 4: 48 to
+  23 paragraphs, nine to seven floats. Sections 1, 2, 3: 10 to 7, 14 to
+  10, 23 to 16 paragraphs. Abstract 225 words. Left the paper: Table 5
+  by client and its paragraph, Fig. 4 (now in the extended results,
+  `fig:cost-budget`), the partition mechanics of 4.2, the measurement
+  sentences of 4.1, the paragraph 4.8.4, the two warm-up counts of
+  3.3.2, eight citation keys of Section 2. The cost table gained
+  FedAvg SFT at 5 rounds and an EX column and carries the comparison
+  at a near-equal GPU budget.
+- Fixes sent: 4.6.1.1 mixed the mean over seeds with a single-seed
+  gain (now the default seed on both benchmarks, then the mean);
+  FedDPO defined without its citation; four lines of work restored in
+  Section 2 (self-correction, RLHF, FedBiscuit, the two personalized
+  federated DPO methods).
+- Build: 20 pages, 44 references, `make lint` 0 STOP, overlap at most
+  1% with the six model papers.
+- Open for the owner: the abstract and the contributions give the BIRD
+  gain at the default seed (6.19), the highest of the three seeds; the
+  mean is 5.02 and Table 2 prints both.
+- The writer session reached its usage limit at the end of the last
+  message (until 19:19); its edit was complete and was checked here.
+- Tool note: when the writer is told to write a report file, `-o` must
+  name another file (it writes the last message over it).
+
 ## 2026-12-11, 16:30: sources on non-IID data with pretrained models checked; step 2.3.4 added, its paragraph waits for the writer
 
 - Owner: the literature on why non-IID client data change little when

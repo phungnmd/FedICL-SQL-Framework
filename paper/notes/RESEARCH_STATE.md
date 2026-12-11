@@ -253,7 +253,7 @@ Spider rows next to them are run, but for RFT round 2, parked):
 | Without the preference term (RFT) | run: 44.39 at 3 rounds, 45.24 at 4 (3.52 below the method, p 5.2e-05) |
 | Without the NLL term | run at 3 rounds as round 1 of `bird_feddpo` (44.98, 1.24 below the method, p 0.17); at 4 rounds the published form (45.50) also fixes the pairs. The on-policy round 2 without NLL (`bird_nonll`, about 8 h) is parked |
 | The settings of the DPO + NLL rounds (the control: FedAvg SFT rounds 3 and 4 at those settings) | run: round 3 43.16 (the method 3.06 above it, p 0.0014), round 4 43.09 (the method 5.67 above it, p 1.9e-9) |
-| The SFT stage, k = 0 at equal rounds | `bird_k0` has 2 rounds (41.85, 43.02). Round 3 is queued first (owner, 2026-11-29; about 8 h): the row "No warm-up rounds" at 3 rounds (the paper prints it at 4 rounds in Table 5; the 3-round ablation is in the extended results, `extended.tex`), against `bird_k2/round_1` (46.22). Round 4 is parked (`queues/parked.toml`) and is queued only if round 3 leaves the comparison open (`PIPELINE_NEXT.md`). k = 2 at 4 rounds against k = 0 at 2 is never printed as the gain of the stage |
+| The SFT stage, k = 0 at equal rounds | `bird_k0` has 2 rounds (41.85, 43.02). Round 3 is queued first (owner, 2026-11-29; about 8 h): the row "No warm-up rounds" at 3 rounds (the paper prints it at 4 rounds in Table 7; the 3-round ablation is in the extended results, `extended.tex`), against `bird_k2/round_1` (46.22). Round 4 is parked (`queues/parked.toml`) and is queued only if round 3 leaves the comparison open (`PIPELINE_NEXT.md`). k = 2 at 4 rounds against k = 0 at 2 is never printed as the gain of the stage |
 | The SFT stage, k = 3 | not planned (one DPO + NLL round from `bird_sft/round_3`, about 7 h, ready if a reviewer asks) |
 | FedAvg weights of a DPO round | run (within 0.20) |
 
@@ -262,7 +262,7 @@ Breadth:
 | Row | Set | State |
 |---|---|---|
 | Qwen2.5-Coder-0.5B and DeepSeek-Coder-1.3B: with the 1.5B, three models | Spider | 0.5B run; DeepSeek FedAvg SFT round 3 run (70.80, the method 4.29 above it at 3 rounds, p 2.0e-9); round 4 of both lines running, then its rows on Spider dev and the variant sets (about 6 h) |
-| Variant sets (Syn, Realistic, DK) and test-suite accuracy (the paper prints Spider dev, Syn and Realistic in Table 4; the DK row is run and stays in the notes) | Spider | 1.5B run at 4 rounds, test-suite accuracy included (`c99b7bf4`). The 1.5B rows by round and the 0.5B rows on the three sets (`spider_sets_var`, `qwen05b_var`, about 2 h) fill no table: parked on the evening of 2026-11-28 (owner) |
+| Variant sets (Syn, Realistic, DK) and test-suite accuracy (the paper prints Spider dev, Syn and Realistic in Table 3; the DK row is run and stays in the notes) | Spider | 1.5B run at 4 rounds, test-suite accuracy included (`c99b7bf4`). The 1.5B rows by round and the 0.5B rows on the three sets (`spider_sets_var`, `qwen05b_var`, about 2 h) fill no table: parked on the evening of 2026-11-28 (owner) |
 | A second student model on BIRD (DeepSeek-Coder-1.3B) | BIRD | not planned (about 30 h, ready if a reviewer asks) |
 | The method at 5 rounds (`bird_k2/round_3`, with `bird_sft/round_5`) | BIRD | not planned (about 7 h and 3 h, ready if a reviewer asks) |
 | DPO + NLL with the clients pooled (the centralized run of the method's own rounds) | Spider | run: 77.08 at 3 rounds and 78.95 at 4, level with the federated rounds (77.46, 78.20; p 0.63, 0.26) |
@@ -345,10 +345,10 @@ another agent; `LAB_LOG.md`):
   BIRD rows were read, so nothing was chosen on BIRD dev, the set of the
   headline. Every round is shown (Fig. 3 in the paper; the table by
   round is in the extended results, `extended.tex`), so no checkpoint
-  was picked. The paper prints 0 and 2 warm-up rounds (Table 5); 3
+  was picked. The paper prints 0 and 2 warm-up rounds (Table 7); 3
   warm-up rounds on Spider test are in the extended results.
 - Spider-DK without the warm-up rounds: EX 67.10 against 63.55 with
-  them. Spider-DK is not in the paper (Table 4 has Spider dev,
+  them. Spider-DK is not in the paper (Table 3 has Spider dev,
   Spider-Syn and Spider-Realistic only). Ready for a reviewer:
   Spider-DK has no suite, so this EX cannot be checked; on the
   three sets that have one, the suite rejects 13.0% to 19.9% of the

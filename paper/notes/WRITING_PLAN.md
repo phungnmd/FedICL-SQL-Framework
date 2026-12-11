@@ -275,7 +275,7 @@ checked.
   it does not print is in `extended.tex`, kept in the code repository.
 - No page limit, but "as concise as possible"; the fee covers 15 pages
   (USD 100 for each page above). Federated papers in CMC have 18 to 23.
-  This paper: 21 pages with 45 references (build of 2026-12-09); the
+  This paper: 20 pages with 44 references (build of 2026-12-11); the
   owner's page budget is in `OUTLINE.md`, section 1.
 - Submission: one ZIP with all sources and images, under 200 MB; a
   cover letter (original, unpublished, not under review elsewhere,

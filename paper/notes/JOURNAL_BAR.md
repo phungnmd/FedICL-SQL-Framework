@@ -60,24 +60,24 @@ The two closest papers:
 
 ## 3. What this means for our paper
 
-What the paper has now (manuscript of 2026-12-09, 21 pages, 45
+What the paper has now (manuscript of 2026-12-11, 20 pages, 44
 references, no Supplementary Materials), against what the read papers
 publish:
 
 - Spider test and BIRD dev with execution accuracy, and test-suite
-  accuracy on Spider dev, Spider-Syn and Spider-Realistic (Table 4).
+  accuracy on Spider dev, Spider-Syn and Spider-Realistic (Table 3).
 - Per-question exact McNemar tests with the Holm correction (GradeSQL
   corrects with Bonferroni); three training seeds for the main BIRD dev
   comparison (Table 2), one seed elsewhere.
 - A gain over FedAvg SFT at equal rounds of 5.02 EX on BIRD dev (mean
   of three seeds) and 3.49 on Spider test.
-- An ablation per part of the method (Table 5).
-- Three base models on Spider test (Table 3, right); every CMC
+- An ablation per part of the method (Table 7).
+- Three base models on Spider test (Table 3, top); every CMC
   language-model paper has 3 or more, LESFT three Qwen2.5 sizes.
 - A cost and communication table (Table 6), as all federated papers
   read have.
 - Four BIRD partitions: alpha 0.1 and 0.5, IID, 5 and 10 clients
-  (Table 3, left); all CMC federated papers vary one such factor.
+  (Table 4); all CMC federated papers vary one such factor.
 - Baselines: local SFT, centralized SFT, FedAvg SFT, FedProx SFT and
   FedDPO (Table 2), against the 4 of LESFT.
 - Privacy as data isolation.
@@ -214,7 +214,7 @@ of a published paper holds 370 to 490 words on average, floats
 included; our build held about 475 when measured (2026-11-28), so its
 page count is a fair measure of the published one. The build of
 2026-12-09 has 21 pages with 45 references and no Supplementary
-Materials.
+Materials; the build of 2026-12-11 has 20 pages with 44 references.
 
 The fee page (https://www.techscience.com/cmc/info/article_charge)
 says "within 15 pages" and "an additional mandatory page charge of 100

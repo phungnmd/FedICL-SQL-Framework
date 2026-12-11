@@ -33,6 +33,9 @@ Owner, 2026-12-11: the paper is written now from this outline; the rows
 that wait on results (section 6) are `??`, and the parts they touch are
 fixed or written again when the numbers are in.
 
+Owner, 2026-12-11, after the first pass: the text was rewritten
+shorter, from 26 to 20 pages.
+
 - The writer receives the outline of the whole section, the generated
   tables and macros, and the claim rows; writes that section in one pass
   from start to end.
@@ -70,27 +73,31 @@ what each component contributes.
 
 The advisor's frame, 5 sections. Column v1 gives the page count of the
 matching content in the earlier text (tag `v5`, 21 pages); column v2 is
-the budget of the new paper. The status of a section: outline, being
+the page count of the new paper measured on the build of 2026-12-11 (20
+pages), to the nearest half page. The status of a section: outline, being
 written, written, checked.
 
 | # | Section | Subsections | Floats | v1 | v2 | Status |
 |---|---|---|---|---|---|---|
-|   | Title, abstract, keywords | | | page 1 | page 1 | written |
+|   | Title, abstract, keywords | | | page 1 | 0.5 | written |
 | 1 | Introduction | not divided | Fig. 1 | 2 | 2 | written |
 | 2 | Related Work | 2.1 Natural Language to SQL Generation; 2.2 Execution-Guided Text-to-SQL Learning; 2.3 Federated Learning for Language Models; 2.4 Preference Optimization for Language Models; 2.5 Research Positioning | Table 1 | 2 | 2 | written |
-| 3 | Methodology | 3.1 Problem Formulation; 3.2 Overall Architecture; 3.3 Federated Model Initialization; 3.4 Client-Side SQL Generation; 3.5 Client-Side SQL Execution and Feedback Evaluation; 3.6 Execution-Based Preference Pair Construction; 3.7 Local Preference Optimization; 3.8 Federated Aggregation of Client Updates; 3.9 Training Algorithm | Fig. 2, Algorithm 1 | 6 | 5.5 | written |
-| 4 | Experimental Setup and Results | 4.1 Experimental Research Questions; 4.2 Datasets and Federated Data Partitioning; 4.3 Implementation Details; 4.4 Baseline Methods; 4.5 Evaluation Metrics; 4.6 Results; 4.7 Ablation Studies; 4.8 Analysis and Discussion | Table 2 to 8, Fig. 3, Fig. 4 | 7 | 7.5 | written |
+| 3 | Methodology | 3.1 Problem Formulation; 3.2 Overall Architecture; 3.3 Federated Model Initialization; 3.4 Client-Side SQL Generation; 3.5 Client-Side SQL Execution and Feedback Evaluation; 3.6 Execution-Based Preference Pair Construction; 3.7 Local Preference Optimization; 3.8 Federated Aggregation of Client Updates; 3.9 Training Algorithm | Fig. 2, Algorithm 1 | 6 | 5 | written |
+| 4 | Experimental Setup and Results | 4.1 Experimental Research Questions; 4.2 Datasets and Federated Data Partitioning; 4.3 Implementation Details; 4.4 Baseline Methods; 4.5 Evaluation Metrics; 4.6 Results; 4.7 Ablation Studies; 4.8 Analysis and Discussion | Table 2 to 7, Fig. 3 | 7 | 7 | written |
 | 5 | Conclusion | not divided | | page 18 | 0.5 | written |
-|   | Statements, references | | | 4 | 3.5 | outline |
-|   | Total | | | 21 | 21 |  |
+|   | Statements, references | | | 4 | 3 | outline |
+|   | Total | | | 21 | 20 |  |
 
 - The title stays: "FedExec-SQL: A Federated Learning Framework for
   Text-to-SQL with Preference Optimization from Client-Side Execution".
 - Section 4.6 is divided by RQ: 4.6.1 (RQ1), 4.6.2 (RQ2), 4.6.3 (RQ3);
   4.7 answers RQ4.
 - 12 numbered equations, Eq. 1 to 12, all in Section 3.
-- The new paper stays within 21 pages. If it runs over: Fig. 4 merges
-  into Fig. 3 as a second row, then Table 6 merges into Table 4.
+- The new paper stays within 21 pages; the build has 20 pages. When the
+  text was rewritten shorter (owner, 2026-12-11), the table by client
+  (old Table 5) and the figure of EX by GPU time (old Fig. 4) moved to
+  the extended results; the cost table (Table 6) gained FedAvg SFT at 5
+  rounds, with a Rounds column and an EX column.
 - No Supplementary Materials and no pointer to another document for
   results; the paper points to the code repository for code and
   reproduction (4.3 and the Availability statement). What the paper does
@@ -156,15 +163,18 @@ of the framework; the contribution of each component (`LAB_LOG.md`,
 | RQ | Question | Answered in | Claims | Still pending |
 |---|---|---|---|---|
 | RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 4.6.1; Table 2, Fig. 3, Table 3 | A1 to A6, C1, D1, D2, D4 | R12, R13, R17 |
-| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | R14, R16 |
-| RQ3 | What communication and computational overhead does LoRA-based federated preference optimization incur? | 4.6.3; Table 7, Fig. 4 | E1, E2, E3 | none |
-| RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 8 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R6, R15 |
+| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5 | D3, D6, A7, D5 | R14, R16 |
+| RQ3 | What communication and computational overhead does LoRA-based federated preference optimization incur? | 4.6.3; Table 6, Fig. 3 | E1, E2, E3 | none |
+| RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 7 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R6, R15 |
 
 New claims of this rewrite (D6, E3, B11) and claims whose scope
 changes (D5, B6, E1, now stated in the paper) go into `CLAIMS.md` before
 writing (section 6).
 
 ## 4. Line of argument
+
+A paragraph of the paper may carry several steps; the `%% P` markers in
+the files `sections/*.tex` give which paragraph carries which step.
 
 Each section has three parts.
 
@@ -195,17 +205,17 @@ clause.
 | Research problem | 1.5 | abstract (setting and gap); 5.1 |
 | Upload of one LoRA adapter and one count, the same as FedAvg SFT | 3.8.2 (design), 4.6.3.1 (measured size) | abstract; 1.6; contribution 3; 5.1 |
 | The round's global model is the shared source of samples and reference | 3.4.1 (sample), 3.7.1 (reference) | abstract; 1.6; contribution 3; 2.5.1 and Table 1; 3.2.1 |
-| Warm-up gives more questions a correct sample | 3.3.2, with numbers | 1.6; 4.8.3 |
+| Warm-up gives more questions a correct sample | 3.3.2, in words (numbers in the extended results) | 1.6; 4.8.3 |
 | What FedDPO is | 2.4.4 (as published), 4.4.2 (as run here) | 1.5; 4.6.1.2 (fixed pairs with execution labels) |
 | Execution errors drop by about half | 4.6.1.4, execution error column of Table 2 | abstract; contribution 4; 5.1; 4.8.1 interprets |
 | Method above centralized SFT | 4.6.1.2, with numbers | abstract |
 | Client heterogeneity of the setting | 1.4 (challenge), 4.2.2 (partition) | 4.6.2 (results); contribution 4 |
-| Client updates point the same way in the first preference round | 4.6.2.4, Table 6 | 4.8.2 interprets |
+| Client updates point the same way in the first preference round | 4.6.2.4, Table 5 | 4.8.2 interprets |
 | Databases without rows give no pairs | 3.5.3 | 3.6.1 (qualifying condition) |
 | What TS checks | 4.5.1 | 4.6.1.5; 4.7.2; 4.8.3 |
 | Test of the main comparisons | 4.5.2 (how tested) | 4.6.1.1, 4.6.1.2, 4.6.1.5 (results, in words) |
-| Fifth round of FedAvg SFT | 4.4.1 | 4.6.1.3 and Fig. 3 (EX); 4.6.3.3 and Fig. 4 (cost) |
-| Method compared with preference rounds at one site | 4.7.3, Table 8 | 4.8.2 (one clause) |
+| Fifth round of FedAvg SFT | 4.4.1 | 4.6.1.3 and Fig. 3 (EX); 4.6.3.3 and Table 6 (cost and EX) |
+| Method compared with preference rounds at one site | 4.7.3, Table 7 | 4.8.2 (one clause) |
 | Extra computation of the preference round | 3.8.2 (what work), 4.6.3.2 (measured) | 5.2 (one clause in the limitations) |
 | Limitations and extensions | 5.2, 5.3 | nowhere else |
 | The example of Fig. 1 | 1.3 | 3.4.1, 3.5.1, 3.6.1 point to the figure |
@@ -241,8 +251,8 @@ communication, computation.
 
 Must keep:
 
-- One paragraph, no citation, 200 to 400 words (CMC); each abbreviation
-  spelled out at first use.
+- One paragraph, no citation, 200 to 250 words (the advisor asks 150 to
+  250, CMC 200 to 400); each abbreviation spelled out at first use.
 - The two gain numbers (5.02 mean of three seeds, 3.49) and "about half"
   in words; no other result numbers.
 - Do not write that the method reduces computation compared with FedAvg
@@ -375,33 +385,29 @@ FedExec-SQL sits in Table 1.
   Text-to-SQL model together with execution feedback; preference
   optimization joins them by turning assessments of the model's outputs
   into training pairs.
-- 2.1.1 From neural parsers to pretrained models. Spider and BIRD
-  evaluate parsers on databases unseen in training; schema linking
-  connects words in the question with tables and columns of an unseen
-  schema; RAT-SQL (relation-aware self-attention encodes question and
-  schema together) and RESDSQL (pretrained model, separates schema
-  linking from generating the SQL skeleton). Uses: `yu2018spider`,
-  `li2023bird`, `wang2020ratsql`, `li2023resdsql`.
+- 2.1.1 From neural parsers to pretrained models. Text-to-SQL methods
+  encode links to the schema, guide generation with a prompt, or adapt
+  the generator through training; RAT-SQL (relation-aware
+  self-attention encodes question and schema together). Uses:
+  `wang2020ratsql`.
 - 2.1.2 LLMs and small language models. One sentence on methods that
   prompt large LLMs for Text-to-SQL (the advisor's point); CodeS and
   OmniSQL fine-tune open language models; SLM-SQL adapts small language
   models with reinforcement learning with an execution reward. Closing
   point: these methods assume questions, gold SQL and databases at one
-  site. Uses: `pourreza2023dinsql`, `gao2024dailsql`, `li2024codes`,
-  `li2025omnisql`, `sheng2025slmsql`.
+  site. Uses: `pourreza2023dinsql`, `li2024codes`, `li2025omnisql`,
+  `sheng2025slmsql`.
 - 2.2.1 Execution at inference. Execution-guided decoding and
   self-correction use execution results to discard or fix candidates (the
-  advisor's point); verifiers or outcome reward models trained on
-  execution labels rerank candidates; in these approaches the generator
-  does not change. Uses: `wang2018egd`, `chen2024selfdebug`,
-  `ni2023lever`, `tritto2026gradesql`.
+  advisor's point); a verifier uses execution results to rerank the
+  generator's samples; in these approaches the generator does not
+  change. Uses: `wang2018egd`, `chen2024selfdebug`, `ni2023lever`.
 - 2.2.2 Execution supervises the generator. GRPO-based methods combine an
-  execution reward with terms on format, syntax or partial credit;
-  ExeSQL combines iterative generation, execution-based filtering and
-  preference training for SQL dialects beyond SQLite. Closing point, also
-  the limit of centralized training: training at one site that has the
-  databases used to execute. Uses: `papicchio2025think2sql`,
-  `yao2026arctic`, `pourreza2025reasoningsql`, `zhang2025exesql`.
+  execution reward with terms on format, syntax or partial credit.
+  Closing point, also the limit of centralized training: training at one
+  site that has the databases used to execute. Uses:
+  `papicchio2025think2sql`, `yao2026arctic`,
+  `pourreza2025reasoningsql`.
 - 2.3.1 FedAvg and non-IID. FedAvg weights updates by the number of
   training examples; client data is not IID; Dirichlet partitions create
   label skew to study heterogeneity; FedProx (proximal penalty) and FedCO
@@ -410,9 +416,8 @@ FedExec-SQL sits in Table 1.
 - 2.3.2 Federated fine-tuning with PEFT and LoRA. How many parameters
   clients need to update and exchange; OpenFedLLM uses LoRA so clients
   train and exchange only adapters; LESFT uses LoRA in a split federated
-  architecture for small Qwen2.5 models; the opening sentence cites a
-  survey on federated learning with LLMs. Uses: `hu2022lora`,
-  `ye2024openfedllm`, `huang2026lesft`, `jiang2026fedllmsurvey`.
+  architecture for small Qwen2.5 models. Uses: `hu2022lora`,
+  `ye2024openfedllm`, `huang2026lesft`.
 - 2.3.3 Federated Text-to-SQL. Zhang et al.: eight single-domain datasets
   for eight clients, fine-tune T5-base on local gold SQL, FedAvg, FedOPT
   and FedProx with loss-reduction reweighting, evaluated by exact string
@@ -428,14 +433,13 @@ FedExec-SQL sits in Table 1.
   final answer, reference is the previous iteration's model,
   length-normalized NLL term on preferred responses). Uses:
   `lanchantin2025bridging`, `pang2024irpo`.
-- 2.4.3 Preferences from execution, at one site. PLUM (sampled code run
-  on generated tests); CodeLutra (iterative sampling from the current
-  model, execution labels, DPO term plus a likelihood term on correct
+- 2.4.3 Preferences from execution, at one site. CodeLutra (iterative
+  sampling from the current model, execution labels, DPO term plus a likelihood term on correct
   outputs); the later rounds of ExCoT (Text-to-SQL outputs sampled from
   the model, checked by execution); Liu et al. (pairs built once from the
   SFT model, plain DPO). Closing point: data and the means to execute
-  outputs at one site. Uses: `zhang2024plum`, `tao2024codelutra`,
-  `zhai2025excot`, `liu2025cotdpo`.
+  outputs at one site. Uses: `tao2024codelutra`, `zhai2025excot`,
+  `liu2025cotdpo`.
 - 2.4.4 Federated preference optimization, two paragraphs. Paragraph
   one: FedDPO of OpenFedLLM (existing pairs at clients, fixed reference,
   DPO loss only); personalized versions (fixed preference datasets,
@@ -443,12 +447,11 @@ FedExec-SQL sits in Table 1.
   learns to choose between responses by human preference, the server
   trains DPO on pairs generated once). Paragraph two: federated methods
   for verifiable tasks: PubSwap and Fed-GRPO (correctness reward, GRPO),
-  FedAgent (rollouts of the current policy in client environments, GRPO
-  or PPO), Fed-SE (successful trajectories as maximum likelihood targets,
+  Fed-SE (successful trajectories as maximum likelihood targets,
   averaged LoRA adapters). Closing point: these tasks are outside
   Text-to-SQL. Uses: `ye2024openfedllm`, `zhu2026fedpdpo`,
   `jiang2026pfeddpo`, `wu2025fedbiscuit`, `nayak2026pubswap`,
-  `guo2026fedgrpo`, `chen2026fedagent`, `chen2025fedse`.
+  `guo2026fedgrpo`, `chen2025fedse`.
 - 2.5.1 Research positioning, with Table 1. Following the advisor's
   positioning paragraph: FedExec-SQL differs from existing federated
   Text-to-SQL methods in using SQL execution at clients as a source of
@@ -469,14 +472,14 @@ Must keep:
   advisor lists that the earlier text did not have (LLM-based methods,
   execution-guided decoding, self-correction, RLHF) go in with one
   sentence each, once there is a fact row.
-- CodeLutra is described once, in 2.4.3, with one neutral sentence among
-  PLUM, ExCoT and Liu et al. Table 1 has only federated methods.
+- CodeLutra is described once, in 2.4.3, with one neutral sentence beside
+  ExCoT and Liu et al. Table 1 has only federated methods.
 - Each sentence about a paper has a fact row (`checks/02_related_rows.md`,
   `checks/02_related_table1_rows.md`); no word that ranks a prior paper
   against the method.
 - 2.5 does not repeat the "first" claim (contribution 1 holds it).
 
-### 3 Methodology (5.5 pages, with Fig. 2 and Algorithm 1, Eq. 1 to 12)
+### 3 Methodology (5 pages, with Fig. 2 and Algorithm 1, Eq. 1 to 12)
 
 Goal: the reader has the problem and notation, then follows the framework
 through the advisor's nine steps exactly, from initialization to the full
@@ -514,10 +517,10 @@ step that uses it, enough to reproduce without opening another document.
 - 3.3.2 Warm-up rounds. A question needs at least one correct sample
   before it has a pair, so the first T_w rounds run FedAvg SFT: clients
   minimize the NLL of gold SQL normalized by token length (Eq. 3), the
-  server averages by the rule of 3.8. Numbers: samples for all 9,428 BIRD
-  train questions at five clients; among questions with at least one
-  labeled sample, 4,035 have no correct sample with the pretrained model,
-  2,698 after 2 warm-up rounds. Uses: `mcmahan2017fedavg`; B5.
+  server averages by the rule of 3.8. The reason for warm-up is stated
+  in words; the counts (4,035 BIRD train questions without a correct
+  sample with the pretrained model, 2,698 after 2 warm-up rounds) are in
+  the extended results, not in the paper. Uses: `mcmahan2017fedavg`; B5.
 - 3.4.1 Client-side SQL generation. Samples from the round's global model
   expose the errors it makes at the start of that round (Fig. 1); for
   each question the client draws N outputs at temperature 1, at most 256
@@ -610,7 +613,7 @@ Must keep:
 - Extra computation of the preference round: what work in 3.8.2, the
   measured numbers in 4.6.3.
 
-### 4 Experimental Setup and Results (7.5 pages, Table 2 to 8, Fig. 3 and 4)
+### 4 Experimental Setup and Results (7 pages, Table 2 to 7, Fig. 3)
 
 Goal: the reader knows the four RQs, a setup sufficient to reproduce,
 then gets the answer to each RQ in words, readable without opening the
@@ -621,8 +624,8 @@ answers RQ4, 4.8 interprets.
   the same number of communication rounds; results after T = 4 rounds
   unless a comparison states another round.
 - 4.1.1 Research questions. The advisor's four RQs, worded as in the table of section 3, as a list
-  (table in section 3 of this file); each RQ comes with a clause saying
-  what measures it.
+  (table in section 3 of this file); no sentence after the list says
+  what measures each RQ.
 - 4.2.1 Datasets. BIRD for all baselines, partitions and ablations;
   Spider for base models and extra evaluation sets; the number of
   questions and databases of BIRD train and Spider train; BIRD dev (1,534
@@ -646,7 +649,10 @@ answers RQ4, 4.8 interprets.
   IID partition that splits databases evenly at random; all clients take
   part in every round, except in one partial-participation setup on the
   10-client partition, where 5 clients are drawn at random in each round.
-  Uses: `li2022niidbench`.
+  Tie-breaking, unparsed queries, the tier exclusion rule, the redraw
+  rule and the minimum number of databases per client are not in the
+  paper; they are in the extended results and the repository. Uses:
+  `li2022niidbench`.
 - 4.3.1 Model and prompt. Main model Qwen2.5-Coder-1.5B-Instruct; for RQ1
   also Qwen2.5-Coder-0.5B-Instruct and DeepSeek-Coder-1.3B-Instruct
   (another family); the prompt presents the schema as `CREATE TABLE`,
@@ -772,62 +778,60 @@ hold heterogeneous, non-IID database distributions?
   The opening sentence of the step stays only if the two new rows show
   it; otherwise the step states the measured values. Uses: Table 4; D3,
   D6.
-- 4.6.2.3 By client, with Table 5. No client training alone reaches the
-  level of the shared model (local SFT 34.16 to 39.50 on BIRD dev; Spider
-  test waits on R13). At
-  every client of the two main partitions, the share of correct samples
-  is higher and the share of samples with an execution error is lower in
-  the second preference round than in the first, although the clients
-  differ widely in number of questions and number of pairs; the text
-  gives no per-client numbers, the table carries them. Uses: Table 5; A7,
-  C6.
-- 4.6.2.4 Client updates, with Table 6. In the first preference round,
+- 4.6.2.3 Local SFT, with Table 2. The shared FedAvg SFT model is above
+  every local SFT model on BIRD dev; the local SFT range on Spider test
+  is in Table 2 (waits on R13). The table by client and the paragraph on
+  samples by client (shares of correct samples and execution errors in
+  the two preference rounds) moved to the extended results. Uses: Table
+  2; A7.
+- 4.6.2.4 Client updates, with Table 5. In the first preference round,
   client updates point the same way: mean cosine 0.31 on BIRD and 0.27
   on Spider, while FedAvg SFT in the same round is 0.01 and 0.00, SFT in
   the preference-round setting 0.09 and 0.07, and the NLL term alone 0.08
   and 0.04; in the second preference round the value of the method is
-  0.05 and 0.04. The text states only the numbers of Table 6 (the two
+  0.05 and 0.04. The text states only the numbers of Table 5 (the two
   main setups); the range across the other setups stays in the notes.
-  Uses: Table 6; D5.
+  Uses: Table 5; D5.
 
 RQ3 (4.6.3). What communication and computational overhead does
 LoRA-based federated preference optimization incur?
 
-- 4.6.3.1 Communication, with Table 7. Clients train and send only the
+- 4.6.3.1 Communication, with Table 6. Clients train and send only the
   adapter: 18.5 million of 1.54 billion parameters, 73.9 MB versus
   3,087.4 MB for the full model per upload (2.4%); the upload equals that
   of FedAvg SFT in both kinds of round, so the preference rounds add no
   communication; samples, labels and pairs do not leave the client.
-  Uses: Table 7; E1.
-- 4.6.3.2 Extra computation of the preference round, with Table 7. The
+  Uses: Table 6; E1.
+- 4.6.3.2 Extra computation of the preference round, with Table 6. The
   preference round adds local sampling and labeling; over 4 rounds GPU
   time rises 27% (BIRD) and 12% (Spider) over FedAvg SFT; CPU labeling
   averages 65.6 and 1.1 minutes per client across the two preference
-  rounds, on BIRD mostly queries that hit the time limit. Uses: Table 7;
+  rounds, on BIRD mostly queries that hit the time limit. Uses: Table 6;
   E2.
-- 4.6.3.3 Accuracy by cost, with Fig. 4. With a fifth round, the GPU time
-  of FedAvg SFT is close to the method's on BIRD (173.0 versus 175.8
-  minutes per client) and above the method's on Spider (123.5 versus
-  110.8), as Fig. 4 draws and Table 7 prints for the method, while its
-  EX is
-  still lower by 5.80 and 4.28 points; by upload volume, the method after
-  3 rounds reaches 46.22 on BIRD dev, FedAvg SFT after 5 rounds 42.96.
-  Uses: Fig. 4, Fig. 3; E2, E3.
+- 4.6.3.3 Accuracy by cost, with Table 6 and Fig. 3. Table 6 prints
+  FedAvg SFT at 4 and 5 rounds and the method at 4 rounds, with GPU time
+  and EX. With a fifth round, the GPU time of FedAvg SFT is close to the
+  method's on BIRD (173.0 versus 175.8 minutes per client) and above the
+  method's on Spider (123.5 versus 110.8), while its EX is still lower by
+  5.80 and 4.28 points; by upload volume, the method after 3 rounds
+  reaches 46.22 on BIRD dev, FedAvg SFT after 5 rounds 42.96 (Fig. 3).
+  The figure of EX by GPU time is in the extended results. Uses: Table
+  6, Fig. 3; E2, E3.
 
 RQ4 (4.7). What are the contributions of client-side execution
 feedback, preference construction, and federated aggregation to the
 overall performance?
 
 - 4.7.1 Client-side execution feedback and the preference term, with
-  Table 8. Three steps in the same training setting, from the same round
+  Table 7. Three steps in the same training setting, from the same round
   2 adapter, each step adding one thing: FedAvg SFT in the
   preference-round setting (43.09 BIRD dev, 75.08 Spider test); add
   execution labels, NLL only on correct samples (45.24, +2.15; 76.94,
   +1.86); add the preference term, that is the method (48.76, +3.52;
   78.20, +1.26). On BIRD dev execution errors stay flat at the middle
   step (228 and 228) and drop only with the preference term (128). Uses:
-  Table 8; B9, B11, B4.
-- 4.7.2 Preference construction, with Table 8 and Table 3. Refreshing
+  Table 7; B9, B11, B4.
+- 4.7.2 Preference construction, with Table 7 and Table 3. Refreshing
   pairs and reference each round (BIRD dev 2.61, with or without the NLL
   term) and the NLL term (0.65, with refreshed or fixed pairs) add up to
   the gap to FedDPO on BIRD dev; the Spider test results of the four
@@ -835,8 +839,8 @@ overall performance?
   dev, at the same total number of rounds, warm-up raises EX by 3.06
   points; on Spider the effect is in TS, up 3.20 to 5.11 points on the
   three sets with an official test suite (the no-warm-up row of Table 3).
-  Uses: Table 8, Table 3; B1, B3, B10, B5.
-- 4.7.3 Federated aggregation, with Table 8. Federated preference rounds
+  Uses: Table 7, Table 3; B1, B3, B10, B5.
+- 4.7.3 Federated aggregation, with Table 7. Federated preference rounds
   versus the same preference training on pooled data at one site: 0.75
   EX points apart on Spider test; the BIRD dev cell waits on R6 (`??`).
   The row without aggregation: each BIRD client runs the two preference
@@ -846,12 +850,12 @@ overall performance?
   or preference, federated or one site). Changing the weights of the
   server average to question counts or equal weights, after the first
   preference round, shifts EX by at most 0.20 points on BIRD dev and 0.52
-  on Spider test. Uses: Table 8; B7, B6.
+  on Spider test. Uses: Table 7; B7, B6.
 - 4.8.1 Why execution feedback helps. Gold SQL is the target in warm-up
   and provides the result for labeling in preference rounds; the gain
   over FedAvg SFT on both benchmarks supports that clients can improve
   the shared model with local labels; by the ladder of 4.7.1 (execution
-  error column of Table 8), on BIRD execution errors fall only when
+  error column of Table 7), on BIRD execution errors fall only when
   rejected samples enter through the preference term (228, 228, then
   128), while on Spider they fall at both steps (175, 126, then 84).
   Uses: A1, B4, B11.
@@ -868,17 +872,17 @@ overall performance?
   queries that are correct across the test-suite variants; refreshing
   pairs around the round's global model keeps the signal on its current
   errors. Uses: B5, B1.
-- 4.8.4 Relation to centralized results. Zhai et al. report higher EX
-  with DPO on reasoning-trace pairs with execution labels, at one site;
-  here the gain over FedAvg SFT comes when clients compute their own
-  labels and train a shared model on them. Uses: `zhai2025excot`.
+- 4.8.4 Relation to centralized results (Zhai et al.): not in the paper.
 
 Must keep:
 
 - 4.1 prints the four RQs as worded in the table of section 3; each subsection of 4.6 and 4.7 opens
   with the answer to its RQ.
 - Each paragraph opens with the finding, in words. The text states only
-  numbers that a table or figure of the paper carries.
+  numbers that a table or figure of the paper carries. A results
+  paragraph states the finding with one or two numbers and leaves the
+  cells to the floats; the numbers in the steps above say which float
+  carries which number.
 - RQ1: execution errors are an observation, do not write that they are
   the whole gain; do not set the method next to filtering queries at
   inference (the execution filter table is in the notes, C28).
@@ -896,9 +900,9 @@ Must keep:
   write that LoRA reduces training time or memory, or that the method
   reduces computation compared with FedAvg SFT. The measurement of LoRA
   versus full fine-tuning is in the notes, not in the paper.
-- RQ4: Table 8 is arranged by the advisor's three components. The
+- RQ4: Table 7 is arranged by the advisor's three components. The
   comparison of preference rounds at one site from the same federated
-  warm-up is only in 4.7.3 and Table 8; 4.8.2 uses one clause. The row
+  warm-up is only in 4.7.3 and Table 7; 4.8.2 uses one clause. The row
   of the method at one site from the start (R17) is a different row, in
   Table 2 and 4.6.1.2; the text does not merge the two rows into one
   sentence. Aggregation weights are stated only for the first preference
@@ -977,11 +981,16 @@ Numbered in order of first mention.
 | Fig. 3 | EX by round on BIRD dev and Spider test, centralized SFT level, gap to FedAvg SFT after 4 rounds | `fig_rounds`, generated by `tools/charts.py` |
 | Table 3 | stacked top and bottom (side by side does not fit the page width); top: three base models (Spider test); bottom: EX and TS on Spider dev, Spider-Syn, Spider-Realistic (FedAvg SFT, method without warm-up, method, Δ) | `tab_models`, `tab_robust` |
 | Table 4 | the BIRD train partitions on BIRD dev: FedAvg SFT, method, Δ; centralized SFT level; plus a row for α = 0.5 with 20 clients (R16) and a row for 10 clients with 5 clients per round (R14) | `tab_federated` |
-| Table 5 | by client of the two main partitions: number of train questions, local SFT EX (BIRD; Spider after R13), number of pairs in the two preference rounds, share of correct samples and share of samples with an execution error in those two rounds | `tab_clients_main`, plus a local SFT column |
-| Table 6 | mean cosine between client updates, BIRD and Spider: FedAvg SFT, SFT in the preference-round setting, NLL term only, method in the first and second preference rounds | `tab_agreement_main` (generated) |
-| Table 7 | cost: upload bytes per client per round (adapter and full model); GPU time and labeling time per client over 4 rounds, and peak VRAM in training, of FedAvg SFT and the method | `tab_cost`, plus the upload-bytes block and a peak VRAM column (from the records of the rounds already run) |
-| Fig. 4 | EX by cumulative client GPU time, BIRD dev and Spider test, FedAvg SFT (to round 5) and the method | new, `tools/charts.py` |
-| Table 8 | ablation on BIRD dev and Spider test after 4 rounds, arranged by three components: execution feedback and preference term (ladder), preference construction, federated aggregation (the one-site rows, the row of clients running alone (R15) and the weights) | `tab_ablation`, rearranged |
+| Table 5 | mean cosine between client updates, BIRD and Spider: FedAvg SFT, SFT in the preference-round setting, NLL term only, method in the first and second preference rounds | `tab_agreement_main` (generated) |
+| Table 6 | cost: upload bytes per client per round (adapter and full model); per training set, FedAvg SFT at 4 rounds, FedAvg SFT at 5 rounds and the method at 4 rounds, with a Rounds column, GPU time and labeling time per client, peak VRAM in training and EX | `tab_cost`, generated by `tools/paper_numbers.py` (`table_cost_totals`) |
+| Table 7 | ablation on BIRD dev and Spider test after 4 rounds, arranged by three components: execution feedback and preference term (ladder), preference construction, federated aggregation (the one-site rows, the row of clients running alone (R15) and the weights) | `tab_ablation`, rearranged |
+
+The table by client (old Table 5, `tab_clients_main`) and the figure of
+EX by GPU time (old Fig. 4) left the paper on 2026-12-11. The extended
+results print the table by client `tab_clients`
+(`sections/S10_clients.tex`, without the local SFT column;
+`tab_clients_main` is no longer printed) and the figure (`fig_cost`,
+`sections/S7_labeling.tex`, label `fig:cost-budget`).
 
 The paper has no Supplementary Materials. What the paper does not print
 is in `extended.tex` ("FedExec-SQL: Extended Results and Reproduction
@@ -1012,12 +1021,12 @@ Waiting on results.
 
 | # | Goes into | What the reader needs to understand | Waiting on |
 |---|---|---|---|
-| R6 | 4.7.3, BIRD cell of the one-site row (Table 8) | the federated aggregation part of RQ4 on BIRD; all four cells SFT or preference, federated or one site | `bird_pooled_k2` (running; round 1: 45.89 against 46.22 federated on BIRD dev) |
+| R6 | 4.7.3, BIRD cell of the one-site row (Table 7) | the federated aggregation part of RQ4 on BIRD; all four cells SFT or preference, federated or one site | `bird_pooled_k2` (running; round 1: 45.89 against 46.22 federated on BIRD dev) |
 | R12 | 4.6.1.2, FedProx SFT row of the Spider test block (Table 2) | the second federated SFT baseline on both benchmarks | `prox/*`: FedProx SFT on Spider, 4 rounds (queued 2026-12-11) |
-| R13 | 4.6.1.2 and 4.6.2.3, Local SFT row of the Spider test block (Table 2), local SFT column for Spider (Table 5) | the local anchor on both benchmarks: does a client training alone reach the shared model | `local/client_c`: local SFT of the 5 Spider clients, 3 epochs (queued 2026-12-11) |
+| R13 | 4.6.1.2 and 4.6.2.3, Local SFT row of the Spider test block (Table 2) | the local anchor on both benchmarks: does a client training alone reach the shared model | `local/client_c`: local SFT of the 5 Spider clients, 3 epochs (queued 2026-12-11) |
 | R14 | 4.6.2.1, 4.6.2.2, partial-participation row (Table 4) | the gain when only half of the clients take part in a round | `bird_a05k10part5_sft`, `bird_a05k10part5_k2`: the 10-client partition of BIRD, 5 clients per round, FedAvg SFT 4 rounds and the method (queued 2026-12-11) |
-| R15 | 4.7.3, row of clients running alone (Table 8) | the federated aggregation part of RQ4: preference training without aggregation against federated | `bird_local_k2` (queued 2026-12-11) |
-| R17 | 4.4.3, 4.6.1.2, row of the method at one site (Table 2), both benchmarks | the centralized anchor of the method itself: what the federation costs the whole method (the one-site row of Table 8 pools only the preference rounds, from the federated warm-up) | `central_k2`, `bird_central_k2`: centralized SFT epoch 2, then two pooled preference rounds (queued 2026-12-11) |
+| R15 | 4.7.3, row of clients running alone (Table 7) | the federated aggregation part of RQ4: preference training without aggregation against federated | `bird_local_k2` (queued 2026-12-11) |
+| R17 | 4.4.3, 4.6.1.2, row of the method at one site (Table 2), both benchmarks | the centralized anchor of the method itself: what the federation costs the whole method (the one-site row of Table 7 pools only the preference rounds, from the federated warm-up) | `central_k2`, `bird_central_k2`: centralized SFT epoch 2, then two pooled preference rounds (queued 2026-12-11) |
 | R16 | 4.6.2.1, 4.6.2.2, 20-client row (Table 4) | a third number of clients at the same α | `bird_a05k20_sft`, `bird_a05k20_k2`: the α = 0.5 partition of BIRD with 20 clients, FedAvg SFT 4 rounds and the method (queued 2026-12-11); the split is built with at least 2 databases per client (the other splits: 3) |
 
 Each new row enters the paper with its measured value, also when it is
@@ -1047,10 +1056,10 @@ with reasons:
 |---|---|---|
 | The phrase "execution environments" in the research problem | drops this phrase | the paper runs only SQLite and every client can run queries; the outline itself places SQL dialect differences in Limitations |
 | Research Gap 4: naive aggregation cannot handle differences in preference distribution across clients | not stated | the measurements do not support it: changing aggregation weights shifts EX by at most 0.20 and 0.52 points; FedProx SFT is 0.19 points above FedAvg SFT; the paper uses FedAvg weighted by pair count |
-| Objective 5 ("reduce communication and computational overhead through parameter-efficient fine-tuning") and the closing phrase "improvements in computational efficiency" | the paper states the reduction of LoRA versus the full model in communication and in the number of trained parameters; it does not state training time or memory (owner, 2026-12-11) | federated papers of the same kind argue LoRA's saving from parameter counts and upload size, and none of the 30 papers measures full fine-tuning; our measurement on the 0.5B model (in the notes) shows no reduction in training time; the method also costs more computation than FedAvg SFT (Table 7) |
+| Objective 5 ("reduce communication and computational overhead through parameter-efficient fine-tuning") and the closing phrase "improvements in computational efficiency" | the paper states the reduction of LoRA versus the full model in communication and in the number of trained parameters; it does not state training time or memory (owner, 2026-12-11) | federated papers of the same kind argue LoRA's saving from parameter counts and upload size, and none of the 30 papers measures full fine-tuning; our measurement on the 0.5B model (in the notes) shows no reduction in training time; the method also costs more computation than FedAvg SFT (Table 6) |
 | RQ2: "in handling heterogeneous clients with non-IID database distributions" | changed to "when clients hold heterogeneous, non-IID database distributions" (owner, 2026-12-11; the advisor to be told); answered with what the numbers show: the gain holds across partitions and client counts, client updates point the same way | "handling" implies a part of the method for non-IID data, which the method does not have; the constructed skew does not lower FedAvg SFT, only client count lowers it, and it lowers both methods. The new wording asks how effective the framework is when clients differ, as the program-repair study in ACM TOSEM does (its RQ2 on the effect of data distribution, section "Impact of data heterogeneity") and as PPFedIT's section "Performance under different Non-IID Settings" does; of the 16 papers in the code, self-labelling and applied group, 14 only test under non-IID and claim that the gain holds |
 | RQ3: "How much communication and computational overhead can be reduced through LoRA-based federated preference optimization?" | changed to "What communication and computational overhead does LoRA-based federated preference optimization incur?" (owner, 2026-12-11; the advisor to be told); answered with the overhead of the framework over FedAvg SFT (equal upload, the extra computation of the preference rounds) and accuracy by cost | the original wording asks for a reduction, and the reduction is LoRA's: every federated baseline has it. Among 30 federated papers of the same kind none asks "how much can be reduced"; a paper that adds a step at the client reports the overhead of that step (PPFedIT, ACM TIST 2026: section "Additional computational overhead"; LESFT, CMC 2026). The new wording keeps the advisor's words "communication and computational overhead" and "LoRA-based federated preference optimization" |
-| Challenges, gaps, objectives, limitations, extensions as lists | written as prose, in the advisor's order; contributions stay a list | the paper is 21 pages; lists are longer without adding content |
+| Challenges, gaps, objectives, limitations, extensions as lists | written as prose, in the advisor's order; contributions stay a list | the paper is 20 pages; lists are longer without adding content |
 | Extension "Multi-agent SQL generation and verification" | not stated | not tied to any evidence of the paper; the other five extensions are stated |
 | Subsections of 4.6 | divided by RQ1 to RQ3; 4.7 is RQ4 | the outline does not divide 4.6; dividing by RQ gives each question one place where it is answered |
 | Roadmap at the end of the Introduction | one sentence added | journal convention; the outline does not forbid it |

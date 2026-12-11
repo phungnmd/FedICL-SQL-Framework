@@ -29,7 +29,7 @@ all):
 
 | # | Tasks | Signal, and the row of the paper (`OUTLINE.md`, section 6) | RQ | About |
 |---|---|---|---|---|
-| 57 | `bird_pooled_k2/round_2` with its evaluation | R6: BIRD cell of the one-site row, Table 8 | RQ4 | running, 5.5 h left |
+| 57 | `bird_pooled_k2/round_2` with its evaluation | R6: BIRD cell of the one-site row, Table 7 | RQ4 | running, 5.5 h left |
 | 69 | `bird_hybrid_k0/*`: preference round 1 from the base model on the samples of `bird_k0/round_1`, with gold and anchor rows, on BIRD dev | can a round with a term per question kind replace the FedAvg SFT warm-up; no row of the paper yet | RQ4 | 3.5 h |
 | 70 | `bird_hybrid_k2/*`: the same round from FedAvg SFT round 2 on the samples of `bird_k2/round_1`, on BIRD dev | does it improve the method's round; a part of the method if it passes | RQ4 | 4.5 h |
 | 66 | `central_k2/*`: centralized SFT epoch 2 on Spider, then the two preference rounds pooled; each on Spider test | how far the federated method is from the method at one site; R17, Table 2 | RQ1 | 6 h |
@@ -37,9 +37,9 @@ all):
 | 67 | `bird_central_k2/*`: the same as row 66 on BIRD, each round on BIRD dev | as row 66, on the main dataset; R17, Table 2 | RQ1 | 14 h |
 | 68 | Pilot, one database per client (69 clients of BIRD train, split `iid/k69`): `bird_iid69_sft/*` (FedAvg SFT rounds 1 and 2), `bird_iid69_k2/*` (one preference round from that round 2), `bird_iid69_k0/*` (one preference round from the base model); each on BIRD dev | how far FedAvg SFT falls with 69 clients, how much a preference round takes back, and whether the warm-up still pays there; no row of the paper yet | RQ2 | 18 h |
 | 65 | `bird_a05k20_sft/*`, `bird_a05k20_k2/*`: alpha 0.5 with 20 clients on BIRD; FedAvg SFT 4 rounds and the method | whether the loss grows with the number of clients (10 clients: 2.48 below 5); R16, Table 4 | RQ2 | 24 h |
-| 64 | `bird_local_k2/*`: each BIRD client alone, two preference rounds from its local SFT epoch 2, both rounds on BIRD dev | R15: row without aggregation, Table 8 | RQ4 | 18 h |
+| 64 | `bird_local_k2/*`: each BIRD client alone, two preference rounds from its local SFT epoch 2, both rounds on BIRD dev | R15: row without aggregation, Table 7 | RQ4 | 18 h |
 | 61 | `prox/*`: FedProx SFT (mu 0.01) on the Spider clients, 4 rounds, each on Spider test | R12: FedProx SFT row of the Spider block, Table 2 | RQ1 | 9.5 h |
-| 62 | `local/client_1` to `client_5`: local SFT of each Spider client, 3 epochs, each on Spider test | R13: Local SFT row of the Spider block, Table 2; Table 5 | RQ1 | 8.5 h |
+| 62 | `local/client_1` to `client_5`: local SFT of each Spider client, 3 epochs, each on Spider test | R13: Local SFT row of the Spider block, Table 2 | RQ1 | 8.5 h |
 
 How the reads steer the direction (a component specific to the
 federated setting; `LAB_LOG.md`, 2026-12-11, 11:40):
