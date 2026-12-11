@@ -1,17 +1,21 @@
-Organizations that cannot pool databases or annotated questions can
-jointly fine-tune a small language model to translate questions into
-structured query language (SQL). Federated supervised fine-tuning (SFT)
-uses annotated queries as targets. Local execution offers another source
-of supervision by checking the queries the model generates.
-In \method{}, clients first warm up the shared model with federated
-averaging (FedAvg) SFT. In each preference round, a client samples
-queries from the broadcast model, executes them locally, and pairs
-samples that return the annotated query's result with incorrect samples
-for the same question. The client trains with direct preference
-optimization (DPO), using that round's broadcast model as the reference,
-and a likelihood term on correct samples. The server averages the
-low-rank adaptation (LoRA) adapters. At equal rounds, \method{} improves
-execution accuracy (EX) over FedAvg SFT by a mean of
+Federated learning lets organizations train a shared model to translate
+questions into structured query language (SQL) while keeping databases
+and annotated questions local. Federated supervised fine-tuning (SFT)
+uses annotated queries as targets. Clients can also use the annotations
+to identify correct model outputs by comparing query results on their
+own databases. We propose
+\method{}, a federated learning framework that uses these comparisons
+to fine-tune a small language model. After warm-up with federated
+averaging (FedAvg) SFT, clients sample queries from the broadcast model
+and execute them locally. They pair queries that return the annotated
+query's result with incorrect samples for the same question. Clients
+train on these pairs with direct preference optimization (DPO) and a
+likelihood term on correct samples, using the broadcast model as the
+reference for DPO. Each updating client sends a count and a low-rank
+adaptation (LoRA) adapter, a small fraction of the full model's size in
+bytes. The server averages the adapters each round.
+At equal rounds, \method{} improves execution accuracy (EX) over
+FedAvg SFT by a mean of
 \texorpdfstring{\fact{seeds.gap.mean}}{%
   \csname pn@get\endcsname{fact/seeds.gap.mean}%
 } points across
@@ -21,12 +25,10 @@ execution accuracy (EX) over FedAvg SFT by a mean of
 Database Grounded in Text-to-SQL (BIRD) and by
 \texorpdfstring{\gap{spider}{fedavg}{4}{k2}{4}}{%
   \csname pn@get\endcsname{gap/qwen15/spider/fedavg/4/k2/4}%
-} points on Spider test. Execution errors fall by about half on both
-benchmarks. The EX advantage holds across the measured client partitions
-and counts, and EX also exceeds that of centralized SFT on pooled data.
-From the same federated warm-up, preference rounds run across the clients
-and at one site on the pooled client data reach nearly the same EX on both
-benchmarks.
-Each updating client sends one LoRA adapter and one count per round.
-FedAvg SFT uses the same upload, and the adapter occupies a small fraction
-of the full model's size in bytes.
+} points on Spider test, with about half as many execution errors on
+both benchmarks. The method improves EX across the evaluated client
+partitions and counts and achieves higher EX than centralized SFT on
+pooled data. Its federated preference rounds achieve nearly the same EX
+as the same rounds trained at one site on pooled client data, after the
+same federated warm-up. Local execution thus improves the shared model
+with the same per-client, per-round upload as FedAvg SFT.

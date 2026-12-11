@@ -1,30 +1,33 @@
 \section{Conclusion}\label{sec:conclusion}
 
 %% P 5.1
-\method{} trains a shared Text-to-SQL model from locally checked preference
-pairs, using the broadcast model for both sampling and reference in each
-preference round. At equal rounds, it improves EX over FedAvg SFT by a mean
-of \fact{seeds.gap.mean} points across \fact{seeds.n} training seeds on BIRD
-dev and by \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. Execution errors fall by about
-half on both benchmarks, and the EX gain holds across the measured client
-partitions and counts. LoRA limits the parameters clients train and the bytes
-they upload to a small fraction of the full model.
+\method{} makes local execution a source of supervision for a shared
+Text-to-SQL model. In each preference round, the broadcast model supplies
+the samples for locally checked pairs and serves as the shared reference.
+LoRA limits the parameters clients train and the bytes they upload to a
+small fraction of the full model. With this approach, \method{} raises EX
+over FedAvg SFT at equal rounds by a mean of \fact{seeds.gap.mean} points
+across \fact{seeds.n} training seeds on BIRD dev and by
+\gap{spider}{fedavg}{4}{k2}{4} points on Spider test. It produces about
+half as many execution errors on both benchmarks and improves EX across
+the evaluated client partitions and counts.
 
 %% P 5.2
-Clients need gold SQL for each training question and databases they can query. Comparing results on one
-database can label an incorrect query as correct when it happens to match the
-gold result. The benchmarks use English questions and SQLite databases. The
-federated settings cover up to \fact{split.bird.a0.5.k20.clients} clients and
-one partial-participation rate
-(\setting{part.clients} of \fact{split.bird.a0.5.k10.clients} clients per round).
-Generating and executing candidates adds local computation. Data stay at the
-clients. The adapter updates are shared without differential privacy and can
-reveal training information.
+Clients need gold SQL for each training question and databases they can
+query. Generating and executing candidates adds local computation. An
+incorrect query can earn a correct label if it happens to return the
+gold result on a database. The benchmarks use English questions and
+SQLite databases. The federated settings cover
+up to \fact{split.bird.a0.5.k20.clients} clients and one partial-participation
+rate (\setting{part.clients} of \fact{split.bird.a0.5.k10.clients} clients
+per round). Data stay at the clients, and shared adapter updates without
+differential privacy can reveal training information.
 
 %% P 5.3
-Future work includes larger federations with lower participation and
-differential privacy for adapter uploads. Alternative weighting based on pair
-quality, federated reinforcement learning with execution rewards, and
-personalized preference optimization extend the training procedure. Continual
-adaptation could address changing databases, and test-suite evaluation could
-provide labels across several versions of each local database.
+Larger federations with lower participation rates would test how the
+method scales, and differential privacy could protect adapter uploads.
+Pair-quality weighting, personalized preference optimization, and
+federated reinforcement learning with execution rewards offer ways to
+extend how clients learn from local feedback. Clients could also adapt
+their models as databases change and use a test suite to check each
+candidate against the gold result on several versions of a local database.
