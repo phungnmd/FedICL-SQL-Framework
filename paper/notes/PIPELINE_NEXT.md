@@ -2,15 +2,17 @@
 
 ## Status
 
-Read 2026-12-11, 13:00. One worker runs `bird_pooled_k2/round_2` (ends
-near 17:30, estimate). Eight lines stand behind it (`fedicl-sql`
-`6b8de6b3`, pushed), ordered by how early their signal is needed for
-the direction of the paper (owner, 2026-12-11): what the federation
-costs the whole method, then what it costs with fewer or more clients,
-then the rows that only complete a table. The worker takes them after
-its next pull, with no restart. A worker on the other card (step 2 or 3
-of `Run now`, the line of the free card) starts `central_k2/round_1` at
-once; with two workers the lines run about two at a time.
+Read 2026-12-11, 13:00; queue changed 2026-12-11 (`fedicl-sql`
+`d5d16d4c`, pushed). One card only. Its worker runs
+`bird_pooled_k2/round_2` (ends near 17:30, estimate); a running task is
+not stopped. Next, first in the file (owner, 2026-12-11), the two
+hybrid rounds on BIRD (rows 69 and 70): one preference round with a
+loss term per question kind, on stored samples, (a) from the base
+model, then (b) after the warm-up. The worker takes them after its next
+pull, with no restart. The eight lines below them follow, ordered by
+how early their signal is needed for the direction of the paper: what
+the federation costs the whole method, then what it costs with fewer
+or more clients, then the rows that only complete a table.
 
 `bird_pooled_k2/round_1` is read (`fcf3f1de`): 45.89 on BIRD dev against
 46.22 for the federated round (90 questions against 95, p 0.77): level.
@@ -22,12 +24,14 @@ repository `bc6f276`); the cells and sentences of the rows below print
 `??` until each row is committed, then `make numbers`, `make`, and the
 sentences that use the row are read again.
 
-Queued, in file order (hours are estimates on one card; about 118 h in
-all, about 60 h on two cards):
+Queued, in file order (hours are estimates on one card; about 126 h in
+all):
 
 | # | Tasks | Signal, and the row of the paper (`OUTLINE.md`, section 6) | RQ | About |
 |---|---|---|---|---|
 | 57 | `bird_pooled_k2/round_2` with its evaluation | R6: BIRD cell of the one-site row, Table 8 | RQ4 | running, 5.5 h left |
+| 69 | `bird_hybrid_k0/*`: preference round 1 from the base model on the samples of `bird_k0/round_1`, with gold and anchor rows, on BIRD dev | can a round with a term per question kind replace the FedAvg SFT warm-up; no row of the paper yet | RQ4 | 3.5 h |
+| 70 | `bird_hybrid_k2/*`: the same round from FedAvg SFT round 2 on the samples of `bird_k2/round_1`, on BIRD dev | does it improve the method's round; a part of the method if it passes | RQ4 | 4.5 h |
 | 66 | `central_k2/*`: centralized SFT epoch 2 on Spider, then the two preference rounds pooled; each on Spider test | how far the federated method is from the method at one site; R17, Table 2 | RQ1 | 6 h |
 | 63 | `bird_a05k10part5_sft/*`, `bird_a05k10part5_k2/*`: the 10 clients of alpha 0.5 on BIRD, 5 drawn a round; FedAvg SFT 4 rounds and the method | what is lost when half of the clients join a round; R14, Table 4 | RQ2 | 13.5 h |
 | 67 | `bird_central_k2/*`: the same as row 66 on BIRD, each round on BIRD dev | as row 66, on the main dataset; R17, Table 2 | RQ1 | 14 h |
@@ -42,6 +46,7 @@ federated setting; `LAB_LOG.md`, 2026-12-11, 11:40):
 
 | Read | If the gap is large | If it is small |
 |---|---|---|
+| rows 69, 70 against `bird_k0/round_1` (41.85) and `bird_k2/round_1` (46.22); pass: EX at least 1 point above, challenging at least 24 (69) or not below its control (70), simple not below 49.7 (69) or its control (70), "no such column" not above its control | (a) passes: round 2 and on toward 4 rounds, against 48.76; (b) passes: round 2 against 48.76, and the rows become a part of the method with an ablation of each kind | no gain: the warm-up stays, the loss stays as it is; the probe stays in the notes |
 | rows 66, 67 against the method (78.20 Spider test, 48.76 BIRD dev) | the loss is in the federated warm-up (the pooled preference rounds from the same warm-up are level): look at the SFT rounds, not at the average of the preference rounds | the federation costs the method nothing at 5 clients; no component can show a gain there |
 | row 63 against `bird_a05k10` (41.46, 46.74) | partial participation is where a part can show a gain (selection of clients, local work) | the method is robust to it; stated as a result |
 | row 68: `bird_iid69_sft` rounds 1, 2 against 5 clients (38.85, 42.70); `bird_iid69_k2/round_1` against 46.22; `bird_iid69_k0/round_1` against `bird_iid69_sft/round_1` (5 clients: 41.85 against 38.85) | FedAvg SFT falls far and the preference round takes much of it back, or the round without warm-up is level with the round after it: the warm-up becomes a setting that depends on the number of clients, and the gain over FedAvg SFT grows with the clients | both fall alike: one database per client needs more rounds; the row stays in the notes |
@@ -107,8 +112,9 @@ in `LAB_LOG.md` by date and in the Git history of this file.
    & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; git fetch origin; if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }; git merge --ff-only origin/main; if ($LASTEXITCODE -ne 0) { throw 'Merge failed (a publication may be running: run the line again)' }; uv run --no-sync python -m scripts.gpu_worker run --gpu 0; if ($LASTEXITCODE -ne 0) { throw 'Worker stopped (see status)' } }
    ```
 
-3. GPU 1: the same line with `--gpu 1`. A second worker takes the first
-   ready task no other worker holds (`central_k2/round_1` while
+3. GPU 1: the same line with `--gpu 1`, only when a second card is free
+   (one card now). A second worker takes the first ready task no other
+   worker holds (`bird_hybrid_k0/reuse_samples` while
    `bird_pooled_k2/round_2` runs).
 
    ```powershell
@@ -123,6 +129,8 @@ in `LAB_LOG.md` by date and in the Git history of this file.
 
 | # | Tasks | What it answers | About | State |
 | --- | --- | --- | --- | --- |
+| 69 | `bird_hybrid_k0/*` (copy of the samples, round 1, its evaluation on BIRD dev, publications) | one preference round from the base model where each question gets the term its samples allow: the pairs of the mixed questions as in the method; NLL on the gold SQL of the all-wrong questions whose gold is nearest to the model (per-token NLL at or below the client's median), all such rows weighing 0.33 of the pairs; NLL on the model's most frequent correct sample of the all-correct questions; the rows ride on the updates of the pairs. Against `bird_k0/round_1` (41.85; simple 50.16, moderate 31.25, challenging 22.76) | about 3.5 h (estimate) | queued 2026-12-11 (`d5d16d4c`), first in the file |
+| 70 | `bird_hybrid_k2/*` (the same) | the same round from FedAvg SFT round 2 on the samples of `bird_k2/round_1`, against 46.22 | about 4.5 h (estimate) | queued 2026-12-11 (`d5d16d4c`), after row 69 |
 | 60 | `fullft_cost/qwen05b_client4` with its publication | RQ3, measured: what LoRA saves a client against full fine-tuning in training time, peak VRAM and upload bytes; client 4 of the Spider split on Qwen2.5-Coder-0.5B, one FedAvg SFT round and one preference round on stored pairs, each with LoRA and with every weight trainable; nothing evaluated | about 2.5 h (estimate) | done 2026-12-11 (`92ee1303`): full fine-tuning against LoRA, SFT round 1,338.7 s against 2,170.0 s, peak reserved 15.64 against 13.66 GiB (allocated 6.16 against 3.27); preference round 781.0 s against 1,172.9 s, 17.63 against 17.46 GiB (allocated 8.16 against 5.29); trainable parameters 494.0 M against 8.8 M; upload 988.1 MB against 35.2 MB; no failure |
 | 59 | `product_avg/*` (four re-aggregations in product space, each with its evaluation on BIRD dev and publications) | RQ2: does averaging the client products B·A, cut back to rank 16, differ from averaging A and B apart, in EX and in distance from the mean update, at 5 and 10 clients; the four rounds of `server_lr`, read against 45.76, 46.74, 49.22 and 41.46 | about 30 min (estimate) | done 2026-12-11 (`f46d6117`, `31147612`, `972bc3e1`, `9cf697b8`): 45.70, 46.68, 48.63, 41.20 against 45.76, 46.74, 49.22, 41.46; the factor average is 0.027, 0.032, 0.032 and 0.115 of the update norm away from the mean product, the best rank-16 adapter 0.025, 0.031, 0.031 and 0.110 |
 | 58 | `server_lr/*` (eight re-aggregations at server learning rate 1.5 and 2, each with its evaluation on BIRD dev and publications) | whether a larger server step gives back what 10 clients lose (FedAvg SFT 44.65 to 41.46, the method 49.22 to 46.74 from 5 to 10 clients): the client adapters of `bird_a05k10_k2` rounds 1 and 2, `bird_a05_k2` round 2 and `bird_a05k10_sft` round 4 averaged again, no training; read against 45.76, 46.74, 49.22 and 41.46 | about 1 h (estimate) | done 2026-12-11 (`063ba903` to `0b922053`), at 1.5 and 2: the 10-client line, preference round 1, 45.24 and 36.38 against 45.76; round 2, 46.15 and 44.52 against 46.74; the 5-client line, round 2, 48.50 and 46.94 against 49.22; FedAvg SFT at 10 clients, round 4, 42.24 and 43.22 against 41.46 |

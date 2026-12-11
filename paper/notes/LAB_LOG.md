@@ -4,6 +4,56 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 15:20: a loss term per question kind; two probes queued first
+
+- Question (owner): instead of the FedAvg SFT warm-up, run preference
+  rounds from the start and give the questions without a pair (all
+  samples wrong, all correct) an SFT-like loss; and work out the loss so
+  that DPO and SFT both help. Two research notes, read in arXiv and
+  against our committed audits: `research_notes/Loss DPO và SFT/`
+  (`hybrid_by_question.md`, `joint_loss_design.md`).
+- What they say. The loss after the warm-up (beta 0.1, lambda 1, DPO on
+  summed log-probs, NLL a per-token mean) is the form of CodeLutra and
+  Iterative RPO; no change there. Our two failures with the gold SQL:
+  as the chosen side (39.24) DPO pushes the model's own samples down
+  and the mass goes to SQL that runs and is wrong (wrong results 673 to
+  827); as NLL rows (42.37) the golds of all-wrong questions are the
+  text farthest from the model (per-token NLL 0.26 to 0.54 against 0.10
+  to 0.20 for correct samples), and training on them breaks easy
+  questions ("no such column" 197 to 263, simple 50.70 to 49.73), the
+  "Unknown examples" effect of Gekhman et al. The scale of a gold row
+  was not the cause. Every published one-stage form trades simple for
+  challenging; a stage before the preference rounds is the form without
+  that trade. Replacing the warm-up is unlikely to reach 48.76.
+- Decision (owner): run the loss with a term per question kind both
+  from the base model (a) and after the warm-up (b), one card, (a)
+  first, ahead of the whole queue; the running `bird_pooled_k2/round_2`
+  is not stopped.
+- The loss (arm "hybrid"). Mixed questions: the pairs and loss of the
+  method. All-wrong: an NLL row on the gold SQL only when its per-token
+  NLL under the round's start is at or below the client's median of
+  such golds (about half), all such rows together weighing 0.33 of the
+  pairs (the dose of the earlier gold rows, so the probe isolates the
+  selection). All-correct: an NLL row on the model's most frequent
+  correct sample, weight of one pair's NLL term (156 such questions at
+  base, 416 after the warm-up). The rows ride on the updates of the
+  pairs, so updates, order and cosine schedule are those of the
+  control; FedAvg by pair count. Code `fedicl-sql` `d5d16d4c`: a test
+  shows rows at weight 0 give the adapter of the pairs-only line.
+- Queue: `bird_hybrid_k0/*` on the samples of `bird_k0/round_1`
+  (against 41.85), then `bird_hybrid_k2/*` on the samples of
+  `bird_k2/round_1` (against 46.22); about 3.5 h and 4.5 h (estimate).
+  Resolved commands equal their controls except `--out` and the five
+  flags; one BIRD prompt with an anchor row rendered from its token ids
+  and read (dev question, render only).
+- Pass, read by level and error kind as well as EX: EX at least 1 point
+  above the control, challenging at least 24 for (a) and not below the
+  control for (b), simple not below 49.7 for (a) and not below the
+  control for (b), "no such column" not above the control. A pass of (a)
+  only opens the real comparison (the line has to beat 48.76 at equal
+  rounds); a pass of (b) makes the rows a candidate part of the method,
+  with one ablation per kind.
+
 ## 2026-12-11, 15:00: the paper written new in five sections, one writer session
 
 - One Codex session (thread `01a263d8-7ce4-7b13-b7ef-4f779b3bc95e`)
