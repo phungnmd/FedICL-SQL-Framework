@@ -4,6 +4,43 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 16:30: sources on non-IID data with pretrained models checked; step 2.3.4 added, its paragraph waits for the writer
+
+- Owner: the literature on why non-IID client data change little when
+  federated training starts from a pretrained model goes into Related
+  Work, after its sources are checked. The point came from another
+  agent's review of the notes, which the owner brought to the chat; its
+  other points are not taken up here.
+- Opened today, PDF text read here (not through a summary): Nguyen et
+  al. (arXiv 2206.15387v3, ICLR 2023; 2210.08090 is an earlier copy of
+  the same paper), Weller et al. (NAACL 2022), Luo et al. (arXiv
+  2412.01072v1; published in ACM TOSEM 35(3), 2026, not "2025"),
+  FedLLM-Bench (arXiv v1; DOI checked at Crossref), Chen et al. (ICLR
+  2023), FedAgent (PDF of the project page), and the page of
+  FedSTIP-Tuning (MDPI). Every quotation of
+  `RQ2_HETEROGENEITY.md` holds. Not opened: the published copies of
+  Weller, Luo and FedLLM-Bench.
+- Corrected: FedAgent is a NeurIPS 2026 poster (neurips.cc page read
+  again today: Thu, Dec 10, 2026, Hall C1 #A1219). The entry of this
+  morning that called it an arXiv preprint without a venue followed the
+  BibTeX of the project page; `references.bib` was right.
+- Taken for the paragraph: Nguyen, Weller, Luo, FedAgent. Left out:
+  FedLLM-Bench (it ranks algorithms on one dataset, has no IID
+  partition, and its two reasons are the authors' conjecture), Chen et
+  al. (visual recognition only), FedSTIP-Tuning (its result does not
+  depend on alpha by construction of its objective).
+- Done (paper repository): three entries in `references.bib`
+  (`nguyen2023where`, `weller2022pretrained`, `luo2026fedrepair`), fact
+  rows AW to AZ and row AH.4 in `checks/02_related_rows.md`, step 2.3.4
+  in `OUTLINE.md` and `OUTLINE_EN.md` with its line in "Mỗi ý nói ở
+  đâu"; `tools/lint.py` 0 stops.
+- Not done: the paragraph. Another session is shortening the paper (19
+  pages, sections not committed) through the writer's thread, and the
+  writer reached its usage limit at 16:00 (until 19:19) in the middle
+  of that session's fix of Section 2. The prompt is ready:
+  `paper/manuscript/cold_reviews/2026-12-11_rel234_prompt.md`, to be
+  sent to the same thread after that fix.
+
 ## 2026-12-11, 15:20: a loss term per question kind; two probes queued first
 
 - Question (owner): instead of the FedAvg SFT warm-up, run preference

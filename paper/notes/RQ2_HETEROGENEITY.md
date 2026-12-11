@@ -47,8 +47,8 @@ bài có câu hỏi:
 
 | Bài | Câu hỏi về heterogeneity | Trả lời ở đâu |
 |---|---|---|
-| Program repair (arXiv 2412.01072, TOSEM 2025) | RQ2 "How do data distributions in federated learning environments affect the repairing capabilities of LLMs?" (RQ1: FL có giúp không; RQ3: so các thuật toán FL) | 5.2 "RQ2: Impact of data heterogeneity", Tables 4 đến 7, Findings 4 đến 6 |
-| FedAgent (arXiv preprint, 2026; kiểm lại 2026-12-11: PDF không ghi venue, BibTeX của tác giả ghi arXiv preprint) | Câu ở Introduction: "(Q2) Is FedAgent robust when clients are heterogeneous?" (Q1: uniform split có bằng centralized không) | 5.2 "Impact of Task-Level Heterogeneity", 5.3 "Impact of Environment-Level Heterogeneity" |
+| Program repair (arXiv 2412.01072; ACM TOSEM 35(3), 2026, DOI 10.1145/3733599) | RQ2 "How do data distributions in federated learning environments affect the repairing capabilities of LLMs?" (RQ1: FL có giúp không; RQ3: so các thuật toán FL) | 5.2 "RQ2: Impact of data heterogeneity", Tables 4 đến 7, Findings 4 đến 6 |
+| FedAgent (NeurIPS 2026, poster; trang `neurips.cc/virtual/2026/poster/152469` đọc lại trực tiếp 2026-12-11; PDF không ghi venue và BibTeX trên project page vẫn ghi arXiv preprint) | Câu ở Introduction: "(Q2) Is FedAgent robust when clients are heterogeneous?" (Q1: uniform split có bằng centralized không) | 5.2 "Impact of Task-Level Heterogeneity", 5.3 "Impact of Environment-Level Heterogeneity" |
 | FedSTIP-Tuning (Applied Sciences 2026, đọc qua tóm tắt) | RQ đánh số trong tiêu đề subsection, ví dụ "6.2.5 Client-Scale System Behavior (RQ4)" | mỗi RQ một subsection |
 | Code translation (arXiv 2501.05724) | RQ1 đến RQ3 so local, federated, centralized; không có RQ riêng về skew | |
 
@@ -60,7 +60,7 @@ biết (FedCO, FedCW, UDAP) cũng vậy, không có RQ.
 Với mình: câu hỏi nêu ở Introduction (4.1), section 4.6.2 trả lời,
 như program repair và FedAgent.
 
-## 2a. RQ2 đổi lời (tiền lệ: bài program repair trên ACM TOSEM; FedAgent chỉ ở arXiv)
+## 2a. RQ2 đổi lời (tiền lệ: bài program repair trên ACM TOSEM; FedAgent ở NeurIPS 2026)
 
 So câu hỏi:
 
@@ -182,7 +182,7 @@ làm. Sửa:
 | Phần | Việc | Cần run? |
 |---|---|---|
 | Table 4 | Hàng theo thứ tự IID, α 0.5, α 0.1, rồi đường kẻ, α 0.5 với 10 client; giữ hàng centralized SFT làm mốc. Thêm hai cột thành phần client: số câu hỏi mỗi client (IID 1,432 đến 2,712; α 0.5 k5 1,273 đến 2,830; α 0.1 683 đến 3,059; α 0.5 k10 255 đến 1,541) và % câu hard mỗi client (40 đến 43; 34 đến 55; 25 đến 58; 26 đến 53) | Không, `tools/paper_numbers.py` đã sinh |
-| 4.6.2.2, vế skew | FedAvg SFT IID đặt cạnh ba seed của α 0.1; một câu giải thích cite Nguyen, Chen, Weller và FedAgent (có thể đặt ở 4.8) | Không |
+| 4.6.2.2, vế skew | FedAvg SFT IID đặt cạnh ba seed của α 0.1. Phần literature vào Related Work, bước 2.3.4 (owner, 2026-12-11): Nguyen, Weller, Luo và FedAgent, mỗi bài một finding kèm task của nó; 4.6.2 và 4.8 nêu số của bài, không cite | Không |
 | 4.6.2.2, vế số client | McNemar FedAvg SFT α 0.5 k5 so với k10 significant (p 4.5e-5), nhưng chỉ một seed và khoảng một nửa mức giảm lấy lại được bằng server step 2. Câu đặt trọng tâm vào gain giữ (5.28); mức giảm nêu như số của Table 4, không kèm nguyên nhân (đã vào `OUTLINE.md`, 4.6.2.2) | Không |
 | 4.6.2.3, 4.6.2.4 | Giữ như outline. Precedent cho Table 6: cosine giữa client của FedSA-LoRA Fig. 2 | Không |
 
@@ -194,10 +194,26 @@ Việc mở:
   gọi là cơ chế (limit của D5: nó không giải thích gain và không phải
   hệ quả của non-IID). Thứ hợp với RQ2 là giá trị gần như nhau ở mọi
   partition (0.27 đến 0.35 qua chín setup, kể cả IID).
-- Kiểm nguồn trước khi cite: Nguyen et al. có hai arXiv ID (2206.15387
-  đọc full, 2210.08090 chỉ abstract) và caption Fig. 6 lệch với text;
-  FedAgent chưa đọc appendix K.3 và venue lấy theo PDF; venue của
-  FedLLM-Bench chưa xác nhận; câu trích từ bài MDPI chỉ qua tóm tắt.
+- Nguồn đã kiểm trên bản gốc (2026-12-11; fact row AW đến AZ và AH
+  trong `paper/manuscript/checks/02_related_rows.md`):
+  - Nguyen et al.: bài ICLR 2023 là arXiv 2206.15387 (v3); 2210.08090
+    là bản sớm của cùng bài, không cite. Contribution 2 và Table 9
+    khớp. Caption Fig. 6 lệch với text thật, nên không câu nào của
+    mình dựa vào hình đó.
+  - Weller et al. (NAACL 2022, DOI 10.18653/v1/2022.naacl-main.101):
+    Table 3 khớp (pretrained 88.1 / 88.3 / 86.7).
+  - Luo et al. (program repair): bản tạp chí là ACM TOSEM 35(3), 2026;
+    Finding 5 và câu abstract khớp; abstract bản tạp chí giữ finding.
+  - FedAgent: NeurIPS 2026 poster. Appendix K.3 chỉ là hình phân phối
+    theo client, không có gì bài cần.
+  - FedLLM-Bench (NeurIPS 2024 D&B, DOI khớp Crossref): câu trích
+    khớp, nhưng nó xếp hạng thuật toán trên một dataset, không có
+    partition IID, và hai lý do là phỏng đoán của tác giả. Không dùng.
+  - Chen et al. (ICLR 2023): abstract giới hạn ở "visual recognition
+    benchmarks". Không dùng.
+  - FedSTIP-Tuning (MDPI): câu trích khớp trên trang bài; kết quả
+    không đổi theo α là do objective của method, không phải bằng
+    chứng về LoRA fine-tuning. Không dùng.
 - Đã quyết (owner, 2026-12-11): dừng R8, R9, R11; không chạy line 10
   client với server step, cặp 20 client, hay federation trộn BIRD và
   Spider.

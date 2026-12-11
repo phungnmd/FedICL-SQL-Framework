@@ -184,6 +184,7 @@ các chỗ khác chỉ dùng một vế.
 | Method cao hơn centralized SFT | 4.6.1.2, kèm số | abstract |
 | Client heterogeneity của setting | 1.4 (challenge), 4.2.2 (partition) | 4.6.2 (kết quả); contribution 4 |
 | Client update đồng hướng ở preference round đầu | 4.6.2.4, Table 6 | 4.8.2 diễn giải |
+| Các nghiên cứu trước đo gì về non-IID khi train từ pretrained model | 2.3.4 | không chỗ nào khác (4.6.2 nêu số của bài, không cite) |
 | Database không có row không cho pair | 3.5.3 | 3.6.1 (điều kiện qualify) |
 | TS kiểm tra gì | 4.5.1 | 4.6.1.5; 4.7.2; 4.8.3 |
 | Test của các so sánh chính | 4.5.2 (cách test) | 4.6.1.1, 4.6.1.2, 4.6.1.5 (kết quả, bằng lời) |
@@ -387,6 +388,20 @@ FedExec-SQL trong Table 1.
   cho tám client, fine-tune T5-base trên gold SQL local, FedAvg, FedOPT
   và FedProx với loss-reduction reweighting, đánh giá bằng exact string
   match. Dùng: `zhang2023fl4sp`.
+- 2.3.4 Non-IID khi train từ pretrained model. Người đọc biết các
+  nghiên cứu trước đã đo gì về ảnh hưởng của client data non-IID khi
+  federated training bắt đầu từ một pretrained model. Nguyen et al.:
+  pretrained initialization thu hẹp khoảng cách giữa client data IID và
+  non-IID (image classification và next-word language modeling). Weller
+  et al.: với pretrained multilingual model, partition mỗi client một
+  ngôn ngữ đổi kết quả ít. Luo et al.: trong federated fine-tuning code
+  LLM cho program repair, heterogeneity của code ở client có ảnh hưởng
+  negligible so với IID. FedAgent: reinforcement learning cho LLM
+  agent giữ mức khi client khác nhau về phân phối task, và giảm khi
+  environment của các client phản hồi khác nhau. Mỗi finding nêu kèm
+  task của nó; đoạn chỉ mô tả, không nói gì về setup hay kết quả của
+  bài. Dùng: `nguyen2023where`, `weller2022pretrained`,
+  `luo2026fedrepair`, `chen2026fedagent`; fact row AW, AX, AY, AH.
 - 2.4.1 RLHF và DPO. Một câu về RLHF (ý của thầy); DPO học từ response
   preferred và dispreferred với reference model, không cần reward model.
   Dùng: `ouyang2022instructgpt`, `rafailov2023dpo`.
@@ -923,6 +938,9 @@ bản nộp.
    block; ghi địa chỉ repo code trong Availability of Data and
    Materials; repo public lúc nộp.
 2. Một câu về federated self-training ở 2.3: thêm hay không.
+3. Đoạn của bước 2.3.4 chưa viết (bước thêm ngày 2026-12-11, owner):
+   prompt cho writer ở `cold_reviews/2026-12-11_rel234_prompt.md`, gửi
+   sau khi fix Section 2 của lượt rút gọn xong.
 
 Chờ kết quả.
 

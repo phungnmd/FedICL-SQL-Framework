@@ -12,7 +12,11 @@ ICLR 2024 proceedings page, its ML Anthology record and its arXiv
 record; the same day the DOIs of DIN-SQL, DAIL-SQL and InstructGPT
 were checked again against Crossref, and the arXiv records of
 execution-guided decoding, DIN-SQL, DAIL-SQL and InstructGPT against
-the arXiv API (no difference found).
+the arXiv API (no difference found). Three were added the same
+day for step 2.3.4 (non-IID data when training starts from a pretrained
+model): Nguyen et al. (`nguyen2023where`, arXiv API and ML Anthology),
+Weller et al. (`weller2022pretrained`, Crossref and arXiv API) and Luo
+et al. (`luo2026fedrepair`, Crossref and arXiv API).
 
 ## 1. Verification
 
