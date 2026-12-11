@@ -24,6 +24,9 @@ Database Grounded in Text-to-SQL (BIRD) and by
 } points on Spider test. Execution errors fall by about half on both
 benchmarks. The EX advantage holds across the measured client partitions
 and counts, and EX also exceeds that of centralized SFT on pooled data.
+From the same federated warm-up, preference rounds run across the clients
+and at one site on the pooled client data reach nearly the same EX on both
+benchmarks.
 Each updating client sends one LoRA adapter and one count per round.
 FedAvg SFT uses the same upload, and the adapter occupies a small fraction
 of the full model's size in bytes.
