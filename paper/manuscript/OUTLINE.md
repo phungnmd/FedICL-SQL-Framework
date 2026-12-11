@@ -722,11 +722,12 @@ hold heterogeneous, non-IID database distributions?
   round đầu, dù các client rất khác nhau về số câu hỏi và số pair; văn
   không nêu số từng client, bảng mang chúng. Dùng: Table 5; A7, C6.
 - 4.6.2.4 Client update, với Table 6. Ở preference round đầu, update
-  của các client đồng hướng: mean cosine 0.31 trên BIRD (0.27 đến 0.35
-  qua chín setup, kể cả IID và 10 client), trong khi FedAvg SFT ở cùng
-  round là 0.01, SFT ở setting của preference round 0.09 và chỉ NLL
-  term 0.08; ở preference round thứ hai giá trị này là 0.05. Dùng:
-  Table 6; D5.
+  của các client đồng hướng: mean cosine 0.31 trên BIRD và 0.27 trên
+  Spider, trong khi FedAvg SFT ở cùng round là 0.01 và 0.00, SFT ở
+  setting của preference round 0.09 và 0.07, chỉ NLL term 0.08 và 0.04;
+  ở preference round thứ hai giá trị của method là 0.05 và 0.04. Văn
+  chỉ nêu số của Table 6 (hai setup chính); khoảng qua các setup khác
+  ở notes. Dùng: Table 6; D5.
 
 RQ3 (4.6.3). What communication and computational overhead does
 LoRA-based federated preference optimization incur?
@@ -742,8 +743,9 @@ LoRA-based federated preference optimization incur?
   65.6 và 1.1 phút mỗi client qua hai preference round, trên BIRD phần
   lớn là query chạm time limit. Dùng: Table 7; E2.
 - 4.6.3.3 Accuracy theo cost, với Fig. 4. Với round thứ năm, GPU time
-  của FedAvg SFT gần bằng method trên BIRD (865 so với 879 phút) và
-  vượt method trên Spider (620 so với 555), trong khi EX vẫn thấp hơn
+  của FedAvg SFT gần bằng method trên BIRD (173.0 so với 175.8 phút
+  mỗi client) và vượt method trên Spider (123.5 so với 110.8), như
+  Fig. 4 vẽ và Table 7 in cho method, trong khi EX vẫn thấp hơn
   5.80 và 4.28 điểm; theo lượng upload, method sau 3 round đạt 46.22
   trên BIRD dev, FedAvg SFT sau 5 round là 42.96. Dùng: Fig. 4, Fig. 3;
   E2, E3.
@@ -781,8 +783,10 @@ overall performance?
 - 4.8.1 Vì sao execution feedback giúp. Gold SQL là target ở warm-up và
   cấp kết quả để label ở preference round; gain so với FedAvg SFT trên
   hai benchmark ủng hộ rằng client cải thiện được model chung bằng
-  label local; bậc thang của 4.7.1 cho thấy đưa rejected sample vào qua
-  preference term là thứ giảm execution error. Dùng: A1, B4.
+  label local; theo bậc thang của 4.7.1 (cột execution error của
+  Table 8), trên BIRD execution error chỉ giảm khi rejected sample vào
+  qua preference term (228, 228, rồi 128), còn trên Spider nó giảm ở cả
+  hai bậc (175, 126, rồi 84). Dùng: A1, B4, B11.
 - 4.8.2 Vì sao average đủ dùng với client heterogeneous. Diễn giải của
   bài, nói là diễn giải: client có schema rời nhau vẫn nhận cùng một
   loại tín hiệu từ execution label, khớp với việc update đồng hướng ở
@@ -898,7 +902,7 @@ Phải giữ:
 | Algorithm 1 | toàn bộ training procedure | viết trong section Methodology, ở 3.9 |
 | Table 2 | BIRD dev và Spider test: EX, EX theo mức độ khó, Δ so với FedAvg SFT, số execution error; hai hàng trung bình 3 seed trên BIRD dev; khối Spider test thêm hàng Local SFT và FedProx SFT (R12, R13); mỗi khối thêm hàng method tại một site (R17) | `tab_main`, sinh bởi `tools/paper_numbers.py` |
 | Fig. 3 | EX theo round trên BIRD dev và Spider test, mức centralized SFT, khoảng cách với FedAvg SFT sau 4 round | `fig_rounds`, sinh bởi `tools/charts.py` |
-| Table 3 | trái: ba base model (Spider test); phải: EX và TS trên Spider dev, Spider-Syn, Spider-Realistic (FedAvg SFT, method không warm-up, method, Δ) | `tab_models`, `tab_robust` |
+| Table 3 | xếp trên dưới (hai phần cạnh nhau không vừa bề rộng trang); trên: ba base model (Spider test); dưới: EX và TS trên Spider dev, Spider-Syn, Spider-Realistic (FedAvg SFT, method không warm-up, method, Δ) | `tab_models`, `tab_robust` |
 | Table 4 | các partition của BIRD train trên BIRD dev: FedAvg SFT, method, Δ; mức centralized SFT; thêm hàng α = 0.5 với 20 client (R16) và hàng 10 client với 5 client mỗi round (R14) | `tab_federated` |
 | Table 5 | theo client của hai partition chính: số câu hỏi train, EX của local SFT (BIRD; Spider sau R13), số pair ở hai preference round, tỷ lệ sample correct và tỷ lệ sample có execution error ở hai round đó | `tab_clients_main`, thêm cột local SFT |
 | Table 6 | mean cosine giữa các client update, BIRD và Spider: FedAvg SFT, SFT ở setting của preference round, chỉ NLL term, method ở preference round đầu và thứ hai | `tab_agreement_main` (đã sinh) |
@@ -914,27 +918,11 @@ bản nộp.
 
 ## 6. Open
 
-Trước khi viết (việc của main session).
-
-1. `CLAIMS.md`: thêm D6 (gain giữ ở 10 client; cả hai method thấp hơn
-   ở 10 client, một seed, không nêu nguyên nhân), E3 (accuracy theo
-   cost),
-   B11 (bậc execution label không có preference term so với SFT
-   control); đổi phạm vi của D5, B6 và E1 (nay nêu trong bài, với limit
-   hiện có); đổi các ô "nêu ở đâu" sang số mục mới; mục 2 của nó thành
-   bốn contribution. (xong 2026-12-11)
-2. Citation mới cho bốn ý của thầy ở Section 2 (LLM-based Text-to-SQL,
-   execution-guided decoding, self-correction, RLHF): chọn bài, thêm
-   entry bib và fact row ở `checks/02_related_rows.md`.
-   (xong 2026-12-11)
-3. Float: `make numbers` sinh Table 3 đến 8 theo cách xếp mới và macro
-   cho các số mới; Fig. 4 thêm vào `tools/charts.py`; Fig. 2 thêm bước
-   aggregation nếu hình hiện có chưa vẽ.
-4. `TERMS.md`: số phương trình mới (Eq. 1 đến 12 theo mục 4, Section 3).
-   (xong 2026-12-11)
-5. `writing_page.py` ghép văn với bước theo marker `%% P`; văn cũ mang
-   id của khung cũ, nên trang chỉ đúng khi các file section mới thay
-   file cũ.
+1. Trước khi nộp: điền bốn statement (Funding, Author Contributions,
+   Availability of Data and Materials, Conflicts of Interest) và author
+   block; ghi địa chỉ repo code trong Availability of Data and
+   Materials; repo public lúc nộp.
+2. Một câu về federated self-training ở 2.3: thêm hay không.
 
 Chờ kết quả.
 
@@ -952,14 +940,6 @@ Mỗi hàng mới vào bài với giá trị đo được, kể cả khi nó th�
 đợi; claim của nó (limit kèm theo) vào `CLAIMS.md` khi có số. Bài không
 chờ các hàng này để viết: ô của chúng là `??` cho tới khi kết quả được
 commit.
-
-Trước khi nộp.
-
-1. Bốn statement: Funding, Author Contributions, Availability of Data
-   and Materials, Conflicts of Interest.
-2. Author block.
-3. Địa chỉ repo code trong Availability of Data and Materials; repo
-   public lúc nộp.
 
 Không đưa vào bài (giữ ở notes cho rebuttal): bảng execution filter
 (`tab_filter`); các hàng server learning rate 1.5 và 2 và product-space

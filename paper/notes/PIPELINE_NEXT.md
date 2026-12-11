@@ -68,8 +68,8 @@ What to know about the new lines (`LAB_LOG.md`, 2026-12-11):
   with one update trained at learning rate 0, and the name of the vLLM
   working file passed the path limit of Windows at 69 clients; neither
   changes a line of 20 clients or fewer.
-- Peak reserved VRAM expected as the measured lines they copy (18.90 to
-  19.87 GiB); none of the new lines has run. A failing task stops its
+- Peak reserved VRAM expected as the measured lines they copy (about
+  18.9 GiB); none of the new lines has run. A failing task stops its
   worker: send back the `STOP queue` line.
 
 Not queued: one dataset per client (owner, 2026-12-11: skipped); a

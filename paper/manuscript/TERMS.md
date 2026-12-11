@@ -132,6 +132,26 @@ Open points (not decided here; the outline does not define them):
   $p_k^{t} = 0$; Eq. 12 covers it, and the client is left out of the
   normalization of $p_k^{t}$.
 
+## Labels
+
+The `\label` of each numbered part, so that the sections refer to each
+other and `extended.tex` refers to the paper by the same names. A part
+not listed (a paragraph, a line of the algorithm) takes a label of the
+writer's choice.
+
+| Part | Label |
+|---|---|
+| Sections 1 to 5 | `sec:intro`, `sec:related`, `sec:method`, `sec:experiments`, `sec:conclusion` |
+| 2.1 to 2.5 | `sec:rel-t2s`, `sec:rel-exec`, `sec:rel-fed`, `sec:rel-pref`, `sec:positioning` |
+| 3.1 to 3.9 | `sec:formulation`, `sec:overview`, `sec:warmup`, `sec:sampling`, `sec:labeling`, `sec:pairs`, `sec:objective`, `sec:aggregation`, `sec:algorithm` |
+| 4.1 to 4.8 | `sec:rqs`, `sec:datasets`, `sec:implementation`, `sec:baselines`, `sec:metrics`, `sec:results`, `sec:ablation`, `sec:discussion` |
+| 4.2, the paragraphs on the federated partition | `sec:fed-setups` |
+| 4.6.1 to 4.6.3 | `sec:main`, `sec:noniid`, `sec:cost` |
+| Fig. 1 to 4 | `fig:idea`, `fig:overview`, `fig:rounds`, `fig:cost` |
+| Table 1 to 8 | `tab:related`, `tab:main`, `tab:models`, `tab:federated`, `tab:by-client`, `tab:cosine`, `tab:cost`, `tab:ablation` |
+| Algorithm 1 | `alg:method` |
+| Eq. 1 to 12 | `eq:goal`, `eq:round-obj`, `eq:sft`, `eq:sample`, `eq:label`, `eq:label-sets`, `eq:qualifying`, `eq:pairs`, `eq:dpo`, `eq:client-obj`, `eq:loss`, `eq:aggregation` |
+
 ## Lab words
 
 Words of the notes and the code that the paper does not use.

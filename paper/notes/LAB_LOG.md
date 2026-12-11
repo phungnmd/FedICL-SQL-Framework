@@ -4,6 +4,35 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 14:30: preparation for the rewrite read; outline and labels corrected
+
+- Two agents prepared the five-section paper (paper repository,
+  `23b62c3` to `dd43a93`): `CLAIMS.md` by RQ with D6, E3 and B11 and
+  the warm-up (B5) and one-site (B7) claims narrowed; fact rows for
+  prompting, execution-guided decoding, self-correction
+  (`chen2024selfdebug`, new) and RLHF, and Table 1 cell by cell;
+  equations 1 to 12 in `TERMS.md`; tables in the new arrangement,
+  Fig. 4, and the five section files as skeletons. The earlier
+  sections are copies under `manuscript/.sources/v5_sections/`
+  (ignored by Git), a source of facts only.
+- Peak VRAM: `gpu_peak_reserved_mb` of a FedAvg SFT record is bytes /
+  1e6 (`fedls_sql/runtime/resources.py`), so 20,313 MB is 18.92 GiB.
+  The entries of this log that give 19.80 to 19.88 GiB for FedAvg SFT
+  divided by 1,024 and are about 0.9 GiB too high; Table 7 prints 18.9
+  and is right. Preference rounds record GiB directly
+  (`peak_reserved_gib`).
+- Outline corrected (both files): 4.6.2.4 states the cosines of
+  Table 6 only (0.31 and 0.27; the range 0.27 to 0.35 mixed BIRD with
+  Spider and no table carries it); 4.6.3.3 gives GPU minutes per
+  client as Fig. 4 and Table 7 do (173.0 against 175.8, 123.5 against
+  110.8; the earlier 865, 879, 620, 555 were sums over five clients);
+  4.8.1 says the preference term carries the drop in execution errors
+  on BIRD (228, 228, 128) while on Spider both steps lower them (175,
+  126, 84); Table 3 is stacked; the Open list is back to the form the
+  writing page reads.
+- `TERMS.md` has the labels of sections, floats and equations, the
+  names `extended.tex` refers to.
+
 ## 2026-12-11, 13:00: pilot with one database per client queued (owner); what the warm-up rests on
 
 - Owner's two questions: what happens with one database per client,
