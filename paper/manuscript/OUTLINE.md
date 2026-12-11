@@ -927,12 +927,12 @@ Chờ kết quả.
 
 | # | Vào đâu | Người đọc cần hiểu gì | Chờ |
 |---|---|---|---|
-| R6 | 4.7.3, ô BIRD của hàng một site (Table 8) | vế federated aggregation của RQ4 trên BIRD; đủ bốn ô SFT hay preference, federated hay một site | `bird_pooled_k2` (đang chạy; round 1 đã publish 2026-12-11) |
-| R12 | 4.6.1.2, hàng FedProx SFT của khối Spider test (Table 2) | baseline SFT federated thứ hai có trên cả hai benchmark | FedProx SFT trên Spider, 4 round (queue 2026-12-11) |
-| R13 | 4.6.1.2 và 4.6.2.3, hàng Local SFT của khối Spider test (Table 2), cột local SFT của Spider (Table 5) | mốc local có trên cả hai benchmark: train một mình có đạt mức model chung không | Local SFT của 5 client Spider, 3 epoch (queue 2026-12-11) |
-| R14 | 4.6.2.1, 4.6.2.2, hàng partial participation (Table 4) | gain khi mỗi round chỉ một nửa số client tham gia | partition 10 client của BIRD, 5 client mỗi round: FedAvg SFT 4 round và method (queue 2026-12-11) |
+| R6 | 4.7.3, ô BIRD của hàng một site (Table 8) | vế federated aggregation của RQ4 trên BIRD; đủ bốn ô SFT hay preference, federated hay một site | `bird_pooled_k2` (đang chạy; round 1: 45.89 so với 46.22 federated trên BIRD dev) |
+| R12 | 4.6.1.2, hàng FedProx SFT của khối Spider test (Table 2) | baseline SFT federated thứ hai có trên cả hai benchmark | `prox/*`: FedProx SFT trên Spider, 4 round (queue 2026-12-11) |
+| R13 | 4.6.1.2 và 4.6.2.3, hàng Local SFT của khối Spider test (Table 2), cột local SFT của Spider (Table 5) | mốc local có trên cả hai benchmark: train một mình có đạt mức model chung không | `local/client_c`: local SFT của 5 client Spider, 3 epoch (queue 2026-12-11) |
+| R14 | 4.6.2.1, 4.6.2.2, hàng partial participation (Table 4) | gain khi mỗi round chỉ một nửa số client tham gia | `bird_a05k10part5_sft`, `bird_a05k10part5_k2`: partition 10 client của BIRD, 5 client mỗi round, FedAvg SFT 4 round và method (queue 2026-12-11) |
 | R15 | 4.7.3, hàng từng client chạy một mình (Table 8) | vế federated aggregation của RQ4: preference training không có aggregation so với federated | `bird_local_k2` (queue 2026-12-11) |
-| R16 | 4.6.2.1, 4.6.2.2, hàng 20 client (Table 4) | mức số client thứ ba ở cùng α | partition α = 0.5 với 20 client của BIRD: FedAvg SFT 4 round và method (queue 2026-12-11) |
+| R16 | 4.6.2.1, 4.6.2.2, hàng 20 client (Table 4) | mức số client thứ ba ở cùng α | `bird_a05k20_sft`, `bird_a05k20_k2`: partition α = 0.5 với 20 client của BIRD, FedAvg SFT 4 round và method (queue 2026-12-11); split dựng với tối thiểu 2 database mỗi client (các split khác: 3) |
 
 Mỗi hàng mới vào bài với giá trị đo được, kể cả khi nó thấp hơn mong
 đợi; claim của nó (limit kèm theo) vào `CLAIMS.md` khi có số. Bài không

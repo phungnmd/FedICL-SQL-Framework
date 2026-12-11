@@ -4,6 +4,50 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 11:10: five lines queued for RQ1, RQ2 and RQ4 (owner); `bird_pooled_k2` round 1 read
+
+- Owner: what makes the answers to the RQs better is run, for every RQ;
+  one dataset per client is skipped. Queued behind `bird_pooled_k2`
+  (`fedicl-sql` `7fff8c24`, `dae38c10`, `98303456`, `3bff7e44`, pushed;
+  109 tasks, about 74 h on one card, estimate): `prox/*` (FedProx SFT
+  on Spider, R12), `local/client_c` (local SFT on Spider, R13),
+  `bird_a05k10part5_sft/*` and `_k2/*` (5 of the 10 alpha 0.5 clients a
+  round, R14), `bird_local_k2/*` (each BIRD client alone, R15, moved
+  from `parked.toml`), `bird_a05k20_sft/*` and `_k2/*` (20 clients,
+  R16). The outline has their rows with placeholders (`772b2f6`).
+- Partial participation: the preference runner drew its clients by its
+  own round index, so its rounds would have trained other clients than
+  FedAvg SFT rounds 3 and 4. Fixed with `--participation-offset`
+  (`7fff8c24`, with a test; lines without the flag keep their
+  identity). Clients of rounds 1 to 4, seed 0: 3, 5, 6, 8, 9; 2, 5, 6,
+  9, 10; 4, 5, 6, 7, 8; 2, 3, 4, 8, 10 (50 to 61% of the questions a
+  round).
+- The 20-client split: `build_federated.py --alpha 0.5 --seed 42` as
+  the 10-client one, but `--min-client-dbs 2` (3 needs 60 of the 69
+  databases and finds no assignment in 1,000 draws). 2 to 5 databases
+  and 180 to 940 questions a client. A setting that differs from the
+  other splits: the extended document states it.
+- `bird_local_k2`: the `needs` on `bird_local/client_c` are dropped
+  (the parser refuses a dependency on a later task; the rows are
+  committed). Local SFT curves on Spider cut from 8 to 3 epochs, as on
+  BIRD.
+- Checked here before the push: the diff of the participation change,
+  the first command of each line, `tests/test_participation.py`,
+  `test_active_queue.py`, `test_task_queue.py` (72 passed, 4 skipped);
+  the full suite was run by the agent that wrote the lines (716 passed,
+  4 skipped). Not checked: a rendered BIRD prompt (the databases are on
+  the server; the commands equal their measured lines flag for flag),
+  and that the new roots are empty on the server.
+- `bird_pooled_k2/round_1` on BIRD dev (`fcf3f1de`): 45.89, against
+  46.22 for `bird_k2/round_1` (90 questions against 95, exact McNemar
+  p 0.77, computed here from the committed predictions): the federated
+  round keeps the level of the round at one site, as on Spider.
+- Not queued: a second base model on BIRD (about 30 h) and the
+  partitions on Spider (about 34 h); both estimates.
+- Started the same day: two research agents on a component specific to
+  the federated setting (notes to come under `research_notes/Thành
+  phần federated/`); nothing of it is queued.
+
 ## 2026-12-11, 10:26: the runs the outline needs; `bird_pooled_k2` round 1 published
 
 - Each RQ of the outline read against the committed rows and the queue:

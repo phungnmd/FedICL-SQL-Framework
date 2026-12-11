@@ -998,12 +998,12 @@ Waiting on results.
 
 | # | Goes into | What the reader needs to understand | Waiting on |
 |---|---|---|---|
-| R6 | 4.7.3, BIRD cell of the one-site row (Table 8) | the federated aggregation part of RQ4 on BIRD; all four cells SFT or preference, federated or one site | `bird_pooled_k2` (running; round 1 published 2026-12-11) |
-| R12 | 4.6.1.2, FedProx SFT row of the Spider test block (Table 2) | the second federated SFT baseline on both benchmarks | FedProx SFT on Spider, 4 rounds (queued 2026-12-11) |
-| R13 | 4.6.1.2 and 4.6.2.3, Local SFT row of the Spider test block (Table 2), local SFT column for Spider (Table 5) | the local anchor on both benchmarks: does a client training alone reach the shared model | Local SFT of the 5 Spider clients, 3 epochs (queued 2026-12-11) |
-| R14 | 4.6.2.1, 4.6.2.2, partial-participation row (Table 4) | the gain when only half of the clients take part in a round | the 10-client partition of BIRD, 5 clients per round: FedAvg SFT 4 rounds and the method (queued 2026-12-11) |
+| R6 | 4.7.3, BIRD cell of the one-site row (Table 8) | the federated aggregation part of RQ4 on BIRD; all four cells SFT or preference, federated or one site | `bird_pooled_k2` (running; round 1: 45.89 against 46.22 federated on BIRD dev) |
+| R12 | 4.6.1.2, FedProx SFT row of the Spider test block (Table 2) | the second federated SFT baseline on both benchmarks | `prox/*`: FedProx SFT on Spider, 4 rounds (queued 2026-12-11) |
+| R13 | 4.6.1.2 and 4.6.2.3, Local SFT row of the Spider test block (Table 2), local SFT column for Spider (Table 5) | the local anchor on both benchmarks: does a client training alone reach the shared model | `local/client_c`: local SFT of the 5 Spider clients, 3 epochs (queued 2026-12-11) |
+| R14 | 4.6.2.1, 4.6.2.2, partial-participation row (Table 4) | the gain when only half of the clients take part in a round | `bird_a05k10part5_sft`, `bird_a05k10part5_k2`: the 10-client partition of BIRD, 5 clients per round, FedAvg SFT 4 rounds and the method (queued 2026-12-11) |
 | R15 | 4.7.3, row of clients running alone (Table 8) | the federated aggregation part of RQ4: preference training without aggregation against federated | `bird_local_k2` (queued 2026-12-11) |
-| R16 | 4.6.2.1, 4.6.2.2, 20-client row (Table 4) | a third number of clients at the same α | the α = 0.5 partition of BIRD with 20 clients: FedAvg SFT 4 rounds and the method (queued 2026-12-11) |
+| R16 | 4.6.2.1, 4.6.2.2, 20-client row (Table 4) | a third number of clients at the same α | `bird_a05k20_sft`, `bird_a05k20_k2`: the α = 0.5 partition of BIRD with 20 clients, FedAvg SFT 4 rounds and the method (queued 2026-12-11); the split is built with at least 2 databases per client (the other splits: 3) |
 
 Each new row enters the paper with its measured value, also when it is
 lower than hoped; its claim (with its limit) enters `CLAIMS.md` when the
