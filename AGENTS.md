@@ -249,15 +249,23 @@ deviate.
   the writer only through the gate of `paper/notes/WRITING_PLAN.md`,
   section 4. The main session does this reading itself; a cold read
   (two independent sessions) runs only when the owner asks for one.
-- The paper argues its case and never passes judgment on itself. It
-  leads with what the method does, on the measure where the effect
-  shows. A limit decides which claim is made; it does not become a
-  hedge inside the sentence. Limitations and extensions are two short
+- The paper argues its case in the voice of an author presenting
+  results, as the model papers do (LESFT: "consistently outperforms
+  strong baselines"; FedCO: "significantly improves accuracy and
+  convergence"; FedCCM: "the results confirm the effectiveness"): a
+  result is stated as what the method achieves, with the verbs of the
+  field, wherever the numbers support it (owner, 2026-12-11). It is not
+  written as an account or a defense: no sentence explains a procedure
+  inside a result, answers an objection nobody raised, or softens a
+  gain ("holds", "persists", "measured", "consistent with this
+  interpretation"). It leads with what the method does, on the measure
+  where the effect shows. A limit decides which claim is made; it does
+  not become a hedge inside the sentence. Limitations and extensions are two short
   paragraphs of the Conclusion, as the advisor's outline places them.
   Weaknesses are told to the
-  owner, not volunteered in the paper. A sentence that tells the
-  reader how to rate the work is the paper's own verdict, and a
-  reviewer repeats it (the outside review of 2026-12-09 took its
+  owner, not volunteered in the paper. A sentence that rates the work
+  down is the paper's own verdict against itself, and a reviewer
+  repeats it (the outside review of 2026-12-09 took its
   limits on novelty from our own sentences). So the text has no word
   that ranks a prior paper against our method or says ours is like it
   ("closest", "as in", "similar to", "builds on", "inspired by"), no
