@@ -142,19 +142,12 @@ response to reviewers, not for writing.
 - The discussion says why the findings hold, where they apply, and ends
   with the scope paragraph. The conclusion says what the work shows and
   what is left. Neither repeats the numbers of the results.
-- Length follows the model papers, as a habit and not as a quota
-  (owner, 2026-12-11; `AGENTS.md`, Writing). Asked before a section is
-  written or grows: how much do the model papers tell for a question of
-  this kind (about five analyses in a whole experiment section, where
-  ours told 22 with nine floats and ran to 26 pages); does the
-  paragraph say something its float does not; is this already said
-  elsewhere. A step of the outline is content, not a paragraph: one
-  paragraph may carry several steps. When an argument needs one more
-  paragraph or float, it is written.
-- A point is made once, in the place that owns it: prior work is cited
-  once where the reader meets it; a claim the results support carries no
-  qualifier; no sentence answers an objection the text has not raised (a
-  reviewer's question goes to `REBUTTAL_NOTES.md`, not into the text).
+- Length follows the model papers (`AGENTS.md`, Writing). Before a
+  section is written or grows: how much do the model papers tell for a
+  question of this kind; does the paragraph say something its float
+  does not; is it already said elsewhere.
+- A point is made once, in the place that owns it. A reviewer's
+  question goes to `REBUTTAL_NOTES.md`, not into the text.
 - Sentences are those of the field: read the same section of an example
   paper first for how it leads its reader. The model papers (owner,
   2026-12-11) sit next to ours by journal or by topic: LESFT (CMC
@@ -167,13 +160,10 @@ response to reviewers, not for writing.
   and CodeLutra as a model of voice does not make it the frame of the
   method.
 - Conventions: active voice, "we" for a design choice or a finding; a
-  citation is a pointer, not a word; a caption names what the float shows and explains only what
-  its own labels cannot (a symbol, a mark), as the federated papers of
-  CMC do (owner, 2026-12-09; before: a caption readable without the
-  text, which gave captions of 75 words against 13 to 28 there); a
-  pointer to a section of the main text is used only where the reader
-  cannot find the place alone; an abbreviation is defined at first use; American spelling; no
-  em dashes.
+  citation is a pointer, not a word; a caption names what the float
+  shows and explains only what its own labels cannot; a pointer to a
+  section is used only where the reader cannot find the place alone;
+  an abbreviation is defined at first use; American spelling.
 
 ## 4. Checks and tools
 
