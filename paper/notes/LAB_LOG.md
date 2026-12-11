@@ -4,6 +4,18 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 18:15: a probe that passes may retrain the main rows (owner); ablations by benchmark in published papers
+
+- Owner, asked whether a pass of `bird_hybrid_k2` (row 70) would justify
+  training the main rows again: yes, if it makes the paper better; the
+  same for any other direction, and the paper may be rewritten if the
+  direction is worth it. The rows already trained and the text already
+  written do not decide.
+- Owner: yes to reading the ablation tables of the surveyed method
+  papers for components whose effect shows on one dataset only (ours:
+  warm-up and pair renewal on BIRD, the NLL term on Spider). Two Opus
+  agents, notes to `research_notes/Ablation theo benchmark/`.
+
 ## 2026-12-11, 18:00: four lines parked, the 69-client pilot moved up (owner)
 
 - Proposed here and approved by the owner after the pooled BIRD read:
