@@ -114,7 +114,7 @@ Khi một row về: `make numbers` (file này và tab Kết quả tự cập nh�
 | Federation | Training seed | 0 | FedAvg SFT round records (config.json, train_config) |
 | Federation | The training seed sets | the initialization of the adapter, the order of the training examples, the sampling and the pairing of the preference rounds | fedls_sql/training/lora_trainer.py; fedls_sql/preference/sampling.py; fedls_sql/federated/pref_rounds.py |
 | Federation | Seed of the client splits | 42 | split files (meta.json) |
-| Federation | Fewest databases of a client | 5 (3 with ten clients); the partition is drawn again until every client holds as many | split files (meta.json) |
+| Federation | Fewest databases of a client | 5 (3 with ten clients, 2 with twenty); the partition is drawn again until every client holds as many | split files (meta.json) |
 | Federation | Hardness of training questions | Spider train: the evaluation script of Spider; BIRD train: its criteria on the query parsed by sqlglot | processed_data/protocol_v2/*/db_tiers.json; fedls_sql/data/hardness.py |
 | FedAvg SFT round | Local epochs | 1 | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | Learning rate | 0.0002 | FedAvg SFT round records (config.json, train_config) |

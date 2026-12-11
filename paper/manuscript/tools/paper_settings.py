@@ -120,7 +120,7 @@ def collect() -> list[tuple]:
     pref_dropout = in_code("fedls_sql/federated/pref_rounds.py",
                            r"lora_r=setup\.lora_r, lora_alpha=setup\.lora_alpha, lora_dropout=([0-9.]+)", "the LoRA dropout of a preference round")
     in_code("fedls_sql/training/dpo.py", r"torch\.optim\.AdamW\(", "the preference optimizer")
-    in_code("fedls_sql/training/dpo.py", r"get_cosine_schedule_with_warmup\(opt, math\.ceil\(config\.warmup_ratio \* updates\), updates\)",
+    in_code("fedls_sql/training/dpo.py", r"get_cosine_schedule_with_warmup\(opt, warmup_updates\(updates, config\.warmup_ratio\), updates\)",
             "the preference schedule")
     bytes_ = same([x["communication_bytes"]["global_adapter"] for x in rounds if "communication_bytes" in x], "the adapter size")
     envs += [x["provenance"]["runtime_environment"] for x in rounds if "runtime_environment" in x["provenance"]]
@@ -226,10 +226,12 @@ def collect() -> list[tuple]:
     add(g, "Seed of the client splits", "split.seed", split_seed, source="split files (meta.json)")
     metas = [load(m) for m in sorted((CODE / "processed_data/protocol_v2").glob("*/*/federated/*/*/meta.json"))]
     fewest = sorted({(m["n_clients"], m["min_client_dbs"]) for m in metas if m["min_client_dbs"] is not None})
-    if fewest != [(5, 5), (10, 3)]:
+    # the Dirichlet partitions: 5 databases at least with 5 clients, 3 with 10, 2 with 20 (3 gives no assignment there)
+    if fewest != [(5, 5), (10, 3), (20, 2)]:
         raise SystemExit(f"STOP: the fewest databases of a client changed: {fewest}")
     add(g, "Fewest databases of a client", "split.min_dbs",
-        "5 (3 with ten clients); the partition is drawn again until every client holds as many", source="split files (meta.json)")
+        "5 (3 with ten clients, 2 with twenty); the partition is drawn again until every client holds as many",
+        source="split files (meta.json)")
     # the hardness levels behind the tiers: Spider's evaluator on Spider train; its criteria on the sqlglot parse on BIRD train
     tiers = {ds: load(CODE / "processed_data/protocol_v2" / rel / "db_tiers.json")["method"] for ds, rel in
              (("bird", "BIRD/original_train9428_dev1534"), ("spider", "SPIDER/processed_train8659_dev1034"))}
