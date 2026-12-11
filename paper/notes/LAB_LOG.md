@@ -104,6 +104,27 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   `paper/manuscript/cold_reviews/2026-12-11_rel234_prompt.md`, to be
   sent to the same thread after that fix.
 
+## 2026-12-11, 16:10: why the client-count sweep runs at alpha 0.5
+
+- Check (CPU, `dirichlet_split`, seed 42, nothing written; the alpha 0.1
+  k5 and alpha 0.5 k10/k20 draws reproduce the committed splits). With
+  whole databases (69 in BIRD train, 4 tiers), the minimum databases a
+  client (5, 3, 2 at 5, 10, 20 clients):
+
+  | alpha | 5 clients | 10 clients | 20 clients |
+  |---|---|---|---|
+  | 0.1 | 1 draw; 3 of 5 clients hold one tier | 251 draws; 5 of 10 one tier | no assignment in 1,000 draws |
+  | 0.3 | 1 draw; 0 of 5 | 4 draws; 4 of 10 | 8 draws; 8 of 20 |
+  | 0.5 | 1 draw; 0 of 5 | 3 draws; 2 of 10 | 3 draws; 3 of 20 |
+
+- Reading: alpha 0.1 cannot carry the sweep to 20 clients, and at 10
+  clients the redraw to the minimum, not alpha, shapes the split. 0.5 is
+  the value where every count is a near-first draw; it is also the
+  Dirichlet value of the published count sweeps in our notes (FedSA-LoRA;
+  RoLoRA from a summary only). The sweep carries its own 5-client point
+  (alpha 0.5 k5), so it is read within one alpha. For a reviewer; the
+  paper states the value only.
+
 ## 2026-12-11, 15:20: a loss term per question kind; two probes queued first
 
 - Question (owner): instead of the FedAvg SFT warm-up, run preference
