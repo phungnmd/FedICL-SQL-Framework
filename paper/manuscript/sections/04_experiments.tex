@@ -11,300 +11,198 @@ after $T$ rounds unless the comparison specifies another round.
 The evaluation addresses the following questions.
 \begin{itemize}
   \item \textbf{RQ1.} Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT?
-  We measure EX and execution errors against FedAvg SFT, including EX across base models and evaluation sets.
   \item \textbf{RQ2.} How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions?
-  We compare EX across database partitions and examine samples and updates by client.
   \item \textbf{RQ3.} What communication and computational overhead does LoRA-based federated preference optimization incur?
-  We measure client upload size, sampling and training time, and execution labeling time.
   \item \textbf{RQ4.} What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance?
-  We compare EX and execution errors across variants of the supervision, pair construction, and aggregation steps.
 \end{itemize}
 
 \subsection{Datasets and Federated Data Partitioning}\label{sec:datasets}
 
 %% P 4.2.1
-BIRD provides the data for the full set of baselines, partition comparisons,
-and ablations. Spider provides a second benchmark for the main comparisons
-and additional base models and evaluation sets. BIRD train~\cite{li2023bird}
-contains \fact{split.bird.a0.1.k5.questions} questions across
-\fact{split.bird.a0.1.k5.databases} databases. We evaluate on BIRD dev
-(\fact{questions.bird} questions) because the BIRD test set is private.
-Spider train~\cite{yu2018spider} has
-\fact{split.spider.a0.1.k5.questions} questions across
-\fact{split.spider.a0.1.k5.databases} databases, and Spider test contains
-\fact{questions.spider} questions. Training and evaluation databases are
-disjoint.
-
-%% P 4.2.1
-We also evaluate the models trained on Spider train on Spider dev
-(\fact{questions.spiderdev} questions) and its variants. In Spider-Syn
-(\fact{questions.syn} questions), schema-related words in the questions are
-replaced with manually selected synonyms~\cite{gan2021spidersyn}.
-Spider-Realistic (\fact{questions.realistic} questions) removes explicit
-mentions of column names~\cite{deng2021realistic}.
+BIRD train~\cite{li2023bird} contains \fact{split.bird.a0.1.k5.questions}
+questions across \fact{split.bird.a0.1.k5.databases} databases. We evaluate on
+BIRD dev (\fact{questions.bird} questions) because the test set is private.
+Spider train~\cite{yu2018spider} contains \fact{split.spider.a0.1.k5.questions}
+questions across \fact{split.spider.a0.1.k5.databases} databases. We evaluate
+on Spider test (\fact{questions.spider} questions) and Spider dev
+(\fact{questions.spiderdev} questions) and its variants. Spider-Syn
+(\fact{questions.syn} questions) replaces schema-related words with manually
+selected synonyms~\cite{gan2021spidersyn}. Spider-Realistic
+(\fact{questions.realistic} questions) removes explicit mentions of column
+names~\cite{deng2021realistic}. Training and evaluation databases are disjoint.
 
 %% P 4.2.2
-\phantomsection\label{sec:fed-setups}A partition assigns each database
-together with all its questions to a single client. Thus the database
-schemas are disjoint across clients under every partition. To vary the mix
-of difficulty, we apply the Spider script's easy, medium, hard, and
-extra-hard criteria to the gold queries in both training sets, using
-sqlglot to parse the BIRD queries. We rank databases by the fraction of
-their questions rated hard or extra-hard, including any unparsed queries in
-the denominator. We break ties by database identifier and divide the ranking
-into \setting{split.tiers} tiers of approximately equal size.
-
-%% P 4.2.2
-For the non-IID partitions, we use each database's tier as its label in the
-NIID-Bench label-Dirichlet procedure~\cite{li2022niidbench}. Within each tier,
-we shuffle the databases and draw their shares across clients from a
-symmetric Dirichlet with concentration $\alpha$. Smaller $\alpha$
-concentrates databases from a tier among fewer clients. We exclude clients
-that have already reached their equal share from the next tier's allocation
-and repeat the partition draw if a client falls below the minimum number of
-databases. The minimums are \fact{split.bird.a0.1.k5.min_dbs},
-\fact{split.bird.a0.5.k10.min_dbs}, and \fact{split.bird.a0.5.k20.min_dbs}
-databases for partitions of \fact{split.bird.a0.1.k5.clients},
-\fact{split.bird.a0.5.k10.clients}, and \fact{split.bird.a0.5.k20.clients}
-clients, respectively.
-
-%% P 4.2.2
-The main partition of each training set uses
+\phantomsection\label{sec:fed-setups}Each database and all its questions go to
+one client, so schemas are disjoint across clients. We rate gold queries using
+Spider's difficulty criteria, parsing BIRD queries with sqlglot, and rank
+databases by their share of hard and extra-hard questions. We divide the ranking
+into \setting{split.tiers} tiers of approximately equal size and use the tiers
+as labels for the NIID-Bench label-Dirichlet partition~\cite{li2022niidbench}.
+The procedure draws client shares within each tier from a symmetric Dirichlet
+with concentration $\alpha$. The main partition of each training set uses
 $\alpha={}$\fact{split.bird.a0.1.k5.alpha} and
-\fact{split.bird.a0.1.k5.clients} clients. On BIRD we additionally use
-$\alpha={}$\fact{split.bird.a0.5.k5.alpha} with
-\fact{split.bird.a0.5.k5.clients}, \fact{split.bird.a0.5.k10.clients}, or
-\fact{split.bird.a0.5.k20.clients} clients. The IID partition shuffles BIRD
-databases and divides them as evenly as possible among
-\fact{split.bird.iid.k5.clients} clients. The full-participation comparisons
-use every client in every round. For partial participation, we draw
-\setting{part.clients} of the \fact{split.bird.a0.5.k10.clients} clients at random in
-each round on the $\alpha={}$\fact{split.bird.a0.5.k10.alpha} partition.
+\fact{split.bird.a0.1.k5.clients} clients. BIRD also uses
+$\alpha={}$\fact{split.bird.a0.5.k5.alpha} with \fact{split.bird.a0.5.k5.clients},
+\fact{split.bird.a0.5.k10.clients}, or \fact{split.bird.a0.5.k20.clients} clients,
+and an IID partition that randomly divides databases as evenly as possible among
+\fact{split.bird.iid.k5.clients} clients. All clients participate in each round
+except in the partial-participation setting, which draws \setting{part.clients}
+of the \fact{split.bird.a0.5.k10.clients} clients at random per round on the
+$\alpha={}$\fact{split.bird.a0.5.k10.alpha} partition.
 
 \subsection{Implementation Details}\label{sec:implementation}
 
-%% P 4.3.1
-We use \setting{model}~\cite{hui2024qwen25coder} as the main model. For RQ1,
-we also evaluate \fact{model.qwen05}-Instruct and
+%% P 4.3.1 4.3.2
+We use \setting{model}~\cite{hui2024qwen25coder} as the main model and
+also evaluate \fact{model.qwen05}-Instruct and
 \fact{model.dsc13}-Instruct~\cite{guo2024deepseekcoder} on Spider test.
-We use the Qwen2.5-Coder evaluation prompt, which adapts the format of
-Chang and Fosler-Lussier~\cite{chang2023prompt}. The prompt presents the
-schema in \texttt{CREATE TABLE} statements and includes the question. It
-provides the benchmark evidence for BIRD and \setting{prompt.spider_rows} example rows per
-table for Spider.
-
-%% P 4.3.2
-We adapt the attention and feed-forward projections
-(\setting{lora.modules}) with LoRA rank \setting{lora.r} and scaling
-parameter \setting{lora.alpha}. The server averages the factors as specified
-in Section~\ref{sec:aggregation}. LoRA dropout is \setting{sft.dropout} during SFT
-and \setting{pref.dropout} in the preference rounds. For the main model the
-training sequence limit is \setting{max_len}. For
-\fact{model.dsc13}-Instruct it is \setting{max_len.deepseek}.
-
-%% P 4.3.2
-We use AdamW~\cite{loshchilov2019adamw} with a cosine learning-rate schedule.
-SFT, including local and centralized SFT, uses a learning rate of
-\setting{sft.lr}, weight decay of \setting{sft.wd}, and learning-rate warm-up
-over \setting{sft.warmup}. The corresponding preference-round settings are
-\setting{pref.lr}, \setting{pref.wd}, and warm-up over
-\setting{pref.warmup}. We accumulate gradients over \setting{sft.batch}
-examples per update in SFT and \setting{pref.batch} pairs per update in
-preference rounds. Each client starts each round with a fresh optimizer
-and schedule.
+The Qwen2.5-Coder evaluation prompt adapts the format of Chang and
+Fosler-Lussier~\cite{chang2023prompt}. It includes the question, the schema as
+\texttt{CREATE TABLE} statements, and either benchmark evidence for BIRD or
+\setting{prompt.spider_rows} example rows per table for Spider. We adapt the
+attention and feed-forward projections (\setting{lora.modules}) with LoRA rank
+\setting{lora.r} and scaling parameter \setting{lora.alpha}. The sequence limit is
+\setting{max_len} for the main model and \setting{max_len.deepseek} for
+\fact{model.dsc13}-Instruct. Each round starts with a fresh AdamW
+optimizer~\cite{loshchilov2019adamw} and cosine schedule. SFT, including local
+and centralized SFT, uses LoRA dropout \setting{sft.dropout}, learning rate
+\setting{sft.lr}, weight decay \setting{sft.wd}, learning-rate warm-up over
+\setting{sft.warmup}, and \setting{sft.batch} examples per update. Preference
+rounds use LoRA dropout \setting{pref.dropout}, learning rate \setting{pref.lr},
+weight decay \setting{pref.wd}, learning-rate warm-up over \setting{pref.warmup},
+and \setting{pref.batch} pairs per update.
 
 %% P 4.3.3
-We evaluate with greedy decoding, at most \setting{eval.tokens} new tokens,
-and no repetition penalty. The default training seed is \setting{seed}.
-For the main comparison on BIRD dev, we repeat FedAvg SFT and \method{} with
-seeds \fact{seeds.extra}. The client partitions use seed
-\setting{split.seed}.
-
-%% P 4.3.3
-Clients run sequentially on one graphics processing unit (GPU,
-\setting{hw.gpu}). Execution labeling uses \setting{pref.label_threads}
-central processing unit (CPU) threads. Sampling and evaluation use
-\setting{sw.engine}~\cite{kwon2023vllm}. The training implementation uses
-Python \setting{sw.python}, PyTorch \setting{sw.torch}, Transformers
+Evaluation uses greedy decoding with at most \setting{eval.tokens} new tokens
+and no repetition penalty. The partition seed is \setting{split.seed} and the
+default training seed is \setting{seed}. We repeat the main BIRD dev comparison
+with training seeds \fact{seeds.extra}. Clients run sequentially on one graphics
+processing unit (GPU, \setting{hw.gpu}), using \setting{pref.label_threads}
+central processing unit (CPU) threads for labeling. We use
+\setting{sw.engine}~\cite{kwon2023vllm} for sampling and evaluation, and Python
+\setting{sw.python}, PyTorch \setting{sw.torch}, Transformers
 \setting{sw.transformers}, and Parameter-Efficient Fine-Tuning (PEFT)
-\setting{sw.peft}. The repository listed in the Availability of Data and
-Materials statement contains the code, prompt and chat template, client
-partitions, and training and evaluation settings.
+\setting{sw.peft} for training. The code, configuration, and client partitions
+are available in the repository named in the Availability of Data and Materials
+statement.
 
 \subsection{Baseline Methods}\label{sec:baselines}
 
 %% P 4.4.1
-The baselines share the pretrained model, prompt, and evaluation decoding
-of \method{}. Trained baselines use the same LoRA configuration for the
-corresponding training stage. The \textit{No training} row evaluates the
-pretrained model. Local SFT trains an adapter on each client's data for
-\setting{central.epochs} epochs. Centralized SFT trains on the pooled
-training set for \setting{central.epochs} epochs.
+The baselines share the pretrained model, prompt, and evaluation decoding of
+\method{}. Trained baselines use the same LoRA configuration for the
+corresponding stage. \emph{No training} evaluates the pretrained model.
+Local SFT and Centralized SFT train for \setting{central.epochs} epochs on each
+client's data and on the pooled data, respectively. FedAvg
+SFT~\cite{mcmahan2017fedavg,zhang2023fl4sp} shares the first $T_w$ rounds with
+\method{} and is also evaluated after $T+1$ rounds. FedProx
+SFT~\cite{li2020fedprox} uses the main non-IID partitions and penalizes
+deviations from the broadcast adapter by adding
+$\frac{\mu}{2}\lVert\theta-\theta^{t-1}\rVert_2^2$ with
+$\mu={}$\setting{fedprox.mu} from OpenFedLLM~\cite{ye2024openfedllm}.
 
-%% P 4.4.1
-FedAvg SFT~\cite{mcmahan2017fedavg,zhang2023fl4sp} is the conventional
-federated SFT baseline. It runs for $T$ rounds, with the first $T_w$ rounds
-shared with \method{}. We also evaluate it after an additional SFT round
-on both benchmarks. FedProx SFT~\cite{li2020fedprox} uses the main non-IID
-partition of each training set and adds a quadratic penalty on the distance
-between the client and broadcast adapters. The penalty is
-$\frac{\mu}{2}\lVert\theta-\theta^{t-1}\rVert_2^2$, with coefficient
-$\mu={}$\setting{fedprox.mu} from the OpenFedLLM
-implementation~\cite{ye2024openfedllm}.
-
-%% P 4.4.2
-FedDPO uses the OpenFedLLM scheme with DPO alone. To supply pairs to clients
-with no preference dataset, we give FedDPO the execution-labeled pairs of
-the first \method{} preference round.
-Both methods start that round from the same warm-up model and use the same
-samples, labels, and pairs. In that round the NLL term is the only
-difference in the training objective. FedDPO keeps the same pairs and the
-broadcast model from the start of that round as its reference. It uses the
-preference-round training settings and runs for $T$ rounds including
-warm-up.
-
-%% P 4.4.3
-The \textit{\method{} at one site} row applies the entire training procedure
-to the pooled training set. It starts with \setting{onesite.epochs} epochs of centralized
-SFT and then runs $T-T_w$ preference rounds on the same pooled data using
-the settings of \method{}.
+%% P 4.4.2 4.4.3
+FedDPO uses OpenFedLLM's DPO-only objective~\cite{ye2024openfedllm} for the
+rounds after the shared federated warm-up. It uses the preference-round
+training settings and keeps
+the execution-labeled pairs and the broadcast reference from the first
+preference round fixed throughout. The \emph{\method{} at one site} baseline
+uses pooled data from the start, with \setting{onesite.epochs} epochs of
+centralized SFT followed by $T-T_w$ preference rounds at the settings of
+\method{}.
 
 \subsection{Evaluation Metrics}\label{sec:metrics}
 
 %% P 4.5.1
-For greedy predictions, we report the mean EX indicator defined in
-Section~\ref{sec:formulation} as a percentage. BIRD compares result rows as
-sets, with a joint time limit of \setting{timeout.bird} for the prediction and the gold
-query. Spider compares rows as multisets up to column permutation and
-requires row order to match when the gold query includes
-\texttt{ORDER BY}. Each Spider query has a limit of \setting{timeout.spider}.
-A prediction counts as an execution error if it meets the criteria in
-Section~\ref{sec:labeling} or is truncated at the evaluation token limit.
-For the breakdown by difficulty we use the BIRD dev labels and the Spider
-evaluation script's levels.
+We report the mean EX indicator (Section~\ref{sec:formulation}) for greedy
+predictions as a percentage. BIRD compares result rows as sets and limits the
+prediction and gold query jointly to \setting{timeout.bird}. Spider compares
+rows as multisets up to column permutation, requires row order to match when
+the gold query includes \texttt{ORDER BY}, and allows
+\setting{timeout.spider} per query. Evaluation counts truncated predictions as
+execution errors in addition to the cases in Section~\ref{sec:labeling}. The
+difficulty breakdown uses the BIRD dev labels and the Spider evaluation
+script's levels. Test-suite accuracy (TS)~\cite{zhong2020testsuite} requires
+results to match across database variants. We use the official Spider dev
+suite for Spider dev, Spider-Syn, and Spider-Realistic.
 
-%% P 4.5.1
-A query can agree with the gold result on one database even when the
-queries behave differently on other contents. Test-suite accuracy
-(TS)~\cite{zhong2020testsuite} requires the results to agree across the
-database variants in a suite. Spider dev, Spider-Syn, and Spider-Realistic
-use the same databases, so we evaluate all three on the official Spider dev
-test suite.
-
-%% P 4.5.2
-For the main comparisons, we pair correctness outcomes by evaluation
-question and apply a two-sided exact McNemar test~\cite{mcnemar1947note}.
-We apply the Holm correction across the tested comparisons~\cite{holm1979simple}
-and use a significance level of \fact{test.alpha}.
-
-%% P 4.5.3
-We measure communication as the bytes uploaded by one client per round.
-We record GPU time for sampling and training, elapsed time for execution
-labeling on the CPU, and peak video random-access memory (VRAM) during local
-training.
+%% P 4.5.2 4.5.3
+We pair correctness outcomes by question and use a two-sided exact McNemar
+test~\cite{mcnemar1947note} with Holm correction~\cite{holm1979simple} at
+the \fact{test.alpha} level. We measure communication in bytes uploaded per
+client per round. We report cumulative GPU time for sampling and training
+and elapsed CPU labeling time per client separately, along with peak video
+random-access memory (VRAM) during local training.
 
 \subsection{Results}\label{sec:results}
 
 \subsubsection{EX Across Benchmarks (RQ1)}\label{sec:main}
 
 %% P 4.6.1.1
-Execution-guided preference optimization improves EX over FedAvg SFT on
-both benchmarks. At seed~\setting{seed}, \method{} gains
-\gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
-\gap{spider}{fedavg}{4}{k2}{4} on Spider test, with higher EX at every
-difficulty level (Table~\ref{tab:main}). Across the \fact{seeds.n} BIRD dev
-training seeds, EX averages \fact{seeds.k2.mean}\% for \method{} and
-\fact{seeds.fedavg.mean}\% for FedAvg SFT, a mean gain of
-\fact{seeds.gap.mean} points. The sample standard deviations of EX are
-\fact{seeds.k2.sd} points for \method{} and \fact{seeds.fedavg.sd} for
-FedAvg SFT. The overall gains on both benchmarks and at each BIRD dev
-training seed are significant at the \fact{test.alpha} level after Holm
-correction.
+At the default seed and equal rounds, \method{} improves EX over FedAvg SFT
+by \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
+\gap{spider}{fedavg}{4}{k2}{4} on Spider test, with gains at every difficulty
+level. The mean gain across training seeds on BIRD dev is
+\fact{seeds.gap.mean} points. The overall gains on both benchmarks
+and at each BIRD dev training seed are significant at the
+\fact{test.alpha} level after Holm correction (Table~\ref{tab:main}).
 
 \begin{table}[!htb]
   \centering
-  \caption{EX (\%) overall and by difficulty, and execution-error counts on BIRD
-    dev and Spider test. Federated rows use $T$ rounds and local and centralized
-    SFT use \setting{central.epochs} epochs. $\Delta$ gives the EX difference from
-    FedAvg SFT in the same block, in points. Local SFT averages the client models,
-    with the EX range in parentheses. Rows averaged over training seeds give
-    overall EX as mean $\pm$ sample standard deviation. Other rows use
-    seed~\setting{seed}. Bold marks the highest EX and fewest execution errors
-    among the federated methods.}
+  \caption{EX (\%) overall and by difficulty, and execution-error counts.
+    Federated rows use $T$ rounds. Local and Centralized SFT use
+    \setting{central.epochs} epochs. $\Delta$ is the EX difference from
+    FedAvg SFT in points. Local SFT gives the mean across clients and the EX
+    range in parentheses. Seed averages give overall EX as mean $\pm$ sample
+    standard deviation. Other rows use seed~\setting{seed}. Bold marks the
+    highest EX and fewest execution errors among federated methods.}
   \label{tab:main}
   \footnotesize
   \input{generated/tab_main}
 \end{table}
 
 %% P 4.6.1.2
-\method{} also exceeds FedDPO and Centralized SFT on both benchmarks. The
-lead over FedDPO, which keeps the pairs and reference from the first
-preference round, is \gap{bird}{k2}{4}{feddpo}{4} points on BIRD dev and
-\gap{spider}{k2}{4}{feddpo}{4} on Spider test. Centralized SFT is less
-than one EX point above FedAvg SFT on each benchmark, and \method{} is
-\gap{bird}{central}{3}{k2}{4} points above Centralized SFT on BIRD dev
-and \gap{spider}{central}{3}{k2}{4} above it on Spider test. These gains
-over FedDPO and Centralized SFT are significant at the \fact{test.alpha}
-level. On BIRD dev, FedProx SFT is close to FedAvg SFT, and \method{}
-is significantly above FedProx SFT at the same level (Table~\ref{tab:main}).
+\method{} also exceeds FedDPO and Centralized SFT on both benchmarks and
+FedProx SFT on BIRD dev at the same significance level. Centralized SFT is
+less than one EX point above FedAvg SFT on either benchmark. FedProx SFT is
+close to FedAvg SFT on BIRD dev and scores \ex{spider}{fedprox}{4}\% EX on
+Spider test. Local SFT averages \fact{local.spider.mean}\% EX on Spider test.
+The absolute gaps to \method{} at one site are
+\gap{bird}{k2}{4}{centralk2}{4} points on BIRD dev and
+\gap{spider}{k2}{4}{centralk2}{4} on Spider test (Table~\ref{tab:main}).
 
-%% P 4.6.1.2
-FedProx SFT scores \ex{bird}{fedprox}{4}\% EX on BIRD dev and
-\ex{spider}{fedprox}{4}\% on Spider test. Local SFT averages
-\fact{local.bird.mean}\% and \fact{local.spider.mean}\% EX, respectively.
-The absolute EX gap between the federated and one-site versions of
-\method{} is \gap{bird}{k2}{4}{centralk2}{4} points on BIRD dev and
-\gap{spider}{k2}{4}{centralk2}{4} on Spider test.
-
-%% P 4.6.1.3
-The first preference round improves EX more than an additional SFT round
-from the same warm-up adapter. On BIRD dev the increases are
-\gap{bird}{fedavg}{2}{k2}{3} and \gap{bird}{fedavg}{2}{fedavg}{3}
-points, respectively. On both benchmarks the subsequent FedAvg SFT
-rounds stay at or below its third-round EX. Even after $T+1$ rounds,
-FedAvg SFT remains below \method{} after $T$ rounds
-(Fig.~\ref{fig:rounds}).
+%% P 4.6.1.3 4.6.1.4
+From the shared warm-up adapter, the first preference round raises EX
+more than another SFT round. Further SFT rounds never exceed the EX of
+that first post-warm-up SFT round on either benchmark. Even after $T+1$
+rounds, FedAvg SFT stays below \method{} at $T$ rounds
+(Fig.~\ref{fig:rounds}). At equal rounds, \method{} produces about half as
+many execution errors on both benchmarks (Table~\ref{tab:main}).
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics{figures/fig_rounds.pdf}
   \caption{EX by communication round on \panel{a} BIRD dev and \panel{b} Spider
     test at seed~\setting{seed}. Round zero marks the pretrained model. The
-    horizontal dotted line marks Centralized SFT after \setting{central.epochs}
-    epochs, and brackets give the EX gain of \method{} over FedAvg SFT at round $T$
-    in points.}
+    dotted line marks Centralized SFT after \setting{central.epochs} epochs.
+    Brackets give the EX gain over FedAvg SFT at round $T$ in points.}
   \label{fig:rounds}
 \end{figure}
 
-%% P 4.6.1.4
-The number of execution errors with \method{} is about half that with
-FedAvg SFT. It falls from \nerr{bird}{fedavg}{4} to \nerr{bird}{k2}{4}
-on BIRD dev and from \nerr{spider}{fedavg}{4} to \nerr{spider}{k2}{4}
-on Spider test (Table~\ref{tab:main}).
-
 %% P 4.6.1.5
-The EX advantage extends to both alternative base models on Spider test.
-It is \gap[qwen05]{spider}{fedavg}{4}{k2}{4} points with
-\fact{model.qwen05}-Instruct and \gap[dsc13]{spider}{fedavg}{4}{k2}{4}
-points with \fact{model.dsc13}-Instruct, both significant at the
-\fact{test.alpha} level (Table~\ref{tab:models}).
-
-%% P 4.6.1.5
-\method{} also improves both EX and TS on Spider dev and its two
-variants. The gains are smallest on Spider dev at
-\gap{spiderdev}{fedavg}{4}{k2}{4} EX and
-\tsgap{spiderdev}{fedavg}{4}{k2}{4} TS points, and largest on Spider-Syn
-at \gap{syn}{fedavg}{4}{k2}{4} EX and
-\tsgap{syn}{fedavg}{4}{k2}{4} TS points (Table~\ref{tab:models}).
+The EX advantage on Spider test extends to both alternative base models,
+with significant gains of \gap[qwen05]{spider}{fedavg}{4}{k2}{4} points with
+\fact{model.qwen05}-Instruct and \gap[dsc13]{spider}{fedavg}{4}{k2}{4} with
+\fact{model.dsc13}-Instruct. With the main model, \method{} improves both EX
+and TS on Spider dev and its variants (Table~\ref{tab:models}).
 
 \begin{table}[!htb]
   \centering
-  \caption{Results with different base models on Spider test (top, EX in \%) and
-    with the main model on Spider dev and its variants (bottom, EX and TS in \%).
-    All results use $T$ rounds at seed~\setting{seed}. The model names omit
-    the \texttt{-Instruct} suffix. $\Delta$ gives the score of
-    \method{} minus that of FedAvg SFT in points. The variant without warm-up uses
-    preference training from the pretrained model.}
+  \caption{EX (\%) across base models on Spider test (top) and EX and TS (\%)
+    with the main model on Spider dev and its variants (bottom). All results use
+    $T$ rounds at seed~\setting{seed}. Model names omit the \texttt{-Instruct}
+    suffix. $\Delta$ is the gain over FedAvg SFT in points. The variant without
+    warm-up uses preference training from the pretrained model.}
   \label{tab:models}
   \footnotesize
   \input{generated/tab_models}\par\smallskip
@@ -313,280 +211,152 @@ at \gap{syn}{fedavg}{4}{k2}{4} EX and
 
 \subsubsection{Accuracy Across Client Partitions (RQ2)}\label{sec:noniid}
 
-%% P 4.6.2.1
-\method{} improves EX over FedAvg SFT across the measured IID and non-IID
-partitions with full participation. On BIRD dev the gains range from
-\gap{bird}{fedavg_a05}{4}{k2_a05}{4} to
-\gap{bird}{fedavg}{4}{k2}{4} points, and \method{} also exceeds Centralized
-SFT in each of these comparisons (Table~\ref{tab:federated}).
+%% P 4.6.2.1 4.6.2.2 4.6.2.3
+With full participation, \method{} leads FedAvg SFT across the measured IID
+and non-IID partitions and client counts. It gains \gap{bird}{fedavg_a05}{4}{k2_a05}{4} to
+\gap{bird}{fedavg}{4}{k2}{4} EX points on BIRD dev and exceeds Centralized
+SFT in each case. With \fact{split.bird.a0.5.k20.clients} clients and full
+participation, \method{} and FedAvg SFT score \ex{bird}{k2_a05k20}{4}\% and
+\ex{bird}{fedavg_a05k20}{4}\%, respectively. With partial participation the
+scores are \ex{bird}{k2_a05k10part5}{4}\% and
+\ex{bird}{fedavg_a05k10part5}{4}\%, respectively (Table~\ref{tab:federated}).
+The shared FedAvg SFT model exceeds every Local SFT model on BIRD dev.
+The Local SFT range on Spider test is \fact{local.spider.min}\% to
+\fact{local.spider.max}\% (Table~\ref{tab:main}).
 
 \begin{table}[!htb]
   \centering
-  \caption{EX (\%) on BIRD dev across client partitions of BIRD train at
-    seed~\setting{seed}. The federated methods use $T$ rounds. The \emph{In a
-    round} column gives the number of participating clients, $\alpha$ is the
-    Dirichlet concentration, and $\Delta$ is the EX of \method{} minus that of
-    FedAvg SFT in points. Centralized SFT uses all training data for
-    \setting{central.epochs} epochs.}
+  \caption{BIRD dev EX (\%) across BIRD train partitions at seed~\setting{seed}.
+    Federated methods use $T$ rounds. The \emph{In a round} column counts
+    participating clients, $\alpha$ is the Dirichlet concentration, and
+    $\Delta$ is the gain over FedAvg SFT in points. Centralized SFT uses all
+    training data for \setting{central.epochs} epochs.}
   \label{tab:federated}
   \footnotesize
   \input{generated/tab_federated}
 \end{table}
 
-%% P 4.6.2.2
-With \fact{split.bird.a0.1.k5.clients} clients, both methods reach similar
-EX on the IID and more skewed ($\alpha={}$\fact{split.bird.a0.1.k5.alpha})
-partitions. FedAvg SFT scores \ex{bird}{fedavg_iid}{4}\% and
-\ex{bird}{fedavg}{4}\%, respectively, and \method{} scores
-\ex{bird}{k2_iid}{4}\% and \ex{bird}{k2}{4}\%.
-
-%% P 4.6.2.2
-At $\alpha={}$\fact{split.bird.a0.5.k10.alpha}, \method{} leads FedAvg SFT
-at \fact{split.bird.a0.5.k5.clients} and \fact{split.bird.a0.5.k10.clients}
-clients with full participation. With the smaller federation, the scores
-are \ex{bird}{k2_a05}{4}\% for \method{} and \ex{bird}{fedavg_a05}{4}\%
-for FedAvg SFT. With the larger federation they are
-\ex{bird}{k2_a05k10}{4}\% and \ex{bird}{fedavg_a05k10}{4}\%, a gap of
-\gap{bird}{fedavg_a05k10}{4}{k2_a05k10}{4} points.
-
-%% P 4.6.2.2
-With \fact{split.bird.a0.5.k20.clients} clients at the same concentration
-and full participation, \method{} scores \ex{bird}{k2_a05k20}{4}\% and
-FedAvg SFT scores \ex{bird}{fedavg_a05k20}{4}\%. With partial participation
-on the \fact{split.bird.a0.5.k10.clients}-client partition, \method{}
-scores \ex{bird}{k2_a05k10part5}{4}\% and FedAvg SFT scores
-\ex{bird}{fedavg_a05k10part5}{4}\%.
-
-%% P 4.6.2.3
-The shared FedAvg SFT model exceeds every Local SFT model on BIRD dev,
-where the local EX scores range from \fact{local.bird.min}\% to
-\fact{local.bird.max}\%. On Spider test the corresponding Local SFT range
-is \fact{local.spider.min}\% to \fact{local.spider.max}\%
-(Table~\ref{tab:by-client}).
-
-%% P 4.6.2.3
-Every client in the main BIRD and Spider partitions draws a larger share
-of correct samples and a smaller share with execution errors in the
-second preference round than in the first. The change holds across
-clients with different numbers of training questions and preference pairs
-(Table~\ref{tab:by-client}).
-
-\begin{table}[!htb]
-  \centering
-  \caption{Training questions, Local SFT EX (\%), and preference-round samples and
-    pairs by client at seed~\setting{seed}. Local SFT is evaluated on BIRD dev or
-    Spider test after \setting{central.epochs} epochs. Pair counts and percentages
-    are from the first and second preference rounds of \method{} in the main
-    partitions. The denominators of the percentages are all outputs sampled by the
-    client in the round.}
-  \label{tab:by-client}
-  \footnotesize
-  \input{generated/tab_clients_main}
-\end{table}
-
-%% P 4.6.2.4
-Client updates align in the first preference round of \method{}, with mean
-pairwise cosines of \fact{agree.bird.k2.r3} on BIRD and
-\fact{agree.spider.k2.r3} on Spider. One further round of FedAvg SFT from the
-same warm-up adapter gives values near zero
-(\fact{agree.bird.sft.r3} and \fact{agree.spider.sft.r3}). At the
-preference-round settings, the cosines are \fact{agree.bird.sftp.r3} and
-\fact{agree.spider.sftp.r3} for FedAvg SFT and \fact{agree.bird.nll.r3} and
-\fact{agree.spider.nll.r3} for \emph{No preference term}. In the second preference
-round of \method{}, the cosines are \fact{agree.bird.k2.r4} and
-\fact{agree.spider.k2.r4} (Table~\ref{tab:cosine}).
-
 \begin{table}[!htb]
   \centering
   \caption{Mean pairwise cosine between client adapter changes from the broadcast
-    adapter in each round, at seed~\setting{seed} on the main partitions. All
-    methods share the warm-up adapter. FedAvg SFT at the preference-round settings
-    retains gold SQL targets. \emph{No preference term} trains on the correct side
-    of each pair.}
+    adapter in each round, at seed~\setting{seed} on the main partitions.
+    All methods share the warm-up adapter. FedAvg SFT at the preference-round
+    settings retains gold SQL targets. \emph{No preference term} trains on the
+    correct side of each pair.}
   \label{tab:cosine}
   \footnotesize
   \input{generated/tab_agreement_main}
 \end{table}
 
-\subsubsection{Communication and Computation Overhead (RQ3)}\label{sec:cost}
-
-%% P 4.6.3.1
-Preference rounds add local computation and keep the per-round upload
-at the FedAvg SFT size. The client trains
-\fact{cost.adapter_params} adapter parameters out of
-\fact{cost.model_params} model parameters. It uploads the
-\fact{cost.bird.adapter_mb}~MB adapter and a count in either type of round.
-The adapter accounts for \fact{cost.adapter_pct}\% of the
-\fact{cost.model_mb}~MB full-model size in bytes. Samples, labels, and
-pairs stay at the client (Table~\ref{tab:cost}).
-
 \begin{table}[!htb]
   \centering
-  \caption{Per-client upload size per round and computation over $T$ rounds at
-    seed~\setting{seed} on the main partitions. Size denotes the
-    \fact{cost.adapter_dtype} adapter or the \fact{cost.model_dtype} full model,
-    and Share gives the adapter's percentage of full-model bytes. The percentages
-    in parentheses are GPU time increases over FedAvg SFT. Labeling minutes give
-    elapsed CPU labeling time summed across the preference rounds and averaged over
-    clients.}
+  \caption{Upload size per client per round (top) and computation and EX
+    over the listed rounds on the main partitions at seed~\setting{seed}
+    (bottom). Share is the size of the \fact{cost.adapter_dtype} adapter
+    relative to the \fact{cost.model_dtype} full model in bytes. GPU minutes
+    for sampling and training and elapsed CPU labeling minutes are cumulative
+    per-client means. FedAvg SFT totals use the mean GPU time per SFT round.
+    Percentages in parentheses compare GPU time with FedAvg SFT at equal
+    rounds. Peak VRAM is for local training. EX is for
+    the global model on BIRD dev or Spider test, according to the training set.}
   \label{tab:cost}
   \footnotesize
   \input{generated/tab_cost}
 \end{table}
 
-%% P 4.6.3.2
-Sampling and training in \method{} use more total GPU time than training
-in FedAvg SFT at equal rounds. Over $T$ rounds the increases are
-\fact{cost.bird.k2.gpu_extra_pct}\% on BIRD and
-\fact{cost.spider.k2.gpu_extra_pct}\% on Spider. Execution labeling over
-the preference rounds takes \fact{cost.bird.k2.label_client} minutes per
-client on BIRD and \fact{cost.spider.k2.label_client} on Spider, averaged
-across clients. Long-running queries account for most labeling time on
-BIRD.
+%% P 4.6.2.4
+Client updates align in the first preference round, with mean pairwise
+cosines of \fact{agree.bird.k2.r3} on BIRD and \fact{agree.spider.k2.r3} on
+Spider. An additional FedAvg SFT round from the same warm-up adapter gives values
+near zero. FedAvg SFT with preference-round settings and the NLL term alone
+also show weaker alignment. The method's updates align less in the second
+preference round (Table~\ref{tab:cosine}).
+
+\subsubsection{Communication and Computation Overhead (RQ3)}\label{sec:cost}
+
+%% P 4.6.3.1 4.6.3.2
+\method{} matches the per-round upload of FedAvg SFT. Each updating client
+sends one LoRA adapter and one count. The adapter occupies \fact{cost.adapter_pct}\%
+of the full model's size in bytes. At equal rounds, sampling and training
+increase GPU time by \fact{cost.bird.k2.gpu_extra_pct}\% on BIRD and
+\fact{cost.spider.k2.gpu_extra_pct}\% on Spider. The elapsed CPU time for
+labeling is reported separately and is higher on BIRD (Table~\ref{tab:cost}).
 
 %% P 4.6.3.3
-The EX advantage persists when FedAvg SFT runs for an extra round.
-With that round its cumulative GPU budget is close to the $T$-round
-budget of \method{} on BIRD (\fact{cost.bird.fedavg5.gpu_client} versus
-\fact{cost.bird.k2.gpu_client} minutes per client) and higher on Spider
-(\fact{cost.spider.fedavg5.gpu_client} versus
-\fact{cost.spider.k2.gpu_client}). \method{} still leads by
+The EX advantage persists when FedAvg SFT runs for an extra round and uses
+nearly as much GPU time on BIRD and more on Spider. \method{} still leads by
 \gap{bird}{fedavg}{5}{k2}{4} points on BIRD dev and
-\gap{spider}{fedavg}{5}{k2}{4} on Spider test (Fig.~\ref{fig:cost}).
-By upload volume, \method{} reaches \ex{bird}{k2}{3}\% EX on BIRD dev
-after three rounds, or three adapter uploads per client. FedAvg SFT
-reaches \ex{bird}{fedavg}{5}\% after five rounds, or five uploads of the
-same size per client (Fig.~\ref{fig:rounds}).
-
-\begin{figure}[!htbp]
-  \centering
-  \includegraphics{figures/fig_cost.pdf}
-  \caption{EX against cumulative GPU minutes per client on \panel{a} BIRD dev and
-    \panel{b} Spider test at seed~\setting{seed}. Point labels give the
-    communication round. Each SFT round uses the mean GPU time of the warm-up
-    rounds and, on BIRD, round $T$ of FedAvg SFT. CPU labeling time is reported
-    separately in Table~\ref{tab:cost}.}
-  \label{fig:cost}
-\end{figure}
+\gap{spider}{fedavg}{5}{k2}{4} on Spider test (Table~\ref{tab:cost}). On BIRD
+dev it also reaches higher EX after three adapter uploads per client than
+FedAvg SFT reaches after five uploads of the same size (Fig.~\ref{fig:rounds}).
 
 \subsection{Ablation Studies}\label{sec:ablation}
-
-%% P 4.7.1
-Training on execution-correct samples and adding the preference term each
-raise EX in the controlled comparison. BIRD dev EX also rises when clients
-rebuild pairs in each preference round and use that round's broadcast model
-as the shared reference.
-Federated preference training performs close to preference training at one
-site on Spider test (Table~\ref{tab:ablation}).
-To separate the effects of the local training steps, we hold the
-warm-up adapter and preference-round settings fixed. Continued SFT on
-gold SQL reaches \ex{bird}{fedavgp}{4}\% on BIRD dev and
-\ex{spider}{fedavgp}{4}\% on Spider test. Using the NLL term on the
-correct side of each execution-labeled pair raises EX to
-\ex{bird}{rft}{4}\% and \ex{spider}{rft}{4}\%, gains of
-\gap{bird}{fedavgp}{4}{rft}{4} and \gap{spider}{fedavgp}{4}{rft}{4}
-points. Adding the preference term brings EX to \ex{bird}{k2}{4}\%
-and \ex{spider}{k2}{4}\%, a further \gap{bird}{rft}{4}{k2}{4} and
-\gap{spider}{rft}{4}{k2}{4} points.
-
-%% P 4.7.1
-On BIRD dev, the execution-error count stays at \nerr{bird}{fedavgp}{4}
-when the target changes from gold queries to execution-correct samples.
-The count drops to \nerr{bird}{k2}{4} when the loss also uses rejected
-samples through the preference term.
 
 \begin{table}[!htb]
   \centering
   \caption{Ablations on BIRD dev and Spider test at seed~\setting{seed}. EX is in
-    percent and $\Delta$ is in points. The top row gives the shared federated
-    warm-up checkpoint. The first block compares each change to the row above it,
-    and preference construction compares each variant with \method{}. In the
-    aggregation block, Centralized SFT after \setting{central.epochs} epochs is
-    compared with FedAvg SFT. \emph{Preference rounds at one site} and
-    \emph{Preference rounds at each client alone} are compared with \method{}.
-    The former starts from the shared federated warm-up. Each client
-    training alone starts from its local SFT after \setting{onesite.epochs}
-    epochs, and the row gives the mean across clients with the EX range in
-    parentheses. Except for the stated checkpoints, federated results use
-    $T$ rounds. The final block varies the weights on the same adapters after the
-    first preference round and reports $\Delta$ relative to weighting by pair counts.}
+    percent and $\Delta$ is in points. The first row is the shared federated
+    warm-up. In the execution-feedback block, each reported $\Delta$ is
+    relative to the preceding row. Preference construction variants are
+    compared with \method{}.
+    Centralized SFT uses \setting{central.epochs} epochs and is compared with
+    FedAvg SFT. Preference rounds at one site and at each client alone are
+    compared with \method{}.
+    Preference rounds at one site start from the shared federated warm-up.
+    Each client training alone starts from its local SFT after
+    \setting{onesite.epochs} epochs. Its row gives the mean and range across
+    clients. Unless specified, federated results use $T$ rounds.
+    Aggregation weights are compared with pair-count weighting using the
+    same adapters after the first preference round.}
   \label{tab:ablation}
   \footnotesize
   \input{generated/tab_ablation}
 \end{table}
 
-%% P 4.7.2
-The gain from rebuilding pairs and using each round's broadcast model as
-the shared reference, together with the gain from the NLL term, accounts for the
-gap between \method{} and FedDPO on BIRD dev. The change in pair construction
-and reference adds \gap{bird}{k2}{4}{fixed}{4} EX points with or without
-the NLL term. Including the NLL term adds \gap{bird}{k2}{4}{nonll}{4}
-points under either schedule (Table~\ref{tab:ablation}).
-
-%% P 4.7.2
-Supervised warm-up raises BIRD dev EX by \gap{bird}{k0}{4}{k2}{4}
-points at the same total number of rounds. On the Spider sets that use
-the official test suite, TS rises by \tsgap{spiderdev}{k0}{4}{k2}{4} to
-\tsgap{realistic}{k0}{4}{k2}{4} points
-(Tables~\ref{tab:ablation} and~\ref{tab:models}).
-
-%% P 4.7.3
-Federated preference training comes within
-\gap{spider}{k2}{4}{pooled}{4} EX points of \emph{Preference rounds at one site}
-on Spider test when both use the same federated warm-up. For BIRD dev,
-preference training at one site scores \ex{bird}{pooled}{4}\% EX and
-federated preference training scores \ex{bird}{k2}{4}\%
+%% P 4.7.1
+Training on execution-correct samples raises EX, and adding the preference
+term raises it further. Starting from the shared warm-up adapter with the
+same preference-round settings, replacing gold SQL with the correct side of
+the execution-labeled pairs adds \gap{bird}{fedavgp}{4}{rft}{4} EX points on
+BIRD dev. The preference term adds another \gap{bird}{rft}{4}{k2}{4} points.
+Both steps also raise EX on Spider test. Execution errors fall at both steps
+on Spider test and only at the preference step on BIRD dev
 (Table~\ref{tab:ablation}).
 
-%% P 4.7.3
-The \emph{Preference rounds at each client alone} comparison omits
-aggregation. Starting from its own local SFT, each BIRD client runs $T-T_w$
-preference rounds. The mean BIRD dev EX is \fact{localk2.bird.mean}\%,
-with a range of \fact{localk2.bird.min}\% to \fact{localk2.bird.max}\%.
-Table~\ref{tab:ablation} places these client models alongside shared
-models trained with SFT or preference optimization on distributed or
-pooled data.
+%% P 4.7.2
+On BIRD dev, rebuilding pairs and using each round's broadcast model as
+the shared reference adds \gap{bird}{k2}{4}{fixed}{4} EX points with or without
+the NLL term. The NLL term adds \gap{bird}{k2}{4}{nonll}{4} points under
+either schedule. Together these changes account for the gap to FedDPO.
+At equal rounds, warm-up raises EX on BIRD dev and TS on the Spider
+sets evaluated with the official suite (Tables~\ref{tab:ablation}
+and~\ref{tab:models}).
 
 %% P 4.7.3
-Alternative aggregation weights change EX by at most
-\fact{weights.bird.ex_max} points on BIRD dev and
-\fact{weights.spider.ex_max} on Spider test. This comparison uses the
-same adapters from the first preference round and re-averages them
-using question counts or equal weights in place of pair counts
-(Table~\ref{tab:ablation}).
+From the same federated warm-up, distributed and one-site preference
+training come within \gap{spider}{k2}{4}{pooled}{4} EX points on Spider test.
+On BIRD dev, preference rounds at one site reach \ex{bird}{pooled}{4}\% EX.
+Starting from their own Local SFT models, BIRD clients running $T-T_w$
+preference rounds alone average \fact{localk2.bird.mean}\% EX, with a range of
+\fact{localk2.bird.min}\% to \fact{localk2.bird.max}\%. Re-averaging the
+first preference-round adapters with question counts or equal weights changes
+EX by less than one point on either benchmark (Table~\ref{tab:ablation}).
 
 \subsection{Analysis and Discussion}\label{sec:discussion}
 
-%% P 4.8.1
-The improvement over FedAvg SFT on both benchmarks supports using
-execution labels as local supervision for a shared model. Gold SQL
-provides the target during warm-up and determines which outputs match
-the gold result during preference training. The controlled comparison
-distinguishes training on those matching outputs from training that
-also scores rejected ones. On BIRD dev the execution-error count falls
-only at the step that introduces rejected samples. On Spider test it
-falls at both steps.
+%% P 4.8.1 4.8.3
+The controlled comparisons support using local execution results to supervise
+a shared model. Correct samples provide training targets, and rejected
+samples let clients compare them with errors the model makes on the same
+questions. Warm-up helps the model produce the correct samples needed for
+pairing, and the TS
+comparison suggests that training on gold SQL also helps the model produce
+queries that stay correct as database contents change. Rebuilding pairs keeps
+the preference comparisons tied to the outputs of the current shared model.
 
 %% P 4.8.2
-The alignment of the updates in the first preference round and the small
-EX gap to preference training at one site on Spider test are consistent with
-a common training signal across clients. Although the schemas differ,
-each client learns which outputs reproduce the gold result on its own
-databases.
-
-%% P 4.8.3
-Gold SQL specifies the answer as the database contents change, while
-each client evaluates samples on the rows it holds. Warm-up makes it
-more likely that a question yields a correct sample. The higher Spider
-TS with warm-up suggests that the initial supervision also helps the
-model produce queries that stay correct as database contents change.
-Clients rebuild pairs and use each preference round's broadcast model as
-the shared reference, keeping the comparisons tied to the queries and
-errors of the current shared model.
-
-%% P 4.8.4
-Execution feedback has also been effective with centralized training.
-Zhai et al.~\cite{zhai2025excot} report higher EX using DPO on pairs of
-reasoning traces labeled by executing their final SQL. Our comparison
-with FedAvg SFT shows that clients can obtain an EX gain by computing
-execution labels locally and using them to train a shared model.
+Clients with different schemas can still get a common training signal by
+checking whether their queries return the gold result on the databases they
+hold. The alignment of first-round preference updates and the proximity to
+preference training at one site on Spider test are consistent with this
+interpretation.

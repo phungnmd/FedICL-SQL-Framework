@@ -60,10 +60,11 @@ TABCOLSEP = "3.5pt"  # the text is 131 mm wide; the default padding overfills it
 #                      round 2 (rounds 3 and 4)
 #   localk2<c>         client c alone: the two preference rounds from its local SFT epoch 2
 # The line fedavgp is FedAvg SFT rounds 3 and 4 from FedAvg SFT round 2 at the settings of the
-# preference rounds (learning rate, weight decay, warm-up, LoRA dropout): the control of Table 8.
+# preference rounds (learning rate, weight decay, warm-up, LoRA dropout): the control of Table 7.
 # Tables are numbered as in the paper (OUTLINE.md, section 5): Table 2 tab_main, Table 3
-# tab_models and tab_robust, Table 4 tab_federated, Table 5 tab_clients_main, Table 6
-# tab_agreement_main, Table 7 tab_cost, Table 8 tab_ablation.
+# tab_models and tab_robust, Table 4 tab_federated, Table 5 tab_agreement_main, Table 6 tab_cost,
+# Table 7 tab_ablation. tab_clients_main is no longer printed; the figure of EX by GPU minutes
+# (fig_cost) is in the extended results.
 ROUNDS = 4          # total rounds of the main rows
 WARMUP = 2          # FedAvg SFT rounds before the preference rounds
 EPOCHS = 3          # centralized and local SFT
@@ -101,12 +102,13 @@ TEXT_DIFFS = [
     ("bird", MAIN, "k2", ROUNDS, "centralk2", ROUNDS),  # the method at one site against the federated
     ("spider", MAIN, "k2", ROUNDS, "centralk2", ROUNDS),  # method (Table 2, 4.6.1.2)
     ("bird", MAIN, "fedavg", ROUNDS + 1, "k2", ROUNDS),  # the method after four rounds against FedAvg
-    ("spider", MAIN, "fedavg", ROUNDS + 1, "k2", ROUNDS),  # SFT after five (Fig. 3 and 4, 4.6.3.3; the
-                                                           # order of tab_rounds)
+    ("spider", MAIN, "fedavg", ROUNDS + 1, "k2", ROUNDS),  # SFT after five (Fig. 3 and Table 6, 4.6.3.3;
+                                                           # the order of tab_rounds)
 ]
-# Curves of Fig. 3 and Fig. 4: (line, rounds) per set; the method and FedDPO continue FedAvg SFT round
-# WARMUP. Fig. 4 draws FedAvg SFT and the method only; Fig. 3 also FedDPO and, as a horizontal line,
-# centralized SFT after EPOCHS epochs where its row is committed.
+# Curves of Fig. 3 and of the cost figure of the extended results: (line, rounds) per set; the method
+# and FedDPO continue FedAvg SFT round WARMUP. The cost figure draws FedAvg SFT and the method only;
+# Fig. 3 also FedDPO and, as a horizontal line, centralized SFT after EPOCHS epochs where its row is
+# committed.
 CURVES = {
     "bird": {"fedavg": [0, 1, 2, 3, 4, 5], "k2": [3, 4], "feddpo": [3, 4]},
     "spider": {"fedavg": [0, 1, 2, 3, 4, 5], "k2": [3, 4], "feddpo": [3, 4]},
@@ -543,7 +545,7 @@ WEIGHTS = [("Number of preference pairs (\\method)", "k2"), ("Number of local qu
            ("Equal weights", "reagge")]
 
 
-# Table 8 by the three components of RQ4 (owner, 2026-12-11; outline 4.7). A block is (title, rows); a row
+# Table 7 by the three components of RQ4 (owner, 2026-12-11; outline 4.7). A block is (title, rows); a row
 # is (name, line, round, the row its difference is read against as (line, round) or None, the sets it
 # is run on or None for both). The line LOCAL_K2 is the mean over the clients that each run alone, with
 # the lowest and the highest client. In the first block each row adds one thing to the row above it,
@@ -578,7 +580,7 @@ ABLATION_MAIN = [
 
 
 def table_ablation_main(d: Data) -> str:
-    """Table 8: the components of RQ4 on BIRD dev and Spider test (ABLATION_MAIN): EX, its difference
+    """Table 7: the components of RQ4 on BIRD dev and Spider test (ABLATION_MAIN): EX, its difference
     from the row it is read against, and the execution errors; no test. A row not run on a set is
     blank there; a row that waits prints MISSING."""
     sets = ("bird", "spider")
@@ -588,7 +590,7 @@ def table_ablation_main(d: Data) -> str:
              row([""] + ["EX", "$\\Delta$", "Exec.\\ errors"] * len(sets)), "\\midrule"]
     cells = [f"FedAvg SFT, {WARMUP} rounds"]
     for ds in sets:
-        where = f"Table 8, {SET_NAME[ds]}"
+        where = f"Table 7, {SET_NAME[ds]}"
         x = d.run(key(ds, "fedavg", WARMUP), where)
         cells += [MISSING if x is None else f2(x["ex"]), "", MISSING if x is None else count(x["err"])]
     lines.append(row(cells))
@@ -600,7 +602,7 @@ def table_ablation_main(d: Data) -> str:
                 if only and ds not in only:
                     cells += ["", "", ""]
                     continue
-                where = f"Table 8, {SET_NAME[ds]}"
+                where = f"Table 7, {SET_NAME[ds]}"
                 if line == "localk2":
                     got = [d.run(key(ds, x, r), where) for x in LOCAL_K2]
                     base = d.run(key(ds, *against), where)
@@ -985,7 +987,7 @@ def filter_facts(filt: dict) -> dict:
         facts[f"filter.{ds}.p"] = (p_tex(t["pexact"]), src + ", exact McNemar, not adjusted")
     return facts
 
-# ---------------------------------------------------------------- cost (Table 7 and tab_cost_rounds)
+# ---------------------------------------------------------------- cost (Table 6 and tab_cost_rounds)
 FED_RUN = {"bird": "federated__fedavg__s0__7ecd649662f3__5e43d16b", "spider": "federated__fedavg__s0__2dd4b43f7431__74de6d4f"}
 PREF_AUDIT = {"bird": "fedpref_bird_sftr2_p2_ddl_alpha01_s0", "spider": "fedpref_sftr2_ddlrows_alpha01_s0"}
 PREF_TIMES = {"spider": "dpo_k2"}  # rounds timed from the queue logs (scripts/log_times.py)
@@ -1281,10 +1283,11 @@ def table_clients(stats: dict) -> str:
 
 
 def table_clients_main(stats: dict, d: Data) -> str:
-    """Table 5: at each client of the main BIRD and Spider partitions, its training questions, the
-    EX of its local SFT model after EPOCHS epochs (on BIRD dev for a BIRD client, on Spider test for
-    a Spider client) and, for the sampling step of each preference round, the pairs and the
-    shares of correct samples and of execution errors on its own training questions. The step of
+    """tab_clients_main, no longer printed (the extended results print tab_clients): at each client
+    of the main BIRD and Spider partitions, its training questions, the EX of its local SFT model
+    after EPOCHS epochs (on BIRD dev for a BIRD client, on Spider test for a Spider client) and, for
+    the sampling step of each preference round, the pairs and the shares of correct samples and of
+    execution errors on its own training questions. The step of
     the first preference round (round WARMUP + 1) samples from FedAvg SFT after the warm-up rounds
     (dpo/round_1); that of the second (round WARMUP + 2) from the global model after the first
     preference round (dpo/round_2). The rounds are counted as in the paper, warm-up included. The
@@ -1302,7 +1305,7 @@ def table_clients_main(stats: dict, d: Data) -> str:
         if len(clients) != len(LOCAL):
             raise SystemExit(f"{ds}: {len(clients)} clients against {len(LOCAL)} local SFT lines")
         for c in clients:
-            local = d.run(key(ds, f"local{c}", EPOCHS), f"Table 5, {SET_NAME[ds]}")
+            local = d.run(key(ds, f"local{c}", EPOCHS), f"tab_clients_main (not printed), {SET_NAME[ds]}")
             s1, s2 = stats[(ds, "start", c)], stats[(ds, "pref", c)]
             if s1["questions"] != s2["questions"]:
                 raise SystemExit(f"{ds} client {c}: the training questions differ between the preference rounds")
@@ -1470,7 +1473,7 @@ def table_cost(c: dict) -> str:
 
 def gpu_extra_pct(t: dict) -> str:
     """What the method adds to the GPU minutes of FedAvg SFT over ROUNDS rounds, in percent of the
-    per-client minutes Table 7 prints."""
+    per-client minutes Table 6 prints."""
     return f"{100 * (t['method_gpu'] / t['fedavg_gpu'] - 1):.0f}"
 
 
@@ -1513,8 +1516,9 @@ def peak_facts(peak: dict) -> dict:
     return {f"cost.{ds}.{line}.peak_gib": (f"{v:.1f}", src) for ds, x in peak.items() for line, v in x.items()}
 
 
-# Fig. 4: EX by the GPU minutes of one client summed over the rounds so far (mean minutes of one client,
-# as Table 7), FedAvg SFT to this round and the method from FedAvg SFT after WARMUP rounds
+# The figure of the extended results (fig:cost-budget): EX by the GPU minutes of one client summed over
+# the rounds so far (mean minutes of one client, as Table 6), FedAvg SFT to this round and the method
+# from FedAvg SFT after WARMUP rounds
 COST_CURVE_ROUNDS = ROUNDS + 1
 
 
@@ -1522,11 +1526,11 @@ def cost_curve(d: Data, c: dict) -> dict:
     """(set) -> {"fedavg": [{"r", "gpu", "ex"}], "k2": [...]}: FedAvg SFT from round 0 to
     COST_CURVE_ROUNDS, each round at the mean minutes of a FedAvg SFT round, and the method from its
     warm-up start through its preference rounds, each at the sampling and training minutes of that
-    round. The last points are the totals Table 7 prints; the run stops otherwise."""
+    round. The last points are the totals Table 6 prints; the run stops otherwise."""
     out = {}
     for ds in ("bird", "spider"):
         t = cost_rows(c, ds)
-        where = f"Fig. 4, {SET_NAME[ds]}"
+        where = f"Figure of EX by GPU minutes (extended results), {SET_NAME[ds]}"
         pts = []
         for r in range(0, COST_CURVE_ROUNDS + 1):
             x = d.run(key(ds, "base" if r == 0 else "fedavg", r), where)
@@ -1547,38 +1551,48 @@ def cost_curve(d: Data, c: dict) -> dict:
     return out
 
 
-def table_cost_totals(c: dict, peak: dict) -> str:
-    """Table 7: what a client uploads in a round, the LoRA adapter (FedAvg SFT and the method send the
-    same one) against the full model, by parameters, size and share of the full model; then, over
-    ROUNDS rounds, the GPU minutes of the whole training (sampling and training) for FedAvg SFT and
-    for the method, with what the method adds in percent, the minutes of the labeling step, which
-    runs on the CPU and stands apart, in mean minutes of one client, and the peak reserved GPU memory
-    in training. The rows by round, with what the clients train on, are `table_cost` in the extended
-    results (owner, 2026-12-08)."""
+def table_cost_totals(c: dict, peak: dict, d: Data) -> str:
+    """Table 6: what a client uploads in a round, the LoRA adapter (FedAvg SFT and the method send the
+    same one) against the full model, by parameters, size and share of the full model; then the GPU
+    minutes of the whole training (sampling and training) for FedAvg SFT at ROUNDS and at ROUNDS + 1
+    rounds and for the method at ROUNDS rounds, with what the method adds in percent at equal rounds,
+    the minutes of the labeling step, which runs on the CPU and stands apart, in mean minutes of one
+    client, the peak reserved GPU memory in training, and the EX of the global model after those
+    rounds, so that the table carries the comparison at a near-equal GPU budget (the plot of EX
+    against GPU minutes is in the extended results). The rows by round, with what the clients train
+    on, are `table_cost` in the extended results (owner, 2026-12-08)."""
     if c["cost.bird.adapter_bytes"] != c["cost.spider.adapter_bytes"]:
         raise SystemExit("the adapters of the two setups differ in size; the table prints one")
     f = size_facts(c)
+    where = "Table 6"
+
+    def ex(ds: str, line: str, rounds: int) -> str:
+        got = d.run(key(ds, line, rounds), where)
+        return f2(got["ex"]) if got else MISSING
+
     lines = ["\\toprule",
-             row(["\\multicolumn{2}{@{}l}{Upload of a client in a round}", "Parameters", "Size (MB)",
-                  "Share (\\%)"]),
+             row(["\\multicolumn{3}{@{}l}{Upload of a client in a round}", "Parameters", "Size (MB)",
+                  "Share (\\%)", ""]),
              "\\midrule",
-             row(["\\multicolumn{2}{@{}l}{LoRA adapter}", f["cost.adapter_params"][0], f["cost.adapter_mb"][0],
-                  f["cost.adapter_pct"][0]]),
-             row(["\\multicolumn{2}{@{}l}{Full model}", f["cost.model_params"][0], f["cost.model_mb"][0], ""]),
+             row(["\\multicolumn{3}{@{}l}{LoRA adapter}", f["cost.adapter_params"][0], f["cost.adapter_mb"][0],
+                  f["cost.adapter_pct"][0], ""]),
+             row(["\\multicolumn{3}{@{}l}{Full model}", f["cost.model_params"][0], f["cost.model_mb"][0], "", ""]),
              "\\midrule",
-             row(["Client data", "Method", "GPU minutes per client", "Labeling minutes per client",
-                  "Peak VRAM (GiB)"]),
+             row(["Client data", "Method", "Rounds", "GPU minutes", "Labeling minutes", "Peak VRAM (GiB)",
+                  "EX (\\%)"]),
              "\\midrule"]
     for i, ds in enumerate(("bird", "spider")):
         t = cost_rows(c, ds)
-        lines += [row([TRAIN_NAME[ds] + " train", "FedAvg SFT", f"{t['fedavg_gpu']:.1f}", "",
-                       f"{peak[ds]['fedavg']:.1f}"]),
-                  row(["", "\\method", f"{t['method_gpu']:.1f} (+{gpu_extra_pct(t)}\\%)", f"{t['method_label']:.1f}",
-                       f"{peak[ds]['k2']:.1f}"])]
+        lines += [row([TRAIN_NAME[ds] + " train", "FedAvg SFT", str(ROUNDS), f"{t['fedavg_gpu']:.1f}", "",
+                       f"{peak[ds]['fedavg']:.1f}", ex(ds, "fedavg", ROUNDS)]),
+                  row(["", "FedAvg SFT", str(ROUNDS + 1), f"{(ROUNDS + 1) * t['sft']:.1f}", "", "",
+                       ex(ds, "fedavg", ROUNDS + 1)]),
+                  row(["", "\\method", str(ROUNDS), f"{t['method_gpu']:.1f} (+{gpu_extra_pct(t)}\\%)",
+                       f"{t['method_label']:.1f}", f"{peak[ds]['k2']:.1f}", ex(ds, "k2", ROUNDS)])]
         if i == 0:
             lines.append("\\addlinespace")
     lines.append("\\bottomrule")
-    return tabular("@{}llrrr@{}", lines)
+    return tabular("@{}lllrrrr@{}", lines)
 
 
 # ---------------------------------------------------------------- macros
@@ -1679,7 +1693,7 @@ def macros(d: Data, facts: dict) -> tuple[str, str]:
 
 
 def size_facts(cost: dict) -> dict:
-    """The adapter a client uploads beside the full model (E1, Table 7): parameters, size and share."""
+    """The adapter a client uploads beside the full model (E1, Table 6): parameters, size and share."""
     facts = {}
     # the full model beside the adapter (E1): its parameters and its size in bfloat16, counted on the server
     size = json.loads((CODE / "audits/protocol_v2/model_size/Qwen2.5-Coder-1.5B-Instruct.json").read_text())
@@ -1720,7 +1734,7 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
             ex = [x["ex"] for x in got]
             for name, v in (("mean", sum(ex) / len(ex)), ("min", min(ex)), ("max", max(ex))):
                 facts[f"local.{ds}.{name}"] = (f2(v), f"the local SFT rows of {SET_NAME[ds]}")
-        # each client alone, the two preference rounds from its local SFT (Table 8), once the five rows are in
+        # each client alone, the two preference rounds from its local SFT (Table 7), once the five rows are in
         got = [d.runs.get(key(ds, line, ROUNDS)) for line in LOCAL_K2]
         if all(got):
             ex = [x["ex"] for x in got]
@@ -1741,7 +1755,7 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
             # the questions on databases without rows, which yield none)
             share = 100 * cost[f"cost.{ds}.pref{r}.paired"] / cost[f"cost.{ds}.pref{r}.questions"]
             facts[f"cost.{ds}.pref{r}.paired_pct"] = (f"{share:.1f}", "round record, pair_stats")
-    # GPU minutes over all rounds of a line: sums of the whole minutes Table 8 prints, so that a
+    # GPU minutes over all rounds of a line: sums of the whole minutes tab_cost_rounds prints, so that a
     # reader who adds its cells gets the same figure. A FedAvg SFT round counts with its mean.
     for ds, sft_rounds in (("bird", (ROUNDS, ROUNDS + 1)), ("spider", (ROUNDS, ROUNDS + 1))):
         sft = int(minutes(cost[f"cost.{ds}.sft.train"]))
@@ -1756,7 +1770,7 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
         t = cost_rows(cost, ds)
         src_client = "the cost tables: mean minutes of one client"
         facts[f"cost.{ds}.fedavg{ROUNDS}.gpu_client"] = (f"{t['fedavg_gpu']:.1f}", src_client)
-        # FedAvg SFT with a fifth round (Fig. 4): one more mean round of one client
+        # FedAvg SFT with a fifth round (Table 6): one more mean round of one client
         facts[f"cost.{ds}.fedavg{ROUNDS + 1}.gpu_client"] = (f"{(ROUNDS + 1) * t['sft']:.1f}", src_client)
         if gpu_extra_pct(t) != facts[f"cost.{ds}.k2.gpu_extra_pct"][0]:
             raise SystemExit(f"{ds}: the percentage Table 7 prints differs from that of the GPU totals")
@@ -1766,7 +1780,7 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
             facts[f"cost.{ds}.pref{r}.label_client"] = (f"{x['label']:.1f}", src_client)
         if abs(100 * (t["method_gpu"] / t["fedavg_gpu"] - 1) - extra) > 0.5:
             raise SystemExit(f"{ds}: the per-client GPU minutes do not give the printed percentage")
-        # labeling minutes over the preference rounds, the sum Table 8 prints; never added to GPU minutes
+        # labeling minutes over the preference rounds, the sum of tab_cost_rounds; never added to GPU minutes
         facts[f"cost.{ds}.k2.label_total"] = (
             sum(int(minutes(cost[f"cost.{ds}.pref{r}.label"])) for r in range(1, ROUNDS - WARMUP + 1)),
             "sum of the labeling minutes of tab_cost_rounds")
@@ -1806,12 +1820,12 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
             src = "round records and queue logs" if ".pref" in k_ else f"FedAvg SFT rounds {cost[k_.rsplit('.', 1)[0] + '.rounds']}"
             facts[k_ + "_min"] = (minutes(v), src)
     facts.update(size_facts(cost))
-    for ds in ("bird", "spider"):  # the steps of a preference round, as Table 8 prints them
+    for ds in ("bird", "spider"):  # the steps of a preference round, as tab_cost_rounds prints them
         for r in range(1, ROUNDS - WARMUP + 1):
             steps = ("sample", "train")  # the two GPU steps add up to the GPU total; the labels are rounded alone
             for step, v in zip(steps, minutes_of_steps([cost[f"cost.{ds}.pref{r}.{k_}"] for k_ in steps])):
                 facts[f"cost.{ds}.pref{r}.{step}_min"] = (v, "round records and queue logs")
-    for m, name in MODEL_NAME.items():  # the names of the models, as Table 5 prints them
+    for m, name in MODEL_NAME.items():  # the names of the models, as Table 3 prints them
         facts[f"model.{m}"] = (name, "tools/paper_numbers.py, MODEL_NAME")
     # how far the weights of the server average move EX after one preference round: the largest
     # difference of the adapters averaged by questions or equally from the method (the cells of
@@ -2273,7 +2287,7 @@ def table_agreement(a: dict) -> str:
     return tabular("@{}l" + "r" * (len(sets) * ROUNDS) + "@{}", lines)
 
 
-# The rows of Table 6 (owner, 2026-12-11, outline 4.6.2.4): FedAvg SFT continued in the same rounds,
+# The rows of Table 5 (owner, 2026-12-11, outline 4.6.2.4): FedAvg SFT continued in the same rounds,
 # FedAvg SFT at the preference-round settings, the NLL term alone on the correct samples, and the
 # method, all from FedAvg SFT after the warm-up rounds.
 AGREE_MAIN = (("sft", "FedAvg SFT"), ("sftp", "FedAvg SFT, preference-round settings"),
@@ -2281,7 +2295,7 @@ AGREE_MAIN = (("sft", "FedAvg SFT"), ("sftp", "FedAvg SFT, preference-round sett
 
 
 def table_agreement_main(a: dict) -> str:
-    """Table 6: the mean cosine between client updates of the rows of AGREE_MAIN in the preference
+    """Table 5: the mean cosine between client updates of the rows of AGREE_MAIN in the preference
     rounds (WARMUP + 1 to ROUNDS, counted as in the paper). The run stops if, in the first preference
     round of a set, the client updates of the method agree less than those of any other row, as the
     table prints them."""
@@ -2316,13 +2330,13 @@ def curves(d: Data | None = None) -> dict:
         for line, rounds in lines.items():
             pts = []
             for r in rounds:
-                x = d.run(key(ds, "base" if r == 0 else line, r), f"Fig. 3 and Fig. 4, {SET_NAME[ds]}")
+                x = d.run(key(ds, "base" if r == 0 else line, r), f"Fig. 3, {SET_NAME[ds]}")
                 if x is None:
                     raise SystemExit(f"Fig. 3: no row for {ds} {line} round {r}")
                 pts.append({"r": r, "ex": x["ex"], "err": x["err"], "wr": x["wr"]})
                 out[ds]["n"] = x["n"]
             out[ds][line] = pts
-        start = d.run(key(ds, "fedavg", WARMUP), f"Fig. 3 and Fig. 4, {SET_NAME[ds]}")
+        start = d.run(key(ds, "fedavg", WARMUP), f"Fig. 3, {SET_NAME[ds]}")
         for line in CONTINUE:
             out[ds][line].insert(0, {"r": WARMUP, "ex": start["ex"], "err": start["err"], "wr": start["wr"]})
         central = d.run(key(ds, "central", EPOCHS), f"Fig. 3, {SET_NAME[ds]}")
@@ -2395,7 +2409,7 @@ def main() -> None:
         "tab_models": table_models(d),
         "tab_federated": table_federated(d),
         "tab_robust": table_robust(d),
-        "tab_cost": table_cost_totals(cost, peak),
+        "tab_cost": table_cost_totals(cost, peak, d),
         "tab_cost_rounds": table_cost(cost),
         "tab_ablation": table_ablation_main(d),
         "tab_ablation_earlier": table_ablation(d, ABLATION[1:]),

@@ -1,18 +1,20 @@
 %% Written by tools/paper_numbers.py. Do not edit.
 \setlength{\tabcolsep}{3.5pt}%
-\begin{tabular}{@{}llrrr@{}}
+\begin{tabular}{@{}lllrrrr@{}}
 \toprule
-\multicolumn{2}{@{}l}{Upload of a client in a round} & Parameters & Size (MB) & Share (\%) \\
+\multicolumn{3}{@{}l}{Upload of a client in a round} & Parameters & Size (MB) & Share (\%) &  \\
 \midrule
-\multicolumn{2}{@{}l}{LoRA adapter} & 18.5 million & 73.9 & 2.4 \\
-\multicolumn{2}{@{}l}{Full model} & 1.54 billion & 3{,}087.4 &  \\
+\multicolumn{3}{@{}l}{LoRA adapter} & 18.5 million & 73.9 & 2.4 &  \\
+\multicolumn{3}{@{}l}{Full model} & 1.54 billion & 3{,}087.4 &  &  \\
 \midrule
-Client data & Method & GPU minutes per client & Labeling minutes per client & Peak VRAM (GiB) \\
+Client data & Method & Rounds & GPU minutes & Labeling minutes & Peak VRAM (GiB) & EX (\%) \\
 \midrule
-BIRD train & FedAvg SFT & 138.4 &  & 18.9 \\
- & \method & 175.8 (+27\%) & 65.6 & 18.9 \\
+BIRD train & FedAvg SFT & 4 & 138.4 &  & 18.9 & 42.57 \\
+ & FedAvg SFT & 5 & 173.0 &  &  & 42.96 \\
+ & \method & 4 & 175.8 (+27\%) & 65.6 & 18.9 & 48.76 \\
 \addlinespace
-Spider train & FedAvg SFT & 98.8 &  & 18.9 \\
- & \method & 110.8 (+12\%) & 1.1 & 19.0 \\
+Spider train & FedAvg SFT & 4 & 98.8 &  & 18.9 & 74.71 \\
+ & FedAvg SFT & 5 & 123.5 &  &  & 73.92 \\
+ & \method & 4 & 110.8 (+12\%) & 1.1 & 19.0 & 78.20 \\
 \bottomrule
 \end{tabular}

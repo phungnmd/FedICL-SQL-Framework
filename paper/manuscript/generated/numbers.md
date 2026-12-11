@@ -602,10 +602,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{fedavg}{4}{base}{0}` | 279 | Table 2, BIRD dev |
 | `\tsgain{bird}{fedavg}{4}{base}{0}` | -12.25 | Table 2, BIRD dev |
 | `\tsgap{bird}{fedavg}{4}{base}{0}` | 12.25 | Table 2, BIRD dev |
-| `\gain{bird}{fedavg}{4}{central}{3}` | +0.72 | Table 2, BIRD dev; Table 8, BIRD dev |
-| `\gap{bird}{fedavg}{4}{central}{3}` | 0.72 | Table 2, BIRD dev; Table 8, BIRD dev |
-| `\nfix{bird}{fedavg}{4}{central}{3}` | 110 | Table 2, BIRD dev; Table 8, BIRD dev |
-| `\nbrk{bird}{fedavg}{4}{central}{3}` | 99 | Table 2, BIRD dev; Table 8, BIRD dev |
+| `\gain{bird}{fedavg}{4}{central}{3}` | +0.72 | Table 2, BIRD dev; Table 7, BIRD dev |
+| `\gap{bird}{fedavg}{4}{central}{3}` | 0.72 | Table 2, BIRD dev; Table 7, BIRD dev |
+| `\nfix{bird}{fedavg}{4}{central}{3}` | 110 | Table 2, BIRD dev; Table 7, BIRD dev |
+| `\nbrk{bird}{fedavg}{4}{central}{3}` | 99 | Table 2, BIRD dev; Table 7, BIRD dev |
 | `\gain{bird}{fedavg}{4}{fedavgp}{4}` | +0.52 | text |
 | `\gap{bird}{fedavg}{4}{fedavgp}{4}` | 0.52 | text |
 | `\nfix{bird}{fedavg}{4}{fedavgp}{4}` | 57 | text |
@@ -656,12 +656,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{bird}{fedavg_iid}{4}{k2_iid}{4}` | 5.87 | Table 4 |
 | `\nfix{bird}{fedavg_iid}{4}{k2_iid}{4}` | 160 | Table 4 |
 | `\nbrk{bird}{fedavg_iid}{4}{k2_iid}{4}` | 70 | Table 4 |
-| `\gain{bird}{fedavgp}{4}{rft}{4}` | +2.15 | Table 8, BIRD dev |
-| `\gap{bird}{fedavgp}{4}{rft}{4}` | 2.15 | Table 8, BIRD dev |
-| `\nfix{bird}{fedavgp}{4}{rft}{4}` | 93 | Table 8, BIRD dev |
-| `\nbrk{bird}{fedavgp}{4}{rft}{4}` | 60 | Table 8, BIRD dev |
-| `\tsgain{bird}{fedavgp}{4}{rft}{4}` | +1.37 | Table 8, BIRD dev |
-| `\tsgap{bird}{fedavgp}{4}{rft}{4}` | 1.37 | Table 8, BIRD dev |
+| `\gain{bird}{fedavgp}{4}{rft}{4}` | +2.15 | Table 7, BIRD dev |
+| `\gap{bird}{fedavgp}{4}{rft}{4}` | 2.15 | Table 7, BIRD dev |
+| `\nfix{bird}{fedavgp}{4}{rft}{4}` | 93 | Table 7, BIRD dev |
+| `\nbrk{bird}{fedavgp}{4}{rft}{4}` | 60 | Table 7, BIRD dev |
+| `\tsgain{bird}{fedavgp}{4}{rft}{4}` | +1.37 | Table 7, BIRD dev |
+| `\tsgap{bird}{fedavgp}{4}{rft}{4}` | 1.37 | Table 7, BIRD dev |
 | `\gain{bird}{feddpo}{3}{feddpo}{4}` | +0.52 | text |
 | `\gap{bird}{feddpo}{3}{feddpo}{4}` | 0.52 | text |
 | `\nfix{bird}{feddpo}{3}{feddpo}{4}` | 64 | text |
@@ -712,52 +712,52 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{k2}{3}{k2}{4}` | 34 | Table S4, BIRD dev |
 | `\tsgain{bird}{k2}{3}{k2}{4}` | +2.54 | Table S4, BIRD dev |
 | `\tsgap{bird}{k2}{3}{k2}{4}` | 2.54 | Table S4, BIRD dev |
-| `\gain{bird}{k2}{3}{reagge}{3}` | -0.20 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-| `\gap{bird}{k2}{3}{reagge}{3}` | 0.20 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-| `\nfix{bird}{k2}{3}{reagge}{3}` | 27 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-| `\nbrk{bird}{k2}{3}{reagge}{3}` | 30 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-| `\tsgain{bird}{k2}{3}{reagge}{3}` | -0.13 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-| `\tsgap{bird}{k2}{3}{reagge}{3}` | 0.13 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-| `\gain{bird}{k2}{3}{reaggq}{3}` | +0.00 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-| `\gap{bird}{k2}{3}{reaggq}{3}` | 0.00 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-| `\nfix{bird}{k2}{3}{reaggq}{3}` | 10 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-| `\nbrk{bird}{k2}{3}{reaggq}{3}` | 10 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-| `\tsgain{bird}{k2}{3}{reaggq}{3}` | +0.26 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-| `\tsgap{bird}{k2}{3}{reaggq}{3}` | 0.26 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\gain{bird}{k2}{3}{reagge}{3}` | -0.20 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\gap{bird}{k2}{3}{reagge}{3}` | 0.20 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\nfix{bird}{k2}{3}{reagge}{3}` | 27 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\nbrk{bird}{k2}{3}{reagge}{3}` | 30 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\tsgain{bird}{k2}{3}{reagge}{3}` | -0.13 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\tsgap{bird}{k2}{3}{reagge}{3}` | 0.13 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\gain{bird}{k2}{3}{reaggq}{3}` | +0.00 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\gap{bird}{k2}{3}{reaggq}{3}` | 0.00 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\nfix{bird}{k2}{3}{reaggq}{3}` | 10 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\nbrk{bird}{k2}{3}{reaggq}{3}` | 10 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\tsgain{bird}{k2}{3}{reaggq}{3}` | +0.26 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+| `\tsgap{bird}{k2}{3}{reaggq}{3}` | 0.26 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
 | `\gain{bird}{k2}{3}{rft}{3}` | -1.83 | Table 4, BIRD dev |
 | `\gap{bird}{k2}{3}{rft}{3}` | 1.83 | Table 4, BIRD dev |
 | `\nfix{bird}{k2}{3}{rft}{3}` | 87 | Table 4, BIRD dev |
 | `\nbrk{bird}{k2}{3}{rft}{3}` | 115 | Table 4, BIRD dev |
 | `\tsgain{bird}{k2}{3}{rft}{3}` | -1.70 | Table 4, BIRD dev |
 | `\tsgap{bird}{k2}{3}{rft}{3}` | 1.70 | Table 4, BIRD dev |
-| `\gain{bird}{k2}{4}{feddpo}{4}` | -3.26 | Table 8, BIRD dev; Table S5, BIRD dev |
-| `\gap{bird}{k2}{4}{feddpo}{4}` | 3.26 | Table 8, BIRD dev; Table S5, BIRD dev |
-| `\nfix{bird}{k2}{4}{feddpo}{4}` | 59 | Table 8, BIRD dev; Table S5, BIRD dev |
-| `\nbrk{bird}{k2}{4}{feddpo}{4}` | 109 | Table 8, BIRD dev; Table S5, BIRD dev |
-| `\tsgain{bird}{k2}{4}{feddpo}{4}` | -3.98 | Table 8, BIRD dev; Table S5, BIRD dev |
-| `\tsgap{bird}{k2}{4}{feddpo}{4}` | 3.98 | Table 8, BIRD dev; Table S5, BIRD dev |
-| `\gain{bird}{k2}{4}{fixed}{4}` | -2.61 | Table 8, BIRD dev |
-| `\gap{bird}{k2}{4}{fixed}{4}` | 2.61 | Table 8, BIRD dev |
-| `\nfix{bird}{k2}{4}{fixed}{4}` | 45 | Table 8, BIRD dev |
-| `\nbrk{bird}{k2}{4}{fixed}{4}` | 85 | Table 8, BIRD dev |
-| `\tsgain{bird}{k2}{4}{fixed}{4}` | -2.54 | Table 8, BIRD dev |
-| `\tsgap{bird}{k2}{4}{fixed}{4}` | 2.54 | Table 8, BIRD dev |
-| `\gain{bird}{k2}{4}{k0}{4}` | -3.06 | Table 8, BIRD dev |
-| `\gap{bird}{k2}{4}{k0}{4}` | 3.06 | Table 8, BIRD dev |
-| `\nfix{bird}{k2}{4}{k0}{4}` | 89 | Table 8, BIRD dev |
-| `\nbrk{bird}{k2}{4}{k0}{4}` | 136 | Table 8, BIRD dev |
-| `\tsgain{bird}{k2}{4}{k0}{4}` | -3.72 | Table 8, BIRD dev |
-| `\tsgap{bird}{k2}{4}{k0}{4}` | 3.72 | Table 8, BIRD dev |
-| `\gain{bird}{k2}{4}{nonll}{4}` | -0.65 | Table 8, BIRD dev |
-| `\gap{bird}{k2}{4}{nonll}{4}` | 0.65 | Table 8, BIRD dev |
-| `\nfix{bird}{k2}{4}{nonll}{4}` | 55 | Table 8, BIRD dev |
-| `\nbrk{bird}{k2}{4}{nonll}{4}` | 65 | Table 8, BIRD dev |
-| `\gain{bird}{rft}{4}{k2}{4}` | +3.52 | Table 8, BIRD dev; text |
-| `\gap{bird}{rft}{4}{k2}{4}` | 3.52 | Table 8, BIRD dev; text |
-| `\nfix{bird}{rft}{4}{k2}{4}` | 114 | Table 8, BIRD dev; text |
-| `\nbrk{bird}{rft}{4}{k2}{4}` | 60 | Table 8, BIRD dev; text |
-| `\tsgain{bird}{rft}{4}{k2}{4}` | +3.39 | Table 8, BIRD dev; text |
-| `\tsgap{bird}{rft}{4}{k2}{4}` | 3.39 | Table 8, BIRD dev; text |
+| `\gain{bird}{k2}{4}{feddpo}{4}` | -3.26 | Table 7, BIRD dev; Table S5, BIRD dev |
+| `\gap{bird}{k2}{4}{feddpo}{4}` | 3.26 | Table 7, BIRD dev; Table S5, BIRD dev |
+| `\nfix{bird}{k2}{4}{feddpo}{4}` | 59 | Table 7, BIRD dev; Table S5, BIRD dev |
+| `\nbrk{bird}{k2}{4}{feddpo}{4}` | 109 | Table 7, BIRD dev; Table S5, BIRD dev |
+| `\tsgain{bird}{k2}{4}{feddpo}{4}` | -3.98 | Table 7, BIRD dev; Table S5, BIRD dev |
+| `\tsgap{bird}{k2}{4}{feddpo}{4}` | 3.98 | Table 7, BIRD dev; Table S5, BIRD dev |
+| `\gain{bird}{k2}{4}{fixed}{4}` | -2.61 | Table 7, BIRD dev |
+| `\gap{bird}{k2}{4}{fixed}{4}` | 2.61 | Table 7, BIRD dev |
+| `\nfix{bird}{k2}{4}{fixed}{4}` | 45 | Table 7, BIRD dev |
+| `\nbrk{bird}{k2}{4}{fixed}{4}` | 85 | Table 7, BIRD dev |
+| `\tsgain{bird}{k2}{4}{fixed}{4}` | -2.54 | Table 7, BIRD dev |
+| `\tsgap{bird}{k2}{4}{fixed}{4}` | 2.54 | Table 7, BIRD dev |
+| `\gain{bird}{k2}{4}{k0}{4}` | -3.06 | Table 7, BIRD dev |
+| `\gap{bird}{k2}{4}{k0}{4}` | 3.06 | Table 7, BIRD dev |
+| `\nfix{bird}{k2}{4}{k0}{4}` | 89 | Table 7, BIRD dev |
+| `\nbrk{bird}{k2}{4}{k0}{4}` | 136 | Table 7, BIRD dev |
+| `\tsgain{bird}{k2}{4}{k0}{4}` | -3.72 | Table 7, BIRD dev |
+| `\tsgap{bird}{k2}{4}{k0}{4}` | 3.72 | Table 7, BIRD dev |
+| `\gain{bird}{k2}{4}{nonll}{4}` | -0.65 | Table 7, BIRD dev |
+| `\gap{bird}{k2}{4}{nonll}{4}` | 0.65 | Table 7, BIRD dev |
+| `\nfix{bird}{k2}{4}{nonll}{4}` | 55 | Table 7, BIRD dev |
+| `\nbrk{bird}{k2}{4}{nonll}{4}` | 65 | Table 7, BIRD dev |
+| `\gain{bird}{rft}{4}{k2}{4}` | +3.52 | Table 7, BIRD dev; text |
+| `\gap{bird}{rft}{4}{k2}{4}` | 3.52 | Table 7, BIRD dev; text |
+| `\nfix{bird}{rft}{4}{k2}{4}` | 114 | Table 7, BIRD dev; text |
+| `\nbrk{bird}{rft}{4}{k2}{4}` | 60 | Table 7, BIRD dev; text |
+| `\tsgain{bird}{rft}{4}{k2}{4}` | +3.39 | Table 7, BIRD dev; text |
+| `\tsgap{bird}{rft}{4}{k2}{4}` | 3.39 | Table 7, BIRD dev; text |
 | `\gain[qwen15:s1]{bird}{fedavg}{4}{k2}{4}` | +4.18 | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
 | `\gap[qwen15:s1]{bird}{fedavg}{4}{k2}{4}` | 4.18 | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
 | `\nfix[qwen15:s1]{bird}{fedavg}{4}{k2}{4}` | 136 | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
@@ -838,12 +838,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{fedavg}{4}{base}{0}` | 235 | Table 2, Spider test |
 | `\tsgain{spider}{fedavg}{4}{base}{0}` | -8.34 | Table 2, Spider test |
 | `\tsgap{spider}{fedavg}{4}{base}{0}` | 8.34 | Table 2, Spider test |
-| `\gain{spider}{fedavg}{4}{central}{3}` | +0.32 | Table 2, Spider test; Table 8, Spider test |
-| `\gap{spider}{fedavg}{4}{central}{3}` | 0.32 | Table 2, Spider test; Table 8, Spider test |
-| `\nfix{spider}{fedavg}{4}{central}{3}` | 113 | Table 2, Spider test; Table 8, Spider test |
-| `\nbrk{spider}{fedavg}{4}{central}{3}` | 106 | Table 2, Spider test; Table 8, Spider test |
-| `\tsgain{spider}{fedavg}{4}{central}{3}` | +1.02 | Table 2, Spider test; Table 8, Spider test |
-| `\tsgap{spider}{fedavg}{4}{central}{3}` | 1.02 | Table 2, Spider test; Table 8, Spider test |
+| `\gain{spider}{fedavg}{4}{central}{3}` | +0.32 | Table 2, Spider test; Table 7, Spider test |
+| `\gap{spider}{fedavg}{4}{central}{3}` | 0.32 | Table 2, Spider test; Table 7, Spider test |
+| `\nfix{spider}{fedavg}{4}{central}{3}` | 113 | Table 2, Spider test; Table 7, Spider test |
+| `\nbrk{spider}{fedavg}{4}{central}{3}` | 106 | Table 2, Spider test; Table 7, Spider test |
+| `\tsgain{spider}{fedavg}{4}{central}{3}` | +1.02 | Table 2, Spider test; Table 7, Spider test |
+| `\tsgap{spider}{fedavg}{4}{central}{3}` | 1.02 | Table 2, Spider test; Table 7, Spider test |
 | `\gain{spider}{fedavg}{4}{fedavgp}{4}` | +0.37 | text |
 | `\gap{spider}{fedavg}{4}{fedavgp}{4}` | 0.37 | text |
 | `\nfix{spider}{fedavg}{4}{fedavgp}{4}` | 66 | text |
@@ -878,10 +878,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{fedavg}{5}{k2}{4}` | 73 | Table S4, Spider test; text |
 | `\tsgain{spider}{fedavg}{5}{k2}{4}` | +2.70 | Table S4, Spider test; text |
 | `\tsgap{spider}{fedavg}{5}{k2}{4}` | 2.70 | Table S4, Spider test; text |
-| `\gain{spider}{fedavgp}{4}{rft}{4}` | +1.86 | Table 8, Spider test |
-| `\gap{spider}{fedavgp}{4}{rft}{4}` | 1.86 | Table 8, Spider test |
-| `\nfix{spider}{fedavgp}{4}{rft}{4}` | 109 | Table 8, Spider test |
-| `\nbrk{spider}{fedavgp}{4}{rft}{4}` | 69 | Table 8, Spider test |
+| `\gain{spider}{fedavgp}{4}{rft}{4}` | +1.86 | Table 7, Spider test |
+| `\gap{spider}{fedavgp}{4}{rft}{4}` | 1.86 | Table 7, Spider test |
+| `\nfix{spider}{fedavgp}{4}{rft}{4}` | 109 | Table 7, Spider test |
+| `\nbrk{spider}{fedavgp}{4}{rft}{4}` | 69 | Table 7, Spider test |
 | `\gain{spider}{feddpo}{4}{fixed}{4}` | +4.71 | text |
 | `\gap{spider}{feddpo}{4}{fixed}{4}` | 4.71 | text |
 | `\nfix{spider}{feddpo}{4}{fixed}{4}` | 154 | text |
@@ -914,50 +914,50 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{k2}{3}{k2}{4}` | 32 | Table S4, Spider test |
 | `\tsgain{spider}{k2}{3}{k2}{4}` | +0.84 | Table S4, Spider test |
 | `\tsgap{spider}{k2}{3}{k2}{4}` | 0.84 | Table S4, Spider test |
-| `\gain{spider}{k2}{3}{reagge}{3}` | -0.52 | Table 8, Spider test; Table of server weights (Supplementary), Spider test |
-| `\gap{spider}{k2}{3}{reagge}{3}` | 0.52 | Table 8, Spider test; Table of server weights (Supplementary), Spider test |
-| `\nfix{spider}{k2}{3}{reagge}{3}` | 12 | Table 8, Spider test; Table of server weights (Supplementary), Spider test |
-| `\nbrk{spider}{k2}{3}{reagge}{3}` | 23 | Table 8, Spider test; Table of server weights (Supplementary), Spider test |
-| `\gain{spider}{k2}{3}{reaggq}{3}` | +0.32 | Table 8, Spider test; Table of server weights (Supplementary), Spider test |
-| `\gap{spider}{k2}{3}{reaggq}{3}` | 0.32 | Table 8, Spider test; Table of server weights (Supplementary), Spider test |
-| `\nfix{spider}{k2}{3}{reaggq}{3}` | 18 | Table 8, Spider test; Table of server weights (Supplementary), Spider test |
-| `\nbrk{spider}{k2}{3}{reaggq}{3}` | 11 | Table 8, Spider test; Table of server weights (Supplementary), Spider test |
+| `\gain{spider}{k2}{3}{reagge}{3}` | -0.52 | Table 7, Spider test; Table of server weights (Supplementary), Spider test |
+| `\gap{spider}{k2}{3}{reagge}{3}` | 0.52 | Table 7, Spider test; Table of server weights (Supplementary), Spider test |
+| `\nfix{spider}{k2}{3}{reagge}{3}` | 12 | Table 7, Spider test; Table of server weights (Supplementary), Spider test |
+| `\nbrk{spider}{k2}{3}{reagge}{3}` | 23 | Table 7, Spider test; Table of server weights (Supplementary), Spider test |
+| `\gain{spider}{k2}{3}{reaggq}{3}` | +0.32 | Table 7, Spider test; Table of server weights (Supplementary), Spider test |
+| `\gap{spider}{k2}{3}{reaggq}{3}` | 0.32 | Table 7, Spider test; Table of server weights (Supplementary), Spider test |
+| `\nfix{spider}{k2}{3}{reaggq}{3}` | 18 | Table 7, Spider test; Table of server weights (Supplementary), Spider test |
+| `\nbrk{spider}{k2}{3}{reaggq}{3}` | 11 | Table 7, Spider test; Table of server weights (Supplementary), Spider test |
 | `\gain{spider}{k2}{3}{rft}{3}` | -1.59 | Table 4, Spider test |
 | `\gap{spider}{k2}{3}{rft}{3}` | 1.59 | Table 4, Spider test |
 | `\nfix{spider}{k2}{3}{rft}{3}` | 76 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{3}{rft}{3}` | 110 | Table 4, Spider test |
-| `\gain{spider}{k2}{4}{feddpo}{4}` | -4.89 | Table 8, Spider test; Table S5, Spider test |
-| `\gap{spider}{k2}{4}{feddpo}{4}` | 4.89 | Table 8, Spider test; Table S5, Spider test |
-| `\nfix{spider}{k2}{4}{feddpo}{4}` | 61 | Table 8, Spider test; Table S5, Spider test |
-| `\nbrk{spider}{k2}{4}{feddpo}{4}` | 166 | Table 8, Spider test; Table S5, Spider test |
-| `\tsgain{spider}{k2}{4}{feddpo}{4}` | -5.59 | Table 8, Spider test; Table S5, Spider test |
-| `\tsgap{spider}{k2}{4}{feddpo}{4}` | 5.59 | Table 8, Spider test; Table S5, Spider test |
-| `\gain{spider}{k2}{4}{fixed}{4}` | -0.18 | Table 8, Spider test |
-| `\gap{spider}{k2}{4}{fixed}{4}` | 0.18 | Table 8, Spider test |
-| `\nfix{spider}{k2}{4}{fixed}{4}` | 54 | Table 8, Spider test |
-| `\nbrk{spider}{k2}{4}{fixed}{4}` | 58 | Table 8, Spider test |
-| `\tsgain{spider}{k2}{4}{fixed}{4}` | -0.98 | Table 8, Spider test |
-| `\tsgap{spider}{k2}{4}{fixed}{4}` | 0.98 | Table 8, Spider test |
-| `\gain{spider}{k2}{4}{k0}{4}` | -0.18 | Table 8, Spider test |
-| `\gap{spider}{k2}{4}{k0}{4}` | 0.18 | Table 8, Spider test |
-| `\nfix{spider}{k2}{4}{k0}{4}` | 116 | Table 8, Spider test |
-| `\nbrk{spider}{k2}{4}{k0}{4}` | 120 | Table 8, Spider test |
-| `\tsgain{spider}{k2}{4}{k0}{4}` | -1.54 | Table 8, Spider test |
-| `\tsgap{spider}{k2}{4}{k0}{4}` | 1.54 | Table 8, Spider test |
-| `\gain{spider}{k2}{4}{nonll}{4}` | -1.35 | Table 8, Spider test |
-| `\gap{spider}{k2}{4}{nonll}{4}` | 1.35 | Table 8, Spider test |
-| `\nfix{spider}{k2}{4}{nonll}{4}` | 51 | Table 8, Spider test |
-| `\nbrk{spider}{k2}{4}{nonll}{4}` | 80 | Table 8, Spider test |
-| `\gain{spider}{k2}{4}{pooled}{4}` | +0.75 | Table 8, Spider test |
-| `\gap{spider}{k2}{4}{pooled}{4}` | 0.75 | Table 8, Spider test |
-| `\nfix{spider}{k2}{4}{pooled}{4}` | 97 | Table 8, Spider test |
-| `\nbrk{spider}{k2}{4}{pooled}{4}` | 81 | Table 8, Spider test |
-| `\tsgain{spider}{k2}{4}{pooled}{4}` | +0.37 | Table 8, Spider test |
-| `\tsgap{spider}{k2}{4}{pooled}{4}` | 0.37 | Table 8, Spider test |
-| `\gain{spider}{rft}{4}{k2}{4}` | +1.26 | Table 8, Spider test |
-| `\gap{spider}{rft}{4}{k2}{4}` | 1.26 | Table 8, Spider test |
-| `\nfix{spider}{rft}{4}{k2}{4}` | 94 | Table 8, Spider test |
-| `\nbrk{spider}{rft}{4}{k2}{4}` | 67 | Table 8, Spider test |
+| `\gain{spider}{k2}{4}{feddpo}{4}` | -4.89 | Table 7, Spider test; Table S5, Spider test |
+| `\gap{spider}{k2}{4}{feddpo}{4}` | 4.89 | Table 7, Spider test; Table S5, Spider test |
+| `\nfix{spider}{k2}{4}{feddpo}{4}` | 61 | Table 7, Spider test; Table S5, Spider test |
+| `\nbrk{spider}{k2}{4}{feddpo}{4}` | 166 | Table 7, Spider test; Table S5, Spider test |
+| `\tsgain{spider}{k2}{4}{feddpo}{4}` | -5.59 | Table 7, Spider test; Table S5, Spider test |
+| `\tsgap{spider}{k2}{4}{feddpo}{4}` | 5.59 | Table 7, Spider test; Table S5, Spider test |
+| `\gain{spider}{k2}{4}{fixed}{4}` | -0.18 | Table 7, Spider test |
+| `\gap{spider}{k2}{4}{fixed}{4}` | 0.18 | Table 7, Spider test |
+| `\nfix{spider}{k2}{4}{fixed}{4}` | 54 | Table 7, Spider test |
+| `\nbrk{spider}{k2}{4}{fixed}{4}` | 58 | Table 7, Spider test |
+| `\tsgain{spider}{k2}{4}{fixed}{4}` | -0.98 | Table 7, Spider test |
+| `\tsgap{spider}{k2}{4}{fixed}{4}` | 0.98 | Table 7, Spider test |
+| `\gain{spider}{k2}{4}{k0}{4}` | -0.18 | Table 7, Spider test |
+| `\gap{spider}{k2}{4}{k0}{4}` | 0.18 | Table 7, Spider test |
+| `\nfix{spider}{k2}{4}{k0}{4}` | 116 | Table 7, Spider test |
+| `\nbrk{spider}{k2}{4}{k0}{4}` | 120 | Table 7, Spider test |
+| `\tsgain{spider}{k2}{4}{k0}{4}` | -1.54 | Table 7, Spider test |
+| `\tsgap{spider}{k2}{4}{k0}{4}` | 1.54 | Table 7, Spider test |
+| `\gain{spider}{k2}{4}{nonll}{4}` | -1.35 | Table 7, Spider test |
+| `\gap{spider}{k2}{4}{nonll}{4}` | 1.35 | Table 7, Spider test |
+| `\nfix{spider}{k2}{4}{nonll}{4}` | 51 | Table 7, Spider test |
+| `\nbrk{spider}{k2}{4}{nonll}{4}` | 80 | Table 7, Spider test |
+| `\gain{spider}{k2}{4}{pooled}{4}` | +0.75 | Table 7, Spider test |
+| `\gap{spider}{k2}{4}{pooled}{4}` | 0.75 | Table 7, Spider test |
+| `\nfix{spider}{k2}{4}{pooled}{4}` | 97 | Table 7, Spider test |
+| `\nbrk{spider}{k2}{4}{pooled}{4}` | 81 | Table 7, Spider test |
+| `\tsgain{spider}{k2}{4}{pooled}{4}` | +0.37 | Table 7, Spider test |
+| `\tsgap{spider}{k2}{4}{pooled}{4}` | 0.37 | Table 7, Spider test |
+| `\gain{spider}{rft}{4}{k2}{4}` | +1.26 | Table 7, Spider test |
+| `\gap{spider}{rft}{4}{k2}{4}` | 1.26 | Table 7, Spider test |
+| `\nfix{spider}{rft}{4}{k2}{4}` | 94 | Table 7, Spider test |
+| `\nbrk{spider}{rft}{4}{k2}{4}` | 67 | Table 7, Spider test |
 | `\gain{spiderdev}{fedavg}{4}{k2}{4}` | +2.51 | Table 3, Spider dev |
 | `\gap{spiderdev}{fedavg}{4}{k2}{4}` | 2.51 | Table 3, Spider dev |
 | `\nfix{spiderdev}{fedavg}{4}{k2}{4}` | 72 | Table 3, Spider dev |

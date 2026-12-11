@@ -133,3 +133,13 @@ row.}\label{tab:cost-rounds}
 \footnotesize
 \input{generated/tab_cost_rounds}
 \end{table}
+
+\begin{figure}[!ht]
+\centering
+\includegraphics{figures/fig_cost.pdf}
+\caption{EX against cumulative GPU minutes per client on \panel{a} BIRD dev and
+\panel{b} Spider test at seed~\setting{seed}. Point labels give the
+communication round. Each SFT round uses the mean GPU time of the warm-up
+rounds and, on BIRD, round $T$ of FedAvg SFT. CPU labeling time is reported
+separately in Table~\ref{tab:cost-rounds}.}\label{fig:cost-budget}
+\end{figure}

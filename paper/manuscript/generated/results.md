@@ -1311,35 +1311,35 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 
 | Line | Round | EX | Simple | Moderate | Challenging | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `base` | 0 | 29.47 | 35.89 | 20.47 | 17.24 | 24.45 | 646 | 1 | 436 | bfa497a8 | Fig. 3 and Fig. 4, BIRD dev; Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 2, BIRD dev |
-| `local1` | 3 | 34.81 | 42.49 | 23.49 | 22.07 | -- | 349 | 1 | 651 | d2416af7 | Table 2, BIRD dev; Table 5, BIRD dev |
-| `local2` | 3 | 37.68 | 45.19 | 27.16 | 23.45 | -- | 399 | 2 | 557 | 1686ec94 | Table 2, BIRD dev; Table 5, BIRD dev |
-| `local3` | 3 | 38.98 | 46.16 | 29.96 | 22.07 | -- | 342 | 4 | 594 | 2158a276 | Table 2, BIRD dev; Table 5, BIRD dev |
-| `local4` | 3 | 34.16 | 41.62 | 22.63 | 23.45 | -- | 490 | 2 | 520 | c7b5a689 | Table 2, BIRD dev; Table 5, BIRD dev |
-| `local5` | 3 | 39.50 | 46.92 | 29.53 | 24.14 | -- | 328 | 2 | 600 | b90847de | Table 2, BIRD dev; Table 5, BIRD dev |
-| `central` | 3 | 43.29 | 52.11 | 32.33 | 22.07 | -- | 209 | 1 | 661 | fbef1fc5 | Fig. 3, BIRD dev; Table 2, BIRD dev; Table 4; Table 8, BIRD dev; Table S5, BIRD dev |
-| `fedavg` | 1 | 38.85 | 46.16 | 28.66 | 24.83 | 32.99 | 372 | 1 | 566 | 91e5fcdd | Fig. 3 and Fig. 4, BIRD dev; Fig. 4, BIRD dev; Table S4, BIRD dev |
-| `fedavg` | 2 | 42.70 | 50.49 | 31.25 | 29.66 | 36.11 | 286 | 1 | 593 | 53c7bee1 | Fig. 3 and Fig. 4, BIRD dev; Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table 8, BIRD dev; Table S4, BIRD dev; text |
-| `fedavg` | 3 | 43.68 | 51.57 | 32.54 | 28.97 | 37.22 | 276 | 2 | 588 | f5b4eba2 | Fig. 3 and Fig. 4, BIRD dev; Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
-| `fedavg` | 4 | 42.57 | 51.35 | 29.96 | 26.90 | 36.70 | 268 | 1 | 613 | 0603f35a | Fig. 3 and Fig. 4, BIRD dev; Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 2, BIRD dev; Table 4; Table 8, BIRD dev; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; tab_causes; text |
-| `fedavg` | 5 | 42.96 | 51.46 | 31.03 | 26.90 | -- | 259 | 1 | 616 | 30678fc7 | Fig. 3 and Fig. 4, BIRD dev; Fig. 4, BIRD dev; Table S4, BIRD dev; text |
+| `base` | 0 | 29.47 | 35.89 | 20.47 | 17.24 | 24.45 | 646 | 1 | 436 | bfa497a8 | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 2, BIRD dev |
+| `local1` | 3 | 34.81 | 42.49 | 23.49 | 22.07 | -- | 349 | 1 | 651 | d2416af7 | Table 2, BIRD dev; tab_clients_main (not printed), BIRD dev |
+| `local2` | 3 | 37.68 | 45.19 | 27.16 | 23.45 | -- | 399 | 2 | 557 | 1686ec94 | Table 2, BIRD dev; tab_clients_main (not printed), BIRD dev |
+| `local3` | 3 | 38.98 | 46.16 | 29.96 | 22.07 | -- | 342 | 4 | 594 | 2158a276 | Table 2, BIRD dev; tab_clients_main (not printed), BIRD dev |
+| `local4` | 3 | 34.16 | 41.62 | 22.63 | 23.45 | -- | 490 | 2 | 520 | c7b5a689 | Table 2, BIRD dev; tab_clients_main (not printed), BIRD dev |
+| `local5` | 3 | 39.50 | 46.92 | 29.53 | 24.14 | -- | 328 | 2 | 600 | b90847de | Table 2, BIRD dev; tab_clients_main (not printed), BIRD dev |
+| `central` | 3 | 43.29 | 52.11 | 32.33 | 22.07 | -- | 209 | 1 | 661 | fbef1fc5 | Fig. 3, BIRD dev; Table 2, BIRD dev; Table 4; Table 7, BIRD dev; Table S5, BIRD dev |
+| `fedavg` | 1 | 38.85 | 46.16 | 28.66 | 24.83 | 32.99 | 372 | 1 | 566 | 91e5fcdd | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Table S4, BIRD dev |
+| `fedavg` | 2 | 42.70 | 50.49 | 31.25 | 29.66 | 36.11 | 286 | 1 | 593 | 53c7bee1 | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table 7, BIRD dev; Table S4, BIRD dev; text |
+| `fedavg` | 3 | 43.68 | 51.57 | 32.54 | 28.97 | 37.22 | 276 | 2 | 588 | f5b4eba2 | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
+| `fedavg` | 4 | 42.57 | 51.35 | 29.96 | 26.90 | 36.70 | 268 | 1 | 613 | 0603f35a | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 2, BIRD dev; Table 4; Table 6; Table 7, BIRD dev; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; tab_causes; text |
+| `fedavg` | 5 | 42.96 | 51.46 | 31.03 | 26.90 | -- | 259 | 1 | 616 | 30678fc7 | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Table 6; Table S4, BIRD dev; text |
 | `fedprox` | 4 | 42.76 | 51.46 | 29.53 | 29.66 | -- | 260 | 3 | 618 | 08669404 | Table 2, BIRD dev; Table S5, BIRD dev |
-| `feddpo` | 3 | 44.98 | 52.11 | 35.34 | 30.34 | 38.92 | 133 | 19 | 711 | 42ad870d | Fig. 3 and Fig. 4, BIRD dev; Table 4, BIRD dev; text |
-| `feddpo` | 4 | 45.50 | 52.54 | 35.99 | 31.03 | 37.61 | 139 | 30 | 697 | 15f9df7d | Fig. 3 and Fig. 4, BIRD dev; Table 2, BIRD dev; Table 8, BIRD dev; Table S5, BIRD dev; tab_causes; text |
-| `k2` | 3 | 46.22 | 53.08 | 36.85 | 32.41 | 39.05 | 102 | 11 | 723 | 7e36808c | Fig. 3 and Fig. 4, BIRD dev; Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table 8, BIRD dev; Table S4, BIRD dev; Table of server weights (Supplementary), BIRD dev; text |
-| `k2` | 4 | 48.76 | 56.00 | 39.66 | 31.72 | 41.59 | 128 | 12 | 658 | 7fec4eae | Fig. 3 and Fig. 4, BIRD dev; Fig. 4, BIRD dev; Section 5.2, form of the answers; Table 2, BIRD dev; Table 4; Table 8, BIRD dev; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; tab_causes; text |
+| `feddpo` | 3 | 44.98 | 52.11 | 35.34 | 30.34 | 38.92 | 133 | 19 | 711 | 42ad870d | Fig. 3, BIRD dev; Table 4, BIRD dev; text |
+| `feddpo` | 4 | 45.50 | 52.54 | 35.99 | 31.03 | 37.61 | 139 | 30 | 697 | 15f9df7d | Fig. 3, BIRD dev; Table 2, BIRD dev; Table 7, BIRD dev; Table S5, BIRD dev; tab_causes; text |
+| `k2` | 3 | 46.22 | 53.08 | 36.85 | 32.41 | 39.05 | 102 | 11 | 723 | 7e36808c | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table 7, BIRD dev; Table S4, BIRD dev; Table of server weights (Supplementary), BIRD dev; text |
+| `k2` | 4 | 48.76 | 56.00 | 39.66 | 31.72 | 41.59 | 128 | 12 | 658 | 7fec4eae | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 2, BIRD dev; Table 4; Table 6; Table 7, BIRD dev; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; tab_causes; text |
 | `k0` | 1 | 41.85 | 50.16 | 31.25 | 22.76 | 33.51 | 219 | 8 | 673 | 2dceb56f | Table of warm-up schedules (Supplementary), BIRD dev; text |
 | `k0` | 3 | 45.31 | 52.97 | 36.21 | 25.52 | 36.83 | 157 | 11 | 682 | 6e216115 | Section 5.2, form of the answers |
-| `k0` | 4 | 45.70 | 52.86 | 38.15 | 24.14 | 37.87 | 160 | 7 | 673 | f95ac4f1 | Section 5.2, form of the answers; Table 8, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; text |
-| `fixed` | 4 | 46.15 | 53.51 | 36.64 | 29.66 | 39.05 | 91 | 12 | 735 | 7f68fe95 | Table 8, BIRD dev; tab_causes; text |
-| `nonll` | 4 | 48.11 | 56.00 | 37.28 | 32.41 | -- | 141 | 4 | 655 | ca6a569b | Table 8, BIRD dev; tab_causes; text |
+| `k0` | 4 | 45.70 | 52.86 | 38.15 | 24.14 | 37.87 | 160 | 7 | 673 | f95ac4f1 | Section 5.2, form of the answers; Table 7, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; text |
+| `fixed` | 4 | 46.15 | 53.51 | 36.64 | 29.66 | 39.05 | 91 | 12 | 735 | 7f68fe95 | Table 7, BIRD dev; tab_causes; text |
+| `nonll` | 4 | 48.11 | 56.00 | 37.28 | 32.41 | -- | 141 | 4 | 655 | ca6a569b | Table 7, BIRD dev; tab_causes; text |
 | `rft` | 3 | 44.39 | 51.78 | 34.70 | 28.28 | 37.35 | 248 | 1 | 605 | 62b41303 | Table 4, BIRD dev |
-| `rft` | 4 | 45.24 | 52.11 | 36.64 | 28.97 | 38.20 | 228 | 3 | 612 | 7dc8e9c3 | Table 8, BIRD dev; tab_causes; text |
+| `rft` | 4 | 45.24 | 52.11 | 36.64 | 28.97 | 38.20 | 228 | 3 | 612 | 7dc8e9c3 | Table 7, BIRD dev; tab_causes; text |
 | `fedavgp` | 3 | 43.16 | 50.92 | 31.68 | 30.34 | 36.96 | 252 | 1 | 620 | 2ec3679e | Table 4, BIRD dev; text |
-| `fedavgp` | 4 | 43.09 | 51.57 | 31.25 | 26.90 | 36.83 | 228 | 0 | 645 | a87eea60 | Table 8, BIRD dev; text |
-| `pooled` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 8, BIRD dev |
-| `reaggq` | 3 | 46.22 | 53.30 | 37.07 | 30.34 | 39.31 | 105 | 11 | 720 | 7196832a | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev; text |
-| `reagge` | 3 | 46.02 | 52.32 | 37.50 | 33.10 | 38.92 | 112 | 7 | 716 | 7196832a | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev; text |
+| `fedavgp` | 4 | 43.09 | 51.57 | 31.25 | 26.90 | 36.83 | 228 | 0 | 645 | a87eea60 | Table 7, BIRD dev; text |
+| `pooled` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 7, BIRD dev |
+| `reaggq` | 3 | 46.22 | 53.30 | 37.07 | 30.34 | 39.31 | 105 | 11 | 720 | 7196832a | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev; text |
+| `reagge` | 3 | 46.02 | 52.32 | 37.50 | 33.10 | 38.92 | 112 | 7 | 716 | 7196832a | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev; text |
 | `fedavg_iid` | 4 | 42.50 | 50.05 | 32.76 | 25.52 | -- | 264 | 3 | 618 | 3359f6b0 | Table 4 |
 | `k2_iid` | 4 | 48.37 | 55.68 | 39.44 | 30.34 | -- | 158 | 5 | 634 | 31793cbc | Table 4 |
 | `fedavg_a05` | 4 | 44.65 | 52.00 | 34.70 | 29.66 | -- | 231 | 3 | 618 | 3e2513f1 | Table 4 |
@@ -1352,11 +1352,11 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `k0gold` | 1 | 39.24 | 46.38 | 29.74 | 24.14 | 31.36 | 105 | 29 | 827 | ff917437 | Table of warm-up schedules (Supplementary), BIRD dev; text |
 | `k2_a05k10part5` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4 |
 | `k2_a05k20` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4 |
-| `localk21` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 8, BIRD dev |
-| `localk22` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 8, BIRD dev |
-| `localk23` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 8, BIRD dev |
-| `localk24` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 8, BIRD dev |
-| `localk25` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 8, BIRD dev |
+| `localk21` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 7, BIRD dev |
+| `localk22` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 7, BIRD dev |
+| `localk23` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 7, BIRD dev |
+| `localk24` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 7, BIRD dev |
+| `localk25` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 7, BIRD dev |
 
 ### BIRD dev, seed 1
 
@@ -1376,35 +1376,35 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 
 | Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `base` | 0 | 68.05 | 87.45 | 71.41 | 59.18 | 45.94 | 59.71 | 287 | 0 | 399 | 12456b56 | Fig. 3 and Fig. 4, Spider test; Fig. 4, Spider test; Section 5.2, form of the answers; Table 2, Spider test |
-| `local1` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; Table 5, Spider test |
-| `local2` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; Table 5, Spider test |
-| `local3` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; Table 5, Spider test |
-| `local4` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; Table 5, Spider test |
-| `local5` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; Table 5, Spider test |
-| `central` | 3 | 75.03 | 91.06 | 78.30 | 67.17 | 56.30 | 69.07 | 159 | 1 | 377 | 16f82c69 | Fig. 3, Spider test; Table 2, Spider test; Table 8, Spider test; Table S5, Spider test |
-| `fedavg` | 1 | 72.43 | 89.15 | 75.26 | 63.71 | 54.90 | 65.11 | 215 | 0 | 377 | d6bfc763 | Fig. 3 and Fig. 4, Spider test; Fig. 4, Spider test; Table S4, Spider test |
-| `fedavg` | 2 | 74.10 | 89.36 | 78.65 | 65.23 | 54.62 | 67.16 | 183 | 0 | 373 | 0699ac6d | Fig. 3 and Fig. 4, Spider test; Fig. 4, Spider test; Table 4, Spider test; Table 8, Spider test; Table S4, Spider test; text |
-| `fedavg` | 3 | 74.71 | 90.21 | 78.88 | 67.17 | 54.06 | 68.10 | 164 | 0 | 379 | 6558ebfe | Fig. 3 and Fig. 4, Spider test; Fig. 4, Spider test; Table 4, Spider test; Table S4, Spider test; text |
-| `fedavg` | 4 | 74.71 | 90.64 | 78.18 | 66.74 | 55.74 | 68.05 | 173 | 0 | 370 | da0871d4 | Fig. 3 and Fig. 4, Spider test; Fig. 4, Spider test; Section 5.2, form of the answers; Table 2, Spider test; Table 3; Table 8, Spider test; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test; tab_causes; text |
-| `fedavg` | 5 | 73.92 | 90.64 | 79.11 | 64.36 | 51.82 | 67.40 | 188 | 1 | 372 | 1e6c9737 | Fig. 3 and Fig. 4, Spider test; Fig. 4, Spider test; Table S4, Spider test; text |
+| `base` | 0 | 68.05 | 87.45 | 71.41 | 59.18 | 45.94 | 59.71 | 287 | 0 | 399 | 12456b56 | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Section 5.2, form of the answers; Table 2, Spider test |
+| `local1` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; tab_clients_main (not printed), Spider test |
+| `local2` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; tab_clients_main (not printed), Spider test |
+| `local3` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; tab_clients_main (not printed), Spider test |
+| `local4` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; tab_clients_main (not printed), Spider test |
+| `local5` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; tab_clients_main (not printed), Spider test |
+| `central` | 3 | 75.03 | 91.06 | 78.30 | 67.17 | 56.30 | 69.07 | 159 | 1 | 377 | 16f82c69 | Fig. 3, Spider test; Table 2, Spider test; Table 7, Spider test; Table S5, Spider test |
+| `fedavg` | 1 | 72.43 | 89.15 | 75.26 | 63.71 | 54.90 | 65.11 | 215 | 0 | 377 | d6bfc763 | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Table S4, Spider test |
+| `fedavg` | 2 | 74.10 | 89.36 | 78.65 | 65.23 | 54.62 | 67.16 | 183 | 0 | 373 | 0699ac6d | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Table 4, Spider test; Table 7, Spider test; Table S4, Spider test; text |
+| `fedavg` | 3 | 74.71 | 90.21 | 78.88 | 67.17 | 54.06 | 68.10 | 164 | 0 | 379 | 6558ebfe | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Table 4, Spider test; Table S4, Spider test; text |
+| `fedavg` | 4 | 74.71 | 90.64 | 78.18 | 66.74 | 55.74 | 68.05 | 173 | 0 | 370 | da0871d4 | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Section 5.2, form of the answers; Table 2, Spider test; Table 3; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test; tab_causes; text |
+| `fedavg` | 5 | 73.92 | 90.64 | 79.11 | 64.36 | 51.82 | 67.40 | 188 | 1 | 372 | 1e6c9737 | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Table 6; Table S4, Spider test; text |
 | `fedprox` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; Table S5, Spider test |
-| `feddpo` | 3 | 73.59 | 88.94 | 75.50 | 68.03 | 56.02 | 65.16 | 167 | 0 | 400 | f8485b4b | Fig. 3 and Fig. 4, Spider test; Table 4, Spider test |
-| `feddpo` | 4 | 73.31 | 88.72 | 75.61 | 66.31 | 56.58 | 64.51 | 163 | 2 | 410 | 9f9aeb37 | Fig. 3 and Fig. 4, Spider test; Table 2, Spider test; Table 8, Spider test; Table S5, Spider test; tab_causes; text |
-| `k2` | 3 | 77.46 | 91.49 | 80.63 | 71.06 | 59.66 | 69.26 | 99 | 0 | 385 | be787676 | Fig. 3 and Fig. 4, Spider test; Fig. 4, Spider test; Table 4, Spider test; Table 8, Spider test; Table S4, Spider test; Table of server weights (Supplementary), Spider test; text |
-| `k2` | 4 | 78.20 | 91.91 | 81.91 | 71.06 | 60.50 | 70.10 | 84 | 0 | 384 | 5c33e622 | Fig. 3 and Fig. 4, Spider test; Fig. 4, Spider test; Section 5.2, form of the answers; Table 2, Spider test; Table 3; Table 8, Spider test; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test; Table of warm-up schedules (Supplementary), Spider test; tab_causes; text |
+| `feddpo` | 3 | 73.59 | 88.94 | 75.50 | 68.03 | 56.02 | 65.16 | 167 | 0 | 400 | f8485b4b | Fig. 3, Spider test; Table 4, Spider test |
+| `feddpo` | 4 | 73.31 | 88.72 | 75.61 | 66.31 | 56.58 | 64.51 | 163 | 2 | 410 | 9f9aeb37 | Fig. 3, Spider test; Table 2, Spider test; Table 7, Spider test; Table S5, Spider test; tab_causes; text |
+| `k2` | 3 | 77.46 | 91.49 | 80.63 | 71.06 | 59.66 | 69.26 | 99 | 0 | 385 | be787676 | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Table 4, Spider test; Table 7, Spider test; Table S4, Spider test; Table of server weights (Supplementary), Spider test; text |
+| `k2` | 4 | 78.20 | 91.91 | 81.91 | 71.06 | 60.50 | 70.10 | 84 | 0 | 384 | 5c33e622 | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Section 5.2, form of the answers; Table 2, Spider test; Table 3; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test; Table of warm-up schedules (Supplementary), Spider test; tab_causes; text |
 | `k0` | 3 | 77.69 | 90.43 | 80.98 | 70.41 | 62.46 | 67.68 | 82 | 0 | 397 | 947ca9d8 | text |
-| `k0` | 4 | 78.02 | 88.94 | 81.10 | 72.57 | 63.31 | 68.56 | 69 | 0 | 403 | 4215a7e1 | Section 5.2, form of the answers; Table 8, Spider test; Table of warm-up schedules (Supplementary), Spider test; text |
+| `k0` | 4 | 78.02 | 88.94 | 81.10 | 72.57 | 63.31 | 68.56 | 69 | 0 | 403 | 4215a7e1 | Section 5.2, form of the answers; Table 7, Spider test; Table of warm-up schedules (Supplementary), Spider test; text |
 | `k3` | 4 | 77.97 | 91.28 | 80.86 | 72.35 | 60.78 | 70.33 | 112 | 1 | 361 | b3075597 | Table of warm-up schedules (Supplementary), Spider test; text |
-| `fixed` | 4 | 78.02 | 91.70 | 81.56 | 70.41 | 61.34 | 69.12 | 97 | 0 | 375 | aaae06ad | Table 8, Spider test; tab_causes; text |
-| `nonll` | 4 | 76.85 | 91.28 | 79.81 | 70.41 | 59.10 | -- | 116 | 0 | 381 | 9723105e | Table 8, Spider test; tab_causes; text |
+| `fixed` | 4 | 78.02 | 91.70 | 81.56 | 70.41 | 61.34 | 69.12 | 97 | 0 | 375 | aaae06ad | Table 7, Spider test; tab_causes; text |
+| `nonll` | 4 | 76.85 | 91.28 | 79.81 | 70.41 | 59.10 | -- | 116 | 0 | 381 | 9723105e | Table 7, Spider test; tab_causes; text |
 | `rft` | 3 | 75.87 | 90.43 | 79.35 | 67.60 | 59.10 | -- | 153 | 0 | 365 | 424cd93e | Table 4, Spider test |
-| `rft` | 4 | 76.94 | 91.49 | 80.05 | 70.41 | 58.82 | -- | 126 | 1 | 369 | 43c1afe5 | Table 8, Spider test; tab_causes |
+| `rft` | 4 | 76.94 | 91.49 | 80.05 | 70.41 | 58.82 | -- | 126 | 1 | 369 | 43c1afe5 | Table 7, Spider test; tab_causes |
 | `fedavgp` | 3 | 75.45 | 90.43 | 79.46 | 68.03 | 55.74 | -- | 177 | 0 | 350 | 1d85aa58 | Table 4, Spider test; text |
-| `fedavgp` | 4 | 75.08 | 90.43 | 78.76 | 66.52 | 57.14 | -- | 175 | 0 | 360 | 3a4a9a32 | Table 8, Spider test; text |
-| `pooled` | 4 | 78.95 | 92.98 | 82.03 | 71.27 | 63.03 | 70.47 | 79 | 1 | 373 | 06b493cb | Table 8, Spider test |
-| `reaggq` | 3 | 77.78 | 91.49 | 81.21 | 71.06 | 60.22 | -- | 99 | 0 | 378 | 7196832a | Table 8, Spider test; Table of server weights (Supplementary), Spider test; text |
-| `reagge` | 3 | 76.94 | 90.85 | 80.40 | 69.98 | 59.38 | -- | 106 | 0 | 389 | 7196832a | Table 8, Spider test; Table of server weights (Supplementary), Spider test; text |
+| `fedavgp` | 4 | 75.08 | 90.43 | 78.76 | 66.52 | 57.14 | -- | 175 | 0 | 360 | 3a4a9a32 | Table 7, Spider test; text |
+| `pooled` | 4 | 78.95 | 92.98 | 82.03 | 71.27 | 63.03 | 70.47 | 79 | 1 | 373 | 06b493cb | Table 7, Spider test |
+| `reaggq` | 3 | 77.78 | 91.49 | 81.21 | 71.06 | 60.22 | -- | 99 | 0 | 378 | 7196832a | Table 7, Spider test; Table of server weights (Supplementary), Spider test; text |
+| `reagge` | 3 | 76.94 | 90.85 | 80.40 | 69.98 | 59.38 | -- | 106 | 0 | 389 | 7196832a | Table 7, Spider test; Table of server weights (Supplementary), Spider test; text |
 | `centralk2` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; text |
 
 ### Spider dev
@@ -1454,14 +1454,14 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 | Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS | Dùng ở |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 |  | fedavg 4 | base 0 | -13.10 | 78 | 279 | 1.2e-27 | -12.25 | 1.0e-27 | Table 2, BIRD dev |
-|  | fedavg 4 | central 3 | +0.72 | 110 | 99 | 0.49 |  |  | Table 2, BIRD dev; Table 8, BIRD dev |
+|  | fedavg 4 | central 3 | +0.72 | 110 | 99 | 0.49 |  |  | Table 2, BIRD dev; Table 7, BIRD dev |
 |  | fedavg 2 | fedavg 3 | +0.98 | 45 | 30 | 0.11 | +1.11 | 0.057 | text |
 |  | fedavg 4 | fedprox 4 | +0.19 | 61 | 58 | 0.85 |  |  | Table 2, BIRD dev |
 |  | fedavg 2 | feddpo 3 | +2.28 | 165 | 130 | 0.048 | +2.81 | 0.011 | text |
 |  | k2 3 | feddpo 3 | -1.24 | 75 | 94 | 0.17 | -0.13 | 0.94 | Table 4, BIRD dev |
 |  | fedavg 4 | feddpo 4 | +2.93 | 157 | 112 | 0.0072 | +0.91 | 0.42 | Table 2, BIRD dev |
 |  | feddpo 3 | feddpo 4 | +0.52 | 64 | 56 | 0.52 | -1.31 | 0.08 | text |
-|  | k2 4 | feddpo 4 | -3.26 | 59 | 109 | 1.4e-4 | -3.98 | 6.8e-6 | Table 8, BIRD dev; Table S5, BIRD dev |
+|  | k2 4 | feddpo 4 | -3.26 | 59 | 109 | 1.4e-4 | -3.98 | 6.8e-6 | Table 7, BIRD dev; Table S5, BIRD dev |
 |  | fedavg 2 | k2 3 | +3.52 | 135 | 81 | 2.9e-4 | +2.94 | 0.0017 | text |
 |  | fedavg 3 | k2 3 | +2.54 | 125 | 86 | 0.0087 | +1.83 | 0.05 | Table 4, BIRD dev |
 |  | central 3 | k2 4 | +5.47 | 167 | 83 | 1.2e-7 |  |  | Table S5, BIRD dev |
@@ -1473,21 +1473,21 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedprox 4 | k2 4 | +6.00 | 155 | 63 | 3.9e-10 |  |  | Table S5, BIRD dev |
 |  | k2 3 | k2 4 | +2.54 | 73 | 34 | 2.1e-4 | +2.54 | 2.4e-4 | Table S4, BIRD dev |
 |  | k0 4 | k2 4 | +3.06 | 136 | 89 | 0.0021 | +3.72 | 1.5e-4 | text |
-|  | rft 4 | k2 4 | +3.52 | 114 | 60 | 5.2e-5 | +3.39 | 9.0e-5 | Table 8, BIRD dev; text |
+|  | rft 4 | k2 4 | +3.52 | 114 | 60 | 5.2e-5 | +3.39 | 9.0e-5 | Table 7, BIRD dev; text |
 |  | fedavg 4 | k0 4 | +3.13 | 163 | 115 | 0.0047 | +1.17 | 0.29 | text |
-|  | k2 4 | k0 4 | -3.06 | 89 | 136 | 0.0021 | -3.72 | 1.5e-4 | Table 8, BIRD dev |
+|  | k2 4 | k0 4 | -3.06 | 89 | 136 | 0.0021 | -3.72 | 1.5e-4 | Table 7, BIRD dev |
 |  | feddpo 4 | fixed 4 | +0.65 | 83 | 73 | 0.47 | +1.44 | 0.10 | text |
-|  | k2 4 | fixed 4 | -2.61 | 45 | 85 | 5.7e-4 | -2.54 | 6.2e-4 | Table 8, BIRD dev |
+|  | k2 4 | fixed 4 | -2.61 | 45 | 85 | 5.7e-4 | -2.54 | 6.2e-4 | Table 7, BIRD dev |
 |  | feddpo 4 | nonll 4 | +2.61 | 109 | 69 | 0.0033 |  |  | text |
-|  | k2 4 | nonll 4 | -0.65 | 55 | 65 | 0.41 |  |  | Table 8, BIRD dev |
+|  | k2 4 | nonll 4 | -0.65 | 55 | 65 | 0.41 |  |  | Table 7, BIRD dev |
 |  | k2 3 | rft 3 | -1.83 | 87 | 115 | 0.057 | -1.70 | 0.062 | Table 4, BIRD dev |
 |  | fedavg 4 | rft 4 | +2.67 | 94 | 53 | 9.1e-4 | +1.50 | 0.069 | text |
-|  | fedavgp 4 | rft 4 | +2.15 | 93 | 60 | 0.0095 | +1.37 | 0.12 | Table 8, BIRD dev |
+|  | fedavgp 4 | rft 4 | +2.15 | 93 | 60 | 0.0095 | +1.37 | 0.12 | Table 7, BIRD dev |
 |  | fedavg 3 | fedavgp 3 | -0.52 | 38 | 46 | 0.45 | -0.26 | 0.74 | text |
 |  | k2 3 | fedavgp 3 | -3.06 | 81 | 128 | 0.0014 | -2.09 | 0.023 | Table 4, BIRD dev |
 |  | fedavg 4 | fedavgp 4 | +0.52 | 57 | 49 | 0.50 | +0.13 | 0.92 | text |
-|  | k2 3 | reaggq 3 | +0.00 | 10 | 10 | 1.00 | +0.26 | 0.48 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
-|  | k2 3 | reagge 3 | -0.20 | 27 | 30 | 0.79 | -0.13 | 0.89 | Table 8, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+|  | k2 3 | reaggq 3 | +0.00 | 10 | 10 | 1.00 | +0.26 | 0.48 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
+|  | k2 3 | reagge 3 | -0.20 | 27 | 30 | 0.79 | -0.13 | 0.89 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
 |  | fedavg_iid 4 | k2_iid 4 | +5.87 | 160 | 70 | 2.8e-9 |  |  | Table 4 |
 |  | fedavg_a05 4 | k2_a05 4 | +4.57 | 141 | 71 | 1.7e-6 |  |  | Table 4 |
 |  | fedavg_a05k10 4 | k2_a05k10 4 | +5.28 | 159 | 78 | 1.6e-7 |  |  | Table 4 |
@@ -1500,11 +1500,11 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 | Model, seed | a | b | Δ EX | Chỉ b | Chỉ a | p | Δ TS | p TS | Dùng ở |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
 |  | fedavg 4 | base 0 | -6.66 | 92 | 235 | 1.4e-15 | -8.34 | 2.4e-22 | Table 2, Spider test |
-|  | fedavg 4 | central 3 | +0.32 | 113 | 106 | 0.69 | +1.02 | 0.17 | Table 2, Spider test; Table 8, Spider test |
+|  | fedavg 4 | central 3 | +0.32 | 113 | 106 | 0.69 | +1.02 | 0.17 | Table 2, Spider test; Table 7, Spider test |
 |  | fedavg 2 | fedavg 3 | +0.61 | 61 | 48 | 0.25 | +0.94 | 0.082 | text |
 |  | k2 3 | feddpo 3 | -3.87 | 62 | 145 | 7.6e-9 | -4.10 | 2.3e-9 | Table 4, Spider test |
 |  | fedavg 4 | feddpo 4 | -1.40 | 146 | 176 | 0.11 | -3.54 | 3.6e-5 | Table 2, Spider test |
-|  | k2 4 | feddpo 4 | -4.89 | 61 | 166 | 2.1e-12 | -5.59 | 1.7e-15 | Table 8, Spider test; Table S5, Spider test |
+|  | k2 4 | feddpo 4 | -4.89 | 61 | 166 | 2.1e-12 | -5.59 | 1.7e-15 | Table 7, Spider test; Table S5, Spider test |
 |  | fedavg 2 | k2 3 | +3.36 | 146 | 74 | 1.4e-6 | +2.10 | 0.0025 | text |
 |  | fedavg 3 | k2 3 | +2.75 | 134 | 75 | 5.4e-5 | +1.16 | 0.085 | Table 4, Spider test |
 |  | k0 3 | k2 3 | -0.23 | 119 | 124 | 0.80 | +1.58 | 0.047 | text |
@@ -1515,22 +1515,22 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedavg 4 | k2 4 | +3.49 | 150 | 75 | 6.4e-7 | +2.05 | 0.0022 | Table 2, Spider test; Table 3; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test |
 |  | fedavg 5 | k2 4 | +4.28 | 165 | 73 | 2.3e-9 | +2.70 | 1.2e-4 | Table S4, Spider test; text |
 |  | k2 3 | k2 4 | +0.74 | 48 | 32 | 0.093 | +0.84 | 0.079 | Table S4, Spider test |
-|  | rft 4 | k2 4 | +1.26 | 94 | 67 | 0.04 |  |  | Table 8, Spider test |
+|  | rft 4 | k2 4 | +1.26 | 94 | 67 | 0.04 |  |  | Table 7, Spider test |
 |  | fedavg 4 | k0 4 | +3.31 | 178 | 107 | 3.1e-5 | +0.51 | 0.56 | text |
-|  | k2 4 | k0 4 | -0.18 | 116 | 120 | 0.85 | -1.54 | 0.052 | Table 8, Spider test |
+|  | k2 4 | k0 4 | -0.18 | 116 | 120 | 0.85 | -1.54 | 0.052 | Table 7, Spider test |
 |  | fedavg 4 | k3 4 | +3.26 | 146 | 76 | 3.0e-6 | +2.28 | 0.0011 | text |
 |  | feddpo 4 | fixed 4 | +4.71 | 154 | 53 | 1.3e-12 | +4.61 | 4.8e-12 | text |
-|  | k2 4 | fixed 4 | -0.18 | 54 | 58 | 0.78 | -0.98 | 0.064 | Table 8, Spider test |
+|  | k2 4 | fixed 4 | -0.18 | 54 | 58 | 0.78 | -0.98 | 0.064 | Table 7, Spider test |
 |  | feddpo 4 | nonll 4 | +3.54 | 162 | 86 | 1.6e-6 |  |  | text |
-|  | k2 4 | nonll 4 | -1.35 | 51 | 80 | 0.014 |  |  | Table 8, Spider test |
+|  | k2 4 | nonll 4 | -1.35 | 51 | 80 | 0.014 |  |  | Table 7, Spider test |
 |  | k2 3 | rft 3 | -1.59 | 76 | 110 | 0.015 |  |  | Table 4, Spider test |
-|  | fedavgp 4 | rft 4 | +1.86 | 109 | 69 | 0.0033 |  |  | Table 8, Spider test |
+|  | fedavgp 4 | rft 4 | +1.86 | 109 | 69 | 0.0033 |  |  | Table 7, Spider test |
 |  | fedavg 3 | fedavgp 3 | +0.74 | 51 | 35 | 0.11 |  |  | text |
 |  | k2 3 | fedavgp 3 | -2.01 | 83 | 126 | 0.0036 |  |  | Table 4, Spider test |
 |  | fedavg 4 | fedavgp 4 | +0.37 | 66 | 58 | 0.53 |  |  | text |
-|  | k2 4 | pooled 4 | +0.75 | 97 | 81 | 0.26 | +0.37 | 0.62 | Table 8, Spider test |
-|  | k2 3 | reaggq 3 | +0.32 | 18 | 11 | 0.26 |  |  | Table 8, Spider test; Table of server weights (Supplementary), Spider test |
-|  | k2 3 | reagge 3 | -0.52 | 12 | 23 | 0.09 |  |  | Table 8, Spider test; Table of server weights (Supplementary), Spider test |
+|  | k2 4 | pooled 4 | +0.75 | 97 | 81 | 0.26 | +0.37 | 0.62 | Table 7, Spider test |
+|  | k2 3 | reaggq 3 | +0.32 | 18 | 11 | 0.26 |  |  | Table 7, Spider test; Table of server weights (Supplementary), Spider test |
+|  | k2 3 | reagge 3 | -0.52 | 12 | 23 | 0.09 |  |  | Table 7, Spider test; Table of server weights (Supplementary), Spider test |
 | DeepSeek-Coder-1.3B | fedavg 4 | k2 4 | +5.40 | 184 | 68 | 1.6e-13 |  |  | Table 3; Table S5, Spider test |
 | Qwen2.5-Coder-0.5B | fedavg 4 | k2 4 | +2.10 | 149 | 104 | 0.0056 |  |  | Table 3; Table S5, Spider test |
 
