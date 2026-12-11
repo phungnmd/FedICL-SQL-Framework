@@ -1558,6 +1558,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{questions.spider}` | 2147 | rows of the Spider test evaluations |
 | `\fact{questions.spiderdev}` | 1034 | rows of the Spider dev evaluations |
 | `\fact{questions.syn}` | 1034 | rows of the Spider-Syn evaluations |
+| `\fact{seeds.extra}` | 1 and 2 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
 | `\fact{seeds.fedavg.mean}` | 43.63 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
 | `\fact{seeds.fedavg.sd}` | 1.04 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
 | `\fact{seeds.gap.max}` | 6.19 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |

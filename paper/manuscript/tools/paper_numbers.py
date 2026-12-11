@@ -270,7 +270,7 @@ def table_main(d: Data) -> str:
             {"name": "FedProx SFT", "key": key(ds, "fedprox", ROUNDS)},
             {"name": "FedDPO", "key": key(ds, "feddpo", ROUNDS)},
             {"name": "\\method", "key": key(ds, "k2", ROUNDS)},
-            {"name": "\\method at one site", "key": key(ds, "centralk2", ROUNDS), "ref": True},
+            {"name": "\\method{} at one site", "key": key(ds, "centralk2", ROUNDS), "ref": True},
         ]
         cells = ex_cells(d, ds, rows, where)
         lines.append(row([SET_NAME[ds], "EX"] + [name.capitalize() for name, _ in levels] + pad
@@ -831,7 +831,7 @@ def seed_facts(d: Data) -> dict:
     if st is None:
         return {}
     src = "committed evaluations of seeds " + ", ".join(map(str, SEEDS)) + " (BIRD dev, round 4)"
-    f = {"seeds.n": (len(SEEDS), src),
+    f = {"seeds.n": (len(SEEDS), src), "seeds.extra": (" and ".join(map(str, SEEDS[1:])), src),
          "seeds.fedavg.mean": (f2(st["a_mean"]), src), "seeds.fedavg.sd": (f2(st["a_sd"]), src),
          "seeds.k2.mean": (f2(st["b_mean"]), src), "seeds.k2.sd": (f2(st["b_sd"]), src),
          "seeds.gap.mean": (f2(st["d_mean"]), src), "seeds.gap.sd": (f2(st["d_sd"]), src),

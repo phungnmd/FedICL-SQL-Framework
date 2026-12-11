@@ -20,7 +20,13 @@ Training seed & 0 \\
 The training seed sets & the initialization of the adapter, the order of the training examples, the sampling and the pairing of the preference rounds \\
 Seed of the client splits & 42 \\
 Fewest databases of a client & 5 (3 with ten clients, 2 with twenty); the partition is drawn again until every client holds as many \\
+Tiers of databases by difficulty & 4 \\
+Clients in a round, partial participation & 5 \\
+SFT epochs before preference rounds, one site or one client & 2 \\
 Hardness of training questions & Spider train: the evaluation script of Spider; BIRD train: its criteria on the query parsed by sqlglot \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Model and adapter}} \\
+Example rows per table, Spider prompt & 3 \\
 \midrule
 \multicolumn{2}{@{}l}{\textit{FedAvg SFT round}} \\
 Local epochs & 1 \\

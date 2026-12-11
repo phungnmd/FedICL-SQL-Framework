@@ -95,7 +95,8 @@ We warm up the shared model on gold SQL so that more questions can yield the
 correct sample needed for a preference pair. For example, with
 \setting{model}, we sample outputs for all \fact{split.bird.a0.1.k5.questions}
 BIRD training questions across \fact{split.bird.a0.1.k5.clients} clients.
-Among questions with at least one labeled sample,
+Among questions with at least one sample labeled by execution
+(Section~\ref{sec:labeling}),
 \fact{warmup.bird.k0.no_correct} yield no correct sample from the pretrained
 model, compared with \fact{warmup.bird.k2.no_correct} after
 \setting{rounds.warmup} warm-up rounds.
@@ -193,9 +194,10 @@ the draws in order, so the $j$-th correct draw $y_j^+$ and the $j$-th
 incorrect draw $y_j^-$ form a pair for the same prompt. Fig.~\ref{fig:idea}
 illustrates pairs with the same correct output and different incorrect
 outputs. Giving each qualifying question $M$ pairs gives it equal weight in
-the local epoch. A question without pairs contributes to neither loss term. We
-write $\mathcal{P}_k^t$ for the multiset of pairs, with $y^+$ denoting the
-preferred output and $y^-$ the rejected output in any pair.
+the local epoch. A question without pairs in that round contributes to
+neither loss term for the round. We write $\mathcal{P}_k^t$ for the multiset
+of pairs, with $y^+$ denoting the preferred output and $y^-$ the rejected
+output in any pair.
 \begin{equation}
   \mathcal{P}_k^t=\biguplus_{(q,d,y^\star)\in\mathcal{Q}_k^t}
     \{\!\{(x,y_j^+,y_j^-):j=1,\ldots,M\}\!\},
@@ -255,7 +257,7 @@ $\beta$ to \setting{pref.beta} and the NLL weight $\lambda$ to
 \begin{equation}
   \begin{aligned}
     \ell(\theta;x,y^+,y^-) &=
-      L_{\mathrm{DPO}}(\theta;x,y^+,y^-,\pi_{\mathrm{ref}})+\lambda L_{\mathrm{NLL}},\
+      L_{\mathrm{DPO}}(\theta;x,y^+,y^-,\pi_{\mathrm{ref}})+\lambda L_{\mathrm{NLL}},\\
     L_{\mathrm{NLL}} &= \frac{-\log\pi_\theta(y^+\mid x)}{\lvert y^+\rvert}.
   \end{aligned}
   \label{eq:loss}

@@ -142,7 +142,11 @@ Khi một row về: `make numbers` (file này và tab Kết quả tự cập nh�
 | Federation | The training seed sets | the initialization of the adapter, the order of the training examples, the sampling and the pairing of the preference rounds | fedls_sql/training/lora_trainer.py; fedls_sql/preference/sampling.py; fedls_sql/federated/pref_rounds.py |
 | Federation | Seed of the client splits | 42 | split files (meta.json) |
 | Federation | Fewest databases of a client | 5 (3 with ten clients, 2 with twenty); the partition is drawn again until every client holds as many | split files (meta.json) |
+| Federation | Tiers of databases by difficulty | 4 | fedls_sql/data/hardness.py |
+| Federation | Clients in a round, partial participation | 5 | queues/active.toml |
+| Federation | SFT epochs before preference rounds, one site or one client | 2 | queues/active.toml |
 | Federation | Hardness of training questions | Spider train: the evaluation script of Spider; BIRD train: its criteria on the query parsed by sqlglot | processed_data/protocol_v2/*/db_tiers.json; fedls_sql/data/hardness.py |
+| Model and adapter | Example rows per table, Spider prompt | 3 | fedls_sql/data/spider.py |
 | FedAvg SFT round | Local epochs | 1 | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | Learning rate | 0.0002 | FedAvg SFT round records (config.json, train_config) |
 | FedAvg SFT round | Examples per update | 16 | FedAvg SFT round records (config.json, train_config) |
@@ -1287,6 +1291,7 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 
 | Tên | Giá trị | Nguồn |
 | --- | ---: | --- |
+| `seeds.extra` | 1 and 2 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
 | `seeds.fedavg.mean` | 43.63 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
 | `seeds.fedavg.sd` | 1.04 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |
 | `seeds.gap.max` | 6.19 | committed evaluations of seeds 0, 1, 2 (BIRD dev, round 4) |

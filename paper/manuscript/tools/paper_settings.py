@@ -237,9 +237,29 @@ def collect() -> list[tuple]:
              (("bird", "BIRD/original_train9428_dev1534"), ("spider", "SPIDER/processed_train8659_dev1034"))}
     if tiers != {"bird": "spider_hardness_rules_sqlglot_share_tiers", "spider": "spider_hardness_share_tiers"}:
         raise SystemExit(f"STOP: the hardness levels of the client splits are computed another way: {tiers}")
+    add(g, "Tiers of databases by difficulty", "split.tiers",
+        in_code("fedls_sql/data/hardness.py", r"\nN_TIERS = (\d+)\n", "the number of difficulty tiers").strip(),
+        source="fedls_sql/data/hardness.py")
+    # the one setup where not every client takes part: 5 of the 10 clients of the alpha 0.5 partition, drawn per round
+    queue_text = (CODE / "queues/active.toml").read_text(encoding="utf-8")
+    part = same(re.findall(r"--n-clients 10 --clients-per-round (\d+)", queue_text) +
+                re.findall(r'^BA05K10P5_FED = ".*--clients-per-round (\d+)"', queue_text, re.M),
+                "clients per round of the partial-participation setup")
+    add(g, "Clients in a round, partial participation", "part.clients", part, source="queues/active.toml")
+    # the method at one site and a client training alone start from SFT of as many epochs as there are warm-up rounds
+    onesite = same(re.findall(r"fedpref(?:_bird)?_central_e(\d+)_p2_", queue_text) +
+                   re.findall(r"fedpref_local_bird_c\{?\w*\}?_e(\d+)_p2_", queue_text),
+                   "SFT epochs before the preference rounds at one site and at a client alone")
+    if int(onesite) != WARMUP:
+        raise SystemExit(f"STOP: the one-site and client-alone lines start from epoch {onesite}, not from {WARMUP}")
+    add(g, "SFT epochs before preference rounds, one site or one client", "onesite.epochs", onesite, source="queues/active.toml")
     add(g, "Hardness of training questions", "split.hardness",
         "Spider train: the evaluation script of Spider; BIRD train: its criteria on the query parsed by sqlglot",
         source="processed_data/protocol_v2/*/db_tiers.json; fedls_sql/data/hardness.py")
+
+    add("Model and adapter", "Example rows per table, Spider prompt", "prompt.spider_rows",
+        in_code("fedls_sql/data/spider.py", r"\nEXAMPLE_ROWS = (\d+)", "the example rows of the Spider prompt"),
+        source="fedls_sql/data/spider.py")
 
     g = "FedAvg SFT round"
     add(g, "Local epochs", "sft.epochs", c["local_epochs"], source=src)
