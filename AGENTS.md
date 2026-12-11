@@ -270,7 +270,10 @@ deviate.
   strength of the paper. The same holds for training seeds and
   significance tests, which no CMC paper read reports: they are never
   a strength in an assessment, and more of them is not proposed unless
-  a claim of the paper needs it. The ranking words of these notes ("closest work") are lab
+  a claim of the paper needs it. A gain is a gain: a claim, a component
+  or an assessment is not held back because a p-value is above a
+  threshold or only one seed ran, as the published papers do not; the
+  size of the difference is what is stated. The ranking words of these notes ("closest work") are lab
   words and stay in the notes.
 - Prior work is credited by what is true and can be checked: a
   citation at the sentence that uses its idea, one neutral description
