@@ -17,7 +17,7 @@ A STOP finding stops a section (exit code 1); a note is advice for the writing s
         an earlier label that TERMS.md replaced (wrong result, right answer); British spelling
 
     python3 tools/lint.py                         # every section
-    python3 tools/lint.py sections/04_method.tex  # one file
+    python3 tools/lint.py sections/03_method.tex  # one file
     python3 tools/lint.py --inventory             # macros and cite keys of every section
 """
 from __future__ import annotations
@@ -34,7 +34,8 @@ SECTIONS = MANUSCRIPT / "sections"
 
 # what the journal (CMC) sets: words of the abstract, keywords, references in one bracket
 ABSTRACT_WORDS, KEYWORDS, MAX_CITE = (200, 400), (3, 10), 5
-# the line sections/00_abstract.tex holds until the abstract is written (the class rejects an empty one)
+# sections/00_abstract.tex is empty until the abstract is written (main.tex prints ?? for it, since the class
+# rejects an empty abstract); the line it held before is read the same way
 ABSTRACT_PLACEHOLDER = "Abstract to be written."
 # the wrapper and the packages it may load beyond what the class of Tech Science Press loads itself;
 # xr-hyper reads the labels of the Supplementary Materials while the paper is drafted, and the flat source of
@@ -215,8 +216,8 @@ def check_refs(files: list[tuple[Path, str]], rep: Report) -> None:
 def check_front(rep: Report) -> None:
     ab = SECTIONS / "00_abstract.tex"
     text = "\n".join(strip_comment(l) for l in ab.read_text(encoding="utf-8").split("\n")).strip()
-    if text == ABSTRACT_PLACEHOLDER:
-        rep.add("note", ab, 1, "abstract", "not written yet (placeholder)")
+    if text in ("", ABSTRACT_PLACEHOLDER):  # main.tex prints ?? for an empty file; make submit stops on it
+        rep.add("note", ab, 1, "abstract", "not written yet")
     elif text:
         words = len(re.findall(r"[A-Za-z0-9][\w'-]*", re.sub(r"\\[a-zA-Z]+", " w ", prose(text))))
         lo, hi = ABSTRACT_WORDS

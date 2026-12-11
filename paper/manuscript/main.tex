@@ -53,6 +53,14 @@
 %% their files are read into macros and not passed as \input.
 \CatchFileDef{\abstracttext}{sections/00_abstract.tex}{}
 \CatchFileDef{\keywordtext}{sections/00_keywords.tex}{}
+%% While the abstract is not written its file is empty (read as one \par), and the class rejects an
+%% empty abstract: the draft prints ?? in its place and warns, and make submit (STRICT=1) stops on
+%% the warning.
+\def\noabstracttext{\par}
+\ifx\abstracttext\noabstracttext
+  \def\abstracttext{??}
+  \PackageWarningNoLine{main}{Abstract not written}
+\fi
 \abstract{\abstracttext}
 
 \keyword{\keywordtext}
@@ -61,12 +69,9 @@
 
 \input{sections/01_intro}
 \input{sections/02_related}
-\input{sections/03_preliminaries}
-\input{sections/04_method}
-\input{sections/05_setup}
-\input{sections/06_results}
-\input{sections/07_discussion}
-\input{sections/08_conclusion}
+\input{sections/03_method}
+\input{sections/04_experiments}
+\input{sections/05_conclusion}
 
 \input{sections/90_statements_cmc}
 

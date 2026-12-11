@@ -46,7 +46,8 @@ $(BUILD)/$(MAIN).pdf: $(SOURCES) $(SUPP).tex
 	@mkdir -p $(BUILD)
 	$(LATEX) -output-directory=$(BUILD) $(SUPP).tex > $(BUILD)/supp1.out || (tail -30 $(BUILD)/supp1.out; exit 1)
 	$(LATEX) -output-directory=$(BUILD) $(MAIN).tex > $(BUILD)/pass1.out || (tail -30 $(BUILD)/pass1.out; exit 1)
-	@if grep -q '\\citation' $(BUILD)/$(MAIN).aux; then bibtex $(BUILD)/$(MAIN) > $(BUILD)/bibtex.out || (cat $(BUILD)/bibtex.out; exit 1); fi
+	@if grep -q '\\citation' $(BUILD)/$(MAIN).aux; then bibtex $(BUILD)/$(MAIN) > $(BUILD)/bibtex.out || (cat $(BUILD)/bibtex.out; exit 1); \
+	   else rm -f $(BUILD)/$(MAIN).bbl; fi
 	$(LATEX) -output-directory=$(BUILD) $(MAIN).tex > $(BUILD)/pass2.out || (tail -30 $(BUILD)/pass2.out; exit 1)
 	$(LATEX) -output-directory=$(BUILD) $(SUPP).tex > $(BUILD)/supp2.out || (tail -30 $(BUILD)/supp2.out; exit 1)
 	$(LATEX) -output-directory=$(BUILD) $(MAIN).tex > $(BUILD)/pass3.out || (tail -30 $(BUILD)/pass3.out; exit 1)
@@ -60,6 +61,9 @@ $(BUILD)/$(MAIN).pdf: $(SOURCES) $(SUPP).tex
 	   if [ "$(STRICT)" = "1" ]; then grep -n "No committed number" $(BUILD)/$(MAIN).log; \
 	     echo "STOP: $$n numbers have no committed result"; exit 1; \
 	   else echo "draft: $$n numbers wait for a committed result and print as ??"; fi; fi
+	@if grep -q "Abstract not written" $(BUILD)/$(MAIN).log; then \
+	   if [ "$(STRICT)" = "1" ]; then echo "STOP: the abstract is not written"; exit 1; \
+	   else echo "draft: the abstract is not written and prints as ??"; fi; fi
 	@n=$$(grep -c -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(MAIN).log); \
 	   if [ "$$n" -gt 0 ] && [ "$(STRICT)" != "1" ]; then echo "draft: $$n undefined references or citations print as ??"; fi
 	@if [ "$(STRICT)" = "1" ] && grep -n -E "Warning: (Reference|Citation) .* undefined" $(BUILD)/$(MAIN).log; then \
@@ -92,7 +96,8 @@ inventory:
 	$(PYTHON) tools/lint.py --inventory > $(BUILD)/inventory.txt
 	@echo "$(BUILD)/inventory.txt"
 
-CLOSEST  := $(shell find .sources -name '*.tex' 2>/dev/null)
+# (not the earlier sections of the paper, kept in .sources/v5_sections/ as a source of checked facts)
+CLOSEST  := $(shell find .sources -name '*.tex' -not -path '.sources/v5_sections/*' 2>/dev/null)
 # the example papers, as text
 EXAMPLES := $(patsubst %.pdf,%.txt,$(wildcard .sources/examples/*.pdf))
 .sources/examples/%.txt: .sources/examples/%.pdf
