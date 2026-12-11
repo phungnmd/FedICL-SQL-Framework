@@ -4,6 +4,38 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 11:40: a component specific to the federated setting: what two research agents found (nothing queued)
+
+- Notes: `research_notes/Thành phần federated/headroom_from_results.md`
+  (the committed records read for where the federation loses) and
+  `literature_components.md` (47 papers, mechanisms mapped to this
+  method). Numbers in them are the agents' readings and computations;
+  not rechecked here.
+- From the records: with 5 clients that all take part the federated
+  rounds equal the rounds at one site on both sets (BIRD dev 46.22
+  against 45.89, p 0.77; Spider test 78.20 against 78.95, p 0.26), with
+  no structure by difficulty or error type, so no server or aggregation
+  part can show a gain there. The measured loss is at 10 clients: the
+  method 2.48 lower after 4 rounds (p 0.0039), the gap already in
+  FedAvg SFT round 1 (-3.91); each client runs about half the local
+  updates and the averaged update is 20 to 36% shorter, with the same
+  agreement between clients (cosine 0.35 against 0.34). Against "the
+  update is too short" for the preference rounds: the server step
+  above 1 lowered the method at 10 clients.
+- From the papers: aggregation gains are published where FedAvg of
+  LoRA collapses (20 to 100 clients at rank 2 to 4, or hundreds of
+  rounds). Candidates tied to execution feedback: extra samples from a
+  second model for the questions with no correct sample (the client's
+  own adapter of the last round, or the average of the others);
+  question weights calibrated on pass rates of the whole federation
+  (Fed-GRPO reports +0.9 and +1.1 for its two parts); a preference
+  step at the server on public data (also lifts the baseline).
+- Open, the owner's decision: which direction, if any, gets a probe.
+  A part that changes the preference rounds of the main setup means
+  training the rows of the paper again; a part that acts only with
+  many clients or partial participation adds rows and leaves the main
+  rows as they are.
+
 ## 2026-12-11, 11:10: five lines queued for RQ1, RQ2 and RQ4 (owner); `bird_pooled_k2` round 1 read
 
 - Owner: what makes the answers to the RQs better is run, for every RQ;
