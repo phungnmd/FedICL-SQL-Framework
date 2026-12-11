@@ -52,7 +52,7 @@ extra-hard criteria to the gold queries in both training sets, using
 sqlglot to parse the BIRD queries. We rank databases by the fraction of
 their questions rated hard or extra-hard, including any unparsed queries in
 the denominator. We break ties by database identifier and divide the ranking
-into \expect{4} tiers of approximately equal size.
+into \setting{split.tiers} tiers of approximately equal size.
 
 %% P 4.2.2
 For the non-IID partitions, we use each database's tier as its label in the
@@ -78,7 +78,7 @@ $\alpha={}$\fact{split.bird.a0.5.k5.alpha} with
 databases and divides them as evenly as possible among
 \fact{split.bird.iid.k5.clients} clients. The full-participation comparisons
 use every client in every round. For partial participation, we draw
-\expect{5} of the \fact{split.bird.a0.5.k10.clients} clients at random in
+\setting{part.clients} of the \fact{split.bird.a0.5.k10.clients} clients at random in
 each round on the $\alpha={}$\fact{split.bird.a0.5.k10.alpha} partition.
 
 \subsection{Implementation Details}\label{sec:implementation}
@@ -90,7 +90,7 @@ we also evaluate \fact{model.qwen05}-Instruct and
 We use the Qwen2.5-Coder evaluation prompt, which adapts the format of
 Chang and Fosler-Lussier~\cite{chang2023prompt}. The prompt presents the
 schema in \texttt{CREATE TABLE} statements and includes the question. It
-provides the benchmark evidence for BIRD and \expect{3} example rows per
+provides the benchmark evidence for BIRD and \setting{prompt.spider_rows} example rows per
 table for Spider.
 
 %% P 4.3.2
@@ -117,7 +117,7 @@ and schedule.
 We evaluate with greedy decoding, at most \setting{eval.tokens} new tokens,
 and no repetition penalty. The default training seed is \setting{seed}.
 For the main comparison on BIRD dev, we repeat FedAvg SFT and \method{} with
-seeds \expect{1} and \expect{2}. The client partitions use seed
+seeds \fact{seeds.extra}. The client partitions use seed
 \setting{split.seed}.
 
 %% P 4.3.3
@@ -165,7 +165,7 @@ warm-up.
 
 %% P 4.4.3
 The \textit{\method{} at one site} row applies the entire training procedure
-to the pooled training set. It starts with \expect{2} epochs of centralized
+to the pooled training set. It starts with \setting{onesite.epochs} epochs of centralized
 SFT and then runs $T-T_w$ preference rounds on the same pooled data using
 the settings of \method{}.
 
@@ -215,8 +215,7 @@ both benchmarks. At seed~\setting{seed}, \method{} gains
 difficulty level (Table~\ref{tab:main}). Across the \fact{seeds.n} BIRD dev
 training seeds, EX averages \fact{seeds.k2.mean}\% for \method{} and
 \fact{seeds.fedavg.mean}\% for FedAvg SFT, a mean gain of
-\fact{seeds.gap.mean} points. The gain ranges from \fact{seeds.gap.min} to
-\fact{seeds.gap.max} points, and the sample standard deviations of EX are
+\fact{seeds.gap.mean} points. The sample standard deviations of EX are
 \fact{seeds.k2.sd} points for \method{} and \fact{seeds.fedavg.sd} for
 FedAvg SFT. The overall gains on both benchmarks and at each BIRD dev
 training seed are significant at the \fact{test.alpha} level after Holm
@@ -385,17 +384,16 @@ clients with different numbers of training questions and preference pairs
 \end{table}
 
 %% P 4.6.2.4
-Client updates agree more in the first preference round than in the
-second. The mean pairwise cosine for \method{} is
-\fact{agree.bird.k2.r3} on BIRD and \fact{agree.spider.k2.r3} on Spider
-in the first round of preference training, and
-\fact{agree.bird.k2.r4} and \fact{agree.spider.k2.r4} in the second.
-Starting from the same warm-up adapter, one further round gives cosines
-of \fact{agree.bird.sft.r3} and \fact{agree.spider.sft.r3} with
-FedAvg SFT, \fact{agree.bird.sftp.r3} and \fact{agree.spider.sftp.r3}
-with FedAvg SFT at the preference-round settings, and
-\fact{agree.bird.nll.r3} and \fact{agree.spider.nll.r3} with the NLL term
-alone (Table~\ref{tab:cosine}).
+Client updates align in the first preference round of \method{}, with mean
+pairwise cosines of \fact{agree.bird.k2.r3} on BIRD and
+\fact{agree.spider.k2.r3} on Spider. One further round of FedAvg SFT from the
+same warm-up adapter gives values near zero
+(\fact{agree.bird.sft.r3} and \fact{agree.spider.sft.r3}). At the
+preference-round settings, the cosines are \fact{agree.bird.sftp.r3} and
+\fact{agree.spider.sftp.r3} for SFT and \fact{agree.bird.nll.r3} and
+\fact{agree.spider.nll.r3} for the NLL term alone. In the second preference
+round of \method{}, the cosines are \fact{agree.bird.k2.r4} and
+\fact{agree.spider.k2.r4} (Table~\ref{tab:cosine}).
 
 \begin{table}[!htb]
   \centering
@@ -454,10 +452,10 @@ budget of \method{} on BIRD (\fact{cost.bird.fedavg5.gpu_client} versus
 \fact{cost.spider.k2.gpu_client}). \method{} still leads by
 \gap{bird}{fedavg}{5}{k2}{4} points on BIRD dev and
 \gap{spider}{fedavg}{5}{k2}{4} on Spider test (Fig.~\ref{fig:cost}).
-At the same bytes per upload, \method{} after its first preference
-round reaches \ex{bird}{k2}{3}\% EX on BIRD dev, above the
-\ex{bird}{fedavg}{5}\% of FedAvg SFT after $T+1$ rounds
-(Fig.~\ref{fig:rounds}).
+By upload volume, \method{} reaches \ex{bird}{k2}{3}\% EX on BIRD dev
+after three rounds, or three adapter uploads per client. FedAvg SFT
+reaches \ex{bird}{fedavg}{5}\% after five rounds, or five uploads of the
+same size per client (Fig.~\ref{fig:rounds}).
 
 \begin{figure}[!htbp]
   \centering
@@ -504,7 +502,7 @@ samples through the preference term.
     compared with FedAvg SFT, and preference training at one site or at each client
     alone is compared with \method{}. The one-site preference rounds start from the
     shared federated warm-up. Each client training alone starts from its local SFT
-    after \expect{2} epochs, and the row gives the mean across clients with the EX
+    after \setting{onesite.epochs} epochs, and the row gives the mean across clients with the EX
     range in parentheses. Except for the stated checkpoints, federated results use
     $T$ rounds. The final block varies the weights on the same adapters after the
     first preference round, with pair counts as the reference.}
