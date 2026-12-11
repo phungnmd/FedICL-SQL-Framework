@@ -2,69 +2,23 @@
 
 ## Status
 
-Running since 2026-12-10 evening (results on `origin/main` up to
-`47c59345`, 2026-12-11 00:47): `server_lr`. Read so far, BIRD dev, the
-10-client line: preference round 1 (45.76), server learning rate 1.5
-gives 45.24, 2 gives 36.38 (execution errors 277); round 2 (46.74), 1.5
-gives 46.15, 2 gives 44.52. No row is 1 point above its line. Four rows
-still to come (`bird_a05_k2` round 2, whose 1.5 adapter is written,
-and `bird_a05k10_sft` round 4). The push
-of `3c114efa` changes `scripts/reaggregate_round.py`, which the rest of
-the phase loads: the factor path is unchanged and its records gain one
-field (`space`).
+Next in the queue: `bird_pooled_k2/*` (about 14 h, estimate). No result
+of it is on `origin/main` yet (last result commit `92ee1303`,
+2026-12-11); whether a worker holds it is not known here: check with
+step 1 of `Run now` and start one with step 2 if none does.
 
-Queued 2026-12-10 (owner; `fedicl-sql` `5658be65`, pushed): the phase
-`server_lr`, first in the queue, for the advisor's RQ2 (`LAB_LOG.md`,
-same day). It trains nothing: the stored client adapters of a finished
-round are averaged again with the round's own weights and the round's
-start is moved 1.5 or 2 times along that averaged update, then the new
-adapter is evaluated on BIRD dev with the command of the row it is read
-against. Eight rows: `bird_a05k10_k2` round 1 (45.76) and round 2
-(46.74), `bird_a05_k2` round 2 (49.22; 5 clients, the contrast) and
-`bird_a05k10_sft` round 4 (41.46), each at 1.5 and 2. About 1 h on one
-card (estimate: a BIRD dev evaluation took 5 to 7 min). A row about 1
-point or more above its own line earns a full line with that server
-step; the owner decides after the read. Not verified: that the client
-and start adapters of those rounds are still on the server (a missing
-one stops its task with the path). It is the first ready task: start a
-worker with step 2 of `Run now`, or on this phase alone with
-`--phase server_lr` after `--gpu 0`. Send back the eight EX values and,
-from each record under `audits/protocol_v2/reagg_slr_*`, the three
-`update_norms` values (`average`, `scaled`,
-`average_over_mean_client`) and `average_same_as_round_global`.
+Done and read 2026-12-11 (`LAB_LOG.md`, same day): the three probes
+`server_lr`, `product_avg` and `fullft_cost`. In short, on BIRD dev:
+a server learning rate above 1 lowers the method in all six rows (1.5:
+-0.52 to -0.72; 2: -2.22 to -9.39) and raises FedAvg SFT at 10 clients
+(41.46 to 42.24 and 43.22); averaging in product space changes no row
+by more than 0.59; full fine-tuning of the 0.5B model uploads 28 times
+the bytes of the LoRA adapter and trains faster than LoRA (0.62 and
+0.67 of its time) at about the same peak reserved VRAM. Open for the
+owner: how 4.6.3.2 states the computation result, and whether the
+FedAvg SFT row with server learning rate 2 stays in the notes.
 
-Queued 2026-12-11 (owner; `fedicl-sql` `3c114efa`, pushed), right after
-`server_lr`, two more probes that train no line (`LAB_LOG.md`, same
-day).
-`product_avg`, for RQ2: the same four rounds averaged again in product
-space (per LoRA module the weighted mean of the client products B·A,
-cut to rank 16 by SVD, written as an ordinary adapter), each evaluated
-on BIRD dev against the same four rows. About 30 min (estimate). The
-round records already give the distance of the factor average from the
-mean product, relative to the whole adapter: 0.0056 and 0.0037
-(`bird_a05k10_k2` rounds 1 and 2), 0.0036 (`bird_a05_k2` round 2),
-0.029 (`bird_a05k10_sft` round 4); the new records give it relative to
-the round's update. Send back the four EX values and, from each record
-under `audits/protocol_v2/reagg_prod_*`, `product_space` (both blocks)
-and `average_same_as_round_global`.
-`fullft_cost`, for RQ3: client 4 of the Spider split (3,479 questions)
-on Qwen2.5-Coder-0.5B trains one FedAvg SFT round and one preference
-round on its stored pairs, each with LoRA and with every weight
-trainable (bfloat16), in one harness; it records seconds, peak VRAM,
-trainable parameters and upload bytes, evaluates nothing and saves no
-weights. About 2.5 h on one card (estimate). Expected peak reserved
-VRAM with every weight trainable: about 17.5 GiB (SFT) and 20.3 GiB
-(preference), estimates, not measured; the 0.88 allocator cap
-(21.1 GiB) turns an overshoot into an out-of-memory error, the
-preference run then halves its micro-batch, and a run that still does
-not fit is recorded under `failures` and the task ends with an error.
-Send back the whole record,
-`audits/protocol_v2/fullft_cost_probe/qwen05b_spider_a01_client4.json`.
-Not verified for either: that the adapters and pairs they read are
-still on the server (a missing file stops its task with the path).
-
-After them: `bird_pooled_k2/*` (`26a596c5`; the `execfilter/*` tasks
-between them are done), the two preference rounds of `bird_k2`
+`bird_pooled_k2/*` (`26a596c5`), the two preference rounds of `bird_k2`
 with the BIRD clients pooled at one site (`--pooled --n-clients 1` on
 the centralized `train.csv`, the same 9,428 rows; same start, FedAvg
 SFT round 2). It fills the BIRD cell of the row "Preference rounds at
@@ -553,12 +507,9 @@ its log say whether the second runs 4 at a time cost them.
    & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; git fetch origin; if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }; git merge --ff-only origin/main; if ($LASTEXITCODE -ne 0) { throw 'Merge failed (a publication may be running: run the line again)' }; uv run --no-sync python -m scripts.gpu_worker run --gpu 0; if ($LASTEXITCODE -ne 0) { throw 'Worker stopped (see status)' } }
    ```
 
-3. GPU 1: the same line with `--gpu 1`. The workers take, in file
-   order: `server_lr/*` (about 1 h, estimate), `product_avg/*`
-   (about 30 min, estimate), `fullft_cost/*` (about 2.5 h, estimate),
-   then `bird_pooled_k2/*` (about 14 h, estimate). To run
-   one phase alone, add `--phase server_lr` (or another phase name)
-   after `--gpu 0`.
+3. GPU 1: the same line with `--gpu 1`. The only tasks left are
+   `bird_pooled_k2/*` (about 14 h, estimate); its two rounds follow
+   one another, so a second worker has nothing to take.
 
    ```powershell
    & { $ErrorActionPreference='Stop'; $env:PYTHONUTF8='1'; $tmp='D:\phungthan\fediclkd\tmp'; New-Item -ItemType Directory -Force -Path $tmp | Out-Null; $env:TEMP=$tmp; $env:TMP=$tmp; git fetch origin; if ($LASTEXITCODE -ne 0) { throw 'Fetch failed' }; git merge --ff-only origin/main; if ($LASTEXITCODE -ne 0) { throw 'Merge failed (a publication may be running: run the line again)' }; uv run --no-sync python -m scripts.gpu_worker run --gpu 1; if ($LASTEXITCODE -ne 0) { throw 'Worker stopped (see status)' } }
@@ -567,17 +518,6 @@ its log say whether the second runs 4 at a time cost them.
 4. Send back, when they come:
    - which card runs, and the task its worker shows;
    - the `DONE queue` or `STOP queue` line of each worker;
-   - from `server_lr/*`: the eight EX values on BIRD dev and, from
-     each record under `audits/protocol_v2/reagg_slr_*`, the
-     `update_norms` values (`average`, `scaled`,
-     `average_over_mean_client`) and `average_same_as_round_global`
-     (expected true);
-   - from `product_avg/*`: the four EX values on BIRD dev and, from
-     each record under `audits/protocol_v2/reagg_prod_*`, the
-     `product_space` block and `average_same_as_round_global`;
-   - from `fullft_cost/*`: the record
-     `audits/protocol_v2/fullft_cost_probe/qwen05b_spider_a01_client4.json`
-     (`runs`, `ratios_full_over_lora`, `failures`, `line`);
    - from `bird_pooled_k2/round_1`: the peak reserved VRAM and the
      `pairs from` line.
 
@@ -598,10 +538,10 @@ its log say whether the second runs 4 at a time cost them.
 
 | # | Tasks | What it answers | About | State |
 | --- | --- | --- | --- | --- |
-| 60 | `fullft_cost/qwen05b_client4` with its publication | RQ3, measured: what LoRA saves a client against full fine-tuning in training time, peak VRAM and upload bytes; client 4 of the Spider split on Qwen2.5-Coder-0.5B, one FedAvg SFT round and one preference round on stored pairs, each with LoRA and with every weight trainable; nothing evaluated | about 2.5 h (estimate) | queued 2026-12-11 (`3c114efa`), after `product_avg` |
-| 59 | `product_avg/*` (four re-aggregations in product space, each with its evaluation on BIRD dev and publications) | RQ2: does averaging the client products B·A, cut back to rank 16, differ from averaging A and B apart, in EX and in distance from the mean update, at 5 and 10 clients; the four rounds of `server_lr`, read against 45.76, 46.74, 49.22 and 41.46 | about 30 min (estimate) | queued 2026-12-11 (`3c114efa`), after `server_lr` |
-| 58 | `server_lr/*` (eight re-aggregations at server learning rate 1.5 and 2, each with its evaluation on BIRD dev and publications) | whether a larger server step gives back what 10 clients lose (FedAvg SFT 44.65 to 41.46, the method 49.22 to 46.74 from 5 to 10 clients): the client adapters of `bird_a05k10_k2` rounds 1 and 2, `bird_a05_k2` round 2 and `bird_a05k10_sft` round 4 averaged again, no training; read against 45.76, 46.74, 49.22 and 41.46 | about 1 h (estimate) | running; read so far (`063ba903`, `1ee3d36d`): the 10-client line, preference round 1, 45.24 at 1.5 and 36.38 at 2, against 45.76 |
-| 57 | `bird_pooled_k2/round_1`, `round_2`, each with its evaluation on BIRD dev and publications | what the federation costs the preference rounds on BIRD: the two rounds of `bird_k2` with the clients pooled into one, no aggregation; read against 46.22 and 48.76 on BIRD dev. With centralized SFT (43.29) and FedAvg SFT (42.57) it gives SFT and preference training, federated and at one site, on both benchmarks | about 14 h (estimate) | queued 2026-12-10 (`26a596c5`), after the three probes |
+| 60 | `fullft_cost/qwen05b_client4` with its publication | RQ3, measured: what LoRA saves a client against full fine-tuning in training time, peak VRAM and upload bytes; client 4 of the Spider split on Qwen2.5-Coder-0.5B, one FedAvg SFT round and one preference round on stored pairs, each with LoRA and with every weight trainable; nothing evaluated | about 2.5 h (estimate) | done 2026-12-11 (`92ee1303`): full fine-tuning against LoRA, SFT round 1,338.7 s against 2,170.0 s, peak reserved 15.64 against 13.66 GiB (allocated 6.16 against 3.27); preference round 781.0 s against 1,172.9 s, 17.63 against 17.46 GiB (allocated 8.16 against 5.29); trainable parameters 494.0 M against 8.8 M; upload 988.1 MB against 35.2 MB; no failure |
+| 59 | `product_avg/*` (four re-aggregations in product space, each with its evaluation on BIRD dev and publications) | RQ2: does averaging the client products B·A, cut back to rank 16, differ from averaging A and B apart, in EX and in distance from the mean update, at 5 and 10 clients; the four rounds of `server_lr`, read against 45.76, 46.74, 49.22 and 41.46 | about 30 min (estimate) | done 2026-12-11 (`f46d6117`, `31147612`, `972bc3e1`, `9cf697b8`): 45.70, 46.68, 48.63, 41.20 against 45.76, 46.74, 49.22, 41.46; the factor average is 0.027, 0.032, 0.032 and 0.115 of the update norm away from the mean product, the best rank-16 adapter 0.025, 0.031, 0.031 and 0.110 |
+| 58 | `server_lr/*` (eight re-aggregations at server learning rate 1.5 and 2, each with its evaluation on BIRD dev and publications) | whether a larger server step gives back what 10 clients lose (FedAvg SFT 44.65 to 41.46, the method 49.22 to 46.74 from 5 to 10 clients): the client adapters of `bird_a05k10_k2` rounds 1 and 2, `bird_a05_k2` round 2 and `bird_a05k10_sft` round 4 averaged again, no training; read against 45.76, 46.74, 49.22 and 41.46 | about 1 h (estimate) | done 2026-12-11 (`063ba903` to `0b922053`), at 1.5 and 2: the 10-client line, preference round 1, 45.24 and 36.38 against 45.76; round 2, 46.15 and 44.52 against 46.74; the 5-client line, round 2, 48.50 and 46.94 against 49.22; FedAvg SFT at 10 clients, round 4, 42.24 and 43.22 against 41.46 |
+| 57 | `bird_pooled_k2/round_1`, `round_2`, each with its evaluation on BIRD dev and publications | what the federation costs the preference rounds on BIRD: the two rounds of `bird_k2` with the clients pooled into one, no aggregation; read against 46.22 and 48.76 on BIRD dev. With centralized SFT (43.29) and FedAvg SFT (42.57) it gives SFT and preference training, federated and at one site, on both benchmarks | about 14 h (estimate) | queued 2026-12-10 (`26a596c5`); the three probes before it are done; no result on `origin/main` at `92ee1303` |
 | 48 | `sft_prefset/round_3`, `round_4`, `bird_sft_prefset/round_3`, `round_4`, each with its evaluation and publications | how much of the gain over FedAvg SFT comes from the training settings: FedAvg SFT rounds 3 and 4 from FedAvg SFT round 2 at the settings of the DPO + NLL rounds (learning rate 5e-5, weight decay 1e-4, warm-up 0.1, LoRA dropout 0), run as private stages in their own roots (`fedavg_prefset_ddlrows_alpha01_s0`, `fedavg_bird_prefset_ddl_alpha01_s0`); against FedAvg SFT (Spider test 74.71, 74.71; BIRD dev 43.68, 42.57), the method (77.46, 78.20; 46.22, 48.76) and RFT (75.87; 44.39, 45.24) | about 10.5 h (estimate) | done 2026-11-28 (12:37 to about 22:58): round 3 Spider test 75.45 (`1d85aa58`), BIRD dev 43.16 (`2ec3679e`); round 4 Spider test 75.08 (`3a4a9a32`), BIRD dev 43.09 (`a87eea60`) |
 | 46 | `bird_rft/round_2` with its evaluation | the method without its preference term at 4 rounds on BIRD: RFT round 2, samples drawn again from RFT round 1 (44.39), against `bird_k2/round_2` (48.76) | about 8.1 h (measured) | read 2026-11-28: 45.24, 3.52 below `bird_k2/round_2` (p 5.2e-05), 0.85 above its round 1 (p 0.14) |
 | 38 | `bird_feddpo/*` | federated DPO as published on BIRD from FedAvg SFT round 2: round 1 without NLL on the round 1 samples of `bird_k2` (copied), round 2 on the same pairs and reference; against `bird_k2` at 3 and 4 rounds | about 9.7 h (measured) | read 2026-11-28: round 1 44.98 (1.24 below `bird_k2/round_1`, p 0.17), round 2 45.50 (3.26 below `bird_k2/round_2`, p 0.00014) |

@@ -145,8 +145,8 @@ missing evidence is named and run, and the question is not rewritten.
 | RQ | Question | Answered in | Claims | Still pending |
 |---|---|---|---|---|
 | RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 4.6.1; Table 2, Fig. 3, Table 3 | A1 to A6, C1, D1, D2, D4 | none |
-| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | McNemar on existing predictions; R11 (`product_avg`) read, then closed; R8, R9 proposed to stop |
-| RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 4.6.3; Table 7, Fig. 4 | E1, E2, E3, E4 | R10 |
+| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | none; R8 and R11 are read, no row of the method is above its line; R9 proposed to stop, awaiting the owner (`paper/notes/RQ2_HETEROGENEITY.md`, `LAB_LOG.md` 2026-12-11) |
+| RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 4.6.3; Table 7, Fig. 4 | E1, E2, E3, E4 | R10 is read; how 4.6.3.2 states the computation result awaits the owner (section 6) |
 | RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 8 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R6 |
 
 New claims of this rewrite (D6, E3, E4, B11) and claims whose scope
@@ -762,8 +762,13 @@ reduced through LoRA-based federated preference optimization?
 - 4.6.3.2 Computation of LoRA versus full fine-tuning, with Table 7.
   Measured on Qwen2.5-Coder-0.5B-Instruct, one client, one SFT round and
   one preference round, LoRA and full fine-tuning in the same setting:
-  training time, peak VRAM, number of trained parameters. Numbers wait on
-  R10 (`??`). Uses: Table 7; E4.
+  training time, peak VRAM, number of trained parameters. R10 is measured
+  (`LAB_LOG.md`, 2026-12-11): 8.80 million trained parameters versus
+  494.03 million, upload 35.2 MB versus 988.1 MB, peak allocated VRAM
+  3.27 versus 6.16 GiB (SFT) and 5.29 versus 8.16 GiB (preference); the
+  training time of LoRA is longer (2,170.0 versus 1,338.7 seconds;
+  1,172.9 versus 781.0 seconds). How to state it awaits the owner
+  (section 6); the numbers have no macro yet. Uses: Table 7; E4.
 - 4.6.3.3 Extra computation of the preference round, with Table 7. The
   preference round adds local sampling and labeling; over 4 rounds GPU
   time rises 27% (BIRD) and 12% (Spider) over FedAvg SFT; CPU labeling
@@ -941,8 +946,8 @@ submission.
 Before writing (work of the main session).
 
 1. `CLAIMS.md`: add D6 (client count lowers both methods, the gain
-   holds), E3 (accuracy by cost), E4 (LoRA versus full fine-tuning,
-   waits on R10), B11 (execution-label step without preference term
+   holds), E3 (accuracy by cost), E4 (LoRA versus full fine-tuning;
+   R10 is measured), B11 (execution-label step without preference term
    versus the SFT control); change the scope of D5, B6 and E1 (now stated
    in the paper, with their existing limits); change the "where stated"
    cells to the new section numbers; its section 2 becomes four
@@ -965,10 +970,27 @@ Waiting on results.
 | # | Goes into | What the reader needs to understand | Waiting on |
 |---|---|---|---|
 | R6 | 4.7.3, BIRD cell of the one-site row (Table 8) | the federated aggregation part of RQ4 on BIRD; all four cells SFT or preference, federated or one site | `bird_pooled_k2` (queued) |
-| R8 | not in the paper yet; decides R9 | whether a server learning rate above 1 recovers the EX lost going to 10 clients | probe `server_lr`, running; first two lines: 45.24 and 36.38 versus 45.76 |
-| R11 | not in the paper yet; decided with R8 | whether averaging the product B·A then truncating to rank 16 differs from averaging A and B separately | probe `product_avg` (queued) |
-| R9 | 4.6.2, one row or a small table | if R8 or R11 gives a gain of about 1 point or more: a full line at 10 clients, then a 20-client pair | not queued; owner decides after R8 and R11 |
-| R10 | 4.6.3.2, full fine-tuning block of Table 7 | how much computation LoRA saves at a client compared with full fine-tuning | probe `fullft_cost` (queued) |
+| R8 | not in the paper yet; decides R9 | whether a server learning rate above 1 recovers the EX lost going to 10 clients | read 2026-12-11: all six rows of the method are below their line (1.5: -0.52 to -0.72; 2: -2.22 to -9.39); FedAvg SFT at 10 clients 41.46 to 42.24 and 43.22 |
+| R11 | not in the paper yet; decided with R8 | whether averaging the product B·A then truncating to rank 16 differs from averaging A and B separately | read 2026-12-11: 45.70, 46.68, 48.63, 41.20 versus 45.76, 46.74, 49.22, 41.46; no difference |
+| R9 | 4.6.2, one row or a small table | if R8 or R11 gives a gain of about 1 point or more: a full line at 10 clients, then a 20-client pair | not queued; R8 and R11 give the method no gain; proposed to stop, awaiting the owner |
+| R10 | 4.6.3.2, full fine-tuning block of Table 7 | how much computation LoRA saves at a client compared with full fine-tuning | read 2026-12-11: upload 28.0 times smaller, 56.2 times fewer trained parameters, lower peak allocated VRAM; training time is not reduced (LoRA takes 1.62 and 1.50 times as long) |
+
+Awaiting the owner's decision (2026-12-11, after reading R8, R10, R11).
+
+1. 4.6.3.2 and E4: LoRA reduces communication and the number of trained
+   parameters, and lowers peak allocated VRAM, but does not reduce
+   training time on the 0.5B model. Proposed: Table 7 prints all four
+   quantities; the text states the reduction in communication and in
+   the trained state, and states that training time is not reduced.
+   This also touches the "Objective 5" row of section 7 and the fifth
+   objective at 1.5, which then speak of communication and memory only.
+2. The FedAvg SFT row at 10 clients with server learning rate 2 (43.22
+   versus 41.46): proposed to stay in the notes, not become a line; the
+   method's gain over that row is 3.52.
+3. R9: proposed to stop.
+4. 4.6.2.2: proposed to put the weight on the gain held at 10 clients;
+   the fall of FedAvg SFT going to 10 clients has one seed and about
+   half of it comes back with a server step (`LAB_LOG.md`, 2026-12-11).
 
 Already available, kept out of the queue: `bird_local_k2` (preference
 rounds run separately at each client on BIRD).

@@ -25,10 +25,19 @@ BIRD dev, sau 4 round:
   dưới cả ba seed của α 0.1.
 - Thứ làm giảm là số client: từ 5 lên 10 client, FedAvg SFT -3.19,
   method -2.48. Mức giảm của FedAvg SFT chỉ khoảng 1.5 lần biên độ seed
-  (2.08); của method khoảng 5 lần (biên độ 0.46). Chưa có McNemar cho
-  hai cặp này.
-- Server learning rate 1.5 và 2 trên preference round của line 10
-  client đều làm EX giảm (`LAB_LOG.md`, 2026-12-11).
+  (2.08); của method khoảng 5 lần (biên độ 0.46).
+- McNemar (2026-12-11, tính trong session từ prediction đã commit, chưa
+  là số generated): FedAvg SFT IID so với α 0.1 +0.07, p 1; method cùng
+  cặp +0.39, p 0.67. FedAvg SFT 5 so với 10 client -3.19, p 4.5e-5;
+  method -2.48, p 0.004. Lưu ý khi đọc: FedAvg SFT IID so với α 0.5
+  (5 client) là +2.15 với p 0.008, nên một test giữa hai line train
+  riêng cũng qua ở cỡ chênh lệch giữa các lần chạy.
+- Server learning rate 1.5 và 2 làm EX của method giảm ở cả sáu hàng,
+  và làm FedAvg SFT 10 client tăng (41.46 lên 42.24 và 43.22, p 0.081
+  và 0.0011). Với server step 2, FedAvg SFT 10 client chỉ còn thấp hơn
+  5 client 1.43 (p 0.076); method so với hàng đó hơn 3.52 (p 0.0006).
+  Average trong product space không đổi hàng nào (`LAB_LOG.md`,
+  2026-12-11).
 
 ## 2. Họ có RQ không
 
@@ -112,8 +121,11 @@ Không có hướng nào hứa hẹn thêm một hiệu ứng mới cho method.
 
 - Aggregator: không. Với LLM cộng LoRA, FedAdam, FedYogi, FedAvgM không
   hơn FedAvg (FRLoRA Tables 10 và 11; FedLLM-Bench Table 5). Probe server
-  learning rate của mình cùng chiều. Hướng R8, R9 dừng ở đây;
-  `product_avg` (R11) đọc xong rồi đóng.
+  learning rate của mình cùng chiều cho method (cả sáu hàng giảm);
+  `product_avg` (R11) đã đọc: 45.70, 46.68, 48.63, 41.20 so với 45.76,
+  46.74, 49.22, 41.46. Hướng R8, R9, R11 dừng ở đây. Một điểm lệch:
+  server step 2 nâng FedAvg SFT ở 10 client 1.76 điểm (một round
+  average lại, step đọc trên BIRD dev); đề xuất giữ ở notes.
 - Skew mạnh hơn trên cùng partition: không. Mọi bài dùng model
   pre-trained cộng LoRA đều thấy phẳng; lời giải thích chung là
   pre-trained init (Nguyen et al. và Chen et al., ICLR 2023; Weller et
@@ -165,13 +177,17 @@ làm. Sửa:
 |---|---|---|
 | Table 4 | Hàng theo thứ tự IID, α 0.5, α 0.1, rồi đường kẻ, α 0.5 với 10 client; giữ hàng centralized SFT làm mốc. Thêm hai cột thành phần client: số câu hỏi mỗi client (IID 1,432 đến 2,712; α 0.5 k5 1,273 đến 2,830; α 0.1 683 đến 3,059; α 0.5 k10 255 đến 1,541) và % câu hard mỗi client (40 đến 43; 34 đến 55; 25 đến 58; 26 đến 53) | Không, `tools/paper_numbers.py` đã sinh |
 | 4.6.2.2, vế skew | FedAvg SFT IID đặt cạnh ba seed của α 0.1; một câu giải thích cite Nguyen, Chen, Weller và FedAgent (có thể đặt ở 4.8) | Không |
-| 4.6.2.2, vế số client | Giữ nếu McNemar FedAvg SFT α 0.5 k5 so với k10 significant; nếu không, câu đặt trọng tâm vào gain giữ (5.28), không vào việc FedAvg SFT giảm | Không, McNemar trên prediction có sẵn |
+| 4.6.2.2, vế số client | McNemar FedAvg SFT α 0.5 k5 so với k10 significant (p 4.5e-5), nhưng chỉ một seed và khoảng một nửa mức giảm lấy lại được bằng server step 2. Đề xuất: câu đặt trọng tâm vào gain giữ (5.28); mức giảm nêu như số của Table 4, không kèm nguyên nhân | Không |
 | 4.6.2.3, 4.6.2.4 | Giữ như outline. Precedent cho Table 6: cosine giữa client của FedSA-LoRA Fig. 2 | Không |
 
 Việc mở:
 
-- McNemar cho FedAvg SFT IID so với α 0.1 (seed 0) và α 0.5 k5 so với
-  α 0.5 k10, để trong notes.
+- McNemar: đã tính (mục 1). Nếu cần trong `results.md` thì thêm hai
+  cặp vào `tools/paper_numbers.py`.
+- Bước 5 của câu trả lời ở mục 2a: độ đồng hướng nêu như số đo, không
+  gọi là cơ chế (limit của D5: nó không giải thích gain và không phải
+  hệ quả của non-IID). Thứ hợp với RQ2 là giá trị gần như nhau ở mọi
+  partition (0.27 đến 0.35 qua chín setup, kể cả IID).
 - Kiểm nguồn trước khi cite: Nguyen et al. có hai arXiv ID (2206.15387
   đọc full, 2210.08090 chỉ abstract) và caption Fig. 6 lệch với text;
   FedAgent chưa đọc appendix K.3 và venue lấy theo PDF; venue của

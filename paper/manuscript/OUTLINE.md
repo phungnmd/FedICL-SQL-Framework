@@ -133,8 +133,8 @@ gọi tên và chạy, câu hỏi không được viết lại.
 | RQ | Câu hỏi | Trả lời ở | Claims | Còn chờ |
 |---|---|---|---|---|
 | RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 4.6.1; Table 2, Fig. 3, Table 3 | A1 đến A6, C1, D1, D2, D4 | không |
-| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | McNemar trên prediction có sẵn; R11 (`product_avg`) đọc rồi đóng; R8, R9 đề xuất dừng (`paper/notes/RQ2_HETEROGENEITY.md`) |
-| RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 4.6.3; Table 7, Fig. 4 | E1, E2, E3, E4 | R10 |
+| RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5, 6 | D3, D6, A7, C6, D5 | không; R8 và R11 đã đọc, không hàng nào của method cao hơn line của nó; R9 đề xuất dừng, chờ owner (`paper/notes/RQ2_HETEROGENEITY.md`, `LAB_LOG.md` 2026-12-11) |
+| RQ3 | How much communication and computational overhead can be reduced through LoRA-based federated preference optimization? | 4.6.3; Table 7, Fig. 4 | E1, E2, E3, E4 | R10 đã đọc; cách nêu kết quả computation ở 4.6.3.2 chờ owner (mục 6) |
 | RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 8 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R6 |
 
 Claim mới của lần viết này (D6, E3, E4, B11) và các claim đổi phạm vi
@@ -707,7 +707,12 @@ reduced through LoRA-based federated preference optimization?
 - 4.6.3.2 Computation của LoRA so với full fine-tuning, với Table 7. Đo
   trên Qwen2.5-Coder-0.5B-Instruct, một client, một round SFT và một
   preference round, LoRA và full fine-tuning trong cùng setting: thời
-  gian train, peak VRAM, số parameter được train. Số chờ R10 (`??`).
+  gian train, peak VRAM, số parameter được train. R10 đã đo
+  (`LAB_LOG.md`, 2026-12-11): parameter được train 8.80 triệu so với
+  494.03 triệu, upload 35.2 MB so với 988.1 MB, peak VRAM allocated
+  3.27 so với 6.16 GiB (SFT) và 5.29 so với 8.16 GiB (preference);
+  thời gian train của LoRA dài hơn (2,170.0 so với 1,338.7 giây; 1,172.9
+  so với 781.0 giây). Cách nêu chờ owner (mục 6); số chưa có macro.
   Dùng: Table 7; E4.
 - 4.6.3.3 Computation preference round thêm, với Table 7. Preference
   round thêm sampling và labeling local; qua 4 round GPU time tăng 27%
@@ -875,7 +880,7 @@ bản nộp.
 Trước khi viết (việc của main session).
 
 1. `CLAIMS.md`: thêm D6 (số client làm cả hai method giảm, gain giữ),
-   E3 (accuracy theo cost), E4 (LoRA so với full fine-tuning, chờ R10),
+   E3 (accuracy theo cost), E4 (LoRA so với full fine-tuning; R10 đã đo),
    B11 (bậc execution label không có preference term so với SFT
    control); đổi phạm vi của D5, B6 và E1 (nay nêu trong bài, với limit
    hiện có); đổi các ô "nêu ở đâu" sang số mục mới; mục 2 của nó thành
@@ -896,10 +901,26 @@ Chờ kết quả.
 | # | Vào đâu | Người đọc cần hiểu gì | Chờ |
 |---|---|---|---|
 | R6 | 4.7.3, ô BIRD của hàng một site (Table 8) | vế federated aggregation của RQ4 trên BIRD; đủ bốn ô SFT hay preference, federated hay một site | `bird_pooled_k2` (đã queue) |
-| R8 | chưa vào bài; quyết R9 | server learning rate lớn hơn 1 có lấy lại EX mất khi lên 10 client không | probe `server_lr`, đang chạy; hai dòng đầu: 45.24 và 36.38 so với 45.76 |
-| R11 | chưa vào bài; quyết cùng R8 | average tích B·A rồi cắt về rank 16 có khác average A và B riêng không | probe `product_avg` (đã queue) |
-| R9 | 4.6.2, một hàng hoặc một bảng nhỏ | nếu R8 hoặc R11 cho gain từ khoảng 1 điểm: line đầy đủ ở 10 client, rồi cặp 20 client | chưa queue; owner quyết sau R8 và R11 |
-| R10 | 4.6.3.2, khối full fine-tuning của Table 7 | LoRA giảm bao nhiêu computation ở client so với full fine-tuning | probe `fullft_cost` (đã queue) |
+| R8 | chưa vào bài; quyết R9 | server learning rate lớn hơn 1 có lấy lại EX mất khi lên 10 client không | đã đọc 2026-12-11: cả sáu hàng của method đều thấp hơn line (1.5: -0.52 đến -0.72; 2: -2.22 đến -9.39); FedAvg SFT 10 client 41.46 lên 42.24 và 43.22 |
+| R11 | chưa vào bài; quyết cùng R8 | average tích B·A rồi cắt về rank 16 có khác average A và B riêng không | đã đọc 2026-12-11: 45.70, 46.68, 48.63, 41.20 so với 45.76, 46.74, 49.22, 41.46; không khác |
+| R9 | 4.6.2, một hàng hoặc một bảng nhỏ | nếu R8 hoặc R11 cho gain từ khoảng 1 điểm: line đầy đủ ở 10 client, rồi cặp 20 client | chưa queue; R8 và R11 không cho gain cho method; đề xuất dừng, chờ owner |
+| R10 | 4.6.3.2, khối full fine-tuning của Table 7 | LoRA giảm bao nhiêu computation ở client so với full fine-tuning | đã đọc 2026-12-11: upload nhỏ hơn 28.0 lần, parameter được train ít hơn 56.2 lần, peak VRAM allocated thấp hơn; thời gian train không giảm (LoRA dài hơn 1.62 và 1.50 lần) |
+
+Chờ owner quyết (2026-12-11, sau khi đọc R8, R10, R11).
+
+1. 4.6.3.2 và E4: LoRA giảm communication và số parameter được train,
+   giảm peak VRAM allocated, nhưng không giảm thời gian train trên model
+   0.5B. Đề xuất: Table 7 in cả bốn đại lượng; văn nêu mức giảm ở
+   communication và ở phần state được train, và nêu thời gian train
+   không giảm. Kéo theo: hàng "Objective 5" ở mục 7 và objective thứ
+   năm ở 1.5 chỉ nói mức giảm communication và memory.
+2. Hàng FedAvg SFT 10 client với server learning rate 2 (43.22 so với
+   41.46): đề xuất giữ ở notes, không thành line; gain của method so
+   với hàng đó là 3.52.
+3. R9: đề xuất dừng.
+4. 4.6.2.2: đề xuất đặt trọng tâm vào gain giữ ở 10 client; mức giảm
+   của FedAvg SFT khi lên 10 client chỉ có một seed và khoảng một nửa
+   lấy lại được bằng server step (`LAB_LOG.md`, 2026-12-11).
 
 Đã có sẵn, để ngoài queue: `bird_local_k2` (preference round chạy riêng
 ở từng client trên BIRD).

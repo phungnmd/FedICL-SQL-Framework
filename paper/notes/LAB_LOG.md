@@ -4,6 +4,76 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11: the three probes read (`server_lr`, `product_avg`, `fullft_cost`); tests for the RQ2 pairs
+
+All on BIRD dev (1,534 rows) unless said; results on `origin/main` of
+`fedicl-sql` up to `92ee1303`. The p values are exact McNemar tests
+computed in the session from the committed predictions; they are not
+generated numbers yet.
+
+- `server_lr` (re-aggregation of a finished round, no training),
+  against the round's own row, at server learning rate 1.5 and 2:
+
+  | Round | Line | 1.5 | 2 | Norm of the average over mean client norm |
+  |---|---:|---:|---:|---:|
+  | Method, 10 clients, preference round 1 | 45.76 | 45.24 (p 0.57) | 36.38 (p 2e-17; 277 execution errors) | 0.78 |
+  | Method, 10 clients, preference round 2 | 46.74 | 46.15 (p 0.31) | 44.52 (p 0.004) | 0.54 |
+  | Method, 5 clients, preference round 2 | 49.22 | 48.50 (p 0.27) | 46.94 (p 0.003) | 0.55 |
+  | FedAvg SFT, 10 clients, round 4 | 41.46 | 42.24 (p 0.081) | 43.22 (p 0.0011; 46 against 19 questions) | 0.40 |
+
+  A larger server step lowers the method in every row. It raises FedAvg
+  SFT at 10 clients, by 1.76 at 2: the SFT updates of 10 clients agree
+  least and their average is the shortest (0.40 of a client's norm).
+  Against that row the method at 10 clients keeps 3.52 (146 against 92
+  questions, p 0.0006); against the FedAvg SFT row of the paper 5.28
+  (p 1.6e-7). The row with step 2 is one re-aggregated round with the
+  step read on BIRD dev, not a trained line. Not decided: whether it
+  stays in the notes (proposed) or becomes a line (4 rounds at 10
+  clients).
+- `product_avg` (mean of the client products B·A, cut to rank 16):
+  45.70, 46.68, 48.63, 41.20 against 45.76, 46.74, 49.22, 41.46
+  (differences -0.07, -0.07, -0.59 with p 0.035, -0.26). The factor
+  average already lies 0.027, 0.032, 0.032 and 0.115 of the update norm
+  from the mean product, and the best rank-16 adapter 0.025, 0.031,
+  0.031 and 0.110: averaging A and B apart loses nothing that a rank-16
+  adapter could keep. The aggregator direction (R8, R9, R11) is closed:
+  no probe row is above its line for the method.
+- `fullft_cost` (Qwen2.5-Coder-0.5B, client 4 of the Spider split,
+  3,479 questions, 2,258 pairs; one harness, same recipe, gradient
+  checkpointing in both, full fine-tuning with bfloat16 weights):
+
+  | | LoRA | Full fine-tuning | Full over LoRA |
+  |---|---:|---:|---:|
+  | Trainable parameters | 8.80 M | 494.03 M | 56.2 |
+  | Upload per client per round | 35.2 MB | 988.1 MB | 28.0 |
+  | SFT round, training time | 2,170.0 s | 1,338.7 s | 0.62 |
+  | SFT round, peak VRAM reserved / allocated | 13.66 / 3.27 GiB | 15.64 / 6.16 GiB | 1.15 / 1.88 |
+  | Preference round, training time | 1,172.9 s | 781.0 s | 0.67 |
+  | Preference round, peak VRAM reserved / allocated | 17.46 / 5.29 GiB | 17.63 / 8.16 GiB | 1.01 / 1.54 |
+
+  LoRA saves communication (28 times here; 41.8 times on the 1.5B
+  model by file size) and the memory of the trained state. It does not
+  save training time on this model: the forward pass through the
+  unmerged adapter is slower (the reference pass of the preference
+  round, forward only, takes 240.9 s with LoRA and 142.3 s without).
+  The probe's LoRA runs match the line (SFT 2,170 s against 2,314 s
+  elapsed for the stage; preference updates 932.0 s against 939.8 s).
+  So RQ3 as worded has a measured answer for communication and a
+  negative one for training time; how 4.6.3.2 states it is the owner's
+  decision. Not measured: the 1.5B model.
+- Tests for the RQ2 pairs (`RQ2_HETEROGENEITY.md`, open items). FedAvg
+  SFT, IID against alpha 0.1 (seed 0): +0.07, 66 against 65 questions,
+  p 1; the method on the same pair: +0.39, p 0.67. FedAvg SFT, 5
+  against 10 clients at alpha 0.5: -3.19, 46 against 95, p 4.5e-5; the
+  method: -2.48, 64 against 102, p 0.004. A caution on reading these:
+  FedAvg SFT at IID against alpha 0.5 (5 clients) is +2.15 with
+  p 0.008, and its three seeds at alpha 0.1 span 2.08, so a test
+  between two trained lines also passes at the size of run-to-run
+  differences. With the server step of 2 the FedAvg SFT row at 10
+  clients is 1.43 below the 5-client row (p 0.076). The statement that
+  holds is the gain at each partition; "more clients lower FedAvg SFT"
+  rests on one seed and about half of it comes back with a server step.
+
 ## 2026-12-11: the paper takes the advisor's five-section frame and is written new
 
 - Owner: the outline follows the advisor's outline itself (order,
