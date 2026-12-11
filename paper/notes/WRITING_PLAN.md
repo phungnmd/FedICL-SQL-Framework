@@ -87,6 +87,13 @@ abstract. Before the first prompt goes out the main session finishes
 the list "Trước khi viết" of `OUTLINE.md`, section 6 (claims, new
 citations with fact rows, floats, equation numbers). The new section
 files replace the old ones; the old ones stay in the tag.
+One writer session carries the whole rewrite (owner, 2026-12-11): the
+sections are written one after another in the same Codex session,
+resumed for each section and for each round of fixes (`codex exec
+resume <thread id> -`, the id from the first event of the first call
+with `--json`), so that voice, terms and what earlier sections said
+stay with the writer. No two writers work at once in this rewrite, so
+the writer runs `make` and `make lint` itself after each section.
 
 ## 2. Sources of a section
 
