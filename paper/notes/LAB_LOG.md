@@ -4,6 +4,25 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 22:00: hybrid round from the base model (row 69) read: no gain
+
+- `bird_hybrid_k0/round_1` on BIRD dev (`fedicl-sql` `589d4aac`,
+  `2dc99efc`): 41.33 against 41.85 for `bird_k0/round_1` (25 questions
+  against 33, exact McNemar p 0.36, computed here from the committed
+  predictions). Official difficulty: simple 49.62, moderate 31.03,
+  challenging 21.38 against 50.16, 31.25, 22.76. Execution errors 210
+  against 219 ("no such column" 154 against 157), wrong results 690
+  against 673.
+- The rows trained: 9,714 pairs, 2,019 gold rows kept of 4,035 (the
+  median rule), 156 anchor rows; peak reserved 18.98 GiB.
+- Against the pass: EX 0.52 below (bar: 1 above), challenging 21.38
+  (bar: 24), simple 49.62 (bar: 49.7); "no such column" not above: one
+  of four. (a) fails. The selected gold rows at 0.33 of the pairs leave
+  the round level with the pairs alone; they do not bring the
+  challenging level of FedAvg SFT. The warm-up stays (decision table of
+  `PIPELINE_NEXT.md`). Row 70 (`bird_hybrid_k2`) runs next as queued; it
+  reads on its own.
+
 ## 2026-12-11, 18:45: ablations by benchmark in 23 published papers
 
 - Two Opus agents read the ablations of 11 federated preference and RL
