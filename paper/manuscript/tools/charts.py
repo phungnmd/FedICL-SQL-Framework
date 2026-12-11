@@ -3,10 +3,12 @@
 
   fig_rounds   Fig. 3: EX by round, FedAvg SFT, FedDPO and the method, with centralized SFT as a
                horizontal line, BIRD dev and Spider test
+  fig_cost     Fig. 4: EX by the GPU minutes of one client summed over the rounds, FedAvg SFT to its
+               fifth round and the method, BIRD dev and Spider test (the minutes of Table 7)
   fig_errors_rounds  Fig. S2: execution errors and incorrect results by round (the Supplementary
                Materials)
 
-The points come from `curves()` of paper_numbers.py. The figure rules of CMC
+The points come from `curves()` and `cost_curve()` of paper_numbers.py. The figure rules of CMC
 (paper/figures/STYLE.md) are built in: 165.1 mm wide (the text width, printed at 1:1), at
 most 200 mm high, parts lettered A and B; Arial of one size (8 pt), lines of 0.5 pt or more,
 no title inside the figure, series told apart by marker, dash and shade as well as colour,
@@ -126,6 +128,44 @@ def fig_rounds(data: dict):
     return fig
 
 
+def fig_cost(data: dict):
+    """EX against the GPU minutes of one client summed over the rounds so far; each marker is a round,
+    numbered above it."""
+    h = 58  # mm, as Fig. 3
+    fig, axes = plt.subplots(1, 2, figsize=(WIDTH * MM, h * MM))
+    handles: dict = {}
+    for ax, (ds, name), ch in zip(axes, SETS, LETTERS):
+        for line in ("fedavg", "k2"):
+            s, pts = SERIES[line], data[ds][line]
+            handles[s["label"]], = ax.plot([p["gpu"] for p in pts], [p["ex"] for p in pts], color=s["color"],
+                                           marker=s["marker"], linestyle=s["dash"], linewidth=s["width"],
+                                           markersize=s["size"], markeredgecolor="white", markeredgewidth=0.7,
+                                           # the method continues from FedAvg SFT: its first marker is FedAvg's
+                                           markevery=slice(0 if line == "fedavg" else 1, None),
+                                           zorder={"k2": 3, "fedavg": 4}[line])
+            # the round of each marker: above the FedAvg SFT markers, to the upper left of the method's
+            for p in pts[0 if line == "fedavg" else 1:]:
+                ax.annotate(str(p["r"]), (p["gpu"], p["ex"]), xytext=(0, 4.5) if line == "fedavg" else (-4, 4),
+                            textcoords="offset points", ha="center" if line == "fedavg" else "right", va="bottom",
+                            color=s["color"])
+        top = max(p["gpu"] for line in ("fedavg", "k2") for p in data[ds][line])
+        ax.set_xlim(-0.03 * top, 1.06 * top)
+        lo = min(p["ex"] for line in ("fedavg", "k2") for p in data[ds][line])
+        hi = max(p["ex"] for line in ("fedavg", "k2") for p in data[ds][line])
+        ax.set_ylim(lo - 0.06 * (hi - lo), hi + 0.14 * (hi - lo))  # room for the round numbers above
+        ax.xaxis.set_major_locator(MaxNLocator(steps=[1, 2, 5, 10]))
+        ax.yaxis.set_major_locator(MaxNLocator(steps=[1, 2, 5, 10]))
+        frame(ax)
+        ax.set_xlabel("GPU minutes per client, cumulative")
+        letter(ax, ch, name)
+    axes[0].set_ylabel("EX (%)")
+    order = ["FedAvg SFT", "FedExec-SQL"]
+    fig.legend([handles[x] for x in order], order, loc="lower center", ncol=2,
+               handlelength=2.6, columnspacing=1.6, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(pad=0.3, w_pad=1.2, rect=(0, 6.4 / h, 1, 1))
+    return fig
+
+
 def fig_errors_rounds(data: dict):
     # panel widths in proportion to the rounds, so that a bar is as wide in both and its count fits inside it
     n = [len(data[ds]["fedavg"]) for ds, _ in SETS]
@@ -181,9 +221,11 @@ def main() -> None:
     style()
     d = pn.Data()
     data = pn.curves(d)
+    cost = pn.cost_curve(d, pn.cost_facts())
     FIG.mkdir(exist_ok=True)
-    for name, draw in (("fig_rounds", fig_rounds), ("fig_errors_rounds", fig_errors_rounds)):
-        fig = draw(data)
+    for name, draw, points in (("fig_rounds", fig_rounds, data), ("fig_cost", fig_cost, cost),
+                               ("fig_errors_rounds", fig_errors_rounds, data)):
+        fig = draw(points)
         out = FIG / f"{name}.pdf"
         fig.savefig(out, metadata={"CreationDate": None, "ModDate": None})
         plt.close(fig)
