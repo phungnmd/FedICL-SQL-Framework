@@ -4,6 +4,20 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 22:15: hybrid round after the warm-up (row 70) parked (owner)
+
+- Owner: drop row 70 if it has no value. Judged here: none worth 4.5 h.
+  From the base model the rows moved 58 questions (25 against 33) and
+  left the round level; after the warm-up the gold SQL is already
+  learned through SFT, so the gold rows carry less, and the anchor rows
+  alone are not a component the paper needs. A gain of 1 point over
+  46.22 is not expected.
+- `fedicl-sql` `697d6ff9` (pushed): the `bird_hybrid_k2` block moved
+  unchanged to `queues/parked.toml`; the pilot of 69 clients now
+  follows `bird_hybrid_k0`. Order tests follow; `uv run pytest -q` 728
+  passed, 8 skipped. The owner restarts the worker, which was on
+  `bird_hybrid_k2`; its files on drive D stay.
+
 ## 2026-12-11, 22:00: hybrid round from the base model (row 69) read: no gain
 
 - `bird_hybrid_k0/round_1` on BIRD dev (`fedicl-sql` `589d4aac`,
