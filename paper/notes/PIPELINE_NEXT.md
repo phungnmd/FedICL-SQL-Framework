@@ -2,10 +2,11 @@
 
 ## Status
 
-Read 2026-12-11, 13:00; queue changed 2026-12-11 (`fedicl-sql`
-`d5d16d4c`, pushed). One card only. Its worker runs
-`bird_pooled_k2/round_2` (ends near 17:30, estimate); a running task is
-not stopped. Next, first in the file (owner, 2026-12-11), the two
+Read 2026-12-11, 17:00; queue changed 2026-12-11 (`fedicl-sql`
+`d5d16d4c`, pushed). One card only. `bird_pooled_k2/round_2` finished
+training (`1ff3b408`, 16:47: 7,294 pairs from 3,647 questions, 55% of
+samples correct against 33% in its round 1); its evaluation on BIRD dev
+is not committed yet, so R6 still prints `??`. Next, first in the file (owner, 2026-12-11), the two
 hybrid rounds on BIRD (rows 69 and 70): one preference round with a
 loss term per question kind, on stored samples, (a) from the base
 model, then (b) after the warm-up. The worker takes them after its next
@@ -29,7 +30,7 @@ all):
 
 | # | Tasks | Signal, and the row of the paper (`OUTLINE.md`, section 6) | RQ | About |
 |---|---|---|---|---|
-| 57 | `bird_pooled_k2/round_2` with its evaluation | R6: BIRD cell of the one-site row, Table 7 | RQ4 | running, 5.5 h left |
+| 57 | `bird_pooled_k2/round_2` with its evaluation | R6: BIRD cell of the one-site row, Table 7 | RQ4 | trained 16:47; evaluation running |
 | 69 | `bird_hybrid_k0/*`: preference round 1 from the base model on the samples of `bird_k0/round_1`, with gold and anchor rows, on BIRD dev | can a round with a term per question kind replace the FedAvg SFT warm-up; no row of the paper yet | RQ4 | 3.5 h |
 | 70 | `bird_hybrid_k2/*`: the same round from FedAvg SFT round 2 on the samples of `bird_k2/round_1`, on BIRD dev | does it improve the method's round; a part of the method if it passes | RQ4 | 4.5 h |
 | 66 | `central_k2/*`: centralized SFT epoch 2 on Spider, then the two preference rounds pooled; each on Spider test | how far the federated method is from the method at one site; R17, Table 2 | RQ1 | 6 h |
