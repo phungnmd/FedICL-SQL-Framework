@@ -60,7 +60,7 @@ biết (FedCO, FedCW, UDAP) cũng vậy, không có RQ.
 Với mình: câu hỏi nêu ở Introduction (4.1), section 4.6.2 trả lời,
 như program repair và FedAgent.
 
-## 2a. RQ2 đổi lời theo FedAgent
+## 2a. RQ2 đổi lời (tiền lệ: bài program repair trên ACM TOSEM; FedAgent chỉ ở arXiv)
 
 So câu hỏi:
 

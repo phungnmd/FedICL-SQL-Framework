@@ -263,9 +263,11 @@ deviate.
   ("closest", "as in", "similar to", "builds on", "inspired by"), no
   cost, missing comparison or unfavorable number outside the place
   that owns it (the added computation of the preference rounds: the
-  results for RQ3 and one clause of the limitations; the training time
-  of LoRA against full fine-tuning: the results for RQ3 alone), and no
-  number that no table or figure of the paper carries. The ranking words of these notes ("closest work") are lab
+  results for RQ3 and one clause of the limitations), and no number
+  that no table or figure of the paper carries. A measurement that the
+  surveyed papers of the same kind do not report (LoRA against full
+  fine-tuning) stays in the notes; having it is not counted as a
+  strength of the paper. The ranking words of these notes ("closest work") are lab
   words and stay in the notes.
 - Prior work is credited by what is true and can be checked: a
   citation at the sentence that uses its idea, one neutral description

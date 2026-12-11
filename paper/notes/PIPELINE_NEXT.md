@@ -17,7 +17,8 @@ the bytes of the LoRA adapter and trains faster than LoRA (0.62 and
 0.67 of its time) at about the same peak reserved VRAM. Decided by the
 owner the same day: no line follows from the probes (no server step,
 no 20-client pair, no mixed BIRD and Spider federation); the FedAvg
-SFT row with server learning rate 2 stays in the notes.
+SFT row with server learning rate 2 stays in the notes, and so does
+the measurement of LoRA against full fine-tuning (not in the paper).
 
 `bird_pooled_k2/*` (`26a596c5`), the two preference rounds of `bird_k2`
 with the BIRD clients pooled at one site (`--pooled --n-clients 1` on

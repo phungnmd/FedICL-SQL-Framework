@@ -4,6 +4,33 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11: the RQs after the survey; LoRA against full fine-tuning leaves the paper (owner)
+
+- The four RQs stay, in the advisor's order: their topics are the four
+  kinds of question the 30 surveyed papers answer most often. RQ1 and
+  RQ4 in the advisor's words; RQ2 and RQ3 as reworded today. The answer
+  to RQ1 carries the centralized and local anchors, the most frequent
+  question of the survey.
+- LoRA against full fine-tuning (`fullft_cost`) is not in the paper:
+  none of the 30 papers measures it. Step 4.6.3.4, its block of Table 7
+  and claim E4 are removed; the paper gives the adapter against the
+  full model in parameters and upload bytes (4.6.3.1). Objective 5 is
+  written as communication and number of trained parameters. This
+  replaces the decision of the same morning to print the block.
+- Owner, on reading the survey: that the surveyed papers do not report
+  something is no reason to count it as a strength of ours (I had
+  called the cost of on-policy sampling "more thorough than the
+  group"); and whether RQs are numbered is not a point.
+- Section 7 of the outline now names the precedents: the program-repair
+  study (ACM TOSEM) for RQ2, PPFedIT (ACM TIST 2026) and LESFT (CMC
+  2026) for RQ3. `OUTLINE.md`, `OUTLINE_EN.md`, `AGENTS.md`,
+  `RESEARCH_STATE.md`, `PIPELINE_NEXT.md` changed.
+- Proposed, not decided: read the federated self-training and
+  pseudo-labelling line (SemiFL, FedMatch, FewFedWeight, PPFedIT) for
+  Related Work, none of which is in `references.bib`; a 20-client pair
+  (about 20 h on one card, estimate) only if the advisor asks for a
+  harder setup.
+
 ## 2026-12-11: what federated papers of the same kind ask and run (survey for the RQs)
 
 - Why: the advisor's feedback of 2026-12-10, as the owner reports it:
