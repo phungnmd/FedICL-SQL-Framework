@@ -4,6 +4,36 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 12:00: the method at one site from the start queued; the queue ordered by signal (owner)
+
+- Owner: the pooled lines start from the federated warm-up, so "level
+  with one site" holds for the preference rounds only. Queued
+  (`fedicl-sql` `13c17ccc`, `64c19e56`, `06b27b11`, pushed):
+  `central_k2/*` (Spider) and `bird_central_k2/*` (BIRD), the commands
+  of `pooled_k2` and `bird_pooled_k2` with the parent changed to the
+  committed centralized SFT row of epoch 2
+  (`central_ddl_rows_e2_s0`, `central_bird_ddl_e2_s0`); arms
+  `fedpref_central_e2_p2_dpo_ddl_rows_r{1,2}_vllm_inproc` and
+  `fedpref_bird_central_e2_p2_dpo_ddl_r{1,2}_vllm_inproc`. R17 of the
+  outline (Table 2). About 6 h and 14 h (estimates; the agent that
+  wrote the lines gives 22 h for BIRD from the 12.1 h of
+  `bird_pooled_k2/round_1`, which holds an interruption of about 4 h).
+- File order after `bird_pooled_k2`, by how early the signal is needed
+  for the direction (owner): `central_k2`, `bird_a05k10part5_*`,
+  `bird_central_k2`, `bird_a05k20_*`, `bird_local_k2`, `prox`, `local`.
+  No id, command or `needs` of an existing task changed (parsed queue
+  diffed by the agent; a test asserts the order).
+- Checked here before the push: the order of the lines in the parsed
+  queue, the first tasks of the two new lines, and
+  `test_participation.py`, `test_active_queue.py`, `test_task_queue.py`,
+  `test_pref_rounds.py` (97 passed, 4 skipped). Not checked: that the
+  two epoch 2 adapters are still on the server.
+- What an aggregation part could win: only where the federated method
+  is below a run without the federation. With many clients (10
+  clients: 2.48 below 5; R14 and R16 will say more), or if R17 is far
+  above the method; in the second case the loss sits in the warm-up,
+  since the pooled preference rounds from the same warm-up are level.
+
 ## 2026-12-11, 11:40: a component specific to the federated setting: what two research agents found (nothing queued)
 
 - Notes: `research_notes/Thành phần federated/headroom_from_results.md`

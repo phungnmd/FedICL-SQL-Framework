@@ -2,34 +2,53 @@
 
 ## Status
 
-Read 2026-12-11, 11:10. One worker runs `bird_pooled_k2/round_2` (ends
-near 17:30, estimate). Five lines were queued behind it the same day
-(`fedicl-sql` `3bff7e44`, pushed): the worker takes them after its next
-pull, with no restart. The other card has nothing to wait for: a worker
-started there now (step 2 or 3 of `Run now`, the line of the free card)
-takes `prox/round_1` at once and about halves the wall time.
+Read 2026-12-11, 12:00. One worker runs `bird_pooled_k2/round_2` (ends
+near 17:30, estimate). Seven lines stand behind it (`fedicl-sql`
+`06b27b11`, pushed), ordered by how early their signal is needed for
+the direction of the paper (owner, 2026-12-11): what the federation
+costs the whole method, then what it costs with fewer or more clients,
+then the rows that only complete a table. The worker takes them after
+its next pull, with no restart. A worker on the other card (step 2 or 3
+of `Run now`, the line of the free card) starts `central_k2/round_1` at
+once; with two workers the lines run about two at a time.
 
 `bird_pooled_k2/round_1` is read (`fcf3f1de`): 45.89 on BIRD dev against
 46.22 for the federated round (90 questions against 95, p 0.77): level.
-11,840 pairs (federated: 11,754), peak reserved 18.90 GiB.
+This row pools the preference rounds only, from the federated warm-up;
+the method trained at one site from the start is rows 66 and 67 below.
 
-Queued, in file order (hours are estimates on one card; about 74 h in
-all, about 37 h on two cards):
+Queued, in file order (hours are estimates on one card; about 100 h in
+all, about 50 h on two cards):
 
-| # | Tasks | Row of the paper (`OUTLINE.md`, section 6) | RQ | About |
+| # | Tasks | Signal, and the row of the paper (`OUTLINE.md`, section 6) | RQ | About |
 |---|---|---|---|---|
-| 57 | `bird_pooled_k2/round_2` with its evaluation | R6: BIRD cell of the one-site row, Table 8 | RQ4 | running, 6.5 h left |
+| 57 | `bird_pooled_k2/round_2` with its evaluation | R6: BIRD cell of the one-site row, Table 8 | RQ4 | running, 5.5 h left |
+| 66 | `central_k2/*`: centralized SFT epoch 2 on Spider, then the two preference rounds pooled; each on Spider test | how far the federated method is from the method at one site; R17, Table 2 | RQ1 | 6 h |
+| 63 | `bird_a05k10part5_sft/*`, `bird_a05k10part5_k2/*`: the 10 clients of alpha 0.5 on BIRD, 5 drawn a round; FedAvg SFT 4 rounds and the method | what is lost when half of the clients join a round; R14, Table 4 | RQ2 | 13.5 h |
+| 67 | `bird_central_k2/*`: the same as row 66 on BIRD, each round on BIRD dev | as row 66, on the main dataset; R17, Table 2 | RQ1 | 14 h |
+| 65 | `bird_a05k20_sft/*`, `bird_a05k20_k2/*`: alpha 0.5 with 20 clients on BIRD; FedAvg SFT 4 rounds and the method | whether the loss grows with the number of clients (10 clients: 2.48 below 5); R16, Table 4 | RQ2 | 24 h |
+| 64 | `bird_local_k2/*`: each BIRD client alone, two preference rounds from its local SFT epoch 2, both rounds on BIRD dev | R15: row without aggregation, Table 8 | RQ4 | 18 h |
 | 61 | `prox/*`: FedProx SFT (mu 0.01) on the Spider clients, 4 rounds, each on Spider test | R12: FedProx SFT row of the Spider block, Table 2 | RQ1 | 9.5 h |
 | 62 | `local/client_1` to `client_5`: local SFT of each Spider client, 3 epochs, each on Spider test | R13: Local SFT row of the Spider block, Table 2; Table 5 | RQ1 | 8.5 h |
-| 63 | `bird_a05k10part5_sft/*`, `bird_a05k10part5_k2/*`: the 10 clients of alpha 0.5 on BIRD, 5 drawn a round; FedAvg SFT 4 rounds and the method | R14: partial-participation row, Table 4 | RQ2 | 13.5 h |
-| 64 | `bird_local_k2/*`: each BIRD client alone, two preference rounds from its local SFT epoch 2, both rounds on BIRD dev | R15: row without aggregation, Table 8 | RQ4 | 18 h |
-| 65 | `bird_a05k20_sft/*`, `bird_a05k20_k2/*`: alpha 0.5 with 20 clients on BIRD; FedAvg SFT 4 rounds and the method | R16: 20-client row, Table 4 | RQ2 | 24 h |
+
+How the reads steer the direction (a component specific to the
+federated setting; `LAB_LOG.md`, 2026-12-11, 11:40):
+
+| Read | If the gap is large | If it is small |
+|---|---|---|
+| rows 66, 67 against the method (78.20 Spider test, 48.76 BIRD dev) | the loss is in the federated warm-up (the pooled preference rounds from the same warm-up are level): look at the SFT rounds, not at the average of the preference rounds | the federation costs the method nothing at 5 clients; no component can show a gain there |
+| row 63 against `bird_a05k10` (41.46, 46.74) | partial participation is where a part can show a gain (selection of clients, local work) | the method is robust to it; stated as a result |
+| row 65 against 5 and 10 clients (FedAvg SFT 44.65, 41.46; the method 49.22, 46.74) | the loss grows with the clients: aggregation or local work at many clients is the direction | the loss at 10 clients does not grow |
 
 RQ3 needs no run: upload bytes, GPU time, labeling time and peak VRAM
 come from the records of the rounds (`make numbers`, no GPU).
 
 What to know about the new lines (`LAB_LOG.md`, 2026-12-11):
 
+- Rows 66 and 67 start from the committed centralized SFT rows of epoch
+  2 (`central_ddl_rows_e2_s0`, `central_bird_ddl_e2_s0`); whether their
+  adapters are still on the server is not checked: if one is missing,
+  round 1 stops with the missing path.
 - Partial participation, clients of global rounds 1 to 4 (seed 0):
   3, 5, 6, 8, 9; 2, 5, 6, 9, 10; 4, 5, 6, 7, 8; 2, 3, 4, 8, 10. Both
   lines train the same clients in a round (`--participation-offset 2`
@@ -45,7 +64,8 @@ What to know about the new lines (`LAB_LOG.md`, 2026-12-11):
 
 Not queued: one dataset per client (owner, 2026-12-11: skipped); a
 second base model on BIRD (about 30 h) and the partitions on Spider
-(about 34 h), which the other dataset already covers.
+(about 34 h), which the other dataset already covers; any probe of a
+federated-specific component (waits for the reads above).
 
 Without a GPU, before the writing starts: the list "Trước khi viết" of
 `OUTLINE.md`, section 6. The history of the queue before 2026-12-11 is
@@ -73,7 +93,7 @@ in `LAB_LOG.md` by date and in the Git history of this file.
    ```
 
 3. GPU 1: the same line with `--gpu 1`. A second worker takes the first
-   ready task no other worker holds (`prox/round_1` while
+   ready task no other worker holds (`central_k2/round_1` while
    `bird_pooled_k2/round_2` runs).
 
    ```powershell
