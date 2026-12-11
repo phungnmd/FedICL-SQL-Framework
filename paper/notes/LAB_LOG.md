@@ -59,9 +59,16 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   federated DPO methods).
 - Build: 20 pages, 44 references, `make lint` 0 STOP, overlap at most
   1% with the six model papers.
-- Open for the owner: the abstract and the contributions give the BIRD
-  gain at the default seed (6.19), the highest of the three seeds; the
-  mean is 5.02 and Table 2 prints both.
+- Headline on BIRD dev (owner, later the same day): the mean over the
+  three training seeds, 5.02, in the abstract, 1.7, 5.1 and first in
+  4.6.1.1, which then names the seed-0 gain (6.19) that Fig. 3 and the
+  other tables show. `CLAIMS.md` A1 already asked for the mean; the fix
+  sent with the rewrite (seed-0 gain in these places) went against it
+  and is undone. The four passages were revised by a writer agent on
+  Opus in its own session, since the Codex session was out of quota.
+- `CLAIMS.md`: the column "In the paper" and four limits now say what
+  the shortened text states (values that moved from sentences to
+  tables, steps that merged or left).
 - The writer session reached its usage limit at the end of the last
   message (until 19:19); its edit was complete and was checked here.
 - Tool note: when the writer is told to write a report file, `-o` must

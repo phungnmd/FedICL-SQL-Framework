@@ -3,9 +3,9 @@
 %% P 5.1
 \method{} trains a shared Text-to-SQL model from locally checked preference
 pairs, using the broadcast model for both sampling and reference in each
-preference round. At the default seed and equal rounds, it improves EX over
-FedAvg SFT by \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
-\gap{spider}{fedavg}{4}{k2}{4} on Spider test. Execution errors fall by about
+preference round. At equal rounds, it improves EX over FedAvg SFT by a mean
+of \fact{seeds.gap.mean} points across \fact{seeds.n} training seeds on BIRD
+dev and by \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. Execution errors fall by about
 half on both benchmarks, and the EX gain holds across the measured client
 partitions and counts. LoRA limits the parameters clients train and the bytes
 they upload to a small fraction of the full model.

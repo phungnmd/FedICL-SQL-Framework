@@ -720,13 +720,15 @@ RQ1 (4.6.1). Does execution-guided preference optimization improve
 Text-to-SQL generation performance compared with conventional federated
 SFT?
 
-- 4.6.1.1 The answer, with Table 2. Yes. At seed 0 the method is above
-  FedAvg SFT by 6.19 EX points on BIRD dev and 3.49 on Spider test, at
-  every difficulty level; three training seeds on BIRD dev: mean EX from
-  43.63 to 48.65, mean gain 5.02, from 4.18 to 6.19, standard deviation
-  1.04 (FedAvg SFT) and 0.25 (method); the gain is significant at the
-  0.05 level on both benchmarks and at each seed (exact McNemar, Holm).
-  Uses: Table 2; A1, A3.
+- 4.6.1.1 The answer, with Table 2. Yes. The method is above FedAvg SFT
+  by 5.02 EX points on BIRD dev, the mean of three training seeds, and
+  by 3.49 on Spider test (owner, 2026-12-11: the headline on BIRD dev is
+  the mean, as in the abstract, 1.7 and 5.1). Then the link to the
+  tables that follow: they use seed 0, where the BIRD dev gain is 6.19
+  and the gain is at every difficulty level. The gain is significant at
+  the 0.05 level on both benchmarks and at each seed (exact McNemar,
+  Holm). The mean EX and standard deviation of the seeds are in Table 2
+  only. Uses: Table 2; A1, A3.
 - 4.6.1.2 The remaining baselines of Table 2. FedProx SFT is close to
   FedAvg SFT on BIRD dev and the method is above both; against FedDPO
   (fixed pairs of the first preference round) the method is higher by

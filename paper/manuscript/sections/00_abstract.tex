@@ -10,11 +10,14 @@ samples that return the annotated query's result with incorrect samples
 for the same question. The client trains with direct preference
 optimization (DPO), using that round's broadcast model as the reference,
 and a likelihood term on correct samples. The server averages the
-low-rank adaptation (LoRA) adapters. At the default seed and equal
-rounds, \method{} improves execution accuracy (EX) over FedAvg SFT by
-\texorpdfstring{\gap{bird}{fedavg}{4}{k2}{4}}{%
-  \csname pn@get\endcsname{gap/qwen15/bird/fedavg/4/k2/4}%
-} points on the development set of the Big Bench for Large-Scale
+low-rank adaptation (LoRA) adapters. At equal rounds, \method{} improves
+execution accuracy (EX) over FedAvg SFT by a mean of
+\texorpdfstring{\fact{seeds.gap.mean}}{%
+  \csname pn@get\endcsname{fact/seeds.gap.mean}%
+} points across
+\texorpdfstring{\fact{seeds.n}}{%
+  \csname pn@get\endcsname{fact/seeds.n}%
+} training seeds on the development set of the Big Bench for Large-Scale
 Database Grounded in Text-to-SQL (BIRD) and by
 \texorpdfstring{\gap{spider}{fedavg}{4}{k2}{4}}{%
   \csname pn@get\endcsname{gap/qwen15/spider/fedavg/4/k2/4}%

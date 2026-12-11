@@ -139,11 +139,13 @@ random-access memory (VRAM) during local training.
 \subsubsection{EX Across Benchmarks (RQ1)}\label{sec:main}
 
 %% P 4.6.1.1
-At the default seed and equal rounds, \method{} improves EX over FedAvg SFT
-by \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
-\gap{spider}{fedavg}{4}{k2}{4} on Spider test, with gains at every difficulty
-level. The mean gain across training seeds on BIRD dev is
-\fact{seeds.gap.mean} points. The overall gains on both benchmarks
+At equal rounds, \method{} improves EX over FedAvg SFT by a mean of
+\fact{seeds.gap.mean} points across \fact{seeds.n} training seeds on BIRD dev
+and by \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. Apart from the
+seed means in Table~\ref{tab:main}, the results use training
+seed~\setting{seed}, at which the gain on BIRD dev is
+\gap{bird}{fedavg}{4}{k2}{4} points and \method{} gains at every difficulty
+level on both benchmarks. The overall gains on both benchmarks
 and at each BIRD dev training seed are significant at the
 \fact{test.alpha} level after Holm correction (Table~\ref{tab:main}).
 

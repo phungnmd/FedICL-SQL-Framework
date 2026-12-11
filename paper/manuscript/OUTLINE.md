@@ -662,12 +662,14 @@ RQ1 (4.6.1). Does execution-guided preference optimization improve
 Text-to-SQL generation performance compared with conventional federated
 SFT?
 
-- 4.6.1.1 Câu trả lời, với Table 2. Có. Ở seed 0 method cao hơn FedAvg
-  SFT 6.19 điểm EX trên BIRD dev và 3.49 trên Spider test, ở mọi mức độ
-  khó; ba training seed trên BIRD dev: mean EX từ 43.63 lên 48.65, gain
-  trung bình 5.02, từ 4.18 đến 6.19, độ lệch chuẩn 1.04 (FedAvg SFT) và
-  0.25 (method); gain significant ở mức 0.05 trên hai benchmark và ở
-  từng seed (exact McNemar, Holm). Dùng: Table 2; A1, A3.
+- 4.6.1.1 Câu trả lời, với Table 2. Có. Method cao hơn FedAvg SFT 5.02
+  điểm EX trên BIRD dev, trung bình ba training seed, và 3.49 trên
+  Spider test (owner, 2026-12-11: headline trên BIRD dev là số trung
+  bình, như ở abstract, 1.7 và 5.1). Sau đó nối với các bảng phía sau:
+  chúng dùng seed 0, ở đó gain trên BIRD dev là 6.19 và gain có ở mọi
+  mức độ khó. Gain significant ở mức 0.05 trên hai benchmark và ở từng
+  seed (exact McNemar, Holm). Mean EX và độ lệch chuẩn của các seed chỉ
+  nằm ở Table 2. Dùng: Table 2; A1, A3.
 - 4.6.1.2 Các baseline còn lại của Table 2. FedProx SFT gần bằng FedAvg
   SFT trên BIRD dev và method cao hơn cả hai; so với FedDPO (pair cố
   định của preference round đầu) method cao hơn 3.26 và 4.89;

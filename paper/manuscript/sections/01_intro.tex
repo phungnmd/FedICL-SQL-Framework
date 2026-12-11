@@ -82,10 +82,10 @@ We make the following contributions.
   to sample queries and as the shared reference. The server aggregates
   the adapters, with the same per-client upload size as FedAvg SFT.
 
-  \item \textbf{Evaluation.} At the default seed and equal rounds,
-  \method{} improves execution accuracy (EX) over FedAvg SFT by
-  \gap{bird}{fedavg}{4}{k2}{4} points on BIRD dev and
-  \gap{spider}{fedavg}{4}{k2}{4} on Spider test. Execution errors fall
+  \item \textbf{Evaluation.} At equal rounds, \method{} improves
+  execution accuracy (EX) over FedAvg SFT by a mean of
+  \fact{seeds.gap.mean} points across \fact{seeds.n} training seeds on
+  BIRD dev and by \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. Execution errors fall
   by about half on both benchmarks, and the EX gain holds across the
   measured client partitions.
 \end{itemize}
