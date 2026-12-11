@@ -50,16 +50,25 @@ MISSING = "\\pending"
 TABCOLSEP = "3.5pt"  # the text is 131 mm wide; the default padding overfills it
 
 # Rows of the paper. A cell is (set, model, seed, line, round); the line names are those of
-# ARMS in overview_results.py. Lines that no evaluation carries yet keep the names below:
+# ARMS in overview_results.py:
 #   local1 .. local5   local SFT of each client, 3 epochs
-#   fedavg_iid, k2_iid, fedavg_a05, k2_a05, fedavg_a05k10, k2_a05k10   the other BIRD setups
-#   fedprox            FedProx SFT on the BIRD clients of the main split, 4 rounds (queued 2026-11-30)
+#   fedavg_<s>, k2_<s> the other BIRD setups (s: iid, a05, a05k10, a05k20, a05k10part5)
+#   fedprox            FedProx SFT on the clients of the main split, 4 rounds
+#   centralk2          the method at one site: centralized SFT epoch 2, then two pooled preference
+#                      rounds (rounds 3 and 4)
+#   pooled             the two preference rounds of the method on the pooled data, from FedAvg SFT
+#                      round 2 (rounds 3 and 4)
+#   localk2<c>         client c alone: the two preference rounds from its local SFT epoch 2
 # The line fedavgp is FedAvg SFT rounds 3 and 4 from FedAvg SFT round 2 at the settings of the
-# preference rounds (learning rate, weight decay, warm-up, LoRA dropout): the control of Table 4.
+# preference rounds (learning rate, weight decay, warm-up, LoRA dropout): the control of Table 8.
+# Tables are numbered as in the paper (OUTLINE.md, section 5): Table 2 tab_main, Table 3
+# tab_models and tab_robust, Table 4 tab_federated, Table 5 tab_clients_main, Table 6
+# tab_agreement_main, Table 7 tab_cost, Table 8 tab_ablation.
 ROUNDS = 4          # total rounds of the main rows
 WARMUP = 2          # FedAvg SFT rounds before the preference rounds
 EPOCHS = 3          # centralized and local SFT
 LOCAL = [f"local{c}" for c in range(1, 6)]
+LOCAL_K2 = [f"localk2{c}" for c in range(1, 6)]  # each BIRD client alone, from its local SFT
 
 # Comparisons the text quotes in points and counts that no table prints: (set, model, line a, round a,
 # line b, round b), read b against a. They get a difference and the counts of the questions that only
@@ -89,6 +98,11 @@ TEXT_DIFFS = [
     ("bird", MAIN, "k0", ROUNDS, "k2", ROUNDS),         # with and without warm-up rounds on BIRD dev (B5)
     ("spider", MAIN, "k0", 3, "k2", 3),                 # with and without warm-up rounds after three rounds
                                                         # on Spider test (C4)
+    ("bird", MAIN, "k2", ROUNDS, "centralk2", ROUNDS),  # the method at one site against the federated
+    ("spider", MAIN, "k2", ROUNDS, "centralk2", ROUNDS),  # method (Table 2, 4.6.1.2)
+    ("bird", MAIN, "fedavg", ROUNDS + 1, "k2", ROUNDS),  # the method after four rounds against FedAvg
+    ("spider", MAIN, "fedavg", ROUNDS + 1, "k2", ROUNDS),  # SFT after five (Fig. 3 and 4, 4.6.3.3; the
+                                                           # order of tab_rounds)
 ]
 # Curves of Fig. 3 and Fig. 4: (line, rounds) per set; the method and FedDPO continue FedAvg SFT round
 # WARMUP. Fig. 4 draws FedAvg SFT and the method only; Fig. 3 also FedDPO and, as a horizontal line,
@@ -234,26 +248,29 @@ def local_cells(d: Data, ds: str, where: str) -> list[str] | None:
 
 
 def table_main(d: Data) -> str:
-    """Table 3: the main rows on BIRD dev and Spider test at ROUNDS rounds, each row but local SFT
+    """Table 2: the main rows on BIRD dev and Spider test at ROUNDS rounds, each row but FedAvg SFT
     with its difference from FedAvg SFT of its block, and the execution errors among its
     predictions (the lowest count of the federated rows in bold; local SFT prints the mean over
-    the clients). No test: the tests of the headline comparisons are in table_tests."""
+    the clients). The rows marked ref (no training, local SFT, centralized SFT, the method at one
+    site) are read and not ranked. No test: the tests of the headline comparisons are in
+    table_tests."""
     lines = ["\\toprule"]
     for ds in ("bird", "spider"):
-        where = f"Table 3, {SET_NAME[ds]}"
+        where = f"Table 2, {SET_NAME[ds]}"
         levels = LEVELS.get(ds, SPIDER_LEVELS)
         pad = [""] * (4 - len(levels))
         fed = key(ds, "fedavg", ROUNDS)
-        # FedProx SFT runs on BIRD (owner, 2026-11-30); the second training seed, local SFT on Spider
-        # and FedProx SFT on Spider are not run (owner, 2026-11-28)
+        # every row on both benchmarks (owner, 2026-12-11: local SFT and FedProx SFT on Spider, and
+        # the method at one site, centralized SFT epoch 2 then two pooled preference rounds)
         rows = [
             {"name": "No training", "key": key(ds, "base", 0), "ref": True},
-            *([{"name": "Local SFT", "local": True, "ref": True}] if ds == "bird" else []),
+            {"name": "Local SFT", "local": True, "ref": True},
             {"name": "Centralized SFT", "key": key(ds, "central", EPOCHS), "ref": True},
             {"name": "FedAvg SFT", "key": fed, "base": True},
-            *([{"name": "FedProx SFT", "key": key(ds, "fedprox", ROUNDS)}] if ds == "bird" else []),
+            {"name": "FedProx SFT", "key": key(ds, "fedprox", ROUNDS)},
             {"name": "FedDPO", "key": key(ds, "feddpo", ROUNDS)},
             {"name": "\\method", "key": key(ds, "k2", ROUNDS)},
+            {"name": "\\method at one site", "key": key(ds, "centralk2", ROUNDS), "ref": True},
         ]
         cells = ex_cells(d, ds, rows, where)
         lines.append(row([SET_NAME[ds], "EX"] + [name.capitalize() for name, _ in levels] + pad
@@ -306,11 +323,11 @@ def seed_rows(d: Data, where: str, level_keys: list[str], pad: list[str]) -> lis
 
 
 def table_models(d: Data) -> str:
-    """Table 5: the three models on Spider test, FedAvg SFT against the method at ROUNDS rounds.
+    """Table 3, left: the three models on Spider test, FedAvg SFT against the method at ROUNDS rounds.
     The other models are not run on BIRD (owner, 2026-11-28), so the table has no BIRD block: its one
-    row would repeat Table 3. The difference is the method less FedAvg SFT; no test (table_tests
+    row would repeat Table 2. The difference is the method less FedAvg SFT; no test (table_tests
     has those of the two other models)."""
-    ds, where = "spider", "Table 5"
+    ds, where = "spider", "Table 3"
     # no column of the pretrained model: the two blocks of Table 3 stand side by side (2026-12-08)
     lines = ["\\toprule", row(["Model", "FedAvg SFT", "\\method", "$\\Delta$"]), "\\midrule"]
     for m in ("qwen15", "qwen05", "dsc13"):
@@ -328,8 +345,15 @@ SETUPS = [
     ("bird", "BIRD/original_train9428_dev1534/federated/alpha_0.5/k5", "$\\alpha=0.5$", "fedavg_a05", "k2_a05"),
     ("bird", "BIRD/original_train9428_dev1534/federated/iid/k5", "IID", "fedavg_iid", "k2_iid"),
     ("bird", "BIRD/original_train9428_dev1534/federated/alpha_0.5/k10", "$\\alpha=0.5$", "fedavg_a05k10", "k2_a05k10"),
+    ("bird", "BIRD/original_train9428_dev1534/federated/alpha_0.5/k20", "$\\alpha=0.5$", "fedavg_a05k20", "k2_a05k20"),
     ("spider", "SPIDER/processed_train8659_dev1034/federated/alpha_0.1/k5", "$\\alpha=0.1$", "fedavg", "k2"),
 ]
+# The rows of Table 4 (the BIRD train partitions on BIRD dev): (split of SETUPS, clients drawn in a round,
+# None for all, FedAvg SFT line, method line). The 10-client partition also runs with 5 clients drawn
+# in each round (owner, 2026-12-11).
+FEDERATED_ROWS = [(split, None, la, lb) for ds, split, _, la, lb in SETUPS if ds == "bird"]
+FEDERATED_ROWS.insert(4, ("BIRD/original_train9428_dev1534/federated/alpha_0.5/k10", 5,
+                          "fedavg_a05k10part5", "k2_a05k10part5"))
 TRAIN_NAME = {"bird": "BIRD", "spider": "Spider"}
 
 
@@ -371,25 +395,29 @@ def table_setups() -> tuple[str, dict]:
 
 
 def table_federated(d: Data) -> str:
-    """Table 6: FedAvg SFT against the method in the five setups at ROUNDS rounds, with the
-    difference of the method; no test."""
-    where = "Table 6"
-    lines = ["\\toprule", row(["Partition", "Clients", "FedAvg SFT", "\\method", "$\\Delta$"]),
+    """Table 4: FedAvg SFT against the method on the BIRD train partitions (FEDERATED_ROWS) at
+    ROUNDS rounds, with the clients of the partition, the clients that train in a round and the
+    difference of the method; then centralized SFT, which pools the clients of every partition, as
+    one level across the two columns of results. No test."""
+    ds, where = "bird", "Table 4"
+    label_of = {split: label for _, split, label, _, _ in SETUPS}
+    lines = ["\\toprule", row(["Partition", "Clients", "In a round", "FedAvg SFT", "\\method", "$\\Delta$"]),
              "\\midrule"]
-    for ds, split, label, la, lb in SETUPS:
-        if ds != "bird":  # the Spider setup is a row of the table of models and of the main table
-            continue
+    for split, per_round, la, lb in FEDERATED_ROWS:
         f = split_facts(split)
         a, b = key(ds, la, ROUNDS), key(ds, lb, ROUNDS)
         got = [d.run(a, where), d.run(b, where)]
         cells = [f2(x["ex"]) if x else MISSING for x in got]
-        lines.append(row([label, str(f["clients"])] + cells + [diff_cell(d, a, b, where)]))
+        lines.append(row([label_of[split], str(f["clients"]), str(per_round or f["clients"])] + cells
+                         + [diff_cell(d, a, b, where)]))
+    central = d.run(key(ds, "central", EPOCHS), where)
+    lines += ["\\midrule", row(["Centralized SFT", "", "", f"\\multicolumn{{2}}{{c}}{{{f2(central['ex']) if central else MISSING}}}", ""])]
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrr@{}", lines, pos="t")
+    return tabular("@{}lrrrrr@{}", lines, pos="t")
 
 
 def table_robust(d: Data) -> str:
-    """Table 7: Spider dev and the perturbed sets, EX and test-suite accuracy under the official
+    """Table 3, right: Spider dev and the perturbed sets, EX and test-suite accuracy under the official
     suite, at ROUNDS rounds, with the difference of the method from FedAvg SFT; no test (the
     difference from the method without warm-up rounds is computed for the macros of the text and
     not printed as a row, owner, 2026-12-09). BIRD dev is not in it (owner, 2026-12-01: the paper prints
@@ -409,10 +437,10 @@ def table_robust(d: Data) -> str:
     for name, line, r in rows:
         cells = []
         for ds, m in cols:
-            x = d.run(key(ds, line, r), f"Table 7, {SET_NAME[ds]}")
+            x = d.run(key(ds, line, r), f"Table 3, {SET_NAME[ds]}")
             cells.append(MISSING if x is None or x.get(m) is None else f2(x[m]))
             if x is not None and x.get(m) is None:
-                d.missing.setdefault(key(ds, line, r), []).append(f"Table 7, {SET_NAME[ds]}, test-suite accuracy")
+                d.missing.setdefault(key(ds, line, r), []).append(f"Table 3, {SET_NAME[ds]}, test-suite accuracy")
         lines.append(row([name] + cells))
     # the method against FedAvg SFT is printed; against itself without the warm-up rounds it is
     # only computed (the text gives the test-suite range)
@@ -420,7 +448,7 @@ def table_robust(d: Data) -> str:
     for label, other, printed in (("against FedAvg SFT", "fedavg", True), ("against no warm-up rounds", "k0", False)):
         deltas = []
         for ds, m in cols:
-            t = d.test(key(ds, other, ROUNDS), key(ds, "k2", ROUNDS), f"Table 7, {SET_NAME[ds]}")
+            t = d.test(key(ds, other, ROUNDS), key(ds, "k2", ROUNDS), f"Table 3, {SET_NAME[ds]}")
             deltas.append(MISSING if t is None or (m == "ts" and "dts" not in t) else signed(t["d"] if m == "ex" else t["dts"]))
         if printed:
             lines.append(row(["$\\Delta$ " + label] + deltas))
@@ -509,6 +537,92 @@ def table_ablation(d: Data, blocks: list | None = None) -> str:
     return tabular("@{}lrrrr@{}", lines)
 
 
+# Rows of the Supplementary table of server weights: the client adapters of the first preference
+# round averaged by the number of pairs (the method), by the number of local questions and equally.
+WEIGHTS = [("Number of preference pairs (\\method)", "k2"), ("Number of local questions", "reaggq"),
+           ("Equal weights", "reagge")]
+
+
+# Table 8 by the three components of RQ4 (owner, 2026-12-11; outline 4.7). A block is (title, rows); a row
+# is (name, line, round, the row its difference is read against as (line, round) or None, the sets it
+# is run on or None for both). The line LOCAL_K2 is the mean over the clients that each run alone, with
+# the lowest and the highest client. In the first block each row adds one thing to the row above it,
+# so its difference is against that row; in the others a row is read against the first row of its
+# group (the method, or FedAvg SFT for centralized SFT). The preference rounds of every row start from
+# FedAvg SFT after WARMUP rounds (the first line of the table), except those of the method without
+# warm-up rounds (from the pretrained model) and of the clients alone (each from its local SFT epoch 2).
+ABLATION_MAIN = [
+    ("Execution feedback and preference term", [
+        ("FedAvg SFT, preference-round settings", "fedavgp", ROUNDS, None, None),
+        ("No preference term", "rft", ROUNDS, ("fedavgp", ROUNDS), None),
+        ("\\method", "k2", ROUNDS, ("rft", ROUNDS), None),
+    ]),
+    ("Preference construction", [
+        ("\\method", "k2", ROUNDS, None, None),
+        ("FedDPO", "feddpo", ROUNDS, ("k2", ROUNDS), None),
+        ("Fixed pairs and reference", "fixed", ROUNDS, ("k2", ROUNDS), None),
+        ("No NLL term", "nonll", ROUNDS, ("k2", ROUNDS), None),
+        ("No warm-up rounds", "k0", ROUNDS, ("k2", ROUNDS), None),
+    ]),
+    ("Federated aggregation", [
+        ("FedAvg SFT", "fedavg", ROUNDS, None, None),
+        ("Centralized SFT", "central", EPOCHS, ("fedavg", ROUNDS), None),
+        ("\\method", "k2", ROUNDS, None, None),
+        ("Preference rounds at one site", "pooled", ROUNDS, ("k2", ROUNDS), None),
+        ("Preference rounds at each client alone", "localk2", ROUNDS, ("k2", ROUNDS), ("bird",)),
+    ]),
+    (f"Aggregation weights, {WARMUP + 1} rounds", [
+        (name, line, WARMUP + 1, None if line == "k2" else ("k2", WARMUP + 1), None) for name, line in WEIGHTS
+    ]),
+]
+
+
+def table_ablation_main(d: Data) -> str:
+    """Table 8: the components of RQ4 on BIRD dev and Spider test (ABLATION_MAIN): EX, its difference
+    from the row it is read against, and the execution errors; no test. A row not run on a set is
+    blank there; a row that waits prints MISSING."""
+    sets = ("bird", "spider")
+    lines = ["\\toprule",
+             row([""] + [f"\\multicolumn{{3}}{{c}}{{{SET_NAME[ds]}}}" for ds in sets]),
+             "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}",
+             row([""] + ["EX", "$\\Delta$", "Exec.\\ errors"] * len(sets)), "\\midrule"]
+    cells = [f"FedAvg SFT, {WARMUP} rounds"]
+    for ds in sets:
+        where = f"Table 8, {SET_NAME[ds]}"
+        x = d.run(key(ds, "fedavg", WARMUP), where)
+        cells += [MISSING if x is None else f2(x["ex"]), "", MISSING if x is None else count(x["err"])]
+    lines.append(row(cells))
+    for title, rows in ABLATION_MAIN:
+        lines += ["\\addlinespace", row([f"\\multicolumn{{{1 + 3 * len(sets)}}}{{@{{}}l}}{{\\textit{{{title}}}}}"])]
+        for name, line, r, against, only in rows:
+            cells = [name]
+            for ds in sets:
+                if only and ds not in only:
+                    cells += ["", "", ""]
+                    continue
+                where = f"Table 8, {SET_NAME[ds]}"
+                if line == "localk2":
+                    got = [d.run(key(ds, x, r), where) for x in LOCAL_K2]
+                    base = d.run(key(ds, *against), where)
+                    if not all(got):
+                        cells += [MISSING] * 3
+                        continue
+                    ex = [x["ex"] for x in got]
+                    mean = round(sum(ex) / len(ex), 2)
+                    # the mean over the clients, as printed, less the method: a difference of two printed
+                    # values, with no test (the clients are separate models)
+                    cells += [f"{mean:.2f} ({min(ex):.2f}--{max(ex):.2f})",
+                              MISSING if base is None else signed(round(mean - base["ex"], 2)),
+                              count(round(sum(x["err"] for x in got) / len(got)))]
+                    continue
+                x = d.run(key(ds, line, r), where)
+                diff = "" if against is None else diff_cell(d, key(ds, *against), key(ds, line, r), where)
+                cells += [MISSING if x is None else f2(x["ex"]), diff, MISSING if x is None else count(x["err"])]
+            lines.append(row(cells))
+    lines.append("\\bottomrule")
+    return tabular("@{}lrrrrrr@{}", lines)
+
+
 def table_rounds(d: Data) -> str:
     """Table S4 of the Supplementary Materials: EX after each round of FedAvg SFT and of the method
     (the values of Fig. 3), and the difference of each row from the method after ROUNDS rounds; no
@@ -542,12 +656,6 @@ def table_rounds(d: Data) -> str:
         lines.append(row(cells))
     lines.append("\\bottomrule")
     return tabular("@{}lrrrr@{}", lines)
-
-
-# Rows of the Supplementary table of server weights: the client adapters of the first preference
-# round averaged by the number of pairs (the method), by the number of local questions and equally.
-WEIGHTS = [("Number of preference pairs (\\method)", "k2"), ("Number of local questions", "reaggq"),
-           ("Equal weights", "reagge")]
 
 
 def table_weights(d: Data) -> str:
@@ -612,7 +720,8 @@ def table_schedules(d: Data) -> str:
 HEADLINE = [
     ("bird", MAIN, "fedavg", ROUNDS), ("bird", MAIN, "fedprox", ROUNDS), ("bird", MAIN, "feddpo", ROUNDS),
     ("bird", MAIN, "central", EPOCHS),
-    ("spider", MAIN, "fedavg", ROUNDS), ("spider", MAIN, "feddpo", ROUNDS), ("spider", MAIN, "central", EPOCHS),
+    ("spider", MAIN, "fedavg", ROUNDS), ("spider", MAIN, "fedprox", ROUNDS), ("spider", MAIN, "feddpo", ROUNDS),
+    ("spider", MAIN, "central", EPOCHS),
     ("spider", "qwen05", "fedavg", ROUNDS), ("spider", "dsc13", "fedavg", ROUNDS),
 ]
 # The two main BIRD rows over two more training seeds (owner, 2026-12-01): the method against FedAvg
@@ -876,7 +985,7 @@ def filter_facts(filt: dict) -> dict:
         facts[f"filter.{ds}.p"] = (p_tex(t["pexact"]), src + ", exact McNemar, not adjusted")
     return facts
 
-# ---------------------------------------------------------------- cost (Table 8)
+# ---------------------------------------------------------------- cost (Table 7 and tab_cost_rounds)
 FED_RUN = {"bird": "federated__fedavg__s0__7ecd649662f3__5e43d16b", "spider": "federated__fedavg__s0__2dd4b43f7431__74de6d4f"}
 PREF_AUDIT = {"bird": "fedpref_bird_sftr2_p2_ddl_alpha01_s0", "spider": "fedpref_sftr2_ddlrows_alpha01_s0"}
 PREF_TIMES = {"spider": "dpo_k2"}  # rounds timed from the queue logs (scripts/log_times.py)
@@ -1171,9 +1280,10 @@ def table_clients(stats: dict) -> str:
     return tabular("@{}lrrrrrrrrrrr@{}", lines)
 
 
-def table_clients_main(stats: dict) -> str:
-    """The compact Table S8 of the main text: at each client of the main BIRD and Spider partitions,
-    its training questions and, for the sampling step of each preference round, the pairs and the
+def table_clients_main(stats: dict, d: Data) -> str:
+    """Table 5: at each client of the main BIRD and Spider partitions, its training questions, the
+    EX of its local SFT model after EPOCHS epochs (on BIRD dev for a BIRD client, on Spider test for
+    a Spider client) and, for the sampling step of each preference round, the pairs and the
     shares of correct samples and of execution errors on its own training questions. The step of
     the first preference round (round WARMUP + 1) samples from FedAvg SFT after the warm-up rounds
     (dpo/round_1); that of the second (round WARMUP + 2) from the global model after the first
@@ -1182,14 +1292,17 @@ def table_clients_main(stats: dict) -> str:
     errors does not fall, from the first step to the second. No test."""
     r1, r2 = WARMUP + 1, WARMUP + 2
     lines = ["\\toprule",
-             row(["", "", "\\multicolumn{2}{c}{Pairs}", "\\multicolumn{2}{c}{Correct (\\%)}",
+             row(["", "", "Local SFT", "\\multicolumn{2}{c}{Pairs}", "\\multicolumn{2}{c}{Correct (\\%)}",
                   "\\multicolumn{2}{c}{Execution errors (\\%)}"]),
-             "\\cmidrule(lr){3-4}\\cmidrule(lr){5-6}\\cmidrule(lr){7-8}",
-             row(["Client", "Questions"] + [f"Round {r1}", f"Round {r2}"] * 3)]
+             "\\cmidrule(lr){3-3}\\cmidrule(lr){4-5}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}",
+             row(["Client", "Questions", "EX"] + [f"Round {r1}", f"Round {r2}"] * 3)]
     for ds in ("bird", "spider"):
-        lines += ["\\midrule", f"\\multicolumn{{8}}{{@{{}}l}}{{{TRAIN_NAME[ds]} train}} \\\\"]
+        lines += ["\\midrule", f"\\multicolumn{{9}}{{@{{}}l}}{{{TRAIN_NAME[ds]} train}} \\\\"]
         clients = sorted(c for d_, w, c in stats if d_ == ds and w == "start")
+        if len(clients) != len(LOCAL):
+            raise SystemExit(f"{ds}: {len(clients)} clients against {len(LOCAL)} local SFT lines")
         for c in clients:
+            local = d.run(key(ds, f"local{c}", EPOCHS), f"Table 5, {SET_NAME[ds]}")
             s1, s2 = stats[(ds, "start", c)], stats[(ds, "pref", c)]
             if s1["questions"] != s2["questions"]:
                 raise SystemExit(f"{ds} client {c}: the training questions differ between the preference rounds")
@@ -1198,10 +1311,10 @@ def table_clients_main(stats: dict) -> str:
             if not (float(ok2) > float(ok1) and float(er2) < float(er1)):
                 raise SystemExit(f"{ds} client {c}: the share of correct samples does not rise, or that of "
                                  "execution errors does not fall, from the first preference round to the second")
-            lines.append(row([str(c), count(s1["questions"]), count(s1["pairs"]), count(s2["pairs"]),
-                              ok1, ok2, er1, er2]))
+            lines.append(row([str(c), count(s1["questions"]), f2(local["ex"]) if local else MISSING,
+                              count(s1["pairs"]), count(s2["pairs"]), ok1, ok2, er1, er2]))
     lines.append("\\bottomrule")
-    return tabular("@{}lrrrrrrr@{}", lines)
+    return tabular("@{}lrrrrrrrr@{}", lines)
 
 
 # The records of the adapters of the first preference round averaged again (rows reaggq, reagge)
@@ -1233,7 +1346,7 @@ WARMUP_AUDIT = {
 def warmup_facts() -> dict:
     """Training questions none of whose samples is labeled correct at the first preference round,
     by the number of warm-up rounds before it: from the record of that round. Questions on a
-    database without rows are left out, as in the counts of Table 8, so that the questions that
+    database without rows are left out, as in the counts of tab_labels, so that the questions that
     yield pairs, those with only correct samples, those without a correct sample, those on a
     database without rows and those whose gold SQL query fails add up to the training set."""
     facts = {}
@@ -1285,7 +1398,7 @@ def minutes(s: float) -> str:
 
 def minutes_of_steps(steps: list[float]) -> list[str]:
     """The steps of a round in whole minutes that add up to the rounded total of the round
-    (largest remainders), so that a reader who adds the columns of Table 8 gets its total."""
+    (largest remainders), so that a reader who adds the columns of tab_cost_rounds gets its total."""
     exact = [x / 60 for x in steps]
     whole = [int(x) for x in exact]
     left = round(sum(exact)) - sum(whole)
@@ -1355,21 +1468,117 @@ def table_cost(c: dict) -> str:
     return tabular("@{}llrrrrrr@{}", lines, sep="2.5pt", size="\\small")
 
 
-def table_cost_totals(c: dict) -> str:
-    """Table 6 of the main paper: the GPU minutes of the whole training (sampling and training)
-    for FedAvg SFT and for the method, and the minutes of the labeling step, which runs on the
-    CPU and stands apart, in mean minutes of one client. The rows by round, with what the
-    clients train on, are `table_cost` in the Supplementary Materials (owner, 2026-12-08)."""
-    lines = ["\\toprule", row(["Client data", "Method", "GPU minutes per client", "Labeling minutes per client"]),
+def gpu_extra_pct(t: dict) -> str:
+    """What the method adds to the GPU minutes of FedAvg SFT over ROUNDS rounds, in percent of the
+    per-client minutes Table 7 prints."""
+    return f"{100 * (t['method_gpu'] / t['fedavg_gpu'] - 1):.0f}"
+
+
+def peak_vram(c: dict) -> dict:
+    """Peak reserved GPU memory in training, GiB, over every client and every round of a line (the
+    PyTorch allocator of the training process; vLLM sampling runs in its own process and is not in
+    it): FedAvg SFT over its rounds 1 to ROUNDS, the method over the warm-up rounds it shares with
+    FedAvg SFT and its preference rounds. A FedAvg SFT record gives the peak over all calls of a
+    client (`gpu_peak_reserved_mb_all_calls`, bytes / 1e6) or, in records without it, the peak of a
+    client trained in one fresh call; a preference record gives `peak_reserved_gib` (bytes / 2^30),
+    the peak over the calls of a client."""
+    out = {}
+    for ds in ("bird", "spider"):
+        sft = {}
+        for r in range(1, ROUNDS + 1):
+            m = json.loads((CODE / "experiments/federated/results" / f"{FED_RUN[ds]}__r{r}" / "metrics.json").read_text())
+            peaks = []
+            for cl in m["client_training"]:
+                rm = cl["resource_measurement"]
+                if rm.get("gpu_peak_reserved_mb_all_calls") is not None:
+                    peaks.append(rm["gpu_peak_reserved_mb_all_calls"])
+                elif rm.get("run_state") == "fresh" and not cl.get("resumed_from"):
+                    peaks.append(rm["gpu_peak_reserved_mb"])
+                else:
+                    raise SystemExit(f"{ds} FedAvg SFT round {r}: a client has no peak over all its calls")
+            sft[r] = max(peaks) * 1e6 / 2**30
+        pref = []
+        for r in range(1, ROUNDS - WARMUP + 1):
+            files = sorted((CODE / "audits/protocol_v2" / PREF_AUDIT[ds] / "dpo" / f"round_{r}").glob("client_*_train.json"))
+            if len(files) != c[f"cost.{ds}.clients"]:
+                raise SystemExit(f"{ds} preference round {r}: {len(files)} training records")
+            pref += [json.loads(f.read_text())["peak_reserved_gib"] for f in files]
+        out[ds] = {"fedavg": max(sft.values()), "k2": max([sft[r] for r in range(1, WARMUP + 1)] + pref)}
+    return out
+
+
+def peak_facts(peak: dict) -> dict:
+    src = ("round records: gpu_peak_reserved_mb_all_calls of the FedAvg SFT rounds, peak_reserved_gib of "
+           "client_*_train.json of the preference rounds")
+    return {f"cost.{ds}.{line}.peak_gib": (f"{v:.1f}", src) for ds, x in peak.items() for line, v in x.items()}
+
+
+# Fig. 4: EX by the GPU minutes of one client summed over the rounds so far (mean minutes of one client,
+# as Table 7), FedAvg SFT to this round and the method from FedAvg SFT after WARMUP rounds
+COST_CURVE_ROUNDS = ROUNDS + 1
+
+
+def cost_curve(d: Data, c: dict) -> dict:
+    """(set) -> {"fedavg": [{"r", "gpu", "ex"}], "k2": [...]}: FedAvg SFT from round 0 to
+    COST_CURVE_ROUNDS, each round at the mean minutes of a FedAvg SFT round, and the method from its
+    warm-up start through its preference rounds, each at the sampling and training minutes of that
+    round. The last points are the totals Table 7 prints; the run stops otherwise."""
+    out = {}
+    for ds in ("bird", "spider"):
+        t = cost_rows(c, ds)
+        where = f"Fig. 4, {SET_NAME[ds]}"
+        pts = []
+        for r in range(0, COST_CURVE_ROUNDS + 1):
+            x = d.run(key(ds, "base" if r == 0 else "fedavg", r), where)
+            if x is None:
+                raise SystemExit(f"Fig. 4: no row for {ds} FedAvg SFT round {r}")
+            pts.append({"r": r, "gpu": round(r * t["sft"], 1), "ex": x["ex"]})
+        method = [p for p in pts if p["r"] == WARMUP]
+        gpu = method[0]["gpu"]
+        for r, step in enumerate(t["rounds"], WARMUP + 1):
+            x = d.run(key(ds, "k2", r), where)
+            if x is None:
+                raise SystemExit(f"Fig. 4: no row for {ds} method round {r}")
+            gpu = round(gpu + step["gpu"], 1)
+            method.append({"r": r, "gpu": gpu, "ex": x["ex"]})
+        if pts[ROUNDS]["gpu"] != t["fedavg_gpu"] or method[-1]["gpu"] != t["method_gpu"]:
+            raise SystemExit(f"Fig. 4, {ds}: the last points differ from the totals of Table 7")
+        out[ds] = {"fedavg": pts, "k2": method}
+    return out
+
+
+def table_cost_totals(c: dict, peak: dict) -> str:
+    """Table 7: what a client uploads in a round, the LoRA adapter (FedAvg SFT and the method send the
+    same one) against the full model, by parameters, size and share of the full model; then, over
+    ROUNDS rounds, the GPU minutes of the whole training (sampling and training) for FedAvg SFT and
+    for the method, with what the method adds in percent, the minutes of the labeling step, which
+    runs on the CPU and stands apart, in mean minutes of one client, and the peak reserved GPU memory
+    in training. The rows by round, with what the clients train on, are `table_cost` in the extended
+    results (owner, 2026-12-08)."""
+    if c["cost.bird.adapter_bytes"] != c["cost.spider.adapter_bytes"]:
+        raise SystemExit("the adapters of the two setups differ in size; the table prints one")
+    f = size_facts(c)
+    lines = ["\\toprule",
+             row(["\\multicolumn{2}{@{}l}{Upload of a client in a round}", "Parameters", "Size (MB)",
+                  "Share (\\%)"]),
+             "\\midrule",
+             row(["\\multicolumn{2}{@{}l}{LoRA adapter}", f["cost.adapter_params"][0], f["cost.adapter_mb"][0],
+                  f["cost.adapter_pct"][0]]),
+             row(["\\multicolumn{2}{@{}l}{Full model}", f["cost.model_params"][0], f["cost.model_mb"][0], ""]),
+             "\\midrule",
+             row(["Client data", "Method", "GPU minutes per client", "Labeling minutes per client",
+                  "Peak VRAM (GiB)"]),
              "\\midrule"]
     for i, ds in enumerate(("bird", "spider")):
         t = cost_rows(c, ds)
-        lines += [row([TRAIN_NAME[ds] + " train", "FedAvg SFT", f"{t['fedavg_gpu']:.1f}", ""]),
-                  row(["", "\\method", f"{t['method_gpu']:.1f}", f"{t['method_label']:.1f}"])]
+        lines += [row([TRAIN_NAME[ds] + " train", "FedAvg SFT", f"{t['fedavg_gpu']:.1f}", "",
+                       f"{peak[ds]['fedavg']:.1f}"]),
+                  row(["", "\\method", f"{t['method_gpu']:.1f} (+{gpu_extra_pct(t)}\\%)", f"{t['method_label']:.1f}",
+                       f"{peak[ds]['k2']:.1f}"])]
         if i == 0:
-            lines.append("\\midrule")
+            lines.append("\\addlinespace")
     lines.append("\\bottomrule")
-    return tabular("@{}llrr@{}", lines)
+    return tabular("@{}llrrr@{}", lines)
 
 
 # ---------------------------------------------------------------- macros
@@ -1469,6 +1678,34 @@ def macros(d: Data, facts: dict) -> tuple[str, str]:
     return "\n".join(tex) + "\n", "\n".join(md) + "\n"
 
 
+def size_facts(cost: dict) -> dict:
+    """The adapter a client uploads beside the full model (E1, Table 7): parameters, size and share."""
+    facts = {}
+    # the full model beside the adapter (E1): its parameters and its size in bfloat16, counted on the server
+    size = json.loads((CODE / "audits/protocol_v2/model_size/Qwen2.5-Coder-1.5B-Instruct.json").read_text())
+    src = "audits/protocol_v2/model_size (scripts/model_size.py)"
+    facts["cost.model_mb"] = (f"{size['mb']:,.1f}".replace(",", "{,}"), src)
+    facts["cost.model_params"] = (f"{size['parameters'] / 1e9:.2f} billion", src)
+    facts["cost.model_dtype"] = ({"bfloat16": "bfloat16"}[size["dtype"]], src)
+    # The adapter file stores its weights in 32-bit floats: its size is 4 bytes per LoRA parameter
+    # (rank 16 on the seven projections of the 28 layers of Qwen2.5-Coder-1.5B) plus the file header.
+    hidden, kv, inter, layers, rank = 1536, 256, 8960, 28, 16
+    shapes = [(hidden, hidden), (hidden, kv), (hidden, kv), (hidden, hidden),
+              (hidden, inter), (hidden, inter), (inter, hidden)]
+    lora_params = layers * sum(rank * (a + b) for a, b in shapes)
+    header = cost["cost.bird.adapter_bytes"] - 4 * lora_params
+    if not 0 <= header < 200_000:
+        raise SystemExit(f"adapter: {cost['cost.bird.adapter_bytes']} bytes is not 4 bytes per LoRA parameter "
+                         f"({lora_params}) plus a header")
+    facts["cost.adapter_dtype"] = ("32-bit floating point", f"round record, communication_bytes = 4 x {lora_params} LoRA parameters + {header} bytes of header")
+    facts["cost.adapter_params"] = (f"{lora_params / 1e6:.1f} million", "LoRA shape of the round records")
+    adapter_mb = cost["cost.bird.adapter_bytes"] / 1e6
+    facts["cost.adapter_mb"] = (f"{adapter_mb:.1f}", "round record, communication_bytes")
+    facts["cost.adapter_pct"] = (f"{100 * float(f'{adapter_mb:.1f}') / size['mb']:.1f}",
+                                 src + "; round record, communication_bytes")
+    return facts
+
+
 def all_facts(d: Data, splits: dict, cost: dict) -> dict:
     facts = {}
     for ds, name in SET_NAME.items():
@@ -1483,6 +1720,12 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
             ex = [x["ex"] for x in got]
             for name, v in (("mean", sum(ex) / len(ex)), ("min", min(ex)), ("max", max(ex))):
                 facts[f"local.{ds}.{name}"] = (f2(v), f"the local SFT rows of {SET_NAME[ds]}")
+        # each client alone, the two preference rounds from its local SFT (Table 8), once the five rows are in
+        got = [d.runs.get(key(ds, line, ROUNDS)) for line in LOCAL_K2]
+        if all(got):
+            ex = [x["ex"] for x in got]
+            for name, v in (("mean", sum(ex) / len(ex)), ("min", min(ex)), ("max", max(ex))):
+                facts[f"localk2.{ds}.{name}"] = (f2(v), f"the rows of each client alone on {SET_NAME[ds]}")
     for k_, v in splits.items():
         if k_.endswith((".hard_min", ".hard_max")):
             v = f"{v:.0f}"
@@ -1503,16 +1746,20 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
     for ds, sft_rounds in (("bird", (ROUNDS, ROUNDS + 1)), ("spider", (ROUNDS, ROUNDS + 1))):
         sft = int(minutes(cost[f"cost.{ds}.sft.train"]))
         pref = sum(int(facts[f"cost.{ds}.pref{r}.gpu_min"][0]) for r in range(1, ROUNDS - WARMUP + 1))
-        facts[f"cost.{ds}.k2.gpu_total"] = (WARMUP * sft + pref, "sum of the GPU minutes of Table 8")
+        facts[f"cost.{ds}.k2.gpu_total"] = (WARMUP * sft + pref, "sum of the GPU minutes of tab_cost_rounds")
         for n in sft_rounds:
-            facts[f"cost.{ds}.fedavg{n}.gpu_total"] = (n * sft, "sum of the GPU minutes of Table 8")
+            facts[f"cost.{ds}.fedavg{n}.gpu_total"] = (n * sft, "sum of the GPU minutes of tab_cost_rounds")
         # what the method adds to the GPU time of FedAvg SFT over the same rounds, in percent
         extra = 100 * ((WARMUP * sft + pref) / (ROUNDS * sft) - 1)
-        facts[f"cost.{ds}.k2.gpu_extra_pct"] = (f"{extra:.0f}", "the GPU totals of Table 8")
+        facts[f"cost.{ds}.k2.gpu_extra_pct"] = (f"{extra:.0f}", "the GPU totals of tab_cost_rounds")
         # the same per client, as the cost tables print them (mean minutes of one client)
         t = cost_rows(cost, ds)
         src_client = "the cost tables: mean minutes of one client"
         facts[f"cost.{ds}.fedavg{ROUNDS}.gpu_client"] = (f"{t['fedavg_gpu']:.1f}", src_client)
+        # FedAvg SFT with a fifth round (Fig. 4): one more mean round of one client
+        facts[f"cost.{ds}.fedavg{ROUNDS + 1}.gpu_client"] = (f"{(ROUNDS + 1) * t['sft']:.1f}", src_client)
+        if gpu_extra_pct(t) != facts[f"cost.{ds}.k2.gpu_extra_pct"][0]:
+            raise SystemExit(f"{ds}: the percentage Table 7 prints differs from that of the GPU totals")
         facts[f"cost.{ds}.k2.gpu_client"] = (f"{t['method_gpu']:.1f}", src_client)
         facts[f"cost.{ds}.k2.label_client"] = (f"{t['method_label']:.1f}", src_client)
         for r, x in enumerate(t["rounds"], 1):
@@ -1522,7 +1769,7 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
         # labeling minutes over the preference rounds, the sum Table 8 prints; never added to GPU minutes
         facts[f"cost.{ds}.k2.label_total"] = (
             sum(int(minutes(cost[f"cost.{ds}.pref{r}.label"])) for r in range(1, ROUNDS - WARMUP + 1)),
-            "sum of the labeling minutes of Table 8")
+            "sum of the labeling minutes of tab_cost_rounds")
     # The label step of the first preference round on BIRD, run again on the stored samples with the
     # budget of the evaluation and with a shorter one (scripts/label_budget_probe.py): where the
     # labeling time sits, and what the budget costs. Mean minutes of one client, as the cost tables.
@@ -1558,26 +1805,7 @@ def all_facts(d: Data, splits: dict, cost: dict) -> dict:
         else:
             src = "round records and queue logs" if ".pref" in k_ else f"FedAvg SFT rounds {cost[k_.rsplit('.', 1)[0] + '.rounds']}"
             facts[k_ + "_min"] = (minutes(v), src)
-    # the full model beside the adapter (E1): its parameters and its size in bfloat16, counted on the server
-    size = json.loads((CODE / "audits/protocol_v2/model_size/Qwen2.5-Coder-1.5B-Instruct.json").read_text())
-    src = "audits/protocol_v2/model_size (scripts/model_size.py)"
-    facts["cost.model_mb"] = (f"{size['mb']:,.1f}".replace(",", "{,}"), src)
-    facts["cost.model_params"] = (f"{size['parameters'] / 1e9:.2f} billion", src)
-    facts["cost.model_dtype"] = ({"bfloat16": "bfloat16"}[size["dtype"]], src)
-    # The adapter file stores its weights in 32-bit floats: its size is 4 bytes per LoRA parameter
-    # (rank 16 on the seven projections of the 28 layers of Qwen2.5-Coder-1.5B) plus the file header.
-    hidden, kv, inter, layers, rank = 1536, 256, 8960, 28, 16
-    shapes = [(hidden, hidden), (hidden, kv), (hidden, kv), (hidden, hidden),
-              (hidden, inter), (hidden, inter), (inter, hidden)]
-    lora_params = layers * sum(rank * (a + b) for a, b in shapes)
-    header = cost["cost.bird.adapter_bytes"] - 4 * lora_params
-    if not 0 <= header < 200_000:
-        raise SystemExit(f"adapter: {cost['cost.bird.adapter_bytes']} bytes is not 4 bytes per LoRA parameter "
-                         f"({lora_params}) plus a header")
-    facts["cost.adapter_dtype"] = ("32-bit floating point", f"round record, communication_bytes = 4 x {lora_params} LoRA parameters + {header} bytes of header")
-    facts["cost.adapter_params"] = (f"{lora_params / 1e6:.1f} million", "LoRA shape of the round records")
-    adapter_mb = float(facts["cost.bird.adapter_mb"][0])
-    facts["cost.adapter_pct"] = (f"{100 * adapter_mb / size['mb']:.1f}", src + "; round record, communication_bytes")
+    facts.update(size_facts(cost))
     for ds in ("bird", "spider"):  # the steps of a preference round, as Table 8 prints them
         for r in range(1, ROUNDS - WARMUP + 1):
             steps = ("sample", "train")  # the two GPU steps add up to the GPU total; the labels are rounded alone
@@ -2045,25 +2273,28 @@ def table_agreement(a: dict) -> str:
     return tabular("@{}l" + "r" * (len(sets) * ROUNDS) + "@{}", lines)
 
 
-# The rows of the compact table of the main text: the two that differ in the training objective alone
-# (gold SQL against the preference and NLL terms), both from FedAvg SFT after the warm-up rounds at
-# the preference-round settings.
-AGREE_MAIN = (("sftp", "FedAvg SFT, preference-round settings"), ("k2", "\\method"))
+# The rows of Table 6 (owner, 2026-12-11, outline 4.6.2.4): FedAvg SFT continued in the same rounds,
+# FedAvg SFT at the preference-round settings, the NLL term alone on the correct samples, and the
+# method, all from FedAvg SFT after the warm-up rounds.
+AGREE_MAIN = (("sft", "FedAvg SFT"), ("sftp", "FedAvg SFT, preference-round settings"),
+              ("nll", "No preference term"), ("k2", "\\method"))
 
 
 def table_agreement_main(a: dict) -> str:
-    """The compact table of agreement of the main text: the rows of AGREE_MAIN in the preference
+    """Table 6: the mean cosine between client updates of the rows of AGREE_MAIN in the preference
     rounds (WARMUP + 1 to ROUNDS, counted as in the paper). The run stops if, in the first preference
-    round of a set, the client updates of the method agree less than those of FedAvg SFT at the same
-    settings, as the table prints them."""
+    round of a set, the client updates of the method agree less than those of any other row, as the
+    table prints them."""
     sets = ("bird", "spider")
     rounds = range(WARMUP + 1, ROUNDS + 1)
     n = len(rounds)
     for ds in sets:
-        sftp, k2 = a.get((ds, "sftp", WARMUP + 1)), a.get((ds, "k2", WARMUP + 1))
-        if sftp is None or k2 is None or not float(cos2(k2)) > float(cos2(sftp)):
-            raise SystemExit(f"agreement, {ds}: in the first preference round the method does not agree more than "
-                             "FedAvg SFT at the preference-round settings")
+        k2 = a.get((ds, "k2", WARMUP + 1))
+        for other, _ in AGREE_MAIN[:-1]:
+            x = a.get((ds, other, WARMUP + 1))
+            if x is None or k2 is None or not float(cos2(k2)) > float(cos2(x)):
+                raise SystemExit(f"agreement, {ds}: in the first preference round the method does not agree more "
+                                 f"than the row {other}")
     lines = ["\\toprule",
              " & " + " & ".join(f"\\multicolumn{{{n}}}{{c}}{{{TRAIN_NAME[ds]} train}}" for ds in sets) + " \\\\",
              "".join(f"\\cmidrule(lr){{{2 + i * n}-{1 + (i + 1) * n}}}" for i in range(len(sets))),
@@ -2157,15 +2388,16 @@ def main() -> None:
     d = Data()
     setups_tex, splits = table_setups()
     cost = cost_facts()
+    peak = peak_vram(cost)
     tables = {
         "tab_setups": setups_tex,
         "tab_main": table_main(d),
         "tab_models": table_models(d),
         "tab_federated": table_federated(d),
         "tab_robust": table_robust(d),
-        "tab_cost": table_cost_totals(cost),
+        "tab_cost": table_cost_totals(cost, peak),
         "tab_cost_rounds": table_cost(cost),
-        "tab_ablation": table_ablation(d),
+        "tab_ablation": table_ablation_main(d),
         "tab_ablation_earlier": table_ablation(d, ABLATION[1:]),
         "tab_rounds": table_rounds(d),
         "tab_schedules": table_schedules(d),
@@ -2183,7 +2415,7 @@ def main() -> None:
     form = form_facts(d)
     per_client = client_stats()
     tables["tab_clients"] = table_clients(per_client)
-    tables["tab_clients_main"] = table_clients_main(per_client)
+    tables["tab_clients_main"] = table_clients_main(per_client, d)
     tables["tab_labels"] = table_labels()
     causes = cause_counts(d)
     tables["tab_causes"] = table_causes(causes)
@@ -2193,7 +2425,8 @@ def main() -> None:
     GEN.mkdir(exist_ok=True)
     for name, text in tables.items():
         (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")
-    facts = {**all_facts(d, splits, cost), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **em_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client), **cause_facts(causes), **agreement_facts(agree), **seed_facts(d), **filter_facts(filt)}
+    cost_curve(d, cost)
+    facts = {**all_facts(d, splits, cost), **peak_facts(peak), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **em_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client), **cause_facts(causes), **agreement_facts(agree), **seed_facts(d), **filter_facts(filt)}
     tex, md = macros(d, facts)
     (GEN / "numbers.tex").write_text(tex, encoding="utf-8")
     (GEN / "numbers.md").write_text(md, encoding="utf-8")

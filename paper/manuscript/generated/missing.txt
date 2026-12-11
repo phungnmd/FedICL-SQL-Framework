@@ -1,4 +1,35 @@
 # Rows the tables need that are not committed (written by tools/paper_numbers.py)
 # table | set | model | line (ARMS name) | round or epoch
 
-Table 4, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | pooled | round 4
+Table 2, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | centralk2 | round 4
+
+Table 2, Spider test | Spider test | Qwen2.5-Coder-1.5B | centralk2 | round 4
+Table 2, Spider test | Spider test | Qwen2.5-Coder-1.5B | fedprox | round 4
+Table 2, Spider test | Spider test | Qwen2.5-Coder-1.5B | local1 | round 3
+Table 2, Spider test | Spider test | Qwen2.5-Coder-1.5B | local2 | round 3
+Table 2, Spider test | Spider test | Qwen2.5-Coder-1.5B | local3 | round 3
+Table 2, Spider test | Spider test | Qwen2.5-Coder-1.5B | local4 | round 3
+Table 2, Spider test | Spider test | Qwen2.5-Coder-1.5B | local5 | round 3
+
+Table 4 | BIRD dev | Qwen2.5-Coder-1.5B | fedavg_a05k10part5 | round 4
+Table 4 | BIRD dev | Qwen2.5-Coder-1.5B | fedavg_a05k20 | round 4
+Table 4 | BIRD dev | Qwen2.5-Coder-1.5B | k2_a05k10part5 | round 4
+Table 4 | BIRD dev | Qwen2.5-Coder-1.5B | k2_a05k20 | round 4
+
+Table 5, Spider test | Spider test | Qwen2.5-Coder-1.5B | local1 | round 3
+Table 5, Spider test | Spider test | Qwen2.5-Coder-1.5B | local2 | round 3
+Table 5, Spider test | Spider test | Qwen2.5-Coder-1.5B | local3 | round 3
+Table 5, Spider test | Spider test | Qwen2.5-Coder-1.5B | local4 | round 3
+Table 5, Spider test | Spider test | Qwen2.5-Coder-1.5B | local5 | round 3
+
+Table 8, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | localk21 | round 4
+Table 8, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | localk22 | round 4
+Table 8, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | localk23 | round 4
+Table 8, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | localk24 | round 4
+Table 8, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | localk25 | round 4
+Table 8, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | pooled | round 4
+
+Table S5, Spider test | Spider test | Qwen2.5-Coder-1.5B | fedprox | round 4
+
+text | BIRD dev | Qwen2.5-Coder-1.5B | centralk2 | round 4
+text | Spider test | Qwen2.5-Coder-1.5B | centralk2 | round 4

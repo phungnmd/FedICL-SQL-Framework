@@ -1,22 +1,35 @@
 %% Written by tools/paper_numbers.py. Do not edit.
 \setlength{\tabcolsep}{3.5pt}%
-\begin{tabular}{@{}lrrrr@{}}
+\begin{tabular}{@{}lrrrrrr@{}}
 \toprule
- & \multicolumn{2}{c}{BIRD dev} & \multicolumn{2}{c}{Spider test} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}
- & EX & $\Delta$ & EX & $\Delta$ \\
+ & \multicolumn{3}{c}{BIRD dev} & \multicolumn{3}{c}{Spider test} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & EX & $\Delta$ & Exec.\ errors & EX & $\Delta$ & Exec.\ errors \\
 \midrule
-FedAvg SFT, 2 rounds & 42.70 &  & 74.10 &  \\
+FedAvg SFT, 2 rounds & 42.70 &  & 286 & 74.10 &  & 183 \\
 \addlinespace
-\multicolumn{5}{@{}l}{\textit{4 rounds}} \\
-\method & 48.76 &  & 78.20 &  \\
-FedAvg SFT & 42.57 & $-$6.19 & 74.71 & $-$3.49 \\
-FedAvg SFT, preference-round settings & 43.09 & $-$5.67 & 75.08 & $-$3.12 \\
-FedDPO & 45.50 & $-$3.26 & 73.31 & $-$4.89 \\
-Fixed pairs and reference & 46.15 & $-$2.61 & 78.02 & $-$0.18 \\
-No NLL term & 48.11 & $-$0.65 & 76.85 & $-$1.35 \\
-No preference term & 45.24 & $-$3.52 & 76.94 & $-$1.26 \\
-Preference rounds at one site & \pending & \pending & 78.95 & +0.75 \\
-No warm-up rounds & 45.70 & $-$3.06 & 78.02 & $-$0.18 \\
+\multicolumn{7}{@{}l}{\textit{Execution feedback and preference term}} \\
+FedAvg SFT, preference-round settings & 43.09 &  & 228 & 75.08 &  & 175 \\
+No preference term & 45.24 & +2.15 & 228 & 76.94 & +1.86 & 126 \\
+\method & 48.76 & +3.52 & 128 & 78.20 & +1.26 & 84 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Preference construction}} \\
+\method & 48.76 &  & 128 & 78.20 &  & 84 \\
+FedDPO & 45.50 & $-$3.26 & 139 & 73.31 & $-$4.89 & 163 \\
+Fixed pairs and reference & 46.15 & $-$2.61 & 91 & 78.02 & $-$0.18 & 97 \\
+No NLL term & 48.11 & $-$0.65 & 141 & 76.85 & $-$1.35 & 116 \\
+No warm-up rounds & 45.70 & $-$3.06 & 160 & 78.02 & $-$0.18 & 69 \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Federated aggregation}} \\
+FedAvg SFT & 42.57 &  & 268 & 74.71 &  & 173 \\
+Centralized SFT & 43.29 & +0.72 & 209 & 75.03 & +0.32 & 159 \\
+\method & 48.76 &  & 128 & 78.20 &  & 84 \\
+Preference rounds at one site & \pending & \pending & \pending & 78.95 & +0.75 & 79 \\
+Preference rounds at each client alone & \pending & \pending & \pending &  &  &  \\
+\addlinespace
+\multicolumn{7}{@{}l}{\textit{Aggregation weights, 3 rounds}} \\
+Number of preference pairs (\method) & 46.22 &  & 102 & 77.46 &  & 99 \\
+Number of local questions & 46.22 & +0.00 & 105 & 77.78 & +0.32 & 99 \\
+Equal weights & 46.02 & $-$0.20 & 112 & 76.94 & $-$0.52 & 106 \\
 \bottomrule
 \end{tabular}

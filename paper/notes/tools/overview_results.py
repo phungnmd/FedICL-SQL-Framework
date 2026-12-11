@@ -146,8 +146,10 @@ for _s in ("iid", "a05", "a05k10"):
         ARMS[f"fedavg_ddl_rows_{_s}_r{_r}"] = (f"fedavg_{_s}", _r)
     ARMS[f"fedpref_sftr2_p2_dpo_ddl_rows_{_s}_r1"] = (f"k2_{_s}", 3)
     ARMS[f"fedpref_sftr2_p2_dpo_ddl_rows_{_s}_r2"] = (f"k2_{_s}", 4)
-# the BIRD line on the same three partitions of BIRD train (owner, 2026-11-29)
-for _s in ("iid", "a05", "a05k10"):
+# the BIRD line on the same three partitions of BIRD train (owner, 2026-11-29), on the alpha 0.5
+# partition with 20 clients, and on the 10-client partition with 5 clients drawn in each round
+# (part5; owner, 2026-12-11)
+for _s in ("iid", "a05", "a05k10", "a05k20", "a05k10part5"):
     for _r in (1, 2, 3, 4):
         ARMS[f"fedavg_bird_ddl_{_s}_r{_r}"] = (f"fedavg_{_s}", _r)
     ARMS[f"fedpref_bird_sftr2_p2_dpo_ddl_{_s}_r1"] = (f"k2_{_s}", 3)
@@ -155,6 +157,17 @@ for _s in ("iid", "a05", "a05k10"):
 # FedProx SFT on the BIRD clients of the main split, mu 0.01 (owner, 2026-11-30)
 for _r in (1, 2, 3, 4):
     ARMS[f"fedprox_bird_ddl_a01_r{_r}"] = ("fedprox", _r)
+# FedProx SFT and local SFT of each client on the Spider clients of the main split (owner, 2026-12-11)
+for _r in (1, 2, 3, 4):
+    ARMS[f"fedprox_ddl_rows_a01_r{_r}"] = ("fedprox", _r)
+for _c in range(1, 6):
+    for _e in (1, 2, 3):
+        ARMS[f"local_c{_c}_ddl_rows_a01_e{_e}"] = (f"local{_c}", _e)
+# the method at one site: centralized SFT epoch 2, then the two DPO + NLL rounds on the pooled data
+# (owner, 2026-12-11); counted as the rounds of the federated line it stands beside
+for _r in (1, 2):
+    ARMS[f"fedpref_central_e2_p2_dpo_ddl_rows_r{_r}"] = ("centralk2", 2 + _r)
+    ARMS[f"fedpref_bird_central_e2_p2_dpo_ddl_r{_r}"] = ("centralk2", 2 + _r)
 # prompt B, kept in the notes only; zs_dsc13b: DeepSeek with a tokenizer that dropped
 # every space and newline (fixed in code 58cd89f7), not a result
 SKIP = {"zs_ddl_values", "zs_dsc13b_ddl_rows"}
@@ -426,7 +439,7 @@ def build() -> dict:
                 if t:
                     tests.append(t)
     order = {k: i for i, k in enumerate(["base", "fedavg", "k0", "k0gold", "k0goldnll", "k0fixed", "k1", "k2", "k3", "k4", "k6", "pooled", "fixed", "feddpo", "nonll", "rft",
-                                          "nearest", "goldchosen", "wrfirst", "strict", "strictd", "reaggq", "reagge", "central"])}
+                                          "nearest", "goldchosen", "wrfirst", "strict", "strictd", "reaggq", "reagge", "central", "centralk2"])}
     runs.sort(key=lambda x: (x["ds"], x["model"], order.get(x["line"], 99), x["r"], x["seed"]))
     return {"runs": runs, "tests": tests}
 
