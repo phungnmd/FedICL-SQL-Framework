@@ -4,6 +4,44 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 13:00: pilot with one database per client queued (owner); what the warm-up rests on
+
+- Owner's two questions: what happens with one database per client,
+  and whether the method needs its FedAvg SFT warm-up. What the notes
+  hold on the warm-up, at 5 clients and equal total rounds: BIRD dev
+  45.31 against 46.22 at 3 rounds (p 0.42), 45.70 against 48.76 at 4
+  rounds (p 0.0021; one seed without warm-up); Spider test 78.02
+  against 78.20; test-suite accuracy on the three Spider sets 3.20 to
+  5.11 higher with warm-up. Nothing measured at more than 5 clients.
+  One warm-up round is read to 2 rounds only; three are not run on
+  BIRD.
+- A prediction, computed here from the cosines of Table 6 (norm of the
+  average over the norm of a client update, equal weights and equal
+  norms assumed, sqrt((1 + (N - 1) c) / N)): FedAvg SFT (c 0.01) 0.46,
+  0.33, 0.25, 0.16 at 5, 10, 20, 69 clients; the first preference
+  round (c 0.31) 0.67, 0.62, 0.59, 0.57. Measured at 10 clients: 0.40
+  (FedAvg SFT round 4) and 0.78 (first preference round). The second
+  preference round has cosine 0.05. Not a result: the pilot tests it.
+- Queued before the 20-client line (`fedicl-sql` `b87161b9` to
+  `6b8de6b3`, pushed; 16 tasks, about 18 h, estimate): split `iid/k69`
+  (the IID rule of the builder with 69 clients gives one database
+  each; 6 to 474 questions a client), `bird_iid69_sft` rounds 1 and 2,
+  `bird_iid69_k2/round_1`, `bird_iid69_k0/round_1`, each on BIRD dev.
+  Arms `fedavg_bird_ddl_iid69_r{1,2}_vllm_inproc`,
+  `fedpref_bird_sftr2_p2_dpo_ddl_iid69_r1_vllm_inproc`,
+  `fedpref_bird_base_p2_dpo_ddl_iid69_r1_vllm_inproc`.
+- Two fixes found for it: a preference client with a single optimizer
+  update (16 pairs or fewer) spent it in warm-up at learning rate 0
+  and returned its start (`63fbf241`; no committed client record has
+  2 updates or fewer, so no result changes); the vLLM working file
+  name listed every client and passed 260 characters at 69 clients
+  (`1f68fdfe`). A client with no pair is skipped and the average runs
+  over the trained ones (test added).
+- Checked here before the push: both diffs, the order of the lines in
+  the parsed queue, the full suite (724 passed, 4 skipped). Not
+  checked: free space on drive D (about 21 GB for the pilot,
+  estimate), host RAM at the aggregation of 69 adapters.
+
 ## 2026-12-11, 12:00: the method at one site from the start queued; the queue ordered by signal (owner)
 
 - Owner: the pooled lines start from the federated warm-up, so "level

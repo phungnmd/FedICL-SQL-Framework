@@ -2,9 +2,9 @@
 
 ## Status
 
-Read 2026-12-11, 12:00. One worker runs `bird_pooled_k2/round_2` (ends
-near 17:30, estimate). Seven lines stand behind it (`fedicl-sql`
-`06b27b11`, pushed), ordered by how early their signal is needed for
+Read 2026-12-11, 13:00. One worker runs `bird_pooled_k2/round_2` (ends
+near 17:30, estimate). Eight lines stand behind it (`fedicl-sql`
+`6b8de6b3`, pushed), ordered by how early their signal is needed for
 the direction of the paper (owner, 2026-12-11): what the federation
 costs the whole method, then what it costs with fewer or more clients,
 then the rows that only complete a table. The worker takes them after
@@ -17,8 +17,8 @@ once; with two workers the lines run about two at a time.
 This row pools the preference rounds only, from the federated warm-up;
 the method trained at one site from the start is rows 66 and 67 below.
 
-Queued, in file order (hours are estimates on one card; about 100 h in
-all, about 50 h on two cards):
+Queued, in file order (hours are estimates on one card; about 118 h in
+all, about 60 h on two cards):
 
 | # | Tasks | Signal, and the row of the paper (`OUTLINE.md`, section 6) | RQ | About |
 |---|---|---|---|---|
@@ -26,6 +26,7 @@ all, about 50 h on two cards):
 | 66 | `central_k2/*`: centralized SFT epoch 2 on Spider, then the two preference rounds pooled; each on Spider test | how far the federated method is from the method at one site; R17, Table 2 | RQ1 | 6 h |
 | 63 | `bird_a05k10part5_sft/*`, `bird_a05k10part5_k2/*`: the 10 clients of alpha 0.5 on BIRD, 5 drawn a round; FedAvg SFT 4 rounds and the method | what is lost when half of the clients join a round; R14, Table 4 | RQ2 | 13.5 h |
 | 67 | `bird_central_k2/*`: the same as row 66 on BIRD, each round on BIRD dev | as row 66, on the main dataset; R17, Table 2 | RQ1 | 14 h |
+| 68 | Pilot, one database per client (69 clients of BIRD train, split `iid/k69`): `bird_iid69_sft/*` (FedAvg SFT rounds 1 and 2), `bird_iid69_k2/*` (one preference round from that round 2), `bird_iid69_k0/*` (one preference round from the base model); each on BIRD dev | how far FedAvg SFT falls with 69 clients, how much a preference round takes back, and whether the warm-up still pays there; no row of the paper yet | RQ2 | 18 h |
 | 65 | `bird_a05k20_sft/*`, `bird_a05k20_k2/*`: alpha 0.5 with 20 clients on BIRD; FedAvg SFT 4 rounds and the method | whether the loss grows with the number of clients (10 clients: 2.48 below 5); R16, Table 4 | RQ2 | 24 h |
 | 64 | `bird_local_k2/*`: each BIRD client alone, two preference rounds from its local SFT epoch 2, both rounds on BIRD dev | R15: row without aggregation, Table 8 | RQ4 | 18 h |
 | 61 | `prox/*`: FedProx SFT (mu 0.01) on the Spider clients, 4 rounds, each on Spider test | R12: FedProx SFT row of the Spider block, Table 2 | RQ1 | 9.5 h |
@@ -38,6 +39,7 @@ federated setting; `LAB_LOG.md`, 2026-12-11, 11:40):
 |---|---|---|
 | rows 66, 67 against the method (78.20 Spider test, 48.76 BIRD dev) | the loss is in the federated warm-up (the pooled preference rounds from the same warm-up are level): look at the SFT rounds, not at the average of the preference rounds | the federation costs the method nothing at 5 clients; no component can show a gain there |
 | row 63 against `bird_a05k10` (41.46, 46.74) | partial participation is where a part can show a gain (selection of clients, local work) | the method is robust to it; stated as a result |
+| row 68: `bird_iid69_sft` rounds 1, 2 against 5 clients (38.85, 42.70); `bird_iid69_k2/round_1` against 46.22; `bird_iid69_k0/round_1` against `bird_iid69_sft/round_1` (5 clients: 41.85 against 38.85) | FedAvg SFT falls far and the preference round takes much of it back, or the round without warm-up is level with the round after it: the warm-up becomes a setting that depends on the number of clients, and the gain over FedAvg SFT grows with the clients | both fall alike: one database per client needs more rounds; the row stays in the notes |
 | row 65 against 5 and 10 clients (FedAvg SFT 44.65, 41.46; the method 49.22, 46.74) | the loss grows with the clients: aggregation or local work at many clients is the direction | the loss at 10 clients does not grow |
 
 RQ3 needs no run: upload bytes, GPU time, labeling time and peak VRAM
@@ -58,6 +60,14 @@ What to know about the new lines (`LAB_LOG.md`, 2026-12-11):
   hold 2 to 5 databases and 180 to 940 questions.
 - `bird_local_k2` starts from each client's local SFT, not from the
   federated warm-up.
+- The pilot of 69 clients: clients hold 6 to 474 questions (8 clients
+  under 50, one under 16). Each round keeps 69 client adapters, about
+  5.2 GB under `artifacts/` on drive D, about 21 GB for its four
+  rounds; about 10 to 11 GB of host RAM at the aggregation (estimates).
+  Two fixes came with it (`63fbf241`, `1f68fdfe`): a preference client
+  with one update trained at learning rate 0, and the name of the vLLM
+  working file passed the path limit of Windows at 69 clients; neither
+  changes a line of 20 clients or fewer.
 - Peak reserved VRAM expected as the measured lines they copy (18.90 to
   19.87 GiB); none of the new lines has run. A failing task stops its
   worker: send back the `STOP queue` line.
