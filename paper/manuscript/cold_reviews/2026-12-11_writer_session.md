@@ -47,3 +47,4 @@ New writer session, thread `01a2650d-94e3-74a2-bce0-4207f9ff9804`.
 |---|---|---|---|
 | Whole paper, section by section against LESFT, FedCO, FedCCM | `2026-12-11_voice_pass_prompt.md` | `2026-12-11_voice_pass_report.md` | Sections 1 to 5 and abstract rewritten paragraph by paragraph; citations and macros unchanged; 20 pages |
 | Three fixes (Local SFT name in 4.7.3, "measured" twice) | `2026-12-11_voice_pass_fix_prompt.md` | `2026-12-11_voice_pass_fix_report.md` | done |
+| Second rewrite from the section-by-section read (five changes; Table 7 on one Delta convention; research problem "across") | `2026-12-11_rewrite2_prompt.md` | `2026-12-11_rewrite2_report.md`, outline for the owner `2026-12-11_rewrite2_summary.md` | 21 pages; diff checked against CLAIMS (A5 limit kept) and the PDF signs; B5 and B10 now state the 0.18 Spider gains |

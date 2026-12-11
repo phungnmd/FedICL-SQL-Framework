@@ -608,10 +608,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{fedavg}{4}{base}{0}` | 279 | Table 2, BIRD dev |
 | `\tsgain{bird}{fedavg}{4}{base}{0}` | -12.25 | Table 2, BIRD dev |
 | `\tsgap{bird}{fedavg}{4}{base}{0}` | 12.25 | Table 2, BIRD dev |
-| `\gain{bird}{fedavg}{4}{central}{3}` | +0.72 | Table 2, BIRD dev; Table 7, BIRD dev |
-| `\gap{bird}{fedavg}{4}{central}{3}` | 0.72 | Table 2, BIRD dev; Table 7, BIRD dev |
-| `\nfix{bird}{fedavg}{4}{central}{3}` | 110 | Table 2, BIRD dev; Table 7, BIRD dev |
-| `\nbrk{bird}{fedavg}{4}{central}{3}` | 99 | Table 2, BIRD dev; Table 7, BIRD dev |
+| `\gain{bird}{fedavg}{4}{central}{3}` | +0.72 | Table 2, BIRD dev |
+| `\gap{bird}{fedavg}{4}{central}{3}` | 0.72 | Table 2, BIRD dev |
+| `\nfix{bird}{fedavg}{4}{central}{3}` | 110 | Table 2, BIRD dev |
+| `\nbrk{bird}{fedavg}{4}{central}{3}` | 99 | Table 2, BIRD dev |
 | `\gain{bird}{fedavg}{4}{fedavgp}{4}` | +0.52 | text |
 | `\gap{bird}{fedavg}{4}{fedavgp}{4}` | 0.52 | text |
 | `\nfix{bird}{fedavg}{4}{fedavgp}{4}` | 57 | text |
@@ -662,12 +662,6 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{bird}{fedavg_iid}{4}{k2_iid}{4}` | 5.87 | Table 4 |
 | `\nfix{bird}{fedavg_iid}{4}{k2_iid}{4}` | 160 | Table 4 |
 | `\nbrk{bird}{fedavg_iid}{4}{k2_iid}{4}` | 70 | Table 4 |
-| `\gain{bird}{fedavgp}{4}{rft}{4}` | +2.15 | Table 7, BIRD dev |
-| `\gap{bird}{fedavgp}{4}{rft}{4}` | 2.15 | Table 7, BIRD dev |
-| `\nfix{bird}{fedavgp}{4}{rft}{4}` | 93 | Table 7, BIRD dev |
-| `\nbrk{bird}{fedavgp}{4}{rft}{4}` | 60 | Table 7, BIRD dev |
-| `\tsgain{bird}{fedavgp}{4}{rft}{4}` | +1.37 | Table 7, BIRD dev |
-| `\tsgap{bird}{fedavgp}{4}{rft}{4}` | 1.37 | Table 7, BIRD dev |
 | `\gain{bird}{feddpo}{3}{feddpo}{4}` | +0.52 | text |
 | `\gap{bird}{feddpo}{3}{feddpo}{4}` | 0.52 | text |
 | `\nfix{bird}{feddpo}{3}{feddpo}{4}` | 64 | text |
@@ -736,6 +730,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{bird}{k2}{3}{rft}{3}` | 115 | Table 4, BIRD dev |
 | `\tsgain{bird}{k2}{3}{rft}{3}` | -1.70 | Table 4, BIRD dev |
 | `\tsgap{bird}{k2}{3}{rft}{3}` | 1.70 | Table 4, BIRD dev |
+| `\gain{bird}{k2}{4}{fedavgp}{4}` | -5.67 | Table 7, BIRD dev |
+| `\gap{bird}{k2}{4}{fedavgp}{4}` | 5.67 | Table 7, BIRD dev |
+| `\nfix{bird}{k2}{4}{fedavgp}{4}` | 62 | Table 7, BIRD dev |
+| `\nbrk{bird}{k2}{4}{fedavgp}{4}` | 149 | Table 7, BIRD dev |
+| `\tsgain{bird}{k2}{4}{fedavgp}{4}` | -4.76 | Table 7, BIRD dev |
+| `\tsgap{bird}{k2}{4}{fedavgp}{4}` | 4.76 | Table 7, BIRD dev |
 | `\gain{bird}{k2}{4}{feddpo}{4}` | -3.26 | Table 7, BIRD dev; Table S5, BIRD dev |
 | `\gap{bird}{k2}{4}{feddpo}{4}` | 3.26 | Table 7, BIRD dev; Table S5, BIRD dev |
 | `\nfix{bird}{k2}{4}{feddpo}{4}` | 59 | Table 7, BIRD dev; Table S5, BIRD dev |
@@ -762,12 +762,18 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{bird}{k2}{4}{pooled}{4}` | 0.65 | Table 7, BIRD dev |
 | `\nfix{bird}{k2}{4}{pooled}{4}` | 101 | Table 7, BIRD dev |
 | `\nbrk{bird}{k2}{4}{pooled}{4}` | 111 | Table 7, BIRD dev |
-| `\gain{bird}{rft}{4}{k2}{4}` | +3.52 | Table 7, BIRD dev; text |
-| `\gap{bird}{rft}{4}{k2}{4}` | 3.52 | Table 7, BIRD dev; text |
-| `\nfix{bird}{rft}{4}{k2}{4}` | 114 | Table 7, BIRD dev; text |
-| `\nbrk{bird}{rft}{4}{k2}{4}` | 60 | Table 7, BIRD dev; text |
-| `\tsgain{bird}{rft}{4}{k2}{4}` | +3.39 | Table 7, BIRD dev; text |
-| `\tsgap{bird}{rft}{4}{k2}{4}` | 3.39 | Table 7, BIRD dev; text |
+| `\gain{bird}{k2}{4}{rft}{4}` | -3.52 | Table 7, BIRD dev |
+| `\gap{bird}{k2}{4}{rft}{4}` | 3.52 | Table 7, BIRD dev |
+| `\nfix{bird}{k2}{4}{rft}{4}` | 60 | Table 7, BIRD dev |
+| `\nbrk{bird}{k2}{4}{rft}{4}` | 114 | Table 7, BIRD dev |
+| `\tsgain{bird}{k2}{4}{rft}{4}` | -3.39 | Table 7, BIRD dev |
+| `\tsgap{bird}{k2}{4}{rft}{4}` | 3.39 | Table 7, BIRD dev |
+| `\gain{bird}{rft}{4}{k2}{4}` | +3.52 | text |
+| `\gap{bird}{rft}{4}{k2}{4}` | 3.52 | text |
+| `\nfix{bird}{rft}{4}{k2}{4}` | 114 | text |
+| `\nbrk{bird}{rft}{4}{k2}{4}` | 60 | text |
+| `\tsgain{bird}{rft}{4}{k2}{4}` | +3.39 | text |
+| `\tsgap{bird}{rft}{4}{k2}{4}` | 3.39 | text |
 | `\gain[qwen15:s1]{bird}{fedavg}{4}{k2}{4}` | +4.18 | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
 | `\gap[qwen15:s1]{bird}{fedavg}{4}{k2}{4}` | 4.18 | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
 | `\nfix[qwen15:s1]{bird}{fedavg}{4}{k2}{4}` | 136 | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
@@ -848,12 +854,12 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{fedavg}{4}{base}{0}` | 235 | Table 2, Spider test |
 | `\tsgain{spider}{fedavg}{4}{base}{0}` | -8.34 | Table 2, Spider test |
 | `\tsgap{spider}{fedavg}{4}{base}{0}` | 8.34 | Table 2, Spider test |
-| `\gain{spider}{fedavg}{4}{central}{3}` | +0.32 | Table 2, Spider test; Table 7, Spider test |
-| `\gap{spider}{fedavg}{4}{central}{3}` | 0.32 | Table 2, Spider test; Table 7, Spider test |
-| `\nfix{spider}{fedavg}{4}{central}{3}` | 113 | Table 2, Spider test; Table 7, Spider test |
-| `\nbrk{spider}{fedavg}{4}{central}{3}` | 106 | Table 2, Spider test; Table 7, Spider test |
-| `\tsgain{spider}{fedavg}{4}{central}{3}` | +1.02 | Table 2, Spider test; Table 7, Spider test |
-| `\tsgap{spider}{fedavg}{4}{central}{3}` | 1.02 | Table 2, Spider test; Table 7, Spider test |
+| `\gain{spider}{fedavg}{4}{central}{3}` | +0.32 | Table 2, Spider test |
+| `\gap{spider}{fedavg}{4}{central}{3}` | 0.32 | Table 2, Spider test |
+| `\nfix{spider}{fedavg}{4}{central}{3}` | 113 | Table 2, Spider test |
+| `\nbrk{spider}{fedavg}{4}{central}{3}` | 106 | Table 2, Spider test |
+| `\tsgain{spider}{fedavg}{4}{central}{3}` | +1.02 | Table 2, Spider test |
+| `\tsgap{spider}{fedavg}{4}{central}{3}` | 1.02 | Table 2, Spider test |
 | `\gain{spider}{fedavg}{4}{fedavgp}{4}` | +0.37 | text |
 | `\gap{spider}{fedavg}{4}{fedavgp}{4}` | 0.37 | text |
 | `\nfix{spider}{fedavg}{4}{fedavgp}{4}` | 66 | text |
@@ -888,10 +894,6 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{fedavg}{5}{k2}{4}` | 73 | Table S4, Spider test; text |
 | `\tsgain{spider}{fedavg}{5}{k2}{4}` | +2.70 | Table S4, Spider test; text |
 | `\tsgap{spider}{fedavg}{5}{k2}{4}` | 2.70 | Table S4, Spider test; text |
-| `\gain{spider}{fedavgp}{4}{rft}{4}` | +1.86 | Table 7, Spider test |
-| `\gap{spider}{fedavgp}{4}{rft}{4}` | 1.86 | Table 7, Spider test |
-| `\nfix{spider}{fedavgp}{4}{rft}{4}` | 109 | Table 7, Spider test |
-| `\nbrk{spider}{fedavgp}{4}{rft}{4}` | 69 | Table 7, Spider test |
 | `\gain{spider}{feddpo}{4}{fixed}{4}` | +4.71 | text |
 | `\gap{spider}{feddpo}{4}{fixed}{4}` | 4.71 | text |
 | `\nfix{spider}{feddpo}{4}{fixed}{4}` | 154 | text |
@@ -936,6 +938,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{spider}{k2}{3}{rft}{3}` | 1.59 | Table 4, Spider test |
 | `\nfix{spider}{k2}{3}{rft}{3}` | 76 | Table 4, Spider test |
 | `\nbrk{spider}{k2}{3}{rft}{3}` | 110 | Table 4, Spider test |
+| `\gain{spider}{k2}{4}{fedavgp}{4}` | -3.12 | Table 7, Spider test |
+| `\gap{spider}{k2}{4}{fedavgp}{4}` | 3.12 | Table 7, Spider test |
+| `\nfix{spider}{k2}{4}{fedavgp}{4}` | 74 | Table 7, Spider test |
+| `\nbrk{spider}{k2}{4}{fedavgp}{4}` | 141 | Table 7, Spider test |
 | `\gain{spider}{k2}{4}{feddpo}{4}` | -4.89 | Table 7, Spider test; Table S5, Spider test |
 | `\gap{spider}{k2}{4}{feddpo}{4}` | 4.89 | Table 7, Spider test; Table S5, Spider test |
 | `\nfix{spider}{k2}{4}{feddpo}{4}` | 61 | Table 7, Spider test; Table S5, Spider test |
@@ -964,10 +970,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\nbrk{spider}{k2}{4}{pooled}{4}` | 81 | Table 7, Spider test |
 | `\tsgain{spider}{k2}{4}{pooled}{4}` | +0.37 | Table 7, Spider test |
 | `\tsgap{spider}{k2}{4}{pooled}{4}` | 0.37 | Table 7, Spider test |
-| `\gain{spider}{rft}{4}{k2}{4}` | +1.26 | Table 7, Spider test |
-| `\gap{spider}{rft}{4}{k2}{4}` | 1.26 | Table 7, Spider test |
-| `\nfix{spider}{rft}{4}{k2}{4}` | 94 | Table 7, Spider test |
-| `\nbrk{spider}{rft}{4}{k2}{4}` | 67 | Table 7, Spider test |
+| `\gain{spider}{k2}{4}{rft}{4}` | -1.26 | Table 7, Spider test |
+| `\gap{spider}{k2}{4}{rft}{4}` | 1.26 | Table 7, Spider test |
+| `\nfix{spider}{k2}{4}{rft}{4}` | 67 | Table 7, Spider test |
+| `\nbrk{spider}{k2}{4}{rft}{4}` | 94 | Table 7, Spider test |
 | `\gain{spiderdev}{fedavg}{4}{k2}{4}` | +2.51 | Table 3, Spider dev |
 | `\gap{spiderdev}{fedavg}{4}{k2}{4}` | 2.51 | Table 3, Spider dev |
 | `\nfix{spiderdev}{fedavg}{4}{k2}{4}` | 72 | Table 3, Spider dev |
@@ -1020,7 +1026,6 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{fedavg_a05}{4}{k2_a05}{4}` | 141 | 71 | 1.7e-6 |  |  |  |  |
 | `{bird}{fedavg_a05k10}{4}{k2_a05k10}{4}` | 159 | 78 | 1.6e-7 |  |  |  |  |
 | `{bird}{fedavg_iid}{4}{k2_iid}{4}` | 160 | 70 | 2.8e-9 |  |  |  |  |
-| `{bird}{fedavgp}{4}{rft}{4}` | 93 | 60 | 0.0095 | 92 | 71 | 0.12 |  |
 | `{bird}{feddpo}{3}{feddpo}{4}` | 64 | 56 | 0.52 | 49 | 69 | 0.08 |  |
 | `{bird}{feddpo}{4}{fixed}{4}` | 83 | 73 | 0.47 | 95 | 73 | 0.10 |  |
 | `{bird}{feddpo}{4}{nonll}{4}` | 109 | 69 | 0.0033 |  |  |  |  |
@@ -1033,11 +1038,13 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{k2}{3}{reagge}{3}` | 27 | 30 | 0.79 | 27 | 29 | 0.89 |  |
 | `{bird}{k2}{3}{reaggq}{3}` | 10 | 10 | 1.00 | 11 | 7 | 0.48 |  |
 | `{bird}{k2}{3}{rft}{3}` | 87 | 115 | 0.057 | 77 | 103 | 0.062 |  |
+| `{bird}{k2}{4}{fedavgp}{4}` | 62 | 149 | 1.9e-9 | 63 | 136 | 2.5e-7 |  |
 | `{bird}{k2}{4}{feddpo}{4}` | 59 | 109 | 1.4e-4 | 60 | 121 | 6.8e-6 | 2.8e-4 |
 | `{bird}{k2}{4}{fixed}{4}` | 45 | 85 | 5.7e-4 | 43 | 82 | 6.2e-4 |  |
 | `{bird}{k2}{4}{k0}{4}` | 89 | 136 | 0.0021 | 82 | 139 | 1.5e-4 |  |
 | `{bird}{k2}{4}{nonll}{4}` | 55 | 65 | 0.41 |  |  |  |  |
 | `{bird}{k2}{4}{pooled}{4}` | 101 | 111 | 0.54 |  |  |  |  |
+| `{bird}{k2}{4}{rft}{4}` | 60 | 114 | 5.2e-5 | 60 | 112 | 9.0e-5 |  |
 | `{bird}{rft}{4}{k2}{4}` | 114 | 60 | 5.2e-5 | 112 | 60 | 9.0e-5 |  |
 | `[qwen15:s1]{bird}{fedavg}{4}{k2}{4}` | 136 | 72 | 1.1e-5 |  |  |  | 4.3e-5 |
 | `[qwen15:s2]{bird}{fedavg}{4}{k2}{4}` | 151 | 79 | 2.4e-6 |  |  |  | 1.2e-5 |
@@ -1061,7 +1068,6 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{spider}{fedavg}{4}{k2}{4}` | 150 | 75 | 6.4e-7 | 121 | 77 | 0.0022 | 3.9e-6 |
 | `{spider}{fedavg}{4}{k3}{4}` | 146 | 76 | 3.0e-6 | 134 | 85 | 0.0011 |  |
 | `{spider}{fedavg}{5}{k2}{4}` | 165 | 73 | 2.3e-9 | 140 | 82 | 1.2e-4 |  |
-| `{spider}{fedavgp}{4}{rft}{4}` | 109 | 69 | 0.0033 |  |  |  |  |
 | `{spider}{feddpo}{4}{fixed}{4}` | 154 | 53 | 1.3e-12 | 154 | 55 | 4.8e-12 |  |
 | `{spider}{feddpo}{4}{nonll}{4}` | 162 | 86 | 1.6e-6 |  |  |  |  |
 | `{spider}{k0}{3}{k2}{3}` | 119 | 124 | 0.80 | 155 | 121 | 0.047 |  |
@@ -1071,12 +1077,13 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{spider}{k2}{3}{reagge}{3}` | 12 | 23 | 0.09 |  |  |  |  |
 | `{spider}{k2}{3}{reaggq}{3}` | 18 | 11 | 0.26 |  |  |  |  |
 | `{spider}{k2}{3}{rft}{3}` | 76 | 110 | 0.015 |  |  |  |  |
+| `{spider}{k2}{4}{fedavgp}{4}` | 74 | 141 | 5.7e-6 |  |  |  |  |
 | `{spider}{k2}{4}{feddpo}{4}` | 61 | 166 | 2.1e-12 | 57 | 177 | 1.7e-15 | 2.1e-11 |
 | `{spider}{k2}{4}{fixed}{4}` | 54 | 58 | 0.78 | 48 | 69 | 0.064 |  |
 | `{spider}{k2}{4}{k0}{4}` | 116 | 120 | 0.85 | 119 | 152 | 0.052 |  |
 | `{spider}{k2}{4}{nonll}{4}` | 51 | 80 | 0.014 |  |  |  |  |
 | `{spider}{k2}{4}{pooled}{4}` | 97 | 81 | 0.26 | 102 | 94 | 0.62 |  |
-| `{spider}{rft}{4}{k2}{4}` | 94 | 67 | 0.04 |  |  |  |  |
+| `{spider}{k2}{4}{rft}{4}` | 67 | 94 | 0.04 |  |  |  |  |
 | `{spiderdev}{fedavg}{4}{k2}{4}` | 72 | 46 | 0.021 | 72 | 47 | 0.027 |  |
 | `{spiderdev}{k0}{4}{k2}{4}` | 69 | 65 | 0.80 | 95 | 62 | 0.01 |  |
 | `{syn}{fedavg}{4}{k2}{4}` | 86 | 46 | 6.3e-4 | 75 | 37 | 4.2e-4 |  |

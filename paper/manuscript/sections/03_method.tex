@@ -1,10 +1,11 @@
 \section{Methodology}\label{sec:method}
 
 %% P 3.0
-\method{} turns the execution results of sampled queries into supervision
-for a shared Text-to-SQL model. Clients first adapt the model to gold SQL,
-then use their own databases to construct the preferences that guide
-subsequent rounds.
+\method{} uses local databases to supervise a single global model.
+Each client can check queries against the gold result on its own schema.
+By using the current global model as both the source of samples and
+the shared reference, clients learn from its current errors and measure
+changes in preference from the same starting model.
 
 \subsection{Problem Formulation}\label{sec:formulation}
 
@@ -51,18 +52,15 @@ whether the round is a warm-up round or a preference round.
 \subsection{Overall Architecture}\label{sec:overview}
 
 %% P 3.2.1
-The server coordinates both stages of training (Fig.~\ref{fig:overview}).
-Let $\theta^t$ denote the global adapter after round $t$. The server
-broadcasts $\theta^{t-1}$ at the start of the round and aggregates the
-trained adapters at the end. The default schedule has
-\setting{rounds.total} rounds ($T$), beginning with
-\setting{rounds.warmup} supervised warm-up rounds ($T_w$) of
-\setting{sft.epochs} local epoch each. In each subsequent preference round,
-clients use the broadcast model to draw \setting{pref.samples} samples
-per question ($N$). Local execution labels turn those samples into
-\setting{pref.pairs} pairs per qualifying question ($M$). Once the
-database checks are complete, each client with pairs trains its adapter
-on them for \setting{pref.epochs} local epoch.
+In Fig.~\ref{fig:overview}, the server sends the global adapter
+$\theta^{t-1}$ to clients at the start of round $t$. In the first $T_w$
+of $T$ rounds, clients train on gold SQL so the global model can supply
+correct queries for pairing. In a preference round, each client draws
+$N$ samples per question, labels them by local execution, and builds
+$M$ pairs per question with suitable samples. It then uses the pairs to
+train its adapter. The server weights the returned adapters by their
+counts to obtain $\theta^t$. Section~\ref{sec:implementation} gives
+the settings.
 
 \begin{figure}[!t]
   \centering
@@ -76,12 +74,12 @@ on them for \setting{pref.epochs} local epoch.
 \subsection{Federated Model Initialization}\label{sec:warmup}
 
 %% P 3.3.1
-LoRA~\cite{hu2022lora} represents the change to each
-selected linear weight matrix as a scaled product of two trainable low-rank
-factors. The pretrained weights stay frozen, and the adapter collects the
-factors themselves. We construct one initial adapter, $\theta^0$, for all
-clients. We use Kaiming initialization for one factor of each matrix and set
-the other to zero, so the initial product is zero.
+Clients train and exchange only adapters. LoRA~\cite{hu2022lora}
+represents the change to each selected linear weight matrix as a scaled
+product of two trainable low-rank factors while the pretrained weights
+stay frozen. We construct one initial adapter, $\theta^0$, for all
+clients. The initial update is zero, so the first round starts from the
+same pretrained model at every client.
 
 %% P 3.3.2
 A preference pair requires a correct sample, so the first $T_w$ rounds use
@@ -102,13 +100,13 @@ to obtain $\mathcal{L}_k^{\mathrm{SFT}}(\theta)$ in Eq.~\eqref{eq:round-obj}.
 \subsection{Client-Side SQL Generation}\label{sec:sampling}
 
 %% P 3.4.1
-Each preference round draws its training candidates from the current
-global model $\pi_{\theta^{t-1}}$, which combines the pretrained model
-with the broadcast adapter. For every question in $\mathcal{D}_k$, the
-client draws $N$ outputs at temperature \setting{pref.temperature}, with
-a limit of \setting{pref.tokens} new tokens per output. Repeated draws
-remain separate samples, as in Fig.~\ref{fig:idea}. We denote the $i$-th
-sample for prompt $x$ by $y_i$ and collect all draws in the multiset $Y(x)$.
+Sampling from the current global model exposes the candidate queries it
+can produce before the clients update it. For every question in
+$\mathcal{D}_k$, the client draws $N$ outputs from
+$\pi_{\theta^{t-1}}$, which combines the pretrained model with the
+broadcast adapter. Repeated draws remain separate samples, as in
+Fig.~\ref{fig:idea}. We denote the $i$-th sample for prompt $x$ by $y_i$
+and collect all draws in the multiset $Y(x)$.
 \begin{equation}
   Y(x)=\{\!\{y_1,\ldots,y_N\}\!\},\qquad
   y_i\sim\pi_{\theta^{t-1}}(\cdot\mid x),\quad i=1,\ldots,N.
@@ -141,18 +139,13 @@ samples $Y^+(x)$ and the multiset of incorrect samples $Y^-(x)$.
   \label{eq:label-sets}
 \end{equation}
 
-%% P 3.5.3
-Some Spider training databases provide a schema but contain no rows. Since two
-different queries can agree by returning empty results on such a database, we
-exclude questions on those databases from pair construction.
-
 \subsection{Execution-Based Preference Pair Construction}\label{sec:pairs}
 
 %% P 3.6.1
-A client can construct a preference pair for a question when the database
-contains rows and both execution labels occur among its samples. We call these
-qualifying questions and denote their set at client $k$ in round $t$ by
-$\mathcal{Q}_k^t$.
+Pairing requires evidence of both a correct and an incorrect answer to
+the same question. A question qualifies if its database contains rows
+and both execution labels occur among its samples. We denote the set
+of qualifying questions at client $k$ in round $t$ by $\mathcal{Q}_k^t$.
 \begin{equation}
   \mathcal{Q}_k^t=\bigl\{(q,d,y^\star)\in\mathcal{D}_k :
     d\text{ has rows},\ Y^+(x)\ne\varnothing,\ Y^-(x)\ne\varnothing\bigr\}.
@@ -175,22 +168,22 @@ rejected output.
 \end{equation}
 
 %% P 3.6.2
-Clients rebuild pairs from the broadcast model in every preference round,
-so the questions used for training can change with the model. A question
-that supplies no pair contributes to neither loss term in that round and
-can qualify once a later round produces samples with both labels.
+Clients rebuild pairs in each preference round to train on errors the
+current global model still makes. This also lets a question enter
+training when the model first supplies samples with both labels. A
+question with no pair contributes to neither loss term in that round.
 
 \subsection{Local Preference Optimization}\label{sec:objective}
 
 %% P 3.7.1
-DPO~\cite{rafailov2023dpo} compares the
-relative likelihood of the preferred and rejected outputs under the trainable
-model $\pi_\theta$ with their relative likelihood under a reference model
-$\pi_{\mathrm{ref}}$. Each preference round uses that round's broadcast model
-as the shared reference. Each client initializes its trainable
-adapter at $\theta^{t-1}$ and holds $\pi_{\mathrm{ref}}=\pi_{\theta^{t-1}}$
-fixed while training. With a scale $\beta$ and the
-logistic sigmoid $\sigma$, the DPO loss $L_{\mathrm{DPO}}$ for one pair is
+DPO~\cite{rafailov2023dpo} measures how much the trainable model
+$\pi_\theta$ changes the relative likelihood of a preferred and a
+rejected output compared with a reference model $\pi_{\mathrm{ref}}$.
+To measure that change from the model that produced the samples, each
+client initializes its trainable adapter at $\theta^{t-1}$ and keeps
+the common reference $\pi_{\mathrm{ref}}=\pi_{\theta^{t-1}}$ fixed during
+local training. With scale $\beta$ and logistic sigmoid $\sigma$, the
+DPO loss $L_{\mathrm{DPO}}$ for one pair is
 \begin{equation}
   L_{\mathrm{DPO}}(\theta; x,y^+,y^-,\pi_{\mathrm{ref}}) =
   -\log\sigma\left(
@@ -201,24 +194,25 @@ logistic sigmoid $\sigma$, the DPO loss $L_{\mathrm{DPO}}$ for one pair is
   \label{eq:dpo}
 \end{equation}
 
-%% P 3.7.2
-For a pair $(x,y^+,y^-)$, we use a loss $\ell(\theta;x,y^+,y^-)$ that combines
-the DPO loss, which we call the preference term, with an NLL term on the
-correct sample~\cite{tao2024codelutra,pang2024irpo}. The likelihoods in the
-loss score the full outputs,
-with each sequence log-probability summed over its response tokens. A client
-with pairs minimizes their mean loss.
+%% P 3.7.2 3.7.3
+The DPO loss, which we call the preference term, favors the correct
+query over one with an incorrect result or an execution error. This
+loss can decrease even when both outputs become less likely, provided
+the rejected output's likelihood falls by a greater proportion. We
+therefore combine it with an NLL term that directly rewards higher
+likelihood for the correct sample~\cite{tao2024codelutra,pang2024irpo}.
+The loss $\ell(\theta;x,y^+,y^-)$ scores full outputs, summing each
+sequence log-probability over its response tokens. The client minimizes
+the mean loss over its pairs.
 \begin{equation}
   \mathcal{L}_k^t(\theta) = \frac{1}{\lvert\mathcal{P}_k^t\rvert}
     \sum_{(x,y^+,y^-)\in\mathcal{P}_k^t}
     \ell(\theta;x,y^+,y^-).
   \label{eq:client-obj}
 \end{equation}
-The NLL term $L_{\mathrm{NLL}}$ uses $y^+$ as the target in the per-query loss
-of Eq.~\eqref{eq:sft} and normalizes by the length $\lvert y^+\rvert$ of that
-output. Let $\lambda$ be the weight on this term. We set the preference scale
-$\beta$ to \setting{pref.beta} and the NLL weight $\lambda$ to
-\setting{pref.nll}. The pair loss is
+The NLL term $L_{\mathrm{NLL}}$ uses $y^+$ as the target in the per-query
+loss of Eq.~\eqref{eq:sft} and normalizes by its length $\lvert y^+\rvert$.
+With $\lambda$ as the weight on the NLL term, the pair loss is
 \begin{equation}
   \begin{aligned}
     \ell(\theta;x,y^+,y^-) &=
@@ -227,14 +221,6 @@ $\beta$ to \setting{pref.beta} and the NLL weight $\lambda$ to
   \end{aligned}
   \label{eq:loss}
 \end{equation}
-
-%% P 3.7.3
-The two terms use the execution labels in complementary ways. The
-preference term favors a correct output over one with an incorrect result
-or an execution error. The loss of that term can decrease even when
-both outputs become less likely, provided the rejected output's
-likelihood falls by a greater proportion. The NLL term adds a direct
-incentive to increase the likelihood of the correct output.
 
 \subsection{Federated Aggregation of Client Updates}\label{sec:aggregation}
 

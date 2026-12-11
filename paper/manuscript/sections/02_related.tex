@@ -8,15 +8,15 @@ learn from preferences when training data are distributed across clients.
 \subsection{Natural Language to SQL Generation}\label{sec:rel-t2s}
 
 %% P 2.1.1 2.1.2
-Text-to-SQL methods guide the generator through schema representation,
-prompting, or training. RAT-SQL uses relation-aware self-attention
-to encode the question and schema together~\cite{wang2020ratsql}, while
-DIN-SQL breaks generation into prompted stages~\cite{pourreza2023dinsql}.
-Training can also adapt the generator. CodeS continues pretraining on a
-SQL-focused corpus before SFT~\cite{li2024codes}, OmniSQL fine-tunes on
-synthetic and benchmark examples~\cite{li2025omnisql}, and SLM-SQL
-uses an execution reward to adapt small language
-models~\cite{sheng2025slmsql}. These pipelines train using data at one site.
+Text-to-SQL models need to connect each question to its database schema.
+RAT-SQL encodes the two jointly through relation-aware
+self-attention~\cite{wang2020ratsql}, and DIN-SQL breaks generation into
+prompted stages~\cite{pourreza2023dinsql}. Centralized training offers
+another way to adapt the generator. CodeS continues SQL-focused
+pretraining before SFT~\cite{li2024codes}, OmniSQL fine-tunes on synthetic
+and benchmark examples~\cite{li2025omnisql}, and SLM-SQL adapts small
+models with an execution reward~\cite{sheng2025slmsql}. In our setting,
+clients train the shared model with schemas and examples held locally.
 
 \subsection{Execution-Guided Text-to-SQL Learning}\label{sec:rel-exec}
 
@@ -29,47 +29,48 @@ LEVER trains a verifier that uses execution
 results to rerank the generator's samples~\cite{ni2023lever}.
 
 %% P 2.2.2
-Execution can also supply rewards for updating the generator.
-Think2SQL, Arctic-Text2SQL-R1, and Reasoning-SQL compute rewards by executing
-candidates on the training databases and use group relative policy optimization
+Execution can also supply supervision during training. Think2SQL,
+Arctic-Text2SQL-R1, and Reasoning-SQL train centrally on benchmark
+data, executing candidates on the training databases to compute rewards
+for group relative policy optimization
 (GRPO)~\cite{papicchio2025think2sql,yao2026arctic,pourreza2025reasoningsql}.
-These studies train models centrally on benchmark data.
+In \method{}, the result of an execution check tells a client how to
+order two queries for the same question during preference training.
 
 \subsection{Federated Learning for Language Models}\label{sec:rel-fed}
 
 %% P 2.3.1 2.3.2
-Federated methods differ in what clients train and how the server
-aggregates their updates. OpenFedLLM trains and exchanges LoRA adapters, and LESFT
-trains adapters on both sides of a split model~\cite{hu2022lora,ye2024openfedllm,huang2026lesft}.
-FedAvg weights client updates by local dataset size~\cite{mcmahan2017fedavg}.
-FedProx adds a penalty to local training based on the distance from the
-broadcast model~\cite{li2020fedprox}. Dirichlet partitioning varies the
-label mix across clients to simulate departures from independent and
-identically distributed (IID) data~\cite{li2022niidbench}. In image
-classification with such partitions, FedCO addresses label skew in the
-local loss, regularizes feature statistics, and adjusts data-size weights
-using label entropy and agreement with the global model~\cite{wu2026fedco}.
+Federated fine-tuning combines updates learned from different local
+datasets. OpenFedLLM limits the parameters trained and exchanged to
+LoRA adapters, and LESFT trains adapters on both sides of a split
+model~\cite{hu2022lora,ye2024openfedllm,huang2026lesft}. FedAvg weights
+updates by local dataset size~\cite{mcmahan2017fedavg}, and FedProx
+penalizes deviation from the broadcast model~\cite{li2020fedprox}.
+Dirichlet partitioning varies the client label mix to study departures
+from independent and identically distributed (IID)
+data~\cite{li2022niidbench}. In image classification with such partitions,
+FedCO corrects for label skew in the local loss, regularizes feature
+statistics, and adjusts aggregation weights using label entropy and
+agreement with the global model~\cite{wu2026fedco}.
 
 %% P 2.3.3
-In federated Text-to-SQL, Zhang et al.\ train on local gold SQL, with a
-single-domain dataset at each client. Their aggregation rule uses the
-reduction in local training loss to adjust the client
-weights~\cite{zhang2023fl4sp}.
+In federated Text-to-SQL with single-domain datasets at each client,
+Zhang et al.\ train on gold SQL and narrow the gap to centralized
+training in exact match by adjusting aggregation weights using local
+loss reduction~\cite{zhang2023fl4sp}. We use weighted adapter averaging
+and study the effect of changing the supervision at each client.
 
 \subsection{Preference Optimization for Language Models}\label{sec:rel-pref}
 
 %% P 2.4.1 2.4.2
-Preference optimization uses relative judgments of model responses as
-training signals. After SFT on demonstrations, InstructGPT uses
-reinforcement learning with a reward model fitted to human
-rankings~\cite{ouyang2022instructgpt}. DPO uses the pairs themselves
-as training data without fitting a reward model~\cite{rafailov2023dpo}.
-The source of those pairs can change as the model improves. Lanchantin
-et al.\ study schedules that rebuild pairs from the current
-model~\cite{lanchantin2025bridging}. Pang et al.\ pair responses by
-final-answer correctness and optimize DPO with a length-normalized NLL
-term on preferred responses, using the previous iteration's model as
-the reference~\cite{pang2024irpo}.
+After SFT on demonstrations, InstructGPT uses reinforcement learning
+with a reward model fitted to human rankings~\cite{ouyang2022instructgpt}.
+DPO trains directly on preference pairs without fitting a reward
+model~\cite{rafailov2023dpo}. Lanchantin et al.\ study schedules that
+rebuild pairs from the current model~\cite{lanchantin2025bridging}.
+Pang et al.\ pair responses by final-answer correctness and combine
+DPO with length-normalized NLL on preferred responses, using the
+previous iteration's model as the reference~\cite{pang2024irpo}.
 
 %% P 2.4.3
 Execution can provide labels for both fixed and rebuilt preference pairs.
@@ -78,32 +79,30 @@ pairs fixed for DPO~\cite{liu2025cotdpo}. In the later rounds of ExCoT, the
 trainable model supplies Text-to-SQL candidates whose final queries are
 checked by execution~\cite{zhai2025excot}. CodeLutra labels fresh model
 samples by execution in each iteration and optimizes DPO with a likelihood
-term on correct samples~\cite{tao2024codelutra}. These methods construct
-and use pairs at one site.
+term on correct samples~\cite{tao2024codelutra}. Each approach uses
+training data and execution at the site where it builds the pairs.
 
 %% P 2.4.4
-Federated preference optimization can use the preferences available at
-each client. OpenFedLLM's FedDPO trains on pairs that clients already
-hold and keeps its reference model fixed~\cite{ye2024openfedllm}. Fixed
-preference datasets also serve as the basis for personalization. FedPDPO
-trains a shared LoRA adapter with client-specific model and reward
+Federated training draws on both existing preferences and verifiable
+outcomes. OpenFedLLM's FedDPO uses pairs held by clients and a fixed
+reference model~\cite{ye2024openfedllm}. With fixed preference datasets,
+FedPDPO trains a shared LoRA adapter with client-specific model and reward
 heads~\cite{zhu2026fedpdpo}, and pFedDPO trains a shared base model with
-private LoRA adapters~\cite{jiang2026pfeddpo}. FedBiscuit uses clients'
-human preference data to train selectors that label generated pairs for
-server-side DPO~\cite{wu2025fedbiscuit}. Verifiable outcomes provide another
-source of supervision in federated training. PubSwap and Fed-GRPO use
-correctness rewards for GRPO~\cite{nayak2026pubswap,guo2026fedgrpo}, and
-Fed-SE trains on successful trajectories in agent
-environments~\cite{chen2025fedse}.
+private LoRA adapters~\cite{jiang2026pfeddpo}. FedBiscuit learns selectors
+from clients' human preferences to label generated pairs for server-side
+DPO~\cite{wu2025fedbiscuit}. When outcomes can be checked, PubSwap and
+Fed-GRPO use correctness rewards for GRPO~\cite{nayak2026pubswap,guo2026fedgrpo},
+and Fed-SE learns from successful agent trajectories~\cite{chen2025fedse}.
+We check query outcomes on the client's database to build preferences
+from the current global model's outputs.
 
 \subsection{Research Positioning}\label{sec:positioning}
 
 %% P 2.5.1
-\method{} is the only method in Table~\ref{tab:related} that uses
-client-side execution labels to train a shared Text-to-SQL model. In
-each preference round, the broadcast model supplies the queries that
-clients label on their own databases and provides the shared reference
-when they train on the resulting pairs.
+\method{} brings client-side execution labels to federated preference
+training for Text-to-SQL (Table~\ref{tab:related}). Clients build pairs
+from the current global model's samples and use it as the shared
+reference when training on those pairs.
 
 \begin{table}[!htb]
   \centering

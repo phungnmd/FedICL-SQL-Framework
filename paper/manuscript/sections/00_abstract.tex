@@ -1,34 +1,36 @@
-Federated learning lets organizations train a shared model to translate
-questions into structured query language (SQL) while keeping databases
-and annotated questions local. Federated supervised fine-tuning (SFT)
-uses annotated queries as targets. Clients can also use the annotations
-to identify correct model outputs by comparing query results on their
-own databases. We propose
-\method{}, a federated learning framework that uses these comparisons
-to fine-tune a small language model. After warm-up with federated
-averaging (FedAvg) SFT, clients sample queries from the broadcast model
-and execute them locally. They pair queries that return the annotated
-query's result with incorrect samples for the same question. Clients
-train on these pairs with direct preference optimization (DPO) and a
-likelihood term on correct samples, using the broadcast model as the
-reference for DPO. Each updating client sends a count and a low-rank
-adaptation (LoRA) adapter, a small fraction of the full model's size in
-bytes. The server averages the adapters each round.
-At equal rounds, \method{} improves execution accuracy (EX) over
-FedAvg SFT by a mean of
-\texorpdfstring{\fact{seeds.gap.mean}}{%
-  \csname pn@get\endcsname{fact/seeds.gap.mean}%
-} points across
-\texorpdfstring{\fact{seeds.n}}{%
-  \csname pn@get\endcsname{fact/seeds.n}%
-} training seeds on the development set of the Big Bench for Large-Scale
-Database Grounded in Text-to-SQL (BIRD) and by
+Federated supervised fine-tuning (SFT) trains a shared model to translate
+questions into structured query language (SQL) using annotated queries
+as targets. The model receives no direct feedback on whether its own
+queries answer the question, even though clients can check them on
+their databases. We propose \method{}, a federated learning framework
+that uses local execution to turn correct and incorrect samples into
+preferences for a shared small language model. After warm-up with SFT
+and federated averaging (FedAvg), clients use direct preference
+optimization (DPO) to learn from these pairs and a likelihood term to
+reinforce correct samples. At the default seed, \method{} achieves
+\texorpdfstring{\ex{bird}{k2}{4}}{%
+  \csname pn@get\endcsname{ex/qwen15/bird/k2/4}%
+}\% execution accuracy (EX) on the development set of the Big Bench
+for Large-Scale Database Grounded in Text-to-SQL (BIRD) and
+\texorpdfstring{\ex{spider}{k2}{4}}{%
+  \csname pn@get\endcsname{ex/qwen15/spider/k2/4}%
+}\% on Spider test. These are gains of
+\texorpdfstring{\gap{bird}{fedavg}{4}{k2}{4}}{%
+  \csname pn@get\endcsname{gap/qwen15/bird/fedavg/4/k2/4}%
+} and
 \texorpdfstring{\gap{spider}{fedavg}{4}{k2}{4}}{%
   \csname pn@get\endcsname{gap/qwen15/spider/fedavg/4/k2/4}%
-} points on Spider test, with about half as many execution errors on
-both benchmarks. The method improves EX across the evaluated client
-partitions and counts and achieves higher EX than centralized SFT on
-pooled data. Its federated preference rounds achieve nearly the same EX
-as the same rounds trained at one site on pooled client data, after the
-same federated warm-up. Local execution thus improves the shared model
-with the same per-client, per-round upload as FedAvg SFT.
+} points over FedAvg SFT at equal round counts. Across
+\texorpdfstring{\fact{seeds.n}}{%
+  \csname pn@get\endcsname{fact/seeds.n}%
+} BIRD training seeds, the gain averages
+\texorpdfstring{\fact{seeds.gap.mean}}{%
+  \csname pn@get\endcsname{fact/seeds.gap.mean}%
+} points. The method produces about half as many execution
+errors as FedAvg SFT on both benchmarks and improves EX across the
+evaluated partitions with the same upload per client per round. It
+outperforms centralized SFT on pooled data, and its federated preference
+rounds achieve accuracy comparable to pooled preference training at one
+site after a shared federated warm-up. These results show that clients
+can improve a shared Text-to-SQL model using feedback that they obtain
+and keep on site.
