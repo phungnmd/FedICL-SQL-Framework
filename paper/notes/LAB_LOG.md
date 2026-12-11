@@ -4,6 +4,24 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 17:40: pooled round 2 on BIRD read (R6): level with the federated round
+
+- `bird_pooled_k2/round_2` on BIRD dev (`fedicl-sql` `6dfcf1ad`, eval
+  7 min 29 s): 48.11 against 48.76 for `bird_k2/round_2` (101 questions
+  against 111, exact McNemar p 0.54, computed here from the committed
+  predictions). Round 2 against round 1 at one site: 122 against 88,
+  p 0.023. Execution errors 196 at one site against 128 federated.
+  Official difficulty (simple, moderate, challenging): 56.97, 35.56,
+  31.72 against 56.00, 39.66, 31.72.
+- With Spider (one site 0.75 above, p 0.26), the federated preference
+  rounds keep the level of the same rounds at one site on both
+  benchmarks, in opposite directions. B7 holds on BIRD.
+- `make numbers`: Table 7 BIRD cell filled (48.11, $-$0.65, 196); 17
+  rows wait. `make`: 20 pages; `make lint`: 0 STOP. The sentence of
+  4.7.3 ("reach 48.11% EX") is true as written; no writer prompt.
+  `CLAIMS.md` B7, the outlines and `RESEARCH_STATE.md` updated; R6 out
+  of the waiting tables.
+
 ## 2026-12-11, 16:13: step 2.3.4 removed; the literature on non-IID data with pretrained models goes to the rebuttal notes (owner)
 
 - Owner, after asking whether the paragraph earns its place: no. The

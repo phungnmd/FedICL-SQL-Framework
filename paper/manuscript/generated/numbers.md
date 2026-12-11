@@ -208,6 +208,12 @@ Written by `tools/paper_numbers.py`. Each macro with its value and the result co
 | `\lvl{bird}{nonll}{4}{challenging}` | 32.41 | ca6a569b |
 | `\nerr{bird}{nonll}{4}` | 141 | ca6a569b |
 | `\nwr{bird}{nonll}{4}` | 655 | ca6a569b |
+| `\ex{bird}{pooled}{4}` | 48.11 | 6dfcf1ad |
+| `\lvl{bird}{pooled}{4}{simple}` | 56.97 | 6dfcf1ad |
+| `\lvl{bird}{pooled}{4}{moderate}` | 35.56 | 6dfcf1ad |
+| `\lvl{bird}{pooled}{4}{challenging}` | 31.72 | 6dfcf1ad |
+| `\nerr{bird}{pooled}{4}` | 196 | 6dfcf1ad |
+| `\nwr{bird}{pooled}{4}` | 600 | 6dfcf1ad |
 | `\ex{bird}{reagge}{3}` | 46.02 | 7196832a |
 | `\lvl{bird}{reagge}{3}{simple}` | 52.32 | 7196832a |
 | `\lvl{bird}{reagge}{3}{moderate}` | 37.50 | 7196832a |
@@ -752,6 +758,10 @@ A difference in points and the questions that only one row answers correctly (`\
 | `\gap{bird}{k2}{4}{nonll}{4}` | 0.65 | Table 7, BIRD dev |
 | `\nfix{bird}{k2}{4}{nonll}{4}` | 55 | Table 7, BIRD dev |
 | `\nbrk{bird}{k2}{4}{nonll}{4}` | 65 | Table 7, BIRD dev |
+| `\gain{bird}{k2}{4}{pooled}{4}` | -0.65 | Table 7, BIRD dev |
+| `\gap{bird}{k2}{4}{pooled}{4}` | 0.65 | Table 7, BIRD dev |
+| `\nfix{bird}{k2}{4}{pooled}{4}` | 101 | Table 7, BIRD dev |
+| `\nbrk{bird}{k2}{4}{pooled}{4}` | 111 | Table 7, BIRD dev |
 | `\gain{bird}{rft}{4}{k2}{4}` | +3.52 | Table 7, BIRD dev; text |
 | `\gap{bird}{rft}{4}{k2}{4}` | 3.52 | Table 7, BIRD dev; text |
 | `\nfix{bird}{rft}{4}{k2}{4}` | 114 | Table 7, BIRD dev; text |
@@ -1027,6 +1037,7 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `{bird}{k2}{4}{fixed}{4}` | 45 | 85 | 5.7e-4 | 43 | 82 | 6.2e-4 |  |
 | `{bird}{k2}{4}{k0}{4}` | 89 | 136 | 0.0021 | 82 | 139 | 1.5e-4 |  |
 | `{bird}{k2}{4}{nonll}{4}` | 55 | 65 | 0.41 |  |  |  |  |
+| `{bird}{k2}{4}{pooled}{4}` | 101 | 111 | 0.54 |  |  |  |  |
 | `{bird}{rft}{4}{k2}{4}` | 114 | 60 | 5.2e-5 | 112 | 60 | 9.0e-5 |  |
 | `[qwen15:s1]{bird}{fedavg}{4}{k2}{4}` | 136 | 72 | 1.1e-5 |  |  |  | 4.3e-5 |
 | `[qwen15:s2]{bird}{fedavg}{4}{k2}{4}` | 151 | 79 | 2.4e-6 |  |  |  | 1.2e-5 |

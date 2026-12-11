@@ -165,7 +165,7 @@ of the framework; the contribution of each component (`LAB_LOG.md`,
 | RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 4.6.1; Table 2, Fig. 3, Table 3 | A1 to A6, C1, D1, D2, D4 | R12, R13, R17 |
 | RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5 | D3, D6, A7, D5 | R14, R16 |
 | RQ3 | What communication and computational overhead does LoRA-based federated preference optimization incur? | 4.6.3; Table 6, Fig. 3 | E1, E2, E3 | none |
-| RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 7 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R6, R15 |
+| RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 7 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R15 |
 
 New claims of this rewrite (D6, E3, B11) and claims whose scope
 changes (D5, B6, E1, now stated in the paper) go into `CLAIMS.md` before
@@ -844,7 +844,7 @@ overall performance?
   Uses: Table 7, Table 3; B1, B3, B10, B5.
 - 4.7.3 Federated aggregation, with Table 7. Federated preference rounds
   versus the same preference training on pooled data at one site: 0.75
-  EX points apart on Spider test; the BIRD dev cell waits on R6 (`??`).
+  EX points apart on Spider test and 0.65 on BIRD dev, in opposite directions.
   The row without aggregation: each BIRD client runs the two preference
   rounds alone, from its own local SFT; the mean and range over the 5
   clients on BIRD dev wait on R15 (`??`), beside the federated row and
@@ -1023,7 +1023,6 @@ Waiting on results.
 
 | # | Goes into | What the reader needs to understand | Waiting on |
 |---|---|---|---|
-| R6 | 4.7.3, BIRD cell of the one-site row (Table 7) | the federated aggregation part of RQ4 on BIRD; all four cells SFT or preference, federated or one site | `bird_pooled_k2` (running; round 1: 45.89 against 46.22 federated on BIRD dev) |
 | R12 | 4.6.1.2, FedProx SFT row of the Spider test block (Table 2) | the second federated SFT baseline on both benchmarks | `prox/*`: FedProx SFT on Spider, 4 rounds (queued 2026-12-11) |
 | R13 | 4.6.1.2 and 4.6.2.3, Local SFT row of the Spider test block (Table 2) | the local anchor on both benchmarks: does a client training alone reach the shared model | `local/client_c`: local SFT of the 5 Spider clients, 3 epochs (queued 2026-12-11) |
 | R14 | 4.6.2.1, 4.6.2.2, partial-participation row (Table 4) | the gain when only half of the clients take part in a round | `bird_a05k10part5_sft`, `bird_a05k10part5_k2`: the 10-client partition of BIRD, 5 clients per round, FedAvg SFT 4 rounds and the method (queued 2026-12-11) |

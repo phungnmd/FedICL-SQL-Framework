@@ -150,7 +150,7 @@ của framework, đóng góp của từng thành phần (`LAB_LOG.md`, 2026-12-1
 | RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 4.6.1; Table 2, Fig. 3, Table 3 | A1 đến A6, C1, D1, D2, D4 | R12, R13, R17 |
 | RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5 | D3, D6, A7, D5 | R14, R16 |
 | RQ3 | What communication and computational overhead does LoRA-based federated preference optimization incur? | 4.6.3; Table 6, Fig. 3 | E1, E2, E3 | không |
-| RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 7 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R6, R15 |
+| RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 7 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R15 |
 
 Claim mới của lần viết này (D6, E3, B11) và các claim đổi phạm vi
 (D5, B6, E1 nay được nêu trong bài) vào `CLAIMS.md` trước khi viết
@@ -774,7 +774,7 @@ overall performance?
   không warm-up của Table 3). Dùng: Table 7, Table 3; B1, B3, B10, B5.
 - 4.7.3 Federated aggregation, với Table 7. Preference round federated
   so với cùng preference training trên data gộp tại một site: cách
-  nhau 0.75 điểm EX trên Spider test; ô BIRD dev chờ R6 (`??`). Hàng
+  nhau 0.75 điểm EX trên Spider test và 0.65 trên BIRD dev, ngược chiều nhau. Hàng
   không có aggregation: mỗi client BIRD chạy hai preference round một
   mình, từ local SFT của nó; mean và khoảng qua 5 client trên BIRD dev
   chờ R15 (`??`), đặt cạnh hàng federated và hàng một site. Cùng
@@ -941,7 +941,6 @@ Chờ kết quả.
 
 | # | Vào đâu | Người đọc cần hiểu gì | Chờ |
 |---|---|---|---|
-| R6 | 4.7.3, ô BIRD của hàng một site (Table 7) | vế federated aggregation của RQ4 trên BIRD; đủ bốn ô SFT hay preference, federated hay một site | `bird_pooled_k2` (đang chạy; round 1: 45.89 so với 46.22 federated trên BIRD dev) |
 | R12 | 4.6.1.2, hàng FedProx SFT của khối Spider test (Table 2) | baseline SFT federated thứ hai có trên cả hai benchmark | `prox/*`: FedProx SFT trên Spider, 4 round (queue 2026-12-11) |
 | R13 | 4.6.1.2 và 4.6.2.3, hàng Local SFT của khối Spider test (Table 2) | mốc local có trên cả hai benchmark: train một mình có đạt mức model chung không | `local/client_c`: local SFT của 5 client Spider, 3 epoch (queue 2026-12-11) |
 | R14 | 4.6.2.1, 4.6.2.2, hàng partial participation (Table 4) | gain khi mỗi round chỉ một nửa số client tham gia | `bird_a05k10part5_sft`, `bird_a05k10part5_k2`: partition 10 client của BIRD, 5 client mỗi round, FedAvg SFT 4 round và method (queue 2026-12-11) |

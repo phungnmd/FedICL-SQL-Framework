@@ -34,7 +34,7 @@ Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn củ
 - Warm-up round: sample từ pretrained model để 4,035 câu hỏi BIRD không có sample correct nào (không ghép được pair), sau 2 warm-up round còn 2,698. Bỏ warm-up round: BIRD dev -3.06; Spider test EX 78.02 so với 78.20, TS trên Spider dev -3.20 (B5; mục 5, mục 8).
 - Hai term của loss. Bỏ preference term (chỉ NLL trên sample correct): BIRD -3.52, execution error 228 so với 128. Bỏ NLL term, sau một preference round: Spider 73.59 so với 77.46, dưới điểm xuất phát FedAvg SFT round 2 (74.10); BIRD -1.24. Bản không NLL term sau 4 round: BIRD 48.11, Spider 76.85 (B3, B4; mục 5).
 - Làm mới pair và reference mỗi round: giữ pair và reference của preference round đầu thì BIRD -2.61, Spider -0.18. Preference round thứ hai thêm +2.54 (BIRD) và +0.74 (Spider) (B1, B2; mục 4, mục 5).
-- Aggregation: đổi trọng số average sang theo số câu hỏi hoặc bằng nhau dịch EX tối đa 0.20 (BIRD) và 0.52 (Spider). Preference round ở một site (không aggregation): Spider 78.95 so với 78.20 federated, BIRD -- so với 48.76 (B6, B7, C7; mục 5, mục 10).
+- Aggregation: đổi trọng số average sang theo số câu hỏi hoặc bằng nhau dịch EX tối đa 0.20 (BIRD) và 0.52 (Spider). Preference round ở một site (không aggregation): Spider 78.95 so với 78.20 federated, BIRD 48.11 so với 48.76 (B6, B7, C7; mục 5, mục 10).
 - Gain so với FedAvg SFT trên partition khác của BIRD: IID +5.87, alpha 0.5, 5 client +4.57, alpha 0.5, 10 client +5.28 (D3; mục 6).
 - Gain trên model khác (Spider test): Qwen2.5-Coder-0.5B +2.10, DeepSeek-Coder-1.3B +5.40 (D1, D2; mục 7).
 - Gain trên Spider dev và ba biến thể: EX +2.51 đến +3.92 trên cả bốn set, TS +2.42 đến +3.67 trên ba set có suite (D4; mục 8).
@@ -48,7 +48,6 @@ Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn củ
 - `local4` sau 3 round: Spider test
 - `local5` sau 3 round: Spider test
 - `fedprox` sau 4 round: Spider test
-- `pooled` sau 4 round: BIRD dev
 - `centralk2` sau 4 round: BIRD dev, Spider test
 - `fedavg_a05k10part5` sau 4 round: BIRD dev
 - `k2_a05k10part5` sau 4 round: BIRD dev
@@ -255,7 +254,7 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `nonll` |  |  |  |  | 48.11 |  |
 | `rft` |  |  |  | 44.39 | 45.24 |  |
 | `fedavgp` |  |  |  | 43.16 | 43.09 |  |
-| `pooled` |  |  |  |  | -- |  |
+| `pooled` |  |  |  |  | 48.11 |  |
 | `reaggq` |  |  |  | 46.22 |  |  |
 | `reagge` |  |  |  | 46.02 |  |  |
 | `fedavg_iid` |  |  |  |  | 42.50 |  |
@@ -369,7 +368,7 @@ Mỗi dòng bỏ hoặc thay một phần của method, so ở cùng tổng số
 | `fixed` | 46.15 | 39.05 | 91 | 735 | -2.61 | 45 | 85 | 5.7e-4 |
 | `nonll` | 48.11 | -- | 141 | 655 | -0.65 | 55 | 65 | 0.41 |
 | `rft` | 45.24 | 38.20 | 228 | 612 | -3.52 | 60 | 114 | 5.2e-5 |
-| `pooled` | -- | -- | -- | -- | -- | -- | -- | -- |
+| `pooled` | 48.11 | -- | 196 | 600 | -0.65 | 101 | 111 | 0.54 |
 | `k0` | 45.70 | 37.87 | 160 | 673 | -3.06 | 89 | 136 | 0.0021 |
 
 ### BIRD dev, sau 3 round
@@ -1337,7 +1336,7 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `rft` | 4 | 45.24 | 52.11 | 36.64 | 28.97 | 38.20 | 228 | 3 | 612 | 7dc8e9c3 | Table 7, BIRD dev; tab_causes; text |
 | `fedavgp` | 3 | 43.16 | 50.92 | 31.68 | 30.34 | 36.96 | 252 | 1 | 620 | 2ec3679e | Table 4, BIRD dev; text |
 | `fedavgp` | 4 | 43.09 | 51.57 | 31.25 | 26.90 | 36.83 | 228 | 0 | 645 | a87eea60 | Table 7, BIRD dev; text |
-| `pooled` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 7, BIRD dev |
+| `pooled` | 4 | 48.11 | 56.97 | 35.56 | 31.72 | -- | 196 | 13 | 600 | 6dfcf1ad | Table 7, BIRD dev |
 | `reaggq` | 3 | 46.22 | 53.30 | 37.07 | 30.34 | 39.31 | 105 | 11 | 720 | 7196832a | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev; text |
 | `reagge` | 3 | 46.02 | 52.32 | 37.50 | 33.10 | 38.92 | 112 | 7 | 716 | 7196832a | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev; text |
 | `fedavg_iid` | 4 | 42.50 | 50.05 | 32.76 | 25.52 | -- | 264 | 3 | 618 | 3359f6b0 | Table 4 |
@@ -1486,6 +1485,7 @@ b so với a, cùng set, model và seed; mọi cặp mà bảng hoặc văn củ
 |  | fedavg 3 | fedavgp 3 | -0.52 | 38 | 46 | 0.45 | -0.26 | 0.74 | text |
 |  | k2 3 | fedavgp 3 | -3.06 | 81 | 128 | 0.0014 | -2.09 | 0.023 | Table 4, BIRD dev |
 |  | fedavg 4 | fedavgp 4 | +0.52 | 57 | 49 | 0.50 | +0.13 | 0.92 | text |
+|  | k2 4 | pooled 4 | -0.65 | 101 | 111 | 0.54 |  |  | Table 7, BIRD dev |
 |  | k2 3 | reaggq 3 | +0.00 | 10 | 10 | 1.00 | +0.26 | 0.48 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
 |  | k2 3 | reagge 3 | -0.20 | 27 | 30 | 0.79 | -0.13 | 0.89 | Table 7, BIRD dev; Table of server weights (Supplementary), BIRD dev |
 |  | fedavg_iid 4 | k2_iid 4 | +5.87 | 160 | 70 | 2.8e-9 |  |  | Table 4 |
