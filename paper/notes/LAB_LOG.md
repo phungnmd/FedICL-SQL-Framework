@@ -4,6 +4,50 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11: what federated papers of the same kind ask and run (survey for the RQs)
+
+- Why: the advisor's feedback of 2026-12-10, as the owner reports it:
+  the setup looks chosen to be easy instead of following the RQs, and
+  similar papers should be consulted. The owner: the advisor's RQs are
+  not all suitable either; the questions and the setup are to rest on
+  what federated papers with a similar mechanism do.
+- Three Opus subagents, 30 papers read in full text plus the wording
+  precedents (`research_notes/Federated papers cơ chế tương tự/`, two
+  notes; `research_notes/RQ wording trong federated papers/`). The main
+  session re-opened three items only: the program-repair study (heading
+  "5.2 RQ2: Impact of data heterogeneity"; abstract: "the impact of
+  heterogeneous code on LLM fine-tuning is negligible"), PPFedIT (ACM
+  TIST 17(5), 2026; headings "4.4.3 Performance under different Non-IID
+  Settings" and "4.4.6 Additional computational overhead."), and
+  EcoLoRA, whose PDF could not be read.
+- Numbered RQs: 4 of 30 papers, all empirical studies or a systems
+  paper; no method paper has them (FedAgent states two questions).
+- What the experiments of the method papers answer: better than the
+  federated baselines; against centralized (14 of 16 in the code,
+  self-labelling and applied group; 5 of 14 in the preference group)
+  and local training (12 of 16; 4 of 14); each component (9 of 9 method
+  papers; 9 of 14); other base models (9 of 14); heterogeneity with the
+  level varied (6 of 16; 8 of 14); number of clients or participation
+  (3 of 16; 7 of 14); cost (10 of 16; 6 of 14). The advisor's four RQs
+  cover the same four topics.
+- A component aimed at non-IID data: 9 of 14 preference and RL papers
+  propose one; 1 of 16 in the other group. Papers that only test under
+  non-IID claim that the gain, or the benefit of federating, holds.
+- Cost: no numbered RQ asks how much can be reduced; a paper that adds a
+  step at the client reports the overhead of that step (PPFedIT, LESFT
+  at CMC, FewFedWeight, FedBiOT). None of the 30 measures full
+  fine-tuning beside LoRA, and none reports the cost of on-policy
+  sampling against federated SFT. The literature disagrees on LoRA's
+  training time (LoRA paper: 25% faster on GPT-3; UniPELT: 30 to 50%
+  faster on BERT-base; Ladder Side-Tuning and FwdLLM: little saving), so
+  our 0.5B measurement speaks for our setup only.
+- Read against this: the paper has every experiment the groups run
+  often; the thinnest axis is the number of clients and participation
+  (5 and 10 clients, all join). The reworded RQ2 and RQ3 stand. Not
+  decided: whether the full fine-tuning block stays in Table 7, and
+  whether a harder setup (one dataset per client) is run.
+- Corrected: FedAgent has no confirmed venue (arXiv preprint).
+
 ## 2026-12-11: decisions after the probes (owner)
 
 - RQ3: Table 7 prints, for LoRA and full fine-tuning on the 0.5B model,
