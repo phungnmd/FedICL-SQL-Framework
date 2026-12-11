@@ -1,1 +1,333 @@
 \section{Methodology}\label{sec:method}
+
+%% P 3.0
+In \method{}, the broadcast model generates queries that each client can check
+on its own databases. These checks give the client examples of both correct
+and incorrect outputs for local training. The server combines the resulting
+adapter updates into a shared model for the next round.
+
+\subsection{Problem Formulation}\label{sec:formulation}
+
+%% P 3.1.1
+Consider a federation of $K$ clients. Client $k$ holds a training set
+$\mathcal{D}_k$ of $n_k$ triples $(q,d,y^\star)$, where $q$ is a
+natural-language question, $d$ is its database, and $y^\star$ is its gold SQL
+query. A client can hold several databases and retains its training data
+locally. For each question, the prompt $x$ combines $q$, a textual
+representation of $d$, and any evidence supplied with the question by the
+benchmark. Training, sampling, and evaluation use the same prompt format. We
+denote the model by $\pi_\theta$. It consists of a frozen pretrained model and
+a trainable adapter $\theta$.
+
+%% P 3.1.2
+Let $\mathrm{exec}(y,d)$ denote the result of running SQL query $y$ on
+database $d$. For a model output $y$, the execution accuracy (EX) indicator
+$\mathrm{EX}(y,y^\star;d)$ is $1$ if the query extracted from $y$ executes and
+its result matches $\mathrm{exec}(y^\star,d)$ under the benchmark's comparison
+rule. Otherwise, the indicator is $0$. A client uses this same comparison to
+assign correct and incorrect labels to samples on its own databases, as
+detailed in Section~\ref{sec:labeling}. At evaluation, let $\hat{y}_\theta(x)$
+denote the decoded output of $\pi_\theta$ on prompt $x$ and let
+$\mathcal{D}_{\mathrm{new}}$ be the distribution of question, database, and
+gold SQL triples on databases unseen during training. We seek the adapter
+$\theta^\star$ with the highest expected EX on this distribution.
+\begin{equation}
+  \theta^\star = \operatorname*{arg\,max}_{\theta}
+    \mathbb{E}_{(q,d,y^\star)\sim\mathcal{D}_{\mathrm{new}}}
+    \left[\mathrm{EX}\bigl(\hat{y}_\theta(x),y^\star;d\bigr)\right].
+  \label{eq:goal}
+\end{equation}
+
+%% P 3.1.3
+Decoding and execution-based comparison are discrete, so we train with a
+differentiable objective. Let $\mathcal{L}_k^t(\theta)$ be the local loss of
+client $k$ in communication round $t$ and let $p_k^t$ be its normalized
+weight. The round objective $F^t(\theta)$ combines the losses of the clients
+with positive weights. Both the local loss and the weighting rule depend on
+whether the round is a warm-up round or a preference round.
+\begin{equation}
+  F^t(\theta) = \sum_{k:\,p_k^t>0} p_k^t\,\mathcal{L}_k^t(\theta).
+  \label{eq:round-obj}
+\end{equation}
+
+\subsection{Overall Architecture}\label{sec:overview}
+
+%% P 3.2.1
+Let $\theta^t$ denote the global adapter at the end of round $t$. At the start
+of that round, the server broadcasts the preceding global adapter
+$\theta^{t-1}$ to the participating clients. Each client uses its own
+questions and databases. The schedule comprises $T$ rounds, with the first
+$T_w$ devoted to supervised warm-up. In each subsequent preference round, a
+client samples outputs from the broadcast model, executes queries to label
+those outputs, constructs pairs from the labels, and uses the pairs to train
+its adapter. The client completes sampling and execution before training, so
+it can train on a fixed set of pairs without further database access. The
+server then aggregates the local adapters (Fig.~\ref{fig:overview}).
+
+\begin{figure}[!t]
+  \centering
+  \includegraphics{figures/fig_method_overview.pdf}
+  \caption{Client training and server aggregation in the warm-up and preference rounds of \method{}.}
+  \label{fig:overview}
+\end{figure}
+
+%% P 3.2.1
+By default, we run \setting{rounds.total} communication rounds ($T$),
+including \setting{rounds.warmup} warm-up rounds ($T_w$), with
+\setting{sft.epochs} local epoch per round. In a preference round, each client
+draws \setting{pref.samples} samples per question ($N$) and forms
+\setting{pref.pairs} pairs per qualifying question ($M$).
+
+\subsection{Federated Model Initialization}\label{sec:warmup}
+
+%% P 3.3.1
+Low-rank adaptation (LoRA)~\cite{hu2022lora} represents the change to each
+selected linear weight matrix as a scaled product of two trainable low-rank
+factors. The pretrained weights stay frozen, and the adapter collects the
+factors themselves. We construct one initial adapter, $\theta^0$, for all
+clients. We use Kaiming initialization for one factor of each matrix and set
+the other to zero, so the initial product is zero. Keeping the trainable
+parameters in the adapter lets the server and clients exchange only that part
+of the model.
+
+%% P 3.3.2
+We warm up the shared model on gold SQL so that more questions can yield the
+correct sample needed for a preference pair. For example, with
+\setting{model}, we sample outputs for all \fact{split.bird.a0.1.k5.questions}
+BIRD training questions across \fact{split.bird.a0.1.k5.clients} clients.
+Among questions with at least one labeled sample,
+\fact{warmup.bird.k0.no_correct} yield no correct sample from the pretrained
+model, compared with \fact{warmup.bird.k2.no_correct} after
+\setting{rounds.warmup} warm-up rounds.
+
+%% P 3.3.2
+For these $T_w$ rounds, we use supervised fine-tuning (SFT) with federated
+averaging (FedAvg)~\cite{mcmahan2017fedavg}. Each client starts from the
+broadcast adapter and trains on its gold SQL queries. The server combines the
+trained adapters using the question counts, as specified in
+Section~\ref{sec:aggregation}. Let $\pi_\theta(y\mid x)$ be the conditional
+probability of the output sequence $y$ and $\lvert y\rvert$ its length in
+tokens. Client $k$ takes the negative log-likelihood (NLL) of each gold query,
+divides it by the query's token length, and averages over its questions. This
+gives the local loss $\mathcal{L}_k^{\mathrm{SFT}}(\theta)$ used in
+Eq.~\eqref{eq:round-obj} during warm-up.
+\begin{equation}
+  \mathcal{L}_k^{\mathrm{SFT}}(\theta) =
+    \frac{1}{n_k}\sum_{(q,d,y^\star)\in\mathcal{D}_k}
+    \frac{-\log\pi_\theta(y^\star\mid x)}{\lvert y^\star\rvert}.
+  \label{eq:sft}
+\end{equation}
+
+\subsection{Client-Side SQL Generation}\label{sec:sampling}
+
+%% P 3.4.1
+To expose the errors of the shared model at the start of a preference round,
+each client draws samples from $\pi_{\theta^{t-1}}$, the pretrained model
+equipped with the broadcast adapter. Fig.~\ref{fig:idea} illustrates the
+outputs that can arise from a single question. For every question in
+$\mathcal{D}_k$, the client generates $N$ outputs. The sampling settings are
+\setting{pref.temperature}, with a limit of \setting{pref.tokens} new tokens
+per output. Let $y_i$ denote the $i$-th output for prompt $x$. We store all
+draws, including repetitions, in the multiset $Y(x)$.
+\begin{equation}
+  Y(x)=\{\!\{y_1,\ldots,y_N\}\!\},\qquad
+  y_i\sim\pi_{\theta^{t-1}}(\cdot\mid x),\quad i=1,\ldots,N.
+  \label{eq:sample}
+\end{equation}
+
+\subsection{Client-Side SQL Execution and Feedback Evaluation}\label{sec:labeling}
+
+%% P 3.5.1
+The client uses the result of the gold SQL as the target for labeling. The
+client opens database $d$ in read-only mode and attempts to extract and run
+the SQL from each untruncated sample. The client labels a sample as correct
+when its result matches that of the gold SQL executed on the same database. We
+apply the benchmark's result comparison rule and execution time limit
+(Section~\ref{sec:metrics}). A failure to extract SQL, a failure to execute
+the extracted query, or a timeout counts as an execution error. Both an
+execution error and a successful query with an incorrect result receive an
+incorrect label (Fig.~\ref{fig:idea}).
+
+%% P 3.5.2
+The client leaves truncated outputs unlabeled. If the gold query fails to
+execute or times out, the question has no gold result for comparison and the
+client leaves all of its samples unlabeled. For the remaining samples, the
+execution label $c(y)$ is the EX indicator.
+\begin{equation}
+  c(y)=\mathrm{EX}(y,y^\star;d)\in\{0,1\}.
+  \label{eq:label}
+\end{equation}
+For prompt $x$, the client uses these labels to form the multiset of correct
+samples $Y^+(x)$ and the multiset of incorrect samples $Y^-(x)$.
+\begin{equation}
+  \begin{aligned}
+    Y^+(x)&=\{\!\{y\in Y(x): c(y)\text{ is defined and }c(y)=1\}\!\},\\
+    Y^-(x)&=\{\!\{y\in Y(x): c(y)\text{ is defined and }c(y)=0\}\!\}.
+  \end{aligned}
+  \label{eq:label-sets}
+\end{equation}
+
+%% P 3.5.3
+Some Spider training databases provide a schema but contain no rows. Since two
+different queries can agree by returning empty results on such a database, we
+exclude its questions from pair construction.
+
+\subsection{Execution-Based Preference Pair Construction}\label{sec:pairs}
+
+%% P 3.6.1
+A client can construct a preference pair for a question when the database
+contains rows and both execution labels occur among its samples. We call these
+qualifying questions and denote their set at client $k$ in round $t$ by
+$\mathcal{Q}_k^t$.
+\begin{equation}
+  \mathcal{Q}_k^t=\bigl\{(q,d,y^\star)\in\mathcal{D}_k :
+    d\text{ has rows},\ Y^+(x)\ne\varnothing,\ Y^-(x)\ne\varnothing\bigr\}.
+  \label{eq:qualifying}
+\end{equation}
+
+%% P 3.6.1
+For each qualifying question, the client independently draws $M$ samples
+uniformly from each labeled multiset. It draws with replacement within a
+multiset only if that multiset has fewer than $M$ samples. The client matches
+the draws in order, so the $j$-th correct draw $y_j^+$ and the $j$-th
+incorrect draw $y_j^-$ form a pair for the same prompt. Fig.~\ref{fig:idea}
+illustrates pairs with the same correct output and different incorrect
+outputs. Giving each qualifying question $M$ pairs gives it equal weight in
+the local epoch. A question without pairs contributes to neither loss term. We
+write $\mathcal{P}_k^t$ for the multiset of pairs, with $y^+$ denoting the
+preferred output and $y^-$ the rejected output in any pair.
+\begin{equation}
+  \mathcal{P}_k^t=\biguplus_{(q,d,y^\star)\in\mathcal{Q}_k^t}
+    \{\!\{(x,y_j^+,y_j^-):j=1,\ldots,M\}\!\},
+  \qquad
+  \lvert\mathcal{P}_k^t\rvert=M\lvert\mathcal{Q}_k^t\rvert.
+  \label{eq:pairs}
+\end{equation}
+
+%% P 3.6.2
+Each preference round builds its pairs by sampling every local question again
+from the new broadcast model. A question that yielded no pair in the preceding
+round can therefore qualify as the global model changes. Rebuilding the pairs
+uses the adapter that the server already broadcasts at the start of the round.
+
+\subsection{Local Preference Optimization}\label{sec:objective}
+
+%% P 3.7.1
+Direct preference optimization (DPO)~\cite{rafailov2023dpo} compares the
+relative likelihood of the preferred and rejected outputs under the trainable
+model $\pi_\theta$ with their relative likelihood under a reference model
+$\pi_{\mathrm{ref}}$. We use the broadcast model as the common reference for
+all clients in a preference round. Each client initializes its trainable
+adapter at $\theta^{t-1}$ and holds $\pi_{\mathrm{ref}}=\pi_{\theta^{t-1}}$
+fixed while training. Thus the same global model supplies the samples and sets
+the point of comparison for the local updates. With a scale $\beta$ and the
+logistic sigmoid $\sigma$, the DPO loss $L_{\mathrm{DPO}}$ for one pair is
+\begin{equation}
+  L_{\mathrm{DPO}}(\theta; x,y^+,y^-,\pi_{\mathrm{ref}}) =
+  -\log\sigma\left(
+    \beta\left[
+      \log\frac{\pi_\theta(y^+\mid x)}{\pi_{\mathrm{ref}}(y^+\mid x)}
+      -\log\frac{\pi_\theta(y^-\mid x)}{\pi_{\mathrm{ref}}(y^-\mid x)}
+    \right]\right).
+  \label{eq:dpo}
+\end{equation}
+
+%% P 3.7.2
+For a pair $(x,y^+,y^-)$, we use a loss $\ell(\theta;x,y^+,y^-)$ that combines
+the DPO loss, which we call the preference term, with an NLL term on the
+correct sample~\cite{tao2024codelutra,pang2024irpo}. The execution label comes
+from the extracted SQL. The likelihoods in the loss score the full outputs,
+with each sequence log-probability summed over its response tokens. A client
+with pairs minimizes their mean loss.
+\begin{equation}
+  \mathcal{L}_k^t(\theta) = \frac{1}{\lvert\mathcal{P}_k^t\rvert}
+    \sum_{(x,y^+,y^-)\in\mathcal{P}_k^t}
+    \ell(\theta;x,y^+,y^-).
+  \label{eq:client-obj}
+\end{equation}
+
+%% P 3.7.2
+The NLL term $L_{\mathrm{NLL}}$ uses $y^+$ as the target in the per-query loss
+of Eq.~\eqref{eq:sft} and normalizes by the length $\lvert y^+\rvert$ of that
+output. Let $\lambda$ be the weight on this term. We set the preference scale
+$\beta$ to \setting{pref.beta} and the NLL weight $\lambda$ to
+\setting{pref.nll}. The pair loss is
+\begin{equation}
+  \begin{aligned}
+    \ell(\theta;x,y^+,y^-) &=
+      L_{\mathrm{DPO}}(\theta;x,y^+,y^-,\pi_{\mathrm{ref}})+\lambda L_{\mathrm{NLL}},\
+    L_{\mathrm{NLL}} &= \frac{-\log\pi_\theta(y^+\mid x)}{\lvert y^+\rvert}.
+  \end{aligned}
+  \label{eq:loss}
+\end{equation}
+
+%% P 3.7.3
+The preference term uses the rejected sample to favor a correct output over
+one with an incorrect result or an execution error. The loss can decrease when
+the likelihoods of both outputs fall, provided the likelihood of the rejected
+output falls by a greater proportion. The NLL term directly rewards increasing
+the likelihood of the correct output.
+
+\subsection{Federated Aggregation of Client Updates}\label{sec:aggregation}
+
+%% P 3.8.1
+After local training, client $k$ sends its trained adapter $\theta_k^t$ and
+the number of examples it used. The server applies
+FedAvg~\cite{mcmahan2017fedavg}, weighting each adapter by the client's share
+of the examples used in the round. For a client that uploads an update, the
+weight is $p_k^t=n_k/\sum_j n_j$ in a warm-up round and
+$p_k^t=\lvert\mathcal{P}_k^t\rvert/\sum_j\lvert\mathcal{P}_j^t\rvert$ in a
+preference round, where each sum over $j$ includes only clients that upload. A
+client with no pair in a preference round sends no update, is excluded from
+the normalization, and has $p_k^t=0$. For each adapted weight matrix, the
+server averages corresponding entries of each low-rank factor separately. The
+aggregate $\theta^t$ contains these averaged factors.
+\begin{equation}
+  \theta^t = \sum_{k:\,p_k^t>0} p_k^t\,\theta_k^t.
+  \label{eq:aggregation}
+\end{equation}
+
+%% P 3.8.2
+The upload has the same size as in FedAvg SFT because each updating client
+sends one adapter and one count. Questions, databases, gold queries, samples,
+execution results, labels, and pairs stay with the client. In a preference
+round, the client generates $N n_k$ samples and executes SQL to assign labels,
+then trains for \setting{pref.epochs} epoch on $\mathcal{P}_k^t$ if it has
+pairs.
+
+\subsection{Training Algorithm}\label{sec:algorithm}
+
+%% P 3.9.1
+Algorithm~\ref{alg:method} starts from the shared initial adapter and uses the
+warm-up aggregate to open the first preference round. Each subsequent
+broadcast supplies both the model for drawing fresh outputs and the reference
+for training on the resulting pairs. The final server aggregate is the trained
+adapter.
+
+\begin{algorithm}[!htbp]
+  \caption{Federated training in \method{}.}\label{alg:method}
+  \begin{algorithmic}[1]
+    \Require Client training sets $\{\mathcal{D}_k\}_{k=1}^K$, pretrained model, $T$, $T_w$, $N$, $M$, $\beta$, $\lambda$
+    \State Initialize the shared adapter $\theta^0$
+    \For{$t=1,\ldots,T$}
+      \State Broadcast $\theta^{t-1}$ to the participating clients
+      \ForAll{participating clients $k$}
+        \If{$t\le T_w$}
+          \State Train from $\theta^{t-1}$ on $\mathcal{D}_k$ using Eq.~\eqref{eq:sft} to obtain $\theta_k^t$
+          \State Send $\theta_k^t$ and $n_k$ to the server
+        \Else
+          \State Generate $Y(x)$ from $\pi_{\theta^{t-1}}$ for each local question using Eq.~\eqref{eq:sample}
+          \State Execute and label samples using Eqs.~\eqref{eq:label} and \eqref{eq:label-sets}
+          \State Build $\mathcal{P}_k^t$ from qualifying questions using Eqs.~\eqref{eq:qualifying} and \eqref{eq:pairs}
+          \If{$\mathcal{P}_k^t\ne\varnothing$}
+            \State Set $\pi_{\mathrm{ref}}\gets\pi_{\theta^{t-1}}$ and hold it fixed
+            \State Train from $\theta^{t-1}$ on $\mathcal{P}_k^t$ using Eq.~\eqref{eq:client-obj} to obtain $\theta_k^t$
+            \State Send $\theta_k^t$ and $\lvert\mathcal{P}_k^t\rvert$ to the server
+          \EndIf
+        \EndIf
+      \EndFor
+      \State Normalize the received counts and compute $\theta^t$ using Eq.~\eqref{eq:aggregation}
+    \EndFor
+    \State \Return $\theta^T$
+  \end{algorithmic}
+\end{algorithm}
