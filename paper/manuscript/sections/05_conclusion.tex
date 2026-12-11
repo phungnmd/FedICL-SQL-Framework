@@ -1,1 +1,37 @@
 \section{Conclusion}\label{sec:conclusion}
+
+%% P 5.1
+\method{} trains a shared Text-to-SQL model using preference pairs that
+clients construct by executing queries on their own databases. In each
+preference round, clients sample queries from the broadcast model and
+use it as their shared reference for local DPO. At the same number of
+communication rounds, \method{} improves EX over FedAvg SFT by a mean of
+\fact{seeds.gap.mean} points across training seeds on BIRD dev and by
+\gap{spider}{fedavg}{4}{k2}{4} points on Spider test. Execution-error counts
+fall by about half on both benchmarks, and the EX gain holds across the
+measured client partitions and client counts. With LoRA, clients
+train a small fraction of the full model's parameters and upload an
+adapter that is a small fraction of the full model's size in bytes.
+
+%% P 5.2
+The method requires gold SQL for each training question and databases on
+which clients can execute queries. Labels compare results on a single
+database, so an incorrect query that matches the gold result can produce
+a noisy preference pair. The evaluation uses English questions and SQLite
+databases. The federated settings cover at most
+\fact{split.bird.a0.5.k20.clients} clients, with partial participation at
+one rate (\setting{part.clients} of \fact{split.bird.a0.5.k10.clients}
+clients per round). Generating and executing candidates adds computation
+at the clients. Data stay at the clients. The adapter updates are shared
+without differential privacy and can reveal information about the
+training data.
+
+%% P 5.3
+Future work could apply differential privacy to adapter uploads and
+evaluate larger federations at lower participation rates. It could also
+study aggregation weights that account for the quality of each client's
+preference pairs and explore federated reinforcement learning with
+execution rewards. Personalized federated preference optimization and
+continual adaptation as databases change are further directions.
+Preference labels could also use the principle of test-suite evaluation
+by checking each query on several versions of the local database.

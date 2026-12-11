@@ -1,0 +1,28 @@
+Organizations that cannot share their databases or annotated questions
+can use federated fine-tuning to jointly train a small language model
+that translates questions into structured query language (SQL), a task
+known as Text-to-SQL. Federated supervised fine-tuning (SFT) trains on
+gold SQL, the annotated query for each question, without using execution
+results. A client can use its own databases to check whether a generated
+query returns the same result as the gold query. We present \method{},
+which uses these checks to construct local preference pairs. After warm-up
+with federated averaging (FedAvg) SFT, each client samples queries from
+the broadcast global model at the start of each preference round. The
+client executes the queries locally and pairs correct and incorrect samples
+for the same question. It trains with direct preference optimization (DPO),
+using the broadcast model as the shared reference, and a term that
+increases the likelihood of correct samples. The server averages the
+clients' low-rank adaptation (LoRA) adapters. At the same number of
+communication rounds, \method{} improves execution accuracy (EX) over
+FedAvg SFT by \fact{seeds.gap.mean} points on
+the development split of the Big Bench for Large-Scale Database
+Grounded in Text-to-SQL (BIRD), averaged across training seeds, and by
+\texorpdfstring{\gap{spider}{fedavg}{4}{k2}{4}}{%
+  \csname pn@get\endcsname{gap/qwen15/spider/fedavg/4/k2/4}% Expandable for PDF metadata.
+} points on Spider test. Execution-error
+counts fall by about half on both benchmarks, and EX also exceeds that
+of centralized SFT on pooled data. The gain over FedAvg SFT holds
+across the measured client partitions and client counts. Preference
+rounds add local computation for generation and execution while keeping
+the same upload as FedAvg SFT, a LoRA adapter and a count per updating client.
+The adapter occupies a small fraction of the full model's size in bytes.

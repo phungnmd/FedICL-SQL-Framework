@@ -65,12 +65,13 @@ Direct preference optimization (DPO) learns from paired responses by
 comparing their relative likelihoods against a reference model, and
 centralized execution-guided variants construct and train on their
 pairs at one site~\cite{rafailov2023dpo,zhai2025excot,tao2024codelutra}.
-Federated Text-to-SQL has used supervised training on local gold SQL
-with server aggregation~\cite{zhang2023fl4sp}, while federated DPO
-(FedDPO) trains on preference datasets already held by clients with
-a fixed reference model~\cite{ye2024openfedllm}. Execution-guided
-Text-to-SQL also uses execution results to rerank candidates at
-inference~\cite{ni2023lever} or to reward model outputs during centralized
+Federated Text-to-SQL has used server aggregation of supervised updates
+from local gold SQL~\cite{zhang2023fl4sp}, while federated DPO (FedDPO)
+trains with a fixed reference model on preference datasets already held
+by clients~\cite{ye2024openfedllm}. Neither procedure uses execution
+feedback at the clients. The cited execution-guided Text-to-SQL methods
+operate at one site, using execution results to rerank candidates at
+inference~\cite{ni2023lever} or to reward model outputs during
 training~\cite{papicchio2025think2sql,yao2026arctic}. How can multiple clients
 collaboratively improve a shared Text-to-SQL model by exploiting locally
 generated SQL execution feedback and preference optimization, while
