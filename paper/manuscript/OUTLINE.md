@@ -18,11 +18,15 @@ thái là một trong: xong, chờ duyệt, đang làm, chưa bắt đầu.
 | # | Phase | Nội dung của phase | Trạng thái |
 |---|---|---|---|
 | 1 | Khung bài | Bài nói gì: research problem và bốn research question của thầy, bốn contribution, problem formulation, khung 5 section và số trang | xong |
-| 2 | Mạch lập luận | Mỗi section: mục tiêu, các bước lập luận người đọc đi qua và thứ mỗi bước dùng (float, claim, citation), điểm phải giữ | chờ duyệt |
-| 3 | Viết từng đoạn | Văn của từng đoạn, viết mới theo bước lập luận của nó | chưa bắt đầu |
+| 2 | Mạch lập luận | Mỗi section: mục tiêu, các bước lập luận người đọc đi qua và thứ mỗi bước dùng (float, claim, citation), điểm phải giữ | xong |
+| 3 | Viết từng đoạn | Văn của từng đoạn, viết mới theo bước lập luận của nó | đang làm |
 | 4 | Trình bày bài | Bài đã dàn trang: hình, bảng, phương trình, format của CMC; bốn statement và author block | chưa bắt đầu |
 
 Viết mới nghĩa là gì ở phase 3.
+
+Owner, 2026-12-11: bài được viết ngay theo dàn ý này; các hàng đang chờ
+kết quả (mục 6) là `??`, và phần liên quan được sửa hoặc viết lại khi
+có số.
 
 - Người viết nhận dàn ý của cả section, các bảng và macro đã sinh, và
   các dòng claim; viết section đó một mạch từ đầu tới cuối.

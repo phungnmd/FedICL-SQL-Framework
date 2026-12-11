@@ -23,11 +23,15 @@ not started.
 | # | Phase | Content of the phase | Status |
 |---|---|---|---|
 | 1 | Paper frame | What the paper says: the advisor's research problem and four research questions, four contributions, problem formulation, the 5-section frame and page counts | done |
-| 2 | Line of argument | Each section: goal, the argument steps the reader goes through and what each step uses (float, claim, citation), points that must be kept | awaiting approval |
-| 3 | Writing each paragraph | The text of each paragraph, written new from its argument step | not started |
+| 2 | Line of argument | Each section: goal, the argument steps the reader goes through and what each step uses (float, claim, citation), points that must be kept | done |
+| 3 | Writing each paragraph | The text of each paragraph, written new from its argument step | in progress |
 | 4 | Laying out the paper | The laid-out paper: figures, tables, equations, CMC format; the four statements and the author block | not started |
 
 What writing new means in phase 3.
+
+Owner, 2026-12-11: the paper is written now from this outline; the rows
+that wait on results (section 6) are `??`, and the parts they touch are
+fixed or written again when the numbers are in.
 
 - The writer receives the outline of the whole section, the generated
   tables and macros, and the claim rows; writes that section in one pass
