@@ -267,7 +267,10 @@ deviate.
   that no table or figure of the paper carries. A measurement that the
   surveyed papers of the same kind do not report (LoRA against full
   fine-tuning) stays in the notes; having it is not counted as a
-  strength of the paper. The ranking words of these notes ("closest work") are lab
+  strength of the paper. The same holds for training seeds and
+  significance tests, which no CMC paper read reports: they are never
+  a strength in an assessment, and more of them is not proposed unless
+  a claim of the paper needs it. The ranking words of these notes ("closest work") are lab
   words and stay in the notes.
 - Prior work is credited by what is true and can be checked: a
   citation at the sentence that uses its idea, one neutral description
