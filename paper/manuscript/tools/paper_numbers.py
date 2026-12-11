@@ -546,16 +546,16 @@ WEIGHTS = [("Number of preference pairs (\\method)", "k2"), ("Number of local qu
 # Table 7 by the three components of RQ4 (owner, 2026-12-11; outline 4.7). A block is (title, rows); a row
 # is (name, line, round, the row its difference is read against as (line, round) or None, the sets it
 # is run on or None for both). The line LOCAL_K2 is the mean over the clients that each run alone, with
-# the lowest and the highest client. In the first block each row adds one thing to the row above it,
-# so its difference is against that row; in the others a row is read against the first row of its
-# group (the method, or FedAvg SFT for centralized SFT). The preference rounds of every row start from
-# FedAvg SFT after WARMUP rounds (the first line of the table), except those of the method without
-# warm-up rounds (from the pretrained model) and of the clients alone (each from its local SFT epoch 2).
+# the lowest and the highest client. Every difference is against the method at the same round count,
+# one convention for the whole table (owner, 2026-12-11, after the section-by-section read); centralized
+# SFT against FedAvg SFT is in Table 2. The preference rounds of every row start from FedAvg SFT after
+# WARMUP rounds (the first line of the table), except those of the method without warm-up rounds (from
+# the pretrained model) and of the clients alone (each from its local SFT epoch 2).
 ABLATION_MAIN = [
     ("Execution feedback and preference term", [
-        ("FedAvg SFT, preference-round settings", "fedavgp", ROUNDS, None, None),
-        ("No preference term", "rft", ROUNDS, ("fedavgp", ROUNDS), None),
-        ("\\method", "k2", ROUNDS, ("rft", ROUNDS), None),
+        ("\\method", "k2", ROUNDS, None, None),
+        ("No preference term", "rft", ROUNDS, ("k2", ROUNDS), None),
+        ("FedAvg SFT, preference-round settings", "fedavgp", ROUNDS, ("k2", ROUNDS), None),
     ]),
     ("Preference construction", [
         ("\\method", "k2", ROUNDS, None, None),
@@ -565,8 +565,6 @@ ABLATION_MAIN = [
         ("No warm-up rounds", "k0", ROUNDS, ("k2", ROUNDS), None),
     ]),
     ("Federated aggregation", [
-        ("FedAvg SFT", "fedavg", ROUNDS, None, None),
-        ("Centralized SFT", "central", EPOCHS, ("fedavg", ROUNDS), None),
         ("\\method", "k2", ROUNDS, None, None),
         ("Preference rounds at one site", "pooled", ROUNDS, ("k2", ROUNDS), None),
         ("Preference rounds at each client alone", "localk2", ROUNDS, ("k2", ROUNDS), ("bird",)),

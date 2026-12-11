@@ -146,7 +146,7 @@ Research problem (the advisor's words, without the phrase "and execution
 environments"): "How can multiple clients collaboratively improve a
 shared Text-to-SQL model by exploiting locally generated SQL execution
 feedback and preference optimization, while preserving database privacy
-and addressing heterogeneous schemas and data distributions?" The paper
+across heterogeneous schemas and data distributions?" The paper
 states it at the end of the gap part of Section 1.
 
 Four RQs of the advisor, in his order; RQ1 and RQ4 in his exact words.

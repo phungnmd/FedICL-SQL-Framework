@@ -128,11 +128,11 @@ Bảng ký hiệu ở `TERMS.md`.
 
 ## 3. Research questions (4.1)
 
-Research problem (lời của thầy, bỏ cụm "and execution environments"):
+Research problem (lời của thầy, bỏ cụm "and execution environments"; "and addressing" thành "across" vì method không có phần riêng cho heterogeneity, như RQ2 bỏ "handling"; owner, 2026-12-11):
 "How can multiple clients collaboratively improve a shared Text-to-SQL
 model by exploiting locally generated SQL execution feedback and
-preference optimization, while preserving database privacy and
-addressing heterogeneous schemas and data distributions?" Bài nêu nó ở
+preference optimization, while preserving database privacy
+across heterogeneous schemas and data distributions?" Bài nêu nó ở
 cuối phần gap của Section 1.
 
 Bốn RQ của thầy, đúng thứ tự; RQ1 và RQ4 nguyên văn. RQ2 bỏ chữ
