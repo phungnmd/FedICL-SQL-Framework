@@ -54,7 +54,7 @@ TABCOLSEP = "3.5pt"  # the text is 131 mm wide; the default padding overfills it
 #   local1 .. local5   local SFT of each client, 3 epochs
 #   fedavg_<s>, k2_<s> the other BIRD setups (s: iid, a05, a05k10, a05k20, a05k10part5)
 #   fedprox            FedProx SFT on the clients of the main split, 4 rounds
-#   centralk2          the method at one site: centralized SFT epoch 2, then two pooled preference
+#   centralk2          the method at one site: centralized SFT epoch 2, then two pooled preference (parked)
 #                      rounds (rounds 3 and 4)
 #   pooled             the two preference rounds of the method on the pooled data, from FedAvg SFT
 #                      round 2 (rounds 3 and 4)
@@ -99,8 +99,6 @@ TEXT_DIFFS = [
     ("bird", MAIN, "k0", ROUNDS, "k2", ROUNDS),         # with and without warm-up rounds on BIRD dev (B5)
     ("spider", MAIN, "k0", 3, "k2", 3),                 # with and without warm-up rounds after three rounds
                                                         # on Spider test (C4)
-    ("bird", MAIN, "k2", ROUNDS, "centralk2", ROUNDS),  # the method at one site against the federated
-    ("spider", MAIN, "k2", ROUNDS, "centralk2", ROUNDS),  # method (Table 2, 4.6.1.2)
     ("bird", MAIN, "fedavg", ROUNDS + 1, "k2", ROUNDS),  # the method after four rounds against FedAvg
     ("spider", MAIN, "fedavg", ROUNDS + 1, "k2", ROUNDS),  # SFT after five (Fig. 3 and Table 6, 4.6.3.3;
                                                            # the order of tab_rounds)
@@ -262,18 +260,18 @@ def table_main(d: Data) -> str:
         levels = LEVELS.get(ds, SPIDER_LEVELS)
         pad = [""] * (4 - len(levels))
         fed = key(ds, "fedavg", ROUNDS)
-        # every row on both benchmarks (owner, 2026-12-11: local SFT and FedProx SFT on Spider, and
-        # the method at one site, centralized SFT epoch 2 then two pooled preference rounds)
+        # local SFT and FedProx SFT on BIRD dev only, the main dataset; the method at one site from
+        # the start is not run (owner, 2026-12-11: the lines are parked)
         rows = [
             {"name": "No training", "key": key(ds, "base", 0), "ref": True},
-            {"name": "Local SFT", "local": True, "ref": True},
+            {"name": "Local SFT", "local": True, "ref": True, "only": "bird"},
             {"name": "Centralized SFT", "key": key(ds, "central", EPOCHS), "ref": True},
             {"name": "FedAvg SFT", "key": fed, "base": True},
-            {"name": "FedProx SFT", "key": key(ds, "fedprox", ROUNDS)},
+            {"name": "FedProx SFT", "key": key(ds, "fedprox", ROUNDS), "only": "bird"},
             {"name": "FedDPO", "key": key(ds, "feddpo", ROUNDS)},
             {"name": "\\method", "key": key(ds, "k2", ROUNDS)},
-            {"name": "\\method{} at one site", "key": key(ds, "centralk2", ROUNDS), "ref": True},
         ]
+        rows = [r_ for r_ in rows if r_.get("only", ds) == ds]
         cells = ex_cells(d, ds, rows, where)
         lines.append(row([SET_NAME[ds], "EX"] + [name.capitalize() for name, _ in levels] + pad
                          + ["$\\Delta$", "Exec.\\ errors"]))
@@ -722,7 +720,7 @@ def table_schedules(d: Data) -> str:
 HEADLINE = [
     ("bird", MAIN, "fedavg", ROUNDS), ("bird", MAIN, "fedprox", ROUNDS), ("bird", MAIN, "feddpo", ROUNDS),
     ("bird", MAIN, "central", EPOCHS),
-    ("spider", MAIN, "fedavg", ROUNDS), ("spider", MAIN, "fedprox", ROUNDS), ("spider", MAIN, "feddpo", ROUNDS),
+    ("spider", MAIN, "fedavg", ROUNDS), ("spider", MAIN, "feddpo", ROUNDS),
     ("spider", MAIN, "central", EPOCHS),
     ("spider", "qwen05", "fedavg", ROUNDS), ("spider", "dsc13", "fedavg", ROUNDS),
 ]
@@ -1305,7 +1303,7 @@ def table_clients_main(stats: dict, d: Data) -> str:
         if len(clients) != len(LOCAL):
             raise SystemExit(f"{ds}: {len(clients)} clients against {len(LOCAL)} local SFT lines")
         for c in clients:
-            local = d.run(key(ds, f"local{c}", EPOCHS), f"tab_clients_main (not printed), {SET_NAME[ds]}")
+            local = d.runs.get(key(ds, f"local{c}", EPOCHS))  # none on Spider (owner, 2026-12-11)
             s1, s2 = stats[(ds, "start", c)], stats[(ds, "pref", c)]
             if s1["questions"] != s2["questions"]:
                 raise SystemExit(f"{ds} client {c}: the training questions differ between the preference rounds")

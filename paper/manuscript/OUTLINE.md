@@ -147,7 +147,7 @@ của framework, đóng góp của từng thành phần (`LAB_LOG.md`, 2026-12-1
 
 | RQ | Câu hỏi | Trả lời ở | Claims | Còn chờ |
 |---|---|---|---|---|
-| RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 4.6.1; Table 2, Fig. 3, Table 3 | A1 đến A6, C1, D1, D2, D4 | R12, R13, R17 |
+| RQ1 | Does execution-guided preference optimization improve Text-to-SQL generation performance compared with conventional federated SFT? | 4.6.1; Table 2, Fig. 3, Table 3 | A1 đến A6, C1, D1, D2, D4 | không |
 | RQ2 | How effective is the proposed framework when clients hold heterogeneous, non-IID database distributions? | 4.6.2; Table 4, 5 | D3, D6, A7, D5 | R14, R16 |
 | RQ3 | What communication and computational overhead does LoRA-based federated preference optimization incur? | 4.6.3; Table 6, Fig. 3 | E1, E2, E3 | không |
 | RQ4 | What are the contributions of client-side execution feedback, preference construction, and federated aggregation to the overall performance? | 4.7; Table 7 | B9, B11, B4, B1, B3, B10, B5, B7, B6 | R15 |
@@ -675,11 +675,8 @@ SFT?
   định của preference round đầu) method cao hơn 3.26 và 4.89;
   centralized SFT trên data gộp thêm dưới một điểm so với FedAvg SFT và
   method cao hơn nó 5.47 và 3.17 (so sánh hai model, không so hai nguồn
-  supervision); các gain này significant. Trên Spider test, hàng
-  FedProx SFT và hàng local SFT chờ R12 và R13 (`??`); khi có số, câu
-  về FedProx SFT và local SFT nêu cho cả hai benchmark. Hàng method tại
-  một site (4.4.3) chờ R17 (`??`) trên hai benchmark; bước nêu khoảng
-  cách giữa method federated và hàng đó bằng giá trị đo được. Dùng:
+  supervision); các gain này significant. FedProx SFT và local SFT chỉ
+  có trên BIRD dev (owner, 2026-12-11: hàng Spider không chạy). Dùng:
   Table 2; A5, A6.
 - 4.6.1.3 Theo round, với Fig. 3. Từ cùng warm-up adapter, một
   preference round tăng EX nhiều hơn một SFT round nữa (BIRD dev 3.52
@@ -718,8 +715,7 @@ hold heterogeneous, non-IID database distributions?
   nguyên nếu hai hàng mới cho thấy vậy; nếu không, bước nêu giá trị đo
   được. Dùng: Table 4; D3, D6.
 - 4.6.2.3 Local SFT, với Table 2. Model FedAvg SFT chung cao hơn mọi
-  model local SFT trên BIRD dev; khoảng local SFT trên Spider test nằm ở
-  Table 2 (chờ R13). Bảng theo client và đoạn về sample theo client
+  model local SFT trên BIRD dev. Bảng theo client và đoạn về sample theo client
   (tỷ lệ sample correct và execution error ở hai preference round) đã
   chuyển sang extended results. Dùng: Table 2; A7.
 - 4.6.2.4 Client update, với Table 5. Ở preference round đầu, update
@@ -828,8 +824,8 @@ Phải giữ:
   đo LoRA so với full fine-tuning ở notes, không vào bài.
 - RQ4: Table 7 xếp theo ba thành phần của thầy. So sánh preference
   round tại một site từ cùng warm-up federated chỉ ở 4.7.3 và Table 7;
-  4.8.2 dùng một vế. Hàng method tại một site từ đầu (R17) là hàng khác,
-  ở Table 2 và 4.6.1.2; văn không gộp hai hàng này thành một câu. Trọng số aggregation chỉ
+  4.8.2 dùng một vế. Method tại một site từ đầu không chạy (owner,
+  2026-12-11); văn không nói federation không tốn gì của cả method. Trọng số aggregation chỉ
   nêu cho preference round đầu (limit của B6); không claim gain EX cho
   trọng số. Hàng từng client chạy một mình bắt đầu từ local SFT của
   client, không từ warm-up federated; caption nói rõ.
@@ -901,7 +897,7 @@ Phải giữ:
 | Table 1 | các method federated liên quan theo task, client supervision, preference pair, objective, reference model | viết trong section Related Work |
 | Fig. 2 | overall architecture: warm-up round (FedAvg SFT trên gold SQL) và preference round với bốn bước Sample, Execute, Pair, Train, rồi aggregation | `fig_method_overview`, vẽ ở `paper/figures/fig_method_overview.svg` |
 | Algorithm 1 | toàn bộ training procedure | viết trong section Methodology, ở 3.9 |
-| Table 2 | BIRD dev và Spider test: EX, EX theo mức độ khó, Δ so với FedAvg SFT, số execution error; hai hàng trung bình 3 seed trên BIRD dev; khối Spider test thêm hàng Local SFT và FedProx SFT (R12, R13); mỗi khối thêm hàng method tại một site (R17) | `tab_main`, sinh bởi `tools/paper_numbers.py` |
+| Table 2 | BIRD dev và Spider test: EX, EX theo mức độ khó, Δ so với FedAvg SFT, số execution error; hai hàng trung bình 3 seed trên BIRD dev; Local SFT và FedProx SFT chỉ ở khối BIRD dev | `tab_main`, sinh bởi `tools/paper_numbers.py` |
 | Fig. 3 | EX theo round trên BIRD dev và Spider test, mức centralized SFT, khoảng cách với FedAvg SFT sau 4 round | `fig_rounds`, sinh bởi `tools/charts.py` |
 | Table 3 | xếp trên dưới (hai phần cạnh nhau không vừa bề rộng trang); trên: ba base model (Spider test); dưới: EX và TS trên Spider dev, Spider-Syn, Spider-Realistic (FedAvg SFT, method không warm-up, method, Δ) | `tab_models`, `tab_robust` |
 | Table 4 | các partition của BIRD train trên BIRD dev: FedAvg SFT, method, Δ; mức centralized SFT; thêm hàng α = 0.5 với 20 client (R16) và hàng 10 client với 5 client mỗi round (R14) | `tab_federated` |
@@ -941,11 +937,8 @@ Chờ kết quả.
 
 | # | Vào đâu | Người đọc cần hiểu gì | Chờ |
 |---|---|---|---|
-| R12 | 4.6.1.2, hàng FedProx SFT của khối Spider test (Table 2) | baseline SFT federated thứ hai có trên cả hai benchmark | `prox/*`: FedProx SFT trên Spider, 4 round (queue 2026-12-11) |
-| R13 | 4.6.1.2 và 4.6.2.3, hàng Local SFT của khối Spider test (Table 2) | mốc local có trên cả hai benchmark: train một mình có đạt mức model chung không | `local/client_c`: local SFT của 5 client Spider, 3 epoch (queue 2026-12-11) |
 | R14 | 4.6.2.1, 4.6.2.2, hàng partial participation (Table 4) | gain khi mỗi round chỉ một nửa số client tham gia | `bird_a05k10part5_sft`, `bird_a05k10part5_k2`: partition 10 client của BIRD, 5 client mỗi round, FedAvg SFT 4 round và method (queue 2026-12-11) |
 | R15 | 4.7.3, hàng từng client chạy một mình (Table 7) | vế federated aggregation của RQ4: preference training không có aggregation so với federated | `bird_local_k2` (queue 2026-12-11) |
-| R17 | 4.4.3, 4.6.1.2, hàng method tại một site (Table 2), hai benchmark | mốc centralized của chính method: federation lấy mất bao nhiêu của cả method (hàng một site của Table 7 chỉ gộp preference round, từ warm-up federated) | `central_k2`, `bird_central_k2`: centralized SFT epoch 2 rồi hai preference round gộp (queue 2026-12-11) |
 | R16 | 4.6.2.1, 4.6.2.2, hàng 20 client (Table 4) | mức số client thứ ba ở cùng α | `bird_a05k20_sft`, `bird_a05k20_k2`: partition α = 0.5 với 20 client của BIRD, FedAvg SFT 4 round và method (queue 2026-12-11); split dựng với tối thiểu 2 database mỗi client (các split khác: 3) |
 
 Mỗi hàng mới vào bài với giá trị đo được, kể cả khi nó thấp hơn mong

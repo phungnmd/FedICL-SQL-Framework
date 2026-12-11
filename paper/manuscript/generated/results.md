@@ -42,13 +42,6 @@ Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn củ
 
 ### Còn chờ
 
-- `local1` sau 3 round: Spider test
-- `local2` sau 3 round: Spider test
-- `local3` sau 3 round: Spider test
-- `local4` sau 3 round: Spider test
-- `local5` sau 3 round: Spider test
-- `fedprox` sau 4 round: Spider test
-- `centralk2` sau 4 round: BIRD dev, Spider test
 - `fedavg_a05k10part5` sau 4 round: BIRD dev
 - `k2_a05k10part5` sau 4 round: BIRD dev
 - `fedavg_a05k20` sau 4 round: BIRD dev
@@ -66,14 +59,14 @@ Khi một row về: `make numbers` (file này và tab Kết quả tự cập nh�
 | Line | Nhóm | Là gì | Bài dùng trên |
 | --- | --- | --- | --- |
 | `base` | Baseline | Pretrained model, không train | BIRD dev; Spider test |
-| `local1` | Baseline | Local SFT ở client 1, không federated (epoch) | BIRD dev; Spider test |
-| `local2` | Baseline | Local SFT ở client 2, không federated (epoch) | BIRD dev; Spider test |
-| `local3` | Baseline | Local SFT ở client 3, không federated (epoch) | BIRD dev; Spider test |
-| `local4` | Baseline | Local SFT ở client 4, không federated (epoch) | BIRD dev; Spider test |
-| `local5` | Baseline | Local SFT ở client 5, không federated (epoch) | BIRD dev; Spider test |
+| `local1` | Baseline | Local SFT ở client 1, không federated (epoch) | BIRD dev |
+| `local2` | Baseline | Local SFT ở client 2, không federated (epoch) | BIRD dev |
+| `local3` | Baseline | Local SFT ở client 3, không federated (epoch) | BIRD dev |
+| `local4` | Baseline | Local SFT ở client 4, không federated (epoch) | BIRD dev |
+| `local5` | Baseline | Local SFT ở client 5, không federated (epoch) | BIRD dev |
 | `central` | Baseline | Centralized SFT trên dữ liệu gộp của các client (epoch) | BIRD dev; Spider test |
 | `fedavg` | Baseline | FedAvg SFT | BIRD dev; Spider dev; Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-Realistic; Spider-Syn |
-| `fedprox` | Baseline | FedProx SFT, mu 0.01 | BIRD dev; Spider test |
+| `fedprox` | Baseline | FedProx SFT, mu 0.01 | BIRD dev |
 | `feddpo` | Baseline | FedDPO: DPO term, không NLL term, pair và reference của preference round đầu giữ cố định. Round 3 của nó cũng là method không có NLL term sau một preference round | BIRD dev; Spider test |
 | `k2` | Method | FedExec-SQL: 2 warm-up round (FedAvg SFT), rồi preference round | BIRD dev; Spider dev; Spider test; Spider test (DeepSeek-Coder-1.3B); Spider test (Qwen2.5-Coder-0.5B); Spider-Realistic; Spider-Syn |
 | `k0` | Component | Method không warm-up round: mọi round là preference round, từ pretrained model | BIRD dev; Spider dev; Spider test; Spider-Realistic; Spider-Syn |
@@ -91,7 +84,6 @@ Khi một row về: `make numbers` (file này và tab Kết quả tự cập nh�
 | `k2_a05` | Partition | Method, alpha 0.5, 5 client | BIRD dev |
 | `fedavg_a05k10` | Partition | FedAvg SFT, alpha 0.5, 10 client | BIRD dev |
 | `k2_a05k10` | Partition | Method, alpha 0.5, 10 client | BIRD dev |
-| `centralk2` | Khác |  | BIRD dev; Spider test |
 | `fedavg_a05k10part5` | Khác |  | BIRD dev |
 | `fedavg_a05k20` | Khác |  | BIRD dev |
 | `k0gold` | Khác |  | BIRD dev |
@@ -219,14 +211,8 @@ Khi một row về: `make numbers` (file này và tab Kết quả tự cập nh�
 | Row | EX | Easy | Medium | Hard | Extra | TS | Err | Wrong | Δ | Chỉ b | Chỉ a | p |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | No training | 68.05 | 87.45 | 71.41 | 59.18 | 45.94 | 59.71 | 287 | 399 | -6.66 | 92 | 235 | 1.4e-15 |
-| Local SFT, client 1 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
-| Local SFT, client 2 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
-| Local SFT, client 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
-| Local SFT, client 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
-| Local SFT, client 5 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
 | Centralized SFT | 75.03 | 91.06 | 78.30 | 67.17 | 56.30 | 69.07 | 159 | 377 | +0.32 | 113 | 106 | 0.69 |
 | FedAvg SFT | 74.71 | 90.64 | 78.18 | 66.74 | 55.74 | 68.05 | 173 | 370 |  |  |  |  |
-| FedProx SFT | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- |
 | FedDPO | 73.31 | 88.72 | 75.61 | 66.31 | 56.58 | 64.51 | 163 | 410 | -1.40 | 146 | 176 | 0.11 |
 | FedExec-SQL | 78.20 | 91.91 | 81.91 | 71.06 | 60.50 | 70.10 | 84 | 384 | +3.49 | 150 | 75 | 6.4e-7 |
 
@@ -263,7 +249,6 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `k2_a05` |  |  |  |  | 49.22 |  |
 | `fedavg_a05k10` |  |  |  |  | 41.46 |  |
 | `k2_a05k10` |  |  |  |  | 46.74 |  |
-| `centralk2` |  |  |  |  | -- |  |
 | `fedavg_a05k10part5` |  |  |  |  | -- |  |
 | `fedavg_a05k20` |  |  |  |  | -- |  |
 | `k0gold` |  | 39.24 |  |  |  |  |
@@ -294,14 +279,8 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | Line | 0 | 1 | 2 | 3 | 4 | 5 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `base` | 68.05 |  |  |  |  |  |
-| `local1` |  |  |  | -- |  |  |
-| `local2` |  |  |  | -- |  |  |
-| `local3` |  |  |  | -- |  |  |
-| `local4` |  |  |  | -- |  |  |
-| `local5` |  |  |  | -- |  |  |
 | `central` |  |  |  | 75.03 |  |  |
 | `fedavg` |  | 72.43 | 74.10 | 74.71 | 74.71 | 73.92 |
-| `fedprox` |  |  |  |  | -- |  |
 | `feddpo` |  |  |  | 73.59 | 73.31 |  |
 | `k2` |  |  |  | 77.46 | 78.20 |  |
 | `k0` |  |  |  | 77.69 | 78.02 |  |
@@ -313,7 +292,6 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `pooled` |  |  |  |  | 78.95 |  |
 | `reaggq` |  |  |  | 77.78 |  |  |
 | `reagge` |  |  |  | 76.94 |  |  |
-| `centralk2` |  |  |  |  | -- |  |
 
 ### Spider dev
 
@@ -1311,11 +1289,11 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | Line | Round | EX | Simple | Moderate | Challenging | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | `base` | 0 | 29.47 | 35.89 | 20.47 | 17.24 | 24.45 | 646 | 1 | 436 | bfa497a8 | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 2, BIRD dev |
-| `local1` | 3 | 34.81 | 42.49 | 23.49 | 22.07 | -- | 349 | 1 | 651 | d2416af7 | Table 2, BIRD dev; tab_clients_main (not printed), BIRD dev |
-| `local2` | 3 | 37.68 | 45.19 | 27.16 | 23.45 | -- | 399 | 2 | 557 | 1686ec94 | Table 2, BIRD dev; tab_clients_main (not printed), BIRD dev |
-| `local3` | 3 | 38.98 | 46.16 | 29.96 | 22.07 | -- | 342 | 4 | 594 | 2158a276 | Table 2, BIRD dev; tab_clients_main (not printed), BIRD dev |
-| `local4` | 3 | 34.16 | 41.62 | 22.63 | 23.45 | -- | 490 | 2 | 520 | c7b5a689 | Table 2, BIRD dev; tab_clients_main (not printed), BIRD dev |
-| `local5` | 3 | 39.50 | 46.92 | 29.53 | 24.14 | -- | 328 | 2 | 600 | b90847de | Table 2, BIRD dev; tab_clients_main (not printed), BIRD dev |
+| `local1` | 3 | 34.81 | 42.49 | 23.49 | 22.07 | -- | 349 | 1 | 651 | d2416af7 | Table 2, BIRD dev |
+| `local2` | 3 | 37.68 | 45.19 | 27.16 | 23.45 | -- | 399 | 2 | 557 | 1686ec94 | Table 2, BIRD dev |
+| `local3` | 3 | 38.98 | 46.16 | 29.96 | 22.07 | -- | 342 | 4 | 594 | 2158a276 | Table 2, BIRD dev |
+| `local4` | 3 | 34.16 | 41.62 | 22.63 | 23.45 | -- | 490 | 2 | 520 | c7b5a689 | Table 2, BIRD dev |
+| `local5` | 3 | 39.50 | 46.92 | 29.53 | 24.14 | -- | 328 | 2 | 600 | b90847de | Table 2, BIRD dev |
 | `central` | 3 | 43.29 | 52.11 | 32.33 | 22.07 | -- | 209 | 1 | 661 | fbef1fc5 | Fig. 3, BIRD dev; Table 2, BIRD dev; Table 4; Table 7, BIRD dev; Table S5, BIRD dev |
 | `fedavg` | 1 | 38.85 | 46.16 | 28.66 | 24.83 | 32.99 | 372 | 1 | 566 | 91e5fcdd | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Table S4, BIRD dev |
 | `fedavg` | 2 | 42.70 | 50.49 | 31.25 | 29.66 | 36.11 | 286 | 1 | 593 | 53c7bee1 | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table 7, BIRD dev; Table S4, BIRD dev; text |
@@ -1345,7 +1323,6 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `k2_a05` | 4 | 49.22 | 56.32 | 39.66 | 34.48 | -- | 95 | 8 | 684 | d4fa3529 | Table 4 |
 | `fedavg_a05k10` | 4 | 41.46 | 49.95 | 28.23 | 29.66 | -- | 300 | 2 | 598 | bfa9d430 | Table 4 |
 | `k2_a05k10` | 4 | 46.74 | 53.19 | 38.36 | 32.41 | -- | 144 | 9 | 673 | e8a2489a | Table 4 |
-| `centralk2` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, BIRD dev; text |
 | `fedavg_a05k10part5` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4 |
 | `fedavg_a05k20` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4 |
 | `k0gold` | 1 | 39.24 | 46.38 | 29.74 | 24.14 | 31.36 | 105 | 29 | 827 | ff917437 | Table of warm-up schedules (Supplementary), BIRD dev; text |
@@ -1376,18 +1353,12 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | Line | Round | EX | Easy | Medium | Hard | Extra | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | `base` | 0 | 68.05 | 87.45 | 71.41 | 59.18 | 45.94 | 59.71 | 287 | 0 | 399 | 12456b56 | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Section 5.2, form of the answers; Table 2, Spider test |
-| `local1` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; tab_clients_main (not printed), Spider test |
-| `local2` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; tab_clients_main (not printed), Spider test |
-| `local3` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; tab_clients_main (not printed), Spider test |
-| `local4` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; tab_clients_main (not printed), Spider test |
-| `local5` | 3 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; tab_clients_main (not printed), Spider test |
 | `central` | 3 | 75.03 | 91.06 | 78.30 | 67.17 | 56.30 | 69.07 | 159 | 1 | 377 | 16f82c69 | Fig. 3, Spider test; Table 2, Spider test; Table 7, Spider test; Table S5, Spider test |
 | `fedavg` | 1 | 72.43 | 89.15 | 75.26 | 63.71 | 54.90 | 65.11 | 215 | 0 | 377 | d6bfc763 | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Table S4, Spider test |
 | `fedavg` | 2 | 74.10 | 89.36 | 78.65 | 65.23 | 54.62 | 67.16 | 183 | 0 | 373 | 0699ac6d | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Table 4, Spider test; Table 7, Spider test; Table S4, Spider test; text |
 | `fedavg` | 3 | 74.71 | 90.21 | 78.88 | 67.17 | 54.06 | 68.10 | 164 | 0 | 379 | 6558ebfe | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Table 4, Spider test; Table S4, Spider test; text |
 | `fedavg` | 4 | 74.71 | 90.64 | 78.18 | 66.74 | 55.74 | 68.05 | 173 | 0 | 370 | da0871d4 | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Section 5.2, form of the answers; Table 2, Spider test; Table 3; Table 6; Table 7, Spider test; Table S4, Spider test; Table S5, Spider test; Table of the execution filter, Spider test; tab_causes; text |
 | `fedavg` | 5 | 73.92 | 90.64 | 79.11 | 64.36 | 51.82 | 67.40 | 188 | 1 | 372 | 1e6c9737 | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Table 6; Table S4, Spider test; text |
-| `fedprox` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; Table S5, Spider test |
 | `feddpo` | 3 | 73.59 | 88.94 | 75.50 | 68.03 | 56.02 | 65.16 | 167 | 0 | 400 | f8485b4b | Fig. 3, Spider test; Table 4, Spider test |
 | `feddpo` | 4 | 73.31 | 88.72 | 75.61 | 66.31 | 56.58 | 64.51 | 163 | 2 | 410 | 9f9aeb37 | Fig. 3, Spider test; Table 2, Spider test; Table 7, Spider test; Table S5, Spider test; tab_causes; text |
 | `k2` | 3 | 77.46 | 91.49 | 80.63 | 71.06 | 59.66 | 69.26 | 99 | 0 | 385 | be787676 | Fig. 3, Spider test; Figure of EX by GPU minutes (extended results), Spider test; Table 4, Spider test; Table 7, Spider test; Table S4, Spider test; Table of server weights (Supplementary), Spider test; text |
@@ -1404,7 +1375,6 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `pooled` | 4 | 78.95 | 92.98 | 82.03 | 71.27 | 63.03 | 70.47 | 79 | 1 | 373 | 06b493cb | Table 7, Spider test |
 | `reaggq` | 3 | 77.78 | 91.49 | 81.21 | 71.06 | 60.22 | -- | 99 | 0 | 378 | 7196832a | Table 7, Spider test; Table of server weights (Supplementary), Spider test; text |
 | `reagge` | 3 | 76.94 | 90.85 | 80.40 | 69.98 | 59.38 | -- | 106 | 0 | 389 | 7196832a | Table 7, Spider test; Table of server weights (Supplementary), Spider test; text |
-| `centralk2` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 2, Spider test; text |
 
 ### Spider dev
 

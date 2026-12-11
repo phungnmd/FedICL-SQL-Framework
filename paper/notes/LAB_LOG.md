@@ -4,6 +4,33 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 18:00: four lines parked, the 69-client pilot moved up (owner)
+
+- Proposed here and approved by the owner after the pooled BIRD read:
+  park `central_k2/*`, `bird_central_k2/*` (R17, about 20 h), `prox/*`
+  (R12, 9.5 h) and `local/*` (R13, 8.5 h); move `bird_iid69_*` (the
+  pilot of 69 clients) to right after the hybrid rounds. Reasons: the
+  cost of the federation is measured per stage (SFT: centralized 0.72
+  and 0.32 above FedAvg SFT; preference rounds: one site 0.65 below on
+  BIRD, 0.75 above on Spider), so R17 adds a row whose value follows
+  from them; FedProx SFT and Local SFT are on BIRD, the main dataset,
+  FedProx level with FedAvg SFT (+0.19) and every client alone below
+  it. The pilot is the one run that can make a setting where FedAvg
+  SFT falls (RQ2), and its read decides whether `bird_a05k20` (24 h)
+  runs. Queue about 82 h (estimate), from about 126 h.
+- `fedicl-sql` `1f2f9819` (pushed): the four blocks moved unchanged to
+  `queues/parked.toml` (their vars stay in `active.toml`), the pilot
+  block after `bird_hybrid_k2`; order tests follow; `uv run pytest -q`
+  729 passed, 7 skipped. The running hybrid round is not touched.
+- Paper: `tools/paper_numbers.py` prints Table 2 without the one-site
+  method row and with Local SFT and FedProx SFT in the BIRD block only;
+  the Spider FedProx test leaves the table of tests. 9 rows wait (Table
+  4: R14, R16; Table 7: R15). R12, R13, R17 out of `OUTLINE.md`,
+  `OUTLINE_EN.md` and `CLAIMS.md` (A5, A6, A7, B7 scopes). The
+  sentences of 4.4.3, 4.6.1.2 and 4.6.2 that used the rows go to a
+  writer on Opus (the Codex session is out of quota until 19:19):
+  `cold_reviews/2026-12-11_parked_rows_prompt.md`.
+
 ## 2026-12-11, 17:40: pooled round 2 on BIRD read (R6): level with the federated round
 
 - `bird_pooled_k2/round_2` on BIRD dev (`fedicl-sql` `6dfcf1ad`, eval

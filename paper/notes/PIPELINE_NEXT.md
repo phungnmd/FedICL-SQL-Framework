@@ -2,42 +2,38 @@
 
 ## Status
 
-Read 2026-12-11, 17:45. One card only. `bird_pooled_k2/eval_2` is read
+Read 2026-12-11, 18:00; queue changed 2026-12-11 (`fedicl-sql`
+`1f2f9819`, pushed). One card only. `bird_pooled_k2/eval_2` is read
 (`6dfcf1ad`): 48.11 on BIRD dev against 48.76 for the federated round
 (101 questions against 111, p 0.54): level, as on Spider; Table 7 has
 its BIRD cell. The worker goes on with `bird_hybrid_k0`. No command to
 run on the server. Running, then next: the two hybrid rounds on BIRD
 (rows 69 and 70): one preference round with a loss term per question
 kind, on stored samples, (a) from the base model, then (b) after the
-warm-up. The eight lines below them follow, ordered by
-how early their signal is needed for the direction of the paper: what
-the federation costs the whole method, then what it costs with fewer
-or more clients, then the rows that only complete a table.
-
-The pooled row pools the preference rounds only, from the federated
-warm-up; the method trained at one site from the start is rows 66 and
-67 below.
+warm-up. Then the pilot of 69 clients (row 68), moved up (owner,
+2026-12-11): its read says whether the 20-client line (row 65) is worth
+its 24 h. Parked the same day (owner): rows 66 and 67 (the method at one
+site from the start; the SFT stage and the preference rounds are each
+measured federated against one site), rows 61 and 62 (FedProx SFT and
+Local SFT on Spider; both are on BIRD, the main dataset). The worker
+reads the new order at its next pull, with no restart.
 
 The paper is written in its five sections (2026-12-11, paper
 repository `bc6f276`); the cells and sentences of the rows below print
 `??` until each row is committed, then `make numbers`, `make`, and the
 sentences that use the row are read again.
 
-Queued, in file order (hours are estimates on one card; about 126 h in
+Queued, in file order (hours are estimates on one card; about 82 h in
 all):
 
 | # | Tasks | Signal, and the row of the paper (`OUTLINE.md`, section 6) | RQ | About |
 |---|---|---|---|---|
 | 69 | `bird_hybrid_k0/*`: preference round 1 from the base model on the samples of `bird_k0/round_1`, with gold and anchor rows, on BIRD dev | can a round with a term per question kind replace the FedAvg SFT warm-up; no row of the paper yet | RQ4 | 3.5 h |
 | 70 | `bird_hybrid_k2/*`: the same round from FedAvg SFT round 2 on the samples of `bird_k2/round_1`, on BIRD dev | does it improve the method's round; a part of the method if it passes | RQ4 | 4.5 h |
-| 66 | `central_k2/*`: centralized SFT epoch 2 on Spider, then the two preference rounds pooled; each on Spider test | how far the federated method is from the method at one site; R17, Table 2 | RQ1 | 6 h |
-| 63 | `bird_a05k10part5_sft/*`, `bird_a05k10part5_k2/*`: the 10 clients of alpha 0.5 on BIRD, 5 drawn a round; FedAvg SFT 4 rounds and the method | what is lost when half of the clients join a round; R14, Table 4 | RQ2 | 13.5 h |
-| 67 | `bird_central_k2/*`: the same as row 66 on BIRD, each round on BIRD dev | as row 66, on the main dataset; R17, Table 2 | RQ1 | 14 h |
 | 68 | Pilot, one database per client (69 clients of BIRD train, split `iid/k69`): `bird_iid69_sft/*` (FedAvg SFT rounds 1 and 2), `bird_iid69_k2/*` (one preference round from that round 2), `bird_iid69_k0/*` (one preference round from the base model); each on BIRD dev | how far FedAvg SFT falls with 69 clients, how much a preference round takes back, and whether the warm-up still pays there; no row of the paper yet | RQ2 | 18 h |
+| 63 | `bird_a05k10part5_sft/*`, `bird_a05k10part5_k2/*`: the 10 clients of alpha 0.5 on BIRD, 5 drawn a round; FedAvg SFT 4 rounds and the method | what is lost when half of the clients join a round; R14, Table 4 | RQ2 | 13.5 h |
 | 65 | `bird_a05k20_sft/*`, `bird_a05k20_k2/*`: alpha 0.5 with 20 clients on BIRD; FedAvg SFT 4 rounds and the method | whether the loss grows with the number of clients (10 clients: 2.48 below 5); R16, Table 4 | RQ2 | 24 h |
 | 64 | `bird_local_k2/*`: each BIRD client alone, two preference rounds from its local SFT epoch 2, both rounds on BIRD dev | R15: row without aggregation, Table 7 | RQ4 | 18 h |
-| 61 | `prox/*`: FedProx SFT (mu 0.01) on the Spider clients, 4 rounds, each on Spider test | R12: FedProx SFT row of the Spider block, Table 2 | RQ1 | 9.5 h |
-| 62 | `local/client_1` to `client_5`: local SFT of each Spider client, 3 epochs, each on Spider test | R13: Local SFT row of the Spider block, Table 2 | RQ1 | 8.5 h |
 
 How the reads steer the direction (a component specific to the
 federated setting; `LAB_LOG.md`, 2026-12-11, 11:40):
@@ -45,7 +41,6 @@ federated setting; `LAB_LOG.md`, 2026-12-11, 11:40):
 | Read | If the gap is large | If it is small |
 |---|---|---|
 | rows 69, 70 against `bird_k0/round_1` (41.85) and `bird_k2/round_1` (46.22); pass: EX at least 1 point above, challenging at least 24 (69) or not below its control (70), simple not below 49.7 (69) or its control (70), "no such column" not above its control | (a) passes: round 2 and on toward 4 rounds, against 48.76; (b) passes: round 2 against 48.76, and the rows become a part of the method with an ablation of each kind | no gain: the warm-up stays, the loss stays as it is; the probe stays in the notes |
-| rows 66, 67 against the method (78.20 Spider test, 48.76 BIRD dev) | the loss is in the federated warm-up (the pooled preference rounds from the same warm-up are level): look at the SFT rounds, not at the average of the preference rounds | the federation costs the method nothing at 5 clients; no component can show a gain there |
 | row 63 against `bird_a05k10` (41.46, 46.74) | partial participation is where a part can show a gain (selection of clients, local work) | the method is robust to it; stated as a result |
 | row 68: `bird_iid69_sft` rounds 1, 2 against 5 clients (38.85, 42.70); `bird_iid69_k2/round_1` against 46.22; `bird_iid69_k0/round_1` against `bird_iid69_sft/round_1` (5 clients: 41.85 against 38.85) | FedAvg SFT falls far and the preference round takes much of it back, or the round without warm-up is level with the round after it: the warm-up becomes a setting that depends on the number of clients, and the gain over FedAvg SFT grows with the clients | both fall alike: one database per client needs more rounds; the row stays in the notes |
 | row 65 against 5 and 10 clients (FedAvg SFT 44.65, 41.46; the method 49.22, 46.74) | the loss grows with the clients: aggregation or local work at many clients is the direction | the loss at 10 clients does not grow |
@@ -55,10 +50,6 @@ come from the records of the rounds (`make numbers`, no GPU).
 
 What to know about the new lines (`LAB_LOG.md`, 2026-12-11):
 
-- Rows 66 and 67 start from the committed centralized SFT rows of epoch
-  2 (`central_ddl_rows_e2_s0`, `central_bird_ddl_e2_s0`); whether their
-  adapters are still on the server is not checked: if one is missing,
-  round 1 stops with the missing path.
 - Partial participation, clients of global rounds 1 to 4 (seed 0):
   3, 5, 6, 8, 9; 2, 5, 6, 9, 10; 4, 5, 6, 7, 8; 2, 3, 4, 8, 10. Both
   lines train the same clients in a round (`--participation-offset 2`
@@ -233,6 +224,9 @@ estimates).
     4 and the method, 2 h;
   - `spider_sets_var/*`, `qwen05b_var/*`: Spider-Syn, Realistic and DK,
     the 1.5B rows by round and the ten 0.5B rows, evaluations only, 2 h;
+  - `central_k2/*`, `bird_central_k2/*` (the method at one site from
+    the start, 6 h and 14 h), `prox/*` (FedProx SFT on Spider, 9.5 h),
+    `local/*` (Local SFT on Spider, 8.5 h): parked 2026-12-11 (owner);
   - `iid_sft/round_4`, `iid_k2/*`, `a05_*`, `a05k10_*`: the federated
     setups on Spider (parked 2026-11-29, owner: they run on BIRD), 8 h,
     13 h and 13 h; the IID blocks go back after `iid_sft/publish_eval_3`.
