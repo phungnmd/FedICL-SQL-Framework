@@ -113,3 +113,49 @@ hỏi, trả lời từ tài liệu đó. Mỗi mục ghi tên mục của exten
 - Nếu reviewer hỏi các setting được chọn thế nào: bảy giá trị của preference round lấy từ một bài đã công bố, CodeLutra (arXiv 2411.05199v3), không chọn trên tập đánh giá. Main text của bài đó: 10 sample mỗi câu hỏi ở temperature 1.0, 1 epoch mỗi iteration; App. A.6 và Table 4: beta 0.1, learning rate 5e-5, batch 16, weight decay 1e-4. Lambda = 1 và M = 2 là của bài này (CodeLutra dùng 10 pair mỗi câu hỏi).
 - Vì sao bài không nêu nguồn: cả bảy đều là giá trị phổ biến (beta 0.1 là giá trị của bài DPO; 5e-5, batch 16, temperature 1 và 1 epoch mỗi round là mặc định thường gặp), và một câu liệt kê bảy setting từ một bài hướng người đọc sang bài đó. Ý tưởng của bước local vẫn được ghi công bằng cite ở Section 1 (đoạn 3 và đoạn đề xuất method), Section 2.4 (đoạn 2, nơi duy nhất nêu tên CodeLutra) và Section 4.6.
 
+## Non-IID khi train từ pretrained model (bước 2.3.4, thêm rồi gỡ khỏi outline ngày 2026-12-11)
+
+Câu hỏi reviewer có thể đặt: FedAvg SFT không giảm khi partition lệch
+hơn (BIRD dev sau 4 round: IID 42.50; alpha 0.1 là 42.57, 44.65, 43.68
+qua ba seed), vậy partition có đủ lệch không, setup có bị chọn cho dễ
+không?
+
+Trả lời, hai phần.
+
+1. Partition khác nhau thật (`generated/results.md`, mục 2.1): ở IID
+   mỗi client có 40 đến 43% câu hard và 1,432 đến 2,712 câu hỏi; ở
+   alpha 0.1 là 25 đến 58% và 683 đến 3,059. FedAvg SFT IID so với
+   alpha 0.1 (seed 0): +0.07, p 1; method: +0.39, p 0.67 (McNemar tính
+   trong session ngày 2026-12-11, chưa là số generated).
+2. Các nghiên cứu đã công bố đo ra cùng hiện tượng khi federated
+   training bắt đầu từ pretrained model. Mỗi dòng có fact row trong
+   `paper/manuscript/checks/02_related_rows.md` và entry trong
+   `references.bib`; bản gốc đọc ngày 2026-12-11.
+
+   | Bài, key | Fact row | Đo trên gì | Thấy gì |
+   |---|---|---|---|
+   | Nguyen et al., ICLR 2023, `nguyen2023where` | AW.1, AW.2 | Image classification và next-word language modeling | Bắt đầu từ pretrained model thu hẹp khoảng cách giữa client data IID và non-IID (CIFAR-10, alpha 0.1 so với 10: pretrained 75.9 so với 80.1; random 50.6 so với 72.8) |
+   | Weller et al., NAACL 2022, `weller2022pretrained` | AX.1 | Pretrained multilingual model, mỗi client một ngôn ngữ | Partition non-IID đổi kết quả ít (text classification, IID so với non-IID: pretrained 88.3 so với 86.7; random 81.8 so với 74.4) |
+   | Luo et al., ACM TOSEM 35(3), 2026, `luo2026fedrepair` | AY.1, AY.2 | Code LLM 7B đến 15B, QLoRA, program repair; client khác nhau về coding style, code complexity, code embedding | Ảnh hưởng so với IID được bài đó xếp là negligible (Finding 5) |
+   | FedAgent, NeurIPS 2026, `chen2026fedagent` | AH.3, AH.4 | Reinforcement learning cho LLM agent | Giữ mức khi client khác nhau về phân phối task; giảm khi environment của client phản hồi khác nhau |
+
+   Giới hạn khi dùng: không bài nào đo Text-to-SQL hay partition
+   Dirichlet theo độ khó database, nên mỗi finding nêu kèm task của nó.
+   Ranh giới của FedAgent ứng với Text-to-SQL là khác SQL dialect hay
+   engine; bài chỉ chạy SQLite (Limitations).
+
+Đã đọc và không dùng: FedLLM-Bench (fact row AZ: nó xếp hạng thuật toán
+trên một dataset, không có partition IID, hai lý do nó nêu là phỏng
+đoán của tác giả); Chen et al., ICLR 2023 (chỉ visual recognition);
+FedSTIP-Tuning (kết quả không đổi theo alpha là do objective của
+method).
+
+Vì sao không ở trong bài (owner, 2026-12-11): bài không nêu rằng FedAvg
+SFT không giảm theo skew (4.6.2 nêu gain ở mọi partition), nên một đoạn
+literature ở 2.3 trả lời câu hỏi bài chưa đặt; nó thêm bốn citation key
+mà không claim nào cần, ngay sau lượt rút gọn Section 2.
+
+Khi nào vào bài: `OUTLINE.md`, mục 6, Open 3. Nếu vào, đoạn nằm cuối
+2.3, sau đoạn về Zhang et al., và chỉ mô tả: mỗi finding kèm task của
+nó, không số của bài khác, không câu nào về setup hay kết quả của bài,
+không từ xếp hạng; câu nêu kết quả phẳng nằm ở 4.6.2 và vào cùng lúc.

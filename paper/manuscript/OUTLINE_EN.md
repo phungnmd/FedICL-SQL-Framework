@@ -201,7 +201,6 @@ clause.
 | Method above centralized SFT | 4.6.1.2, with numbers | abstract |
 | Client heterogeneity of the setting | 1.4 (challenge), 4.2.2 (partition) | 4.6.2 (results); contribution 4 |
 | Client updates point the same way in the first preference round | 4.6.2.4, Table 6 | 4.8.2 interprets |
-| What earlier studies measured about non-IID data when training starts from a pretrained model | 2.3.4 | nowhere else (4.6.2 states this paper's numbers, without a citation) |
 | Databases without rows give no pairs | 3.5.3 | 3.6.1 (qualifying condition) |
 | What TS checks | 4.5.1 | 4.6.1.5; 4.7.2; 4.8.3 |
 | Test of the main comparisons | 4.5.2 (how tested) | 4.6.1.1, 4.6.1.2, 4.6.1.5 (results, in words) |
@@ -418,22 +417,6 @@ FedExec-SQL sits in Table 1.
   for eight clients, fine-tune T5-base on local gold SQL, FedAvg, FedOPT
   and FedProx with loss-reduction reweighting, evaluated by exact string
   match. Uses: `zhang2023fl4sp`.
-- 2.3.4 Non-IID data when training starts from a pretrained model. The
-  reader learns what earlier studies measured about the effect of
-  non-IID client data when federated training starts from a pretrained
-  model. Nguyen et al.: pretrained initialization narrows the gap
-  between IID and non-IID client data (image classification and
-  next-word language modeling). Weller et al.: with pretrained
-  multilingual models, a partition with one language per client changes
-  the result little. Luo et al.: in federated fine-tuning of code LLMs
-  for program repair, heterogeneous client code has a negligible effect
-  compared with IID. FedAgent: reinforcement learning of LLM agents
-  keeps its level when clients differ in their task distribution, and
-  degrades when the clients' environments respond differently. Each
-  finding is stated with its task; the paragraph only describes and
-  says nothing about the setup or the results of this paper. Uses:
-  `nguyen2023where`, `weller2022pretrained`, `luo2026fedrepair`,
-  `chen2026fedagent`; fact rows AW, AX, AY, AH.
 - 2.4.1 RLHF and DPO. One sentence on RLHF (the advisor's point); DPO
   learns from preferred and dispreferred responses with a reference
   model, with no reward model needed. Uses: `ouyang2022instructgpt`,
@@ -1014,10 +997,16 @@ submission.
    repository in Availability of Data and Materials; the repository
    public at submission.
 2. One sentence on federated self-training in 2.3: add it or not.
-3. The paragraph of step 2.3.4 is not written yet (step added on
-   2026-12-11, owner): the writer's prompt is
-   `cold_reviews/2026-12-11_rel234_prompt.md`, to be sent after the
-   Section 2 fix of the shortening pass is done.
+3. The literature on non-IID data when training starts from a
+   pretrained model (Nguyen, Weller, Luo, FedAgent): not in the paper
+   (owner, 2026-12-11; step 2.3.4 was added and removed the same day).
+   Looked at again once R14, R16 and the 69-client pilot are read: if
+   the answer to RQ2 states as a finding that skew over difficulty
+   changes little while the number of clients changes more, the
+   sentence that FedAvg SFT does not fall with skew (4.6.2) and the
+   literature paragraph (end of 2.3) enter together; otherwise both
+   stay out. Material: `paper/notes/REBUTTAL_NOTES.md`, section
+   "Non-IID khi train từ pretrained model".
 
 Waiting on results.
 

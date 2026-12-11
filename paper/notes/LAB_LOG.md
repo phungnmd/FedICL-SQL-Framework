@@ -4,6 +4,32 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 16:13: step 2.3.4 removed; the literature on non-IID data with pretrained models goes to the rebuttal notes (owner)
+
+- Owner, after asking whether the paragraph earns its place: no. The
+  paper does not say that FedAvg SFT stays level under skew (4.6.2
+  states the gain at every partition), so a paragraph of Related Work
+  on why it stays level answers a question the text has not raised; in
+  the only form the writing rules allow (description, no link to our
+  table) the reader has to make the link alone; and it adds four
+  citation keys no claim needs, right after Section 2 was shortened.
+- Changed: step 2.3.4, its line in "Mỗi ý nói ở đâu" and the open item
+  are out of `OUTLINE.md` and `OUTLINE_EN.md`; Open 3 of section 6 now
+  holds when it is looked at again (R14, R16 and the 69-client pilot
+  read, and the answer to RQ2 stated as a finding on skew against the
+  number of clients: then the sentence on the level baseline and the
+  paragraph enter together). `REBUTTAL_NOTES.md` has the section
+  "Non-IID khi train từ pretrained model": the question, our partition
+  statistics and tests, the four works with their fact rows, what was
+  read and not used. The writer's prompt is deleted; no sentence of the
+  paper changed.
+- Kept: the three entries of `references.bib` (marked not cited) and
+  fact rows AW to AZ and AH.4.
+- Seen while writing the section, not changed: row C17 of
+  `REBUTTAL_NOTES.md` gives the IID split as 34 to 52% hard questions
+  and 1,298 to 2,028 questions a client; `generated/results.md`,
+  section 2.1, gives 40 to 43% and 1,432 to 2,712 for `bird.iid.k5`.
+
 ## 2026-12-11, 16:30: sources on non-IID data with pretrained models checked; step 2.3.4 added, its paragraph waits for the writer
 
 - Owner: the literature on why non-IID client data change little when

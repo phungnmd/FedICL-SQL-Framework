@@ -182,7 +182,7 @@ làm. Sửa:
 | Phần | Việc | Cần run? |
 |---|---|---|
 | Table 4 | Hàng theo thứ tự IID, α 0.5, α 0.1, rồi đường kẻ, α 0.5 với 10 client; giữ hàng centralized SFT làm mốc. Thêm hai cột thành phần client: số câu hỏi mỗi client (IID 1,432 đến 2,712; α 0.5 k5 1,273 đến 2,830; α 0.1 683 đến 3,059; α 0.5 k10 255 đến 1,541) và % câu hard mỗi client (40 đến 43; 34 đến 55; 25 đến 58; 26 đến 53) | Không, `tools/paper_numbers.py` đã sinh |
-| 4.6.2.2, vế skew | FedAvg SFT IID đặt cạnh ba seed của α 0.1. Phần literature vào Related Work, bước 2.3.4 (owner, 2026-12-11): Nguyen, Weller, Luo và FedAgent, mỗi bài một finding kèm task của nó; 4.6.2 và 4.8 nêu số của bài, không cite | Không |
+| 4.6.2.2, vế skew | FedAvg SFT IID đặt cạnh ba seed của α 0.1. Phần literature (Nguyen, Weller, Luo, FedAgent) không vào bài, giữ ở `REBUTTAL_NOTES.md` (owner, 2026-12-11); xét lại khi R14, R16 và pilot 69 client đã đọc (`OUTLINE.md`, mục 6, Open 3) | Không |
 | 4.6.2.2, vế số client | McNemar FedAvg SFT α 0.5 k5 so với k10 significant (p 4.5e-5), nhưng chỉ một seed và khoảng một nửa mức giảm lấy lại được bằng server step 2. Câu đặt trọng tâm vào gain giữ (5.28); mức giảm nêu như số của Table 4, không kèm nguyên nhân (đã vào `OUTLINE.md`, 4.6.2.2) | Không |
 | 4.6.2.3, 4.6.2.4 | Giữ như outline. Precedent cho Table 6: cosine giữa client của FedSA-LoRA Fig. 2 | Không |
 
