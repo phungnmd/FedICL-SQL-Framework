@@ -70,14 +70,16 @@ alone (`paper/notes/JOURNAL_BAR.md`).
   2026-12-10), in his order. RQ1: does execution-guided preference
   optimization improve on conventional federated SFT. RQ2: how
   effective is the framework with heterogeneous, non-IID clients. RQ3:
-  how much communication and computation LoRA-based federated
-  preference optimization saves. RQ4: what client-side execution
+  what communication and computational overhead LoRA-based federated
+  preference optimization incurs. RQ4: what client-side execution
   feedback, preference construction and federated aggregation each
   contribute. The paper is arranged by them and answers each as it is
   worded; when the evidence does not answer one, the missing evidence is
   named and run, and the question is not reworded to fit the results.
-  One change, by the owner (2026-12-11): RQ2 drops "handling", since
-  the method has no part for non-IID data (`OUTLINE.md`, section 7).
+  Two changes, by the owner (2026-12-11): RQ2 drops "handling", since
+  the method has no part for non-IID data, and RQ3 asks for the
+  overhead of the framework instead of the reduction through LoRA,
+  which every baseline shares (`OUTLINE.md`, section 7).
   The rest of the advisor's outline is followed where it is true of
   this work; what is not taken, with the reason, and the exact wording
   of the questions are in `paper/manuscript/OUTLINE.md`, sections 3

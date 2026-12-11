@@ -23,6 +23,17 @@ log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
   cause for the lower level of both methods there (one seed; about
   half of FedAvg SFT's fall comes back with a server step). The
   agreement step states cosines, not a mechanism (limit of D5).
+- RQ3 reworded (owner): "What communication and computational overhead
+  does LoRA-based federated preference optimization incur?" in place of
+  "How much communication and computational overhead can be reduced
+  through LoRA-based federated preference optimization?". Reason: the
+  reduction is LoRA's, every federated baseline has it, and training
+  time is not reduced; the federated papers read report the cost of
+  their framework (a table of communication and time). The answer now
+  runs: equal upload (4.6.3.1), extra computation of the preference
+  rounds (4.6.3.2), accuracy by cost (4.6.3.3), LoRA against full
+  fine-tuning (4.6.3.4, moved from 4.6.3.2). The advisor is to be told,
+  with RQ2 and objective 5.
 - `OUTLINE.md` and `OUTLINE_EN.md` (steps 1.6, 4.5.3, 4.6.2.2, 4.6.3.2,
   5.1, their "must keep" lines, Table 7, section 7), `AGENTS.md` (the
   place that owns the training time of LoRA), `RQ2_HETEROGENEITY.md`,
