@@ -48,7 +48,7 @@ bài có câu hỏi:
 | Bài | Câu hỏi về heterogeneity | Trả lời ở đâu |
 |---|---|---|
 | Program repair (arXiv 2412.01072, TOSEM 2025) | RQ2 "How do data distributions in federated learning environments affect the repairing capabilities of LLMs?" (RQ1: FL có giúp không; RQ3: so các thuật toán FL) | 5.2 "RQ2: Impact of data heterogeneity", Tables 4 đến 7, Findings 4 đến 6 |
-| FedAgent (NeurIPS 2026, theo PDF) | Câu ở Introduction: "(Q2) Is FedAgent robust when clients are heterogeneous?" (Q1: uniform split có bằng centralized không) | 5.2 "Impact of Task-Level Heterogeneity", 5.3 "Impact of Environment-Level Heterogeneity" |
+| FedAgent (arXiv preprint, 2026; kiểm lại 2026-12-11: PDF không ghi venue, BibTeX của tác giả ghi arXiv preprint) | Câu ở Introduction: "(Q2) Is FedAgent robust when clients are heterogeneous?" (Q1: uniform split có bằng centralized không) | 5.2 "Impact of Task-Level Heterogeneity", 5.3 "Impact of Environment-Level Heterogeneity" |
 | FedSTIP-Tuning (Applied Sciences 2026, đọc qua tóm tắt) | RQ đánh số trong tiêu đề subsection, ví dụ "6.2.5 Client-Scale System Behavior (RQ4)" | mỗi RQ một subsection |
 | Code translation (arXiv 2501.05724) | RQ1 đến RQ3 so local, federated, centralized; không có RQ riêng về skew | |
 
