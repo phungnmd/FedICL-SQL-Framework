@@ -17,6 +17,11 @@ once; with two workers the lines run about two at a time.
 This row pools the preference rounds only, from the federated warm-up;
 the method trained at one site from the start is rows 66 and 67 below.
 
+The paper is written in its five sections (2026-12-11, paper
+repository `bc6f276`); the cells and sentences of the rows below print
+`??` until each row is committed, then `make numbers`, `make`, and the
+sentences that use the row are read again.
+
 Queued, in file order (hours are estimates on one card; about 118 h in
 all, about 60 h on two cards):
 
