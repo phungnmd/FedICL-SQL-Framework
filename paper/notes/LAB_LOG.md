@@ -4,6 +4,28 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-11, 18:45: ablations by benchmark in 23 published papers
+
+- Two Opus agents read the ablations of 11 federated preference and RL
+  papers and 12 code, self-labelling and CMC papers in full text
+  (`research_notes/Ablation theo benchmark/`). Checked here against the
+  local sources: the FedCO and FL4SP quotes, and CodeLutra's ablation of
+  the SFT term (Spider and DS-1000 only, DPO alone 17.2 and 12.4).
+- 18 of 22 papers with an ablation show at least one component that is
+  absent, negative or much smaller on some dataset or setting; every
+  paper whose ablation spans datasets shows one; no paper drops a
+  component for it. Write-ups: stated with a reason from the data
+  (FedBiscuit, FedCT, FL4SP, CodeLutra, FedCO), averaged away, ablated
+  on one dataset only, or silent with text that claims more than the
+  table (Fed-GRPO, PubSwap, FedMentor). Of the CMC papers, LESFT
+  ablates on one dataset, FedCCM has no ablation, FedCO runs all three.
+- Read against our 4.7.2: it states the renewal (2.61, p 5.7e-4) and the
+  NLL term (0.65, p 0.41) on BIRD dev only; the NLL term's effect on
+  Spider test (4.71 with fixed pairs, 1.35 with renewal, p 0.014) and
+  the level renewal on Spider (0.18) are in Table 7 only. Proposed to
+  the owner, not sent: a fix that states each component on both
+  benchmarks.
+
 ## 2026-12-11, 18:15: a probe that passes may retrain the main rows (owner); ablations by benchmark in published papers
 
 - Owner, asked whether a pass of `bird_hybrid_k2` (row 70) would justify
