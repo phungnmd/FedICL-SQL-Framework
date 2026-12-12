@@ -225,7 +225,14 @@ order and its sentences, and only what the fix needs changes, fitted
 into the flow; its plan line says so. A paragraph is rewritten whole
 only when its argument is at fault (the abstract of 2026-12-12 was
 rebuilt from a list of findings for a one-clause fix, lost its
-argument and was restored).
+argument and was restored). A fix starts from the paragraph: the writer first
+states the paragraph's existing point and chain, then works the fix
+into it; the fix is never the new center of the paragraph. A request
+to the writer names the problem a reader meets, not the edit (not "add
+a clause", "one clause per finding"). The main session checks plan and
+prose against the version before for lost argument (connectives,
+reasons, a closing that says what the result means) and returns a
+version that argues less, even when every claim holds.
 
 
 A fact found by a check goes to `checks/NN_checks.md`, a decision for
