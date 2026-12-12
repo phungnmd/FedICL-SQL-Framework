@@ -257,3 +257,45 @@ Step 1 for main-session review. Notes for the rewrite. All references use the so
 - A5: the two SFT rows use the same annotations in aggregate and have different training schedules. Keep the sub-point gap as a comparison of the two SFT setups. The training objective establishes the missing feedback; the error count motivates using it.
 - The requested BIRD dev denominator is correct and already a macro, but the current float carrying the error count does not carry the denominator. Table 2 caption is the proposed place for it in step 2.
 - Use B7 for the actual one-site setup. The older outline entry 4.4.3 describes a centralized start from scratch, which was not run. No result from a pending row is needed by the plan.
+
+## Follow-up
+
+### 1.5, Introduction
+
+- **Point** The cited execution-guided and federated approaches leave different parts of local preference construction unresolved.
+- **Chain** Execution at inference → rerank generated SQL. Execution during centralized training → obtain rewards or label pairs for DPO because the training site can run queries on the databases it holds. Federated training keeps databases local → Zhang et al. use gold SQL targets and FedDPO starts from client-held preferences → neither federated example derives its supervision from running candidate SQL at the clients → advisor's question verbatim as the final sentence.
+- **Evidence** Reranking: §2.2.1 and `ni2023lever`. Centralized rewards: §2.2.2 and `papicchio2025think2sql`, `yao2026arctic`. DPO and centralized execution-labeled pairs: §2.4 and `rafailov2023dpo`, `zhai2025excot`, `tao2024codelutra`. Federated supervision: §2.3.3, §2.4.4, Table 1, `zhang2023fl4sp` and `ye2024openfedllm`. No quantitative claim.
+- **Links** From the client-side constraints in 1.4 → identify where the cited approaches get supervision → 1.6 answers the resulting question.
+- **Move** Bring reranking and centralized rewards forward alongside centralized pair construction. Close the prior-work part with a single gap scoped to the cited methods' supervision. Leave the question itself to state the full research problem.
+
+### 00, results move in the Abstract
+
+- **Point** Higher EX at equal rounds across BIRD and Spider, a gain across the tested BIRD partitions, unchanged upload size, and fewer execution errors.
+- **Chain** Headline EX on BIRD dev across training seeds and on Spider test → separate clause for the EX gain across BIRD partitions with completed comparisons → independent clause for upload parity with FedAvg SFT per client per round → close with the approximately halved error counts on both benchmarks as evidence that the model produces more runnable queries.
+- **Evidence** A1/Table 2: BIRD `\fact{seeds.k2.mean}`, `\fact{seeds.fedavg.mean}`, `\fact{seeds.n}`, `\fact{seeds.gap.mean}`; Spider `\ex{spider}{k2}{4}`, `\ex{spider}{fedavg}{4}`, `\gap{spider}{fedavg}{4}{k2}{4}`. For the verbal findings, D3/D6/Table 4 completed rows, E1/Table 6 common upload block (`\fact{cost.bird.adapter_mb}`, `\fact{cost.spider.adapter_mb}`), and C1/Table 2 Err cells (`\nerr{bird}{fedavg}{4}`, `\nerr{bird}{k2}{4}`, `\nerr{spider}{fedavg}{4}`, `\nerr{spider}{k2}{4}`).
+- **Links** From the method's use of local results → measured gains and executability. This closing stays on the observed errors; 5.1 closes on shared learning with data kept at each site.
+- **Move** Give the partition and upload findings separate predicates. Keep the headline macros and avoid attributing the whole EX gain to the error reduction.
+
+### 4.6.1.1, RQ1 headline and comparison convention
+
+- **Point** The headline BIRD result is a multi-seed mean, while the round plot and later BIRD comparisons use the main single-seed convention.
+- **Chain** Equal-round EX gain on both benchmarks → BIRD dev mean first, then Spider test → retain the significance and difficulty-level results within their existing scope → transition to the subsequent BIRD comparisons by naming the seed used in Fig. 3 and identifying the corresponding main-partition gain in Table 2.
+- **Evidence** A1/A3 and Table 2: the BIRD mean and Spider result macros in the abstract entry above. Fig. 3 and the later BIRD comparison captions use `\setting{seed}`; Fig. 3 and the main-partition row in Table 2 carry `\gap{bird}{fedavg}{4}{k2}{4}`. Holm-adjusted tests in the extended results.
+- **Links** From 4.5's EX definition → headline findings → establish which BIRD comparison 4.6.1.2 and the following results use.
+- **Move** Replace the isolated figure-gain statement with the seed bridge. Keep the instance gain tied to the main partition so it is distinct from both the seed mean and the later partition-specific gains.
+
+### 4.6.1.2, RQ1 SFT and model comparisons
+
+- **Point** FedAvg SFT gives up less than one EX point relative to pooled SFT in this setup, and FedExec-SQL on that client split exceeds the pooled SFT model.
+- **Chain** Compare SFT with the same annotations distributed among clients or pooled → quantify the small EX difference on both benchmarks → use that close pooled SFT result as a model reference alongside FedAvg SFT → compare FedExec-SQL, trained on the FedAvg SFT client split, directly against Centralized SFT → report both model-level gains. A5 bounds the interpretation to the tested setups with their respective training objectives and schedules.
+- **Evidence** A5/Table 2: `\gap{bird}{fedavg}{4}{central}{3}` and `\gap{spider}{fedavg}{4}{central}{3}` in the SFT comparison; `\gap{bird}{central}{3}{k2}{4}` and `\gap{spider}{central}{3}{k2}{4}` in the model comparison. Both sets of macros stay in this paragraph; Table 2 caption stays as printed.
+- **Links** From the equal-round FedAvg SFT comparison in 4.6.1.1 → put that baseline in context → 4.6.1.3 compares an additional SFT round with a preference round from a shared starting point.
+- **Move** Make the same-split connection explicit with FedAvg SFT. Keep the two comparisons separate in the reasoning, with no isolated effect attributed to supervision or federation.
+
+### 4.6.2.3, folded into 4.6.2.1–4.6.2.2 in RQ2
+
+- **Point** On the main BIRD partition, the shared SFT baseline already exceeds independently trained client models, and FedExec-SQL further improves on shared SFT across the BIRD settings with results.
+- **Chain** Set the RQ2 baseline using the main-partition comparison → FedAvg SFT exceeds the best Local SFT model on the common BIRD dev set → use FedAvg SFT as the reference when varying the client partition → retain the range of gains across the smaller federations and the gain with more clients and full participation. Keep additional table settings as setup only.
+- **Evidence** A7/Table 2: `\ex{bird}{fedavg}{4}` and `\fact{local.bird.max}` (support the verbal comparison). D3/D6/Table 4: `\gap{bird}{fedavg_a05}{4}{k2_a05}{4}`, `\gap{bird}{fedavg}{4}{k2}{4}`, `\gap{bird}{fedavg_a05k10}{4}{k2_a05k10}{4}` with the current client-count setting macros.
+- **Links** From RQ1's comparisons of shared models → establish why shared SFT is the relevant baseline on BIRD → compare shared methods across partitions → 4.6.2.4 examines the updates clients contribute to a shared model.
+- **Move** Eliminate the standalone paragraph by merging its clause into the opening argument in RQ2. Scope the Local SFT finding to the main BIRD partition and retain the marker in the combined block.
