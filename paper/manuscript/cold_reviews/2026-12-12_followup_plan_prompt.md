@@ -1,0 +1,11 @@
+# Follow-up round, step 1: plan
+
+The rewrite reads much better. Five places remain. Step 1 again: write no sentence of the paper and edit no `.tex` file; add the plan to the end of `cold_reviews/2026-12-12_paragraph_plan.md` under "Follow-up", in the same format, for each paragraph below.
+
+1. **1.5** (PDF l. 46-55). The lines of work come in an order that does not build (DPO, centralized execution pairs, federated, reranking, centralized rewards) and the paragraph ends on centralized rewards, so the research question arrives without the gap before it. Order them so they build to the gap: execution in Text-to-SQL (reranking at inference; rewards and execution-labeled pairs at a site that holds the data and databases) → federated training (gold SQL as the target; FedDPO from preferences clients already hold) → so no line obtains preferences by execution at clients that keep their databases. One sentence may state that gap if it does not restate the question; the research question stays word for word as the last sentence.
+2. **Abstract** l. 12-14: "The EX gain holds across the studied BIRD client partitions, with FedAvg SFT's upload size per client per round" joins two findings with a dangling phrase. Plan the results move so each finding has its own clause, and end the abstract on what the results show (different from 5.1's last sentence).
+3. **4.6.1.1** l. 349-350: "The BIRD run plotted in Fig. 3 gains 6.19 points" stands alone. Its role is to tell the reader that Fig. 3 and the later BIRD comparisons use one seed (`\setting{seed}`), whose gain is 6.19; plan it as that bridge or leave it to the captions.
+4. **4.6.1.2** l. 353-355: two bare facts with no point. The point the claims allow: splitting the data costs SFT less than one point, and on the same split data FedExec-SQL is above the pooled model by 5.47 and 3.17 (two model comparisons; A5: no source-of-supervision reading, no federated-beats-centralized reading).
+5. **4.6.2.3** l. 373-374: a one-sentence paragraph (shared FedAvg SFT above every Local SFT model). Fold it into the RQ2 argument where it serves the point (training together beats training alone on these partitions) or move it to the RQ1 paragraph on SFT comparisons.
+
+Your last message: the plan's location and anything you think is wrong in these points.
