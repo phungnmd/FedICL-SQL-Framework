@@ -227,7 +227,10 @@ only when its argument is at fault (the abstract of 2026-12-12 was
 rebuilt from a list of findings for a one-clause fix, lost its
 argument and was restored). A fix starts from the paragraph: the writer first
 states the paragraph's existing point and chain, then works the fix
-into it; the fix is never the new center of the paragraph. A request
+into it. The paragraph's point comes from what it must argue, not
+from the fix: when the fix concerns that point (it is wrong or
+missing), the plan says so and the paragraph is rebuilt around the
+corrected point; otherwise the fix serves the existing point. A request
 to the writer names the problem a reader meets, not the edit (not "add
 a clause", "one clause per finding"). The main session checks plan and
 prose against the version before for lost argument (connectives,
