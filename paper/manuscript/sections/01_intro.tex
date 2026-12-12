@@ -20,24 +20,24 @@ local~\cite{mcmahan2017fedavg}. We call the training of a shared
 Text-to-SQL model under these conditions federated Text-to-SQL.
 
 %% P 1.3
-Supervised fine-tuning (SFT) with federated averaging (FedAvg) exposes
-the shared model to more annotated examples, but the negative
-log-likelihood (NLL) loss still teaches it to imitate gold SQL. The
-model generates no queries during training and the gold SQL is used
-without execution, so the loss provides no feedback on the results of
-the queries the model will produce. After \setting{rounds.total}
-rounds of FedAvg SFT, \nerr{bird}{fedavg}{4} of the \fact{questions.bird}
-predictions on BIRD dev~\cite{li2023bird} still produce execution
-errors. Centralized SFT pools the training data and raises execution
-accuracy (EX) over FedAvg SFT by less than one point on each benchmark,
-\gap{bird}{fedavg}{4}{central}{3} on BIRD dev and
-\gap{spider}{fedavg}{4}{central}{3} on Spider test~\cite{yu2018spider}
-(Table~\ref{tab:main}). Fig.~\ref{fig:idea} shows what checking a
-generated query can reveal. Asked for the total number of
-Catalan-language Wikipedia pages, the model produces a query that
-successfully counts matching rows. The error becomes apparent when
-the client compares that count with the page total returned by the
-gold query.
+Supervised fine-tuning (SFT) with federated averaging (FedAvg) lets
+clients train on their combined annotations while keeping those
+annotations local. On BIRD dev~\cite{li2023bird} and Spider
+test~\cite{yu2018spider}, pooling the same annotations for Centralized
+SFT raises execution accuracy (EX) by less than one point over FedAvg
+SFT (Table~\ref{tab:main}). Both objectives minimize the negative
+log-likelihood (NLL) of the gold SQL, leaving the model's own query
+results outside the training loss. After
+\setting{rounds.total} rounds of FedAvg SFT,
+\nerr{bird}{fedavg}{4} of the \fact{questions.bird} predictions on
+BIRD dev still produce execution errors.
+
+Execution can also reveal an error in a query that runs successfully.
+In Fig.~\ref{fig:idea}, the model answers a question about the total
+number of Catalan-language Wikipedia pages with a query that counts
+matching rows. Running the gold query on the same database gives the
+stored page total, so the client can distinguish the two queries by
+their results.
 
 \begin{figure}[!htb]
   \centering
@@ -54,29 +54,29 @@ gold query.
 \end{figure}
 
 %% P 1.4
-Schemas, questions, and query results may contain sensitive details,
-so the evidence needed to check a query must stay at the client. To
-turn that evidence into supervision, the client must distinguish
-correct and incorrect results even among queries that execute
-successfully. Because schemas, SQL workloads, and question distributions
-differ across clients, these checks yield preferences on a different
-set of examples at each site. Federated preference optimization must
-then use those preferences to improve one model while keeping the
-pairs and execution records local.
+Using execution in federated training requires clients to keep their
+checks local, since schemas, questions, and query results may contain
+sensitive information. The check needs an expected result on that
+database, because successful execution alone says little about whether
+the query answers the question. Clients also differ in schema, SQL
+workload, and question distribution, so training on what each site
+observes may lead to different updates. To learn from comparisons
+among queries, a federation therefore needs to combine those updates
+while keeping the evidence for each comparison at its source.
 
 %% P 1.5
-Execution guides candidate reranking~\cite{ni2023lever} and provides
-training rewards for centralized Text-to-SQL~\cite{papicchio2025think2sql,yao2026arctic}.
 Direct preference optimization (DPO) learns from comparisons between
-preferred and rejected outputs~\cite{rafailov2023dpo}, and execution
-can identify which outputs to pair at a site that holds the data and
-databases~\cite{zhai2025excot,tao2024codelutra}.
-Federated Text-to-SQL combines updates from training on local gold
-SQL~\cite{zhang2023fl4sp}, while federated DPO (FedDPO) learns from
-existing preference datasets with a fixed reference
-model~\cite{ye2024openfedllm}. Together these lines of work leave open
-how to obtain and use execution-based preferences when clients hold
-different databases. How can multiple clients
+outputs~\cite{rafailov2023dpo}. Centralized approaches can obtain
+those comparisons by execution because the training site holds the
+data and databases~\cite{zhai2025excot,tao2024codelutra}. Work on
+federated Text-to-SQL removes the need to pool training data while
+retaining gold SQL as supervision~\cite{zhang2023fl4sp}, and federated
+DPO (FedDPO) starts from preferences the clients already
+hold~\cite{ye2024openfedllm}. Execution-guided Text-to-SQL has used
+query results to rerank outputs~\cite{ni2023lever}. To turn those
+results into training rewards, centralized approaches run the checks
+where they train the model~\cite{papicchio2025think2sql,yao2026arctic}.
+How can multiple clients
 collaboratively improve a shared Text-to-SQL model by exploiting locally
 generated SQL execution feedback and preference optimization, while
 preserving database privacy across heterogeneous schemas and data
@@ -113,17 +113,16 @@ We make the following contributions.
   training on multiple outputs without an existing preference dataset.
 
   \item \textbf{Federated preference optimization.} After supervised
-  warm-up, the schedule rebuilds pairs and updates the shared reference
-  from the broadcast model in each preference round, then combines the
-  locally trained adapters with the same per-client upload size as
-  FedAvg SFT.
+  warm-up, clients rebuild their pairs from each round's broadcast
+  model and use it as a shared reference. Averaging the resulting
+  adapters carries that round's learning into the next global model.
 
-  \item \textbf{Evaluation.} At equal round counts, \method{} gains
-  \fact{seeds.gap.mean} EX points over FedAvg SFT on BIRD dev, averaged
-  over \fact{seeds.n} training seeds, and
-  \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. Execution errors
-  fall by about half on both benchmarks. We also measure the gains
-  across client partitions and quantify communication and computation.
+  \item \textbf{Evaluation.} At equal round counts, \method{} improves
+  on FedAvg SFT by \fact{seeds.gap.mean} EX points on BIRD dev across
+  \fact{seeds.n} training seeds and by
+  \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. The gain holds on
+  each studied BIRD client partition. Execution errors fall by about
+  half on both benchmarks with the same upload per client per round.
 \end{itemize}
 
 %% P 1.8

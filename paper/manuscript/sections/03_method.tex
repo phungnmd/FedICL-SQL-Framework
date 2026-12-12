@@ -1,11 +1,13 @@
 \section{Methodology}\label{sec:method}
 
 %% P 3.0
-\method{} uses local databases to supervise a single global model.
-Each client can check queries against the gold result on its own schema.
-By using the current global model as both the source of samples and
-the shared reference, clients learn from its current errors and measure
-changes in preference from the same starting model.
+\method{} uses the client databases to teach a shared model which of
+its own queries to prefer. Warm-up on gold SQL helps the model supply
+correct candidates, which clients can then pair with incorrect queries
+for the same question using local execution results. The model
+broadcast in each preference round supplies the samples and the common
+reference, so clients measure changes in preference from the same model
+before the server averages the resulting adapters.
 
 \subsection{Problem Formulation}\label{sec:formulation}
 
@@ -118,21 +120,25 @@ and collect all draws in the multiset $Y(x)$.
 \subsection{Client-Side SQL Execution and Feedback Evaluation}\label{sec:labeling}
 
 %% P 3.5.1 3.5.2
-The client labels its samples by comparing their execution results with the
-gold result under the benchmark's comparison rule and time limit
-(Section~\ref{sec:metrics}). It opens database $d$ in read-only mode and
-extracts and executes the SQL from each untruncated sample. A matching
-result earns a correct label. An incorrect result or an execution error,
-including failed extraction, failed execution, or a timeout, earns an
-incorrect label. The client leaves truncated outputs unlabeled, and
-leaves the entire question unlabeled if the gold SQL fails or times out.
-For each labeled sample $y$, the label $c(y)$ is its EX indicator.
+Different SQL queries can return the same answer, so the client uses
+the gold result on its own database to judge each sample. The client
+opens database $d$ in read-only mode to keep the queries from changing
+its contents and applies the benchmark's comparison rule and time
+limit (Section~\ref{sec:metrics}). If the gold SQL fails or times out,
+the question receives no labels because there is no gold result for
+comparison. The client also leaves truncated samples unlabeled because
+generation ended before the response was complete. For the remaining
+samples, a match with the gold result gives a correct label, and a
+different result or an execution error gives an incorrect label.
+Execution errors include failed extraction, failed execution, and
+timeouts. For each labeled sample $y$, $c(y)$ is its EX indicator.
 \begin{equation}
   c(y)=\mathrm{EX}(y,y^\star;d)\in\{0,1\}.
   \label{eq:label}
 \end{equation}
-For prompt $x$, the client uses these labels to form the multiset of correct
-samples $Y^+(x)$ and the multiset of incorrect samples $Y^-(x)$.
+For each prompt $x$, pairing draws from two multisets, $Y^+(x)$ for
+correct samples and $Y^-(x)$ for incorrect samples. Only labeled
+samples enter these multisets, with repeated draws kept separate.
 \begin{equation}
   \begin{aligned}
     Y^+(x)&=\{\!\{y\in Y(x): c(y)\text{ is defined and }c(y)=1\}\!\},\\

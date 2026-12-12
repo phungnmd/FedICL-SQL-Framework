@@ -7,15 +7,13 @@ by exchanging updates. However, SFT teaches the model only to imitate
 annotated queries, leaving it without direct correction when its own
 queries fail to execute or return incorrect results. We propose
 \method{}, which uses the database at each client to verify the shared
-model's queries against the result of the annotated query. One
-annotation can therefore supervise several outputs and give the client
-correct and incorrect queries to compare. After an SFT warm-up with
-federated averaging (FedAvg), the broadcast model serves as both the
-source of the queries and the reference for direct preference
-optimization (DPO), so each preference round can address errors made
-by the current model. A likelihood term reinforces the correct queries.
-At equal round counts,
-\method{} averages
+model's queries against the result of the annotated query. A single
+annotation can thus yield pairs of correct and incorrect queries for
+the same question. After supervised warm-up with federated averaging
+(FedAvg), each round uses the broadcast model to generate these queries
+and as the reference for direct preference optimization (DPO), with a
+likelihood term that reinforces the correct queries. At equal round
+counts, \method{} averages
 \texorpdfstring{\fact{seeds.k2.mean}}{%
   \csname pn@get\endcsname{fact/seeds.k2.mean}%
 }\% execution accuracy (EX) on the BIRD development set against
@@ -36,7 +34,7 @@ At equal round counts,
 }\%, a gain of
 \texorpdfstring{\gap{spider}{fedavg}{4}{k2}{4}}{%
   \csname pn@get\endcsname{gap/qwen15/spider/fedavg/4/k2/4}%
-} points. The method cuts execution errors by about half on both
-benchmarks while matching FedAvg SFT's upload size per client per
-round. Execution feedback thus improves the shared model using evidence
-that each client can obtain and keep on site.
+} points. The EX gain holds across the studied BIRD client partitions,
+with FedAvg SFT's upload size per client per round.
+On both benchmarks, preference training with execution feedback cuts
+execution errors by about half.
