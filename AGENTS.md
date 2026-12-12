@@ -138,8 +138,7 @@ Use these unless another way is simpler; say so in one line.
   rests on, and its link to the paragraphs around it; no sentence of
   the paper. The main session checks the plan against `CLAIMS.md` and
   for missing steps or points said twice, and only then the writer
-  writes the prose from it. Notes are never a source of
-  wording.
+  writes the prose from it. Notes are never a source of wording.
   Cold reads run only when the owner asks.
 - Truth: numbers are generated macros; every statement about a cited
   paper has a fact row; no claim goes beyond `CLAIMS.md`, which is
