@@ -2,16 +2,14 @@
 
 ## Status
 
-Read 2026-12-11, 22:00; queue changed 2026-12-11, 22:15 (`fedicl-sql`
-`697d6ff9`, pushed). One card only. Row 69 is read (`2dc99efc`):
-`bird_hybrid_k0/round_1` 41.33 on BIRD dev against 41.85 for
-`bird_k0/round_1` (25 questions against 33, p 0.36); challenging 21.38,
-simple 49.62: it fails the pass, the warm-up stays. Row 70
-(`bird_hybrid_k2`, the same round after the warm-up) is parked (owner):
-the rows left the round level from the base model, and after the
-warm-up the gold SQL is already learned. To do on the server: stop the
-worker (Ctrl+C on its window; it is on `bird_hybrid_k2`) and start it
-again with step 2; it takes the pilot of 69 clients (row 68), moved up (owner,
+Read 2026-12-12; queue changed 2026-12-12 (`fedicl-sql` `f9a12458`,
+pushed). One card only. Row 69 read: `bird_hybrid_k0/round_1` 41.33
+against 41.85 (p 0.36), fails the pass; the warm-up stays. Row 70 had
+trained its round 1 (`28dc929d`) before the park; its block is back for
+the evaluation alone (about 8 min), which the worker takes at its next
+task. No restart, no command to run on the server. Running: the pilot
+of 69 clients (row 68); FedAvg SFT round 1 read: 30.12 on BIRD dev
+against 38.85 at 5 clients (p 8.5e-18). The pilot was moved up (owner,
 2026-12-11): its read says whether the 20-client line (row 65) is worth
 its 24 h. Parked the same day (owner): rows 66 and 67 (the method at one
 site from the start; the SFT stage and the preference rounds are each
@@ -29,6 +27,7 @@ in all):
 
 | # | Tasks | Signal, and the row of the paper (`OUTLINE.md`, section 6) | RQ | About |
 |---|---|---|---|---|
+| 70 | `bird_hybrid_k2/eval_1`, `publish_eval_1`: the trained hybrid round after the warm-up, on BIRD dev | pass: EX at least 1 point above `bird_k2/round_1` (46.22), simple and challenging not below it, "no such column" not above it; a pass makes the rows a candidate part of the method (owner, 2026-12-11) | RQ4 | 8 min |
 | 68 | Pilot, one database per client (69 clients of BIRD train, split `iid/k69`): `bird_iid69_sft/*` (FedAvg SFT rounds 1 and 2), `bird_iid69_k2/*` (one preference round from that round 2), `bird_iid69_k0/*` (one preference round from the base model); each on BIRD dev | how far FedAvg SFT falls with 69 clients, how much a preference round takes back, and whether the warm-up still pays there; no row of the paper yet | RQ2 | 18 h |
 | 63 | `bird_a05k10part5_sft/*`, `bird_a05k10part5_k2/*`: the 10 clients of alpha 0.5 on BIRD, 5 drawn a round; FedAvg SFT 4 rounds and the method | what is lost when half of the clients join a round; R14, Table 4 | RQ2 | 13.5 h |
 | 65 | `bird_a05k20_sft/*`, `bird_a05k20_k2/*`: alpha 0.5 with 20 clients on BIRD; FedAvg SFT 4 rounds and the method | whether the loss grows with the number of clients (10 clients: 2.48 below 5); R16, Table 4 | RQ2 | 24 h |
@@ -117,7 +116,7 @@ in `LAB_LOG.md` by date and in the Git history of this file.
 | # | Tasks | What it answers | About | State |
 | --- | --- | --- | --- | --- |
 | 69 | `bird_hybrid_k0/*` (copy of the samples, round 1, its evaluation on BIRD dev, publications) | one preference round from the base model where each question gets the term its samples allow: the pairs of the mixed questions as in the method; NLL on the gold SQL of the all-wrong questions whose gold is nearest to the model (per-token NLL at or below the client's median), all such rows weighing 0.33 of the pairs; NLL on the model's most frequent correct sample of the all-correct questions; the rows ride on the updates of the pairs. Against `bird_k0/round_1` (41.85; simple 50.16, moderate 31.25, challenging 22.76) | about 3.5 h (estimate) | read 2026-12-11 (`589d4aac`, `2dc99efc`): 41.33 against 41.85 (p 0.36); simple 49.62, moderate 31.03, challenging 21.38; "no such column" 154 against 157; 2,019 gold rows kept of 4,035, 156 anchor rows, peak reserved 18.98 GiB; fails the pass |
-| 70 | `bird_hybrid_k2/*` (the same) | the same round from FedAvg SFT round 2 on the samples of `bird_k2/round_1`, against 46.22 | about 4.5 h (estimate) | parked 2026-12-11, 22:15 (owner, `697d6ff9`) after row 69 read level; block in `queues/parked.toml`; the worker is stopped where it stands; what it wrote stays under its root on drive D |
+| 70 | `bird_hybrid_k2/*` (the same) | the same round from FedAvg SFT round 2 on the samples of `bird_k2/round_1`, against 46.22 | about 4.5 h (estimate) | round 1 trained and published (`28dc929d`); parked 2026-12-11, 22:15 (`697d6ff9`), back for its evaluation alone 2026-12-12 (`f9a12458`), before the pilot |
 | 60 | `fullft_cost/qwen05b_client4` with its publication | RQ3, measured: what LoRA saves a client against full fine-tuning in training time, peak VRAM and upload bytes; client 4 of the Spider split on Qwen2.5-Coder-0.5B, one FedAvg SFT round and one preference round on stored pairs, each with LoRA and with every weight trainable; nothing evaluated | about 2.5 h (estimate) | done 2026-12-11 (`92ee1303`): full fine-tuning against LoRA, SFT round 1,338.7 s against 2,170.0 s, peak reserved 15.64 against 13.66 GiB (allocated 6.16 against 3.27); preference round 781.0 s against 1,172.9 s, 17.63 against 17.46 GiB (allocated 8.16 against 5.29); trainable parameters 494.0 M against 8.8 M; upload 988.1 MB against 35.2 MB; no failure |
 | 59 | `product_avg/*` (four re-aggregations in product space, each with its evaluation on BIRD dev and publications) | RQ2: does averaging the client products B·A, cut back to rank 16, differ from averaging A and B apart, in EX and in distance from the mean update, at 5 and 10 clients; the four rounds of `server_lr`, read against 45.76, 46.74, 49.22 and 41.46 | about 30 min (estimate) | done 2026-12-11 (`f46d6117`, `31147612`, `972bc3e1`, `9cf697b8`): 45.70, 46.68, 48.63, 41.20 against 45.76, 46.74, 49.22, 41.46; the factor average is 0.027, 0.032, 0.032 and 0.115 of the update norm away from the mean product, the best rank-16 adapter 0.025, 0.031, 0.031 and 0.110 |
 | 58 | `server_lr/*` (eight re-aggregations at server learning rate 1.5 and 2, each with its evaluation on BIRD dev and publications) | whether a larger server step gives back what 10 clients lose (FedAvg SFT 44.65 to 41.46, the method 49.22 to 46.74 from 5 to 10 clients): the client adapters of `bird_a05k10_k2` rounds 1 and 2, `bird_a05_k2` round 2 and `bird_a05k10_sft` round 4 averaged again, no training; read against 45.76, 46.74, 49.22 and 41.46 | about 1 h (estimate) | done 2026-12-11 (`063ba903` to `0b922053`), at 1.5 and 2: the 10-client line, preference round 1, 45.24 and 36.38 against 45.76; round 2, 46.15 and 44.52 against 46.74; the 5-client line, round 2, 48.50 and 46.94 against 49.22; FedAvg SFT at 10 clients, round 4, 42.24 and 43.22 against 41.46 |
@@ -222,8 +221,6 @@ estimates).
     4 and the method, 2 h;
   - `spider_sets_var/*`, `qwen05b_var/*`: Spider-Syn, Realistic and DK,
     the 1.5B rows by round and the ten 0.5B rows, evaluations only, 2 h;
-  - `bird_hybrid_k2/*`: the hybrid round after the warm-up (row 70),
-    4.5 h; parked 2026-12-11 (owner) after row 69 read level;
   - `central_k2/*`, `bird_central_k2/*` (the method at one site from
     the start, 6 h and 14 h), `prox/*` (FedProx SFT on Spider, 9.5 h),
     `local/*` (Local SFT on Spider, 8.5 h): parked 2026-12-11 (owner);

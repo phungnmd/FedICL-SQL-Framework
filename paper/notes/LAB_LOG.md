@@ -4,6 +4,27 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-12: row 70 back for its evaluation; pilot of 69 clients, FedAvg SFT round 1 read
+
+- `bird_hybrid_k2/round_1` had trained when the park was pushed, and
+  was published (`fedicl-sql` `28dc929d`); the worker then read the
+  new queue, left out its evaluation and went on with the pilot, with
+  no restart. A trained round costs about 8 min to read, so its block
+  is back in `active.toml` unchanged, before the pilot (`f9a12458`):
+  the worker skips the three finished tasks (done markers of the same
+  commands) and runs `eval_1` and `publish_eval_1` at its next task.
+- `bird_iid69_sft/round_1` on BIRD dev (`098acf73`, `359326ac`): 30.12
+  against 38.85 for FedAvg SFT round 1 at 5 clients, alpha 0.1 (59
+  questions against 193, exact McNemar p 8.5e-18) and 38.46 at 5 IID
+  clients. Simple 36.00, moderate 22.41, challenging 17.24 against
+  46.16, 28.66, 24.83. Execution errors 613 ("no such column" 544)
+  against 372 (343). Peak reserved 19.85 GiB, host RSS of the round
+  5.0 GB.
+- Reading: each of the 69 clients takes a few updates (client 1: 40
+  rows, 3 updates) and the average of 69 such adapters moves the model
+  far less in a round than 5 clients of about 120 updates each; round 2
+  says whether this is slower progress or a lower level.
+
 ## 2026-12-11, 22:15: hybrid round after the warm-up (row 70) parked (owner)
 
 - Owner: drop row 70 if it has no value. Judged here: none worth 4.5 h.
