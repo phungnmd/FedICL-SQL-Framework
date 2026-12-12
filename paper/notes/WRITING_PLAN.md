@@ -219,7 +219,10 @@ its row, a paragraph without a point), returns the corrections, and
 then the writer writes each paragraph whole from the approved plan.
 Why: the abstract and Introduction of 2026-12-12 read well once the
 prompt gave the chain of the argument; drafts written from lists of
-facts read as lists.
+facts read as lists. A paragraph that reads well is not reopened to add a
+clause or vary a sentence (the abstract of 2026-12-12 lost its voice
+that way and was restored).
+
 
 A fact found by a check goes to `checks/NN_checks.md`, a decision for
 the owner to `REVIEW_NOTES.md`, a reviewer question to

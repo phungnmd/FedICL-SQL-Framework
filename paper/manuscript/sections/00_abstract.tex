@@ -1,18 +1,20 @@
 %% P 00
-Text-to-SQL translates natural-language questions into structured
-query language (SQL). Organizations that cannot pool their databases
-and annotated questions can train a shared model by exchanging updates.
-Federated supervised fine-tuning (SFT) uses annotated queries as targets,
-so the model receives no direct feedback when its own queries fail to
-execute or return incorrect results. We propose \method{}, which lets
-each client compare the shared model's query results with the result
-of the annotated query on its own database. One annotation can thus
-provide pairs of correct and incorrect queries for the same question.
-After SFT warm-up with federated averaging (FedAvg), clients use each
-round's broadcast
-model both to generate queries and as the reference for direct
-preference optimization (DPO). A likelihood term reinforces correct
-queries alongside the preference term. At equal round counts,
+Text-to-SQL gives users a way to query databases by translating
+natural-language questions into structured query language (SQL).
+Where organizations cannot pool their databases and annotated questions,
+federated supervised fine-tuning (SFT) lets them train a shared model
+by exchanging updates. However, SFT teaches the model only to imitate
+annotated queries, leaving it without direct correction when its own
+queries fail to execute or return incorrect results. We propose
+\method{}, which uses the database at each client to verify the shared
+model's queries against the result of the annotated query. One
+annotation can therefore supervise several outputs and give the client
+correct and incorrect queries to compare. After an SFT warm-up with
+federated averaging (FedAvg), the broadcast model serves as both the
+source of the queries and the reference for direct preference
+optimization (DPO), so each preference round can address errors made
+by the current model. A likelihood term reinforces the correct queries.
+At equal round counts,
 \method{} averages
 \texorpdfstring{\fact{seeds.k2.mean}}{%
   \csname pn@get\endcsname{fact/seeds.k2.mean}%
@@ -34,7 +36,7 @@ queries alongside the preference term. At equal round counts,
 }\%, a gain of
 \texorpdfstring{\gap{spider}{fedavg}{4}{k2}{4}}{%
   \csname pn@get\endcsname{gap/qwen15/spider/fedavg/4/k2/4}%
-} points. The EX advantage holds across the BIRD partitions evaluated,
-and each client uploads the same number of bytes per round as in
-FedAvg SFT. The improvement extends to executability, with about half
-as many execution errors on each benchmark.
+} points. The method cuts execution errors by about half on both
+benchmarks while matching FedAvg SFT's upload size per client per
+round. Execution feedback thus improves the shared model using evidence
+that each client can obtain and keep on site.
