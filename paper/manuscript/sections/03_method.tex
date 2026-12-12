@@ -57,8 +57,8 @@ $\theta^{t-1}$ to clients at the start of round $t$. In the first $T_w$
 of $T$ rounds, clients train on gold SQL so the global model can supply
 correct queries for pairing. In a preference round, each client draws
 $N$ samples per question, labels them by local execution, and builds
-$M$ pairs per question with suitable samples. It then uses the pairs to
-train its adapter. The server weights the returned adapters by their
+$M$ pairs per question when its samples have both labels. It then uses
+the pairs to train its adapter. The server weights the returned adapters by their
 counts to obtain $\theta^t$. Section~\ref{sec:implementation} gives
 the settings.
 
@@ -74,12 +74,14 @@ the settings.
 \subsection{Federated Model Initialization}\label{sec:warmup}
 
 %% P 3.3.1
+Initialization starts with a shared adapter whose initial weight change
+is zero and continues through the $T_w$ rounds of FedAvg SFT warm-up.
 Clients train and exchange only adapters. LoRA~\cite{hu2022lora}
 represents the change to each selected linear weight matrix as a scaled
 product of two trainable low-rank factors while the pretrained weights
 stay frozen. We construct one initial adapter, $\theta^0$, for all
-clients. The initial update is zero, so the first round starts from the
-same pretrained model at every client.
+clients, so the first round starts from the same pretrained model at
+every client.
 
 %% P 3.3.2
 A preference pair requires a correct sample, so the first $T_w$ rounds use
@@ -143,9 +145,11 @@ samples $Y^+(x)$ and the multiset of incorrect samples $Y^-(x)$.
 
 %% P 3.6.1
 Pairing requires evidence of both a correct and an incorrect answer to
-the same question. A question qualifies if its database contains rows
-and both execution labels occur among its samples. We denote the set
-of qualifying questions at client $k$ in round $t$ by $\mathcal{Q}_k^t$.
+the same question. A question qualifies if both execution labels occur
+among its samples and its database contains rows, since different queries
+can agree simply by returning empty results on an empty database. We
+denote the set of qualifying questions at client $k$ in round $t$ by
+$\mathcal{Q}_k^t$.
 \begin{equation}
   \mathcal{Q}_k^t=\bigl\{(q,d,y^\star)\in\mathcal{D}_k :
     d\text{ has rows},\ Y^+(x)\ne\varnothing,\ Y^-(x)\ne\varnothing\bigr\}.
@@ -171,7 +175,7 @@ rejected output.
 Clients rebuild pairs in each preference round to train on errors the
 current global model still makes. This also lets a question enter
 training when the model first supplies samples with both labels. A
-question with no pair contributes to neither loss term in that round.
+question with no pair is skipped for training in that round.
 
 \subsection{Local Preference Optimization}\label{sec:objective}
 
@@ -201,18 +205,19 @@ loss can decrease even when both outputs become less likely, provided
 the rejected output's likelihood falls by a greater proportion. We
 therefore combine it with an NLL term that directly rewards higher
 likelihood for the correct sample~\cite{tao2024codelutra,pang2024irpo}.
-The loss $\ell(\theta;x,y^+,y^-)$ scores full outputs, summing each
-sequence log-probability over its response tokens. The client minimizes
-the mean loss over its pairs.
+For either output, its log-probability is the sum of the log-probabilities
+of its response tokens. The pair loss $\ell(\theta;x,y^+,y^-)$ is the
+DPO loss plus $\lambda L_{\mathrm{NLL}}$. Here $\lambda$ weights the NLL
+term, and $L_{\mathrm{NLL}}$ is the length-normalized NLL of the preferred
+output $y^+$, as in the per-query term of Eq.~\eqref{eq:sft}. The client
+minimizes the average of these pair losses.
 \begin{equation}
   \mathcal{L}_k^t(\theta) = \frac{1}{\lvert\mathcal{P}_k^t\rvert}
     \sum_{(x,y^+,y^-)\in\mathcal{P}_k^t}
     \ell(\theta;x,y^+,y^-).
   \label{eq:client-obj}
 \end{equation}
-The NLL term $L_{\mathrm{NLL}}$ uses $y^+$ as the target in the per-query
-loss of Eq.~\eqref{eq:sft} and normalizes by its length $\lvert y^+\rvert$.
-With $\lambda$ as the weight on the NLL term, the pair loss is
+The pair loss and its length-normalized NLL term are
 \begin{equation}
   \begin{aligned}
     \ell(\theta;x,y^+,y^-) &=

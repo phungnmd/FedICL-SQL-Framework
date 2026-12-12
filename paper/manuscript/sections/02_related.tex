@@ -11,12 +11,12 @@ learn from preferences when training data are distributed across clients.
 Text-to-SQL models need to connect each question to its database schema.
 RAT-SQL encodes the two jointly through relation-aware
 self-attention~\cite{wang2020ratsql}, and DIN-SQL breaks generation into
-prompted stages~\cite{pourreza2023dinsql}. Centralized training offers
-another way to adapt the generator. CodeS continues SQL-focused
+prompted stages~\cite{pourreza2023dinsql}. CodeS continues SQL-focused
 pretraining before SFT~\cite{li2024codes}, OmniSQL fine-tunes on synthetic
 and benchmark examples~\cite{li2025omnisql}, and SLM-SQL adapts small
-models with an execution reward~\cite{sheng2025slmsql}. In our setting,
-clients train the shared model with schemas and examples held locally.
+models with an execution reward~\cite{sheng2025slmsql}. When these
+methods train a model for Text-to-SQL, the data are pooled at one site.
+This leaves open how to train when organizations hold separate databases.
 
 \subsection{Execution-Guided Text-to-SQL Learning}\label{sec:rel-exec}
 
@@ -40,25 +40,24 @@ order two queries for the same question during preference training.
 \subsection{Federated Learning for Language Models}\label{sec:rel-fed}
 
 %% P 2.3.1 2.3.2
-Federated fine-tuning combines updates learned from different local
-datasets. OpenFedLLM limits the parameters trained and exchanged to
-LoRA adapters, and LESFT trains adapters on both sides of a split
-model~\cite{hu2022lora,ye2024openfedllm,huang2026lesft}. FedAvg weights
-updates by local dataset size~\cite{mcmahan2017fedavg}, and FedProx
-penalizes deviation from the broadcast model~\cite{li2020fedprox}.
-Dirichlet partitioning varies the client label mix to study departures
-from independent and identically distributed (IID)
-data~\cite{li2022niidbench}. In image classification with such partitions,
-FedCO corrects for label skew in the local loss, regularizes feature
-statistics, and adjusts aggregation weights using label entropy and
-agreement with the global model~\cite{wu2026fedco}.
+Federated methods differ in what clients exchange and how their
+updates are formed and combined. OpenFedLLM limits the parameters
+trained and exchanged to LoRA adapters, and LESFT trains adapters on
+both sides of a split model~\cite{hu2022lora,ye2024openfedllm,huang2026lesft}.
+FedAvg weights updates by local dataset size~\cite{mcmahan2017fedavg}.
+FedProx shapes the local update by penalizing deviation from the
+broadcast model~\cite{li2020fedprox}. In image classification with
+Dirichlet partitions, FedCO corrects for label skew in the local loss,
+regularizes feature statistics, and adjusts aggregation weights using
+label entropy and agreement with the global model~\cite{wu2026fedco}.
 
 %% P 2.3.3
 In federated Text-to-SQL with single-domain datasets at each client,
 Zhang et al.\ train on gold SQL and narrow the gap to centralized
 training in exact match by adjusting aggregation weights using local
-loss reduction~\cite{zhang2023fl4sp}. We use weighted adapter averaging
-and study the effect of changing the supervision at each client.
+loss reduction~\cite{zhang2023fl4sp}. In that setting, the client's
+training target remains the gold query. We retain weighted adapter
+averaging and use execution to supervise the model's own queries.
 
 \subsection{Preference Optimization for Language Models}\label{sec:rel-pref}
 
@@ -79,8 +78,8 @@ pairs fixed for DPO~\cite{liu2025cotdpo}. In the later rounds of ExCoT, the
 trainable model supplies Text-to-SQL candidates whose final queries are
 checked by execution~\cite{zhai2025excot}. CodeLutra labels fresh model
 samples by execution in each iteration and optimizes DPO with a likelihood
-term on correct samples~\cite{tao2024codelutra}. Each approach uses
-training data and execution at the site where it builds the pairs.
+term on correct samples~\cite{tao2024codelutra}. Each approach trains
+at one site that holds the training data and the databases used for execution.
 
 %% P 2.4.4
 Federated training draws on both existing preferences and verifiable
@@ -99,10 +98,12 @@ from the current global model's outputs.
 \subsection{Research Positioning}\label{sec:positioning}
 
 %% P 2.5.1
-\method{} brings client-side execution labels to federated preference
-training for Text-to-SQL (Table~\ref{tab:related}). Clients build pairs
-from the current global model's samples and use it as the shared
-reference when training on those pairs.
+Table~\ref{tab:related} groups federated methods by their supervision.
+FedDPO uses fixed pairs and a fixed reference, PubSwap and Fed-GRPO
+use GRPO with correctness rewards on tasks in math, medicine, and
+code, and Fed-SE learns from successful agent trajectories.
+\method{} rebuilds pairs from local execution in each preference
+round and takes that round's global model as the shared reference.
 
 \begin{table}[!htb]
   \centering

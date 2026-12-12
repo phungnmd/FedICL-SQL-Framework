@@ -6,11 +6,13 @@ federated Text-to-SQL training. The preference rounds improve on
 FedAvg SFT by \fact{seeds.gap.mean} EX points on average over
 \fact{seeds.n} BIRD dev training seeds and by
 \gap{spider}{fedavg}{4}{k2}{4} points on Spider test at equal round counts.
-The advantage extends across the evaluated partitions and over SFT on
-pooled data. The ablations show that learning from rejected samples
+The method improves EX across client partitions and exceeds Centralized
+SFT. The ablations show that learning from rejected samples
 reduces execution errors beyond training on correct samples alone.
-Federating the preference rounds also achieves EX close to one-site
-training on pooled data from the same federated warm-up.
+After the shared federated warm-up, federated preference training gives
+nearly the same EX as \emph{Preference rounds at one site}. These findings
+establish local query execution as a way for organizations to improve a
+shared Text-to-SQL model while training on data that remain at each site.
 
 %% P 5.2
 The supervision is limited by the data clients can execute against.
@@ -26,9 +28,7 @@ of differential privacy.
 %% P 5.3
 Larger federations with lower participation rates would test the
 method's scale, and differential privacy could protect adapter uploads.
-Checks across several versions of a local database could improve
-labels as databases change. Pair-quality weighting, personalized
-preference optimization, and federated reinforcement learning with
-execution rewards offer other ways to use that feedback. The results
-establish local query execution as a way for organizations to improve
-a shared Text-to-SQL model while training on data that remain at each site.
+Checking a query across several versions of a local database could
+reduce false-positive execution labels. Personalized preference
+optimization and federated reinforcement learning with execution
+rewards offer further ways to use local feedback.

@@ -1,21 +1,21 @@
 \section{Introduction}\label{sec:intro}
 
 %% P 1.1 1.2
-Federated supervised fine-tuning (SFT) teaches a Text-to-SQL model to
-produce annotated queries and leaves client databases unused for
-checking the model's own outputs. That limits the feedback available
-to organizations such as hospitals and banks, where annotations can
-be scarce and difficult to share. Open Text-to-SQL models are available
-for local deployment~\cite{li2024codes,li2025omnisql}, and training at
-\setting{models.size.min} to \setting{model.size} parameters has been
-studied~\cite{sheng2025slmsql}. Organizations can adapt a small model
-together by exchanging updates while keeping their data
-local~\cite{mcmahan2017fedavg}, a setting we call federated Text-to-SQL.
+Organizations such as hospitals and banks hold databases they cannot
+share, so they need a Text-to-SQL model small enough to run on site.
+Open models are available for local deployment~\cite{li2024codes,li2025omnisql},
+and small-model training has been studied at \setting{models.size.min}
+to \setting{model.size} parameters~\cite{sheng2025slmsql}. When annotated
+questions are scarce, organizations can train a shared model by
+exchanging updates while keeping the data local~\cite{mcmahan2017fedavg}.
+We call this setting federated Text-to-SQL. Federated supervised
+fine-tuning (SFT) learns from the annotated queries as targets, leaving
+the model without execution feedback on its own queries.
 
 %% P 1.3
 In SFT with federated averaging (FedAvg), the client minimizes the
 negative log-likelihood (NLL) of the annotated queries, called gold
-SQL. No model or gold query is executed as part of this objective.
+SQL. Neither the model's queries nor the gold SQL is executed during SFT.
 Fig.~\ref{fig:idea} shows why execution matters. A model asked for the
 total number of Catalan-language Wikipedia pages counts the matching
 rows instead. The query runs successfully, and comparing its result
@@ -39,8 +39,10 @@ with the page total returned by the gold SQL reveals the error.
 Every client can check whether a query returns the gold result on its
 database, regardless of schema or workload. Because schemas, questions,
 and results can contain sensitive information, these checks stay at the
-client. A shared model must learn from the comparisons through the
-updates clients send.
+client. Each annotated question supplies additional feedback when the
+client checks the model's own queries against its gold result. The
+shared model learns from these comparisons through the updates clients
+send.
 
 %% P 1.5
 Centralized Text-to-SQL uses execution to guide candidate reranking
@@ -63,10 +65,10 @@ We propose \method{}, a framework for federated Text-to-SQL that makes
 local execution part of training. After FedAvg SFT warm-up, clients use
 execution to compare correct and incorrect queries from the current
 global model, training with a DPO term on those pairs and an NLL term on
-the correct samples~\cite{tao2024codelutra,pang2024irpo}. Low-rank
-adaptation (LoRA)~\cite{hu2022lora} lets the server combine what the
-clients learn by aggregating their adapters while the preferences and
-execution records stay local.
+the correct samples~\cite{tao2024codelutra,pang2024irpo}. With low-rank
+adaptation (LoRA)~\cite{hu2022lora}, model uploads consist of compact
+adapters. The server uses FedAvg to combine what the clients learn,
+while the preferences and execution records stay local.
 
 %% P 1.7
 We make the following contributions.
@@ -87,12 +89,12 @@ We make the following contributions.
   train on the errors the global model makes in each preference round
   with the same per-client upload size as FedAvg SFT.
 
-  \item \textbf{Evaluation.} Across \fact{seeds.n} training seeds on
-  BIRD dev, the gain over FedAvg SFT averages \fact{seeds.gap.mean}
-  execution accuracy (EX) points. On Spider test it is
-  \gap{spider}{fedavg}{4}{k2}{4} points at the same round count. The
-  method produces about half as many execution errors as FedAvg SFT
-  on both benchmarks and improves EX in every evaluated client partition.
+  \item \textbf{Evaluation.} The gains over FedAvg SFT extend across
+  different BIRD client partitions. At equal round counts, the gain
+  in execution accuracy (EX) averages \fact{seeds.gap.mean} points
+  over \fact{seeds.n} training seeds on BIRD dev and reaches
+  \gap{spider}{fedavg}{4}{k2}{4} points on Spider test. The ablations
+  show that learning from rejected queries reduces execution errors.
 \end{itemize}
 
 %% P 1.8
