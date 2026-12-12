@@ -202,9 +202,10 @@ C2, C5, C8, C7, C6, B2, B8: kept for a reviewer and for the extended results.
    the tests are in the extended results ("Statistical tests and the
    gain by database").
 3. BIRD numbers are on BIRD dev; no number is held-out.
-4. No EX gain is claimed for the warm-up rounds on Spider, none for the
-   warm-up rounds on BIRD dev outside 4 total rounds at 5 clients, and
-   none for the weights of the average.
+4. The warm-up's EX gain on Spider test is stated by its size (0.18)
+   beside its TS gains, never as the larger effect; no EX gain is
+   claimed for the warm-up rounds on BIRD dev outside 4 total rounds at
+   5 clients, and none for the weights of the average.
 5. The first contribution is "to our knowledge" and scoped to federated
    Text-to-SQL methods. Zhang et al. (federated semantic parsing) train
    with SFT; federated DPO (OpenFedLLM) uses fixed preference datasets;
