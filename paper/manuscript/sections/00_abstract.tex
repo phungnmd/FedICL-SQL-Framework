@@ -1,30 +1,32 @@
 %% P 00
-Organizations that cannot pool their databases and annotations can use
-federated supervised fine-tuning (SFT) to train a shared model that
+Federated learning allows organizations to train a shared model that
 translates natural-language questions into structured query language
-(SQL). SFT trains the model to predict an annotated query, leaving the
-results of its own queries outside the objective. We propose \method{},
-which turns those results into training comparisons. A client runs the
-model's queries on its own database and pairs a query that returns the
-annotated query's result with one that fails or gives an incorrect result.
-After a warm-up with federated averaging (FedAvg) and SFT, the broadcast
-model in each round supplies the samples and serves as the shared
-reference for direct preference optimization (DPO). A likelihood term
-reinforces the preferred queries. The server averages the clients'
-low-rank adaptation (LoRA) updates to produce the next global model.
-At equal round counts, \method{} improves execution accuracy (EX)
-over FedAvg SFT by
+(SQL) while keeping their databases and annotations local. Supervised
+fine-tuning (SFT) teaches the model to reproduce annotated queries but
+gives it no direct feedback when its own queries fail to execute or
+return incorrect results. We propose \method{}, which uses the result of
+one annotated query to evaluate multiple candidates for the same
+question. Each client executes the candidates locally and pairs one
+that matches this result with one that fails or returns a different
+result. After an SFT warm-up with federated averaging (FedAvg), clients
+generate fresh pairs in each preference round to target the global
+model's current errors. The model that generates the candidates also
+serves as the shared reference for direct preference optimization (DPO).
+A likelihood term reinforces the preferred queries. The server then
+averages the clients' low-rank adaptation (LoRA) updates. After
+\setting{rounds.total} communication rounds with \setting{model},
+\method{} improves execution accuracy (EX) over FedAvg SFT by
 \texorpdfstring{\fact{seeds.gap.mean}}{%
   \csname pn@get\endcsname{fact/seeds.gap.mean}%
-} points on average on the BIRD development set across
+} points on the BIRD development set, averaged across
 \texorpdfstring{\fact{seeds.n}}{%
   \csname pn@get\endcsname{fact/seeds.n}%
-} training seeds and by
+} training seeds, and by
 \texorpdfstring{\gap{spider}{fedavg}{4}{k2}{4}}{%
   \csname pn@get\endcsname{gap/qwen15/spider/fedavg/4/k2/4}%
-} points on Spider test. The method surpasses centralized SFT on both
-benchmarks and improves on FedAvg SFT for each studied BIRD client
-partition. At the default training seed, it produces about half as
-many execution errors as FedAvg SFT on both benchmarks. Clients
-match FedAvg SFT's per-round upload while keeping databases and
-query results on site.
+} points on Spider test. The gain holds across all BIRD client
+partitions tested. On both benchmarks, \method{} surpasses centralized
+SFT in EX and produces about half as many execution errors as FedAvg
+SFT at the default seed. With additional local computation, clients
+can thus use private query results to improve the shared model while
+matching FedAvg SFT's upload size per client per round.

@@ -4,6 +4,14 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-12: abstract revision
+
+The abstract now explains how a single annotation supports multiple
+query comparisons and why clients renew pairs. It names the main model
+and four-round budget, retains the two EX gains, and distinguishes
+additional local computation from unchanged upload size. Checked against
+Tables 2, 4 and 6. The rendered abstract is 243 words on page 1 of 21.
+
 ## 2026-12-12: CMC revision, R14 and R15 next
 
 - Queue `fedicl-sql` `cd071d2b` pushed. Row 68 finishes the diagnostic,
