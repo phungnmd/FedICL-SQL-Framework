@@ -204,6 +204,23 @@ writer's prompt, each with its quotation and the reason. The gate table
 of a cold read is saved as `triage.md` beside its reports and deleted
 with them. Why: `LAB_LOG.md`, 2026-12-06.
 
+Plan before prose (owner, 2026-12-12). A paragraph that lacks a point,
+skips a step or reads as a row of facts counts as misread, so it is a
+**fix**, and it is fixed from its argument, not its wording. Each
+writing round has two messages to the writer. First the writer returns
+an argument plan for every paragraph it will write, saved as
+`cold_reviews/<date>_<topic>_plan.md`: per paragraph, its marker, what
+the reader should believe after it, the chain of points with their
+links (because, so, but), the numbers each step rests on, and the link
+to the paragraphs before and after; no sentence of the paper. The main
+session checks the plan against `CLAIMS.md`, the outline and the
+sections around it (a missing step, a point made twice, a claim beyond
+its row, a paragraph without a point), returns the corrections, and
+then the writer writes each paragraph whole from the approved plan.
+Why: the abstract and Introduction of 2026-12-12 read well once the
+prompt gave the chain of the argument; drafts written from lists of
+facts read as lists.
+
 A fact found by a check goes to `checks/NN_checks.md`, a decision for
 the owner to `REVIEW_NOTES.md`, a reviewer question to
 `REBUTTAL_NOTES.md`; how the text reads is fixed in the text. A report

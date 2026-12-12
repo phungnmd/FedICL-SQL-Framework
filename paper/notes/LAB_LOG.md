@@ -4,6 +4,18 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-12: writing rounds go plan first (owner)
+
+The abstract and Introduction rewritten today read well once the prompt
+gave the chain of the argument (setting, why a small on-site model, why
+federated, what SFT cannot do and what follows, the idea); earlier
+drafts written from lists of facts read as lists, and the paragraph
+review of Sections 2 to 5 found the same root (paragraphs without a
+point, skipped steps). Standing rule: the writer first returns an
+argument plan per paragraph, the main session checks it, then the
+writer writes the prose (`AGENTS.md`, Writing; `WRITING_PLAN.md`,
+section 4).
+
 ## 2026-12-12: row 70 back for its evaluation; pilot of 69 clients, FedAvg SFT round 1 read
 
 - `bird_hybrid_k2/round_1` had trained when the park was pushed, and

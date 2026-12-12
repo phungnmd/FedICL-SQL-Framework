@@ -131,8 +131,15 @@ Use these unless another way is simpler; say so in one line.
   each draft against `checks/`, `CLAIMS.md`, the code and the sections
   already written (once also as a hostile reviewer), and hands fixes to
   the writer as a prompt through the gate of `WRITING_PLAN.md`, section
-  4; it writes no sentence of the paper. Text that reads badly is
-  rewritten whole, not patched. Notes are never a source of wording.
+  4; it writes no sentence of the paper. Before writing or rewriting
+  paragraphs, the writer first gives an argument plan, a few lines per
+  paragraph: what the reader should believe after it, the chain of
+  points with their links (because, so, but), the numbers each step
+  rests on, and its link to the paragraphs around it; no sentence of
+  the paper. The main session checks the plan against `CLAIMS.md` and
+  for missing steps or points said twice, and only then the writer
+  writes the prose from it. Text that reads badly is rewritten whole,
+  not patched. Notes are never a source of wording.
   Cold reads run only when the owner asks.
 - Truth: numbers are generated macros; every statement about a cited
   paper has a fact row; no claim goes beyond `CLAIMS.md`, which is
