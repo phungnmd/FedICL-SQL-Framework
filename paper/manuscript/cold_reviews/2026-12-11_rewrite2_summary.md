@@ -1,6 +1,6 @@
 ## Tóm tắt
 
-- **P 00** FedExec-SQL dùng kết quả chạy query tại client để tạo pair từ global model, rồi học từ các pair đó để tăng EX trên cả hai benchmark và qua các partition BIRD đã thử (BIRD dev trung bình qua 3 seed đạt 48.65% so với 43.63%, tăng 5.02 điểm, Spider test đạt 78.20% so với 74.71%, tăng 3.49 điểm, upload mỗi client mỗi round giữ nguyên và lỗi thực thi giảm khoảng một nửa).
+- **P 00** FedExec-SQL dùng kết quả chạy query tại client để tạo pair và tăng EX trên hai benchmark, giữ gain qua các partition BIRD đã có kết quả, giữ nguyên upload mỗi client mỗi round và giảm khoảng một nửa lỗi thực thi (BIRD dev trung bình qua 3 seed đạt 48.65% so với 43.63%, tăng 5.02 điểm, Spider test đạt 78.20% so với 74.71%, tăng 3.49 điểm).
 
 ## 1. Giới thiệu
 
@@ -9,7 +9,7 @@
 - **P 1.3, phần SFT** Gộp cùng bộ annotation về một site giúp SFT tăng chưa tới một điểm EX trên mỗi benchmark, nhưng cả hai cách đều học theo gold SQL và FedAvg SFT vẫn để lại lỗi thực thi (268 trên 1.534 dự đoán BIRD dev sau 4 round, Bảng 2).
 - **P 1.3, ví dụ** Query đếm số hàng chạy được nhưng trả sai đáp án cho câu hỏi về số trang Wikipedia tiếng Catalan, và client thấy lỗi khi so với gold result (Hình 1).
 - **P 1.4** Thông tin nhạy cảm buộc client kiểm tra query tại chỗ, nên một model chung phải học từ các update trên schema, workload và phân phối câu hỏi khác nhau mà không gom dữ liệu thực thi.
-- **P 1.5** Các nghiên cứu trước dùng gold SQL, preference có sẵn hoặc kết quả chạy query ở nơi train tập trung, dẫn đến câu hỏi làm sao các client có thể học chung từ phản hồi do chính họ tạo ra.
+- **P 1.5** Các hướng Text-to-SQL dùng execution để xếp hạng query hoặc tạo tín hiệu train tại một site, còn những phương pháp federated được dẫn dùng gold SQL hoặc preference có sẵn nên bỏ ngỏ việc tạo preference từ kết quả chạy query tại client.
 - **P 1.6** FedExec-SQL tận dụng gold result để tạo pair tại client, dùng global model của vòng hiện tại để sinh mẫu và làm reference cho DPO cùng NLL, rồi dùng FedAvg gộp các LoRA adapter và đánh giá model qua các client partition.
 - **P 1.7** Các đóng góp gồm framework giữ dữ liệu tại client, cách tạo preference từ execution, lịch cập nhật pair và reference từ global model từng round, cùng kết quả tăng EX trên các partition BIRD đã thử với upload giữ nguyên (BIRD dev tăng trung bình 5.02 điểm qua 3 seed, Spider test tăng 3.49 điểm và lỗi thực thi giảm khoảng một nửa trên cả hai benchmark).
 - **P 1.8** Phần còn lại lần lượt trình bày nghiên cứu liên quan, phương pháp, thực nghiệm và kết luận.
@@ -60,13 +60,12 @@
 - **P 4.4.2–4.4.3, đoạn 2** Các ablation tách thay đổi về dữ liệu giám sát, làm mới pair và reference, NLL, warm-up và cách gộp adapter, với checkpoint xuất phát phù hợp cho từng so sánh (Bảng 7).
 - **P 4.5.1** EX so sánh kết quả chạy query theo quy tắc của mỗi benchmark, còn TS kiểm tra đáp án trên các database biến thể của Spider dev (BIRD 30 giây cho cả hai query và Spider 60 giây mỗi query).
 - **P 4.5.2–4.5.3** Độ đúng được ghép theo câu để kiểm định McNemar với hiệu chỉnh Holm, còn upload, GPU time, thời gian gán nhãn trên CPU và peak VRAM được báo riêng.
-- **P 4.6.1.1** Cùng số round, FedExec-SQL tăng EX ở mọi mức độ khó trên hai benchmark và gain tổng có ý nghĩa sau hiệu chỉnh Holm (BIRD dev trung bình qua 3 seed đạt 48.65% so với 43.63%, tăng 5.02 điểm, Spider test đạt 78.20% so với 74.71%, tăng 3.49 điểm, run BIRD trong Hình 3 tăng 6.19 điểm).
-- **P 4.6.1.2** Nếu giữ mục tiêu SFT, EX của hai cách train gần nhau, còn khi đối chiếu hai model thì FedExec-SQL đạt EX cao hơn Centralized SFT (FedAvg SFT thấp hơn 0.72 điểm trên BIRD dev và 0.32 trên Spider test, FedExec-SQL cao hơn 5.47 và 3.17 điểm).
+- **P 4.6.1.1** FedExec-SQL tăng EX so với FedAvg SFT cùng số round ở mọi mức khó, với gain có ý nghĩa sau hiệu chỉnh Holm, và Hình 3 cùng các so sánh BIRD tiếp theo dùng seed 0 (BIRD dev trung bình qua 3 seed đạt 48.65% so với 43.63%, tăng 5.02 điểm, Spider test đạt 78.20% so với 74.71%, tăng 3.49 điểm, partition BIRD chính ở seed 0 tăng 6.19 điểm).
+- **P 4.6.1.2** FedAvg SFT kém Centralized SFT dưới một điểm EX, còn FedExec-SQL trên cùng client split với FedAvg SFT vượt model Centralized SFT (chênh lệch lần lượt 0.72 và 0.32 điểm với FedAvg SFT, 5.47 và 3.17 điểm với FedExec-SQL trên BIRD dev và Spider test).
 - **P 4.6.1.3** Sau cùng warm-up, preference round đầu đã vượt EX tốt nhất của FedAvg SFT trong các round được so sánh (46.22% trên BIRD dev và 77.46% trên Spider test, Hình 3 và Bảng 7).
 - **P 4.6.1.4** FedExec-SQL giảm khoảng một nửa lỗi thực thi so với FedAvg SFT ở cùng số round (BIRD dev từ 268 xuống 128, Spider test từ 173 xuống 84).
 - **P 4.6.1.5** Ưu thế xuất hiện trên cả hai model khác và trên các bộ Spider có cách hỏi hoặc cách kiểm tra đáp án khác (Spider test 66.19% và +2.10 điểm với Qwen2.5-Coder-0.5B, 76.20% và +5.40 với DeepSeek-Coder-1.3B, EX và TS tăng trên cả ba bộ có suite).
-- **P 4.6.2.1–4.6.2.2** FedExec-SQL tăng EX qua các mức lệch độ khó đã so sánh, kể cả khi tăng số client và giữ full participation (gain 4.57 đến 6.19 điểm ở 5 client và 5.28 điểm ở 10 client, Bảng 4 cũng có cấu hình 20 client và partial participation).
-- **P 4.6.2.3** Trên BIRD dev, model FedAvg SFT chung đạt EX cao hơn model Local SFT tốt nhất ở partition chính (Bảng 2).
+- **P 4.6.2.1–4.6.2.3** Ở partition BIRD chính, FedAvg SFT đạt EX cao hơn mọi Local SFT, và FedExec-SQL tiếp tục tăng EX so với FedAvg SFT trên từng partition đã so sánh (gain 4.57 đến 6.19 điểm ở 5 client và 5.28 điểm ở 10 client, Bảng 4 cũng liệt kê 20 client và partial participation).
 - **P 4.6.2.4** Update của các client đồng hướng hơn các đối chứng ở preference round đầu và kém đồng hướng hơn ở round sau (mean pairwise cosine ở round đầu 0.31 trên BIRD và 0.27 trên Spider, so với gần 0 khi tiếp tục FedAvg SFT).
 - **P 4.6.3.1–4.6.3.2** Client dùng thêm compute để lấy supervision từ execution, trong khi payload theo round giữ nguyên (adapter chiếm 2.4% kích thước model, GPU time tăng 27% trên BIRD và 12% trên Spider, gán nhãn trên CPU mất 65.6 và 1.1 phút mỗi client).
 - **P 4.6.3.3** FedExec-SQL vượt FedAvg SFT chạy thêm một round với GPU time gần bằng trên BIRD và ít hơn trên Spider (chênh 5.80 điểm EX trên BIRD dev và 4.28 điểm trên Spider test, Bảng 6).

@@ -65,17 +65,17 @@ among queries, a federation therefore needs to combine those updates
 while keeping the evidence for each comparison at its source.
 
 %% P 1.5
-Direct preference optimization (DPO) learns from comparisons between
-outputs~\cite{rafailov2023dpo}. Centralized approaches can obtain
-those comparisons by execution because the training site holds the
-data and databases~\cite{zhai2025excot,tao2024codelutra}. Work on
-federated Text-to-SQL removes the need to pool training data while
-retaining gold SQL as supervision~\cite{zhang2023fl4sp}, and federated
-DPO (FedDPO) starts from preferences the clients already
-hold~\cite{ye2024openfedllm}. Execution-guided Text-to-SQL has used
-query results to rerank outputs~\cite{ni2023lever}. To turn those
-results into training rewards, centralized approaches run the checks
-where they train the model~\cite{papicchio2025think2sql,yao2026arctic}.
+Execution can guide Text-to-SQL at inference by reranking candidate
+queries~\cite{ni2023lever}. A training site with the data and databases
+can also turn execution results into
+rewards~\cite{papicchio2025think2sql,yao2026arctic} or use them to
+label pairs~\cite{zhai2025excot,tao2024codelutra} for direct
+preference optimization (DPO)~\cite{rafailov2023dpo}. In federated
+training, clients retain their data. Existing federated Text-to-SQL
+trains on local gold SQL~\cite{zhang2023fl4sp}, while federated DPO
+(FedDPO) starts from preferences the clients already
+hold~\cite{ye2024openfedllm}. These federated approaches leave local
+execution unused as a source of preference supervision.
 How can multiple clients
 collaboratively improve a shared Text-to-SQL model by exploiting locally
 generated SQL execution feedback and preference optimization, while

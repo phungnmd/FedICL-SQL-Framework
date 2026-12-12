@@ -174,16 +174,17 @@ random-access memory (VRAM) during local training.
 \subsubsection{EX Across Benchmarks (RQ1)}\label{sec:main}
 
 %% P 4.6.1.1
-\method{} improves EX over FedAvg SFT on both benchmarks at equal
-round counts. On BIRD dev, it averages \fact{seeds.k2.mean}\% across
-\fact{seeds.n} training seeds, compared with \fact{seeds.fedavg.mean}\%
-for FedAvg SFT, a gain of \fact{seeds.gap.mean} points. On Spider test,
-EX rises from \ex{spider}{fedavg}{4}\% to \ex{spider}{k2}{4}\%, a gain
-of \gap{spider}{fedavg}{4}{k2}{4} points. The BIRD run plotted in
-Fig.~\ref{fig:rounds} gains \gap{bird}{fedavg}{4}{k2}{4} points.
-The gains are significant after Holm correction for each BIRD dev seed
-and for Spider test, and the gains in Table~\ref{tab:main} extend to
-every difficulty level on both benchmarks.
+At equal round counts, \method{} improves EX over FedAvg SFT across
+both benchmarks and every difficulty level (Table~\ref{tab:main}).
+On BIRD dev, mean EX across \fact{seeds.n} training seeds rises from
+\fact{seeds.fedavg.mean}\% to \fact{seeds.k2.mean}\%, a gain of
+\fact{seeds.gap.mean} points. On Spider test, it rises from
+\ex{spider}{fedavg}{4}\% to \ex{spider}{k2}{4}\%, a gain of
+\gap{spider}{fedavg}{4}{k2}{4} points. The gain for each BIRD dev seed
+and the gain on Spider test are significant after Holm correction.
+Fig.~\ref{fig:rounds} and the remaining BIRD comparisons use seed
+\setting{seed}, for which the main-partition gain is
+\gap{bird}{fedavg}{4}{k2}{4} points.
 
 \begin{table}[!htb]
   \centering
@@ -203,13 +204,14 @@ every difficulty level on both benchmarks.
 \end{table}
 
 %% P 4.6.1.2
-Pooling the training data for Centralized SFT raises EX over
-FedAvg SFT by less than one point on each benchmark,
-\gap{bird}{fedavg}{4}{central}{3} on BIRD dev and
-\gap{spider}{fedavg}{4}{central}{3} on Spider test. \method{} exceeds
-Centralized SFT by \gap{bird}{central}{3}{k2}{4} points on BIRD dev
-and \gap{spider}{central}{3}{k2}{4} on Spider test
-(Table~\ref{tab:main}).
+When the same annotations are pooled for Centralized SFT, FedAvg SFT
+trails by less than one EX point on each benchmark. The gaps are
+\gap{bird}{fedavg}{4}{central}{3} points on BIRD dev and
+\gap{spider}{fedavg}{4}{central}{3} on Spider test.
+On the same client split as FedAvg SFT, \method{} scores
+\gap{bird}{central}{3}{k2}{4} points above the pooled SFT model on
+BIRD dev and \gap{spider}{central}{3}{k2}{4} points above it on
+Spider test (Table~\ref{tab:main}).
 
 %% P 4.6.1.3
 From the shared warm-up, a preference round adds more EX than another
@@ -263,22 +265,18 @@ questions and checking answers (Table~\ref{tab:models}).
 
 \subsubsection{Accuracy Across Client Partitions (RQ2)}\label{sec:noniid}
 
-%% P 4.6.2.1 4.6.2.2
-\method{} improves on FedAvg SFT as query difficulty is distributed
-differently across clients. On BIRD dev, the gains range from
+%% P 4.6.2.1 4.6.2.2 4.6.2.3
+On the main BIRD partition, the shared FedAvg SFT model outperforms
+every Local SFT model on BIRD dev (Table~\ref{tab:main}). Across the
+\fact{split.bird.a0.1.k5.clients}-client partitions, from IID to the
+strongest difficulty skew, \method{} improves on the corresponding
+FedAvg SFT model by
 \gap{bird}{fedavg_a05}{4}{k2_a05}{4} to \gap{bird}{fedavg}{4}{k2}{4}
-EX points across the \fact{split.bird.a0.1.k5.clients}-client partitions,
-from IID to the strongest difficulty skew. With
+EX points. With
 \fact{split.bird.a0.5.k10.clients} clients and full participation,
 the gain is \gap{bird}{fedavg_a05k10}{4}{k2_a05k10}{4} points.
-Table~\ref{tab:federated} also separates the settings that vary
-participation at a fixed client count and extend the federation to
-\fact{split.bird.a0.5.k20.clients} clients.
-
-%% P 4.6.2.3
-On the main BIRD partition, the shared FedAvg SFT model also exceeds
-the best Local SFT model when both are evaluated on BIRD dev
-(Table~\ref{tab:main}).
+Table~\ref{tab:federated} also lists settings for partial participation
+and for \fact{split.bird.a0.5.k20.clients} clients.
 
 \begin{table}[!htb]
   \centering
