@@ -1,15 +1,16 @@
 ## Tóm tắt
 
-- **P 00** FedExec-SQL dùng các cặp query đúng và sai của global model, kiểm tra tại client, để tăng EX so với FedAvg SFT cùng số round (BIRD dev trung bình qua 3 seed là 48.65% so với 43.63%, tăng 5.02 điểm, Spider test qua 1 seed là 78.20% so với 74.71%, tăng 3.49 điểm, lỗi thực thi giảm khoảng một nửa và upload giữ nguyên).
+- **P 00** SFT cho model học theo gold SQL, còn FedExec-SQL cho client kiểm tra các query của global model để ghép cặp đúng sai, dùng chính model đó làm reference và tăng EX cùng số round (BIRD dev qua 3 seed đạt trung bình 48.65% so với 43.63%, tăng 5.02 điểm, Spider test đạt 78.20% so với 74.71%, tăng 3.49 điểm, lỗi thực thi giảm khoảng một nửa và upload mỗi round giữ nguyên).
 
 ## 1. Giới thiệu
 
-- **P 1.1–1.2** Các tổ chức không chia sẻ được database cần model nhỏ để chạy tại chỗ và có thể cùng train bằng federated learning, nhưng SFT chỉ dùng gold SQL làm mục tiêu nên thiếu phản hồi từ kết quả chạy query của model (nghiên cứu đã train model cỡ 0.5 đến 1.5 tỷ tham số).
-- **P 1.3** Ví dụ Wikipedia tiếng Catalan cho thấy query có thể chạy được mà vẫn sai đáp án, điều mà loss trên gold SQL của FedAvg SFT không phản ánh trực tiếp (Hình 1).
-- **P 1.4** Mỗi câu hỏi đã được gán gold SQL cho thêm tín hiệu khi client dùng gold result để kiểm tra query model sinh, rồi đóng góp update mà vẫn giữ dữ liệu thực thi tại chỗ.
-- **P 1.5** Các nghiên cứu dùng execution hoặc preference đặt ra câu hỏi làm sao kết hợp hai nguồn này trong federated Text-to-SQL khi schema và phân phối dữ liệu khác nhau giữa các client.
-- **P 1.6** FedExec-SQL train bằng DPO và NLL trên query được kiểm tra tại client, dùng LoRA để giữ phần model gửi đi nhỏ rồi dùng FedAvg để gộp những gì các client học được.
-- **P 1.7** Các đóng góp gồm framework dùng execution tại client, cách tạo preference từ query của model, cách dùng chung reference và bằng chứng rằng học từ query sai giảm lỗi thực thi (gain qua các partition BIRD, trung bình +5.02 điểm qua 3 seed trên BIRD dev và +3.49 điểm trên Spider test).
+- **P 1.1** Text-to-SQL cho phép hỏi database bằng ngôn ngữ tự nhiên, và open model cỡ 0.5 đến 1.5 tỷ tham số có thể chạy trên phần cứng của tổ chức nếu đã được train cho tác vụ.
+- **P 1.2** Khi mỗi tổ chức có ít câu hỏi đã gán gold SQL và không thể gộp dữ liệu, federated Text-to-SQL cho họ train chung bằng cách trao đổi model update.
+- **P 1.3** FedAvg SFT vẫn để lại lỗi thực thi, Centralized SFT chỉ tăng nhẹ EX, và ví dụ Wikipedia cho thấy client có thể phát hiện query chạy được nhưng trả kết quả sai (268 trên 1.534 dự đoán BIRD dev lỗi sau 4 round, Centralized SFT tăng 0.72 điểm trên BIRD dev và 0.32 trên Spider test, Bảng 2 và Hình 1).
+- **P 1.4** Để giữ thông tin nhạy cảm tại chỗ, mỗi client kiểm tra query trên database của mình, rồi cùng train một model từ các preference khác nhau theo schema, workload và câu hỏi của từng nơi.
+- **P 1.5** Các hướng dùng execution, federated SFT và FedDPO đặt ra câu hỏi làm sao học chung từ preference do client tự kiểm tra khi schema và phân phối dữ liệu khác nhau.
+- **P 1.6** FedExec-SQL tận dụng gold result để tạo pair tại client, dùng global model của vòng hiện tại để sinh mẫu và làm reference cho DPO cùng NLL, rồi dùng FedAvg gộp các LoRA adapter và đánh giá model qua các client partition.
+- **P 1.7** Bốn đóng góp là framework giữ dữ liệu tại client, cách tạo preference từ execution, lịch federated preference optimization và đánh giá độ chính xác, partition, upload và chi phí tính toán (BIRD dev tăng trung bình 5.02 điểm qua 3 seed, Spider test tăng 3.49 điểm và lỗi thực thi giảm khoảng một nửa trên cả hai benchmark).
 - **P 1.8** Phần còn lại lần lượt trình bày nghiên cứu liên quan, phương pháp, thực nghiệm và kết luận.
 
 ## 2. Nghiên cứu liên quan
