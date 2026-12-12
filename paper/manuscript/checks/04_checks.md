@@ -1,10 +1,10 @@
-# Checks: Section 5, Experimental setup
+# Checks: Sections 4.1 to 4.5, Experimental setup
 
 What stays true whatever the draft says: facts and the bounds of claims.
 It is read before the section is written and when it is checked; remarks
 on the wording of a draft are not kept here.
 
-Section numbers are those of the present paper (5.1 Research questions, 5.2 Datasets and federated partitions, 5.3 Baselines, 5.4 Metrics, 5.5 Implementation; `OUTLINE.md`, section 1). Paragraph ids (`%% P 5.5.2`) are comment markers in the `.tex`, not headings. The paper has no appendix: what it does not print is in the extended results (`extended.tex`, by section name), which are not part of the submission.
+The current five-section manuscript follows `OUTLINE.md`. Older section and paragraph numbers below refer to the eight-section draft. See `CLAIMS.md` for current locations.
 
 ## 1. Facts about our work
 
@@ -35,6 +35,16 @@ Section numbers are those of the present paper (5.1 Research questions, 5.2 Data
 - Scope of model size: every experiment uses a model of 0.5B to 1.5B parameters (the main model `\setting{model.size}`; the others `\setting{models.other}`), with LoRA. No larger model is evaluated. The Introduction (1.1) states the range; 5.5 names the models.
 
 ## 2. Facts about cited papers
+
+Current citation map for the setup. Model and package names identify what was used. Versions and training settings come from `generated/settings.tex`.
+
+| Location | Source keys | Scope |
+|---|---|---|
+| 4.2 | `gan2021spidersyn`, `deng2021realistic` | Synonyms and omission of column names in the two Spider dev variants. See the source notes below. |
+| 4.3 | `hui2024qwen25coder`, `guo2024deepseekcoder`, `chang2023prompt` | Qwen2.5-Coder and DeepSeek-Coder model families and the prompt format adapted for this study. |
+| 4.3 | `loshchilov2019adamw`, `kwon2023vllm` | AdamW for optimization, vLLM for sampling and evaluation. |
+| 4.5 | `zhong2020testsuite` | Test-suite accuracy using the official Spider dev suite. |
+| 4.5 | `mcnemar1947note`, `holm1979simple` | Paired exact tests by question and adjustment across the 11 comparisons of Table S10. |
 
 - NIID-Bench (`li2022niidbench`) is the source of the partition protocol (A10); 5.2 (P 5.2.2) cites it ("Following NIID-Bench").
 - The two variant sets built from Spider dev that the paper uses, from the abstracts (read 2026-11-28): Spider-Syn, "NL questions in Spider-Syn are modified from Spider, by replacing their schema-related words with manually selected synonyms" (https://arxiv.org/abs/2106.01065); Spider-Realistic, "based on Spider dev set with explicit mentions of column names removed" (https://arxiv.org/abs/2010.12773). The abstract of Spider-Syn does not name the split. Spider-DK is neither evaluated nor cited in the paper.

@@ -1,10 +1,10 @@
-# Checks: Sections 7 and 8, Discussion, Conclusion
+# Checks: Sections 4.8 and 5, Analysis and Discussion and Conclusion
 
 What stays true whatever the draft says: facts and the bounds of claims.
 It is read before the section is written and when it is checked; remarks
 on the wording of a draft are not kept here.
 
-Section numbers are those of the present paper (7 Discussion, 8 Conclusion; neither has subsections). Paragraph ids (`%% P 7.1` to `%% P 7.4`, `%% P 8.1`) are comment markers in the `.tex`, not headings. Section 7 has four paragraphs: the hypothesis and the preference term (P 7.1); the two roles of gold SQL, warm-up and renewal (P 7.2); the relation to Zhai et al. (centralized) and to pooled gold SQL (P 7.3); scope and future work (P 7.4). It does not repeat the one-site comparison (6.3 and Table 6 only). Section 8 has two paragraphs.
+The current five-section manuscript follows `OUTLINE.md`. Older section and paragraph numbers below refer to the eight-section draft. See `CLAIMS.md` for current locations.
 
 ## 1. Facts about our work
 

@@ -1,27 +1,32 @@
 \section{Related Work}\label{sec:related}
 
 %% P 2.0
-To place execution-based preferences in federated Text-to-SQL, we
-review how Text-to-SQL systems use execution and how language models
-learn from preferences when training data are distributed across clients.
+Two choices shape how a Text-to-SQL model learns from execution.
+One is whether the results guide query selection or update the
+generator. The other is where the training data and databases needed
+to check the queries reside.
 
 \subsection{Natural Language to SQL Generation}\label{sec:rel-t2s}
 
 %% P 2.1.1 2.1.2
-Text-to-SQL models need to connect each question to its database schema.
-RAT-SQL encodes the two jointly through relation-aware
-self-attention~\cite{wang2020ratsql}, and DIN-SQL breaks generation into
-prompted stages~\cite{pourreza2023dinsql}. CodeS continues SQL-focused
-pretraining before SFT~\cite{li2024codes}, OmniSQL fine-tunes on synthetic
-and benchmark examples~\cite{li2025omnisql}, and SLM-SQL adapts small
-models with an execution reward~\cite{sheng2025slmsql}. When these
-methods train a model for Text-to-SQL, the data are pooled at one site.
-This leaves open how to train when organizations hold separate databases.
+Generating SQL requires linking the terms in a question to tables
+and columns in a particular database. RAT-SQL encodes the question
+and schema jointly through relation-aware
+self-attention~\cite{wang2020ratsql}. DIN-SQL decomposes generation
+into prompted stages~\cite{pourreza2023dinsql}.
+
+Training approaches also differ in the supervision they provide.
+CodeS uses SQL-focused pretraining followed by SFT~\cite{li2024codes},
+and OmniSQL fine-tunes on synthetic and benchmark
+examples~\cite{li2025omnisql}. SLM-SQL uses execution rewards to
+adapt small models~\cite{sheng2025slmsql}. Such rewards depend on
+the outcome of running a generated query on the database.
 
 \subsection{Execution-Guided Text-to-SQL Learning}\label{sec:rel-exec}
 
 %% P 2.2.1
-Execution can guide the choice of output with the generator fixed.
+At inference, several methods use execution to select or revise
+a query while keeping the generator fixed.
 Execution-guided decoding discards candidates that fail execution
 checks~\cite{wang2018egd}. Self-Debugging uses a query's returned table
 to prompt the model to explain the query and revise it if needed~\cite{chen2024selfdebug}.
@@ -29,8 +34,8 @@ LEVER trains a verifier that uses execution
 results to rerank the generator's samples~\cite{ni2023lever}.
 
 %% P 2.2.2
-Execution can also change what the generator learns when its results
-enter the training objective. Think2SQL, Arctic-Text2SQL-R1, and
+During training, the same execution results can guide updates to
+the generator. Think2SQL, Arctic-Text2SQL-R1, and
 Reasoning-SQL execute candidate queries on the training databases
 and use the results to compute rewards for group relative policy
 optimization
@@ -49,10 +54,11 @@ from the broadcast model~\cite{li2020fedprox}. For image classification
 with Dirichlet partitions, FedCO corrects the local loss for label
 skew and regularizes feature statistics, while weighting client updates
 using label entropy and agreement with the global model~\cite{wu2026fedco}.
-For language models, the number of parameters that clients train and
-exchange is a separate choice. OpenFedLLM limits both to LoRA adapters,
-and LESFT uses LoRA adapters on both sides of a split
-model~\cite{hu2022lora,ye2024openfedllm,huang2026lesft}.
+
+For language models, the size of the update also determines how much
+data clients exchange. OpenFedLLM trains and exchanges LoRA
+adapters~\cite{hu2022lora,ye2024openfedllm}. LESFT applies LoRA on
+both sides of a split model~\cite{huang2026lesft}.
 
 %% P 2.3.3
 In federated Text-to-SQL with single-domain clients, Zhang et al.\
@@ -65,10 +71,13 @@ training objective.
 \subsection{Preference Optimization for Language Models}\label{sec:rel-pref}
 
 %% P 2.4.1 2.4.2
-After SFT on demonstrations, InstructGPT uses reinforcement learning
-with a reward model fitted to human rankings~\cite{ouyang2022instructgpt}.
-DPO trains directly on preference pairs without fitting a reward
-model~\cite{rafailov2023dpo}. Lanchantin et al.\ study schedules that
+Human rankings can supervise a language model through a learned
+reward or through direct comparisons. After SFT on demonstrations,
+InstructGPT uses reinforcement learning with a reward model fitted
+to human rankings~\cite{ouyang2022instructgpt}. DPO trains directly
+on preference pairs~\cite{rafailov2023dpo}.
+
+A further choice is when to construct the pairs. Lanchantin et al.\ study schedules that
 rebuild pairs from the current model~\cite{lanchantin2025bridging}.
 Pang et al.\ pair responses by final-answer correctness and combine
 DPO with length-normalized NLL on preferred responses, using the
@@ -107,12 +116,13 @@ SQL queries when the databases are distributed.
 \subsection{Research Positioning}\label{sec:positioning}
 
 %% P 2.5.1
-Table~\ref{tab:related} distinguishes methods trained on local gold
-SQL, existing preferences, and verifiable outcomes on other tasks.
-\method{} brings verifiable outcomes to federated Text-to-SQL by
-using local execution to rebuild preference pairs around each round's
-broadcast model, which also serves as the shared reference. The
-server applies FedAvg to the resulting LoRA adapters.
+Table~\ref{tab:related} compares the supervision available at each
+client. In federated Text-to-SQL, a client with gold SQL and a
+queryable database can derive preferences even when it has no
+annotated pairs. \method{} uses this information to build new pairs
+from the shared model in each preference round. The same model
+provides a common reference for clients working with different
+schemas.
 
 \begin{table}[!htb]
   \centering

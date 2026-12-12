@@ -88,8 +88,8 @@ Trạng thái của một section: dàn ý, đang viết, đã viết, đã chec
   GPU time (Fig. 4 cũ) chuyển sang extended results; bảng cost (Table 6)
   mang thêm FedAvg SFT 5 round, với cột Rounds và cột EX.
 - Không có Supplementary Materials và không pointer nào tới tài liệu
-  khác cho kết quả; bài trỏ về repo code cho code và tái hiện (4.3 và
-  Availability statement). Những gì bài không in nằm ở `extended.tex`
+  khác cho kết quả; địa chỉ repo code để tái hiện sẽ ghi trong
+  Availability statement khi chốt bản nộp. Những gì bài không in nằm ở `extended.tex`
   (mục 5).
 - Tag: `v4` là bản đã gửi thầy (tối 2026-12-09); `v5` là bản khung 8
   section ngay trước lần viết mới này.
@@ -621,7 +621,7 @@ con số. 4.6 trả lời RQ1 đến RQ3, 4.7 trả lời RQ4, 4.8 diễn giải
   dev; seed 42 cho client partition. Client chạy lần lượt trên một GPU
   (NVIDIA RTX A5000, 24 GB), labeling dùng 16 CPU thread; vLLM cho
   sampling và evaluation; Python, PyTorch, Transformers và PEFT kèm
-  version; repo trong Availability statement chứa code, prompt cùng
+  version. Khi nộp, Availability statement dẫn tới code, prompt cùng
   chat template, client partition và setting training và evaluation.
   Dùng: `kwon2023vllm`.
 - 4.4.1 Baseline SFT. Cùng base model, cấu hình LoRA, prompt và
@@ -669,22 +669,18 @@ SFT?
   bình, như ở abstract, 1.7 và 5.1). Sau đó nối với các bảng phía sau:
   chúng dùng seed 0, ở đó gain trên BIRD dev là 6.19 và gain có ở mọi
   mức độ khó. Gain significant ở mức 0.05 trên hai benchmark và ở từng
-  seed (exact McNemar, Holm). Mean EX và độ lệch chuẩn của các seed chỉ
-  nằm ở Table 2. Mỗi seed thắng trên 10 database BIRD dev, hòa ở
+  seed (exact McNemar, Holm). Mean EX có trong phần kết quả và Table 2. Độ lệch
+  chuẩn nằm ở Table 2. Mỗi seed thắng trên 10 database BIRD dev, hòa ở
   financial. Chi tiết từng database ở extended S8. Dùng: Table 2; A1, A1b, A3.
-- 4.6.1.2 Các baseline còn lại của Table 2. FedProx SFT gần bằng FedAvg
-  SFT trên BIRD dev và method cao hơn cả hai; so với FedDPO (pair cố
-  định của preference round đầu) method cao hơn 3.26 và 4.89;
-  centralized SFT trên data gộp thêm dưới một điểm so với FedAvg SFT và
-  method cao hơn nó 5.47 và 3.17 (so sánh hai model, không so hai nguồn
-  supervision); các gain này significant. FedProx SFT và local SFT chỉ
-  có trên BIRD dev (owner, 2026-12-11: hàng Spider không chạy). Dùng:
-  Table 2; A5, A6.
-- 4.6.1.3 Theo round, với Fig. 3. Từ cùng warm-up adapter, một
-  preference round tăng EX nhiều hơn một SFT round nữa (BIRD dev 3.52
-  so với 0.98); FedAvg SFT không tăng thêm sau round 3 và đến round 5
-  vẫn thấp hơn method sau 4 round trên cả hai benchmark; gain không đến
-  từ việc train thêm. Dùng: Fig. 3; A2, A4.
+- 4.6.1.2 So với FedDPO tại seed 0, cùng warm-up và pair ban đầu,
+  method cao hơn 3.26 điểm EX trên BIRD dev và 4.89 trên Spider test.
+  Method cũng cao hơn Centralized SFT ở cả hai benchmark. Bảng 2 và
+  Bảng 7 mang hai phép so này. FedProx SFT và Local SFT chỉ có trên
+  BIRD dev. Dùng A5 và A6.
+- 4.6.1.3 Từ cùng warm-up, preference round đầu đạt 46.22 trên BIRD
+  dev và 77.46 trên Spider test. Hai mức này cao hơn EX cao nhất của
+  FedAvg SFT trong các round đã đo ở Hình 3. Chi phí xem riêng ở RQ3.
+  Dùng A2 và A4.
 - 4.6.1.4 Execution error, với cột execution error của Table 2. Khoảng
   một nửa: 268 xuống 128 (BIRD dev), 173 xuống 84 (Spider test); nêu
   như một quan sát. Dùng: Table 2; C1.
@@ -794,9 +790,10 @@ overall performance?
   câu hỏi khi row đổi, còn label ở client kiểm query trên row client
   đang giữ; warm-up cho nhiều câu hỏi có sample correct; diễn giải, nói
   là diễn giải: TS cao hơn trên Spider với warm-up cho thấy training
-  ban đầu giúp model sinh query đúng qua các biến thể của test suite;
-  làm mới pair quanh global model của round giữ tín hiệu bám lỗi hiện
-  tại của nó. Dùng: B5, B1.
+  ban đầu giúp model sinh query đúng qua các biến thể của test suite.
+  Trên Spider-Realistic, TS tăng dù EX giảm nhẹ (Bảng 3).
+  Làm mới pair và reference cùng nhau giúp client học từ lỗi của
+  global model ở round hiện tại. Dùng: B5, B1.
 - 4.8.4 Liên hệ với kết quả centralized (Zhai et al.): không trong bài.
 
 Phải giữ:

@@ -1,10 +1,10 @@
-# Checks: Section 6, Results, Tables 2 to 6, Fig. 3
+# Checks: Sections 4.6 and 4.7, Results and ablations
 
 What stays true whatever the draft says: facts and the bounds of claims.
 It is read before the section is written and when it is checked; remarks
 on the wording of a draft are not kept here.
 
-Section numbers are those of the present paper (6.1 RQ1, 6.2 RQ2, 6.3 RQ3, 6.4 RQ4; `OUTLINE.md`, section 1). Paragraph ids (`%% P 6.3.4`) are comment markers in the `.tex`, not headings: Section 6 has no sub-subsections.
+The current five-section manuscript follows `OUTLINE.md`. Older section and paragraph numbers below refer to the eight-section draft. See `CLAIMS.md` for current locations.
 
 ## 1. Facts about our work
 

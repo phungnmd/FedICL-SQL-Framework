@@ -1,34 +1,35 @@
 \section{Conclusion}\label{sec:conclusion}
 
 %% P 5.1
-\method{} uses the results of the global model's own queries to improve
-federated Text-to-SQL training. The preference rounds improve on
-FedAvg SFT by \fact{seeds.gap.mean} EX points on average over
-\fact{seeds.n} BIRD dev training seeds and by
-\gap{spider}{fedavg}{4}{k2}{4} points on Spider test at equal round counts.
-The method improves EX across client partitions and exceeds Centralized
-SFT. The ablations show that learning from rejected samples
-reduces execution errors beyond training on correct samples alone.
-From the same federated warm-up, averaging client adapters gives
-similar EX to running the preference stage on pooled data.
-Organizations can therefore improve a shared Text-to-SQL model
-using query outcomes that stay at each site.
+In \method{}, a single annotated query serves two purposes. It gives
+the model a target during supervised warm-up, and its result lets
+the client compare the global model's own queries in later rounds.
+Learning from both sides of a preference pair
+improves accuracy and reduces execution errors relative to training
+on the preferred candidates alone.
+At equal round counts, \method{} improves on FedAvg SFT by
+\fact{seeds.gap.mean} EX points on BIRD dev, averaged across
+\fact{seeds.n} training seeds, and by \gap{spider}{fedavg}{4}{k2}{4}
+points on Spider test. The gains persist across the BIRD client
+partitions tested. At the default seed, \method{} exceeds Centralized
+SFT in EX and roughly halves the execution errors of FedAvg SFT on
+both benchmarks. Clients obtain these gains with the same upload
+size per round as FedAvg SFT, keeping their queries and results local.
 
 %% P 5.2
-The supervision is limited by the data clients can execute against.
-Clients need gold SQL and queryable databases, and matching a gold
-result on one database can label an incorrect query as correct.
-Sampling and execution also add local computation. The evidence comes
-from English questions on SQLite databases and full-participation
-federations with up to \fact{split.bird.a0.5.k10.clients} clients. The
-system keeps databases and execution records at the clients, and
-adapter updates can still reveal training information in the absence
-of differential privacy.
+Clients need annotated SQL and a database on which they can execute
+queries. Sampling and execution add local computation, and a query
+can return the expected result on one database instance even when it
+expresses the wrong intent. Our experiments cover English questions
+on SQLite databases and full participation by up to
+\fact{split.bird.a0.5.k10.clients} clients. Keeping data local limits
+direct disclosure, but adapter updates can still reveal information
+about training examples.
 
 %% P 5.3
-Larger federations with lower participation rates would test the
-method's scale, and differential privacy could protect adapter uploads.
-Checking a query across several versions of a local database could
-reduce false-positive execution labels. Personalized preference
-optimization and federated reinforcement learning with execution
-rewards offer further ways to use local feedback.
+Checking candidates on several local database instances could reduce
+the risk of accepting an incorrect query by coincidence. Larger
+federations with partial participation would allow us to study how
+often clients need to contribute for the shared model to improve.
+Another direction is to measure how differential privacy for adapter
+updates affects accuracy across clients with different workloads.

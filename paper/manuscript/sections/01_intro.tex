@@ -1,42 +1,42 @@
 \section{Introduction}\label{sec:intro}
 
 %% P 1.1
-Text-to-SQL systems translate natural-language questions into SQL,
-allowing users to query a database without writing SQL themselves.
-Open models fine-tuned for this task are available~\cite{li2024codes,li2025omnisql},
-and models with \setting{models.size.min} to \setting{model.size}
-parameters can run on an organization's own hardware~\cite{sheng2025slmsql}.
-Their size makes local deployment possible, but generating useful SQL
-still depends on task-specific training.
+Text-to-SQL systems let users query a database by translating
+natural-language questions into structured query language (SQL).
+Open models fine-tuned for Text-to-SQL are
+available~\cite{li2024codes,li2025omnisql}. Small models with
+\setting{models.size.min} to \setting{model.size} parameters can run
+on an organization's own hardware~\cite{sheng2025slmsql}, allowing
+it to keep questions and schemas on site.
 
 %% P 1.2
-Supervised training at one site pools annotated examples, including
-questions, the schema information supplied to the model, and their
-annotated queries (gold SQL). Organizations such as hospitals and banks
-may be unable to share these examples and may have too few annotations
-to train an effective model on their own. Federated learning lets them
-train a shared model by exchanging updates while keeping the examples
-local~\cite{mcmahan2017fedavg}. We refer to this setting as federated
-Text-to-SQL.
+Local deployment still leaves the problem of obtaining enough
+training examples. Hospitals or banks may have
+too few annotated questions to train an effective model on their own,
+yet pooling examples would expose their questions, database schemas,
+and annotated queries (gold SQL). Federated learning lets them train
+a shared model by exchanging updates while keeping these examples
+local~\cite{mcmahan2017fedavg}.
 
 %% P 1.3
-In our experiments, centralized supervised fine-tuning (SFT) on
-pooled examples leads SFT with federated averaging (FedAvg) by less
-than one execution accuracy (EX) point on BIRD dev~\cite{li2023bird}
-and Spider test~\cite{yu2018spider} (Table~\ref{tab:main}). Both
-objectives minimize the negative log-likelihood (NLL) of the gold SQL.
-This teaches the model to reproduce the annotation without evaluating
-the queries it generates. After
-\setting{rounds.total} rounds of FedAvg SFT,
-\nerr{bird}{fedavg}{4} of the \fact{questions.bird} predictions on
-BIRD dev still produce execution errors.
+Whether training is centralized or federated, supervised fine-tuning
+(SFT) minimizes the negative log-likelihood (NLL) of the gold SQL.
+In our experiments, centralized SFT on pooled examples leads SFT
+with federated averaging (FedAvg) by less than one percentage point
+in execution accuracy (EX) on both BIRD dev~\cite{li2023bird} and
+Spider test~\cite{yu2018spider} (Table~\ref{tab:main}). In both
+settings, the training objective ignores whether the model's own
+queries execute or return the correct answer. After
+\setting{rounds.total} rounds of FedAvg SFT at the default seed,
+\nerr{bird}{fedavg}{4} of the \fact{questions.bird}
+predictions on BIRD dev produce execution errors.
 
-Execution can also reveal an error in a query that runs successfully.
-In Fig.~\ref{fig:idea}, the model answers a question about the total
-number of Catalan-language Wikipedia pages with a query that counts
-matching rows. Running the gold query on the same database gives the
-stored page total, so the client can distinguish the two queries by
-their results.
+Even a query that executes successfully can answer the wrong question.
+In Fig.~\ref{fig:idea}, the question asks for the total number of
+Catalan-language Wikipedia pages. One candidate counts matching rows,
+whereas the gold query retrieves the page total stored in a column.
+The client can detect the error by comparing the two results on its
+own database.
 
 \begin{figure}[!htb]
   \centering
@@ -53,25 +53,22 @@ their results.
 \end{figure}
 
 %% P 1.4
-Comparing query results requires access to the database instance and
-its gold SQL. A client can run both queries locally and judge the
-model's answer against the gold result on that instance. Clients
-can thus apply the same criterion even when their schemas and
-query workloads differ. To train one model on those comparisons,
-the federation needs to combine the resulting updates while keeping
-each comparison at the site that made it.
+The same comparison works across clients with different schemas and
+query workloads. Yet the schemas, questions, and returned values may
+all be sensitive. Learning from these comparisons across organizations
+therefore requires a way to share what the model learns while keeping
+the execution records at each client.
 
 %% P 1.5
-Execution can guide Text-to-SQL at inference by reranking candidate
-queries~\cite{ni2023lever}. In training, execution results can supply
-rewards~\cite{papicchio2025think2sql,yao2026arctic} or use them to
-label pairs~\cite{zhai2025excot,tao2024codelutra} for direct
+At inference, execution results can guide the choice among candidate
+queries~\cite{ni2023lever}. During training, they can supply
+rewards~\cite{papicchio2025think2sql,yao2026arctic} or labels for
+query pairs~\cite{zhai2025excot,tao2024codelutra} used in direct
 preference optimization (DPO)~\cite{rafailov2023dpo}. In federated
-training, clients retain their data. Existing federated Text-to-SQL
-trains on local gold SQL~\cite{zhang2023fl4sp}, while federated DPO
-(FedDPO) starts from preferences the clients already
-hold~\cite{ye2024openfedllm}. This leaves open how clients can use
-local execution to build preferences from the shared model's own SQL.
+Text-to-SQL, Zhang et al.\ train on local gold
+SQL~\cite{zhang2023fl4sp}. Federated DPO (FedDPO) instead assumes
+that clients already have preference data~\cite{ye2024openfedllm}.
+This raises the following research question.
 How can multiple clients
 collaboratively improve a shared Text-to-SQL model by exploiting locally
 generated SQL execution feedback and preference optimization, while
@@ -79,20 +76,17 @@ preserving database privacy across heterogeneous schemas and data
 distributions?
 
 %% P 1.6
-We propose \method{} to train a shared Text-to-SQL model using
-execution feedback from the databases that clients already hold. The
-idea is to use the gold result to check several queries for the same
-question, so each client can pair correct and incorrect candidates
-without collecting new annotations. A FedAvg SFT warm-up helps the
-model produce the correct candidates that pairing requires. In each
-preference round, the broadcast model supplies both the queries and
-the common reference, so local training begins from the model whose
-errors the clients observed. The DPO term favors the correct query in
-each pair, and the NLL term increases its
-likelihood~\cite{tao2024codelutra,pang2024irpo}. Low-rank adaptation
-(LoRA)~\cite{hu2022lora} keeps client training and uploads to compact
-adapters, which the server averages with FedAvg to form the next
-global model.
+We propose \method{}, in which clients use their own databases to
+build preferences for the shared model. A FedAvg SFT warm-up helps
+the model generate correct candidates. In each subsequent round,
+clients sample several queries per question from the broadcast model
+and compare their results with the gold result. When both correct
+and incorrect samples are available, clients pair them and use the
+same broadcast model as the DPO reference. The DPO term favors the
+correct query over its paired alternative, while an NLL term increases
+the likelihood of the correct query~\cite{tao2024codelutra,pang2024irpo}.
+With low-rank adaptation (LoRA)~\cite{hu2022lora}, clients train
+compact adapters that the server averages to update the global model.
 
 %% P 1.7
 We make the following contributions.

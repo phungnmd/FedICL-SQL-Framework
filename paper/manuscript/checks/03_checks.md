@@ -1,13 +1,14 @@
-# Checks: Sections 3 and 4, Preliminaries and Method, Fig. 2, Algorithm 1
+# Checks: Section 3, Methodology, including Fig. 2 and Algorithm 1
 
 What stays true whatever the draft says: facts and the bounds of claims.
 It is read before the section is written and when it is checked; remarks
 on the wording of a draft are not kept here.
 
-Section numbers are those of the present paper: Section 3 Preliminaries (3.1 Problem formulation, 3.2 Federated averaging with LoRA, 3.3 Direct preference optimization) and Section 4 Method (4.1 Overview to 4.7 Aggregation and communication; `OUTLINE.md`, section 1). Paragraph ids (`%% P 4.4.1`) are comment markers in the `.tex`, not headings.
+The current five-section manuscript follows `OUTLINE.md`. Older section and paragraph numbers below refer to the eight-section draft. See `CLAIMS.md` for current locations.
 
 ## 1. Facts about our work
 
+- Section 3.6. In `fedls_sql/preference/pairs.py`, lines 202–208, the client draws from the correct and incorrect pools separately. Each draw of M entries uses `sample` without replacement when the pool is large enough and `choices` with replacement otherwise. The two sequences are zipped in order.
 - What leaves a client in a round: the adapter and one integer, its aggregation weight (the number of questions in a warm-up round, the number of pairs in a preference round), and nothing else. Questions, databases, gold SQL, samples, execution results, labels and preference pairs stay at the client (4.7, P 4.7.2; `CLAIMS.md`, contribution 2).
 - The NLL term is averaged over the tokens of the correct sample (Eq. 11 divides by $\lvert y^{+} \rvert$). With the same lambda it weighs less against the preference term than a summed log-likelihood would, by a factor of the length of the sample.
 - An empty sample is an incorrect sample under the general rule (4.4: an execution error when SQL extraction fails); it needs no rule of its own in the text.

@@ -4,6 +4,24 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-12: Sections 1 to 5 after the abstract revision
+
+- The opening example now connects a runnable but incorrect query to
+  pair construction. Section 3.6 specifies sampling without replacement
+  within each label when enough samples exist, as in
+  `fedls_sql/preference/pairs.py`. No change to training.
+- RQ1 separates mean gains from the seed-0 comparison with FedDPO.
+  RQ2 distinguishes absolute EX at 5 and 10 clients from the gain over
+  FedAvg SFT. The cosine comparison is confined to the controls in
+  Table 5. RQ4 separates pooled preference training from training alone
+  across both stages. Discussion uses Spider-Realistic to distinguish
+  EX on one instance from test-suite accuracy.
+- Main PDF 21 pages. Checked build, floats, overlap, references and
+  page layout. Abstract, four RQs, 12 equations, algorithm, citations
+  and generated results unchanged. R14 and R15 are pending. The final
+  availability statement still needs a repository address. The author
+  should review the disclosure for drafting as well as revision.
+
 ## 2026-12-12: abstract revision
 
 The abstract now explains how a single annotation supports multiple
