@@ -4,6 +4,27 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-12, 11:00: 69-client FedAvg SFT round 2 read; row 70 read: fails the pass
+
+- `bird_iid69_sft/round_2` on BIRD dev (`fedicl-sql` `e3d89758`,
+  `0fcb9856`): 31.03 (round 1 30.12; base model 29.47) against 42.70 for
+  FedAvg SFT round 2 at 5 clients, alpha 0.1 (59 questions against 238,
+  exact McNemar p 1.2e-26); execution errors 555 (round 1 613) against
+  286. Round records: the 69 clients make 622 optimizer updates in round
+  1, about as many as the 5 clients (591), but 1 to 30 each (median 8)
+  against 43 to 192; weighted by the aggregation weights, the average
+  client trajectory is 12.5 updates long against 138 at 5 clients. The
+  mean pairwise cosine is not lower (0.13 to 0.57 against 0.19 to
+  0.25). Reading, not tested: with one local epoch per round, averaging
+  69 short trajectories moves the model about a tenth as far per round,
+  so at equal rounds the 69-client line measures the schedule more than
+  the split; more rounds or local epochs would test it. The preference
+  rounds of the pilot start from a model close to the base model.
+- `bird_hybrid_k2/round_1` on BIRD dev (`171c9b2f`): 46.87 against
+  46.22 for `bird_k2/round_1` (32 questions against 22, p 0.22); "no
+  such column" 67 against 72; below the 1-point pass, so the gold and
+  anchor rows stay out of the method.
+
 ## 2026-12-12: writing rounds go plan first (owner)
 
 The abstract and Introduction rewritten today read well once the prompt

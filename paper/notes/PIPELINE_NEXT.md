@@ -7,9 +7,10 @@ pushed). One card only. Row 69 read: `bird_hybrid_k0/round_1` 41.33
 against 41.85 (p 0.36), fails the pass; the warm-up stays. Row 70 had
 trained its round 1 (`28dc929d`) before the park; its block is back for
 the evaluation alone (about 8 min), which the worker takes at its next
-task. No restart, no command to run on the server. Running: the pilot
-of 69 clients (row 68); FedAvg SFT round 1 read: 30.12 on BIRD dev
-against 38.85 at 5 clients (p 8.5e-18). The pilot was moved up (owner,
+task. No restart, no command to run on the server. Row 70 read: 46.87 against 46.22 (p 0.22), fails the pass. Running: the
+pilot of 69 clients (row 68); FedAvg SFT round 2 read: 31.03 on BIRD
+dev against 42.70 at 5 clients (p 1.2e-26; base model 29.47); each
+client makes 1 to 30 updates a round (`LAB_LOG.md`, 2026-12-12, 11:00). The pilot was moved up (owner,
 2026-12-11): its read says whether the 20-client line (row 65) is worth
 its 24 h. Parked the same day (owner): rows 66 and 67 (the method at one
 site from the start; the SFT stage and the preference rounds are each
