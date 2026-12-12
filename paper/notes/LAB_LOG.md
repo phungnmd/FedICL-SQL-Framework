@@ -4,6 +4,16 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-12: interpreting the 69-client pilot
+
+[RQ2 note](RQ2_69_CLIENTS.md). The ratio of weighted local step counts
+in the entry below is distinct from the measured change in LoRA factors.
+At 69 clients the norm of the global update is 27% of the 5-client
+α = 0.1 value in round 1 and 18% in round 2. On BIRD dev, round 2
+corrects 83 base-model errors and loses 59 correct answers. Compare pair
+coverage on BIRD train when both preference arms arrive. SFT round 3 is
+a proposed control. The decision on row 65 waits for the pilot.
+
 ## 2026-12-12, 11:00: 69-client FedAvg SFT round 2 read; row 70 read: fails the pass
 
 - `bird_iid69_sft/round_2` on BIRD dev (`fedicl-sql` `e3d89758`,
