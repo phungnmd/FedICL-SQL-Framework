@@ -44,8 +44,6 @@ Mỗi dòng: kết quả, claim id trong `CLAIMS.md` (nơi ghi giới hạn củ
 
 - `fedavg_a05k10part5` sau 4 round: BIRD dev
 - `k2_a05k10part5` sau 4 round: BIRD dev
-- `fedavg_a05k20` sau 4 round: BIRD dev
-- `k2_a05k20` sau 4 round: BIRD dev
 - `localk21` sau 4 round: BIRD dev
 - `localk22` sau 4 round: BIRD dev
 - `localk23` sau 4 round: BIRD dev
@@ -85,10 +83,8 @@ Khi một row về: `make numbers` (file này và tab Kết quả tự cập nh�
 | `fedavg_a05k10` | Partition | FedAvg SFT, alpha 0.5, 10 client | BIRD dev |
 | `k2_a05k10` | Partition | Method, alpha 0.5, 10 client | BIRD dev |
 | `fedavg_a05k10part5` | Khác |  | BIRD dev |
-| `fedavg_a05k20` | Khác |  | BIRD dev |
 | `k0gold` | Khác |  | BIRD dev |
 | `k2_a05k10part5` | Khác |  | BIRD dev |
-| `k2_a05k20` | Khác |  | BIRD dev |
 | `localk21` | Khác |  | BIRD dev |
 | `localk22` | Khác |  | BIRD dev |
 | `localk23` | Khác |  | BIRD dev |
@@ -103,7 +99,6 @@ Khi một row về: `make numbers` (file này và tab Kết quả tự cập nh�
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | bird.a0.1.k5 | 0.1 | 5 | 69 | 18 | 5 | 58 | 25 | 5 | 3059 | 683 | 9428 | 42 |
 | bird.a0.5.k10 | 0.5 | 10 | 69 | 10 | 3 | 53 | 26 | 3 | 1541 | 255 | 9428 | 42 |
-| bird.a0.5.k20 | 0.5 | 20 | 69 | 5 | 2 | 58 | 26 | 2 | 940 | 180 | 9428 | 42 |
 | bird.a0.5.k5 | 0.5 | 5 | 69 | 19 | 9 | 55 | 34 | 5 | 2830 | 1273 | 9428 | 42 |
 | bird.iid.k5 |  | 5 | 69 | 14 | 13 | 43 | 40 |  | 2712 | 1432 | 9428 | 42 |
 | spider.a0.1.k5 | 0.1 | 5 | 146 | 42 | 12 | 60 | 20 | 5 | 3479 | 734 | 8659 | 42 |
@@ -250,10 +245,8 @@ EX theo round của các row bài dùng, cho từng evaluation set, model và tr
 | `fedavg_a05k10` |  |  |  |  | 41.46 |  |
 | `k2_a05k10` |  |  |  |  | 46.74 |  |
 | `fedavg_a05k10part5` |  |  |  |  | -- |  |
-| `fedavg_a05k20` |  |  |  |  | -- |  |
 | `k0gold` |  | 39.24 |  |  |  |  |
 | `k2_a05k10part5` |  |  |  |  | -- |  |
-| `k2_a05k20` |  |  |  |  | -- |  |
 | `localk21` |  |  |  |  | -- |  |
 | `localk22` |  |  |  |  | -- |  |
 | `localk23` |  |  |  |  | -- |  |
@@ -761,6 +754,9 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 
 | Tên | Giá trị | Nguồn |
 | --- | ---: | --- |
+| `bydb.bird.all.loss` | 0 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae; seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada; seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
+| `bydb.bird.all.tie` | 1 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae; seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada; seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
+| `bydb.bird.all.win` | 10 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae; seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada; seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
 | `bydb.bird.ci_high` | 8.83 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `bydb.bird.ci_low` | 4.06 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `bydb.bird.databases` | 11 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
@@ -768,6 +764,15 @@ Mọi `\fact` của bài, theo nhóm; tên là tên macro. Client split ở mụ
 | `bydb.bird.loo_max` | 6.65 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `bydb.bird.loo_min` | 5.20 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `bydb.bird.loss` | none | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `bydb.bird.s0.loss` | 0 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae |
+| `bydb.bird.s0.tie` | 1 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae |
+| `bydb.bird.s0.win` | 10 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae |
+| `bydb.bird.s1.loss` | 0 | seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada |
+| `bydb.bird.s1.tie` | 1 | seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada |
+| `bydb.bird.s1.win` | 10 | seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada |
+| `bydb.bird.s2.loss` | 0 | seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
+| `bydb.bird.s2.tie` | 1 | seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
+| `bydb.bird.s2.win` | 10 | seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
 | `bydb.bootstrap` | 10,000 | number of bootstrap draws over databases |
 | `bydb.ci_level` | 95 | level of the interval: the 2.5th and 97.5th percentiles of the draws |
 | `bydb.spider.ci_high` | 5.26 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
@@ -1298,13 +1303,13 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `fedavg` | 1 | 38.85 | 46.16 | 28.66 | 24.83 | 32.99 | 372 | 1 | 566 | 91e5fcdd | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Table S4, BIRD dev |
 | `fedavg` | 2 | 42.70 | 50.49 | 31.25 | 29.66 | 36.11 | 286 | 1 | 593 | 53c7bee1 | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table 7, BIRD dev; Table S4, BIRD dev; text |
 | `fedavg` | 3 | 43.68 | 51.57 | 32.54 | 28.97 | 37.22 | 276 | 2 | 588 | f5b4eba2 | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table S4, BIRD dev; text |
-| `fedavg` | 4 | 42.57 | 51.35 | 29.96 | 26.90 | 36.70 | 268 | 1 | 613 | 0603f35a | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 2, BIRD dev; Table 4; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; tab_causes; text |
+| `fedavg` | 4 | 42.57 | 51.35 | 29.96 | 26.90 | 36.70 | 268 | 1 | 613 | 0603f35a | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 2, BIRD dev; Table 4; Table 6; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of EX by database, BIRD dev; Table of the execution filter, BIRD dev; tab_causes; text |
 | `fedavg` | 5 | 42.96 | 51.46 | 31.03 | 26.90 | -- | 259 | 1 | 616 | 30678fc7 | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Table 6; Table S4, BIRD dev; text |
 | `fedprox` | 4 | 42.76 | 51.46 | 29.53 | 29.66 | -- | 260 | 3 | 618 | 08669404 | Table 2, BIRD dev; Table S5, BIRD dev |
 | `feddpo` | 3 | 44.98 | 52.11 | 35.34 | 30.34 | 38.92 | 133 | 19 | 711 | 42ad870d | Fig. 3, BIRD dev; Table 4, BIRD dev; text |
 | `feddpo` | 4 | 45.50 | 52.54 | 35.99 | 31.03 | 37.61 | 139 | 30 | 697 | 15f9df7d | Fig. 3, BIRD dev; Table 2, BIRD dev; Table 7, BIRD dev; Table S5, BIRD dev; tab_causes; text |
 | `k2` | 3 | 46.22 | 53.08 | 36.85 | 32.41 | 39.05 | 102 | 11 | 723 | 7e36808c | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 4, BIRD dev; Table 7, BIRD dev; Table S4, BIRD dev; Table of server weights (Supplementary), BIRD dev; text |
-| `k2` | 4 | 48.76 | 56.00 | 39.66 | 31.72 | 41.59 | 128 | 12 | 658 | 7fec4eae | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 2, BIRD dev; Table 4; Table 6; Table 7, BIRD dev; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of the execution filter, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; tab_causes; text |
+| `k2` | 4 | 48.76 | 56.00 | 39.66 | 31.72 | 41.59 | 128 | 12 | 658 | 7fec4eae | Fig. 3, BIRD dev; Figure of EX by GPU minutes (extended results), BIRD dev; Section 5.2, form of the answers; Table 2, BIRD dev; Table 4; Table 6; Table 7, BIRD dev; Table S (seeds); Table S4, BIRD dev; Table S5, BIRD dev; Table of EX by database, BIRD dev; Table of the execution filter, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; tab_causes; text |
 | `k0` | 1 | 41.85 | 50.16 | 31.25 | 22.76 | 33.51 | 219 | 8 | 673 | 2dceb56f | Table of warm-up schedules (Supplementary), BIRD dev; text |
 | `k0` | 3 | 45.31 | 52.97 | 36.21 | 25.52 | 36.83 | 157 | 11 | 682 | 6e216115 | Section 5.2, form of the answers |
 | `k0` | 4 | 45.70 | 52.86 | 38.15 | 24.14 | 37.87 | 160 | 7 | 673 | f95ac4f1 | Section 5.2, form of the answers; Table 7, BIRD dev; Table of warm-up schedules (Supplementary), BIRD dev; text |
@@ -1324,10 +1329,8 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 | `fedavg_a05k10` | 4 | 41.46 | 49.95 | 28.23 | 29.66 | -- | 300 | 2 | 598 | bfa9d430 | Table 4 |
 | `k2_a05k10` | 4 | 46.74 | 53.19 | 38.36 | 32.41 | -- | 144 | 9 | 673 | e8a2489a | Table 4 |
 | `fedavg_a05k10part5` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4 |
-| `fedavg_a05k20` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4 |
 | `k0gold` | 1 | 39.24 | 46.38 | 29.74 | 24.14 | 31.36 | 105 | 29 | 827 | ff917437 | Table of warm-up schedules (Supplementary), BIRD dev; text |
 | `k2_a05k10part5` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4 |
-| `k2_a05k20` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 4 |
 | `localk21` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 7, BIRD dev |
 | `localk22` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 7, BIRD dev |
 | `localk23` | 4 | -- | -- | -- | -- | -- | -- | -- | -- | -- | Table 7, BIRD dev |
@@ -1338,15 +1341,15 @@ Dùng ở: bảng, hình hoặc văn đọc row đó (tên bảng theo `tools/pa
 
 | Line | Round | EX | Simple | Moderate | Challenging | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `fedavg` | 4 | 44.65 | 52.22 | 33.84 | 31.03 | -- | 247 | 0 | 602 | b2928687 | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
-| `k2` | 4 | 48.83 | 55.35 | 41.16 | 31.72 | -- | 138 | 5 | 647 | a35efada | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
+| `fedavg` | 4 | 44.65 | 52.22 | 33.84 | 31.03 | -- | 247 | 0 | 602 | b2928687 | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; Table of EX by database, BIRD dev; text |
+| `k2` | 4 | 48.83 | 55.35 | 41.16 | 31.72 | -- | 138 | 5 | 647 | a35efada | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; Table of EX by database, BIRD dev; text |
 
 ### BIRD dev, seed 2
 
 | Line | Round | EX | Simple | Moderate | Challenging | TS | Err | Bị cắt | Wrong | Result | Dùng ở |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
-| `fedavg` | 4 | 43.68 | 51.46 | 32.33 | 30.34 | -- | 268 | 0 | 596 | 40878258 | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
-| `k2` | 4 | 48.37 | 55.68 | 38.79 | 32.41 | -- | 122 | 11 | 670 | 9a50127c | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; text |
+| `fedavg` | 4 | 43.68 | 51.46 | 32.33 | 30.34 | -- | 268 | 0 | 596 | 40878258 | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; Table of EX by database, BIRD dev; text |
+| `k2` | 4 | 48.37 | 55.68 | 38.79 | 32.41 | -- | 122 | 11 | 670 | 9a50127c | Table 2, BIRD dev; Table S (seeds); Table S5, BIRD dev; Table of EX by database, BIRD dev; text |
 
 ### Spider test
 

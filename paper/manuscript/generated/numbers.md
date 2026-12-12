@@ -1120,6 +1120,9 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{agree.spider.sft.r4}` | 0.00 | round records, delta_stats: mean pairwise cosine between the client updates |
 | `\fact{agree.spider.sftp.r3}` | 0.07 | round records, delta_stats: mean pairwise cosine between the client updates |
 | `\fact{agree.spider.sftp.r4}` | 0.02 | round records, delta_stats: mean pairwise cosine between the client updates |
+| `\fact{bydb.bird.all.loss}` | 0 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae; seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada; seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
+| `\fact{bydb.bird.all.tie}` | 1 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae; seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada; seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
+| `\fact{bydb.bird.all.win}` | 10 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae; seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada; seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
 | `\fact{bydb.bird.ci_high}` | 8.83 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `\fact{bydb.bird.ci_low}` | 4.06 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
 | `\fact{bydb.bird.databases}` | 11 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
@@ -1127,6 +1130,15 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{bydb.bird.loo_max}` | 6.65 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.bird.loo_min}` | 5.20 | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
 | `\fact{bydb.bird.loss}` | none | committed predictions of FedAvg SFT and the method after the last round, grouped by database |
+| `\fact{bydb.bird.s0.loss}` | 0 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae |
+| `\fact{bydb.bird.s0.tie}` | 1 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae |
+| `\fact{bydb.bird.s0.win}` | 10 | seed 0, BIRD dev round 4, FedAvg SFT 0603f35a and FedExec-SQL 7fec4eae |
+| `\fact{bydb.bird.s1.loss}` | 0 | seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada |
+| `\fact{bydb.bird.s1.tie}` | 1 | seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada |
+| `\fact{bydb.bird.s1.win}` | 10 | seed 1, BIRD dev round 4, FedAvg SFT b2928687 and FedExec-SQL a35efada |
+| `\fact{bydb.bird.s2.loss}` | 0 | seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
+| `\fact{bydb.bird.s2.tie}` | 1 | seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
+| `\fact{bydb.bird.s2.win}` | 10 | seed 2, BIRD dev round 4, FedAvg SFT 40878258 and FedExec-SQL 9a50127c |
 | `\fact{bydb.bootstrap}` | 10{,}000 | number of bootstrap draws over databases |
 | `\fact{bydb.ci_level}` | 95 | level of the interval: the 2.5th and 97.5th percentiles of the draws |
 | `\fact{bydb.spider.ci_high}` | 5.26 | committed predictions of FedAvg SFT and the method after the last round, grouped by database, bootstrap over databases |
@@ -1611,18 +1623,6 @@ Two-sided binomial test on the questions that only one row answers correctly, un
 | `\fact{split.bird.a0.5.k10.q_min}` | 255 | split files (clients.csv, meta.json) |
 | `\fact{split.bird.a0.5.k10.questions}` | 9428 | split files (clients.csv, meta.json) |
 | `\fact{split.bird.a0.5.k10.seed}` | 42 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.alpha}` | 0.5 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.clients}` | 20 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.databases}` | 69 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.db_max}` | 5 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.db_min}` | 2 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.hard_max}` | 58 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.hard_min}` | 26 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.min_dbs}` | 2 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.q_max}` | 940 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.q_min}` | 180 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.questions}` | 9428 | split files (clients.csv, meta.json) |
-| `\fact{split.bird.a0.5.k20.seed}` | 42 | split files (clients.csv, meta.json) |
 | `\fact{split.bird.a0.5.k5.alpha}` | 0.5 | split files (clients.csv, meta.json) |
 | `\fact{split.bird.a0.5.k5.clients}` | 5 | split files (clients.csv, meta.json) |
 | `\fact{split.bird.a0.5.k5.databases}` | 69 | split files (clients.csv, meta.json) |

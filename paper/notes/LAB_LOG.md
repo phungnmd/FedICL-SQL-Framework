@@ -4,6 +4,29 @@ Every run, result and decision since the clean reset of 2026-11-17, newest
 on top. A result reported only in chat is logged as "not committed". The
 log of the earlier setup is at the tag `archive/pre-reset-2026-11-17`.
 
+## 2026-12-12: CMC revision, R14 and R15 next
+
+- Queue `fedicl-sql` `cd071d2b` pushed. Row 68 finishes the diagnostic,
+  then 63 measures participation and 64 compares with independent local
+  training. All 24 tasks of row 65 moved unchanged to parked. No new
+  run. Queue and worker tests 70 passed, 7 skipped. Full suite 729
+  passed, 7 skipped. Earlier queue history is in this log and
+  `886bde9:paper/notes/PIPELINE_NEXT.md`.
+- Keep the advisor's structure. Revised the abstract, introduction,
+  protocol, results, discussion and conclusion. The main comparison
+  uses greedy decoding. Database separation and the role of Spider
+  in choosing the main settings are recorded separately.
+- Table 2 and S15: checked 66 cells using the six committed BIRD dev
+  prediction files at round 4. Each seed gives 10 wins over FedAvg SFT,
+  one tie (financial) and zero losses. Table 2 reports the wrong-table
+  or alias error counts at seed 0. S16 compares both models with the
+  same inference filter (+3.85 EX on BIRD dev, +1.44 on Spider test).
+- Code docs `793d0d7e` local only. Main 21 pages, extended 10 pages,
+  abstract 222 words. Regenerated numbers, built both PDFs and floats,
+  inspected pages and ran lint and overlap checks. Six cells pending
+  across Tables 4 and 7 (R14 and R15). Author information and four
+  publication statements are still open.
+
 ## 2026-12-12: interpreting the 69-client pilot
 
 [RQ2 note](RQ2_69_CLIENTS.md). The ratio of weighted local step counts

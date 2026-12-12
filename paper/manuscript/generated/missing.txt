@@ -2,9 +2,7 @@
 # table | set | model | line (ARMS name) | round or epoch
 
 Table 4 | BIRD dev | Qwen2.5-Coder-1.5B | fedavg_a05k10part5 | round 4
-Table 4 | BIRD dev | Qwen2.5-Coder-1.5B | fedavg_a05k20 | round 4
 Table 4 | BIRD dev | Qwen2.5-Coder-1.5B | k2_a05k10part5 | round 4
-Table 4 | BIRD dev | Qwen2.5-Coder-1.5B | k2_a05k20 | round 4
 
 Table 7, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | localk21 | round 4
 Table 7, BIRD dev | BIRD dev | Qwen2.5-Coder-1.5B | localk22 | round 4

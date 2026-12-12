@@ -1,0 +1,40 @@
+\section{Evaluation by database and inference-time filtering}\label{sup:diagnostics}
+
+The BIRD dev advantage over FedAvg SFT extends across evaluation
+databases. At each training seed, \method{} gives higher EX on
+\fact{bydb.bird.all.win} databases, ties on \fact{bydb.bird.all.tie},
+and gives lower EX on \fact{bydb.bird.all.loss} (Table~\ref{tab:bydb}).
+
+\begin{table}[!ht]
+\centering
+\caption{BIRD dev execution accuracy (EX, \%) by database and training
+seed after \setting{rounds.total} rounds. The last row counts databases
+where \method{} attains higher, equal, or lower EX than FedAvg SFT
+within each seed.}\label{tab:bydb}
+\footnotesize
+\input{generated/tab_bydb}
+\end{table}
+
+An inference-time filter addresses execution failures by changing
+which query the model returns. For each model, we keep the greedy
+query if it executes and is complete. Otherwise, we draw
+\fact{filter.samples} samples at temperature \fact{filter.temperature}
+and select the first complete, executable sample in generation order.
+If no sample meets these conditions, we keep the greedy output. The
+filter makes its choice without the gold SQL.
+
+Filtering reduces execution errors and narrows the EX gap between
+the trained models (Table~\ref{tab:filter}). With the same filter,
+\method{} still leads FedAvg SFT by \fact{filter.bird.gap} EX points
+on BIRD dev and \fact{filter.spider.gap} on Spider test. The main
+paper reports the greedy outputs.
+
+\begin{table}[!ht]
+\centering
+\caption{EX (\%) and execution-error counts for greedy and filtered
+outputs from the same trained models after \setting{rounds.total} rounds
+at seed~\setting{seed}. $\Delta$ is the EX gain over FedAvg SFT in
+points for the same decoding rule.}\label{tab:filter}
+\footnotesize
+\input{generated/tab_filter}
+\end{table}

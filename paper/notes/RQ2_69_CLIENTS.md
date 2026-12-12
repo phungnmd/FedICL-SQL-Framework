@@ -123,7 +123,7 @@ của bài. Báo cả EX tuyệt đối và gain. Nếu muốn kết luận về
 ngoài lịch train đã chọn, cần kiểm tra độ nhạy với local training hoặc
 số round, vì baseline có thể còn đang học. Chưa đổi method hay thêm run.
 
-**Row 65 để mở** đến khi có kết quả preference của pilot. Với 20 client
+**Row 65 đã park** (`cd071d2b`) đến khi có kết quả preference của pilot. Với 20 client
 α = 0.5, 180 đến 940 câu/client tương ứng 12 đến 59 bước, median 28
 theo cách tính làm tròn lên từng client. Đây là dự kiến từ split.
 Nếu khảo sát cùng training recipe ở 5, 10 và 20 client, giữ một local

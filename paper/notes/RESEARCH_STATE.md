@@ -1,14 +1,10 @@
 # FedExec-SQL: research state
 
-Updated 2026-12-10 (section 1: the advisor's research problem and four
-research questions). Updated 2026-11-28 (the rows of the paper and the order of the queue,
-section 3.4; the results are those of 2026-11-25); where the method
-stands is in section 5.0, the role of each dataset and the list of rows
-the paper needs in section 3.4. On
-2026-11-17 the owner set the project up again from clean: a new prompt,
-refactored code (package `fedls_sql`) and every result produced again.
-This file says what is fixed, what the method is and what is open. Runs
-and decisions are in `LAB_LOG.md`.
+Current queue and decision points: [PIPELINE_NEXT.md](PIPELINE_NEXT.md), 2026-12-12. Section 1 reflects the current draft.
+
+Section 3.4 records the November plan. The current evidence and pending
+rows are in [CLAIMS.md](../manuscript/CLAIMS.md). The clean reset was
+on 2026-11-17. See [LAB_LOG.md](LAB_LOG.md) for runs and decisions.
 
 ## 1. Question
 
@@ -28,14 +24,14 @@ the four research questions of the advisor
 the paper's own four questions, written around what had been measured,
 are replaced. Exact wording, what each answer rests on and what is not
 taken from the advisor's outline: `paper/manuscript/OUTLINE.md`,
-section 6.
+sections 3 and 6.
 
 | RQ | Asks | Answer the results give | Weak point | Waiting |
 |---|---|---|---|---|
-| RQ1 | does execution-guided preference optimization beat conventional federated SFT | yes: +5.02 EX on BIRD dev (3 seeds), +3.49 on Spider test; above local and centralized SFT; holds for 3 base models and 3 Spider sets | none | nothing |
-| RQ2 | how effective when clients hold heterogeneous, non-IID databases ("handling" dropped, owner 2026-12-11) | the gain stays at 4.57 to 6.19 across four BIRD partitions and at every client; above centralized SFT in each | the skew as built does not lower FedAvg SFT (IID 42.50, alpha 0.1 42.57), so there is nothing to withstand; only the number of clients lowers it (5 to 10: -3.19 for FedAvg SFT, -2.48 for the method; one seed, and a server learning rate of 2 on round 4 gives FedAvg SFT back 1.76) | nothing; the probes are read (2026-12-11): a server learning rate above 1 and product-space averaging give the method no gain, and the aggregator direction is stopped (owner, same day) |
-| RQ3 | what communication and computational overhead LoRA-based federated preference optimization incurs (reworded, owner 2026-12-11; the advisor asked how much can be reduced) | communication: no overhead over FedAvg SFT, the adapter is 18.5 M of 1.54 B parameters, 73.9 MB against 3,087.4 MB per upload; computation: +27% (BIRD) and +12% (Spider) GPU time and 65.6 and 1.1 labeling minutes per client; at equal or higher GPU time (a fifth round) FedAvg SFT stays 5.80 and 4.28 below | the saving is LoRA's and every baseline has it; measured on the 0.5B model (2026-12-11), full fine-tuning uploads 28.0 times the bytes and trains 56.2 times the parameters, with peak allocated VRAM 6.16 against 3.27 GiB (SFT) and 8.16 against 5.29 GiB (preference), but LoRA does not reduce training time (2,170 s against 1,339 s; 1,173 s against 781 s) | nothing; the measurement of LoRA against full fine-tuning stays in the notes and is not in the paper (owner, 2026-12-11: none of the 30 surveyed papers measures it); the paper gives the adapter against the full model in parameters and upload bytes |
-| RQ4 | what execution feedback, preference construction and federated aggregation contribute | execution feedback: +5.67 / +3.12 over SFT at the same settings; construction: preference term 3.52 / 1.26, renewal 2.61 on BIRD, NLL term 1.35 on Spider, warm-up 3.06 on BIRD; aggregation: one site is 0.75 above federated on Spider and 0.65 below on BIRD (p 0.54), weights move EX by at most 0.20 / 0.52 | every component raises EX on both benchmarks; warm-up and renewal by more on BIRD (3.06, 2.61 against 0.18, 0.18 on Spider), the NLL term by more on Spider (1.35, 4.71 with fixed pairs, against 0.65) | `bird_local_k2` (R15) |
+| RQ1 | does execution-guided preference optimization beat conventional federated SFT | yes: +5.02 EX on BIRD dev (3 seeds), +3.49 on Spider test; above centralized SFT on both benchmarks and local SFT on BIRD dev. BIRD dev: 10 database wins and one tie (financial) at each seed | one fixed partition for the seed comparison | nothing |
+| RQ2 | how effective when clients hold heterogeneous, non-IID databases ("handling" dropped, owner 2026-12-11) | the gain stays at 4.57 to 6.19 across four full-participation BIRD partitions; above centralized SFT in each | FedAvg SFT is similar at IID 42.50 and alpha 0.1 42.57. Changing client count also changes local steps and schema coverage (5 to 10: -3.19 for FedAvg SFT, -2.48 for the method; one seed, and a server learning rate of 2 on round 4 gives FedAvg SFT back 1.76) | R14: 5/10 participation. R16 parked pending the 69-client diagnostic. Earlier probes (2026-12-11): a server learning rate above 1 and product-space averaging give the method no gain, and the aggregator direction is stopped (owner, same day) |
+| RQ3 | what communication and computational overhead LoRA-based federated preference optimization incurs (reworded, owner 2026-12-11; the advisor asked how much can be reduced) | communication: no overhead over FedAvg SFT, the adapter is 18.5 M of 1.54 B parameters, 73.9 MB against 3,087.4 MB per upload; computation: +27% (BIRD) and +12% (Spider) GPU time and 65.6 and 1.1 labeling minutes per client; with a fifth round (similar GPU time on BIRD, more on Spider) FedAvg SFT stays 5.80 and 4.28 below | the saving is LoRA's and every baseline has it; measured on the 0.5B model (2026-12-11), full fine-tuning uploads 28.0 times the bytes and trains 56.2 times the parameters, with peak allocated VRAM 6.16 against 3.27 GiB (SFT) and 8.16 against 5.29 GiB (preference), but LoRA does not reduce training time (2,170 s against 1,339 s; 1,173 s against 781 s) | nothing; the measurement of LoRA against full fine-tuning stays in the notes and is not in the paper (owner, 2026-12-11: none of the 30 surveyed papers measures it); the paper gives the adapter against the full model in parameters and upload bytes |
+| RQ4 | what execution feedback, preference construction and federated aggregation contribute | execution feedback: +5.67 / +3.12 over SFT at the same settings; construction: preference term 3.52 / 1.26, renewal 2.61 on BIRD, NLL term 1.35 on Spider, warm-up 3.06 on BIRD; aggregation: one site is 0.75 above federated on Spider and 0.65 below on BIRD (p 0.54), weights move EX by at most 0.20 / 0.52 | every component raises EX on both benchmarks; warm-up and renewal by more on BIRD (3.06, 2.61 against 0.18, 0.18 on Spider), the NLL term by more on Spider (1.35, 4.71 with fixed pairs, against 0.65) | `bird_local_k2` (R15), independent training across both stages |
 
 What published federated papers do for the heterogeneity question, and
 which skews lower LoRA fine-tuning of language models: `LITERATURE.md`,
@@ -49,8 +45,7 @@ Goal: a journal paper at Q3 or above with a method that clearly beats
 the federated baselines and reports good numbers. Target: CMC, and the
 manuscript is written for CMC alone (owner, 2026-11-27); JIIS is a
 later fallback. The draft is completed while results are awaited: a
-number that waits is a placeholder or a marked guess (`AGENTS.md`,
-Writing).
+number that waits is a placeholder.
 
 ## 2. Setup
 

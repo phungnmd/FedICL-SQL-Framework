@@ -9,10 +9,10 @@ FedAvg SFT by \fact{seeds.gap.mean} EX points on average over
 The method improves EX across client partitions and exceeds Centralized
 SFT. The ablations show that learning from rejected samples
 reduces execution errors beyond training on correct samples alone.
-After the shared federated warm-up, federated preference training gives
-nearly the same EX as \emph{Preference rounds at one site}. These findings
-establish local query execution as a way for organizations to improve a
-shared Text-to-SQL model while training on data that remain at each site.
+From the same federated warm-up, averaging client adapters gives
+similar EX to running the preference stage on pooled data.
+Organizations can therefore improve a shared Text-to-SQL model
+using query outcomes that stay at each site.
 
 %% P 5.2
 The supervision is limited by the data clients can execute against.

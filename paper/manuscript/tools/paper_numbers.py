@@ -345,15 +345,14 @@ SETUPS = [
     ("bird", "BIRD/original_train9428_dev1534/federated/alpha_0.5/k5", "$\\alpha=0.5$", "fedavg_a05", "k2_a05"),
     ("bird", "BIRD/original_train9428_dev1534/federated/iid/k5", "IID", "fedavg_iid", "k2_iid"),
     ("bird", "BIRD/original_train9428_dev1534/federated/alpha_0.5/k10", "$\\alpha=0.5$", "fedavg_a05k10", "k2_a05k10"),
-    ("bird", "BIRD/original_train9428_dev1534/federated/alpha_0.5/k20", "$\\alpha=0.5$", "fedavg_a05k20", "k2_a05k20"),
     ("spider", "SPIDER/processed_train8659_dev1034/federated/alpha_0.1/k5", "$\\alpha=0.1$", "fedavg", "k2"),
 ]
 # The rows of Table 4 (the BIRD train partitions on BIRD dev): (split of SETUPS, clients drawn in a round,
 # None for all, FedAvg SFT line, method line). The 10-client partition also runs with 5 clients drawn
 # in each round (owner, 2026-12-11).
 FEDERATED_ROWS = [(split, None, la, lb) for ds, split, _, la, lb in SETUPS if ds == "bird"]
-FEDERATED_ROWS.insert(4, ("BIRD/original_train9428_dev1534/federated/alpha_0.5/k10", 5,
-                          "fedavg_a05k10part5", "k2_a05k10part5"))
+FEDERATED_ROWS.append(("BIRD/original_train9428_dev1534/federated/alpha_0.5/k10", 5,
+                       "fedavg_a05k10part5", "k2_a05k10part5"))
 TRAIN_NAME = {"bird": "BIRD", "spider": "Spider"}
 
 
@@ -2032,6 +2031,85 @@ def em_facts(d: Data) -> dict:
 BOOTSTRAP = 10_000  # draws of the interval over databases
 
 
+def require_same_questions(d: Data, a: tuple, b: tuple) -> None:
+    ra, rb = d.rows_of[a], d.rows_of[b]
+    if ra.keys() != rb.keys():
+        raise SystemExit(f"{a} and {b} were not evaluated on the same question IDs")
+    for i, prediction in ra.items():
+        if any(prediction[field] != rb[i][field] for field in ("db_id", "question", "gold")):
+            raise SystemExit(f"{a} and {b} disagree on the database, question or gold SQL of row {i}")
+
+
+def database_counts(d: Data, a: tuple, b: tuple) -> dict[str, list[int]]:
+    """Questions, correct under a, and correct under b for each evaluation database."""
+    require_same_questions(d, a, b)
+    per = {}
+    for i, prediction in d.rows_of[a].items():
+        counts = per.setdefault(prediction["db_id"], [0, 0, 0])
+        counts[0] += 1
+        counts[1] += int(prediction["ex"])
+        counts[2] += int(d.rows_of[b][i]["ex"])
+    total, correct_a, correct_b = (sum(s[j] for s in per.values()) for j in range(3))
+    for run, correct in ((a, correct_a), (b, correct_b)):
+        if total != d.runs[run]["n"] or f2(100 * correct / total) != f2(d.runs[run]["ex"]):
+            raise SystemExit(f"{run}: the databases do not add up to the question count and EX")
+    return per
+
+
+def database_outcomes(per: dict[str, list[int]]) -> tuple[int, int, int]:
+    """Number of databases where b has higher, equal, or lower EX than a."""
+    return (sum(cb > ca for _, ca, cb in per.values()),
+            sum(cb == ca for _, ca, cb in per.values()),
+            sum(cb < ca for _, ca, cb in per.values()))
+
+
+def bird_database_table(d: Data) -> tuple[str, dict]:
+    """Per-database EX for FedAvg SFT and the method at each BIRD training seed."""
+    counts_by_seed, outcomes, sources, facts = {}, {}, {}, {}
+    reference = None
+    for seed in SEEDS:
+        a = key("bird", "fedavg", ROUNDS, seed=seed)
+        b = key("bird", "k2", ROUNDS, seed=seed)
+        runs = [d.run(k, "Table of EX by database, BIRD dev") for k in (a, b)]
+        if any(x is None for x in runs):
+            continue
+        if reference is not None:
+            require_same_questions(d, reference, a)
+        else:
+            reference = a
+        per = database_counts(d, a, b)
+        counts_by_seed[seed] = per
+        outcomes[seed] = database_outcomes(per)
+        sources[seed] = (f"seed {seed}, BIRD dev round {ROUNDS}, FedAvg SFT {runs[0]['sha']} "
+                         f"and FedExec-SQL {runs[1]['sha']}")
+        for name, value in zip(("win", "tie", "loss"), outcomes[seed]):
+            facts[f"bydb.bird.s{seed}.{name}"] = (value, sources[seed])
+    if len(outcomes) == len(SEEDS) and len(set(outcomes.values())) == 1:
+        for name, value in zip(("win", "tie", "loss"), outcomes[SEEDS[0]]):
+            facts[f"bydb.bird.all.{name}"] = (value, "; ".join(sources.values()))
+
+    lines = ["\\toprule",
+             row(["", ""] + [f"\\multicolumn{{2}}{{c}}{{Seed {seed}}}" for seed in SEEDS]),
+             "".join(f"\\cmidrule(lr){{{i}-{i + 1}}}" for i in range(3, 3 + 2 * len(SEEDS), 2)),
+             row(["Database", "Questions"] + ["FedAvg SFT", "\\method"] * len(SEEDS)), "\\midrule"]
+    database_rows = next(iter(counts_by_seed.values()), {})
+    for db, (n, _, _) in sorted(database_rows.items()):
+        cells = [db.replace("_", r"\_"), count(n)]
+        for seed in SEEDS:
+            if seed in counts_by_seed:
+                _, ca, cb = counts_by_seed[seed][db]
+                cells += [f2(100 * ca / n), f2(100 * cb / n)]
+            else:
+                cells += [MISSING, MISSING]
+        lines.append(row(cells))
+    summary = ["Wins / ties / losses", ""]
+    for seed in SEEDS:
+        value = " / ".join(str(n) for n in outcomes[seed]) if seed in outcomes else MISSING
+        summary.append(f"\\multicolumn{{2}}{{c}}{{{value}}}")
+    lines += ["\\midrule", row(summary), "\\bottomrule"]
+    return tabular("@{}l" + "r" * (1 + 2 * len(SEEDS)) + "@{}", lines), facts
+
+
 def database_facts(d: Data) -> dict:
     """The difference in EX between the method and FedAvg SFT, both after the last round, by
     database of the evaluation set: `bydb.<set>.databases`, the databases on which the method
@@ -2043,20 +2121,14 @@ def database_facts(d: Data) -> dict:
         a, b = key(ds, "fedavg", ROUNDS), key(ds, "k2", ROUNDS)
         if a not in d.rows_of or b not in d.rows_of:
             continue
-        ra, rb = d.rows_of[a], d.rows_of[b]
-        per = {}
-        for i in ra:
-            s = per.setdefault(ra[i]["db_id"], [0, 0, 0])
-            s[0] += 1
-            s[1] += ra[i]["ex"] == "1"
-            s[2] += rb[i]["ex"] == "1"
+        per = database_counts(d, a, b)
         n, ca, cb = (sum(s[j] for s in per.values()) for j in range(3))
         if f2(100 * (cb - ca) / n) != f2(d.runs[b]["ex"] - d.runs[a]["ex"]):
             raise SystemExit(f"{ds}: the databases do not add up to the difference in EX of the two rows")
-        loss = sum(s[2] < s[1] for s in per.values())
+        win, _, loss = database_outcomes(per)
         loo = [100 * ((cb - s[2]) - (ca - s[1])) / (n - s[0]) for s in per.values()]
         facts[f"bydb.{ds}.databases"] = (len(per), src)
-        facts[f"bydb.{ds}.gain"] = (sum(s[2] > s[1] for s in per.values()), src)
+        facts[f"bydb.{ds}.gain"] = (win, src)
         facts[f"bydb.{ds}.loss"] = (loss or "none", src)
         facts[f"bydb.{ds}.loo_min"] = (f2(min(loo)), src)
         facts[f"bydb.{ds}.loo_max"] = (f2(max(loo)), src)
@@ -2397,6 +2469,7 @@ def main() -> None:
     args = ap.parse_args()
     d = Data()
     setups_tex, splits = table_setups()
+    bydb_tex, bydb_facts = bird_database_table(d)
     cost = cost_facts()
     peak = peak_vram(cost)
     tables = {
@@ -2414,6 +2487,7 @@ def main() -> None:
         "tab_weights": table_weights(d),
         "tab_tests": table_tests(d),
         "tab_seeds": table_seeds(d),
+        "tab_bydb": bydb_tex,
     }
     filt = load_filter(d)
     tables["tab_filter"] = table_filter(d, filt)
@@ -2436,7 +2510,7 @@ def main() -> None:
     for name, text in tables.items():
         (GEN / f"{name}.tex").write_text("%% Written by tools/paper_numbers.py. Do not edit.\n" + text, encoding="utf-8")
     cost_curve(d, cost)
-    facts = {**all_facts(d, splits, cost), **peak_facts(peak), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **em_facts(d), **database_facts(d), **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client), **cause_facts(causes), **agreement_facts(agree), **seed_facts(d), **filter_facts(filt)}
+    facts = {**all_facts(d, splits, cost), **peak_facts(peak), **rejected_facts(d), **form, **lucky_facts(d), **moved_facts(d), **em_facts(d), **database_facts(d), **bydb_facts, **timeout_facts(d), **train_facts(), **warmup_facts(), **weight_facts(), **pair_facts(), **suite_facts(), **client_facts(per_client), **cause_facts(causes), **agreement_facts(agree), **seed_facts(d), **filter_facts(filt)}
     tex, md = macros(d, facts)
     (GEN / "numbers.tex").write_text(tex, encoding="utf-8")
     (GEN / "numbers.md").write_text(md, encoding="utf-8")
