@@ -138,8 +138,10 @@ Use these unless another way is simpler; say so in one line.
   rests on, and its link to the paragraphs around it; no sentence of
   the paper. The main session checks the plan against `CLAIMS.md` and
   for missing steps or points said twice, and only then the writer
-  writes the prose from it. Text that reads badly is rewritten whole,
-  not patched. Notes are never a source of wording.
+  writes the prose from it. A paragraph whose argument is at fault is
+  rewritten whole; a fix to wording or a missing fact is made in place,
+  keeping the paragraph's argument, order and voice. Notes are never
+  a source of wording.
   Cold reads run only when the owner asks.
 - Truth: numbers are generated macros; every statement about a cited
   paper has a fact row; no claim goes beyond `CLAIMS.md`, which is
